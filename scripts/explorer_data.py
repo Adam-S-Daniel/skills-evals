@@ -90,8 +90,8 @@ tied copy) is none of main's in-window digests: null without a fresh
 `skill-records` source for that surface (14 days), without a known loaded
 copy, or without main's history (a shallow checkout reads unknown, never
 clean). `copies` is null without a readable usage file or any
-`skill-records` source (unknown, not zero). A true one becomes a report-only
-`loaded-copy` alert naming the skill, the surface and the two prefixes. It
+`skill-records` source (unknown, not zero). A true one becomes a
+`loaded-copy` alert (scripts/copy_alert_issues.py files an issue for each) naming the skill, the surface and the two prefixes. It
 lags a main change by up to the window, since a copy main had inside the
 window stays quiet.
 
