@@ -271,6 +271,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import agent_made  # noqa: E402
 import compute_gates  # noqa: E402
+import copy_alert_issues  # noqa: E402
 import draft_new_skill  # noqa: E402
 import eval_scope  # noqa: E402
 import eval_coverage  # noqa: E402
@@ -644,11 +645,13 @@ def build_alerts(gates_doc: dict, regressions: dict | None, issues: dict,
         if cell.get("schedulable", True) or cell.get("hold_reason") not in ("no context", "null pin") \
                 or cell["skill"] not in skill_names:
             continue
-        alerts.append({"kind": "not-schedulable", "subject": "skill", "name": cell["skill"],
-                       "model": cell["model"], "fixture": cell["fixture"],
-                       "reason": cell["hold_reason"],
-                       "text": f"The task {cell['fixture']} is not scheduled: "
-                               f"{cell['hold_reason']}.", "url": None})
+        held = {"kind": "not-schedulable", "subject": "skill", "name": cell["skill"],
+                "model": cell["model"], "fixture": cell["fixture"],
+                "reason": cell["hold_reason"],
+                "text": f"The task {cell['fixture']} is not scheduled: "
+                        f"{cell['hold_reason']}.", "url": None}
+        # The issue copy_alert_issues.py files for it carries this Finding-ID.
+        alerts.append({**held, "finding_id": copy_alert_issues.finding_id(held)})
     return alerts
 
 
@@ -2068,8 +2071,10 @@ def skill_copies(name: str, repo: str, digests: dict, history: tuple | None,
         # A tie that includes any of main's in-window copies stays quiet.
         alert[surface] = not any(digest in in_window for digest in leading)
         if alert[surface]:
-            alerts.append({"kind": "loaded-copy", "subject": "skill", "name": name,
-                           "surface": surface, "loaded": leading[0], "main": main})
+            found = {"kind": "loaded-copy", "subject": "skill", "name": name,
+                     "surface": surface, "loaded": leading[0], "main": main}
+            # The issue copy_alert_issues.py files for it carries this Finding-ID.
+            alerts.append({**found, "finding_id": copy_alert_issues.finding_id(found)})
     return {"main": main, "window": {"from": mondays[0], "to": now.date().isoformat()},
             "loaded": loaded, "alert": alert}, alerts
 

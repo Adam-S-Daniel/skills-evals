@@ -169,9 +169,9 @@ export function attentionRows(dash, doc) {
     // trending toward removal, on a decided one the verdict stands
     // (isSettled). Each is a table of its own on the alert lists.
     if (isTrending(doc, a) || isSettled(doc, a)) continue;
-    // A loaded-copy alert is filed as a half-built issue with this Finding-ID
-    // (scripts/copy_alert_issues.py): list it once, as the issue.
-    if (a.kind === 'loaded-copy' && filed.has('skills-evals/loaded-copy-' + a.name + '-' + a.surface)) continue;
+    // An alert scripts/copy_alert_issues.py has filed as a half-built issue
+    // with its Finding-ID: list it once, as the issue.
+    if (filed.has(a.finding_id)) continue;
     const k = alertKindLabel(doc, a);
     rows.push({ kind: P.kindAlert(k), severity: 'medium', what: alertWhat(a), url: alertHref(a), where: a.subject, age: null, name: a.name, alertKind: a.kind, since: a.drift_since, acts: P.actsAlert, family: 'alert', subject: a.subject });
   }

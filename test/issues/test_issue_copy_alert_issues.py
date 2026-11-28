@@ -43,6 +43,16 @@ def doc(alerts=(), skills=None):
     return {"generated_at": STAMP, "alerts": list(alerts), "skills": skills}
 
 
+def held(fixture="evals/example-skill/fx-one", model="claude-sonnet-5-5", reason="no context"):
+    return {"kind": "not-schedulable", "subject": "skill", "name": "example-skill",
+            "model": model, "fixture": fixture, "reason": reason}
+
+
+def held_issue(number, fixture="evals/example-skill/fx-one", state="open", labels=()):
+    return {"number": number, "state": state, "labels": list(labels),
+            "body": f"Kind: broken\n{cai.held_marker(fixture)}\n\ntext\n"}
+
+
 def issue(number, name="example-skill", surface="cloud", state="open", labels=()):
     return {"number": number, "state": state, "labels": list(labels),
             "body": f"Kind: broken\n{cai.marker(name, surface)}\n\ntext\n"}
@@ -138,6 +148,49 @@ class CopyAlertIssueTests(unittest.TestCase):
     def test_dry_run_writes_nothing(self):
         code, writes, _ = self.run_it(doc([alert()]), [], "--dry-run")
         self.assertEqual((code, writes), (0, []))
+
+
+class HeldFixtureIssueTests(unittest.TestCase):
+    """A not-schedulable alert files one agent-ready issue per held fixture."""
+
+    run_it = CopyAlertIssueTests.run_it
+
+    def test_one_issue_per_fixture_with_the_workers_label(self):
+        alerts = [held(), held(model="claude-opus-5-5")]
+        code, writes, calls = self.run_it(doc(alerts), [])
+        self.assertEqual((code, writes), (0, [["issue", "create"]]))
+        args, body = next(c for c in calls if c[0][:2] == ["issue", "create"])
+        labels = [args[i + 1] for i, a in enumerate(args) if a == "--label"]
+        self.assertEqual(labels, ["half-built-or-broken", "agent-ready"])
+        self.assertEqual(args[args.index("--title") + 1],
+                         "Not being evaluated: evals/example-skill/fx-one is held (no context)")
+        self.assertEqual(body.splitlines()[:4], [
+            "Kind: broken", "Severity: medium",
+            "Finding-ID: skills-evals/not-schedulable-evals-example-skill-fx-one",
+            "<!-- skills-evals:not-schedulable:evals/example-skill/fx-one -->"])
+        self.assertIn("contextualize_fixtures.py", body)
+        self.assertIn("guidance_revision", self.run_it(doc([held(reason="null pin")]), [])[2][-1][1])
+
+    def test_the_finding_id_is_the_alerts(self):
+        self.assertEqual(cai.finding_id(held()),
+                         "skills-evals/not-schedulable-evals-example-skill-fx-one")
+        self.assertEqual(cai.finding_id(alert()), "skills-evals/loaded-copy-example-skill-cloud")
+        self.assertIsNone(cai.finding_id({"kind": "retire"}))
+
+    def test_open_stands_closed_reopens_and_cleared_closes(self):
+        self.assertEqual(self.run_it(doc([held()]), [held_issue(4)])[:2], (0, []))
+        self.assertEqual(self.run_it(doc([held()]), [held_issue(4, state="closed")])[1],
+                         [["issue", "reopen", "4"], ["issue", "comment", "4"]])
+        self.assertEqual(self.run_it(doc([]), [held_issue(4)])[1],
+                         [["issue", "comment", "4"], ["issue", "close", "4"]])
+        self.assertEqual(self.run_it(doc([]), [held_issue(4, labels=["on-hold"])])[1], [])
+
+    def test_a_bad_held_alert_files_and_closes_nothing(self):
+        for bad in (held(fixture="evals/../x"), held(fixture="elsewhere/x"),
+                    held(reason="private, paused"), {**held(), "name": "a b"}):
+            with self.subTest(bad=bad):
+                code, writes, _ = self.run_it(doc([bad]), [held_issue(4)])
+                self.assertEqual((code, writes), (2, []))
 
 
 class WorkflowTests(unittest.TestCase):

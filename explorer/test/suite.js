@@ -279,8 +279,9 @@ await test('a regression alert on a subject the loop decided to keep is not tren
   eq(textOf(findAll(alertTile, (n) => n.attrs && /tile-num/.test(n.attrs.class || ''))[0]).trim().split(' ').pop(), String(attentionRows(fakeDash({}), d).length), 'the tile counts the rows Needs you lists');
   eq(findAll(alertTile, (n) => n.tag === 'a')[0].attrs.href, hashFor('needs'), 'it opens Needs you');
 });
-await test('a loaded-copy alert filed as a half-built issue is listed once, as the issue', () => {
-  const copy = { kind: 'loaded-copy', subject: 'skill', name: 'some-skill', surface: 'cloud', loaded: 'aaaaaaaaaaaa', main: 'bbbbbbbbbbbb' };
+await test('an alert filed as a half-built issue is listed once, as the issue', () => {
+  const copy = { kind: 'loaded-copy', subject: 'skill', name: 'some-skill', surface: 'cloud', loaded: 'aaaaaaaaaaaa', main: 'bbbbbbbbbbbb',
+    finding_id: 'skills-evals/loaded-copy-some-skill-cloud' };
   const d = doc({ alerts: [copy] });
   eq(attentionRows(fakeDash({}), d).length, 1, 'with no issue yet the alert is the row');
   const dash = fakeDash({ half_built_issues: okData([{ key: 'k1', state: 'open', kind: 'broken', severity: 'medium', title: 'Loaded copy: cloud sessions load an old copy of some-skill',

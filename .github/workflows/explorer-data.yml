@@ -61,7 +61,8 @@ name: Publish explorer data
 # * `queue-alerts` and `copy-alerts` are the only jobs with `issues: write`.
 #   `copy-alerts` (2026-11-28) downloads the explorer document `build` made
 #   and runs scripts/copy_alert_issues.py, which files, reopens or closes one
-#   `half-built-or-broken` issue per `loaded-copy` alert (skill and surface);
+#   `half-built-or-broken` issue per `loaded-copy` alert (skill and surface),
+#   and one `agent-ready` one per fixture a `not-schedulable` alert holds;
 #   an unknown surface never closes one. It checks out main only for the
 #   script. `queue-alerts` downloads the
 #   report `build` made and runs `fixture_queue.py alerts`, which files,
@@ -854,7 +855,7 @@ jobs:
           name: explorer-data
           path: ${{ runner.temp }}/explorer/
 
-      - name: File, keep or close the loaded-copy issues
+      - name: File, keep or close the loaded-copy and held-fixture issues
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
