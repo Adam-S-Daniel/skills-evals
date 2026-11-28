@@ -17,8 +17,9 @@ One issue per skill and surface, found again by its marker line
 `half-built-or-broken` (created when missing, never edited). No issue
 creates one; a closed one is reopened with a comment; an open one stands.
 An open issue whose alert is gone is closed only when the document says the
-surface is clean (`copies.alert[surface]` is false) or the skill is no longer
-listed; an unknown (null) reading leaves it open, since unknown is never
+surface is clean (`copies.alert[surface]` is false), no use on that surface is
+left in the window, or the skill is no longer listed; any other unknown (null)
+reading, such as a stale usage source, leaves it open, since unknown is never
 clean. An issue labeled `on-hold` is never closed. Every alert is validated
 again before it reaches a title or body, since the document crossed a job
 boundary as an artifact. A failed `gh` call for one alert is recorded and the
@@ -98,7 +99,8 @@ def issue_text(alert: dict, generated_at: str, run_url: str | None) -> tuple:
         f"Checked {generated_at} UTC (scripts/explorer_data.py).", "",
         f"Recommendation: fix: {trace} If the deliverer is already current, the alert "
         "clears once newer uses outnumber the old ones or the old ones leave the window.",
-        "", "This issue closes itself once the alert clears."]
+        "", "This issue closes itself once the alert clears. It stays open while the "
+        "surface's usage source is stale, since an unknown reading is never clean."]
     if run_url:
         lines += ["", f"{work_item_issues.RUN_PREFIX}{run_url}"]
     lines += ["", "---", "_Filed by explorer-data.yml (scripts/copy_alert_issues.py)._"]
@@ -114,7 +116,12 @@ def clean_surfaces(doc: dict) -> dict:
             continue
         copies = skill.get("copies")
         alert = copies.get("alert") if isinstance(copies, dict) else None
-        out[skill["name"]] = {s: isinstance(alert, dict) and alert.get(s) is False
+        # No use on a surface in the window is clean too: nothing stale was
+        # loaded, though the reading itself is null (no known copy).
+        used = {e.get("surface") for e in (copies.get("loaded") or [])
+                if isinstance(e, dict)} if isinstance(copies, dict) else None
+        out[skill["name"]] = {s: (isinstance(alert, dict) and alert.get(s) is False)
+                              or (used is not None and s not in used)
                               for s in SURFACES}
     return out
 
@@ -176,7 +183,8 @@ def plan(doc, issues: list, run_url: str | None) -> list:
             actions.append({"alert": fid, "issue": found["number"], "action": "none",
                             "reason": "the surface reads unknown, not clean"})
             continue
-        why = ("reads this surface clean" if listed else "no longer lists the skill")
+        why = ("reads this surface clean or shows no use on it in the window" if listed
+               else "no longer lists the skill")
         actions.append({"alert": fid, "issue": found["number"], "action": "close-issue",
                         "reason": "the alert cleared",
                         "comment": f"The explorer document of {stamp} UTC {why}. "

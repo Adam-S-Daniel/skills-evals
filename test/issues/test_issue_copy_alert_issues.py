@@ -102,8 +102,14 @@ class CopyAlertIssueTests(unittest.TestCase):
     def test_a_cleared_alert_closes_only_when_the_surface_reads_clean(self):
         self.assertEqual(self.run_it(doc([]), [issue(5)])[1],
                          [["issue", "comment", "5"], ["issue", "close", "5"]])
-        unknown = doc([], [{"name": "example-skill", "copies": {"alert": {"cloud": None}}}])
-        self.assertEqual(self.run_it(unknown, [issue(5)])[1], [])
+        stale_source = doc([], [{"name": "example-skill", "copies": {
+            "alert": {"cloud": None}, "loaded": [{"surface": "cloud", "digest": "a" * 12}]}}])
+        self.assertEqual(self.run_it(stale_source, [issue(5)])[1], [])
+        # The old uses left the window and none came since: nothing stale is loaded.
+        no_uses = doc([], [{"name": "example-skill", "copies": {
+            "alert": {"cloud": None}, "loaded": [{"surface": "local", "digest": "a" * 12}]}}])
+        self.assertEqual(self.run_it(no_uses, [issue(5)])[1],
+                         [["issue", "comment", "5"], ["issue", "close", "5"]])
         no_copies = doc([], [{"name": "example-skill", "copies": None}])
         self.assertEqual(self.run_it(no_copies, [issue(5)])[1], [])
         # A skill the document no longer lists is gone, so its issue closes.
