@@ -1,0 +1,243 @@
+#!/usr/bin/env python3
+"""File, reopen or close one issue per `loaded-copy` alert in the explorer
+document (scripts/explorer_data.py, #562).
+
+A `loaded-copy` alert says the skill copy real sessions on one surface
+loaded most in the last two weeks is none of main's copies in that time:
+something delivers a stale copy. Shown only on the dashboard, it went
+unacted for days (2026-11-28: platform-release-and-bump's cloud copy came
+from a consumer `skills.lock` whose federated pin a held bump had frozen for
+ten days), so each one now files an issue in the fleet health audit's
+format, as scripts/fixture_queue.py's findings do.
+
+    copy_alert_issues.py --doc explorer/latest.json [--run-url URL] [--dry-run]
+
+One issue per skill and surface, found again by its marker line
+`<!-- skills-evals:loaded-copy:<skill>:<surface> -->`, labeled
+`half-built-or-broken` (created when missing, never edited). No issue
+creates one; a closed one is reopened with a comment; an open one stands.
+An open issue whose alert is gone is closed only when the document says the
+surface is clean (`copies.alert[surface]` is false) or the skill is no longer
+listed; an unknown (null) reading leaves it open, since unknown is never
+clean. An issue labeled `on-hold` is never closed. Every alert is validated
+again before it reaches a title or body, since the document crossed a job
+boundary as an artifact. A failed `gh` call for one alert is recorded and the
+others still run; the exit code is then 1. Exit 2 is bad input: an
+unreadable document files nothing and closes nothing.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import retire_skill  # noqa: E402
+import work_item_issues  # noqa: E402
+
+EVALS_REPO = work_item_issues.EVALS_REPO
+ALERT_LABEL = "half-built-or-broken"
+ALERT_LABELS = {ALERT_LABEL: ("b60205", "A half-built or broken feature (fleet health audit)")}
+HOLD_LABEL = "on-hold"
+SURFACES = ("local", "cloud")
+_SKILL = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}")
+_PREFIX = re.compile(r"[0-9a-f]{12}")
+_TIME = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z")
+_MARKER = re.compile(r"<!-- skills-evals:loaded-copy:(\S+?):(local|cloud) -->")
+EXPLORER_URL = "https://adamdaniel.ai/tools/evals/#/skills/"
+
+
+class AlertError(ValueError):
+    """Bad input: nothing is filed or closed."""
+
+
+def marker(name: str, surface: str) -> str:
+    return f"<!-- skills-evals:loaded-copy:{name}:{surface} -->"
+
+
+def checked(alert) -> dict:
+    """A `loaded-copy` alert with every field that reaches an issue
+    validated, or AlertError."""
+    if not isinstance(alert, dict):
+        raise AlertError("an alert is not an object")
+    name, surface = alert.get("name"), alert.get("surface")
+    if not (isinstance(name, str) and _SKILL.fullmatch(name)) or surface not in SURFACES \
+            or alert.get("subject") != "skill" \
+            or not all(isinstance(alert.get(k), str) and _PREFIX.fullmatch(alert[k])
+                       for k in ("loaded", "main")):
+        raise AlertError("a loaded-copy alert has a field that is not valid")
+    return {"name": name, "surface": surface, "loaded": alert["loaded"], "main": alert["main"]}
+
+
+def issue_text(alert: dict, generated_at: str, run_url: str | None) -> tuple:
+    """(title, body) of an alert's issue: fixed text and validated values."""
+    name, surface = alert["name"], alert["surface"]
+    title = f"Loaded copy: {surface} sessions load an old copy of {name}"
+    fid = f"skills-evals/loaded-copy-{name}-{surface}"
+    if surface == "cloud":
+        trace = ("Cloud sessions install skills from each attached repository's "
+                 "`skills.lock` (the skills-bootstrap hook). Each use's record on "
+                 "adam-agentskills-private `persistent/usage-events` "
+                 "(`events/<YYYY-MM>/cloud-skills/`) names the copy's `base_kind`, "
+                 "`registry` and `ref`: find the consumer lock pinning that ref, then why "
+                 "_agent-guidance's `skills-lock-bump.yml` has not advanced it (a failed "
+                 "run, or a HELD draft bump waiting on a recorded removal review).")
+    else:
+        trace = ("Local sessions load an installed plugin or a checkout: compare "
+                 "`~/.claude/plugins/installed_plugins.json`'s `gitCommitSha` with the "
+                 "registry's main, and run `claude plugin update`.")
+    lines = [
+        "Kind: broken", "Severity: medium", f"Finding-ID: {fid}", marker(name, surface), "",
+        f"Most {surface} uses of `{name}` in the last 2 weeks loaded copy `{alert['loaded']}`, "
+        f"which main did not have at any point in that time. Main is `{alert['main']}`. "
+        f"Explorer: {EXPLORER_URL}{name}",
+        f"Checked {generated_at} UTC (scripts/explorer_data.py).", "",
+        f"Recommendation: fix: {trace} If the deliverer is already current, the alert "
+        "clears once newer uses outnumber the old ones or the old ones leave the window.",
+        "", "This issue closes itself once the alert clears."]
+    if run_url:
+        lines += ["", f"{work_item_issues.RUN_PREFIX}{run_url}"]
+    lines += ["", "---", "_Filed by explorer-data.yml (scripts/copy_alert_issues.py)._"]
+    return title, "\n".join(lines) + "\n"
+
+
+def clean_surfaces(doc: dict) -> dict:
+    """{skill: {surface: True when the document reads it clean}}; a skill the
+    document no longer lists is clean on every surface (`None` key)."""
+    out = {}
+    for skill in doc.get("skills") or []:
+        if not isinstance(skill, dict) or not isinstance(skill.get("name"), str):
+            continue
+        copies = skill.get("copies")
+        alert = copies.get("alert") if isinstance(copies, dict) else None
+        out[skill["name"]] = {s: isinstance(alert, dict) and alert.get(s) is False
+                              for s in SURFACES}
+    return out
+
+
+def plan(doc, issues: list, run_url: str | None) -> list:
+    """The actions for the document's loaded-copy alerts against
+    github-actions[bot]'s issues (work_item_issues.fetch_issues' rows)."""
+    if not isinstance(doc, dict) or not isinstance(doc.get("alerts"), list) \
+            or not isinstance(doc.get("skills"), list) \
+            or not (isinstance(doc.get("generated_at"), str) and _TIME.fullmatch(doc["generated_at"])):
+        raise AlertError("the document is not an explorer document")
+    stamp = doc["generated_at"]
+    alerts = {}
+    for raw in doc["alerts"]:
+        if isinstance(raw, dict) and raw.get("kind") == "loaded-copy":
+            one = checked(raw)
+            alerts[(one["name"], one["surface"])] = one
+    known: dict = {}
+    for issue in sorted(issues, key=lambda i: i["number"]):
+        for line in issue["body"].splitlines():
+            match = _MARKER.fullmatch(line.strip())
+            if match:
+                slot = known.setdefault((match.group(1), match.group(2)),
+                                        {"open": None, "closed": None})
+                if slot[issue["state"]] is None:
+                    slot[issue["state"]] = issue
+                break
+    tail = f"\n\n{work_item_issues.RUN_PREFIX}{run_url}" if run_url else ""
+    actions = []
+    for key, alert in sorted(alerts.items()):
+        fid = f"{key[0]}:{key[1]}"
+        slot = known.get(key, {"open": None, "closed": None})
+        if slot["open"]:
+            actions.append({"alert": fid, "issue": slot["open"]["number"], "action": "none",
+                            "reason": "the open issue stands"})
+            continue
+        if slot["closed"]:
+            actions.append({"alert": fid, "issue": slot["closed"]["number"],
+                            "action": "reopen-issue", "reason": "the alert is back",
+                            "comment": f"The alert is back as of {stamp} UTC: sessions load "
+                                       f"copy `{alert['loaded']}`, main is `{alert['main']}`. "
+                                       "Reopening." + tail})
+            continue
+        title, body = issue_text(alert, stamp, run_url)
+        actions.append({"alert": fid, "issue": None, "action": "create-issue",
+                        "reason": "no issue", "title": title, "body": body})
+    clean = clean_surfaces(doc)
+    for key, slot in sorted(known.items()):
+        found = slot["open"]
+        if key in alerts or found is None:
+            continue
+        fid = f"{key[0]}:{key[1]}"
+        if HOLD_LABEL in (found.get("labels") or []):
+            actions.append({"alert": fid, "issue": found["number"], "action": "none",
+                            "reason": "the owner holds the issue (on-hold)"})
+            continue
+        listed = key[0] in clean
+        if listed and not clean[key[0]][key[1]]:
+            actions.append({"alert": fid, "issue": found["number"], "action": "none",
+                            "reason": "the surface reads unknown, not clean"})
+            continue
+        why = ("reads this surface clean" if listed else "no longer lists the skill")
+        actions.append({"alert": fid, "issue": found["number"], "action": "close-issue",
+                        "reason": "the alert cleared",
+                        "comment": f"The explorer document of {stamp} UTC {why}. "
+                                   "Closing." + tail})
+    return actions
+
+
+def commands(action: dict) -> list:
+    issue = str(action["issue"])
+    if action["action"] == "create-issue":
+        return [["gh", "issue", "create", "-R", EVALS_REPO, "--title", action["title"],
+                 "--label", ALERT_LABEL, "--body-file", "-"]]
+    if action["action"] == "reopen-issue":
+        return [["gh", "issue", "reopen", issue, "-R", EVALS_REPO],
+                ["gh", "issue", "comment", issue, "-R", EVALS_REPO, "--body-file", "-"]]
+    if action["action"] == "close-issue":
+        return [["gh", "issue", "comment", issue, "-R", EVALS_REPO, "--body-file", "-"],
+                ["gh", "issue", "close", issue, "-R", EVALS_REPO, "--reason", "completed"]]
+    return []
+
+
+def main(argv: list | None = None, *, gh=retire_skill.default_gh, out=sys.stdout) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--doc", type=Path, required=True)
+    parser.add_argument("--run-url", default=None)
+    parser.add_argument("--dry-run", action="store_true")
+    args = parser.parse_args(argv)
+    try:
+        doc = json.loads(args.doc.read_text(encoding="utf-8"))
+        actions = plan(doc, work_item_issues.fetch_issues(gh), args.run_url)
+    except (OSError, ValueError, UnicodeDecodeError, RecursionError, KeyError, TypeError) as exc:
+        print(f"copy_alert_issues: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 2
+    except retire_skill.RetireError as exc:
+        print(f"copy_alert_issues: {exc}", file=sys.stderr)
+        return 1
+    if args.dry_run:
+        out.write(json.dumps({"dry_run": True, "actions": [
+            {**a, "would_run": commands(a)} for a in actions]}, indent=2, sort_keys=True) + "\n")
+        return 0
+    if any(a["action"] == "create-issue" for a in actions):
+        try:
+            work_item_issues.ensure_labels(gh, [ALERT_LABEL], ALERT_LABELS)
+        except retire_skill.RetireError as exc:
+            print(f"copy_alert_issues: {exc}", file=sys.stderr)
+            return 1
+    failed = 0
+    for action in actions:
+        stdin = action.get("body") or action.get("comment")
+        try:
+            for command in commands(action):
+                gh(command[1:], stdin if "--body-file" in command else None)
+        except retire_skill.RetireError as exc:
+            failed += 1
+            print(f"copy_alert_issues: {action['alert']}: {exc}", file=sys.stderr)
+            continue
+        if action["action"] != "none":
+            out.write(f"{action['action']}: {action['alert']}"
+                      + (f" (#{action['issue']})" if action["issue"] else "") + "\n")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
