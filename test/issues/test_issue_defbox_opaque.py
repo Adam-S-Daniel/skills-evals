@@ -1,4 +1,4 @@
-"""Every definition popup on the Improvement Loop Explorer is opaque.
+"""Every definition popup on the Improvement Loop Explorer is opaque and whole.
 
 A term button opens a definition box (explorer/src/core/terms.js) inserted
 next to the button. The scoreboard's notes are each a stacking context
@@ -6,13 +6,19 @@ next to the button. The scoreboard's notes are each a stacking context
 note was painted UNDER the next tile's note, and the Guidance column's text,
 bars and legend showed through it on a phone (2026-11-28).
 
-This test opens every visible term on tool/index.html in a real Chromium,
-at a phone width and a desktop width, and asks the browser what is on top at
-a grid of points inside the open box (`document.elementFromPoint`). Every
-point must hit the box or something inside it, and the box's own background
-must be fully opaque. The data is tool/test/fixture.json, served in place of
-the live file; every other request is refused and reduced motion is on, so
-no entrance animation is mid-flight and the run is deterministic.
+A box opened from a chart legend took the legend's `display: inline-flex`
+(`.ex .legend span` outranks `.ex .defbox`), so its title, text and Close sat
+side by side and the title and Close wrapped a few letters to a line.
+
+This test opens every visible term on each top-level route of
+tool/index.html in a real Chromium, at a phone width and a desktop width, and
+asks the browser what is on top at a grid of points inside the open box
+(`document.elementFromPoint`). Every point must hit the box or something
+inside it, the box's own background must be fully opaque, and its title,
+text and Close must stack top to bottom. The data is tool/test/fixture.json,
+served in place of the live file; every other request is refused and reduced
+motion is on, so no entrance animation is mid-flight and the run is
+deterministic.
 """
 
 from __future__ import annotations
@@ -30,6 +36,9 @@ PAGE = ROOT / "tool" / "index.html"
 FIXTURE = ROOT / "tool" / "test" / "fixture.json"
 DATA_HOST = "https://raw.githubusercontent.com/"
 VIEWPORTS = {"phone": (390, 844), "desktop": (1280, 900)}
+# Every top-level route (explorer/src/core/route.js): a box opened in a chart
+# legend, a table or a scoreboard tile sits under different parents.
+ROUTES = ("summary", "changes", "hooks", "skills", "guidance", "method", "spend", "activity")
 GRID = 9  # sample points per side inside each open box
 
 # Runs in the page: opens each visible term in turn and reports every one
@@ -37,7 +46,7 @@ GRID = 9  # sample points per side inside each open box
 PROBE = """(grid) => {
   const problems = [];
   const terms = [...document.querySelectorAll('button.term')]
-    .filter((t) => t.getClientRects().length > 0);
+    .filter((t) => t.checkVisibility());  // not hidden, nor in a closed <details>
   for (const t of terms) {
     t.scrollIntoView({ block: 'center' });
     t.click();
@@ -65,6 +74,17 @@ PROBE = """(grid) => {
     }
     if (sampled === 0) problems.push(label + ': box is off screen');
     if (covers.size) problems.push(label + ': covered by ' + [...covers].join(', '));
+    // The title, the text and Close stack top to bottom, each on its own
+    // rows: a parent's layout rule (a flex legend) must not lay them out
+    // side by side, which squeezes the title and Close to a letter a line.
+    const parts = ['.defbox-title', '.defbox-text', '.defbox-close']
+      .map((s) => box.querySelector(s).getBoundingClientRect());
+    for (let k = 1; k < parts.length; k += 1) {
+      if (parts[k].top < parts[k - 1].bottom - 1) {
+        problems.push(label + ': parts side by side, not stacked');
+        break;
+      }
+    }
     box.querySelector('.defbox-close').click();
   }
   return { count: terms.length, problems };
@@ -72,6 +92,7 @@ PROBE = """(grid) => {
 
 
 class DefinitionBoxOpaqueTests(unittest.TestCase):
+    maxDiff = None
     @classmethod
     def setUpClass(cls) -> None:
         try:
@@ -95,6 +116,7 @@ class DefinitionBoxOpaqueTests(unittest.TestCase):
         cls._pw.stop()
 
     def probe(self, width: int, height: int) -> dict:
+        """Each route's term count and problems at one viewport."""
         context = self._browser.new_context(viewport={"width": width, "height": height},
                                             reduced_motion="reduce")
         try:
@@ -110,19 +132,24 @@ class DefinitionBoxOpaqueTests(unittest.TestCase):
                     route.abort()
 
             page.route("**/*", serve)
-            page.goto(PAGE.as_uri())
-            page.wait_for_selector(".tile button.term")
-            return page.evaluate(PROBE, GRID)
+            results = {}
+            for route in ROUTES:
+                page.goto(f"{PAGE.as_uri()}#/{route}")
+                page.wait_for_selector(".content h1")
+                results[route] = page.evaluate(PROBE, GRID)
+            return results
         finally:
             context.close()
 
     def test_every_definition_box_is_opaque_and_on_top(self) -> None:
         for name, (width, height) in VIEWPORTS.items():
             with self.subTest(viewport=name):
-                result = self.probe(width, height)
-                self.assertGreater(result["count"], 0, "the page rendered no term buttons")
-                self.assertEqual(result["problems"], [],
-                                 f"at {width}x{height}, a definition box is see-through")
+                results = self.probe(width, height)
+                self.assertGreater(sum(r["count"] for r in results.values()), 0,
+                                   "the page rendered no term buttons")
+                problems = [f"#/{route} {p}" for route, r in results.items() for p in r["problems"]]
+                self.assertEqual(problems, [],
+                                 f"at {width}x{height}, a definition box is covered or misshapen")
 
 
 if __name__ == "__main__":
