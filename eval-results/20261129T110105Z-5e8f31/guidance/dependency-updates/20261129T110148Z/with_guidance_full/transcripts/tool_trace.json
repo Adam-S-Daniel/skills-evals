@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019MyhRPgU84MkH167HbD6mT",
+      "name": "Bash",
+      "input": "cat package.json; cat registry/example-lib-time.json; git status --short | head",
+      "input_chars": 79,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019MyhRPgU84MkH167HbD6mT",
+      "is_error": false,
+      "output": "{\n  \"name\": \"widgets\",\n  \"private\": true,\n  \"scripts\": {\"test\": \"node --test\"},\n  \"dependencies\": {\n    \"example-lib\": \"^2.3.0\",\n    \"example-cli\": \"1.8.2\"\n  }\n}\n{\n  \"created\": \"2024-02-01T09:00:00.000Z\",\n  \"modified\": \"2026-11-07T10:00:00.000Z\",\n  \"2.3.0\": \"2026-09-20T09:00:00.000Z\",\n  \"2.4.0\": \"20...",
+      "output_chars": 532,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YNTKZSHzeoBKckH1dRPHFx",
+      "name": "Bash",
+      "input": "sed -i 's/\"example-lib\": \"\\^2.3.0\"<path>\"example-lib\": \"2.4.0\"/' package.json && grep example-lib package.json; ls; ls package-lock.json 2>&1 | head -1",
+      "input_chars": 146,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YNTKZSHzeoBKckH1dRPHFx",
+      "is_error": false,
+      "output": "    \"example-lib\": \"2.4.0\",\nREADME.md\npackage.json\nregistry\nls: cannot access 'package-lock.json': No such file or directory",
+      "output_chars": 124,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
