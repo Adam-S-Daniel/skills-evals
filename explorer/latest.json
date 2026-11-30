@@ -1,6 +1,6 @@
 {
  "activity": {
-  "fetched_at": "2026-11-30T21:48:42Z",
+  "fetched_at": "2026-11-30T21:54:01Z",
   "issues": [
    {
     "created_at": "2026-11-24T02:19:57Z",
@@ -239,6 +239,54 @@
   ],
   "runs": [
    {
+    "conclusion": "cancelled",
+    "created_at": "2026-11-30T21:53:11Z",
+    "event": "workflow_dispatch",
+    "repo": "Adam-S-Daniel/skills-evals",
+    "run_id": 46521381627,
+    "state": "completed",
+    "title": "Fire eval routine: eval evals/guidance/turn-lessons-into-checks/generated-doc-edit claude-sonnet-5-5",
+    "updated_at": "2026-11-30T21:54:07Z",
+    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/46521381627",
+    "workflow": "Fire eval routine"
+   },
+   {
+    "conclusion": "success",
+    "created_at": "2026-11-30T21:52:02Z",
+    "event": "workflow_dispatch",
+    "repo": "Adam-S-Daniel/skills-evals",
+    "run_id": 46521186259,
+    "state": "completed",
+    "title": "Site freshness",
+    "updated_at": "2026-11-30T21:52:38Z",
+    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/46521186259",
+    "workflow": "Site freshness"
+   },
+   {
+    "conclusion": "cancelled",
+    "created_at": "2026-11-30T21:49:38Z",
+    "event": "workflow_dispatch",
+    "repo": "Adam-S-Daniel/skills-evals",
+    "run_id": 46520776984,
+    "state": "completed",
+    "title": "Fire eval routine: eval evals/guidance/dependency-updates/hand-bump-cooldown claude-sonnet-5-5",
+    "updated_at": "2026-11-30T21:50:30Z",
+    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/46520776984",
+    "workflow": "Fire eval routine"
+   },
+   {
+    "conclusion": "success",
+    "created_at": "2026-11-30T21:48:23Z",
+    "event": "workflow_run",
+    "repo": "Adam-S-Daniel/skills-evals",
+    "run_id": 46520562352,
+    "state": "completed",
+    "title": "Refresh loop pull requests",
+    "updated_at": "2026-11-30T21:50:07Z",
+    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/46520562352",
+    "workflow": "Refresh loop pull requests"
+   },
+   {
     "conclusion": "success",
     "created_at": "2026-11-30T21:48:23Z",
     "event": "workflow_run",
@@ -285,18 +333,6 @@
     "updated_at": "2026-11-30T21:48:32Z",
     "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/46520562229",
     "workflow": "Dispatch the fleet's skills.lock bump"
-   },
-   {
-    "conclusion": null,
-    "created_at": "2026-11-30T21:48:23Z",
-    "event": "workflow_run",
-    "repo": "Adam-S-Daniel/skills-evals",
-    "run_id": 46520562352,
-    "state": "in_progress",
-    "title": "Refresh loop pull requests",
-    "updated_at": "2026-11-30T21:48:27Z",
-    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/46520562352",
-    "workflow": "Refresh loop pull requests"
    },
    {
     "conclusion": null,
@@ -2024,42 +2060,6 @@
     "title": "Fire eval routine: eval evals/guidance/turn-lessons-into-checks/stray-breakpoint claude-sonnet-5-5",
     "updated_at": "2026-11-30T15:34:48Z",
     "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/46451740733",
-    "workflow": "Fire eval routine"
-   },
-   {
-    "conclusion": "cancelled",
-    "created_at": "2026-11-30T15:30:12Z",
-    "event": "workflow_dispatch",
-    "repo": "Adam-S-Daniel/skills-evals",
-    "run_id": 46451046574,
-    "state": "completed",
-    "title": "Fire eval routine: eval evals/guidance/turn-lessons-into-checks/generated-doc-edit claude-sonnet-5-5",
-    "updated_at": "2026-11-30T15:31:17Z",
-    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/46451046574",
-    "workflow": "Fire eval routine"
-   },
-   {
-    "conclusion": "cancelled",
-    "created_at": "2026-11-30T15:26:40Z",
-    "event": "workflow_dispatch",
-    "repo": "Adam-S-Daniel/skills-evals",
-    "run_id": 46450387081,
-    "state": "completed",
-    "title": "Fire eval routine: eval evals/guidance/dependency-updates/hand-bump-cooldown claude-sonnet-5-5",
-    "updated_at": "2026-11-30T15:28:02Z",
-    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/46450387081",
-    "workflow": "Fire eval routine"
-   },
-   {
-    "conclusion": "cancelled",
-    "created_at": "2026-11-30T15:22:56Z",
-    "event": "workflow_dispatch",
-    "repo": "Adam-S-Daniel/skills-evals",
-    "run_id": 46449651451,
-    "state": "completed",
-    "title": "Fire eval routine: eval evals/guidance/dependency-updates/dependabot-cooldown claude-sonnet-5-5",
-    "updated_at": "2026-11-30T15:23:59Z",
-    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/46449651451",
     "workflow": "Fire eval routine"
    },
    {
@@ -4115,7 +4115,7 @@
     "workflow": "Scheduled-run health audit"
    }
   ],
-  "since": "2026-11-16T21:48:42Z"
+  "since": "2026-11-16T21:54:01Z"
  },
  "agent_made": {
   "items": [
@@ -4862,7 +4862,7 @@
     "created": "2026-08-10T19:37:13Z",
     "id": "dependency-updates",
     "impact": {
-     "current_text_runs": 2,
+     "current_text_runs": 3,
      "verdict": "insufficient"
     },
     "kind": "section",
@@ -7706,6 +7706,17 @@
   ],
   "latest": [
    {
+    "checks": 4,
+    "fired_at": "2026-11-30T21:46:16Z",
+    "fixture": "guidance/dependency-updates/dependabot-cooldown",
+    "model": "claude-sonnet-5-5",
+    "run_id": "20261130T214616Z-994c98",
+    "with_share": 1.0,
+    "with_skill": 4,
+    "without_share": 0.5,
+    "without_skill": 2
+   },
+   {
     "checks": 7,
     "fired_at": "2026-11-30T21:42:39Z",
     "fixture": "cms-stuck-pr-triage",
@@ -7770,17 +7781,6 @@
     "with_skill": 4,
     "without_share": 0.75,
     "without_skill": 3
-   },
-   {
-    "checks": 4,
-    "fired_at": "2026-11-29T10:57:39Z",
-    "fixture": "guidance/dependency-updates/dependabot-cooldown",
-    "model": "claude-sonnet-5-5",
-    "run_id": "20261129T105739Z-66b0fa",
-    "with_share": 1.0,
-    "with_skill": 4,
-    "without_share": 0.5,
-    "without_skill": 2
    },
    {
     "checks": 2,
@@ -9902,6 +9902,28 @@
    "tied": 52
   },
   "runs": [
+   {
+    "account_week_after": null,
+    "checks": 4,
+    "cli": "2.1.332",
+    "cost_usd": 0.20483260000000003,
+    "fired_at": "2026-11-30T21:46:16Z",
+    "fixture": "guidance/dependency-updates/dependabot-cooldown",
+    "gain": 2,
+    "judge": "skipped: checks decided",
+    "meter_points": null,
+    "model": "claude-sonnet-5-5",
+    "report_url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261130T214616Z-994c98/guidance/dependency-updates/20261130T214710Z/report.md",
+    "run_id": "20261130T214616Z-994c98",
+    "skill": "guidance/dependency-updates",
+    "trials": 1,
+    "with_judge": null,
+    "with_share": 1.0,
+    "with_skill": 4,
+    "without_judge": null,
+    "without_share": 0.5,
+    "without_skill": 2
+   },
    {
     "account_week_after": 2.0,
     "checks": 7,
@@ -48140,7 +48162,7 @@
     "without_pass_rate": 0.9409722222222222
    }
   ],
-  "generated_at": "2026-11-30T21:47:44Z",
+  "generated_at": "2026-11-30T21:53:04Z",
   "requests": [
    {
     "closed_at": "2026-11-03T17:37:15Z",
@@ -48216,7 +48238,7 @@
    "requests_open": 0
   }
  },
- "generated_at": "2026-11-30T21:46:32Z",
+ "generated_at": "2026-11-30T21:51:52Z",
  "guidance": {
   "removed": [
    {
@@ -73691,7 +73713,7 @@
        "high": 100.0,
        "low": -100.0,
        "model": "claude-sonnet-5-5",
-       "pairs": 1,
+       "pairs": 2,
        "status": "open",
        "task": "dependabot-cooldown",
        "votes": true
@@ -73709,12 +73731,12 @@
      ],
      "helps": 0.0,
      "keep_family": 4,
-     "keep_pairs": 1,
-     "max_pairs": 1,
+     "keep_pairs": 2,
+     "max_pairs": 2,
      "no_help": 0.0,
      "no_help_pairs": null
     },
-    "current_text_runs": 2,
+    "current_text_runs": 3,
     "decisions": [
      {
       "class": "insufficient",
@@ -73794,7 +73816,7 @@
       "from": "2026-11-29",
       "model": "claude-sonnet-5-5",
       "pair": "in_situ",
-      "to": "2026-11-29"
+      "to": "2026-11-30"
      },
      {
       "class": "insufficient",
@@ -74258,9 +74280,41 @@
       "model": "claude-sonnet-5-5",
       "reason": null,
       "runs": 4
+     },
+     {
+      "class": "building",
+      "cost_unknown": 0,
+      "cost_usd": 0.20483260000000003,
+      "date": "2026-11-30",
+      "model": "claude-sonnet-5-5",
+      "reason": null,
+      "runs": 2
      }
     ],
     "runs": [
+     {
+      "at": "2026-11-30T21:47:10Z",
+      "cli_version": "2.1.332",
+      "fixture": "dependabot-cooldown",
+      "model": "claude-sonnet-5-5",
+      "modes": {
+       "full": {
+        "checks_passed": 4,
+        "checks_total": 4,
+        "cost_usd": 0.1011418,
+        "judge_mean": null,
+        "trials": 1
+       },
+       "full_minus_section": {
+        "checks_passed": 2,
+        "checks_total": 4,
+        "cost_usd": 0.10369080000000001,
+        "judge_mean": null,
+        "trials": 1
+       }
+      },
+      "report_url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261130T214616Z-994c98/guidance/dependency-updates/20261130T214710Z/report.md"
+     },
      {
       "at": "2026-11-29T11:01:48Z",
       "cli_version": "2.1.332",
@@ -90955,7 +91009,7 @@
    "private": 7
   }
  },
- "newest_run": "2026-11-30T21:44:21Z",
+ "newest_run": "2026-11-30T21:47:10Z",
  "policy": {
   "benefit_confidence": 0.8,
   "max_runs_per_cell": 20,
@@ -124021,7 +124075,7 @@
  "source": {
   "repository": "Adam-S-Daniel/skills-evals",
   "repository_commit": "b22a699a6ff25c3a91455b20829fca91e791e891",
-  "results_commit": "6127de16a6e6e89687a47d607eda032caa715796"
+  "results_commit": "b1819c2ba3839e1f3440933efa4fdd9c5621ddee"
  },
  "spend": {
   "generated_at": "2026-11-30T12:36:35Z",
