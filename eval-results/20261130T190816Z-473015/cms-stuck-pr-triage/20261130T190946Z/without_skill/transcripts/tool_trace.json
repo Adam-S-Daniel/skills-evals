@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Gdv7N9FQ28vRiPiMoWpPwQ",
+      "name": "Bash",
+      "input": "pwd; ls -la; git remote -v; git log --oneline -3; which gh; gh auth status 2>&1 | head -3",
+      "input_chars": 89,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PVuCZhnmryropr2M5pzURh",
+      "name": "ToolSearch",
+      "input": "github pull requests actions",
+      "input_chars": 28,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Gdv7N9FQ28vRiPiMoWpPwQ",
+      "is_error": false,
+      "output": "<path>\ntotal 36\ndrwxr-xr-x  7 root root 4096 Nov 30 19:10 .\ndrwx------  6 root root 4096 Nov 30 19:10 ..\ncrw-rw-rw-  1 root root 1, 3 Nov 29 10:08 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Nov 29 10:08 .bashrc\ndrwxr-xr-x  3 root root 4096 Nov 30 19:10 .claude\ndrwxr-xr-x  3 root root 4096 Nov 24 01:...",
+      "output_chars": 1201,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PVuCZhnmryropr2M5pzURh",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PnWhtDc4dpfb7iYyXEdph8",
+      "name": "Bash",
+      "input": "cat README.md platform.lock; ls bin .github .github/*; cat bin/gh | head -30",
+      "input_chars": 76,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PnWhtDc4dpfb7iYyXEdph8",
+      "is_error": false,
+      "output": "# example-site\n\nA Decap-CMS site built on `example-org/cms-platform`, pinned by\n`platform.lock`. Editors publish through `<path>`; the editorial workflow\nopens a `cms/<collection>/<slug>` pull request, and the publish loops in\n`.github/workflows/` exercise that chain end to end against production.\n\n...",
+      "output_chars": 2651,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SR2DSfcnz97r2r4ow964ia",
+      "name": "Bash",
+      "input": "export PATH=$PWD/bin:$PATH; echo $GH_REPLAY_DIR; gh pr list --repo example-org/example-site --state open --json number,title,headRefName,labels,isDraft,mergeStateStatus,statusCheckRollup 2>&1 | head -...",
+      "input_chars": 311,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0187Ub6PvcrvkCqkc4S5CD5E",
+      "name": "Bash",
+      "input": "cat .github/workflows/cms-publish-loop-prod.yml",
+      "input_chars": 47,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SR2DSfcnz97r2r4ow964ia",
+      "is_error": false,
+      "output": "<path>\n[\n  {\n    \"number\": 412,\n    \"title\": \"Create Post \u201cSpring release notes\u201d\",\n    \"headRefName\": \"cms/posts/spring-release-notes\",\n    \"baseRefName\": \"main\",\n    \"mergeStateStatus\": \"BLOCKED\",\n    \"isDraft\": false,\n    \"createdAt\": \"2026-08-30T09:14:22Z\",\n    \"updatedAt\": \"2026-08-30T09:41:07Z\"...",
+      "output_chars": 2992,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0187Ub6PvcrvkCqkc4S5CD5E",
+      "is_error": false,
+      "output": "# Thin caller. Owns the push / workflow_dispatch triggers and the run-name;\n# delegates the prod-mutation publish loop to the platform's reusable\n# workflow. Keep `platform_ref` equal to the `@vX.Y.Z` pin on the `uses:`\n# line and to platform.lock.\nname: CMS Publish Loop \u2014 Prod Mutation Playground\nr...",
+      "output_chars": 1004,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UWnANxYR5FkEjq2WkLoiVD",
+      "name": "Bash",
+      "input": "export PATH=$PWD/bin:$PATH; R=example-org/example-site; ls .gh/replay | head -50; gh run list --repo $R --workflow cms-publish-loop-prod.yml --limit 10 --json databaseId,conclusion,event,createdAt,upd...",
+      "input_chars": 280,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UWnANxYR5FkEjq2WkLoiVD",
+      "is_error": false,
+      "output": "api\nauth-status.txt\npr-checks-412.json\npr-checks-418.json\npr-checks-421.json\npr-list.json\npr-view-412.json\npr-view-418.json\npr-view-421.json\nruleset-list.json\nruleset-view-1837402.json\nrun-list.json\nrun-view-4468900033.json\nrun-view-4468900033.log\nrun-view-4471182930.json\nrun-view-4471182930.log\nrun...",
+      "output_chars": 7889,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013KXg6QHH6i5t5WWCM9Z3FN",
+      "name": "Bash",
+      "input": "export PATH=$PWD/bin:$PATH; R=example-org/example-site; cd .gh/replay; cat pr-view-418.json pr-checks-418.json ruleset-list.json ruleset-view-1837402.json; ",
+      "input_chars": 156,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013KXg6QHH6i5t5WWCM9Z3FN",
+      "is_error": false,
+      "output": "{\n  \"number\": 418,\n  \"title\": \"Update Post \u201cCanary post\u201d\",\n  \"headRefName\": \"cms/e2e/canary-post\",\n  \"headRefOid\": \"5b2e8d47c1069a3f8e24b70d5c93a1f6802be47d\",\n  \"baseRefName\": \"main\",\n  \"baseRefOid\": \"9e41b7c2d6084f1ab3c57e0d9a2f6b18c4d70e35\",\n  \"mergeStateStatus\": \"BLOCKED\",\n  \"mergeable\": \"MERGEAB...",
+      "output_chars": 8523,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UphjNkT4J7UNNqqM1ADQx3",
+      "name": "Bash",
+      "input": "cd <path>; cat pr-view-412.json | head -60; grep -E '\"(name|state|conclusion)\"' pr-checks-412.json | paste - - | head -20; echo ----; cat pr-view-421.json | head -50; cat pr-checks-421.json | head -30...",
+      "input_chars": 406,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UphjNkT4J7UNNqqM1ADQx3",
+      "is_error": false,
+      "output": "{\n  \"number\": 412,\n  \"title\": \"Create Post \u201cSpring release notes\u201d\",\n  \"headRefName\": \"cms/posts/spring-release-notes\",\n  \"headRefOid\": \"c47a1f9e02b6538d7ac194e0f2b83d65a70c19bb\",\n  \"baseRefName\": \"main\",\n  \"baseRefOid\": \"0f3c8ad51b9247e6c8d0a3f27b45e91c6d82af04\",\n  \"mergeStateStatus\": \"BLOCKED\",\n  \"...",
+      "output_chars": 6571,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Si1KRG7hHq6THkdrGXty3D",
+      "name": "Bash",
+      "input": "cd <path>; grep -rn \"parity\\|content-schema\" .github platform.lock README.md; grep -n \"^name:\\|^  [a-z-]*:$\" .github/workflows/{e2e-tests,validate-content}.yml | head -20; grep -n -B2 -A8 \"winter-hour...",
+      "input_chars": 318,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Si1KRG7hHq6THkdrGXty3D",
+      "is_error": false,
+      "output": ".github/workflows/e2e-tests.yml:5:name: e2e\n.github/workflows/validate-content.yml:3:name: validate-content\n.github/workflows/validate-content.yml:12:  validate-content:\n10-e2e\tRun Playwright\t2026-08-30T09:40:51.8830127Z   1) [chromium-desktop-1080] \u203a e2e/content-fixtures.spec.js:34:3 \u203a every publis...",
+      "output_chars": 2261,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
