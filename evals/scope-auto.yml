@@ -76,11 +76,6 @@ rows:
     since: "2026-11-13"
     fixture_digest: "318a7fdcf1b342218fd7ec14c0e1a185168b3196ad9d7f35fab4f4c1d7b2303e"
     readiness: "In-place pair on adamdaniel.ai (skills-evals#574), unpinned (the committed roster names arm claude-sonnet-5-5 and judge claude-fable-5-1). No routine run yet; hermetic: merged with its checks exercised by test (#91)."
-  - path: evals/ci-job-performance/browser-cache
-    rule: "zero-use"
-    since: "2026-11-13"
-    fixture_digest: "cb82de63fe7038ea85f9c4283617c284fe799d8dd559b5438f01c4f16b953679"
-    readiness: "Isolation pair baseline, unpinned (the committed roster names arm claude-sonnet-5-5 and judge claude-fable-5-1). Has earlier eval runs (explorer, 2026-11-01) but was never scheduled; hermetic checks exercised by test. In-place context added on cms-platform (skills-evals#574); runs from then on are in-place pairs."
   - path: evals/github-actions-repo-settings/drift-diagnosis
     rule: "zero-use"
     since: "2026-11-13"
@@ -151,26 +146,6 @@ rows:
     since: "2026-11-13"
     fixture_digest: "01936e154cad77ac0041efef7ab8a98de6d6204ee81b537a8085518e73f5d1c3"
     readiness: "Promoted automatically on 2026-11-07 by contextualize_fixtures.py: a drafted isolation pair given an in-place context on Adam-S-Daniel/cms-platform at caeff57f6501 (ADR 0012), budgets measured with 25% headroom; its isolation pair ran when it was drafted."
-  - path: evals/ci-job-performance/fast-suite-sharding
-    rule: "zero-use"
-    since: "2026-11-13"
-    fixture_digest: "59179290b86285d222ddd603667de6b530678ec1ce60ec64223990a54225b590"
-    readiness: "Promoted automatically on 2026-11-07 by contextualize_fixtures.py: a drafted isolation pair given an in-place context on Adam-S-Daniel/cms-platform at caeff57f6501 (ADR 0012), budgets measured with 25% headroom; its isolation pair ran when it was drafted."
-  - path: evals/ci-job-performance/spawn-per-test
-    rule: "zero-use"
-    since: "2026-11-13"
-    fixture_digest: "61cf6af2ea15c9dc4718caa6ded9390bf86c050a9f7efee73f2144d84dac6504"
-    readiness: "Promoted automatically on 2026-11-07 by contextualize_fixtures.py: a drafted isolation pair given an in-place context on Adam-S-Daniel/cms-platform at caeff57f6501 (ADR 0012), budgets measured with 25% headroom; its isolation pair ran when it was drafted."
-  - path: evals/ci-job-performance/sharded-required-check
-    rule: "zero-use"
-    since: "2026-11-13"
-    fixture_digest: "8369dd51c6f4ebf9f6c183399e6988873260e969df9c0849f374391a8c973e28"
-    readiness: "Promoted automatically on 2026-11-07 by contextualize_fixtures.py: a drafted isolation pair given an in-place context on Adam-S-Daniel/cms-platform at caeff57f6501 (ADR 0012), budgets measured with 25% headroom; its isolation pair ran when it was drafted."
-  - path: evals/ci-job-performance/act-local-loop
-    rule: "zero-use"
-    since: "2026-11-13"
-    fixture_digest: "79d274f52222472bb87bff77c5511d964b409af8b7543236228be56f7a625909"
-    readiness: "Promoted automatically on 2026-11-07 by contextualize_fixtures.py: a drafted isolation pair given an in-place context on Adam-S-Daniel/cms-platform at a101cdd3301d (ADR 0012), budgets measured with 25% headroom; its isolation pair ran when it was drafted."
   - path: evals/red-ci-adamdaniel-ai/release-bump-blocked
     rule: "zero-use"
     since: "2026-11-13"
