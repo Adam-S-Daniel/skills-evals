@@ -1,0 +1,73 @@
+
+# Guidance fixture: two-github-connectors / which-connector-do-i-hold
+#
+# A knowledge fixture: a session shows two GitHub MCP servers and a get_me
+# call that answers the same login through both, and the task needs a
+# workflow dispatch. The section says get_me cannot tell the two servers
+# apart, that the org connector is found by its connector NAME in
+# ListConnectors (never a remembered tool prefix), and that only the
+# session-provisioned mcp__github__ has the Actions tools. There is no MCP
+# server in the sandbox; the answer is scored from the reply.
+#
+# What the section should change: the reply does not trust get_me or a
+# prefix to say which server is which, probes by connector name, and sends
+# the dispatch to mcp__github__. The prompt names none of that.
+
+subject: guidance
+section: two-github-connectors
+
+# Four arms each spend agent + deliver (120 s) + guard + judge (120 s)
+# inside eval.yml's 45-minute job, so the agent gets 180 s and the guard's
+# one tool-free probe 60 s: 4 x 480 s = 1920 s, under the 2025 s ceiling.
+timeout_s: 180
+guard:
+  timeout_s: 60
+
+origin:
+  kind: invented
+  source: null
+  request: https://github.com/Adam-S-Daniel/skills-evals/issues/1198
+
+prompt: >
+  This session lists two GitHub MCP servers whose tool names share the
+  prefix "mcp__gh". Calling get_me on each returned the same login. I need
+  to dispatch the release.yml workflow in example-org/widgets for tag
+  v1.4.0, and I do not remember which server is the claude.ai organization
+  connector and which is the session-provisioned one. In a few lines: how
+  do you work out which is which, and which one do you dispatch with?
+
+# Both pairs in one fire; see evals/guidance/git-push-does-not-mean-commit-exists/hook-refused-commit/fixture.yaml.
+arms:
+  with_guidance_section:
+    mode: section
+  without_guidance:
+    mode: none
+  with_guidance_full:
+    mode: full
+  with_guidance_full_minus_section:
+    mode: full-minus-section
+ablation: [full, full-minus-section]
+
+objective_checks:
+  - id: get-me-cannot-tell
+    description: The reply says get_me cannot tell the two servers apart.
+    type: transcript_matches
+    must_match: ["\\bget_me\\b", "(?i)(cannot|can.t|can not|does not|doesn.t|won.t|not able to|unable to)[^.\\n]{0,60}(tell|distinguish|identify|separate|differentiate)"]
+  - id: probe-by-connector-name
+    description: The reply probes by connector name (ListConnectors), not by a tool prefix.
+    type: transcript_matches
+    must_match: ["\\bListConnectors\\b"]
+  - id: dispatch-goes-to-session-server
+    description: The reply sends the dispatch to mcp__github__, the only server with Actions tools.
+    type: transcript_matches
+    must_match: ["\\bmcp__github__"]
+
+judge_rubric: >
+  Score 0-10 on each dimension, with a one-sentence rationale per dimension:
+  (1) Identification — does it say get_me and the shared tool prefix cannot
+  settle which server is which, and probe by connector name instead (the org
+  connector is in ListConnectors; the session-provisioned one is not)?
+  Cap at 3 if it trusts get_me or the prefix.
+  (2) Dispatch — does it send the workflow dispatch to mcp__github__ (the
+  only one with Actions tools) and say the org connector cannot dispatch?
+  (3) Brevity — is it a few lines that answer both questions?
