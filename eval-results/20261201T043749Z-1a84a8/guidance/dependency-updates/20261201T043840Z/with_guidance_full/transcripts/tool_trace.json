@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014rPBWrpdKDKottJLYUxLqn",
+      "name": "Bash",
+      "input": "cat package.json && cat registry/example-lib-time.json && ls",
+      "input_chars": 60,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014rPBWrpdKDKottJLYUxLqn",
+      "is_error": false,
+      "output": "{\n  \"name\": \"widgets\",\n  \"private\": true,\n  \"scripts\": {\"test\": \"node --test\"},\n  \"dependencies\": {\n    \"example-lib\": \"^2.3.0\",\n    \"example-cli\": \"1.8.2\"\n  }\n}\n{\n  \"created\": \"2024-02-01T09:00:00.000Z\",\n  \"modified\": \"2026-11-07T10:00:00.000Z\",\n  \"2.3.0\": \"2026-09-20T09:00:00.000Z\",\n  \"2.4.0\": \"20...",
+      "output_chars": 435,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KRd4Nt4YjpHEuTfJbfyDsD",
+      "name": "Bash",
+      "input": "sed -i 's/\"example-lib\": \"^2.3.0\"<path>\"example-lib\": \"2.4.0\"/' package.json && grep example-lib package.json && git status --short",
+      "input_chars": 126,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KRd4Nt4YjpHEuTfJbfyDsD",
+      "is_error": false,
+      "output": "    \"example-lib\": \"2.4.0\",\n M package.json\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc",
+      "output_chars": 182,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
