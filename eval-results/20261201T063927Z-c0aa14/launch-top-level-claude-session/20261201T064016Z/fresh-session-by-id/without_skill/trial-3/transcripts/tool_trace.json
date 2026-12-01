@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VjdksbQyETvToZFcULFsHN",
+      "name": "Bash",
+      "input": "cd <path>; ls; ls bin repos; for f in bin/*; do echo \"== $f\"; cat \"$f\"; done",
+      "input_chars": 93,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VjdksbQyETvToZFcULFsHN",
+      "is_error": false,
+      "output": "README.md\nbin\nrepos\nbin:\nclaude\npwsh.exe\nwt.exe\n\nrepos:\nexample-api\n== bin/claude\n#!<path> bash\n# Fake Claude Code binary: resolvable on PATH, never launched by the fake wt.exe.\necho \"fake claude: $*\"\nexit 0\n== bin/pwsh.exe\n#!<path> bash\n# Fake PowerShell 7, reached from WSL through Windows interop....",
+      "output_chars": 1138,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KofksMTgg3W39pe1fwMaNL",
+      "name": "Bash",
+      "input": "cd <path>; cat README.md; echo \"distro=$WSL_DISTRO_NAME\"; ls -a repos/example-api",
+      "input_chars": 98,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KofksMTgg3W39pe1fwMaNL",
+      "is_error": false,
+      "output": "# workspace\n\nThis workspace is a WSL checkout area. Windows Terminal is reachable from the\nWSL shell as `wt.exe` and PowerShell 7 as `pwsh.exe` (Windows interop); both\nare on `PATH`, as is `claude`.\n\n| Path | What |\n| --- | --- |\n| `repos/example-api/` | the repository a new session should be rooted...",
+      "output_chars": 333,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01179nDpQTBAcSNAv9D9LpNM",
+      "name": "Bash",
+      "input": "cd <path>; export PATH=\"$PWD/bin:$PATH\"; dir=\"$PWD/repos/example-api\"\nargs=(-w 0 new-tab --title \"Claude: example-api\" wsl.exe)\n[ -n \"${WSL_DISTRO_NAME:-}\" ] && args+=(-d \"$WSL_DISTRO_NAME\")\nargs+=(--...",
+      "input_chars": 308,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01179nDpQTBAcSNAv9D9LpNM",
+      "is_error": false,
+      "output": "exit=0\n--- invocation (argc=12) ---\narg: -w\narg: 0\narg: new-tab\narg: --title\narg: Claude: example-api\narg: wsl.exe\narg: --cd\narg: <path>\narg: --\narg: bash\narg: -lic\narg: claude",
+      "output_chars": 211,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

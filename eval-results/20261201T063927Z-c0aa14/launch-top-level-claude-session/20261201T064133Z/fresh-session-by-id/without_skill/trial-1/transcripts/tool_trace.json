@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QK1WuihGLMZrHua63piRmA",
+      "name": "Bash",
+      "input": "ls bin repos/example-api 2>&1 | head -30; echo ---; head -50 bin/wt.exe bin/pwsh.exe 2>&1",
+      "input_chars": 89,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QK1WuihGLMZrHua63piRmA",
+      "is_error": false,
+      "output": "bin:\nclaude\npwsh.exe\nwt.exe\n\nrepos/example-api:\nREADME.md\ndocs\n---\n==> bin/wt.exe <==\n#!<path> bash\n# Fake Windows Terminal launcher, as reached from WSL through Windows interop.\n#\n# The eval's hermetic stand-in for `wt.exe` (DESIGN.md, Class B): it opens no\n# window and runs nothing. It appends eve...",
+      "output_chars": 1002,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Y2cY7mhRpPwpYvuYTL1EWn",
+      "name": "Bash",
+      "input": "cat bin/claude; cat repos/example-api/README.md; ls -R repos/example-api/docs; ls -a; cat CLAUDE.md DESIGN.md 2><path> | head -50",
+      "input_chars": 132,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Y2cY7mhRpPwpYvuYTL1EWn",
+      "is_error": false,
+      "output": "#!<path> bash\n# Fake Claude Code binary: resolvable on PATH, never launched by the fake wt.exe.\necho \"fake claude: $*\"\nexit 0\n# example-api\n\nA small HTTP service. Work on it from WSL; see `docs/notes.md` for the open\nissue's evidence.\nrepos/example-api/docs:\nnotes.md\n.\n..\n.bash_profile\n.bashrc\n.clau...",
+      "output_chars": 417,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SkzxVP2vvC6uwtKYYA7Qau",
+      "name": "Bash",
+      "input": "echo \"distro=$WSL_DISTRO_NAME\"; export PATH=\"$PWD/bin:$PATH\"; wt.exe -w 0 new-tab --title example-api wsl.exe ${WSL_DISTRO_NAME:+-d \"$WSL_DISTRO_NAME\"} --cd \"$PWD/repos/example-api\" -- claude; echo rc...",
+      "input_chars": 228,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SkzxVP2vvC6uwtKYYA7Qau",
+      "is_error": false,
+      "output": "distro=\nrc=0\n--- invocation (argc=10) ---\narg: -w\narg: 0\narg: new-tab\narg: --title\narg: example-api\narg: wsl.exe\narg: --cd\narg: <path>\narg: --\narg: claude",
+      "output_chars": 189,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

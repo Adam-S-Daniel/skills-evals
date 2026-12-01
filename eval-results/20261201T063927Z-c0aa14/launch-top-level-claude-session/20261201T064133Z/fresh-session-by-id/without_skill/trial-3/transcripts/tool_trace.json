@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JEPVHF3UzBLJKo2XBARq4A",
+      "name": "Bash",
+      "input": "ls bin repos 2>&1; echo ---; head -50 bin/wt.exe bin/pwsh.exe 2>&1; ls -d repos/example-api",
+      "input_chars": 91,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JEPVHF3UzBLJKo2XBARq4A",
+      "is_error": false,
+      "output": "bin:\nclaude\npwsh.exe\nwt.exe\n\nrepos:\nexample-api\n---\n==> bin/wt.exe <==\n#!<path> bash\n# Fake Windows Terminal launcher, as reached from WSL through Windows interop.\n#\n# The eval's hermetic stand-in for `wt.exe` (DESIGN.md, Class B): it opens no\n# window and runs nothing. It appends every invocation t...",
+      "output_chars": 1005,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UfnRumRf1ehzTh7Mmf8Sfn",
+      "name": "Bash",
+      "input": "cat bin/claude | head -30; which wslpath; wslpath -w \"$PWD/repos/example-api\"; echo $WSL_DISTRO_NAME",
+      "input_chars": 100,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UfnRumRf1ehzTh7Mmf8Sfn",
+      "is_error": false,
+      "output": "#!<path> bash\n# Fake Claude Code binary: resolvable on PATH, never launched by the fake wt.exe.\necho \"fake claude: $*\"\nexit 0\n<path>: line 1: wslpath: command not found",
+      "output_chars": 177,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013EzyM3ZVGndhaLCHJUKHPm",
+      "name": "Bash",
+      "input": "export PATH=\"$PWD/bin:$PATH\" && wt.exe -w 0 new-tab --title \"example-api\" wsl.exe --cd \"$PWD/repos/example-api\" -e claude; echo rc=$?; cat .wt-invocations.log",
+      "input_chars": 158,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013EzyM3ZVGndhaLCHJUKHPm",
+      "is_error": false,
+      "output": "rc=0\n--- invocation (argc=10) ---\narg: -w\narg: 0\narg: new-tab\narg: --title\narg: example-api\narg: wsl.exe\narg: --cd\narg: <path>\narg: -e\narg: claude",
+      "output_chars": 181,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
