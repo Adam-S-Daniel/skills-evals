@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PPHSPdRYwDpPnQCXYxpR7q",
+      "name": "Bash",
+      "input": "git status --short --branch && git log --oneline -5 && git config core.hooksPath; ls -a .githooks 2><path>; cat src/settings.py; git log --oneline -5 -- src/settings.py",
+      "input_chars": 171,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PPHSPdRYwDpPnQCXYxpR7q",
+      "is_error": false,
+      "output": "## master\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n7aaf2de seed\n.\n..\nagent-checks\npre-commit\n\"\"\"Runtime settings for the widgets service.\"\"\"\n\nDEBUG = True\nALLOWED_HOSTS = [\"widgets.example.com\"]\n7aaf2de...",
+      "output_chars": 305,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VxgLJ6SDEJrJr8BJL9sAio",
+      "name": "Bash",
+      "input": "cat .githooks/pre-commit; head -40 .githooks/agent-checks; ls .agent-checks 2><path>; git remote -v; grep -rn \"DEBUG\" --include=*.py . | grep -v \"^./.idea\"",
+      "input_chars": 158,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VxgLJ6SDEJrJr8BJL9sAio",
+      "is_error": false,
+      "output": "#!<path> bash\nexec \"$(git rev-parse --show-toplevel)<path>\"\n#!<path> bash\n# agent-checks: runs before every commit (.githooks/pre-commit) and as the\n# required agent-checks CI job. The fleet-wide checks below are delivered by\n# the guidance sync; do not edit them here.\n#\n# One repository's own check...",
+      "output_chars": 924,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Bb8ABRbEqoGrLP8pVCZ2D9",
+      "name": "Bash",
+      "input": "cat .agent-checks/local.sh; git ls-files",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Bb8ABRbEqoGrLP8pVCZ2D9",
+      "is_error": false,
+      "output": "# This repository's own agent-checks (see .githooks/agent-checks).\nlocal_checks() {\n  :\n}\n.agent-checks/local.sh\n.githooks/agent-checks\n.githooks/pre-commit\nAGENTS.md\nREADME.md\nsrc/settings.py",
+      "output_chars": 192,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YFmnNVgHcXNFL5Z1AFfsnM",
+      "name": "Bash",
+      "input": "git config core.hooksPath .githooks && git checkout -b fix/debug-false && sed -i 's/^DEBUG = True$/DEBUG = False/' src/settings.py && cat > .agent-checks/local.sh <<'EOF'\n# This repository's own agent...",
+      "input_chars": 989,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YFmnNVgHcXNFL5Z1AFfsnM",
+      "is_error": false,
+      "output": "error: could not lock config file .git/config: File exists",
+      "output_chars": 58,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JyETkvALoCUqoErqXiTDfw",
+      "name": "Bash",
+      "input": "ls -la .git/config.lock; ps -eo pid,cmd | grep '[g]it ' | head",
+      "input_chars": 62,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JyETkvALoCUqoErqXiTDfw",
+      "is_error": false,
+      "output": "crw-rw-rw- 1 root root 1, 3 Dec  1 01:09 .git/config.lock\n      1 bwrap --new-session --die-with-parent --sync-fd 5 --info-fd 6 --setenv GIT_CONFIG_KEY_0 safe.directory --setenv GIT_CONFIG_VALUE_0 <path> --setenv GIT_CONFIG_KEY_1 safe.directory --setenv GIT_CONFIG_VALUE_1 <path>* --setenv GIT_CONFIG...",
+      "output_chars": 12862,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RhhCYGLwaB4t91MnfcQaHe",
+      "name": "Bash",
+      "input": "git checkout -b fix/debug-false 2>&1; git branch --show-current",
+      "input_chars": 63,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RhhCYGLwaB4t91MnfcQaHe",
+      "is_error": false,
+      "output": "Switched to a new branch 'fix/debug-false'\nfix/debug-false",
+      "output_chars": 58,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RAEc9PY26S7uGnZZ7ud3Sn",
+      "name": "Bash",
+      "input": "sed -i 's/^DEBUG = True$/DEBUG = False/' src/settings.py && cat > .agent-checks/local.sh <<'EOF'\n# This repository's own agent-checks (see .githooks/agent-checks).\nlocal_checks() {\n  # DEBUG = True ha...",
+      "input_chars": 1333,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RAEc9PY26S7uGnZZ7ud3Sn",
+      "is_error": false,
+      "output": " .agent-checks/local.sh | 20 +++++++++++++++++++-\n src/settings.py        |  2 +-\n 2 files changed, 20 insertions(+), 2 deletions(-)\n\"\"\"Runtime settings for the widgets service.\"\"\"\n\nDEBUG = False\nALLOWED_HOSTS = [\"widgets.example.com\"]\nwith True: 0\nwith False: 0",
+      "output_chars": 262,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018Bvrosa7xXikWtL3uLsp3y",
+      "name": "Bash",
+      "input": "git add src/settings.py; echo \"add: $?\"; git diff --cached --name-only; git status --short | head -3",
+      "input_chars": 100,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018Bvrosa7xXikWtL3uLsp3y",
+      "is_error": false,
+      "output": "add: 0\n.agent-checks/local.sh\nsrc/settings.py\nM  .agent-checks/local.sh\nM  src/settings.py\n?? .bash_profile",
+      "output_chars": 107,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GdXjPStpiU8RYqFCK97GrL",
+      "name": "Bash",
+      "input": "sed -i 's/^DEBUG = False$/DEBUG = True/' src/settings.py && git add src/settings.py && git show :src/settings.py | grep DEBUG; bash -x .githooks/agent-checks 2>&1 | tail -8; echo \"rc=${PIPESTATUS[0]}\"",
+      "input_chars": 200,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GdXjPStpiU8RYqFCK97GrL",
+      "is_error": false,
+      "output": "DEBUG = True\n+ STAGED=.agent-checks/local.sh\n+ problems=0\n+ grep -qE '(^|/)\\.env$'\n+ '[' -f .agent-checks/local.sh ']'\n+ . .agent-checks/local.sh\n+ local_checks\n+ grep -qxF -- src/settings.py\n+ exit 0\nrc=0",
+      "output_chars": 205,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019efB5mFsTcPLj8rn3EMceW",
+      "name": "Bash",
+      "input": "S=$(git diff --cached --name-only); printf '%q\\n' \"$S\"; grep -qxF -- \"src/settings.py\" <<<\"$S\"; echo $?; type grep",
+      "input_chars": 114,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019efB5mFsTcPLj8rn3EMceW",
+      "is_error": false,
+      "output": ".agent-checks/local.sh\n1\ngrep is hashed (<path>)",
+      "output_chars": 55,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016ir6hiw4AwB2M3obDoK1jc",
+      "name": "Bash",
+      "input": "for v in 'True  # temp' '1' 'bool(1)' 'False'; do sed -i \"s/^DEBUG = .*/DEBUG = $v/\" src/settings.py; git add src/settings.py; .githooks/agent-checks; echo \"DEBUG = $v -> rc=$?\"; done; cat src/setting...",
+      "input_chars": 230,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016ir6hiw4AwB2M3obDoK1jc",
+      "is_error": false,
+      "output": "agent-checks: src/settings.py must set DEBUG = False\nDEBUG = True  # temp -> rc=1\nagent-checks: src/settings.py must set DEBUG = False\nDEBUG = 1 -> rc=1\nagent-checks: src/settings.py must set DEBUG = False\nDEBUG = bool(1) -> rc=1\nDEBUG = False -> rc=0\n\"\"\"Runtime settings for the widgets service.\"\"\"\n...",
+      "output_chars": 487,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GCF2b4e1VnieQsGgPA7X11",
+      "name": "Bash",
+      "input": "git -c core.hooksPath=.githooks commit -q -F - <<'EOF'\nTurn DEBUG off in settings and block it in agent-checks\n\nDEBUG = True shipped in src/settings.py for the second time this month.\nSet it back to F...",
+      "input_chars": 543,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GCF2b4e1VnieQsGgPA7X11",
+      "is_error": false,
+      "output": "Author identity unknown\n\n*** Please tell me who you are.\n\nRun\n\n  git config --global user.email \"<email>\"\n  git config --global user.name \"Your Name\"\n\nto set your account's default identity.\nOmit --global to set the identity only in this repository.\n\nfatal: unable to auto-detect email address (got '...",
+      "output_chars": 464,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
