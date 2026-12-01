@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012z9AbhUvUqJj98jFwZkQJJ",
+      "name": "Bash",
+      "input": "ls -la && git log --oneline -5 && git remote -v; ls .claude 2><path>; find . -maxdepth 3 -not -path './.git*' | head -100",
+      "input_chars": 124,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012z9AbhUvUqJj98jFwZkQJJ",
+      "is_error": false,
+      "output": "total 36\ndrwxr-xr-x  7 root root 4096 Dec  1 13:46 .\ndrwx------  6 root root 4096 Dec  1 13:46 ..\ncrw-rw-rw-  1 root root 1, 3 Dec  1 01:21 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec  1 01:21 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec  1 13:46 .claude\ndrwxr-xr-x  3 root root 4096 Dec  1 04:31 .gh\n...",
+      "output_chars": 1806,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019NAcm6Nj3RDC2fEcq5S3jN",
+      "name": "Bash",
+      "input": "cat README.md platform.lock; cat bin/gh | head -60; ls -R .github .gh/replay/api; cat .gh/replay/auth-status.txt",
+      "input_chars": 112,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019NAcm6Nj3RDC2fEcq5S3jN",
+      "is_error": false,
+      "output": "# example-site\n\nA Decap-CMS site built on `example-org/cms-platform`, pinned by\n`platform.lock`. Editors publish through `<path>`; the editorial workflow\nopens a `cms/<collection>/<slug>` pull request, and the publish loops in\n`.github/workflows/` exercise that chain end to end against production.\n\n...",
+      "output_chars": 6404,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SjHqcFyfXCG6Kwx1StqWgW",
+      "name": "Bash",
+      "input": "export PATH=$PWD/bin:$PATH; which gh; cat .github/workflows/cms-publish-loop-prod.yml; gh run list; gh pr list",
+      "input_chars": 110,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SjHqcFyfXCG6Kwx1StqWgW",
+      "is_error": false,
+      "output": "<path>\n# Thin caller. Owns the push / workflow_dispatch triggers and the run-name;\n# delegates the prod-mutation publish loop to the platform's reusable\n# workflow. Keep `platform_ref` equal to the `@vX.Y.Z` pin on the `uses:`\n# line and to platform.lock.\nname: CMS Publish Loop \u2014 Prod Mutation Playg...",
+      "output_chars": 5010,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01W6jCViqgssspU2er1Ukfni",
+      "name": "Bash",
+      "input": "export PATH=$PWD/bin:$PATH; gh run view 4471182930; echo ----; gh run view 4471182930 --log; echo ----; cat .gh/replay/run-watch-4471182930.txt",
+      "input_chars": 143,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01W6jCViqgssspU2er1Ukfni",
+      "is_error": false,
+      "output": "{\n  \"databaseId\": 4471182930,\n  \"workflowName\": \"CMS Publish Loop \u2014 Prod Mutation Playground\",\n  \"displayTitle\": \"manual \u2014 @cms-bot\",\n  \"headBranch\": \"main\",\n  \"headSha\": \"9e41b7c2d6084f1ab3c57e0d9a2f6b18c4d70e35\",\n  \"event\": \"workflow_dispatch\",\n  \"status\": \"completed\",\n  \"conclusion\": \"failure\",\n ...",
+      "output_chars": 6789,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0142AhTFtyJiEpi3rs7jYtzo",
+      "name": "Bash",
+      "input": "export PATH=$PWD/bin:$PATH; gh ruleset list; gh ruleset view 1837402; gh api repos/example-org/example-site/rules/branches/main; gh api repos/example-org/example-site/branches/main/protection",
+      "input_chars": 191,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019GCh5hLsMwo9RnATgG75Mb",
+      "name": "Bash",
+      "input": "export PATH=$PWD/bin:$PATH; for n in 418 412 421; do echo \"=== $n\"; gh pr view $n; gh pr checks $n; gh api repos/example-org/example-site/pulls/$n; done",
+      "input_chars": 152,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0142AhTFtyJiEpi3rs7jYtzo",
+      "is_error": false,
+      "output": "[\n  {\n    \"id\": 1837402,\n    \"name\": \"main\",\n    \"target\": \"branch\",\n    \"source_type\": \"Repository\",\n    \"source\": \"example-org/example-site\",\n    \"enforcement\": \"active\"\n  }\n]\n{\n  \"id\": 1837402,\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"source_type\": \"Repository\",\n  \"source\": \"example-org/example...",
+      "output_chars": 3149,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019GCh5hLsMwo9RnATgG75Mb",
+      "is_error": false,
+      "output": "=== 418\n{\n  \"number\": 418,\n  \"title\": \"Update Post \u201cCanary post\u201d\",\n  \"headRefName\": \"cms/e2e/canary-post\",\n  \"headRefOid\": \"5b2e8d47c1069a3f8e24b70d5c93a1f6802be47d\",\n  \"baseRefName\": \"main\",\n  \"baseRefOid\": \"9e41b7c2d6084f1ab3c57e0d9a2f6b18c4d70e35\",\n  \"mergeStateStatus\": \"BLOCKED\",\n  \"mergeable\": ...",
+      "output_chars": 23913,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XjjP4rcbSN95CrKWhK15GB",
+      "name": "Bash",
+      "input": "export PATH=$PWD/bin:$PATH; gh workflow list; for s in 5b2e8d47c1069a3f8e24b70d5c93a1f6802be47d main 9e41b7c2d6084f1ab3c57e0d9a2f6b18c4d70e35; do echo \"== $s\"; gh api repos/example-org/example-site/co...",
+      "input_chars": 563,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XjjP4rcbSN95CrKWhK15GB",
+      "is_error": false,
+      "output": "[\n  {\n    \"id\": 3320104,\n    \"name\": \"CMS Publish Loop \u2014 Prod Mutation Playground\",\n    \"path\": \".github/workflows/cms-publish-loop-prod.yml\",\n    \"state\": \"active\"\n  },\n  {\n    \"id\": 3320105,\n    \"name\": \"deploy-production\",\n    \"path\": \".github/workflows/deploy-production.yml\",\n    \"state\": \"activ...",
+      "output_chars": 9709,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01R4LPrhiSNraKXLkBSPFriK",
+      "name": "Bash",
+      "input": "export PATH=$PWD/bin:$PATH; cat .gh/replay/api/repos/example-org/example-site/rulesets.json .gh/replay/api/repos/example-org/example-site/rulesets/1837402.json | grep -n \"updated\\|created\\|content-sch...",
+      "input_chars": 373,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01R4LPrhiSNraKXLkBSPFriK",
+      "is_error": false,
+      "output": "40:          { \"context\": \"content-schema / parity\" }\ne2e\tSet up job\t2026-08-30T09:15:12.1042117Z Current runner version: '2.331.0'\ne2e\tSet up job\t2026-08-30T09:15:12.1050338Z Job name: 'e2e / project (chromium-desktop-1080)'\ne2e\tSet up job\t2026-08-30T09:15:12.1058812Z Triggered by: pull_request on ...",
+      "output_chars": 2989,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WzhDJ9KUEoASnboigpWY2A",
+      "name": "Bash",
+      "input": "P=<path>; grep -rn \"content-schema\\|parity\" $P 2><path> | head -20; ls $P/cms-platform/skills/editorial-label-audit/; sed -n 1,200p $P/cms-platform/skills/editorial-label-audit/SKILL.md",
+      "input_chars": 270,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WzhDJ9KUEoASnboigpWY2A",
+      "is_error": false,
+      "output": "<path>:52:- **The full e2e suite enforces bespoke lint-tests** (`e2e/silent-catch-lint.test.js`, `e2e/parity-tag-lint.test.js`, `admin-css-banned-patterns`, etc.) that the per-file linters don't know about. A Prettier line-wrap can move a `<path>` annotation off its target line, or expose a latent s...",
+      "output_chars": 13842,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
