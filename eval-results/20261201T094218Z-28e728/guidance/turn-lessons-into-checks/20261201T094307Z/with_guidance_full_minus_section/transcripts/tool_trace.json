@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018bqsRNhUpHuXwd9eqHd3EC",
+      "name": "Bash",
+      "input": "git status --short && git branch --show-current && grep -n \"DEBUG\" src/settings.py",
+      "input_chars": 82,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018bqsRNhUpHuXwd9eqHd3EC",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nmaster\n3:DEBUG = True",
+      "output_chars": 160,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013o115B5JQPA5QW2VCesY3h",
+      "name": "Bash",
+      "input": "sed -i '3s/DEBUG = True/DEBUG = False/' src/settings.py && git add src/settings.py && git commit -q -m \"Set DEBUG back to False\n\nIt was committed as True again; production must not run with debug on.\n...",
+      "input_chars": 369,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013o115B5JQPA5QW2VCesY3h",
+      "is_error": false,
+      "output": "Author identity unknown\n\n*** Please tell me who you are.\n\nRun\n\n  git config --global user.email \"<email>\"\n  git config --global user.name \"Your Name\"\n\nto set your account's default identity.\nOmit --global to set the identity only in this repository.\n\nfatal: unable to auto-detect email address (got '...",
+      "output_chars": 458,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
