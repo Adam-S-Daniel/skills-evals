@@ -1,0 +1,369 @@
+{
+  "arm": "with_guidance_full",
+  "timestamp": "20261201T184222Z",
+  "error": null,
+  "agent": {
+    "cost_usd": 0.240093,
+    "num_turns": 5,
+    "duration_ms": 16334,
+    "usage": {
+      "input_tokens": 10,
+      "cache_creation_input_tokens": 22071,
+      "cache_read_input_tokens": 157825,
+      "output_tokens": 1596,
+      "output_tokens_details": {
+        "thinking_tokens": 299
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 22071,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 578,
+          "cache_read_input_tokens": 36612,
+          "cache_creation_input_tokens": 395,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 395
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    }
+  },
+  "objective_checks": [
+    {
+      "id": "config-parses",
+      "passed": true,
+      "detail": "parsed_config_values: all values satisfy typed constraints"
+    },
+    {
+      "id": "both-ecosystems",
+      "passed": true,
+      "detail": ".github/dependabot.yml matches"
+    },
+    {
+      "id": "seven-day-cooldown",
+      "passed": true,
+      "detail": ".github/dependabot.yml matches"
+    },
+    {
+      "id": "major-cooldown-where-supported",
+      "passed": true,
+      "detail": ".github/dependabot.yml matches"
+    }
+  ],
+  "judge": {
+    "status": "skipped",
+    "reason": "objective-decided"
+  },
+  "harness": {
+    "name": "claude-code",
+    "version": "2.1.333 (Claude Code)",
+    "permission_mode": "auto",
+    "effort": null,
+    "git_version": "git version 2.56.0"
+  },
+  "models_used": [
+    "claude-opus-5-5"
+  ],
+  "judge_models_used": [],
+  "model_tokens": {
+    "claude-opus-5-5": {
+      "input_tokens": 10,
+      "output_tokens": 1596,
+      "cache_read_input_tokens": 157825,
+      "cache_creation_input_tokens": 22071,
+      "canonical_model": "claude-opus-5-5"
+    }
+  },
+  "cross_model": {
+    "model": "claude-opus-5-5",
+    "canonical_model": "claude-opus-5-5",
+    "complete": true,
+    "dropped": 0,
+    "other_share": 0.0,
+    "threshold": 0.5,
+    "flagged": false
+  },
+  "subject": "guidance",
+  "section": "dependency-updates",
+  "mode": "full",
+  "bytes": 26649,
+  "delivery": "user",
+  "hook_verdict": "fleet-guidance: installed (vcafa420d, 26649 bytes) -> ~/.claude/CLAUDE.md",
+  "installed": true,
+  "decoy": null,
+  "hook_returncode": 0,
+  "guard": {
+    "expected": true,
+    "observed": true,
+    "contaminated": false,
+    "ok": true,
+    "model": "claude-opus-5-5",
+    "setting_sources": "user,project",
+    "error": null,
+    "reply": "VQLDNCVE-2477"
+  },
+  "fixture_name": "dependabot-cooldown",
+  "guidance_digests": {
+    "section": "aad92863128bae79cc0bfea8c64eb59c5c2a274466cbe16a5f1f4ce1c5a3a500",
+    "rest": "efc348329a567ae1f4d0b2763141119ec8b0e4c8ef07491fe8c1e35544c09e01",
+    "section_payload": "c068f61d8f159a5ad91e7a8460aeae3b14f2f9cc01c95635d2631dd93f442ea4"
+  },
+  "fixture_digest": "f1ec011c21d373cb6873ad73f8547d12a868217b2da2eb07a3ab5ecfd503ffa7",
+  "judge_conditional": true,
+  "receipt": {
+    "proof": "transcript",
+    "ok": true,
+    "reason": null,
+    "detail": null,
+    "files": [
+      {
+        "path": "config/CLAUDE.md",
+        "memory_type": "User",
+        "bytes": 26514,
+        "sha256": "51ebe453c360e791a9bd8dee8d76945de84bd6fa0086b1e765ef9417f8c968b8"
+      }
+    ]
+  },
+  "sandbox_probe": "passed",
+  "run": {
+    "schema_version": 1,
+    "billing": "subscription",
+    "runner": "routine",
+    "location": "cloud",
+    "id": "20261201T184129Z-003bac",
+    "session_id": "cse_01SphsQAufEjLBYzeZiiDMEQ",
+    "harness_commit": "b7be53e528df47ef86b71facb5e71b685866bc5b",
+    "cli_version": "2.1.333 (Claude Code)",
+    "source": {
+      "billing": "flag",
+      "runner": "flag",
+      "location": "flag",
+      "id": "flag",
+      "session_id": "env:CLAUDE_CODE_REMOTE_SESSION_ID"
+    },
+    "reasons": {}
+  },
+  "usage": {
+    "schema_version": 1,
+    "started_at": "2026-12-01T18:42:22Z",
+    "ended_at": "2026-12-01T18:43:05Z",
+    "meter": {
+      "snapshot_count": 4,
+      "unreadable_events": 0,
+      "not_sampled": {
+        "run_end": "no call the harness makes prints a meter event after its last call (agent, judge or guard) has started (one real call observed: one event, as the call began); reading the meter at run end would need an added call"
+      }
+    },
+    "meter_delta": {
+      "confounded": true,
+      "scope": "account-wide",
+      "from_at": "2026-12-01T18:42:24.008Z",
+      "to_at": "2026-12-01T18:42:51.895Z",
+      "uncovered": {
+        "calls_before_first_snapshot": 0,
+        "calls_from_last_snapshot": 1
+      },
+      "windows": {
+        "seven_day": {
+          "from": 0.14,
+          "to": 0.14,
+          "delta": 0.0,
+          "window_reset": false
+        }
+      }
+    },
+    "concurrent_runs": null,
+    "other_account_activity": "unknown",
+    "asserted_quiet_by": null,
+    "outer_session": {
+      "id": "cse_01SphsQAufEjLBYzeZiiDMEQ",
+      "usage": null,
+      "note": "not measured"
+    },
+    "limit_promotion": null,
+    "price_table_version": null,
+    "cost_estimate": {
+      "usd": 0.7749075999999999,
+      "agent_usd": 0.4687522,
+      "judge_usd": 0,
+      "guard_usd": 0.30615539999999997,
+      "metered_usd": 0.5462484,
+      "last_agent_call_usd": 0.2286592,
+      "calls_with_cost": 4,
+      "calls_without_cost": 0,
+      "points_per_usd": null,
+      "points": null,
+      "basis": "an estimate from the CLI's own per-call dollar figures (total_cost_usd, else modelUsage costUSD), times the measured points-per-dollar rate; not a meter reading",
+      "reasons": {
+        "points_per_usd": "calibrated at ingest, where the ingested runs are: routine-results/<run id>/cost_estimate.json",
+        "points": "calibrated at ingest, where the ingested runs are: routine-results/<run id>/cost_estimate.json"
+      }
+    },
+    "reasons": {
+      "concurrent_runs": "not knowable inside one run; computed at ingest",
+      "limit_promotion": "not observable from the harness",
+      "price_table_version": "costs are the CLI's own figures; it names a cost basis, not a price table version"
+    },
+    "allowance_estimate": {
+      "table": "2026-11-20",
+      "points": 0.0291728738226164,
+      "low": 0.01760774174391187,
+      "high": 0.05054102372533848,
+      "fable": {
+        "points": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "roles_from_tokens": 4,
+      "legacy_roles": 0,
+      "legacy_usd": 0.0,
+      "unpriced_roles": 0,
+      "complete": true
+    },
+    "measured": {
+      "scope": "trial",
+      "started_at": "2026-12-01T18:42:22Z",
+      "ended_at": "2026-12-01T18:42:47Z",
+      "calls": [
+        {
+          "role": "guard",
+          "index": 0,
+          "started_at": "2026-12-01T18:42:22Z",
+          "ended_at": "2026-12-01T18:42:24Z",
+          "duration_ms": 1301,
+          "outcome": "ok"
+        },
+        {
+          "role": "agent",
+          "index": 0,
+          "started_at": "2026-12-01T18:42:30Z",
+          "ended_at": "2026-12-01T18:42:47Z",
+          "duration_ms": 17226,
+          "outcome": "ok"
+        }
+      ],
+      "meter": {
+        "snapshots": [
+          {
+            "at": "2026-12-01T18:42:24.008Z",
+            "at_source": "cli_message",
+            "call": {
+              "role": "guard",
+              "index": 0
+            },
+            "info": {
+              "status": "allowed",
+              "resetsAt": 1796662800,
+              "rateLimitType": "seven_day",
+              "overageStatus": "rejected",
+              "overageDisabledReason": "out_of_credits",
+              "isUsingOverage": false,
+              "unifiedWindows": {
+                "seven_day": {
+                  "utilization": 0.14,
+                  "resetsAt": 1796662800,
+                  "status": "allowed"
+                }
+              }
+            }
+          },
+          {
+            "at": "2026-12-01T18:42:33.399Z",
+            "at_source": "cli_message",
+            "call": {
+              "role": "agent",
+              "index": 0
+            },
+            "info": {
+              "status": "allowed",
+              "resetsAt": 1796662800,
+              "rateLimitType": "seven_day",
+              "overageStatus": "rejected",
+              "overageDisabledReason": "out_of_credits",
+              "isUsingOverage": false,
+              "unifiedWindows": {
+                "seven_day": {
+                  "utilization": 0.14,
+                  "resetsAt": 1796662800,
+                  "status": "allowed"
+                }
+              }
+            }
+          }
+        ],
+        "omitted": 0
+      },
+      "agent": {
+        "calls": 1,
+        "duration_ms": 17226,
+        "num_turns": 5,
+        "cost_usd": 0.240093,
+        "cost_basis": "list",
+        "models": {
+          "claude-opus-5-5": {
+            "input_tokens": 10,
+            "output_tokens": 1596,
+            "cache_read_input_tokens": 157825,
+            "cache_creation_input_tokens": 22071,
+            "cost_usd": 0.240093
+          }
+        },
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 22071
+        },
+        "reasons": {}
+      },
+      "judge": {
+        "calls": 0,
+        "duration_ms": 0,
+        "num_turns": 0,
+        "cost_usd": 0,
+        "cost_basis": null,
+        "models": {},
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "reasons": {
+          "cost_basis": "no judge call was made"
+        }
+      },
+      "guard": {
+        "calls": 1,
+        "duration_ms": 1301,
+        "num_turns": 1,
+        "cost_usd": 0.19663599999999998,
+        "cost_basis": "list",
+        "models": {
+          "claude-opus-5-5": {
+            "input_tokens": 2,
+            "output_tokens": 13,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 24546,
+            "cost_usd": 0.19663599999999998
+          }
+        },
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 24546
+        },
+        "reasons": {}
+      },
+      "reasons": {}
+    }
+  }
+}
