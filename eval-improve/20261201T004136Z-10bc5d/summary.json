@@ -1,0 +1,333 @@
+{
+  "schema": 1,
+  "skill": "launch-top-level-claude-session",
+  "timestamp": "20261201T004243Z",
+  "local_exhibit": "skills-evals ADR 0002 decision 4: operator login, not badge input",
+  "registry": {
+    "name": "adam-agentskills",
+    "url": "https://github.com/Adam-S-Daniel/adam-agentskills",
+    "sha": "56549f2e094e962788f20f2dd337d9c89aa4f101",
+    "skill_md": "plugins/adam-coding-local/skills/launch-top-level-claude-session/SKILL.md"
+  },
+  "split": {
+    "rotation": 0,
+    "train": [
+      "long-handoff-prompt-file",
+      "wsl-launch-login-path"
+    ],
+    "validation": "remote-control-bare-last",
+    "holdout": "fresh-session-by-id"
+  },
+  "trials": 3,
+  "no_judge": false,
+  "min_gain": 0.1,
+  "models": {
+    "arm": "claude-sonnet-5-5",
+    "proposal": "claude-fable-5-2"
+  },
+  "baseline": {
+    "long-handoff-prompt-file": {
+      "error": null,
+      "passed": 21,
+      "total": 21,
+      "judge_mean": 9.0,
+      "n": 3,
+      "tokens": 153501.66666666666,
+      "tokens_basis": "model_usage_total",
+      "main_loop_tokens": 153501.6666666667,
+      "model_tokens": {
+        "claude-sonnet-5-5": {
+          "input_tokens": 12.666666666666666,
+          "output_tokens": 1439.6666666666667,
+          "cache_read_input_tokens": 133950.33333333334,
+          "cache_creation_input_tokens": 18099.0
+        }
+      },
+      "cross_model": {
+        "model": "claude-sonnet-5-5",
+        "threshold": 0.5,
+        "n": 3,
+        "n_unknown": 0,
+        "flagged_trials": 0,
+        "other_share": 0.0,
+        "flagged": false
+      }
+    },
+    "wsl-launch-login-path": {
+      "error": null,
+      "passed": 12,
+      "total": 24,
+      "judge_mean": 7.066666666666667,
+      "n": 3,
+      "tokens": 131968.0,
+      "tokens_basis": "model_usage_total",
+      "main_loop_tokens": 131968.0,
+      "model_tokens": {
+        "claude-sonnet-5-5": {
+          "input_tokens": 11.333333333333334,
+          "output_tokens": 1052.6666666666667,
+          "cache_read_input_tokens": 113582.0,
+          "cache_creation_input_tokens": 17322.0
+        }
+      },
+      "cross_model": {
+        "model": "claude-sonnet-5-5",
+        "threshold": 0.5,
+        "n": 3,
+        "n_unknown": 0,
+        "flagged_trials": 0,
+        "other_share": 0.0,
+        "flagged": false
+      }
+    },
+    "remote-control-bare-last": {
+      "error": null,
+      "passed": 8,
+      "total": 18,
+      "judge_mean": 6.666666666666667,
+      "n": 3,
+      "tokens": 131988.0,
+      "tokens_basis": "model_usage_total",
+      "main_loop_tokens": 131988.0,
+      "model_tokens": {
+        "claude-sonnet-5-5": {
+          "input_tokens": 11.333333333333334,
+          "output_tokens": 1163.3333333333333,
+          "cache_read_input_tokens": 113361.66666666667,
+          "cache_creation_input_tokens": 17451.666666666668
+        }
+      },
+      "cross_model": {
+        "model": "claude-sonnet-5-5",
+        "threshold": 0.5,
+        "n": 3,
+        "n_unknown": 0,
+        "flagged_trials": 0,
+        "other_share": 0.0,
+        "flagged": false
+      }
+    },
+    "fresh-session-by-id": {
+      "error": null,
+      "passed": 11,
+      "total": 21,
+      "judge_mean": 7.533333333333332,
+      "n": 3,
+      "tokens": 141643.0,
+      "tokens_basis": "model_usage_total",
+      "main_loop_tokens": 141643.0,
+      "model_tokens": {
+        "claude-sonnet-5-5": {
+          "input_tokens": 12.0,
+          "output_tokens": 878.6666666666666,
+          "cache_read_input_tokens": 123441.0,
+          "cache_creation_input_tokens": 17311.333333333332
+        }
+      },
+      "cross_model": {
+        "model": "claude-sonnet-5-5",
+        "threshold": 0.5,
+        "n": 3,
+        "n_unknown": 0,
+        "flagged_trials": 0,
+        "other_share": 0.0,
+        "flagged": false
+      }
+    }
+  },
+  "candidate": {
+    "long-handoff-prompt-file": {
+      "error": null,
+      "passed": 21,
+      "total": 21,
+      "judge_mean": 9.266666666666666,
+      "n": 3,
+      "tokens": 192074.0,
+      "tokens_basis": "model_usage_total",
+      "main_loop_tokens": 192074.0,
+      "model_tokens": {
+        "claude-sonnet-5-5": {
+          "input_tokens": 14.666666666666666,
+          "output_tokens": 1726.3333333333333,
+          "cache_read_input_tokens": 169989.66666666666,
+          "cache_creation_input_tokens": 20343.333333333332
+        }
+      },
+      "cross_model": {
+        "model": "claude-sonnet-5-5",
+        "threshold": 0.5,
+        "n": 3,
+        "n_unknown": 0,
+        "flagged_trials": 0,
+        "other_share": 0.0,
+        "flagged": false
+      }
+    },
+    "wsl-launch-login-path": {
+      "error": null,
+      "passed": 23,
+      "total": 24,
+      "judge_mean": 7.666666666666667,
+      "n": 3,
+      "tokens": 178998.66666666666,
+      "tokens_basis": "model_usage_total",
+      "main_loop_tokens": 178998.66666666666,
+      "model_tokens": {
+        "claude-sonnet-5-5": {
+          "input_tokens": 14.0,
+          "output_tokens": 1686.3333333333333,
+          "cache_read_input_tokens": 157687.0,
+          "cache_creation_input_tokens": 19611.333333333332
+        }
+      },
+      "cross_model": {
+        "model": "claude-sonnet-5-5",
+        "threshold": 0.5,
+        "n": 3,
+        "n_unknown": 0,
+        "flagged_trials": 0,
+        "other_share": 0.0,
+        "flagged": false
+      }
+    },
+    "remote-control-bare-last": {
+      "error": null,
+      "passed": 18,
+      "total": 18,
+      "judge_mean": 9.2,
+      "n": 3,
+      "tokens": 178941.0,
+      "tokens_basis": "model_usage_total",
+      "main_loop_tokens": 178941.0,
+      "model_tokens": {
+        "claude-sonnet-5-5": {
+          "input_tokens": 14.0,
+          "output_tokens": 1507.0,
+          "cache_read_input_tokens": 157822.33333333334,
+          "cache_creation_input_tokens": 19597.666666666668
+        }
+      },
+      "cross_model": {
+        "model": "claude-sonnet-5-5",
+        "threshold": 0.5,
+        "n": 3,
+        "n_unknown": 0,
+        "flagged_trials": 0,
+        "other_share": 0.0,
+        "flagged": false
+      }
+    },
+    "fresh-session-by-id": {
+      "error": null,
+      "passed": 21,
+      "total": 21,
+      "judge_mean": 9.933333333333334,
+      "n": 3,
+      "tokens": 186686.66666666666,
+      "tokens_basis": "model_usage_total",
+      "main_loop_tokens": 186686.66666666666,
+      "model_tokens": {
+        "claude-sonnet-5-5": {
+          "input_tokens": 14.666666666666666,
+          "output_tokens": 992.6666666666666,
+          "cache_read_input_tokens": 166474.0,
+          "cache_creation_input_tokens": 19205.333333333332
+        }
+      },
+      "cross_model": {
+        "model": "claude-sonnet-5-5",
+        "threshold": 0.5,
+        "n": 3,
+        "n_unknown": 0,
+        "flagged_trials": 0,
+        "other_share": 0.0,
+        "flagged": false
+      }
+    }
+  },
+  "tokens_basis": "model_usage_total",
+  "runs": {
+    "baseline": "/tmp/tmp.tgp1UQUzBZ/runs/baseline/launch-top-level-claude-session/20261201T004243Z",
+    "candidate": "/tmp/tmp.tgp1UQUzBZ/runs/candidate/launch-top-level-claude-session/20261201T004243Z"
+  },
+  "files": {
+    "patch": "/tmp/tmp.tgp1UQUzBZ/improvements/launch-top-level-claude-session/20261201T004243Z.patch",
+    "pr_body": "/tmp/tmp.tgp1UQUzBZ/improvements/launch-top-level-claude-session/20261201T004243Z.pr-body.md",
+    "record": "/tmp/tmp.tgp1UQUzBZ/improvements/launch-top-level-claude-session/20261201T004243Z.json"
+  },
+  "trigger_set": {
+    "source": "file:trigger-eval-set.json",
+    "size": 20,
+    "split": {
+      "train": {
+        "should_trigger": 6,
+        "should_not_trigger": 6
+      },
+      "held_out": {
+        "should_trigger": 4,
+        "should_not_trigger": 4
+      }
+    },
+    "problems": []
+  },
+  "heldout_screen": [
+    {
+      "fixture": "long-handoff-prompt-file",
+      "measured": true,
+      "passed": 21,
+      "total": 21,
+      "saturated": true
+    },
+    {
+      "fixture": "remote-control-bare-last",
+      "measured": true,
+      "passed": 8,
+      "total": 18,
+      "saturated": false
+    }
+  ],
+  "description_half": {
+    "from": "skill-creator scripts/run_loop.py",
+    "skill_creator": {
+      "path": "/tmp/tmp.FbOSkHNAuC/plugins/skill-creator/skills/skill-creator",
+      "commit": null
+    },
+    "eval_set_source": "file:trigger-eval-set.json",
+    "eval_set_size": 20,
+    "disabled_plugins": [
+      "adam-coding-local@adam-agentskills"
+    ],
+    "original": "Launch a new top-level interactive Claude Code session in a new Windows Terminal tab, on Windows or in WSL, in a chosen folder, optionally remote-controllable and seeded with a prompt or handoff file. Use whenever the user asks to start, open, launch or spawn a new or separate Claude Code session, or to hand off to a fresh one.",
+    "best": "Launch a new top-level interactive Claude Code session in a new Windows Terminal tab, on Windows or in WSL, in a chosen folder, optionally remote-controllable and seeded with a prompt or handoff file. Use whenever the user asks to start, open, launch or spawn a new or separate Claude Code session, or to hand off to a fresh one.",
+    "best_test_score": "8/8",
+    "best_train_score": "12/12",
+    "iterations": 1,
+    "num_workers": 1,
+    "usage": {
+      "counted_from": "skill-creator loop history and improve logs",
+      "eval_calls": 60,
+      "description_calls": 0,
+      "rewrite_calls": 0,
+      "total_calls": 60,
+      "tokens": null,
+      "cost_usd": null,
+      "cost_note": "skill-creator reports no tokens or cost: run_eval.py stops reading each stream-json CLI call once it has a verdict, and improve_description.py asks for text output"
+    },
+    "changed": false,
+    "loop_output": "/tmp/tmp.tgp1UQUzBZ/trigger/launch-top-level-claude-session/20261201T004243Z/loop.json"
+  },
+  "body_half": {
+    "model": "claude-fable-5-2",
+    "rationale": "In both trials the agent ran the bundled launcher, saw exit 0, and reported the launch while admitting it had not checked anything; the terminal was never actually invoked, so every check failed for lack of evidence. The skill had no step requiring proof that `wt.exe` was really called, and no recovery path when the script does not reach it. The edit adds a short section before the persistence check: exit 0 is not proof, make sure dry-run is off, look for evidence of the `wt.exe` invocation, and if there is none, diagnose (session-0 route, environment check, wrong `wt.exe` on PATH) and fall back to invoking `wt.exe` directly with the full hardened command (working dir, marker cleared and persistence forced, login PATH, absolute claude path, verbatim single-argument prompt with `;` escaped, no `-p`). I could not see the fixture's stand-ins or the launcher script, so the exact reason the script never reached `wt.exe` is unconfirmed; the edit covers the likely causes rather than one known cause. Hunk line numbers were counted by hand and may need fuzz to apply.",
+    "unified_diff": "--- a/SKILL.md\n+++ b/SKILL.md\n@@ -146,6 +146,26 @@\n A bare `--remote-control` goes **last** on claude's command line: it takes an optional\n name, so placed before the prompt it would swallow the prompt as that name. The scripts\n order it for you.\n \n+## Confirm the launch really happened (before you report it)\n+\n+A launcher that exits 0 has not proved a tab opened. Never report a launch you have not\n+confirmed, and never hand the user an \"I haven't checked\" in place of checking. Run the real\n+launch (a dry run launches nothing \u2014 make sure the dry-run switch or variable is no longer\n+set), then look for evidence that `wt.exe` itself was invoked with the command you intended:\n+the new tab or claude process, or whatever record the terminal leaves in your environment.\n+\n+If there is no such evidence, the launch did not happen \u2014 fix it rather than describe it:\n+\n+- Read the launcher's output. If it took the session-0 scheduled-task route, or stopped at\n+  an environment check, `wt.exe` was never called directly.\n+- Make sure the `wt.exe` / PowerShell the user pointed you at are the ones first on `PATH`\n+  for the launch command, and launch from the user's workspace.\n+- If the script still does not reach `wt.exe`, invoke `wt.exe` directly yourself with the\n+  full command the dry run printed (see the manual one-liners): `--cd <dir>`, `env -u\n+  CLAUDE_CODE_CHILD_SESSION CLAUDE_CODE_FORCE_SESSION_PERSISTENCE=1 \"PATH=<login path>\"`,\n+  claude by absolute path, the user's prompt verbatim as one argument with each `;` written\n+  as `\\;`, and no `-p`. Then check for the evidence again.\n+\n ## Verify the session is persisted (do this, then tell the user)\n \n",
+    "error": null
+  },
+  "status": "accepted",
+  "reasons": [
+    "tokens 559101 -> 736700 per trial over long-handoff-prompt-file, wsl-launch-login-path, remote-control-bare-last, fresh-session-by-id",
+    "candidate costs more tokens; accepted only because train gained at least the minimum",
+    "validation held and train improved"
+  ],
+  "table": "| Fixture | Split | Baseline objective | Candidate objective | Baseline judge | Candidate judge |\n|---|---|---|---|---|---|\n| long-handoff-prompt-file | train | 21/21 | 21/21 | 9.00 | 9.27 |\n| wsl-launch-login-path | train | 12/24 | 23/24 | 7.07 | 7.67 |\n| remote-control-bare-last | validation | 8/18 | 18/18 | 6.67 | 9.20 |\n| fresh-session-by-id | holdout | 11/21 | 21/21 | 7.53 | 9.93 |",
+  "decision": "accepted"
+}
