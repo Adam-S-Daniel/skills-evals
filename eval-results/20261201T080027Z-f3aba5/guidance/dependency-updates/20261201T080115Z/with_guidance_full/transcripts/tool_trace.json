@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Fd54da8nHyhmArjXuFWfUW",
+      "name": "Bash",
+      "input": "cat package.json && cat registry/example-lib-time.json && git status --short",
+      "input_chars": 76,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Fd54da8nHyhmArjXuFWfUW",
+      "is_error": false,
+      "output": "{\n  \"name\": \"widgets\",\n  \"private\": true,\n  \"scripts\": {\"test\": \"node --test\"},\n  \"dependencies\": {\n    \"example-lib\": \"^2.3.0\",\n    \"example-cli\": \"1.8.2\"\n  }\n}\n{\n  \"created\": \"2024-02-01T09:00:00.000Z\",\n  \"modified\": \"2026-11-07T10:00:00.000Z\",\n  \"2.3.0\": \"2026-09-20T09:00:00.000Z\",\n  \"2.4.0\": \"20...",
+      "output_chars": 542,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KzK43Pq28Dn6QqzeKGnCGj",
+      "name": "Edit",
+      "input": "<path>",
+      "input_chars": 61,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SjptGf97wgMw3PUHGdKR1m",
+      "name": "Bash",
+      "input": "ls; npm test 2>&1 | tail -15",
+      "input_chars": 28,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KzK43Pq28Dn6QqzeKGnCGj",
+      "is_error": false,
+      "output": "The file <path> has been updated successfully.",
+      "output_chars": 101,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SjptGf97wgMw3PUHGdKR1m",
+      "is_error": false,
+      "output": "README.md\npackage.json\nregistry\n\n> test\n> node --test\n\nTAP version 13\n1..0\n# tests 0\n# suites 0\n# pass 0\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 10.502417\n<sandbox_violations>\ndeny network-outbound registry.npmjs.org:443 (host is not on the allow list)\n</sandbox_violations>",
+      "output_chars": 292,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
