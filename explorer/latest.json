@@ -1,6 +1,6 @@
 {
  "activity": {
-  "fetched_at": "2026-12-01T05:05:29Z",
+  "fetched_at": "2026-12-01T05:10:20Z",
   "issues": [
    {
     "created_at": "2026-12-01T02:07:52Z",
@@ -325,13 +325,25 @@
   "runs": [
    {
     "conclusion": null,
+    "created_at": "2026-12-01T05:10:57Z",
+    "event": "workflow_dispatch",
+    "repo": "Adam-S-Daniel/skills-evals",
+    "run_id": 46581068539,
+    "state": "queued",
+    "title": "Fire eval routine: eval evals/guidance/dependency-updates/hand-bump-cooldown claude-sonnet-5-5",
+    "updated_at": "2026-12-01T05:10:57Z",
+    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/46581068539",
+    "workflow": "Fire eval routine"
+   },
+   {
+    "conclusion": "success",
     "created_at": "2026-12-01T05:03:52Z",
     "event": "workflow_run",
     "repo": "Adam-S-Daniel/skills-evals",
     "run_id": 46580228172,
-    "state": "in_progress",
+    "state": "completed",
     "title": "Refresh loop pull requests",
-    "updated_at": "2026-12-01T05:05:56Z",
+    "updated_at": "2026-12-01T05:06:10Z",
     "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/46580228172",
     "workflow": "Refresh loop pull requests"
    },
@@ -1138,18 +1150,6 @@
     "updated_at": "2026-12-01T01:15:47Z",
     "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/46548217854",
     "workflow": "Routine eval watchdog"
-   },
-   {
-    "conclusion": "success",
-    "created_at": "2026-12-01T00:27:19Z",
-    "event": "workflow_run",
-    "repo": "Adam-S-Daniel/skills-evals",
-    "run_id": 46545330148,
-    "state": "completed",
-    "title": "Weekly routine evals",
-    "updated_at": "2026-12-01T01:15:32Z",
-    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/46545330148",
-    "workflow": "Weekly routine evals"
    },
    {
     "conclusion": "success",
@@ -4320,7 +4320,7 @@
     "workflow": "Scheduled-run health audit"
    }
   ],
-  "since": "2026-11-17T05:05:29Z"
+  "since": "2026-11-17T05:10:20Z"
  },
  "agent_made": {
   "items": [
@@ -48637,7 +48637,7 @@
     "without_pass_rate": 0.9409722222222222
    }
   ],
-  "generated_at": "2026-12-01T05:04:40Z",
+  "generated_at": "2026-12-01T05:09:18Z",
   "requests": [
    {
     "closed_at": "2026-11-03T17:37:15Z",
@@ -48713,7 +48713,7 @@
    "requests_open": 0
   }
  },
- "generated_at": "2026-12-01T05:03:42Z",
+ "generated_at": "2026-12-01T05:08:17Z",
  "guidance": {
   "removed": [
    {
@@ -124814,7 +124814,7 @@
  "source": {
   "repository": "Adam-S-Daniel/skills-evals",
   "repository_commit": "b22a699a6ff25c3a91455b20829fca91e791e891",
-  "results_commit": "ae7f41f0ad55ce2a98870d916585ec2a28111843"
+  "results_commit": "43c9207c20e489c389a2c7591b037744fefaf85f"
  },
  "spend": {
   "generated_at": "2026-11-30T12:36:35Z",
