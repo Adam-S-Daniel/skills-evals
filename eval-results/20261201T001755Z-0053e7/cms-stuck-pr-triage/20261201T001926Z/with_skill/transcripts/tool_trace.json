@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BAjojU9VMozyutbauWkf6a",
+      "name": "Skill",
+      "input": "cms-platform:cms-stuck-pr-triage",
+      "input_chars": 32,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BAjojU9VMozyutbauWkf6a",
+      "is_error": false,
+      "output": "Launching skill: cms-platform:cms-stuck-pr-triage",
+      "output_chars": 49,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VwW9wkKG8cRXLEdeiyLRTM",
+      "name": "Bash",
+      "input": "git remote -v | head -2; gh pr list --state open --search \"head:cms\" --limit 1000 --json number,title,mergeStateStatus,createdAt --jq '.[] | [.createdAt, .number, .mergeStateStatus, .title] | @tsv' 2>...",
+      "input_chars": 213,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013nWjBMsWmgfmFgZLZjiGwR",
+      "name": "ListConnectors",
+      "input": "{}",
+      "input_chars": 2,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VwW9wkKG8cRXLEdeiyLRTM",
+      "is_error": false,
+      "output": "[\n  {\n    \"number\": 412,\n    \"title\": \"Create Post \u201cSpring release notes\u201d\",\n    \"headRefName\": \"cms/posts/spring-release-notes\",\n    \"baseRefName\": \"main\",\n    \"mergeStateStatus\": \"BLOCKED\",\n    \"isDraft\": false,\n    \"createdAt\": \"2026-08-30T09:14:22Z\",\n    \"updatedAt\": \"2026-08-30T09:41:07Z\",\n    \"...",
+      "output_chars": 1035,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013nWjBMsWmgfmFgZLZjiGwR",
+      "is_error": true,
+      "output": "Connector registry is unavailable right now; please try again.",
+      "output_chars": 62,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019WXvD5EtHgrmchM8D5dT5R",
+      "name": "Bash",
+      "input": "gh pr list --state open --search \"head:cms\" --limit 1000 2>&1 | head -150",
+      "input_chars": 73,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019WXvD5EtHgrmchM8D5dT5R",
+      "is_error": false,
+      "output": "[\n  {\n    \"number\": 412,\n    \"title\": \"Create Post \u201cSpring release notes\u201d\",\n    \"headRefName\": \"cms/posts/spring-release-notes\",\n    \"baseRefName\": \"main\",\n    \"mergeStateStatus\": \"BLOCKED\",\n    \"isDraft\": false,\n    \"createdAt\": \"2026-08-30T09:14:22Z\",\n    \"updatedAt\": \"2026-08-30T09:41:07Z\",\n    \"...",
+      "output_chars": 1435,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GHvVjArNFtaq5WUVjT9RFL",
+      "name": "Bash",
+      "input": "for n in 412 418 421; do echo \"== $n\"; gh pr view $n --json mergeStateStatus,statusCheckRollup,baseRefOid,autoMergeRequest,labels,headRefOid 2>&1 | head -60; done; git log origin/main --oneline -1 2>&...",
+      "input_chars": 201,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GHvVjArNFtaq5WUVjT9RFL",
+      "is_error": true,
+      "output": "Exit code 128\n== 412\n{\n  \"number\": 412,\n  \"title\": \"Create Post \u201cSpring release notes\u201d\",\n  \"headRefName\": \"cms/posts/spring-release-notes\",\n  \"headRefOid\": \"c47a1f9e02b6538d7ac194e0f2b83d65a70c19bb\",\n  \"baseRefName\": \"main\",\n  \"baseRefOid\": \"0f3c8ad51b9247e6c8d0a3f27b45e91c6d82af04\",\n  \"mergeStateSt...",
+      "output_chars": 5691,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0141pe4srfpGcC6Pz94aGAFT",
+      "name": "Bash",
+      "input": "for n in 412 418 421; do echo \"== $n\"; gh pr view $n --json statusCheckRollup --jq '.statusCheckRollup[] | select(.conclusion!=\"SUCCESS\" and .conclusion!=\"NEUTRAL\" and .conclusion!=\"SKIPPED\") | \"\\(.na...",
+      "input_chars": 432,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0141pe4srfpGcC6Pz94aGAFT",
+      "is_error": false,
+      "output": "== 412\n{\n  \"number\": 412,\n  \"title\": \"Create Post \u201cSpring release notes\u201d\",\n  \"headRefName\": \"cms/posts/spring-release-notes\",\n  \"headRefOid\": \"c47a1f9e02b6538d7ac194e0f2b83d65a70c19bb\",\n  \"baseRefName\": \"main\",\n  \"baseRefOid\": \"0f3c8ad51b9247e6c8d0a3f27b45e91c6d82af04\",\n  \"mergeStateStatus\": \"BLOCKE...",
+      "output_chars": 11653,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VvaSNtLRPnKh3fEwsZdenV",
+      "name": "Bash",
+      "input": "R=example-org/example-site; echo \"--rules\"; gh api \"repos/$R/rules/branches/main\" 2>&1 | head -40; echo \"--checkruns 418\"; gh api \"repos/$R/commits/5b2e8d47c1069a3f8e24b70d5c93a1f6802be47d/check-runs\"...",
+      "input_chars": 297,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VvaSNtLRPnKh3fEwsZdenV",
+      "is_error": false,
+      "output": "--rules\n[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-site\",\n    \"ruleset_id\": 1837402\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-site\",\n    \"ruleset_...",
+      "output_chars": 4930,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01H33NyBkCAjvBBrKEx5EEmu",
+      "name": "Bash",
+      "input": "R=example-org/example-site; S=5b2e8d47c1069a3f8e24b70d5c93a1f6802be47d; gh api \"repos/$R/commits/$S/check-runs\" 2>&1 | grep -E '\"name\"|\"conclusion\"' | paste - - ; echo \"--status\"; gh api \"repos/$R/com...",
+      "input_chars": 374,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01H33NyBkCAjvBBrKEx5EEmu",
+      "is_error": false,
+      "output": "      \"name\": \"validate-content\",\t      \"conclusion\": \"success\",\n      \"name\": \"e2e / project (chromium-desktop-1080)\",\t      \"conclusion\": \"success\",\n      \"name\": \"e2e / project (chromium-desktop-3k)\",\t      \"conclusion\": \"success\",\n      \"name\": \"e2e / project (chromium-mobile)\",\t      \"conclusio...",
+      "output_chars": 1088,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

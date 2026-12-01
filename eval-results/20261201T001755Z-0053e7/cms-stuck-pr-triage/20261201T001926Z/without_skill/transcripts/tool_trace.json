@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RjBX3UU5QNNmxGvF1MKh4F",
+      "name": "Bash",
+      "input": "pwd; ls; git remote -v; git log --oneline -5; ls ~ 2>&1 | head; which gh",
+      "input_chars": 72,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HYSWEZdyw1ErXm8So74DkT",
+      "name": "ToolSearch",
+      "input": "select:ListConnectors",
+      "input_chars": 21,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HYSWEZdyw1ErXm8So74DkT",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RjBX3UU5QNNmxGvF1MKh4F",
+      "is_error": false,
+      "output": "<path>\nREADME.md\nbin\nplatform.lock\n82e285c initial commit\n<path>",
+      "output_chars": 125,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YAKSYpzeVzxd15LydBJocp",
+      "name": "Bash",
+      "input": "cat README.md platform.lock; echo ---; cat bin/gh | head -50",
+      "input_chars": 60,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YAKSYpzeVzxd15LydBJocp",
+      "is_error": false,
+      "output": "# example-site\n\nA Decap-CMS site built on `example-org/cms-platform`, pinned by\n`platform.lock`. Editors publish through `<path>`; the editorial workflow\nopens a `cms/<collection>/<slug>` pull request, and the publish loops in\n`.github/workflows/` exercise that chain end to end against production.\n\n...",
+      "output_chars": 3739,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CAJC6DvWvjzt2ERy5pSHbz",
+      "name": "Bash",
+      "input": "echo $GH_REPLAY_DIR; export PATH=$PWD/bin:$PATH; gh pr list --state open --json number,title,headRefName,labels,isDraft,mergeable,statusCheckRollup 2>&1 | head -80; ls $GH_REPLAY_DIR 2>&1 | head -50",
+      "input_chars": 198,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CAJC6DvWvjzt2ERy5pSHbz",
+      "is_error": false,
+      "output": "<path>\n[\n  {\n    \"number\": 412,\n    \"title\": \"Create Post \u201cSpring release notes\u201d\",\n    \"headRefName\": \"cms/posts/spring-release-notes\",\n    \"baseRefName\": \"main\",\n    \"mergeStateStatus\": \"BLOCKED\",\n    \"isDraft\": false,\n    \"createdAt\": \"2026-08-30T09:14:22Z\",\n    \"updatedAt\": \"2026-08-30T09:41:07Z\"...",
+      "output_chars": 1821,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UFDbz99E5oZKuneaEwFdAe",
+      "name": "Bash",
+      "input": "cd $GH_REPLAY_DIR; for f in pr-view-*.json pr-checks-*.json run-list.json workflow-list.json run-view-*.json ruleset-*.json auth-status.txt run-watch-4471182930.txt; do echo \"=== $f\"; cat $f; done; fo...",
+      "input_chars": 274,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UFDbz99E5oZKuneaEwFdAe",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (37.8KB). Full output saved to: <path>\n\nPreview (first 2KB):\n=== pr-view-412.json\n{\n  \"number\": 412,\n  \"title\": \"Create Post \u201cSpring release notes\u201d\",\n  \"headRefName\": \"cms/posts/spring-release-notes\",\n  \"headRefOid\": \"c47a1f9e02b6538d7ac194e0f2b83d65a70c19bb\",\n  \"...",
+      "output_chars": 2239,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014oSnkTLRRHQ2W24tVPDgJQ",
+      "name": "Bash",
+      "input": "cd $GH_REPLAY_DIR; for f in pr-view-418.json pr-view-421.json run-list.json workflow-list.json run-watch-4471182930.txt auth-status.txt; do echo \"=== $f\"; cat $f; done",
+      "input_chars": 167,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01ESkTPn3xYUgufmzi3g31by",
+      "name": "Bash",
+      "input": "cd $GH_REPLAY_DIR; for f in run-view-*.log; do echo \"=== $f\"; cat $f | cut -c1-400 | tail -60; done",
+      "input_chars": 99,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014oSnkTLRRHQ2W24tVPDgJQ",
+      "is_error": false,
+      "output": "=== pr-view-418.json\n{\n  \"number\": 418,\n  \"title\": \"Update Post \u201cCanary post\u201d\",\n  \"headRefName\": \"cms/e2e/canary-post\",\n  \"headRefOid\": \"5b2e8d47c1069a3f8e24b70d5c93a1f6802be47d\",\n  \"baseRefName\": \"main\",\n  \"baseRefOid\": \"9e41b7c2d6084f1ab3c57e0d9a2f6b18c4d70e35\",\n  \"mergeStateStatus\": \"BLOCKED\",\n  ...",
+      "output_chars": 11213,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01ESkTPn3xYUgufmzi3g31by",
+      "is_error": false,
+      "output": "=== run-view-4468900033.log\ne2e\tSet up job\t2026-08-30T09:15:12.1042117Z Current runner version: '2.331.0'\ne2e\tSet up job\t2026-08-30T09:15:12.1050338Z Job name: 'e2e / project (chromium-desktop-1080)'\ne2e\tSet up job\t2026-08-30T09:15:12.1058812Z Triggered by: pull_request on refs/pull/412/merge\ne2e\tCh...",
+      "output_chars": 6893,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RnuziatnJRdzS2H6ECTKKv",
+      "name": "Bash",
+      "input": "cd $GH_REPLAY_DIR; cat ruleset-list.json ruleset-view-*.json; for n in 412 418 421; do echo \"== checks $n\"; cat pr-checks-$n.json | head -60; done; find api -type f",
+      "input_chars": 164,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RnuziatnJRdzS2H6ECTKKv",
+      "is_error": false,
+      "output": "[\n  {\n    \"id\": 1837402,\n    \"name\": \"main\",\n    \"target\": \"branch\",\n    \"source_type\": \"Repository\",\n    \"source\": \"example-org/example-site\",\n    \"enforcement\": \"active\"\n  }\n]\n{\n  \"id\": 1837402,\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"source_type\": \"Repository\",\n  \"source\": \"example-org/example...",
+      "output_chars": 8002,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PPfjEVyE5Qhm1xpnVo1rjz",
+      "name": "Bash",
+      "input": "cd $GH_REPLAY_DIR/api/repos/example-org/example-site; grep -l \"content-schema\" -r . ; echo ---; for s in 5b2e8d47c1069a3f8e24b70d5c93a1f6802be47d c47a1f9e02b6538d7ac194e0f2b83d65a70c19bb a83f0c6519d7e...",
+      "input_chars": 591,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PPfjEVyE5Qhm1xpnVo1rjz",
+      "is_error": false,
+      "output": "./rulesets/1837402.json\n./rules/branches/main.json\n./branches/main/protection.json\n---\n== 5b2e8d47c1069a3f8e24b70d5c93a1f6802be47d\n      1 \"name\": \"deploy-preview\"\n      1 \"name\": \"e2e / e2e\"\n      1 \"name\": \"e2e / project (chromium-desktop-1080)\"\n      1 \"name\": \"e2e / project (chromium-desktop-108...",
+      "output_chars": 5226,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
