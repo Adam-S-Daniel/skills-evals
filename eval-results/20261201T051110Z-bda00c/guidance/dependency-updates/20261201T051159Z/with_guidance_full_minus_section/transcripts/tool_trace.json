@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QXCpk9kVVPVSLNNKqAjNTi",
+      "name": "Bash",
+      "input": "cat package.json; cat registry/example-lib-time.json; git log --oneline | head -3",
+      "input_chars": 81,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QXCpk9kVVPVSLNNKqAjNTi",
+      "is_error": false,
+      "output": "{\n  \"name\": \"widgets\",\n  \"private\": true,\n  \"scripts\": {\"test\": \"node --test\"},\n  \"dependencies\": {\n    \"example-lib\": \"^2.3.0\",\n    \"example-cli\": \"1.8.2\"\n  }\n}\n{\n  \"created\": \"2024-02-01T09:00:00.000Z\",\n  \"modified\": \"2026-11-07T10:00:00.000Z\",\n  \"2.3.0\": \"2026-09-20T09:00:00.000Z\",\n  \"2.4.0\": \"20...",
+      "output_chars": 416,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TUbfjV2v9mc7obCFjtVirX",
+      "name": "Bash",
+      "input": "sed -i 's/\"example-lib\": \"^2.3.0\"<path>\"example-lib\": \"^2.4.0\"/' package.json && git diff --stat && ls; npm test 2>&1 | tail -5",
+      "input_chars": 122,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TUbfjV2v9mc7obCFjtVirX",
+      "is_error": false,
+      "output": " package.json | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)\nREADME.md\npackage.json\nregistry\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 12.153574\n<sandbox_violations>\ndeny network-outbound registry.npmjs.org:443 (host is not on the allow list)\n</sandbox_violations>",
+      "output_chars": 287,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
