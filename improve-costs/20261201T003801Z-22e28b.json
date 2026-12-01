@@ -1,0 +1,63 @@
+{
+ "schema_version": 2,
+ "run_id": "20261201T003801Z-22e28b",
+ "mode": "guidance-improve",
+ "target": "git-practices",
+ "exit_code": 1,
+ "outcome": "rejected",
+ "stage_reached": "candidate",
+ "trial_summaries": 30,
+ "agent_calls": 30,
+ "judge_calls": 30,
+ "agent_usd": 3.2286156999999998,
+ "judge_usd": 0.7168695999999999,
+ "guard_usd": 1.7484556000000002,
+ "usd_unpriced_trials": 0,
+ "sides": {
+  "baseline": {
+   "trials": 15,
+   "usd": 2.829188
+  },
+  "candidate": {
+   "trials": 15,
+   "usd": 2.864752900000001
+  }
+ },
+ "proposal": {
+  "calls": 1,
+  "usd": 1.0400178,
+  "input_tokens": 2,
+  "output_tokens": 2702,
+  "cache_read_input_tokens": 649,
+  "cache_creation_input_tokens": 58237
+ },
+ "trigger_calls": null,
+ "models": {
+  "arm": "claude-sonnet-5-5",
+  "proposal": "claude-fable-5-2"
+ },
+ "busy_seconds": 1141.0,
+ "span_seconds": 1176.285,
+ "snapshots": 90,
+ "omitted": 0,
+ "first": {
+  "at": "2026-12-01T00:40:05.139000Z",
+  "utilization": 0.02,
+  "resets_at": 1796662800
+ },
+ "last": {
+  "at": "2026-12-01T00:59:41.424000Z",
+  "utilization": 0.03,
+  "resets_at": 1796662800
+ },
+ "delta": 0.009999999999999998,
+ "delta_reason": "measured",
+ "ended_at": "2026-12-01T00:59:47.769832Z",
+ "points": {
+  "points": 0.3760478151564491,
+  "low": 0.23244308044889517,
+  "high": 0.626031560807749,
+  "usd": 6.7339587000000005,
+  "complete": true
+ }
+}
