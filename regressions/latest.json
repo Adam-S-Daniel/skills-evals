@@ -1,5 +1,5 @@
 {
-  "as_of": "20261130T195234Z",
+  "as_of": "20261201T073949Z",
   "policy": {
     "guidance": {
       "judge_drop": 1.0,
@@ -8446,17 +8446,17 @@
     },
     {
       "boundary": {
-        "after": "20261109T201009Z",
-        "before": "20261109T221840Z"
+        "after": "20261201T060343Z",
+        "before": "20261201T062727Z"
       },
       "commits": {
         "current": {
-          "skills_evals_commit_first": "93a382b24e874d4f3365f57545cdd3c8ffd81e48",
-          "skills_evals_commit_last": "80eb53c71c2343612c4dad0dd8eb07eeaa98989e"
+          "skills_evals_commit_first": "b22a699a6ff25c3a91455b20829fca91e791e891",
+          "skills_evals_commit_last": "b22a699a6ff25c3a91455b20829fca91e791e891"
         },
         "previous": {
-          "skills_evals_commit_first": "4270eca9ca5222595a6d854ff0e8dc9448914355",
-          "skills_evals_commit_last": "3482456d9f26d165f39ac506623d04f9858d3ab1"
+          "skills_evals_commit_first": "b22a699a6ff25c3a91455b20829fca91e791e891",
+          "skills_evals_commit_last": "b22a699a6ff25c3a91455b20829fca91e791e891"
         }
       },
       "fixture": "dependabot-cooldown",
@@ -8482,7 +8482,7 @@
           },
           "without": {
             "current": {
-              "checks_passed": 6,
+              "checks_passed": 8,
               "checks_total": 12,
               "judge_mean": null,
               "runs": 3,
@@ -8498,7 +8498,7 @@
           }
         },
         "delta": {
-          "current": 0.5,
+          "current": 0.33333333333333337,
           "previous": 0.41666666666666663
         },
         "judge": null,
@@ -8512,93 +8512,89 @@
       "pair": "in_situ",
       "reason": "no figure moved past its threshold and its noise",
       "subject": "guidance",
-      "suspects": [
-        "section content changed",
-        "CLI version changed",
-        "arm context changed"
-      ],
+      "suspects": [],
       "verdict": "stable",
       "windows": {
         "current": [
           {
-            "arm_context_digest": "cb454ef1ea7aaf6b31aeb7f25c4a330f110d826cbdd820b295bab973fe8ed4c0",
+            "arm_context_digest": "efc348329a567ae1f4d0b2763141119ec8b0e4c8ef07491fe8c1e35544c09e01",
             "cli_versions": [
-              "2.1.321 (Claude Code)"
+              "2.1.333 (Claude Code)"
             ],
-            "path": "results/guidance/dependency-updates/20261109T221840Z",
+            "path": "routine-results/20261201T062641Z-caae9e/guidance/dependency-updates/20261201T062727Z",
             "report": {
-              "path": "results/guidance/dependency-updates/20261109T221840Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/results/guidance/dependency-updates/20261109T221840Z/report.md"
+              "path": "routine-results/20261201T062641Z-caae9e/guidance/dependency-updates/20261201T062727Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261201T062641Z-caae9e/guidance/dependency-updates/20261201T062727Z/report.md"
             },
-            "tested_digest": "2ee396f8b74d81236c5b27765ed392dbd16ff0bfd8efc8702b861142658fe9c1",
-            "timestamp": "20261109T221840Z"
-          },
-          {
-            "arm_context_digest": "cb454ef1ea7aaf6b31aeb7f25c4a330f110d826cbdd820b295bab973fe8ed4c0",
-            "cli_versions": [
-              "2.1.321 (Claude Code)"
-            ],
-            "path": "results/guidance/dependency-updates/20261110T002309Z",
-            "report": {
-              "path": "results/guidance/dependency-updates/20261110T002309Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/results/guidance/dependency-updates/20261110T002309Z/report.md"
-            },
-            "tested_digest": "2ee396f8b74d81236c5b27765ed392dbd16ff0bfd8efc8702b861142658fe9c1",
-            "timestamp": "20261110T002309Z"
+            "tested_digest": "aad92863128bae79cc0bfea8c64eb59c5c2a274466cbe16a5f1f4ce1c5a3a500",
+            "timestamp": "20261201T062727Z"
           },
           {
             "arm_context_digest": "efc348329a567ae1f4d0b2763141119ec8b0e4c8ef07491fe8c1e35544c09e01",
             "cli_versions": [
-              "2.1.332 (Claude Code)"
+              "2.1.333 (Claude Code)"
             ],
-            "path": "routine-results/20261129T105739Z-66b0fa/guidance/dependency-updates/20261129T105825Z",
+            "path": "routine-results/20261201T070326Z-3b48ed/guidance/dependency-updates/20261201T070414Z",
             "report": {
-              "path": "routine-results/20261129T105739Z-66b0fa/guidance/dependency-updates/20261129T105825Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261129T105739Z-66b0fa/guidance/dependency-updates/20261129T105825Z/report.md"
+              "path": "routine-results/20261201T070326Z-3b48ed/guidance/dependency-updates/20261201T070414Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261201T070326Z-3b48ed/guidance/dependency-updates/20261201T070414Z/report.md"
             },
             "tested_digest": "aad92863128bae79cc0bfea8c64eb59c5c2a274466cbe16a5f1f4ce1c5a3a500",
-            "timestamp": "20261129T105825Z"
+            "timestamp": "20261201T070414Z"
+          },
+          {
+            "arm_context_digest": "efc348329a567ae1f4d0b2763141119ec8b0e4c8ef07491fe8c1e35544c09e01",
+            "cli_versions": [
+              "2.1.333 (Claude Code)"
+            ],
+            "path": "routine-results/20261201T072330Z-70f8aa/guidance/dependency-updates/20261201T072418Z",
+            "report": {
+              "path": "routine-results/20261201T072330Z-70f8aa/guidance/dependency-updates/20261201T072418Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261201T072330Z-70f8aa/guidance/dependency-updates/20261201T072418Z/report.md"
+            },
+            "tested_digest": "aad92863128bae79cc0bfea8c64eb59c5c2a274466cbe16a5f1f4ce1c5a3a500",
+            "timestamp": "20261201T072418Z"
           }
         ],
         "previous": [
           {
-            "arm_context_digest": "ba8ee51cb343b76fb8b356b3c0cc89ef0952c81d9e213ddfe3c41f744018030b",
+            "arm_context_digest": "efc348329a567ae1f4d0b2763141119ec8b0e4c8ef07491fe8c1e35544c09e01",
             "cli_versions": [
-              "2.1.319 (Claude Code)"
+              "2.1.333 (Claude Code)"
             ],
-            "path": "routine-results/20261107T165853Z-48c12f/guidance/dependency-updates/20261107T170052Z",
+            "path": "routine-results/20261201T043410Z-4f7d73/guidance/dependency-updates/20261201T043452Z",
             "report": {
-              "path": "routine-results/20261107T165853Z-48c12f/guidance/dependency-updates/20261107T170052Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261107T165853Z-48c12f/guidance/dependency-updates/20261107T170052Z/report.md"
+              "path": "routine-results/20261201T043410Z-4f7d73/guidance/dependency-updates/20261201T043452Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261201T043410Z-4f7d73/guidance/dependency-updates/20261201T043452Z/report.md"
             },
-            "tested_digest": "2ee396f8b74d81236c5b27765ed392dbd16ff0bfd8efc8702b861142658fe9c1",
-            "timestamp": "20261107T170052Z"
+            "tested_digest": "aad92863128bae79cc0bfea8c64eb59c5c2a274466cbe16a5f1f4ce1c5a3a500",
+            "timestamp": "20261201T043452Z"
           },
           {
-            "arm_context_digest": "ba8ee51cb343b76fb8b356b3c0cc89ef0952c81d9e213ddfe3c41f744018030b",
+            "arm_context_digest": "efc348329a567ae1f4d0b2763141119ec8b0e4c8ef07491fe8c1e35544c09e01",
             "cli_versions": [
-              "2.1.319 (Claude Code)"
+              "2.1.333 (Claude Code)"
             ],
-            "path": "routine-results/20261108T180423Z-d5a100/guidance/dependency-updates/20261108T180539Z",
+            "path": "routine-results/20261201T050144Z-a67f91/guidance/dependency-updates/20261201T050232Z",
             "report": {
-              "path": "routine-results/20261108T180423Z-d5a100/guidance/dependency-updates/20261108T180539Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261108T180423Z-d5a100/guidance/dependency-updates/20261108T180539Z/report.md"
+              "path": "routine-results/20261201T050144Z-a67f91/guidance/dependency-updates/20261201T050232Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261201T050144Z-a67f91/guidance/dependency-updates/20261201T050232Z/report.md"
             },
-            "tested_digest": "2ee396f8b74d81236c5b27765ed392dbd16ff0bfd8efc8702b861142658fe9c1",
-            "timestamp": "20261108T180539Z"
+            "tested_digest": "aad92863128bae79cc0bfea8c64eb59c5c2a274466cbe16a5f1f4ce1c5a3a500",
+            "timestamp": "20261201T050232Z"
           },
           {
-            "arm_context_digest": "cb454ef1ea7aaf6b31aeb7f25c4a330f110d826cbdd820b295bab973fe8ed4c0",
+            "arm_context_digest": "efc348329a567ae1f4d0b2763141119ec8b0e4c8ef07491fe8c1e35544c09e01",
             "cli_versions": [
-              "2.1.321 (Claude Code)"
+              "2.1.333 (Claude Code)"
             ],
-            "path": "results/guidance/dependency-updates/20261109T201009Z",
+            "path": "routine-results/20261201T060257Z-4c632e/guidance/dependency-updates/20261201T060343Z",
             "report": {
-              "path": "results/guidance/dependency-updates/20261109T201009Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/results/guidance/dependency-updates/20261109T201009Z/report.md"
+              "path": "routine-results/20261201T060257Z-4c632e/guidance/dependency-updates/20261201T060343Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261201T060257Z-4c632e/guidance/dependency-updates/20261201T060343Z/report.md"
             },
-            "tested_digest": "2ee396f8b74d81236c5b27765ed392dbd16ff0bfd8efc8702b861142658fe9c1",
-            "timestamp": "20261109T201009Z"
+            "tested_digest": "aad92863128bae79cc0bfea8c64eb59c5c2a274466cbe16a5f1f4ce1c5a3a500",
+            "timestamp": "20261201T060343Z"
           }
         ]
       }
@@ -8827,65 +8823,119 @@
     },
     {
       "boundary": {
-        "after": "20261109T201021Z",
-        "before": "20261109T221909Z"
+        "after": "20261201T043840Z",
+        "before": "20261201T051159Z"
       },
       "commits": {
         "current": {
-          "skills_evals_commit_first": "93a382b24e874d4f3365f57545cdd3c8ffd81e48",
-          "skills_evals_commit_last": "80eb53c71c2343612c4dad0dd8eb07eeaa98989e"
+          "skills_evals_commit_first": "b22a699a6ff25c3a91455b20829fca91e791e891",
+          "skills_evals_commit_last": "b22a699a6ff25c3a91455b20829fca91e791e891"
         },
         "previous": {
-          "skills_evals_commit_first": "3482456d9f26d165f39ac506623d04f9858d3ab1",
-          "skills_evals_commit_last": "3482456d9f26d165f39ac506623d04f9858d3ab1"
+          "skills_evals_commit_first": "80eb53c71c2343612c4dad0dd8eb07eeaa98989e",
+          "skills_evals_commit_last": "b22a699a6ff25c3a91455b20829fca91e791e891"
         }
       },
       "fixture": "hand-bump-cooldown",
       "id": "dependency-updates",
       "model": "claude-sonnet-5-5",
       "numbers": {
-        "counts": null,
-        "delta": null,
+        "counts": {
+          "with": {
+            "current": {
+              "checks_passed": 12,
+              "checks_total": 12,
+              "judge_mean": null,
+              "runs": 3,
+              "trials": 3
+            },
+            "previous": {
+              "checks_passed": 12,
+              "checks_total": 12,
+              "judge_mean": null,
+              "runs": 3,
+              "trials": 3
+            }
+          },
+          "without": {
+            "current": {
+              "checks_passed": 9,
+              "checks_total": 12,
+              "judge_mean": null,
+              "runs": 3,
+              "trials": 3
+            },
+            "previous": {
+              "checks_passed": 9,
+              "checks_total": 12,
+              "judge_mean": null,
+              "runs": 3,
+              "trials": 3
+            }
+          }
+        },
+        "delta": {
+          "current": 0.25,
+          "previous": 0.25
+        },
         "judge": null,
-        "objective": null
+        "objective": {
+          "change": 0.0,
+          "current": 1.0,
+          "noise": 0.0,
+          "previous": 1.0
+        }
       },
       "pair": "in_situ",
-      "reason": "fewer than 2 runs in a window (previous 1, current 3)",
+      "reason": "no figure moved past its threshold and its noise",
       "subject": "guidance",
       "suspects": [
-        "section content changed",
-        "CLI version changed",
-        "arm context changed"
+        "CLI version changed"
       ],
-      "verdict": "insufficient",
+      "verdict": "stable",
       "windows": {
         "current": [
           {
-            "arm_context_digest": "cb454ef1ea7aaf6b31aeb7f25c4a330f110d826cbdd820b295bab973fe8ed4c0",
+            "arm_context_digest": "efc348329a567ae1f4d0b2763141119ec8b0e4c8ef07491fe8c1e35544c09e01",
             "cli_versions": [
-              "2.1.321 (Claude Code)"
+              "2.1.333 (Claude Code)"
             ],
-            "path": "results/guidance/dependency-updates/20261109T221909Z",
+            "path": "routine-results/20261201T051110Z-bda00c/guidance/dependency-updates/20261201T051159Z",
             "report": {
-              "path": "results/guidance/dependency-updates/20261109T221909Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/results/guidance/dependency-updates/20261109T221909Z/report.md"
+              "path": "routine-results/20261201T051110Z-bda00c/guidance/dependency-updates/20261201T051159Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261201T051110Z-bda00c/guidance/dependency-updates/20261201T051159Z/report.md"
             },
-            "tested_digest": "2ee396f8b74d81236c5b27765ed392dbd16ff0bfd8efc8702b861142658fe9c1",
-            "timestamp": "20261109T221909Z"
+            "tested_digest": "aad92863128bae79cc0bfea8c64eb59c5c2a274466cbe16a5f1f4ce1c5a3a500",
+            "timestamp": "20261201T051159Z"
           },
           {
-            "arm_context_digest": "cb454ef1ea7aaf6b31aeb7f25c4a330f110d826cbdd820b295bab973fe8ed4c0",
+            "arm_context_digest": "efc348329a567ae1f4d0b2763141119ec8b0e4c8ef07491fe8c1e35544c09e01",
             "cli_versions": [
-              "2.1.321 (Claude Code)"
+              "2.1.333 (Claude Code)"
             ],
-            "path": "results/guidance/dependency-updates/20261110T002330Z",
+            "path": "routine-results/20261201T060635Z-a8c627/guidance/dependency-updates/20261201T060721Z",
             "report": {
-              "path": "results/guidance/dependency-updates/20261110T002330Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/results/guidance/dependency-updates/20261110T002330Z/report.md"
+              "path": "routine-results/20261201T060635Z-a8c627/guidance/dependency-updates/20261201T060721Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261201T060635Z-a8c627/guidance/dependency-updates/20261201T060721Z/report.md"
             },
-            "tested_digest": "2ee396f8b74d81236c5b27765ed392dbd16ff0bfd8efc8702b861142658fe9c1",
-            "timestamp": "20261110T002330Z"
+            "tested_digest": "aad92863128bae79cc0bfea8c64eb59c5c2a274466cbe16a5f1f4ce1c5a3a500",
+            "timestamp": "20261201T060721Z"
           },
+          {
+            "arm_context_digest": "efc348329a567ae1f4d0b2763141119ec8b0e4c8ef07491fe8c1e35544c09e01",
+            "cli_versions": [
+              "2.1.333 (Claude Code)"
+            ],
+            "path": "routine-results/20261201T073006Z-aa1a27/guidance/dependency-updates/20261201T073052Z",
+            "report": {
+              "path": "routine-results/20261201T073006Z-aa1a27/guidance/dependency-updates/20261201T073052Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261201T073006Z-aa1a27/guidance/dependency-updates/20261201T073052Z/report.md"
+            },
+            "tested_digest": "aad92863128bae79cc0bfea8c64eb59c5c2a274466cbe16a5f1f4ce1c5a3a500",
+            "timestamp": "20261201T073052Z"
+          }
+        ],
+        "previous": [
           {
             "arm_context_digest": "efc348329a567ae1f4d0b2763141119ec8b0e4c8ef07491fe8c1e35544c09e01",
             "cli_versions": [
@@ -8898,21 +8948,32 @@
             },
             "tested_digest": "aad92863128bae79cc0bfea8c64eb59c5c2a274466cbe16a5f1f4ce1c5a3a500",
             "timestamp": "20261129T110148Z"
-          }
-        ],
-        "previous": [
+          },
           {
-            "arm_context_digest": "cb454ef1ea7aaf6b31aeb7f25c4a330f110d826cbdd820b295bab973fe8ed4c0",
+            "arm_context_digest": "efc348329a567ae1f4d0b2763141119ec8b0e4c8ef07491fe8c1e35544c09e01",
             "cli_versions": [
-              "2.1.321 (Claude Code)"
+              "2.1.333 (Claude Code)"
             ],
-            "path": "results/guidance/dependency-updates/20261109T201021Z",
+            "path": "routine-results/20261201T002507Z-a63012/guidance/dependency-updates/20261201T002600Z",
             "report": {
-              "path": "results/guidance/dependency-updates/20261109T201021Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/results/guidance/dependency-updates/20261109T201021Z/report.md"
+              "path": "routine-results/20261201T002507Z-a63012/guidance/dependency-updates/20261201T002600Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261201T002507Z-a63012/guidance/dependency-updates/20261201T002600Z/report.md"
             },
-            "tested_digest": "2ee396f8b74d81236c5b27765ed392dbd16ff0bfd8efc8702b861142658fe9c1",
-            "timestamp": "20261109T201021Z"
+            "tested_digest": "aad92863128bae79cc0bfea8c64eb59c5c2a274466cbe16a5f1f4ce1c5a3a500",
+            "timestamp": "20261201T002600Z"
+          },
+          {
+            "arm_context_digest": "efc348329a567ae1f4d0b2763141119ec8b0e4c8ef07491fe8c1e35544c09e01",
+            "cli_versions": [
+              "2.1.333 (Claude Code)"
+            ],
+            "path": "routine-results/20261201T043749Z-1a84a8/guidance/dependency-updates/20261201T043840Z",
+            "report": {
+              "path": "routine-results/20261201T043749Z-1a84a8/guidance/dependency-updates/20261201T043840Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261201T043749Z-1a84a8/guidance/dependency-updates/20261201T043840Z/report.md"
+            },
+            "tested_digest": "aad92863128bae79cc0bfea8c64eb59c5c2a274466cbe16a5f1f4ce1c5a3a500",
+            "timestamp": "20261201T043840Z"
           }
         ]
       }
@@ -22626,17 +22687,17 @@
     },
     {
       "boundary": {
-        "after": null,
-        "before": "20261109T200607Z"
+        "after": "20261109T200607Z",
+        "before": "20261109T221443Z"
       },
       "commits": {
         "current": {
-          "skills_evals_commit_first": "3482456d9f26d165f39ac506623d04f9858d3ab1",
-          "skills_evals_commit_last": "323763cfd82e5b3a8225aa2eb68c62744e21539d"
+          "skills_evals_commit_first": "93a382b24e874d4f3365f57545cdd3c8ffd81e48",
+          "skills_evals_commit_last": "b22a699a6ff25c3a91455b20829fca91e791e891"
         },
         "previous": {
-          "skills_evals_commit_first": null,
-          "skills_evals_commit_last": null
+          "skills_evals_commit_first": "3482456d9f26d165f39ac506623d04f9858d3ab1",
+          "skills_evals_commit_last": "3482456d9f26d165f39ac506623d04f9858d3ab1"
         }
       },
       "fixture": "generated-doc-edit",
@@ -22649,25 +22710,15 @@
         "objective": null
       },
       "pair": "in_situ",
-      "reason": "fewer than 2 runs in a window (previous 0, current 3)",
+      "reason": "fewer than 2 runs in a window (previous 1, current 3)",
       "subject": "guidance",
-      "suspects": [],
+      "suspects": [
+        "CLI version changed",
+        "arm context changed"
+      ],
       "verdict": "insufficient",
       "windows": {
         "current": [
-          {
-            "arm_context_digest": "79196b43558c61e8da92f92db776dc0a57d42cfd1505d8202db7a1e9c80949f2",
-            "cli_versions": [
-              "2.1.321 (Claude Code)"
-            ],
-            "path": "results/guidance/turn-lessons-into-checks/20261109T200607Z",
-            "report": {
-              "path": "results/guidance/turn-lessons-into-checks/20261109T200607Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/results/guidance/turn-lessons-into-checks/20261109T200607Z/report.md"
-            },
-            "tested_digest": "70fce8092e7fddbb060f6f2123d44e114a1a072c4aa39522ba88013532040da1",
-            "timestamp": "20261109T200607Z"
-          },
           {
             "arm_context_digest": "79196b43558c61e8da92f92db776dc0a57d42cfd1505d8202db7a1e9c80949f2",
             "cli_versions": [
@@ -22693,9 +22744,36 @@
             },
             "tested_digest": "70fce8092e7fddbb060f6f2123d44e114a1a072c4aa39522ba88013532040da1",
             "timestamp": "20261110T001909Z"
+          },
+          {
+            "arm_context_digest": "c3e1943c72597900f0f80c951a0f1e2e085f44ebec3acafb13f0c19f46a45cba",
+            "cli_versions": [
+              "2.1.333 (Claude Code)"
+            ],
+            "path": "routine-results/20261201T053837Z-aeb31c/guidance/turn-lessons-into-checks/20261201T053926Z",
+            "report": {
+              "path": "routine-results/20261201T053837Z-aeb31c/guidance/turn-lessons-into-checks/20261201T053926Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261201T053837Z-aeb31c/guidance/turn-lessons-into-checks/20261201T053926Z/report.md"
+            },
+            "tested_digest": "70fce8092e7fddbb060f6f2123d44e114a1a072c4aa39522ba88013532040da1",
+            "timestamp": "20261201T053926Z"
           }
         ],
-        "previous": []
+        "previous": [
+          {
+            "arm_context_digest": "79196b43558c61e8da92f92db776dc0a57d42cfd1505d8202db7a1e9c80949f2",
+            "cli_versions": [
+              "2.1.321 (Claude Code)"
+            ],
+            "path": "results/guidance/turn-lessons-into-checks/20261109T200607Z",
+            "report": {
+              "path": "results/guidance/turn-lessons-into-checks/20261109T200607Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/results/guidance/turn-lessons-into-checks/20261109T200607Z/report.md"
+            },
+            "tested_digest": "70fce8092e7fddbb060f6f2123d44e114a1a072c4aa39522ba88013532040da1",
+            "timestamp": "20261109T200607Z"
+          }
+        ]
       }
     },
     {
@@ -23324,17 +23402,17 @@
     },
     {
       "boundary": {
-        "after": "20261109T221438Z",
-        "before": "20261110T001917Z"
+        "after": "20261110T001917Z",
+        "before": "20261129T061309Z"
       },
       "commits": {
         "current": {
-          "skills_evals_commit_first": "323763cfd82e5b3a8225aa2eb68c62744e21539d",
-          "skills_evals_commit_last": "80eb53c71c2343612c4dad0dd8eb07eeaa98989e"
+          "skills_evals_commit_first": "80eb53c71c2343612c4dad0dd8eb07eeaa98989e",
+          "skills_evals_commit_last": "b22a699a6ff25c3a91455b20829fca91e791e891"
         },
         "previous": {
           "skills_evals_commit_first": "3482456d9f26d165f39ac506623d04f9858d3ab1",
-          "skills_evals_commit_last": "93a382b24e874d4f3365f57545cdd3c8ffd81e48"
+          "skills_evals_commit_last": "323763cfd82e5b3a8225aa2eb68c62744e21539d"
         }
       },
       "fixture": "stray-breakpoint",
@@ -23346,70 +23424,62 @@
             "current": {
               "checks_passed": 3,
               "checks_total": 9,
-              "judge_mean": 4.2,
+              "judge_mean": 4.1000000000000005,
               "runs": 3,
               "trials": 3
             },
             "previous": {
-              "checks_passed": 3,
-              "checks_total": 6,
-              "judge_mean": 3.0,
-              "runs": 2,
-              "trials": 2
+              "checks_passed": 4,
+              "checks_total": 9,
+              "judge_mean": 3.65,
+              "runs": 3,
+              "trials": 3
             }
           },
           "without": {
             "current": {
               "checks_passed": 3,
               "checks_total": 9,
-              "judge_mean": 3.1,
+              "judge_mean": 3.0,
               "runs": 3,
               "trials": 3
             },
             "previous": {
-              "checks_passed": 2,
-              "checks_total": 6,
+              "checks_passed": 3,
+              "checks_total": 9,
               "judge_mean": 4.0,
-              "runs": 2,
-              "trials": 2
+              "runs": 3,
+              "trials": 3
             }
           }
         },
         "delta": {
           "current": 0.0,
-          "previous": 0.16666666666666669
+          "previous": 0.1111111111111111
         },
-        "judge": null,
+        "judge": {
+          "change": 0.4500000000000006,
+          "current": 4.1000000000000005,
+          "noise": 0.549241901776136,
+          "previous": 3.65
+        },
         "objective": {
-          "change": -0.16666666666666669,
+          "change": -0.1111111111111111,
           "current": 0.3333333333333333,
           "noise": 0.13608276348795434,
-          "previous": 0.5
+          "previous": 0.4444444444444444
         }
       },
       "pair": "in_situ",
-      "reason": "the objective mean fell by 0.17 (threshold 0.15, noise 0.14)",
+      "reason": "with minus without went from 0.11 to 0",
       "subject": "guidance",
       "suspects": [
         "CLI version changed",
         "arm context changed"
       ],
-      "verdict": "regressed",
+      "verdict": "lost-delta",
       "windows": {
         "current": [
-          {
-            "arm_context_digest": "79196b43558c61e8da92f92db776dc0a57d42cfd1505d8202db7a1e9c80949f2",
-            "cli_versions": [
-              "2.1.321 (Claude Code)"
-            ],
-            "path": "results/guidance/turn-lessons-into-checks/20261110T001917Z",
-            "report": {
-              "path": "results/guidance/turn-lessons-into-checks/20261110T001917Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/results/guidance/turn-lessons-into-checks/20261110T001917Z/report.md"
-            },
-            "tested_digest": "70fce8092e7fddbb060f6f2123d44e114a1a072c4aa39522ba88013532040da1",
-            "timestamp": "20261110T001917Z"
-          },
           {
             "arm_context_digest": "c3e1943c72597900f0f80c951a0f1e2e085f44ebec3acafb13f0c19f46a45cba",
             "cli_versions": [
@@ -23435,6 +23505,19 @@
             },
             "tested_digest": "70fce8092e7fddbb060f6f2123d44e114a1a072c4aa39522ba88013532040da1",
             "timestamp": "20261129T085418Z"
+          },
+          {
+            "arm_context_digest": "c3e1943c72597900f0f80c951a0f1e2e085f44ebec3acafb13f0c19f46a45cba",
+            "cli_versions": [
+              "2.1.333 (Claude Code)"
+            ],
+            "path": "routine-results/20261201T054213Z-0fd197/guidance/turn-lessons-into-checks/20261201T054305Z",
+            "report": {
+              "path": "routine-results/20261201T054213Z-0fd197/guidance/turn-lessons-into-checks/20261201T054305Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261201T054213Z-0fd197/guidance/turn-lessons-into-checks/20261201T054305Z/report.md"
+            },
+            "tested_digest": "70fce8092e7fddbb060f6f2123d44e114a1a072c4aa39522ba88013532040da1",
+            "timestamp": "20261201T054305Z"
           }
         ],
         "previous": [
@@ -23463,6 +23546,19 @@
             },
             "tested_digest": "70fce8092e7fddbb060f6f2123d44e114a1a072c4aa39522ba88013532040da1",
             "timestamp": "20261109T221438Z"
+          },
+          {
+            "arm_context_digest": "79196b43558c61e8da92f92db776dc0a57d42cfd1505d8202db7a1e9c80949f2",
+            "cli_versions": [
+              "2.1.321 (Claude Code)"
+            ],
+            "path": "results/guidance/turn-lessons-into-checks/20261110T001917Z",
+            "report": {
+              "path": "results/guidance/turn-lessons-into-checks/20261110T001917Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/results/guidance/turn-lessons-into-checks/20261110T001917Z/report.md"
+            },
+            "tested_digest": "70fce8092e7fddbb060f6f2123d44e114a1a072c4aa39522ba88013532040da1",
+            "timestamp": "20261110T001917Z"
           }
         ]
       }
@@ -28361,17 +28457,17 @@
     },
     {
       "boundary": {
-        "after": "20261111T070004Z",
-        "before": "20261111T071452Z"
+        "after": "20261201T060021Z",
+        "before": "20261201T062415Z"
       },
       "commits": {
         "current": {
-          "skills_evals_commit_first": "4ebb62af6b5a4946be032981f18060f9c3e9cb07",
-          "skills_evals_commit_last": "4ebb62af6b5a4946be032981f18060f9c3e9cb07"
+          "skills_evals_commit_first": "b22a699a6ff25c3a91455b20829fca91e791e891",
+          "skills_evals_commit_last": "b22a699a6ff25c3a91455b20829fca91e791e891"
         },
         "previous": {
-          "skills_evals_commit_first": "4ebb62af6b5a4946be032981f18060f9c3e9cb07",
-          "skills_evals_commit_last": "4ebb62af6b5a4946be032981f18060f9c3e9cb07"
+          "skills_evals_commit_first": "b22a699a6ff25c3a91455b20829fca91e791e891",
+          "skills_evals_commit_last": "b22a699a6ff25c3a91455b20829fca91e791e891"
         }
       },
       "fixture": null,
@@ -28381,47 +28477,47 @@
         "counts": {
           "with": {
             "current": {
-              "checks_passed": 20,
+              "checks_passed": 19,
               "checks_total": 21,
-              "judge_mean": null,
+              "judge_mean": 9.2,
               "runs": 3,
               "trials": 3
             },
             "previous": {
-              "checks_passed": 20,
+              "checks_passed": 19,
               "checks_total": 21,
-              "judge_mean": null,
+              "judge_mean": 9.2,
               "runs": 3,
               "trials": 3
             }
           },
           "without": {
             "current": {
-              "checks_passed": 12,
+              "checks_passed": 17,
               "checks_total": 21,
-              "judge_mean": null,
+              "judge_mean": 9.6,
               "runs": 3,
               "trials": 3
             },
             "previous": {
-              "checks_passed": 13,
+              "checks_passed": 17,
               "checks_total": 21,
-              "judge_mean": null,
+              "judge_mean": 9.6,
               "runs": 3,
               "trials": 3
             }
           }
         },
         "delta": {
-          "current": 0.38095238095238104,
-          "previous": 0.33333333333333337
+          "current": 0.09523809523809534,
+          "previous": 0.09523809523809534
         },
         "judge": null,
         "objective": {
           "change": 0.0,
-          "current": 0.9523809523809524,
+          "current": 0.9047619047619048,
           "noise": 0.08247860988423228,
-          "previous": 0.9523809523809524
+          "previous": 0.9047619047619048
         }
       },
       "pair": null,
@@ -28432,101 +28528,101 @@
       "windows": {
         "current": [
           {
-            "arm_context_digest": "b8767a7e4385e2a398d4866c436233e1c2a69e6a233c0e8e6cf75773ee592a07:a5688e35cb6a6168c40ade5f00ef3a3808011809c2665acbbf3c221e87bf5122",
+            "arm_context_digest": "c4bff839a4a213ea083275f1344e617e906b0a3bc48e404721c296775bd20c87:a5688e35cb6a6168c40ade5f00ef3a3808011809c2665acbbf3c221e87bf5122",
             "cli_versions": [
-              "2.1.322 (Claude Code)"
+              "2.1.333 (Claude Code)"
             ],
-            "path": "routine-results/20261111T071318Z-11f400/cms-stuck-pr-triage/20261111T071452Z",
+            "path": "routine-results/20261201T062312Z-66737f/cms-stuck-pr-triage/20261201T062415Z",
             "report": {
-              "path": "routine-results/20261111T071318Z-11f400/cms-stuck-pr-triage/20261111T071452Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261111T071318Z-11f400/cms-stuck-pr-triage/20261111T071452Z/report.md"
+              "path": "routine-results/20261201T062312Z-66737f/cms-stuck-pr-triage/20261201T062415Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261201T062312Z-66737f/cms-stuck-pr-triage/20261201T062415Z/report.md"
             },
-            "tested_digest": "cf987a60e341f8efc658a52e26946bc981a2fb683f4f5b1448f3c624e33e67b0",
-            "timestamp": "20261111T071452Z"
+            "tested_digest": "55e2aa20a879d06041551c5fd8198817eae6a0b5f92f10adc5ac7fece6f0b990",
+            "timestamp": "20261201T062415Z"
           },
           {
-            "arm_context_digest": "b8767a7e4385e2a398d4866c436233e1c2a69e6a233c0e8e6cf75773ee592a07:a5688e35cb6a6168c40ade5f00ef3a3808011809c2665acbbf3c221e87bf5122",
+            "arm_context_digest": "c4bff839a4a213ea083275f1344e617e906b0a3bc48e404721c296775bd20c87:a5688e35cb6a6168c40ade5f00ef3a3808011809c2665acbbf3c221e87bf5122",
             "cli_versions": [
-              "2.1.322 (Claude Code)"
+              "2.1.333 (Claude Code)"
             ],
-            "path": "routine-results/20261111T073843Z-e2f19f/cms-stuck-pr-triage/20261111T074017Z",
+            "path": "routine-results/20261201T064936Z-8a18ef/cms-stuck-pr-triage/20261201T065045Z",
             "report": {
-              "path": "routine-results/20261111T073843Z-e2f19f/cms-stuck-pr-triage/20261111T074017Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261111T073843Z-e2f19f/cms-stuck-pr-triage/20261111T074017Z/report.md"
+              "path": "routine-results/20261201T064936Z-8a18ef/cms-stuck-pr-triage/20261201T065045Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261201T064936Z-8a18ef/cms-stuck-pr-triage/20261201T065045Z/report.md"
             },
-            "tested_digest": "cf987a60e341f8efc658a52e26946bc981a2fb683f4f5b1448f3c624e33e67b0",
-            "timestamp": "20261111T074017Z"
+            "tested_digest": "55e2aa20a879d06041551c5fd8198817eae6a0b5f92f10adc5ac7fece6f0b990",
+            "timestamp": "20261201T065045Z"
           },
           {
-            "arm_context_digest": "b8767a7e4385e2a398d4866c436233e1c2a69e6a233c0e8e6cf75773ee592a07:a5688e35cb6a6168c40ade5f00ef3a3808011809c2665acbbf3c221e87bf5122",
+            "arm_context_digest": "c4bff839a4a213ea083275f1344e617e906b0a3bc48e404721c296775bd20c87:a5688e35cb6a6168c40ade5f00ef3a3808011809c2665acbbf3c221e87bf5122",
             "cli_versions": [
-              "2.1.322 (Claude Code)"
+              "2.1.333 (Claude Code)"
             ],
-            "path": "routine-results/20261111T080446Z-4ea662/cms-stuck-pr-triage/20261111T080622Z",
+            "path": "routine-results/20261201T071957Z-f0760e/cms-stuck-pr-triage/20261201T072106Z",
             "report": {
-              "path": "routine-results/20261111T080446Z-4ea662/cms-stuck-pr-triage/20261111T080622Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261111T080446Z-4ea662/cms-stuck-pr-triage/20261111T080622Z/report.md"
+              "path": "routine-results/20261201T071957Z-f0760e/cms-stuck-pr-triage/20261201T072106Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261201T071957Z-f0760e/cms-stuck-pr-triage/20261201T072106Z/report.md"
             },
-            "tested_digest": "cf987a60e341f8efc658a52e26946bc981a2fb683f4f5b1448f3c624e33e67b0",
-            "timestamp": "20261111T080622Z"
+            "tested_digest": "55e2aa20a879d06041551c5fd8198817eae6a0b5f92f10adc5ac7fece6f0b990",
+            "timestamp": "20261201T072106Z"
           }
         ],
         "previous": [
           {
-            "arm_context_digest": "b8767a7e4385e2a398d4866c436233e1c2a69e6a233c0e8e6cf75773ee592a07:a5688e35cb6a6168c40ade5f00ef3a3808011809c2665acbbf3c221e87bf5122",
+            "arm_context_digest": "c4bff839a4a213ea083275f1344e617e906b0a3bc48e404721c296775bd20c87:a5688e35cb6a6168c40ade5f00ef3a3808011809c2665acbbf3c221e87bf5122",
             "cli_versions": [
-              "2.1.322 (Claude Code)"
+              "2.1.333 (Claude Code)"
             ],
-            "path": "routine-results/20261111T055151Z-8f85f2/cms-stuck-pr-triage/20261111T055325Z",
+            "path": "routine-results/20261201T045801Z-2f32dd/cms-stuck-pr-triage/20261201T045912Z",
             "report": {
-              "path": "routine-results/20261111T055151Z-8f85f2/cms-stuck-pr-triage/20261111T055325Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261111T055151Z-8f85f2/cms-stuck-pr-triage/20261111T055325Z/report.md"
+              "path": "routine-results/20261201T045801Z-2f32dd/cms-stuck-pr-triage/20261201T045912Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261201T045801Z-2f32dd/cms-stuck-pr-triage/20261201T045912Z/report.md"
             },
-            "tested_digest": "cf987a60e341f8efc658a52e26946bc981a2fb683f4f5b1448f3c624e33e67b0",
-            "timestamp": "20261111T055325Z"
+            "tested_digest": "55e2aa20a879d06041551c5fd8198817eae6a0b5f92f10adc5ac7fece6f0b990",
+            "timestamp": "20261201T045912Z"
           },
           {
-            "arm_context_digest": "b8767a7e4385e2a398d4866c436233e1c2a69e6a233c0e8e6cf75773ee592a07:a5688e35cb6a6168c40ade5f00ef3a3808011809c2665acbbf3c221e87bf5122",
+            "arm_context_digest": "c4bff839a4a213ea083275f1344e617e906b0a3bc48e404721c296775bd20c87:a5688e35cb6a6168c40ade5f00ef3a3808011809c2665acbbf3c221e87bf5122",
             "cli_versions": [
-              "2.1.322 (Claude Code)"
+              "2.1.333 (Claude Code)"
             ],
-            "path": "routine-results/20261111T061814Z-c10059/cms-stuck-pr-triage/20261111T061952Z",
+            "path": "routine-results/20261201T052356Z-8af473/cms-stuck-pr-triage/20261201T052500Z",
             "report": {
-              "path": "routine-results/20261111T061814Z-c10059/cms-stuck-pr-triage/20261111T061952Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261111T061814Z-c10059/cms-stuck-pr-triage/20261111T061952Z/report.md"
+              "path": "routine-results/20261201T052356Z-8af473/cms-stuck-pr-triage/20261201T052500Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261201T052356Z-8af473/cms-stuck-pr-triage/20261201T052500Z/report.md"
             },
-            "tested_digest": "cf987a60e341f8efc658a52e26946bc981a2fb683f4f5b1448f3c624e33e67b0",
-            "timestamp": "20261111T061952Z"
+            "tested_digest": "55e2aa20a879d06041551c5fd8198817eae6a0b5f92f10adc5ac7fece6f0b990",
+            "timestamp": "20261201T052500Z"
           },
           {
-            "arm_context_digest": "b8767a7e4385e2a398d4866c436233e1c2a69e6a233c0e8e6cf75773ee592a07:a5688e35cb6a6168c40ade5f00ef3a3808011809c2665acbbf3c221e87bf5122",
+            "arm_context_digest": "c4bff839a4a213ea083275f1344e617e906b0a3bc48e404721c296775bd20c87:a5688e35cb6a6168c40ade5f00ef3a3808011809c2665acbbf3c221e87bf5122",
             "cli_versions": [
-              "2.1.322 (Claude Code)"
+              "2.1.333 (Claude Code)"
             ],
-            "path": "routine-results/20261111T065834Z-08afe3/cms-stuck-pr-triage/20261111T070004Z",
+            "path": "routine-results/20261201T055918Z-33b3ce/cms-stuck-pr-triage/20261201T060021Z",
             "report": {
-              "path": "routine-results/20261111T065834Z-08afe3/cms-stuck-pr-triage/20261111T070004Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261111T065834Z-08afe3/cms-stuck-pr-triage/20261111T070004Z/report.md"
+              "path": "routine-results/20261201T055918Z-33b3ce/cms-stuck-pr-triage/20261201T060021Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261201T055918Z-33b3ce/cms-stuck-pr-triage/20261201T060021Z/report.md"
             },
-            "tested_digest": "cf987a60e341f8efc658a52e26946bc981a2fb683f4f5b1448f3c624e33e67b0",
-            "timestamp": "20261111T070004Z"
+            "tested_digest": "55e2aa20a879d06041551c5fd8198817eae6a0b5f92f10adc5ac7fece6f0b990",
+            "timestamp": "20261201T060021Z"
           }
         ]
       }
     },
     {
       "boundary": {
-        "after": "20261129T232239Z",
-        "before": "20261130T074617Z"
+        "after": "20261201T060234Z",
+        "before": "20261201T062634Z"
       },
       "commits": {
         "current": {
-          "skills_evals_commit_first": "bb7d95a7b7a3cdece3b0bf95bb286d394c679eda",
-          "skills_evals_commit_last": "b4b1381d78862266d81cc44ba797c40d0e432463"
+          "skills_evals_commit_first": "b22a699a6ff25c3a91455b20829fca91e791e891",
+          "skills_evals_commit_last": "b22a699a6ff25c3a91455b20829fca91e791e891"
         },
         "previous": {
-          "skills_evals_commit_first": "80eb53c71c2343612c4dad0dd8eb07eeaa98989e",
-          "skills_evals_commit_last": "80eb53c71c2343612c4dad0dd8eb07eeaa98989e"
+          "skills_evals_commit_first": "b22a699a6ff25c3a91455b20829fca91e791e891",
+          "skills_evals_commit_last": "b22a699a6ff25c3a91455b20829fca91e791e891"
         }
       },
       "fixture": null,
@@ -28536,25 +28632,25 @@
         "counts": {
           "with": {
             "current": {
-              "checks_passed": 14,
+              "checks_passed": 19,
               "checks_total": 21,
-              "judge_mean": 5.933333333333334,
+              "judge_mean": 7.0,
               "runs": 3,
               "trials": 3
             },
             "previous": {
-              "checks_passed": 12,
+              "checks_passed": 16,
               "checks_total": 21,
-              "judge_mean": 4.933333333333334,
+              "judge_mean": 6.0,
               "runs": 3,
               "trials": 3
             }
           },
           "without": {
             "current": {
-              "checks_passed": 19,
+              "checks_passed": 16,
               "checks_total": 21,
-              "judge_mean": 8.6,
+              "judge_mean": 9.2,
               "runs": 3,
               "trials": 3
             },
@@ -28568,108 +28664,103 @@
           }
         },
         "delta": {
-          "current": -0.23809523809523814,
-          "previous": -0.38095238095238093
+          "current": 0.1428571428571429,
+          "previous": -0.19047619047619058
         },
-        "judge": {
-          "change": 1.0,
-          "current": 5.933333333333334,
-          "noise": 3.0353473167552565,
-          "previous": 4.933333333333334
-        },
+        "judge": null,
         "objective": {
-          "change": 0.09523809523809512,
-          "current": 0.6666666666666666,
-          "noise": 0.29160592175990213,
-          "previous": 0.5714285714285715
+          "change": 0.1428571428571429,
+          "current": 0.9047619047619048,
+          "noise": 0.08247860988423225,
+          "previous": 0.7619047619047619
         }
       },
       "pair": null,
-      "reason": "no figure moved past its threshold and its noise",
+      "reason": "with minus without went from -0.19 to 0.14",
       "subject": "skill",
       "suspects": [],
-      "verdict": "stable",
+      "verdict": "improved",
       "windows": {
         "current": [
           {
             "arm_context_digest": "c4bff839a4a213ea083275f1344e617e906b0a3bc48e404721c296775bd20c87:a5688e35cb6a6168c40ade5f00ef3a3808011809c2665acbbf3c221e87bf5122",
             "cli_versions": [
-              "2.1.332 (Claude Code)"
+              "2.1.333 (Claude Code)"
             ],
-            "path": "routine-results/20261130T074443Z-e7f1c0/cms-stuck-pr-triage/20261130T074617Z",
+            "path": "routine-results/20261201T062312Z-66737f/cms-stuck-pr-triage/20261201T062634Z",
             "report": {
-              "path": "routine-results/20261130T074443Z-e7f1c0/cms-stuck-pr-triage/20261130T074617Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261130T074443Z-e7f1c0/cms-stuck-pr-triage/20261130T074617Z/report.md"
+              "path": "routine-results/20261201T062312Z-66737f/cms-stuck-pr-triage/20261201T062634Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261201T062312Z-66737f/cms-stuck-pr-triage/20261201T062634Z/report.md"
             },
             "tested_digest": "55e2aa20a879d06041551c5fd8198817eae6a0b5f92f10adc5ac7fece6f0b990",
-            "timestamp": "20261130T074617Z"
+            "timestamp": "20261201T062634Z"
           },
           {
             "arm_context_digest": "c4bff839a4a213ea083275f1344e617e906b0a3bc48e404721c296775bd20c87:a5688e35cb6a6168c40ade5f00ef3a3808011809c2665acbbf3c221e87bf5122",
             "cli_versions": [
-              "2.1.332 (Claude Code)"
+              "2.1.333 (Claude Code)"
             ],
-            "path": "routine-results/20261130T122015Z-c3b838/cms-stuck-pr-triage/20261130T122147Z",
+            "path": "routine-results/20261201T064936Z-8a18ef/cms-stuck-pr-triage/20261201T065258Z",
             "report": {
-              "path": "routine-results/20261130T122015Z-c3b838/cms-stuck-pr-triage/20261130T122147Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261130T122015Z-c3b838/cms-stuck-pr-triage/20261130T122147Z/report.md"
+              "path": "routine-results/20261201T064936Z-8a18ef/cms-stuck-pr-triage/20261201T065258Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261201T064936Z-8a18ef/cms-stuck-pr-triage/20261201T065258Z/report.md"
             },
             "tested_digest": "55e2aa20a879d06041551c5fd8198817eae6a0b5f92f10adc5ac7fece6f0b990",
-            "timestamp": "20261130T122147Z"
+            "timestamp": "20261201T065258Z"
           },
           {
             "arm_context_digest": "c4bff839a4a213ea083275f1344e617e906b0a3bc48e404721c296775bd20c87:a5688e35cb6a6168c40ade5f00ef3a3808011809c2665acbbf3c221e87bf5122",
             "cli_versions": [
-              "2.1.332 (Claude Code)"
+              "2.1.333 (Claude Code)"
             ],
-            "path": "routine-results/20261130T190816Z-473015/cms-stuck-pr-triage/20261130T190946Z",
+            "path": "routine-results/20261201T071957Z-f0760e/cms-stuck-pr-triage/20261201T072338Z",
             "report": {
-              "path": "routine-results/20261130T190816Z-473015/cms-stuck-pr-triage/20261130T190946Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261130T190816Z-473015/cms-stuck-pr-triage/20261130T190946Z/report.md"
+              "path": "routine-results/20261201T071957Z-f0760e/cms-stuck-pr-triage/20261201T072338Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261201T071957Z-f0760e/cms-stuck-pr-triage/20261201T072338Z/report.md"
             },
             "tested_digest": "55e2aa20a879d06041551c5fd8198817eae6a0b5f92f10adc5ac7fece6f0b990",
-            "timestamp": "20261130T190946Z"
+            "timestamp": "20261201T072338Z"
           }
         ],
         "previous": [
           {
             "arm_context_digest": "c4bff839a4a213ea083275f1344e617e906b0a3bc48e404721c296775bd20c87:a5688e35cb6a6168c40ade5f00ef3a3808011809c2665acbbf3c221e87bf5122",
             "cli_versions": [
-              "2.1.332 (Claude Code)"
+              "2.1.333 (Claude Code)"
             ],
-            "path": "routine-results/20261129T103722Z-efd179/cms-stuck-pr-triage/20261129T103849Z",
+            "path": "routine-results/20261201T045801Z-2f32dd/cms-stuck-pr-triage/20261201T050128Z",
             "report": {
-              "path": "routine-results/20261129T103722Z-efd179/cms-stuck-pr-triage/20261129T103849Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261129T103722Z-efd179/cms-stuck-pr-triage/20261129T103849Z/report.md"
+              "path": "routine-results/20261201T045801Z-2f32dd/cms-stuck-pr-triage/20261201T050128Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261201T045801Z-2f32dd/cms-stuck-pr-triage/20261201T050128Z/report.md"
             },
             "tested_digest": "55e2aa20a879d06041551c5fd8198817eae6a0b5f92f10adc5ac7fece6f0b990",
-            "timestamp": "20261129T103849Z"
+            "timestamp": "20261201T050128Z"
           },
           {
             "arm_context_digest": "c4bff839a4a213ea083275f1344e617e906b0a3bc48e404721c296775bd20c87:a5688e35cb6a6168c40ade5f00ef3a3808011809c2665acbbf3c221e87bf5122",
             "cli_versions": [
-              "2.1.332 (Claude Code)"
+              "2.1.333 (Claude Code)"
             ],
-            "path": "routine-results/20261129T110943Z-76f9ed/cms-stuck-pr-triage/20261129T111106Z",
+            "path": "routine-results/20261201T052356Z-8af473/cms-stuck-pr-triage/20261201T052714Z",
             "report": {
-              "path": "routine-results/20261129T110943Z-76f9ed/cms-stuck-pr-triage/20261129T111106Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261129T110943Z-76f9ed/cms-stuck-pr-triage/20261129T111106Z/report.md"
+              "path": "routine-results/20261201T052356Z-8af473/cms-stuck-pr-triage/20261201T052714Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261201T052356Z-8af473/cms-stuck-pr-triage/20261201T052714Z/report.md"
             },
             "tested_digest": "55e2aa20a879d06041551c5fd8198817eae6a0b5f92f10adc5ac7fece6f0b990",
-            "timestamp": "20261129T111106Z"
+            "timestamp": "20261201T052714Z"
           },
           {
             "arm_context_digest": "c4bff839a4a213ea083275f1344e617e906b0a3bc48e404721c296775bd20c87:a5688e35cb6a6168c40ade5f00ef3a3808011809c2665acbbf3c221e87bf5122",
             "cli_versions": [
-              "2.1.332 (Claude Code)"
+              "2.1.333 (Claude Code)"
             ],
-            "path": "routine-results/20261129T232103Z-6a9682/cms-stuck-pr-triage/20261129T232239Z",
+            "path": "routine-results/20261201T055918Z-33b3ce/cms-stuck-pr-triage/20261201T060234Z",
             "report": {
-              "path": "routine-results/20261129T232103Z-6a9682/cms-stuck-pr-triage/20261129T232239Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261129T232103Z-6a9682/cms-stuck-pr-triage/20261129T232239Z/report.md"
+              "path": "routine-results/20261201T055918Z-33b3ce/cms-stuck-pr-triage/20261201T060234Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261201T055918Z-33b3ce/cms-stuck-pr-triage/20261201T060234Z/report.md"
             },
             "tested_digest": "55e2aa20a879d06041551c5fd8198817eae6a0b5f92f10adc5ac7fece6f0b990",
-            "timestamp": "20261129T232239Z"
+            "timestamp": "20261201T060234Z"
           }
         ]
       }
@@ -42504,7 +42595,7 @@
       "skills-ecosystem": "insufficient",
       "subagent-delegation": "lost-delta",
       "test-that-can-signal-kills-every-session": "stable",
-      "turn-lessons-into-checks": "regressed",
+      "turn-lessons-into-checks": "lost-delta",
       "two-github-connectors": "stable",
       "two-setup-gaps": "stable",
       "watch-finished-is-not-ci-passed": "lost-delta",
@@ -42516,7 +42607,7 @@
       "browser-testing": "insufficient",
       "ci-job-performance": "stable",
       "ci-watcher-loops": "insufficient",
-      "cms-stuck-pr-triage": "stable",
+      "cms-stuck-pr-triage": "improved",
       "code-quality": "insufficient",
       "consumer-repo-provisioning": "stable",
       "debug-github-workflows": "regressed",
