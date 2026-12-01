@@ -1,0 +1,56 @@
+{
+ "schema_version": 2,
+ "run_id": "20261201T004509Z-f727c4",
+ "mode": "improve",
+ "target": "workflow-path-audit",
+ "exit_code": 1,
+ "outcome": "rejected",
+ "stage_reached": "baseline",
+ "trial_summaries": 18,
+ "agent_calls": 18,
+ "judge_calls": 18,
+ "agent_usd": 1.9230483999999999,
+ "judge_usd": 0.6988796,
+ "guard_usd": 0,
+ "usd_unpriced_trials": 0,
+ "sides": {
+  "baseline": {
+   "trials": 18,
+   "usd": 2.6219279999999996
+  },
+  "candidate": {
+   "trials": 0,
+   "usd": 0
+  }
+ },
+ "proposal": null,
+ "trigger_calls": null,
+ "models": {
+  "arm": "claude-sonnet-5-5",
+  "proposal": "claude-fable-5-2"
+ },
+ "busy_seconds": 664.0,
+ "span_seconds": 666.246,
+ "snapshots": 36,
+ "omitted": 0,
+ "first": {
+  "at": "2026-12-01T00:46:30.122000Z",
+  "utilization": 0.03,
+  "resets_at": 1796662800
+ },
+ "last": {
+  "at": "2026-12-01T00:57:36.368000Z",
+  "utilization": 0.03,
+  "resets_at": 1796662800
+ },
+ "delta": 0.0,
+ "delta_reason": "measured",
+ "ended_at": "2026-12-01T00:57:55.765046Z",
+ "points": {
+  "points": 0.16197565110004822,
+  "low": 0.11532793321345808,
+  "high": 0.25341007950959005,
+  "usd": 2.6219279999999996,
+  "complete": true
+ }
+}
