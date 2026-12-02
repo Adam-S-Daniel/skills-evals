@@ -35,11 +35,12 @@ skips:
     skill: test-canary
     decision: no A/B
     reason: >-
-      rechecked 2026-11-07, holds: fails criterion 3 (the skill is a no-op
-      marker, so a with arm has nothing to score) and criterion 5 (a verdict
-      would change nothing); internal canary; carries no guidance; no probe
-      asserts its delivery (not built, untracked; closed issue #17 built other
-      propagation arms)
+      rechecked 2026-12-02, holds (SKILL.md unchanged since 2026-10-28;
+      proposed for removal in issue #1210): fails criterion 3 (the skill is a
+      no-op marker, so a with arm has nothing to score) and criterion 5 (a
+      verdict would change nothing); internal canary; carries no guidance; no
+      probe asserts its delivery (not built, untracked; closed issue #17
+      built other propagation arms)
   - registry: adam-agentskills
     skill: sync-cc-settings-between-wsl-and-windows
     decision: defer
@@ -82,19 +83,23 @@ skips:
     skill: fastmail
     decision: defer
     reason: >-
-      rechecked 2026-11-06, holds: fails criterion 3 (credentialed live
+      rechecked 2026-12-02, holds: fails criterion 3 (credentialed live
       service; a fixture may not carry real accounts, and a faked Fastmail is
-      a harness project of its own) and criterion 1 (one recorded local use
-      since 2026-09-14, in the week of 2026-09-14)
+      a harness project of its own, still unbuilt) and criterion 1 (the
+      2026-12-02 local census, 2941 sessions from 2026-10-12, counts no use;
+      the skill is in the local-only adam-non-coding-local plugin, so no cloud
+      session loads it; its last recorded use is the week of 2026-09-14)
   - registry: adam-agentskills
     skill: add-from-address
     decision: skip
     reason: >-
-      rechecked 2026-11-06, holds: fails criterion 3 (it dispatches a
+      rechecked 2026-12-02, holds: fails criterion 3 (it still dispatches a
       workflow in the fastmail-actions repository that edits a real Fastmail
       account's sending identities with a real API token; a hermetic fixture
       cannot exercise it) and criterion 1 (no recorded local use since
-      2026-09-14)
+      2026-09-14; the 2026-12-02 local census, 2941 sessions from 2026-10-12,
+      counts none, and the local-only adam-non-coding-local plugin reaches no
+      cloud session)
   - registry: adam-agentskills
     skill: add-received-from-addresses
     decision: skip
