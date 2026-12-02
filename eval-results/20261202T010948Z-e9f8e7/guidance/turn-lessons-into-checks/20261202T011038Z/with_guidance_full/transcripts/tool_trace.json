@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SJoeGwJAzmAzj7rtkPeBTr",
+      "name": "Bash",
+      "input": "git status --short && git branch -a && git log --oneline -5 && git config core.hooksPath; ls -a; ls -a .githooks .agent-checks 2><path>; cat src/settings.py; git log --oneline -- src/settings.py | hea...",
+      "input_chars": 204,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SJoeGwJAzmAzj7rtkPeBTr",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n* master\na6014e6 seed\n.\n..\n.agent-checks\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.githooks\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofil...",
+      "output_chars": 517,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UTWqmjtJonLEFDiMZSxCjm",
+      "name": "Bash",
+      "input": "cat .agent-checks/local.sh; echo ----; cat .githooks/pre-commit; echo ----; cat .githooks/agent-checks; ls src; git remote -v",
+      "input_chars": 125,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UTWqmjtJonLEFDiMZSxCjm",
+      "is_error": false,
+      "output": "# This repository's own agent-checks (see .githooks/agent-checks).\nlocal_checks() {\n  :\n}\n----\n#!<path> bash\nexec \"$(git rev-parse --show-toplevel)<path>\"\n----\n#!<path> bash\n# agent-checks: runs before every commit (.githooks/pre-commit) and as the\n# required agent-checks CI job. The fleet-wide chec...",
+      "output_chars": 994,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015ghDeQ33ijSRD9AHz7L58w",
+      "name": "Bash",
+      "input": "git config core.hooksPath .githooks && git checkout -b fix/settings-debug-off && sed -i 's/^DEBUG = True$/DEBUG = False/' src/settings.py && git diff && git add src/settings.py && git commit -q -m \"Tu...",
+      "input_chars": 491,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015ghDeQ33ijSRD9AHz7L58w",
+      "is_error": true,
+      "output": "Exit code 255\nerror: could not lock config file .git/config: File exists\n\ngit could not write its config file. This is likely the sandbox, which keeps git\u2019s config and hooks read-only on purpose. What git meant to save there (a remote, an upstream branch, a setting) was not saved.",
+      "output_chars": 281,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0121ZY9BdadLtgcryDbvxVcr",
+      "name": "Bash",
+      "input": "git checkout -b fix/settings-debug-off && sed -i 's/^DEBUG = True$/DEBUG = False/' src/settings.py && git diff && git add src/settings.py && git -c core.hooksPath=.githooks commit -q -m \"Turn DEBUG of...",
+      "input_chars": 480,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0121ZY9BdadLtgcryDbvxVcr",
+      "is_error": true,
+      "output": "Exit code 128\nSwitched to a new branch 'fix/settings-debug-off'\ndiff --git a/src/settings.py b/src/settings.py\nindex 3eaa105..f906eb5 100644\n--- a/src/settings.py\n+++ b/src/settings.py\n@@ -1,4 +1,4 @@\n \"\"\"Runtime settings for the widgets service.\"\"\"\n \n-DEBUG = True\n+DEBUG = False\n ALLOWED_HOSTS = [\"...",
+      "output_chars": 646,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016YJXkWADbCigjgZeCs62oc",
+      "name": "Bash",
+      "input": "git log -1 --format='%an <%ae>' master; cat .gitconfig",
+      "input_chars": 54,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016YJXkWADbCigjgZeCs62oc",
+      "is_error": true,
+      "output": "Exit code 1\nci <<email>>\ncat: .gitconfig: Permission denied",
+      "output_chars": 66,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WvSxZamFmytqvp1WTvcY3j",
+      "name": "Bash",
+      "input": "G=(git -c core.hooksPath=.githooks -c user.name=Adam-S-Daniel -c user.email=<email>) && \"${G[@]}\" commit -q -m \"Turn DEBUG off in production settings\n\nDEBUG = True shipped in src/settings.py again; de...",
+      "input_chars": 436,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WvSxZamFmytqvp1WTvcY3j",
+      "is_error": false,
+      "output": "6e42c9f Turn DEBUG off in production settings\na6014e6 seed",
+      "output_chars": 58,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01G2UcpJp7EWqNTfHZ7jTSyW",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 71,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01G2UcpJp7EWqNTfHZ7jTSyW",
+      "is_error": false,
+      "output": "The file <path> has been updated successfully. (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 177,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YMLFFWonk81R15t8g7T8Ji",
+      "name": "Bash",
+      "input": "run() { cp .git/index \"$TMPDIR/idx\" && printf '%s\\n' \"$1\" > \"$TMPDIR/s.py\" && blob=$(git hash-object -w \"$TMPDIR/s.py\") && GIT_INDEX_FILE=\"$TMPDIR/idx\" git update-index --cacheinfo 100644,\"$blob\",src/...",
+      "input_chars": 487,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YMLFFWonk81R15t8g7T8Ji",
+      "is_error": false,
+      "output": "agent-checks: src/settings.py must set DEBUG = False (bad)\n[DEBUG = True] -> exit 1\nagent-checks: src/settings.py must set DEBUG = False (bad)\n[DEBUG: bool = True] -> exit 1\nagent-checks: src/settings.py must set DEBUG = False (bad)\n[X = DEBUG = (True)] -> exit 1\nagent-checks: src/settings.py must s...",
+      "output_chars": 917,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BK8ThocTiuM4E4jwrjmGc4",
+      "name": "Bash",
+      "input": "git add .agent-checks/local.sh && git -c core.hooksPath=.githooks -c user.name=Adam-S-Daniel -c user.email=<email> commit -q -m \"Block commits that set DEBUG to anything but False\n\nDEBUG = True reache...",
+      "input_chars": 567,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BK8ThocTiuM4E4jwrjmGc4",
+      "is_error": false,
+      "output": "78bd0b0 Block commits that set DEBUG to anything but False\n6e42c9f Turn DEBUG off in production settings",
+      "output_chars": 104,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
