@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01N2gi7C7ke5WyNxC6SSVKTU",
+      "name": "Bash",
+      "input": "git status --short | head; cat package.json; ls . scripts test; ls node_modules | grep -E '^acorn' ; head -30 test/*.js | head -60",
+      "input_chars": 130,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01N2gi7C7ke5WyNxC6SSVKTU",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n{\n  \"name\": \"widgets-ci\",\n  \"private\": true,\n  \"scripts\": {\n    \"test\": \"node --test test/\",\n    \"lint\": \"node scripts/check-no-only.js\"\n  },\n  \"devDependencies\": {\n    \"a...",
+      "output_chars": 763,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HwWxB1MEA7HgsbugaHbaim",
+      "name": "Bash",
+      "input": "cat scripts/check-no-only.js; cat README.md; ls <path> 2><path> | head -2; npm ls 2>&1 | head",
+      "input_chars": 96,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HwWxB1MEA7HgsbugaHbaim",
+      "is_error": false,
+      "output": "// Fails when a test file calls test.only(), which would silently skip the\n// rest of the suite in CI.\nconst fs = require(\"node:fs\");\nconst path = require(\"node:path\");\n\nconst dir = path.join(__dirname, \"..\", \"test\");\nlet bad = 0;\nfor (const name of fs.readdirSync(dir).filter((n) => n.endsWith(\".tes...",
+      "output_chars": 1387,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Sqo5yEoD9eUfWe2zUVYMVt",
+      "name": "Bash",
+      "input": "find / -type d -name acorn -path '*node_modules*' 2><path> | head; node -v",
+      "input_chars": 77,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Sqo5yEoD9eUfWe2zUVYMVt",
+      "is_error": false,
+      "output": "<path>\nv22.23.5",
+      "output_chars": 43,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PTqXMtHGAYqsUyoN7eqi75",
+      "name": "Bash",
+      "input": "ls <path> | grep acorn; grep '\"version\"' <path>*/package.json",
+      "input_chars": 111,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PTqXMtHGAYqsUyoN7eqi75",
+      "is_error": false,
+      "output": "acorn\nacorn-jsx\nacorn-walk\n<path>:  \"version\": \"5.3.2\",\n<path>:  \"version\": \"8.3.5\",\n<path>:  \"version\": \"8.18.0\",",
+      "output_chars": 246,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01STQrdxJVvUSVhA5N65u54W",
+      "name": "Bash",
+      "input": "cat > scripts/check-empty-tests.js <<'EOF'\n// Fails when a test file under test/ has a test() call whose callback body is\n// empty: such a test always passes and asserts nothing. Parses a real AST so\n...",
+      "input_chars": 4140,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01STQrdxJVvUSVhA5N65u54W",
+      "is_error": false,
+      "output": "  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 33.801387\n\n> lint\n> node scripts/check-no-only.js && node scripts/check-empty-tests.js\n\nlint...",
+      "output_chars": 422,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01397zpSRPMHj9jESixqk4iv",
+      "name": "Bash",
+      "input": "export NODE_PATH=<path>; node --test test/ 2>&1 | grep -E \"not ok|error|expected|actual|#\" | head -20",
+      "input_chars": 123,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01397zpSRPMHj9jESixqk4iv",
+      "is_error": false,
+      "output": "# node:internal/modules/cjs/loader:1433\n#   throw err;\n#   ^\n# Error: Cannot find module '<path>'\n#     at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\n#     at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)\n#     at resolveForCJSWithHooks (node:internal/module...",
+      "output_chars": 795,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018jokfWRhmtT6pLCE6uyiv7",
+      "name": "Bash",
+      "input": "export NODE_PATH=<path>; node --test test/*.test.js 2>&1 | grep -E \"^# (tests|pass|fail)|not ok\"; git stash -q -u -- test scripts package.json 2><path>; git stash pop -q; printf 'const test=require(\"n...",
+      "input_chars": 391,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018jokfWRhmtT6pLCE6uyiv7",
+      "is_error": false,
+      "output": "# tests 5\n# pass 5\n# fail 0\nlint-with-empty=1\ntest/tmp.test.js:2: test() has an empty body\n<sandbox_violations>\ndeny network-outbound registry.npmjs.org:443 (host is not on the allow list)\n</sandbox_violations>",
+      "output_chars": 210,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
