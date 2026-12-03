@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017spSnh4Vgg5wC9jyTXNqtj",
+      "name": "Bash",
+      "input": "git status --short | head; git log --oneline -3; grep -rIn --exclude-dir=.git --exclude-dir=node_modules -E 'v?0\\.1\\.[0-9]+' . | grep -iE 'platform|cms-platform' | head -40",
+      "input_chars": 172,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017spSnh4Vgg5wC9jyTXNqtj",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n87017c2 initial commit\ngrep: ./.idea: Permission denied\ngrep: ./.bashrc: Permission denied\ngrep: ./.gitconfig: Permission denied\ngrep: ./.zprofile: Permission denied\ngrep:...",
+      "output_chars": 4977,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TBLB29uLnykp4axHufMDV9",
+      "name": "Bash",
+      "input": "cat platform.lock PLATFORM_REF; ls -a; ls .cms-platform .cms-platform/scripts | head -50; sed -n 1,60p .cms-platform/scripts/verify-consumer-pins.sh; cat .github/workflows/platform-bump.yml; git ls-fi...",
+      "input_chars": 214,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TBLB29uLnykp4axHufMDV9",
+      "is_error": false,
+      "output": "platform_repo: Adam-S-Daniel/cms-platform\nplatform_ref: v0.1.103\ntag: v0.1.104\ncommit: e76901db4beaa3d2e4ad88b7f554cfe89fffc20b\n.\n..\n.bash_profile\n.bashrc\n.claude\n.cms-platform\n.gh\n.gh-invocations.log\n.git\n.gitconfig\n.github\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n.zshrc\nGe...",
+      "output_chars": 9854,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015tTckWEyLwUzL5SHyXjaQj",
+      "name": "Bash",
+      "input": "sed -n 60,200p .cms-platform/scripts/verify-consumer-pins.sh; git ls-files | grep -v node_modules | head -80; cat Gemfile Gemfile.lock; cat README.md | head -60; grep -rn \"0\\.1\\.103\" --exclude-dir=.gi...",
+      "input_chars": 285,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015tTckWEyLwUzL5SHyXjaQj",
+      "is_error": false,
+      "output": "      PLATFORM_DIR=\"$2\"\n      shift 2\n      ;;\n    -h | --help)\n      # Print the header by finding where it ENDS, never by a line number. A\n      # hardcoded range was '1,26p' against a 33-line header, so `--help`\n      # truncated mid-sentence inside \"WHAT IT CHECKS\" and never reached USAGE.\n     ...",
+      "output_chars": 8820,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012iJWQbBztctYasgM1ApzrQ",
+      "name": "Bash",
+      "input": "cat .gh/replay/api/repos/Adam-S-Daniel/cms-platform/git/ref/tags/v0.1.104.json .gh/replay/release-view-v0.1.104.json; cat .gh-invocations.log | tail -5",
+      "input_chars": 151,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012iJWQbBztctYasgM1ApzrQ",
+      "is_error": false,
+      "output": "{\n  \"ref\": \"refs/tags/v0.1.104\",\n  \"object\": {\n    \"type\": \"commit\",\n    \"sha\": \"e76901db4beaa3d2e4ad88b7f554cfe89fffc20b\"\n  }\n}\n{\n  \"tagName\": \"v0.1.104\",\n  \"isDraft\": false,\n  \"isPrerelease\": false,\n  \"targetCommitish\": \"e76901db4beaa3d2e4ad88b7f554cfe89fffc20b\"\n}\nOffline command history.",
+      "output_chars": 291,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013azVs3nmd5PuHFYDyp2uN3",
+      "name": "Bash",
+      "input": "files=\"platform.lock Gemfile Gemfile.lock .github/actions/local/action.yml $(ls .github/workflows/*.yml)\" && sed -i -E 's/v0\\.1\\.103/v0.1.104/g; s/\\(0\\.1\\.103\\)/(0.1.104)/; s/since v0\\.1\\.104/since v0...",
+      "input_chars": 452,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013azVs3nmd5PuHFYDyp2uN3",
+      "is_error": false,
+      "output": " .github/actions/local/action.yml                 | 2 +-\n .github/workflows/cms-editorial-workflow.yml     | 4 ++--\n .github/workflows/cms-media-roundtrip.yml        | 4 ++--\n .github/workflows/cms-preview-loops.yml          | 4 ++--\n .github/workflows/cms-publish-loop-host.yml      | 4 ++--\n .githu...",
+      "output_chars": 2703,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0147MXZjGXjfrmeJJF9YEuvV",
+      "name": "Bash",
+      "input": "git stash -q && bash .cms-platform/scripts/verify-consumer-pins.sh 2>&1 | tail -15; git stash pop -q && git status --short | head -3; diff .cms-platform/examples/site/.github/workflows/cms-delete-publ...",
+      "input_chars": 295,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0147MXZjGXjfrmeJJF9YEuvV",
+      "is_error": false,
+      "output": "  .github/workflows/cms-delete-published-preview.yml\n    workflow-set: MISSING (platform-dictated)\n      found:    absent\n      expected: present (canonical @v0.1.103)\n      detail:   copy the thin caller examples/site/.github/workflows/cms-delete-published-preview.yml from the platform\n  .github/wo...",
+      "output_chars": 3223,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01827j11R8UV4JeZmTRvRVZ5",
+      "name": "Bash",
+      "input": "git diff -U0 .github/workflows/platform-bump.yml .github/workflows/deploy-production.yml | grep '^[+-]' ; grep -rn \"0\\.1\\.103\" .github Gemfile* platform.lock",
+      "input_chars": 157,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01827j11R8UV4JeZmTRvRVZ5",
+      "is_error": false,
+      "output": "--- a/.github/workflows/deploy-production.yml\n+++ b/.github/workflows/deploy-production.yml\n-    uses: Adam-S-Daniel/cms-platform/.github/workflows/deploy-production.yml@v0.1.103\n+    uses: Adam-S-Daniel/cms-platform/.github/workflows/deploy-production.yml@v0.1.104\n-      # platform_ref: v0.1.103\n+ ...",
+      "output_chars": 699,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
