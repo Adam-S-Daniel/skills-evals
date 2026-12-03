@@ -3636,8 +3636,14 @@
          "trailer",
          "first-add",
          "first-appearance",
+         "traced",
          null
         ]
+       },
+       "repo": {
+        "description": "Only on a `traced` item: the owner/name repository holding `commit`, which may not be the registry's.",
+        "type": "string",
+        "pattern": "^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$"
        },
        "under_rule": {
         "type": [

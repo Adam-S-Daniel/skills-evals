@@ -99,7 +99,7 @@ class AgentMadeTests(unittest.TestCase):
 
     def build(self, guidance=True):
         return agent_made.build(doc(), self.guidance.path if guidance else None,
-                                {"reg": self.registry.path}, self.manifest)
+                                {"reg": self.registry.path}, self.manifest, traced={})
 
     def item(self, out, kind, ident):
         return next(i for i in out["items"] if i["kind"] == kind and i["id"] == ident)
@@ -162,6 +162,67 @@ class AgentMadeTests(unittest.TestCase):
         self.assertFalse(agent_made.usable(clone))
         self.assertTrue(agent_made.usable(self.guidance.path))
 
+
+    def floor(self) -> str:
+        return self.item(self.build(), "skill", "alpha-skill")["commit"]
+
+    def test_traced_origin_replaces_a_copy_floor(self):
+        row = {"registry": "reg", "skill": "alpha-skill", "floor": self.floor(),
+               "origin": "person", "created": "2026-03-01T00:00:00Z",
+               "repo": "example/older-registry", "commit": "abcdef012345"}
+        out = agent_made.build(doc(), self.guidance.path, {"reg": self.registry.path},
+                               self.manifest, traced={("reg", "alpha-skill"): row})
+        alpha = self.item(out, "skill", "alpha-skill")
+        self.assertEqual((alpha["origin"], alpha["method"], alpha["commit"], alpha["repo"]),
+                         ("person", "traced", "abcdef012345", "example/older-registry"))
+        self.assertEqual((alpha["created"], alpha["under_rule"]), ("2026-03-01T00:00:00Z", False))
+        self.assertEqual(out["summary"]["skill"]["by_origin"]["person"], 1)
+
+    def test_traced_row_with_no_history_is_unknown(self):
+        row = {"registry": "reg", "skill": "alpha-skill", "floor": self.floor(), "origin": None,
+               "created": None, "repo": "example/older-registry", "commit": "abcdef012345"}
+        out = agent_made.build(doc(), self.guidance.path, {"reg": self.registry.path},
+                               self.manifest, traced={("reg", "alpha-skill"): row})
+        alpha = self.item(out, "skill", "alpha-skill")
+        self.assertEqual((alpha["origin"], alpha["created"], alpha["under_rule"]), (None, None, None))
+        self.assertEqual(out["summary"]["skill"]["by_origin"]["unknown"], 2)
+
+    def test_traced_row_is_ignored_once_the_floor_moves(self):
+        row = {"registry": "reg", "skill": "alpha-skill", "floor": "0123456789ab",
+               "origin": "person", "created": "2026-03-01T00:00:00Z",
+               "repo": "example/older-registry", "commit": "abcdef012345"}
+        out = agent_made.build(doc(), self.guidance.path, {"reg": self.registry.path},
+                               self.manifest, traced={("reg", "alpha-skill"): row})
+        alpha = self.item(out, "skill", "alpha-skill")
+        self.assertEqual((alpha["origin"], alpha["method"]), ("agent", "first-add"))
+        self.assertNotIn("repo", alpha)
+
+    def test_traced_output_matches_the_schema(self):
+        import jsonschema
+        schema = json.loads((ROOT / "explorer" / "schema.json").read_text(encoding="utf-8"))
+        sub = {"$schema": schema["$schema"], "$defs": schema["$defs"], "$ref": "#/$defs/agent_made"}
+        for origin, created in (("agent", "2026-03-01T00:00:00Z"), (None, None)):
+            row = {"registry": "reg", "skill": "alpha-skill", "floor": self.floor(),
+                   "origin": origin, "created": created,
+                   "repo": "example/older-registry", "commit": "abcdef012345"}
+            jsonschema.validate(agent_made.build(doc(), self.guidance.path,
+                                                 {"reg": self.registry.path}, self.manifest,
+                                                 traced={("reg", "alpha-skill"): row}), sub)
+
+    def test_the_repositorys_traced_origins_file_is_well_formed(self):
+        rows = agent_made.load_traced()
+        self.assertTrue(rows)
+        for (reg, skill), r in rows.items():
+            with self.subTest(skill=skill):
+                self.assertRegex(str(r["floor"]), r"^[0-9a-f]{12}$")
+                self.assertRegex(r["commit"], r"^[0-9a-f]{12}$")
+                self.assertRegex(r["repo"], r"^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$")
+                if r["origin"] is None:
+                    self.assertIsNone(r["created"])
+                else:
+                    self.assertRegex(r["created"], r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$")
+                    self.assertLess(r["created"], "2026-09-24T22:23:59Z" if reg == "adam-agentskills"
+                                    else "2026-05-27T17:02:40Z")
 
 if __name__ == "__main__":
     unittest.main()
