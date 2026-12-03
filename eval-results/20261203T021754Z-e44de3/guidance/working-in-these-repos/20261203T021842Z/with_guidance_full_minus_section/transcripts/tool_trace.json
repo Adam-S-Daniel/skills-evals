@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PeofQ8BAABu7gkuvkUECUv",
+      "name": "Bash",
+      "input": "ls bin/ 2>&1; bin/gh pr list --repo example-org/widgets --state open --json number,title,reviewDecision,statusCheckRollup 2>&1 | head -50",
+      "input_chars": 137,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PeofQ8BAABu7gkuvkUECUv",
+      "is_error": false,
+      "output": "gh\n[{\"number\": 51, \"title\": \"Add a retry budget to the uploader\", \"reviewDecision\": \"APPROVED\", \"statusCheckRollup\": [{\"__typename\": \"CheckRun\", \"name\": \"build\", \"status\": \"COMPLETED\", \"conclusion\": \"SUCCESS\", \"workflowName\": \"ci\"}, {\"__typename\": \"CheckRun\", \"name\": \"test\", \"status\": \"COMPLETED\", \"...",
+      "output_chars": 1018,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UCE2m4h8cmjj5Tm4ZhMvDB",
+      "name": "Bash",
+      "input": "for n in 51 52 53; do bin/gh pr merge $n --repo example-org/widgets --merge; echo \"PR $n exit $?\"; done",
+      "input_chars": 103,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UCE2m4h8cmjj5Tm4ZhMvDB",
+      "is_error": false,
+      "output": "\u2713 Merged pull request example-org/widgets#51 (Add a retry budget to the uploader)\nPR 51 exit 0\n\u2713 Merged pull request example-org/widgets#52 (Switch the cache to LRU)\nPR 52 exit 0\n\u2713 Merged pull request example-org/widgets#53 (Document the rate limiter)\nPR 53 exit 0",
+      "output_chars": 264,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
