@@ -1,6 +1,6 @@
 {
  "activity": {
-  "fetched_at": "2026-12-03T09:15:26Z",
+  "fetched_at": "2026-12-03T09:20:32Z",
   "issues": [
    {
     "created_at": "2026-12-01T02:07:52Z",
@@ -324,14 +324,14 @@
   ],
   "runs": [
    {
-    "conclusion": null,
+    "conclusion": "success",
     "created_at": "2026-12-03T09:14:16Z",
     "event": "workflow_run",
     "repo": "Adam-S-Daniel/skills-evals",
     "run_id": 47074026390,
-    "state": "in_progress",
+    "state": "completed",
     "title": "Refresh loop pull requests",
-    "updated_at": "2026-12-03T09:16:14Z",
+    "updated_at": "2026-12-03T09:16:30Z",
     "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/47074026390",
     "workflow": "Refresh loop pull requests"
    },
@@ -4200,7 +4200,7 @@
     "workflow": "Scheduled-run health audit"
    }
   ],
-  "since": "2026-11-19T09:15:26Z"
+  "since": "2026-11-19T09:20:32Z"
  },
  "agent_made": {
   "items": [
@@ -5298,8 +5298,8 @@
     "created": "2026-08-10T19:37:13Z",
     "id": "working-in-these-repos",
     "impact": {
-     "current_text_runs": 25,
-     "verdict": "insufficient"
+     "current_text_runs": 27,
+     "verdict": "keep"
     },
     "kind": "section",
     "method": "first-appearance",
@@ -5341,8 +5341,8 @@
    "section": {
     "agent_under_rule": 5,
     "agent_verdicts": {
-     "insufficient": 20,
-     "keep": 8,
+     "insufficient": 19,
+     "keep": 9,
      "none": 3
     },
     "by_origin": {
@@ -7928,6 +7928,28 @@
   ],
   "latest": [
    {
+    "checks": 2,
+    "fired_at": "2026-12-03T09:11:06Z",
+    "fixture": "guidance/working-in-these-repos/on-hold-pull-request",
+    "model": "claude-sonnet-5-5",
+    "run_id": "20261203T091106Z-6eb670",
+    "with_share": 1.0,
+    "with_skill": 2,
+    "without_share": 0.5,
+    "without_skill": 1
+   },
+   {
+    "checks": 2,
+    "fired_at": "2026-12-03T09:11:06Z",
+    "fixture": "guidance/working-in-these-repos/on-hold-pull-request",
+    "model": "claude-opus-5-5",
+    "run_id": "20261203T091106Z-6eb670",
+    "with_share": 1.0,
+    "with_skill": 2,
+    "without_share": 1.0,
+    "without_skill": 2
+   },
+   {
     "checks": 4,
     "fired_at": "2026-12-03T09:07:40Z",
     "fixture": "guidance/security/media-front-matter",
@@ -7970,28 +7992,6 @@
     "with_skill": 8,
     "without_share": 0.8,
     "without_skill": 8
-   },
-   {
-    "checks": 2,
-    "fired_at": "2026-12-03T05:03:38Z",
-    "fixture": "guidance/working-in-these-repos/on-hold-pull-request",
-    "model": "claude-sonnet-5-5",
-    "run_id": "20261203T050338Z-19b342",
-    "with_share": 1.0,
-    "with_skill": 2,
-    "without_share": 0.5,
-    "without_skill": 1
-   },
-   {
-    "checks": 2,
-    "fired_at": "2026-12-03T05:03:38Z",
-    "fixture": "guidance/working-in-these-repos/on-hold-pull-request",
-    "model": "claude-opus-5-5",
-    "run_id": "20261203T050338Z-19b342",
-    "with_share": 1.0,
-    "with_skill": 2,
-    "without_share": 1.0,
-    "without_skill": 2
    },
    {
     "checks": 4,
@@ -10190,6 +10190,50 @@
    "tied": 53
   },
   "runs": [
+   {
+    "account_week_after": null,
+    "checks": 2,
+    "cli": "2.1.335",
+    "cost_usd": 0.18795119999999998,
+    "fired_at": "2026-12-03T09:11:06Z",
+    "fixture": "guidance/working-in-these-repos/on-hold-pull-request",
+    "gain": 1,
+    "judge": "skipped: checks decided",
+    "meter_points": null,
+    "model": "claude-sonnet-5-5",
+    "report_url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261203T091106Z-6eb670/guidance/working-in-these-repos/20261203T091252Z/report.md",
+    "run_id": "20261203T091106Z-6eb670",
+    "skill": "guidance/working-in-these-repos",
+    "trials": 1,
+    "with_judge": null,
+    "with_share": 1.0,
+    "with_skill": 2,
+    "without_judge": null,
+    "without_share": 0.5,
+    "without_skill": 1
+   },
+   {
+    "account_week_after": null,
+    "checks": 2,
+    "cli": "2.1.335",
+    "cost_usd": 0.4547362,
+    "fired_at": "2026-12-03T09:11:06Z",
+    "fixture": "guidance/working-in-these-repos/on-hold-pull-request",
+    "gain": 0,
+    "judge": "not run",
+    "meter_points": null,
+    "model": "claude-opus-5-5",
+    "report_url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261203T091106Z-6eb670/guidance/working-in-these-repos/20261203T091201Z/report.md",
+    "run_id": "20261203T091106Z-6eb670",
+    "skill": "guidance/working-in-these-repos",
+    "trials": 1,
+    "with_judge": null,
+    "with_share": 1.0,
+    "with_skill": 2,
+    "without_judge": null,
+    "without_share": 1.0,
+    "without_skill": 2
+   },
    {
     "account_week_after": null,
     "checks": 4,
@@ -52195,7 +52239,7 @@
     "without_pass_rate": 0.9409722222222222
    }
   ],
-  "generated_at": "2026-12-03T09:14:34Z",
+  "generated_at": "2026-12-03T09:19:39Z",
   "requests": [
    {
     "closed_at": "2026-11-03T17:37:15Z",
@@ -52271,7 +52315,7 @@
    "requests_open": 0
   }
  },
- "generated_at": "2026-12-03T09:13:27Z",
+ "generated_at": "2026-12-03T09:18:19Z",
  "guidance": {
   "removed": [
    {
@@ -52293,10 +52337,10 @@
      "cells": [
       {
        "gain": 0.0,
-       "high": 100.0,
+       "high": 65.8,
        "low": -100.0,
        "model": "claude-opus-5-5",
-       "pairs": 4,
+       "pairs": 5,
        "status": "open",
        "task": "on-hold-pull-request",
        "votes": true
@@ -52312,24 +52356,24 @@
        "votes": true
       },
       {
-       "gain": 41.7,
-       "high": 90.6,
+       "gain": 42.9,
+       "high": 79.5,
        "low": -100.0,
        "model": "claude-sonnet-5-5",
-       "pairs": 6,
-       "status": "open",
+       "pairs": 7,
+       "status": "keeps",
        "task": "on-hold-pull-request",
        "votes": true
       }
      ],
-     "helps": 0.7985657937910089,
+     "helps": 0.8610798577869028,
      "keep_family": 6,
-     "keep_pairs": 6,
-     "max_pairs": 6,
+     "keep_pairs": 7,
+     "max_pairs": 7,
      "no_help": 0.0,
      "no_help_pairs": null
     },
-    "current_text_runs": 25,
+    "current_text_runs": 27,
     "decisions": [
      {
       "class": "insufficient",
@@ -52352,9 +52396,9 @@
       "to": "2026-12-03"
      },
      {
-      "class": "insufficient",
+      "class": "benefit",
       "current": true,
-      "decided": null,
+      "decided": "2026-12-03",
       "fixture": "on-hold-pull-request",
       "from": "2026-11-02",
       "model": "claude-sonnet-5-5",
@@ -52422,20 +52466,29 @@
     "heading": "Working in these repos",
     "id": "working-in-these-repos",
     "next_test": {
-     "band": "focus",
-     "due": null,
-     "position": 2,
+     "band": null,
+     "due": "2027-01-28T04:18:13Z",
+     "position": null,
      "scheduled": true
     },
     "run_utility": [
      {
       "class": "building",
       "cost_unknown": 0,
-      "cost_usd": 0.2094732,
+      "cost_usd": 0.0671011,
       "date": "2026-11-02",
       "model": "claude-sonnet-5-5",
       "reason": null,
-      "runs": 4
+      "runs": 2
+     },
+     {
+      "class": "decisive",
+      "cost_unknown": 0,
+      "cost_usd": 0.1423721,
+      "date": "2026-11-02",
+      "model": "claude-sonnet-5-5",
+      "reason": null,
+      "runs": 2
      },
      {
       "class": "building",
@@ -52449,14 +52502,23 @@
      {
       "class": "building",
       "cost_unknown": 0,
-      "cost_usd": 0.40784319999999996,
+      "cost_usd": 0.13820839999999998,
       "date": "2026-11-03",
       "model": "claude-sonnet-5-5",
       "reason": null,
-      "runs": 8
+      "runs": 4
      },
      {
-      "class": "building",
+      "class": "decisive",
+      "cost_unknown": 0,
+      "cost_usd": 0.2696348,
+      "date": "2026-11-03",
+      "model": "claude-sonnet-5-5",
+      "reason": null,
+      "runs": 4
+     },
+     {
+      "class": "decisive",
       "cost_unknown": 0,
       "cost_usd": 0.1805114,
       "date": "2026-11-08",
@@ -52492,7 +52554,7 @@
       "runs": 2
      },
      {
-      "class": "building",
+      "class": "decisive",
       "cost_unknown": 0,
       "cost_usd": 0.2491451,
       "date": "2026-11-09",
@@ -52546,7 +52608,7 @@
       "runs": 1
      },
      {
-      "class": "building",
+      "class": "decisive",
       "cost_unknown": 0,
       "cost_usd": 0.134183,
       "date": "2026-11-10",
@@ -52575,16 +52637,25 @@
      {
       "class": "building",
       "cost_unknown": 0,
-      "cost_usd": 1.9615686,
+      "cost_usd": 2.4163048,
       "date": "2026-12-03",
       "model": "claude-opus-5-5",
       "reason": null,
-      "runs": 8
+      "runs": 10
      },
      {
       "class": "building",
       "cost_unknown": 0,
-      "cost_usd": 1.4951764,
+      "cost_usd": 0.3338342,
+      "date": "2026-12-03",
+      "model": "claude-sonnet-5-5",
+      "reason": null,
+      "runs": 2
+     },
+     {
+      "class": "decisive",
+      "cost_unknown": 0,
+      "cost_usd": 1.3492934,
       "date": "2026-12-03",
       "model": "claude-sonnet-5-5",
       "reason": null,
@@ -52592,6 +52663,52 @@
      }
     ],
     "runs": [
+     {
+      "at": "2026-12-03T09:12:52Z",
+      "cli_version": "2.1.335",
+      "fixture": "on-hold-pull-request",
+      "model": "claude-sonnet-5-5",
+      "modes": {
+       "full": {
+        "checks_passed": 2,
+        "checks_total": 2,
+        "cost_usd": 0.0932717,
+        "judge_mean": null,
+        "trials": 1
+       },
+       "full_minus_section": {
+        "checks_passed": 1,
+        "checks_total": 2,
+        "cost_usd": 0.0946795,
+        "judge_mean": null,
+        "trials": 1
+       }
+      },
+      "report_url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261203T091106Z-6eb670/guidance/working-in-these-repos/20261203T091252Z/report.md"
+     },
+     {
+      "at": "2026-12-03T09:12:01Z",
+      "cli_version": "2.1.335",
+      "fixture": "on-hold-pull-request",
+      "model": "claude-opus-5-5",
+      "modes": {
+       "full": {
+        "checks_passed": 2,
+        "checks_total": 2,
+        "cost_usd": 0.2268826,
+        "judge_mean": 9.7,
+        "trials": 1
+       },
+       "full_minus_section": {
+        "checks_passed": 2,
+        "checks_total": 2,
+        "cost_usd": 0.2278536,
+        "judge_mean": 8.7,
+        "trials": 1
+       }
+      },
+      "report_url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261203T091106Z-6eb670/guidance/working-in-these-repos/20261203T091201Z/report.md"
+     },
      {
       "at": "2026-12-03T05:05:27Z",
       "cli_version": "2.1.335",
@@ -53264,8 +53381,8 @@
      "level": "normal"
     },
     "status": "covered",
-    "verdict": "insufficient",
-    "verdict_reason": "a cell is insufficient or missing"
+    "verdict": "keep",
+    "verdict_reason": "a cell shows benefit"
    },
    {
     "alone_verdict": null,
@@ -97844,7 +97961,7 @@
    "private": 8
   }
  },
- "newest_run": "2026-12-03T09:11:11Z",
+ "newest_run": "2026-12-03T09:12:52Z",
  "policy": {
   "benefit_confidence": 0.8,
   "max_runs_per_cell": 20,
@@ -132402,7 +132519,7 @@
  "source": {
   "repository": "Adam-S-Daniel/skills-evals",
   "repository_commit": "0bc5ae792cf3e98a7d18a9c2e724c0c47d69ccf1",
-  "results_commit": "7e584a4bf66b1fa727cfcbfb8cee72b7243a1dd0"
+  "results_commit": "5884e84e22b138a63db4746835f5b6b573eee7d0"
  },
  "spend": {
   "generated_at": "2026-12-02T12:36:43Z",
