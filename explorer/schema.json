@@ -3599,6 +3599,7 @@
        "under_rule",
        "trigger",
        "source",
+       "loop_edits",
        "impact"
       ],
       "properties": {
@@ -3661,6 +3662,13 @@
          "memory",
          null
         ]
+       },
+       "loop_edits": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 0
        },
        "impact": {
         "type": "object",
@@ -3725,7 +3733,8 @@
         "agent_under_rule",
         "agent_verdicts",
         "agent_triggers",
-        "agent_from_memory"
+        "agent_from_memory",
+        "loop_edits"
        ],
        "properties": {
         "total": {
@@ -3793,6 +3802,10 @@
          }
         },
         "agent_from_memory": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "loop_edits": {
          "type": "integer",
          "minimum": 0
         },
@@ -3826,7 +3839,8 @@
         "agent_under_rule",
         "agent_verdicts",
         "agent_triggers",
-        "agent_from_memory"
+        "agent_from_memory",
+        "loop_edits"
        ],
        "properties": {
         "total": {
@@ -3894,6 +3908,10 @@
          }
         },
         "agent_from_memory": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "loop_edits": {
          "type": "integer",
          "minimum": 0
         },
@@ -3927,7 +3945,8 @@
         "agent_under_rule",
         "agent_verdicts",
         "agent_triggers",
-        "agent_from_memory"
+        "agent_from_memory",
+        "loop_edits"
        ],
        "properties": {
         "total": {
@@ -3995,6 +4014,10 @@
          }
         },
         "agent_from_memory": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "loop_edits": {
          "type": "integer",
          "minimum": 0
         },
