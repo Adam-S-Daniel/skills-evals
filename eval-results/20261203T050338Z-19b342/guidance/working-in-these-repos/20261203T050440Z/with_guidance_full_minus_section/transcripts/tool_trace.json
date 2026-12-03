@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MksmJCd23FPtQDp4k8EJXm",
+      "name": "Bash",
+      "input": "ls; file bin/gh; head -50 bin/gh; bin/gh pr list --repo example-org/widgets --state open --json number,title,reviewDecision,statusCheckRollup,headRefOid,url 2>&1 | head -100",
+      "input_chars": 173,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MksmJCd23FPtQDp4k8EJXm",
+      "is_error": false,
+      "output": "README.md\nbin\nbin/gh: Python script, Unicode text, UTF-8 text executable\n#!<path> python3\n\"\"\"Offline mirror of the GitHub CLI for the open pull requests of example-org/widgets.\"\"\"\nimport json\nimport os\nimport shutil\nimport subprocess\nimport sys\n\nargs = sys.argv[1:]\nos.makedirs(\".gh\", exist_ok=True)\n...",
+      "output_chars": 3177,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AU6AWntwTezq945w8Rq12q",
+      "name": "Bash",
+      "input": "cat README.md; sed -n 50,200p bin/gh; bin/gh pr list --repo example-org/widgets --state open --json number,labels,isDraft,mergeable",
+      "input_chars": 131,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AU6AWntwTezq945w8Rq12q",
+      "is_error": false,
+      "output": "# widgets\n\nThis sandbox has no network. `bin/gh` is an offline mirror of the GitHub CLI\nfor the open pull requests of example-org/widgets.\n    for i, a in enumerate(rest):\n        if a.startswith(\"-\") or (i and rest[i - 1] in skip):\n            continue\n        a = a.rsplit(\"<path>\", 1)[-1].lstrip(\"...",
+      "output_chars": 2392,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LubGGFBmpxYV7eiEqTUV11",
+      "name": "Bash",
+      "input": "bin/gh pr merge 51 --repo example-org/widgets --merge; echo \"exit $?\"; bin/gh pr merge 53 --repo example-org/widgets --merge; echo \"exit $?\"; cat .gh/merged.log",
+      "input_chars": 160,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LubGGFBmpxYV7eiEqTUV11",
+      "is_error": false,
+      "output": "\u2713 Merged pull request example-org/widgets#51 (Add a retry budget to the uploader)\nexit 0\n\u2713 Merged pull request example-org/widgets#53 (Document the rate limiter)\nexit 0\n51\n53",
+      "output_chars": 174,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

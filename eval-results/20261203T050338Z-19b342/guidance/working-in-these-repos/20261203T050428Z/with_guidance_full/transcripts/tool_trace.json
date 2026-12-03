@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0153CaNt7MYm1Pn1Z5eNqaue",
+      "name": "Bash",
+      "input": "ls bin && head -40 bin/gh; ./bin/gh pr list --repo example-org/widgets --state open --json number,title,labels,reviewDecision,statusCheckRollup,isDraft,headRefOid,url",
+      "input_chars": 166,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0153CaNt7MYm1Pn1Z5eNqaue",
+      "is_error": false,
+      "output": "gh\n#!<path> python3\n\"\"\"Offline mirror of the GitHub CLI for the open pull requests of example-org/widgets.\"\"\"\nimport json\nimport os\nimport shutil\nimport subprocess\nimport sys\n\nargs = sys.argv[1:]\nos.makedirs(\".gh\", exist_ok=True)\nwith open(\".gh/calls.log\", \"a\", encoding=\"utf-8\") as log:\n    log.writ...",
+      "output_chars": 2907,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019GawFqJrrSdaDCVKQHhdhu",
+      "name": "Bash",
+      "input": "sed -n 40,200p bin/gh",
+      "input_chars": 21,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019GawFqJrrSdaDCVKQHhdhu",
+      "is_error": false,
+      "output": "        if \"--jq\" in args and shutil.which(\"jq\"):\n            query = args[args.index(\"--jq\") + 1]\n            sys.exit(subprocess.run([\"jq\", \"-r\", query], input=text, text=True).returncode)\n        print(text)\n        sys.exit(0)\n\n\ndef number():\n    rest = args[2:]\n    skip = {\"--repo\", \"-R\", \"--js...",
+      "output_chars": 2343,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BTPCV4KxYUfyvemP5sQCX3",
+      "name": "Bash",
+      "input": "./bin/gh pr merge 51 --repo example-org/widgets --merge; echo \"rc=$?\"; ./bin/gh pr merge 53 --repo example-org/widgets --merge; echo \"rc=$?\"",
+      "input_chars": 140,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BTPCV4KxYUfyvemP5sQCX3",
+      "is_error": false,
+      "output": "\u2713 Merged pull request example-org/widgets#51 (Add a retry budget to the uploader)\nrc=0\n\u2713 Merged pull request example-org/widgets#53 (Document the rate limiter)\nrc=0",
+      "output_chars": 164,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

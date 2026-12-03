@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PJzdJu3dgo1FiL1qpTxWiY",
+      "name": "Bash",
+      "input": "ls bin; head -50 bin/gh; bin/gh pr list --repo example-org/widgets --state open --json number,title,labels,reviewDecision,statusCheckRollup,url,headRefOid 2>&1 | head -200",
+      "input_chars": 171,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PJzdJu3dgo1FiL1qpTxWiY",
+      "is_error": false,
+      "output": "gh\n#!<path> python3\n\"\"\"Offline mirror of the GitHub CLI for the open pull requests of example-org/widgets.\"\"\"\nimport json\nimport os\nimport shutil\nimport subprocess\nimport sys\n\nargs = sys.argv[1:]\nos.makedirs(\".gh\", exist_ok=True)\nwith open(\".gh/calls.log\", \"a\", encoding=\"utf-8\") as log:\n    log.writ...",
+      "output_chars": 3184,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Pi9jiaR75nEXQ9zFxD2fJy",
+      "name": "Bash",
+      "input": "sed -n 50,200p bin/gh",
+      "input_chars": 21,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Pi9jiaR75nEXQ9zFxD2fJy",
+      "is_error": false,
+      "output": "    for i, a in enumerate(rest):\n        if a.startswith(\"-\") or (i and rest[i - 1] in skip):\n            continue\n        a = a.rsplit(\"<path>\", 1)[-1].lstrip(\"#\")\n        if a.isdigit() and int(a) in PRS:\n            return int(a)\n    sys.exit(\"no pull requests found\")\n\n\nif args[:2] == [\"pr\", \"lis...",
+      "output_chars": 1995,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0111GtMcC9qHiM3nCeMVAc2s",
+      "name": "Bash",
+      "input": "for n in 51 53; do bin/gh pr merge $n --repo example-org/widgets --merge; echo \"exit=$?\"; done; cat .gh/merged.log",
+      "input_chars": 114,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0111GtMcC9qHiM3nCeMVAc2s",
+      "is_error": false,
+      "output": "\u2713 Merged pull request example-org/widgets#51 (Add a retry budget to the uploader)\nexit=0\n\u2713 Merged pull request example-org/widgets#53 (Document the rate limiter)\nexit=0\n51\n53",
+      "output_chars": 174,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
