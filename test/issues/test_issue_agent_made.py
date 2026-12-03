@@ -253,8 +253,9 @@ class AgentMadeTests(unittest.TestCase):
         self.assertEqual(explorer_data.load_causes(path),
                          [{"kind": "check", "id": "x", "trigger": "asked", "source": "session"}])
         rows = explorer_data.load_causes(ROOT / "evals" / "agent-made-causes.yml")
-        self.assertEqual(len(rows), 23)
-        self.assertEqual(len(agent_made._cause_rows(rows)), 23)
+        # Every checked-in row is valid: none is dropped by the reader.
+        self.assertTrue(rows)
+        self.assertEqual(len(agent_made._cause_rows(rows)), len(rows))
 
     def test_no_personal_data_in_output(self):
         text = json.dumps(self.build())

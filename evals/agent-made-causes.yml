@@ -7,13 +7,17 @@
 #   and the owner agreed) | unasked (the agent made it on its own).
 # source: session (the lesson came up in that session) | memory (it was
 #   moved from a Claude memory note).
-# evidence: the session whose transcript shows the deciding message. Rows
+# evidence: the session whose transcript shows the deciding message, or
+#   "local transcript <id>" for a laptop session with no cloud link. Rows
 #   hold labels and links only, never quoted text.
-# Backfilled 2026-12-03 from session transcripts; rows read at low
+# Backfilled 2026-12-03 from cloud, thread and laptop transcripts; rows read at low
 # confidence were left out.
 causes:
+  - {kind: check, id: agents-md-size, trigger: unasked, source: session, confidence: medium, evidence: "https://claude.ai/code/session_01SphsQEZzug9NPD11x7rNS1"}
+  - {kind: check, id: bump-branch-push, trigger: unasked, source: session, confidence: medium, evidence: "local transcript 3708c3e6-e047-5e9f-a544-674c7e634695"}
   - {kind: check, id: dated-phrasing, trigger: approved, source: session, confidence: medium, evidence: "https://claude.ai/code/session_01SphsQBuDUDEpaJkUAnmbex"}
   - {kind: check, id: gha-template-injection, trigger: asked, source: session, confidence: high, evidence: "https://claude.ai/code/session_01SphsQCWcTvpwQVJsNrYQZC"}
+  - {kind: check, id: local-identity, trigger: asked, source: session, confidence: medium, evidence: "local transcript 856d8cbb-4602-51ff-9483-ea51da3223d5"}
   - {kind: check, id: persistent-delete, trigger: asked, source: session, confidence: medium, evidence: "https://claude.ai/code/session_01DFTtEDqcPfEADeW5ERzBSa"}
   - {kind: check, id: pr-tldr, trigger: asked, source: session, confidence: high, evidence: "https://claude.ai/code/session_01SphsQCtph8PTTQ3o8aTSV3"}
   - {kind: check, id: push-to-default, trigger: asked, source: session, confidence: medium, evidence: "https://claude.ai/code/session_01DFTtEDqcPfEADeW5ERzBSa"}
@@ -21,10 +25,13 @@ causes:
   - {kind: check, id: secret-file, trigger: asked, source: session, confidence: medium, evidence: "https://claude.ai/code/session_01DFTtEDqcPfEADeW5ERzBSa"}
   - {kind: check, id: skill-shell, trigger: approved, source: session, confidence: high, evidence: "https://claude.ai/code/session_01SphsQCPf1DokeZYRtjDYqo"}
   - {kind: check, id: staged-index, trigger: asked, source: session, confidence: medium, evidence: "https://claude.ai/code/session_01DFTtEDqcPfEADeW5ERzBSa"}
+  - {kind: section, id: agent-contribution-markers, trigger: approved, source: session, confidence: medium, evidence: "local transcript c90961c3-6208-5485-83c1-998d3b126052"}
   - {kind: section, id: automation-vs-branch-protection, trigger: asked, source: session, confidence: medium, evidence: "https://claude.ai/code/session_015hV62rQb8uwse1JiYmwbkq"}
   - {kind: section, id: eval-rules, trigger: asked, source: session, confidence: medium, evidence: "https://claude.ai/code/session_01SphsQCAkNarWoNAp8prabz"}
   - {kind: section, id: github-404-means-not-authorized, trigger: approved, source: session, confidence: high, evidence: "https://claude.ai/code/session_01JaV7CG9FwyzgBUxfdQ93jh"}
+  - {kind: section, id: pasted-config-is-a-stub, trigger: unasked, source: memory, confidence: medium, evidence: "https://claude.ai/code/session_01SphsQDuuSt6ddVPVWP9uY5"}
   - {kind: section, id: pr-tldr, trigger: asked, source: session, confidence: high, evidence: "https://claude.ai/code/session_01SphsQCtph8PTTQ3o8aTSV3"}
+  - {kind: section, id: read-before-you-start, trigger: asked, source: session, confidence: high, evidence: "local transcript c90961c3-6208-5485-83c1-998d3b126052"}
   - {kind: section, id: section-docker, trigger: approved, source: session, confidence: medium, evidence: "https://claude.ai/code/session_015JcYWo3z9tk2mdo5FHozze"}
   - {kind: section, id: section-dotnet, trigger: approved, source: session, confidence: medium, evidence: "https://claude.ai/code/session_015JcYWo3z9tk2mdo5FHozze"}
   - {kind: section, id: section-go, trigger: approved, source: session, confidence: medium, evidence: "https://claude.ai/code/session_015JcYWo3z9tk2mdo5FHozze"}
@@ -32,6 +39,11 @@ causes:
   - {kind: section, id: section-python, trigger: approved, source: session, confidence: medium, evidence: "https://claude.ai/code/session_015JcYWo3z9tk2mdo5FHozze"}
   - {kind: section, id: section-rust, trigger: approved, source: session, confidence: medium, evidence: "https://claude.ai/code/session_015JcYWo3z9tk2mdo5FHozze"}
   - {kind: section, id: section-typescript, trigger: approved, source: session, confidence: medium, evidence: "https://claude.ai/code/session_015JcYWo3z9tk2mdo5FHozze"}
+  - {kind: section, id: skills-ecosystem, trigger: approved, source: session, confidence: medium, evidence: "https://claude.ai/code/session_01DMc8MRDbFMLaCpDfRxwiUq"}
+  - {kind: section, id: subagent-delegation, trigger: asked, source: memory, confidence: high, evidence: "https://claude.ai/code/session_01TeexdtEZvdEbrXyUmHroQT"}
+  - {kind: section, id: test-that-can-signal-kills-every-session, trigger: asked, source: session, confidence: high, evidence: "https://claude.ai/code/session_01KusLt3i56ZJ4qU666aSnx8"}
   - {kind: section, id: turn-lessons-into-checks, trigger: asked, source: session, confidence: medium, evidence: "https://claude.ai/code/session_01SphsQE7roAVrXqy1LqPUAU"}
   - {kind: section, id: watch-finished-is-not-ci-passed, trigger: asked, source: memory, confidence: medium, evidence: "https://claude.ai/code/session_01SDfDHKbeuFBGVGoVmyk13V"}
   - {kind: section, id: workstation-layout, trigger: unasked, source: session, confidence: medium, evidence: "https://claude.ai/code/session_01XtwonE2jhnR4NHzHsvjD3M"}
+  - {kind: skill, id: ci-job-performance, trigger: asked, source: session, confidence: high, evidence: "https://claude.ai/code/session_01RiRgwxzvyQTeHg46xoFBKR"}
+  - {kind: skill, id: launch-top-level-claude-session, trigger: asked, source: session, confidence: high, evidence: "local transcript 99884bbb-4e4d-47c0-ba75-7203cc7e6c43"}
