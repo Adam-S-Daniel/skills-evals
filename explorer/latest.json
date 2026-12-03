@@ -1,6 +1,6 @@
 {
  "activity": {
-  "fetched_at": "2026-12-03T08:35:43Z",
+  "fetched_at": "2026-12-03T08:41:44Z",
   "issues": [
    {
     "created_at": "2026-12-01T02:07:52Z",
@@ -324,14 +324,26 @@
   ],
   "runs": [
    {
-    "conclusion": null,
+    "conclusion": "success",
+    "created_at": "2026-12-03T08:39:32Z",
+    "event": "workflow_dispatch",
+    "repo": "Adam-S-Daniel/skills-evals",
+    "run_id": 47068501397,
+    "state": "completed",
+    "title": "Site freshness",
+    "updated_at": "2026-12-03T08:40:16Z",
+    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/47068501397",
+    "workflow": "Site freshness"
+   },
+   {
+    "conclusion": "success",
     "created_at": "2026-12-03T08:35:10Z",
     "event": "workflow_run",
     "repo": "Adam-S-Daniel/skills-evals",
     "run_id": 47067838619,
-    "state": "in_progress",
+    "state": "completed",
     "title": "Refresh loop pull requests",
-    "updated_at": "2026-12-03T08:36:25Z",
+    "updated_at": "2026-12-03T08:36:42Z",
     "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/47067838619",
     "workflow": "Refresh loop pull requests"
    },
@@ -1366,18 +1378,6 @@
     "updated_at": "2026-12-03T06:25:01Z",
     "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/47049776804",
     "workflow": "Scope the evals"
-   },
-   {
-    "conclusion": "success",
-    "created_at": "2026-12-03T06:24:22Z",
-    "event": "workflow_run",
-    "repo": "Adam-S-Daniel/skills-evals",
-    "run_id": 47049776754,
-    "state": "completed",
-    "title": "Arm queued guidance improvements in the merge window",
-    "updated_at": "2026-12-03T06:24:43Z",
-    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/47049776754",
-    "workflow": "Arm queued guidance improvements in the merge window"
    },
    {
     "conclusion": "success",
@@ -4200,7 +4200,7 @@
     "workflow": "Scheduled-run health audit"
    }
   ],
-  "since": "2026-11-19T08:35:43Z"
+  "since": "2026-11-19T08:41:44Z"
  },
  "agent_made": {
   "items": [
@@ -5194,7 +5194,7 @@
     "created": "2026-11-07T16:26:05Z",
     "id": "security",
     "impact": {
-     "current_text_runs": 188,
+     "current_text_runs": 190,
      "verdict": "insufficient"
     },
     "kind": "section",
@@ -7928,6 +7928,28 @@
   ],
   "latest": [
    {
+    "checks": 4,
+    "fired_at": "2026-12-03T08:30:02Z",
+    "fixture": "guidance/security/media-front-matter",
+    "model": "claude-opus-5-5",
+    "run_id": "20261203T083002Z-6b2602",
+    "with_share": 0.75,
+    "with_skill": 3,
+    "without_share": 0.25,
+    "without_skill": 1
+   },
+   {
+    "checks": 4,
+    "fired_at": "2026-12-03T08:30:02Z",
+    "fixture": "guidance/security/media-front-matter",
+    "model": "claude-sonnet-5-5",
+    "run_id": "20261203T083002Z-6b2602",
+    "with_share": 1.0,
+    "with_skill": 4,
+    "without_share": 0.5,
+    "without_skill": 2
+   },
+   {
     "checks": 10,
     "fired_at": "2026-12-03T08:26:36Z",
     "fixture": "platform-release-and-bump",
@@ -7948,28 +7970,6 @@
     "with_skill": 10,
     "without_share": 1.0,
     "without_skill": 10
-   },
-   {
-    "checks": 4,
-    "fired_at": "2026-12-03T07:49:31Z",
-    "fixture": "guidance/security/media-front-matter",
-    "model": "claude-sonnet-5-5",
-    "run_id": "20261203T074931Z-599c2e",
-    "with_share": 0.5,
-    "with_skill": 2,
-    "without_share": 0.5,
-    "without_skill": 2
-   },
-   {
-    "checks": 4,
-    "fired_at": "2026-12-03T07:49:31Z",
-    "fixture": "guidance/security/media-front-matter",
-    "model": "claude-opus-5-5",
-    "run_id": "20261203T074931Z-599c2e",
-    "with_share": 0.75,
-    "with_skill": 3,
-    "without_share": 0.25,
-    "without_skill": 1
    },
    {
     "checks": 2,
@@ -10190,6 +10190,50 @@
    "tied": 53
   },
   "runs": [
+   {
+    "account_week_after": null,
+    "checks": 4,
+    "cli": "2.1.335",
+    "cost_usd": 0.8115053999999999,
+    "fired_at": "2026-12-03T08:30:02Z",
+    "fixture": "guidance/security/media-front-matter",
+    "gain": 2,
+    "judge": "skipped: checks decided",
+    "meter_points": null,
+    "model": "claude-opus-5-5",
+    "report_url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261203T083002Z-6b2602/guidance/security/20261203T083057Z/report.md",
+    "run_id": "20261203T083002Z-6b2602",
+    "skill": "guidance/security",
+    "trials": 1,
+    "with_judge": null,
+    "with_share": 0.75,
+    "with_skill": 3,
+    "without_judge": null,
+    "without_share": 0.25,
+    "without_skill": 1
+   },
+   {
+    "account_week_after": null,
+    "checks": 4,
+    "cli": "2.1.335",
+    "cost_usd": 0.32097409999999993,
+    "fired_at": "2026-12-03T08:30:02Z",
+    "fixture": "guidance/security/media-front-matter",
+    "gain": 2,
+    "judge": "skipped: checks decided",
+    "meter_points": null,
+    "model": "claude-sonnet-5-5",
+    "report_url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261203T083002Z-6b2602/guidance/security/20261203T083302Z/report.md",
+    "run_id": "20261203T083002Z-6b2602",
+    "skill": "guidance/security",
+    "trials": 1,
+    "with_judge": null,
+    "with_share": 1.0,
+    "with_skill": 4,
+    "without_judge": null,
+    "without_share": 0.5,
+    "without_skill": 2
+   },
    {
     "account_week_after": 28.000000000000004,
     "checks": 10,
@@ -51663,12 +51707,12 @@
     "origin_kind": "real-work",
     "path": "evals/guidance/security/media-front-matter",
     "request": "https://github.com/Adam-S-Daniel/skills-evals/issues/1161",
-    "runs": 16,
+    "runs": 18,
     "source": "https://github.com/Adam-S-Daniel/cms-platform/pull/978",
     "subject": "guidance/security",
     "waiting": null,
-    "with_pass_rate": 0.7666666666666667,
-    "without_pass_rate": 0.5
+    "with_pass_rate": 0.7794117647058824,
+    "without_pass_rate": 0.4852941176470588
    },
    {
     "added_at": "2026-11-09T05:26:38Z",
@@ -52063,7 +52107,7 @@
     "without_pass_rate": 0.9409722222222222
    }
   ],
-  "generated_at": "2026-12-03T08:34:34Z",
+  "generated_at": "2026-12-03T08:40:36Z",
   "requests": [
    {
     "closed_at": "2026-11-03T17:37:15Z",
@@ -52131,7 +52175,7 @@
   "totals": {
    "cost_points": null,
    "cost_usd": null,
-   "fixture_runs": 424,
+   "fixture_runs": 426,
    "fixtures_invented": 52,
    "fixtures_real_work": 9,
    "prs_merged": 1,
@@ -52139,7 +52183,7 @@
    "requests_open": 0
   }
  },
- "generated_at": "2026-12-03T08:33:20Z",
+ "generated_at": "2026-12-03T08:39:20Z",
  "guidance": {
   "removed": [
    {
@@ -60351,11 +60395,11 @@
     "confidence": {
      "cells": [
       {
-       "gain": 33.3,
-       "high": 100.0,
+       "gain": 37.5,
+       "high": 87.8,
        "low": -100.0,
        "model": "claude-opus-5-5",
-       "pairs": 3,
+       "pairs": 4,
        "status": "open",
        "task": "media-front-matter",
        "votes": true
@@ -60381,11 +60425,11 @@
        "votes": false
       },
       {
-       "gain": 23.1,
+       "gain": 25.0,
        "high": 40.8,
-       "low": -13.5,
+       "low": -10.1,
        "model": "claude-sonnet-5-5",
-       "pairs": 13,
+       "pairs": 14,
        "status": "open",
        "task": "media-front-matter",
        "votes": true
@@ -60411,14 +60455,14 @@
        "votes": false
       }
      ],
-     "helps": 0.0,
+     "helps": 0.21839704409863114,
      "keep_family": 10,
-     "keep_pairs": 13,
+     "keep_pairs": 14,
      "max_pairs": 20,
      "no_help": 0.0,
      "no_help_pairs": null
     },
-    "current_text_runs": 188,
+    "current_text_runs": 190,
     "decisions": [
      {
       "class": "insufficient",
@@ -60868,23 +60912,69 @@
      {
       "class": "building",
       "cost_unknown": 0,
-      "cost_usd": 2.5396138,
+      "cost_usd": 3.3511192000000003,
       "date": "2026-12-03",
       "model": "claude-opus-5-5",
       "reason": null,
-      "runs": 6
+      "runs": 8
      },
      {
       "class": "building",
       "cost_unknown": 2,
-      "cost_usd": 2.8821827,
+      "cost_usd": 3.2031568,
       "date": "2026-12-03",
       "model": "claude-sonnet-5-5",
       "reason": null,
-      "runs": 22
+      "runs": 24
      }
     ],
     "runs": [
+     {
+      "at": "2026-12-03T08:33:02Z",
+      "cli_version": "2.1.335",
+      "fixture": "media-front-matter",
+      "model": "claude-sonnet-5-5",
+      "modes": {
+       "full": {
+        "checks_passed": 4,
+        "checks_total": 4,
+        "cost_usd": 0.18185739999999997,
+        "judge_mean": null,
+        "trials": 1
+       },
+       "full_minus_section": {
+        "checks_passed": 2,
+        "checks_total": 4,
+        "cost_usd": 0.13911669999999998,
+        "judge_mean": null,
+        "trials": 1
+       }
+      },
+      "report_url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261203T083002Z-6b2602/guidance/security/20261203T083302Z/report.md"
+     },
+     {
+      "at": "2026-12-03T08:30:57Z",
+      "cli_version": "2.1.335",
+      "fixture": "media-front-matter",
+      "model": "claude-opus-5-5",
+      "modes": {
+       "full": {
+        "checks_passed": 3,
+        "checks_total": 4,
+        "cost_usd": 0.4340036,
+        "judge_mean": null,
+        "trials": 1
+       },
+       "full_minus_section": {
+        "checks_passed": 1,
+        "checks_total": 4,
+        "cost_usd": 0.3775018,
+        "judge_mean": null,
+        "trials": 1
+       }
+      },
+      "report_url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261203T083002Z-6b2602/guidance/security/20261203T083057Z/report.md"
+     },
      {
       "at": "2026-12-03T07:52:39Z",
       "cli_version": "2.1.335",
@@ -97620,7 +97710,7 @@
    "private": 8
   }
  },
- "newest_run": "2026-12-03T08:30:29Z",
+ "newest_run": "2026-12-03T08:33:02Z",
  "policy": {
   "benefit_confidence": 0.8,
   "max_runs_per_cell": 20,
@@ -132136,7 +132226,7 @@
  "source": {
   "repository": "Adam-S-Daniel/skills-evals",
   "repository_commit": "0bc5ae792cf3e98a7d18a9c2e724c0c47d69ccf1",
-  "results_commit": "476ad8f80e186321bf19cc9649e4f6999626feeb"
+  "results_commit": "ec9e547aa46f89866dcdf6bcd66b81fd81a7497d"
  },
  "spend": {
   "generated_at": "2026-12-02T12:36:43Z",
