@@ -1,0 +1,124 @@
+{
+  "due_at": "2026-12-17T23:42:56Z",
+  "fit": {
+    "budget": 0.4204135190769231,
+    "floor": false,
+    "pair_costs": {},
+    "pairs_per_cell": 15.0,
+    "priced": false,
+    "reason": "no cost per pair measured for any roster model",
+    "total": null
+  },
+  "members": [
+    {
+      "cost": null,
+      "joined": 8,
+      "kind": "skill",
+      "subject": "disarm-inherited-reach"
+    },
+    {
+      "cost": null,
+      "joined": 8,
+      "kind": "guidance",
+      "subject": "anything-you-name-gets-its-link"
+    },
+    {
+      "cost": null,
+      "joined": 8,
+      "kind": "guidance",
+      "subject": "two-setup-gaps"
+    }
+  ],
+  "multiplier": 3.0,
+  "number": 8,
+  "previous": {
+    "members": [
+      {
+        "kind": "skill",
+        "status": "decided",
+        "subject": "platform-release-and-bump"
+      },
+      {
+        "kind": "guidance",
+        "status": "decided",
+        "subject": "security"
+      },
+      {
+        "kind": "guidance",
+        "status": "decided",
+        "subject": "working-in-these-repos"
+      }
+    ],
+    "number": 7
+  },
+  "rate_basis": {
+    "guidance": {
+      "added": 2,
+      "rate": 0.5,
+      "since": "2026-11-05T23:42:56Z",
+      "source": "measured",
+      "weeks": 4.0
+    },
+    "skill": {
+      "added": 0,
+      "rate": 0.0,
+      "since": "2026-11-05T23:42:56Z",
+      "source": "measured",
+      "weeks": 4.0
+    }
+  },
+  "rates": {
+    "guidance": 0.5,
+    "skill": 0.0
+  },
+  "schema_version": 1,
+  "sizes": {
+    "guidance": 2,
+    "skill": 1
+  },
+  "started_at": "2026-12-03T23:42:56Z",
+  "waiting": [
+    {
+      "cost": null,
+      "kind": "skill",
+      "reason": "size",
+      "subject": "ci-job-performance"
+    },
+    {
+      "cost": null,
+      "kind": "skill",
+      "reason": "size",
+      "subject": "launch-top-level-claude-session"
+    },
+    {
+      "cost": null,
+      "kind": "guidance",
+      "reason": "size",
+      "subject": "watch-finished-is-not-ci-passed"
+    },
+    {
+      "cost": null,
+      "kind": "guidance",
+      "reason": "size",
+      "subject": "subagent-delegation"
+    },
+    {
+      "cost": null,
+      "kind": "guidance",
+      "reason": "size",
+      "subject": "automation-vs-branch-protection"
+    },
+    {
+      "cost": null,
+      "kind": "guidance",
+      "reason": "size",
+      "subject": "fleet-spans-two-owners"
+    },
+    {
+      "cost": null,
+      "kind": "guidance",
+      "reason": "size",
+      "subject": "github-404-means-not-authorized"
+    }
+  ]
+}
