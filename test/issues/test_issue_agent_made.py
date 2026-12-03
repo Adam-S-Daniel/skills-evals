@@ -171,12 +171,34 @@ class AgentMadeTests(unittest.TestCase):
                "origin": "person", "created": "2026-03-01T00:00:00Z",
                "repo": "example/older-registry", "commit": "abcdef012345"}
         out = agent_made.build(doc(), self.guidance.path, {"reg": self.registry.path},
-                               self.manifest, traced={("reg", "alpha-skill"): row})
+                               self.manifest, traced={("reg", "alpha-skill"): row},
+                               public=frozenset({"example/older-registry"}))
         alpha = self.item(out, "skill", "alpha-skill")
         self.assertEqual((alpha["origin"], alpha["method"], alpha["commit"], alpha["repo"]),
                          ("person", "traced", "abcdef012345", "example/older-registry"))
         self.assertEqual((alpha["created"], alpha["under_rule"]), ("2026-03-01T00:00:00Z", False))
         self.assertEqual(out["summary"]["skill"]["by_origin"]["person"], 1)
+
+    def test_traced_commit_in_a_private_repo_is_not_published(self):
+        row = {"registry": "reg", "skill": "alpha-skill", "floor": self.floor(),
+               "origin": "agent", "created": "2026-03-01T00:00:00Z",
+               "repo": "example/private-registry", "commit": "abcdef012345"}
+        out = agent_made.build(doc(), self.guidance.path, {"reg": self.registry.path},
+                               self.manifest, traced={("reg", "alpha-skill"): row},
+                               public=frozenset({"example/older-registry"}))
+        alpha = self.item(out, "skill", "alpha-skill")
+        self.assertEqual((alpha["origin"], alpha["method"], alpha["created"], alpha["commit"]),
+                         ("agent", "traced", "2026-03-01T00:00:00Z", None))
+        self.assertNotIn("repo", alpha)
+        self.assertNotIn("private-registry", json.dumps(out))
+
+    def test_publishing_refuses_an_agent_made_repo_that_is_not_public(self):
+        import explorer_data
+        item = {"kind": "skill", "id": "alpha-skill", "repo": "example/private-registry"}
+        doc_ = {"agent_made": {"items": [item]}}
+        with self.assertRaises(explorer_data.Refused):
+            explorer_data._finish_contract(doc_, frozenset({"example/older-registry"}))
+        explorer_data._finish_contract(doc_, frozenset({"example/private-registry"}))
 
     def test_traced_row_with_no_history_is_unknown(self):
         row = {"registry": "reg", "skill": "alpha-skill", "floor": self.floor(), "origin": None,
@@ -207,7 +229,8 @@ class AgentMadeTests(unittest.TestCase):
                    "repo": "example/older-registry", "commit": "abcdef012345"}
             jsonschema.validate(agent_made.build(doc(), self.guidance.path,
                                                  {"reg": self.registry.path}, self.manifest,
-                                                 traced={("reg", "alpha-skill"): row}), sub)
+                                                 traced={("reg", "alpha-skill"): row},
+                                                 public=frozenset({"example/older-registry"})), sub)
 
     def test_the_repositorys_traced_origins_file_is_well_formed(self):
         rows = agent_made.load_traced()

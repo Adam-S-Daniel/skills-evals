@@ -14,7 +14,9 @@
 # trailer is `agent`), or null when no git history before the floor can be
 # read. Only a short sha, a date, an origin class and a repository name live
 # here: no author names, emails, messages or session links (the retired
-# registry's history is private because it carried personal data).
+# registry's history is private because it carried personal data). The
+# explorer publishes `repo` and `commit` only for a public repository; a row
+# in a private one publishes its origin and date alone.
 #
 # Fields: floor (12-hex first-add commit in the registry today), origin
 # (agent | person | loop | null), created (UTC, the first commit's date),

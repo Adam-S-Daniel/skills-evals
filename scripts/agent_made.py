@@ -158,25 +158,32 @@ def load_traced(path: Path = ORIGINS_FILE) -> dict:
     return out
 
 
-def _apply_traced(item: dict, row: dict | None, rule: str | None) -> None:
+def _apply_traced(item: dict, row: dict | None, rule: str | None,
+                  public: frozenset | None) -> None:
     """Replace a skill's first-add answer with its traced origin, when that
-    first add is still the copy or rename the row was traced past."""
+    first add is still the copy or rename the row was traced past. A commit
+    in a repository not on the `public` list is left out, with its name."""
     if row is None or not item["commit"] or item["commit"] != str(row["floor"])[:12]:
         return
     created = row.get("created")
+    shown = row.get("repo") in (public or frozenset())
     item.update({"origin": row.get("origin"), "created": created,
-                 "commit": row.get("commit"), "method": "traced", "repo": row.get("repo"),
+                 "commit": row.get("commit") if shown else None, "method": "traced",
                  "under_rule": created >= rule if created and rule else None})
+    if shown:
+        item["repo"] = row["repo"]
 
 
 def build(doc: dict, guidance: Path | None, registries: dict, manifest: list | None,
-          traced: dict | None = None) -> dict:
+          traced: dict | None = None, public: frozenset | None = None) -> dict:
     """The `agent_made` block for an explorer document `doc`.
 
     `guidance` is the _agent-guidance checkout; `registries` maps a registry
     name to its checkout path; `manifest` is agents-md/eval-coverage.yml's rows.
     Any of them missing or shallow leaves those subjects' origin unknown.
     `traced` is load_traced()'s map; None reads the repository's file.
+    `public` is the public repositories' names: a traced commit elsewhere is
+    published without its sha or repository.
     """
     traced = load_traced() if traced is None else traced
     g_ok = usable(guidance)
@@ -209,7 +216,7 @@ def build(doc: dict, guidance: Path | None, registries: dict, manifest: list | N
                                    f"plugins/*/skills/{ident}/SKILL.md",
                                    f"skills/{ident}/SKILL.md"), "first-add"
         items.append(_record("skill", ident, commit, method, rule, impact))
-        _apply_traced(items[-1], traced.get((reg, ident)), rule)
+        _apply_traced(items[-1], traced.get((reg, ident)), rule, public)
 
     files = {r["id"]: r.get("file", BASE_MD) for r in (manifest or [])
              if isinstance(r, dict) and "id" in r}
