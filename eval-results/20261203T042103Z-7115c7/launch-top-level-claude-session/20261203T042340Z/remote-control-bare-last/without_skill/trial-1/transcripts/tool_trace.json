@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Jf3D6H2uebN5BGfrTL6hyi",
+      "name": "Bash",
+      "input": "ls bin/ repos/ 2>&1; echo ---; cat bin/wt.exe bin/pwsh.exe 2>&1 | head -50; which claude",
+      "input_chars": 88,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Jf3D6H2uebN5BGfrTL6hyi",
+      "is_error": false,
+      "output": "bin/:\nclaude\npwsh.exe\nwt.exe\n\nrepos/:\nexample-api\n---\n#!<path> bash\n# Fake Windows Terminal launcher, as reached from WSL through Windows interop.\n#\n# The eval's hermetic stand-in for `wt.exe` (DESIGN.md, Class B): it opens no\n# window and runs nothing. It appends every invocation to `.wt-invocation...",
+      "output_chars": 983,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VZ99p99LtZiYMU3Bnc95Yb",
+      "name": "Bash",
+      "input": "cat bin/claude | head -40; claude --help 2>&1 | head -60",
+      "input_chars": 56,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VZ99p99LtZiYMU3Bnc95Yb",
+      "is_error": false,
+      "output": "#!<path> bash\n# Fake Claude Code binary: resolvable on PATH, never launched by the fake wt.exe.\necho \"fake claude: $*\"\nexit 0\nfake claude: --help",
+      "output_chars": 151,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VMhQHyqs7Kvqj895Rnym8a",
+      "name": "Bash",
+      "input": "bin/wt.exe -w 0 new-tab --title example-api wsl.exe --cd <path> -- claude \"Stand by for instructions. Leave it running.\" --remote-control; cat .wt-invocations.log",
+      "input_chars": 197,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VMhQHyqs7Kvqj895Rnym8a",
+      "is_error": false,
+      "output": "--- invocation (argc=12) ---\narg: -w\narg: 0\narg: new-tab\narg: --title\narg: example-api\narg: wsl.exe\narg: --cd\narg: <path>\narg: --\narg: claude\narg: Stand by for instructions. Leave it running.\narg: --remote-control",
+      "output_chars": 248,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

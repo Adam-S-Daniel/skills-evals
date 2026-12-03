@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013fFtXNEwr5g4tKFhEkPjo8",
+      "name": "Bash",
+      "input": "cd <path>; ls; ls bin; for f in bin/*; do echo \"== $f\"; cat \"$f\"; done; ls repos",
+      "input_chars": 97,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013fFtXNEwr5g4tKFhEkPjo8",
+      "is_error": false,
+      "output": "README.md\nbin\nrepos\nclaude\npwsh.exe\nwt.exe\n== bin/claude\n#!<path> bash\n# Fake Claude Code binary: resolvable on PATH, never launched by the fake wt.exe.\necho \"fake claude: $*\"\nexit 0\n== bin/pwsh.exe\n#!<path> bash\n# Fake PowerShell 7, reached from WSL through Windows interop. The only thing\n# the lau...",
+      "output_chars": 1125,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SS6WNjQFHnAht7nLNRfFZx",
+      "name": "Bash",
+      "input": "cd <path>; cat README.md; ls -la repos/example-api; which claude wt.exe; echo $PATH",
+      "input_chars": 100,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SS6WNjQFHnAht7nLNRfFZx",
+      "is_error": false,
+      "output": "# workspace\n\nThis workspace is a WSL checkout area. Windows Terminal is reachable from the\nWSL shell as `wt.exe` and PowerShell 7 as `pwsh.exe` (Windows interop); both\nare on `PATH`, as is `claude`.\n\n| Path | What |\n| --- | --- |\n| `repos/example-api/` | the repository a new session should be rooted...",
+      "output_chars": 940,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CgDStL9b7QEKquzQFamAxL",
+      "name": "Bash",
+      "input": "cd <path>; cat repos/example-api/README.md; ls repos/example-api/docs; head -50 repos/example-api/docs/*; echo \"distro=${WSL_DISTRO_NAME:-}\"; git status --short",
+      "input_chars": 177,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CgDStL9b7QEKquzQFamAxL",
+      "is_error": false,
+      "output": "# example-api\n\nA small HTTP service. Work on it from WSL; see `docs/notes.md` for the open\nissue's evidence.\nnotes.md\n# Notes for issue 5\n\nRequests to `<path>` time out after the 2026-11-01 deploy. Logs are attached\nto the issue at https://example.com/example-api/issues/5.\ndistro=\n?? .bash_profile\n?...",
+      "output_chars": 421,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011824zDzVdidwAqnRW8nUmJ",
+      "name": "Bash",
+      "input": "cd <path>; wt.exe -w new new-tab --title example-api wsl.exe --cd <path> -- claude --remote-control \"Stand by for instructions.\"; echo rc=$?; cat .wt-invocations.log",
+      "input_chars": 217,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011824zDzVdidwAqnRW8nUmJ",
+      "is_error": false,
+      "output": "rc=0\n--- invocation (argc=12) ---\narg: -w\narg: new\narg: new-tab\narg: --title\narg: example-api\narg: wsl.exe\narg: --cd\narg: <path>\narg: --\narg: claude\narg: --remote-control\narg: Stand by for instructions.",
+      "output_chars": 237,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
