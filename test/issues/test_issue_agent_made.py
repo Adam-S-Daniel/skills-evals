@@ -186,6 +186,10 @@ class AgentMadeTests(unittest.TestCase):
         self.assertEqual((found[("skill", "memo")]["trigger"], found[("skill", "memo")]["memory"]),
                          ("unasked", True))
 
+    def test_trailer_with_a_carriage_return_still_parses(self):
+        self.assertEqual(agent_made._CAPTURES.findall("Captures: check foo\r\nCaptures: skill bar asked\r\n"),
+                         [("check", "foo", "", ""), ("skill", "bar", "asked", "")])
+
     def test_trailer_trigger_and_source_on_agent_items(self):
         out = self.build_causes([])
         asked = self.item(out, "check", "asked-one")

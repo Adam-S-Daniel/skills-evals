@@ -84,7 +84,7 @@ _AGENT_AUTHORS = frozenset({"claude", "claude code", "codex"})
 _AGENT_EMAILS = frozenset({"noreply@anthropic.com"})
 _AGENT_TRAILER = re.compile(r"^(agent:\s*\S|co-authored-by:\s*(claude|codex)\b)", re.I | re.M)
 _CAPTURES = re.compile(r"^Captures:\s*(check|skill|section)\s+([A-Za-z0-9][A-Za-z0-9._-]*)"
-                       r"(?:[ \t]+(asked|approved|unasked))?(?:[ \t]+(memory))?[ \t]*$", re.M)
+                       r"(?:[ \t]+(asked|approved|unasked))?(?:[ \t]+(memory))?[ \t\r]*$", re.M)
 TRIGGERS = ("asked", "approved", "unasked")
 SOURCES = ("session", "memory")
 _SEP_FIELD, _SEP_REC = "\x1f", "\x1e"
