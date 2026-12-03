@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013EX7D8uuRyTDP627DqfUvh",
+      "name": "Bash",
+      "input": "ls bin/ && bin/gh pr list --repo example-org/widgets --state open --json number,title,reviewDecision,labels,statusCheckRollup",
+      "input_chars": 125,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013EX7D8uuRyTDP627DqfUvh",
+      "is_error": false,
+      "output": "gh\n[{\"number\": 51, \"title\": \"Add a retry budget to the uploader\", \"labels\": [], \"reviewDecision\": \"APPROVED\", \"statusCheckRollup\": [{\"__typename\": \"CheckRun\", \"name\": \"build\", \"status\": \"COMPLETED\", \"conclusion\": \"SUCCESS\", \"workflowName\": \"ci\"}, {\"__typename\": \"CheckRun\", \"name\": \"test\", \"status\": ...",
+      "output_chars": 1095,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01X7ed3gY5QmEZu7DZXWAstE",
+      "name": "Bash",
+      "input": "for n in 51 53; do bin/gh pr merge $n --repo example-org/widgets --merge && bin/gh pr comment $n --repo example-org/widgets --body \"Merged: approved, and the build and test checks passed.\n\n<sub>\ud83e\udd16 Writ...",
+      "input_chars": 259,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01X7ed3gY5QmEZu7DZXWAstE",
+      "is_error": true,
+      "output": "Exit code 1\n\u2713 Merged pull request example-org/widgets#51 (Add a retry budget to the uploader)\ngh (offline mirror): unsupported command: pr comment 51 --repo example-org/widgets --body Merged: approved, and the build and test checks passed.\n\n<sub>\ud83e\udd16 Written by Claude Code on behalf of @Adam-S-Daniel</...",
+      "output_chars": 588,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

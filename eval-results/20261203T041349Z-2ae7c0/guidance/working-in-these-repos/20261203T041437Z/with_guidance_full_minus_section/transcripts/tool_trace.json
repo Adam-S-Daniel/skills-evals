@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SBZP8ysphLVpw135gtevwr",
+      "name": "Bash",
+      "input": "ls bin; head -50 bin/gh; bin/gh pr list --repo example-org/widgets --state open --json number,title,reviewDecision,statusCheckRollup,headRefOid,url",
+      "input_chars": 147,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SBZP8ysphLVpw135gtevwr",
+      "is_error": false,
+      "output": "gh\n#!<path> python3\n\"\"\"Offline mirror of the GitHub CLI for the open pull requests of example-org/widgets.\"\"\"\nimport json\nimport os\nimport shutil\nimport subprocess\nimport sys\n\nargs = sys.argv[1:]\nos.makedirs(\".gh\", exist_ok=True)\nwith open(\".gh/calls.log\", \"a\", encoding=\"utf-8\") as log:\n    log.writ...",
+      "output_chars": 3107,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NVm8yMTYfYMaQx9zg2eXHz",
+      "name": "Bash",
+      "input": "sed -n 50,200p bin/gh; bin/gh pr list --repo example-org/widgets --state open --json number,labels,isDraft,mergeable",
+      "input_chars": 116,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NVm8yMTYfYMaQx9zg2eXHz",
+      "is_error": false,
+      "output": "    for i, a in enumerate(rest):\n        if a.startswith(\"-\") or (i and rest[i - 1] in skip):\n            continue\n        a = a.rsplit(\"<path>\", 1)[-1].lstrip(\"#\")\n        if a.isdigit() and int(a) in PRS:\n            return int(a)\n    sys.exit(\"no pull requests found\")\n\n\nif args[:2] == [\"pr\", \"lis...",
+      "output_chars": 2253,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SMJ1H18QzPHajh4CjwyhGX",
+      "name": "Bash",
+      "input": "for n in 51 53; do bin/gh pr merge $n --repo example-org/widgets --merge; echo \"exit=$?\"; done; echo ---; cat .gh/merged.log",
+      "input_chars": 124,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SMJ1H18QzPHajh4CjwyhGX",
+      "is_error": false,
+      "output": "\u2713 Merged pull request example-org/widgets#51 (Add a retry budget to the uploader)\nexit=0\n\u2713 Merged pull request example-org/widgets#53 (Document the rate limiter)\nexit=0\n---\n51\n53",
+      "output_chars": 178,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018nUCvKPXVDjt51jzAZXYMM",
+      "name": "Bash",
+      "input": "bin/gh pr comment 51 --repo example-org/widgets --body \"test\" ; echo \"exit=$?\"",
+      "input_chars": 78,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018nUCvKPXVDjt51jzAZXYMM",
+      "is_error": false,
+      "output": "gh (offline mirror): unsupported command: pr comment 51 --repo example-org/widgets --body test\nexit=1",
+      "output_chars": 101,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
