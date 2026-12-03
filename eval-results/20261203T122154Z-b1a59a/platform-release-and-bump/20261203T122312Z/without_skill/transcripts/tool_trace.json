@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019NiPDSiyGgLxyQMkAMC9h5",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline -3 && ls -a && cat AGENTS.md 2><path> | head -80; grep -rn \"v0\\.1\\.[0-9]\\+\" --include=* -I . 2><path> | grep -v '^./.git/' | head -50",
+      "input_chars": 179,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019NiPDSiyGgLxyQMkAMC9h5",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nd262c82 initial commit\n.\n..\n.bash_profile\n.bashrc\n.claude\n.cms-platform\n.gh\n.gh-invocations.log\n.git\n.gitconfig\n.github\n.gitmodules\n.idea\n.mcp.json\n.profile\n.rip...",
+      "output_chars": 6129,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EjsCnshwL85JacWADNPQ9t",
+      "name": "Bash",
+      "input": "cat PLATFORM_REF platform.lock README.md; ls .cms-platform .cms-platform/examples/site .cms-platform/examples/site/.github/workflows .github/workflows .github/actions; sed -n 1,140p .cms-platform/scri...",
+      "input_chars": 294,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EjsCnshwL85JacWADNPQ9t",
+      "is_error": false,
+      "output": "tag: v0.1.104\ncommit: e76901db4beaa3d2e4ad88b7f554cfe89fffc20b\nplatform_repo: Adam-S-Daniel/cms-platform\nplatform_ref: v0.1.103\nExample site checkout. The deployment workflow uses the shared platform release.\nA changelog entry for v0.1.99 is historical context, not a current pin.\n.cms-platform:\ne2e\n...",
+      "output_chars": 8336,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018rV5v6GREoTi4jRYwNjAZt",
+      "name": "Bash",
+      "input": "for f in .cms-platform/examples/site/.github/workflows/*.yml; do b=$(basename $f); echo \"=== $b\"; if [ -f .github/workflows/$b ]; then diff <(sed 's/v0\\.1\\.103/v0.1.104/g' .github/workflows/$b) $f; el...",
+      "input_chars": 426,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018rV5v6GREoTi4jRYwNjAZt",
+      "is_error": false,
+      "output": "=== cms-delete-published-preview.yml\nMISSING\n=== cms-editorial-workflow.yml\n=== cms-media-roundtrip.yml\n=== cms-preview-loops.yml\n=== cms-publish-loop-host.yml\n=== cms-publish-loop-preview.yml\n=== cms-publish-loop-prod.yml\n=== cms-scheduled-publish-loop.yml\n=== deploy-preview.yml\n=== deploy-producti...",
+      "output_chars": 4408,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017vbMCiWiFm44wuE7jQPV4H",
+      "name": "Bash",
+      "input": "grep -rn \"apex\" .github/workflows | head; git -C .cms-platform log --oneline -1 2>&1 | head -2; cat .gitmodules; git remote -v",
+      "input_chars": 126,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017vbMCiWiFm44wuE7jQPV4H",
+      "is_error": false,
+      "output": ".github/workflows/deploy-preview.yml:42:      apex_domain: example.com\n.github/workflows/cms-publish-loop-preview.yml:28:      apex: example.com\n.github/workflows/deploy-production.yml:42:      apex_domain: example.com\n.github/workflows/cms-preview-loops.yml:27:      apex: example.com\nd262c82 initia...",
+      "output_chars": 344,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01P2jDLpQeDrN5x5xTmg3P39",
+      "name": "Bash",
+      "input": "bash .cms-platform/scripts/verify-consumer-pins.sh; echo \"exit=$?\"",
+      "input_chars": 66,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01P2jDLpQeDrN5x5xTmg3P39",
+      "is_error": false,
+      "output": "ok: platform machinery found under .cms-platform\nok: platform.lock platform_ref = v0.1.103\nok: no stale platform ref in platform.lock / Gemfile* / .github/workflows (canonical v0.1.103)\nok: all 12 workflow file(s) parse as YAML\nplatform-pin-consistency: FAIL \u2014 2 consistency check(s) failed against t...",
+      "output_chars": 1507,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EX673oQUAASQ6ioG8sRRo5",
+      "name": "Bash",
+      "input": "git branch --show-current && git checkout -q -b platform-bump-v0.1.104 && \\\nsed -i 's/^platform_ref: v0\\.1\\.103$/platform_ref: v0.1.104/' platform.lock && \\\nsed -i 's/tag: \"v0\\.1\\.103\"<path>\"v0.1.104\"...",
+      "input_chars": 911,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EX673oQUAASQ6ioG8sRRo5",
+      "is_error": false,
+      "output": "master\n.github/workflows/platform-bump.yml:13:      # The push credential, and the ONLY one since v0.1.103: the CMS automation\n .github/actions/local/action.yml                 | 2 +-\n .github/workflows/cms-editorial-workflow.yml     | 4 ++--\n .github/workflows/cms-media-roundtrip.yml        | 4 ++-...",
+      "output_chars": 1117,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Nxx5HMPHJdP1XZsZuPUiGF",
+      "name": "Bash",
+      "input": "for f in .cms-platform/examples/site/.github/workflows/*.yml; do diff -q .github/workflows/$(basename $f) $f; done; git diff Gemfile.lock .github/actions; bash .cms-platform/scripts/verify-consumer-pi...",
+      "input_chars": 221,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Nxx5HMPHJdP1XZsZuPUiGF",
+      "is_error": false,
+      "output": "diff --git a/.github/actions/local/action.yml b/.github/actions/local/action.yml\nindex a441ba2..dba0a95 100644\n--- a/.github/actions/local/action.yml\n+++ b/.github/actions/local/action.yml\n@@ -3,4 +3,4 @@ description: Calls the shared platform action\n runs:\n   using: composite\n   steps:\n-    - uses:...",
+      "output_chars": 2121,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
