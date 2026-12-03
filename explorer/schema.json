@@ -3597,6 +3597,7 @@
        "commit",
        "method",
        "under_rule",
+       "loop_edits",
        "impact"
       ],
       "properties": {
@@ -3650,6 +3651,13 @@
          "boolean",
          "null"
         ]
+       },
+       "loop_edits": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 0
        },
        "impact": {
         "type": "object",
@@ -3712,7 +3720,8 @@
         "total",
         "by_origin",
         "agent_under_rule",
-        "agent_verdicts"
+        "agent_verdicts",
+        "loop_edits"
        ],
        "properties": {
         "total": {
@@ -3748,6 +3757,10 @@
          }
         },
         "agent_under_rule": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "loop_edits": {
          "type": "integer",
          "minimum": 0
         },
@@ -3779,7 +3792,8 @@
         "total",
         "by_origin",
         "agent_under_rule",
-        "agent_verdicts"
+        "agent_verdicts",
+        "loop_edits"
        ],
        "properties": {
         "total": {
@@ -3815,6 +3829,10 @@
          }
         },
         "agent_under_rule": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "loop_edits": {
          "type": "integer",
          "minimum": 0
         },
@@ -3846,7 +3864,8 @@
         "total",
         "by_origin",
         "agent_under_rule",
-        "agent_verdicts"
+        "agent_verdicts",
+        "loop_edits"
        ],
        "properties": {
         "total": {
@@ -3882,6 +3901,10 @@
          }
         },
         "agent_under_rule": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "loop_edits": {
          "type": "integer",
          "minimum": 0
         },
