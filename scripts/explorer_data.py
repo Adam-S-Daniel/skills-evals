@@ -2638,6 +2638,11 @@ def _finish_contract(doc: dict, public: frozenset) -> None:
                     raise Refused("an activity URL is not the one built for its row")
         if not set(activity.get("repos") or []) <= public:
             raise Refused("activity names a repository that is not public")
+    made = doc.get("agent_made")
+    if made is not None:
+        for item in made.get("items") or []:
+            if "repo" in item and item["repo"] not in public:
+                raise Refused("agent_made names a repository that is not public")
     spend = doc.get("spend")
     if spend is not None:
         if set(spend) != {"generated_at", "weeks", "total", "rates"}:
@@ -2820,7 +2825,8 @@ def main(argv: list[str] | None = None) -> int:
                              {n: e["path"] for n, e in
                               compute_gates.flag_registries(args.registry).items()},
                              load_manifest(args.guidance_manifest),
-                             load_causes(args.evals_dir / "agent-made-causes.yml"))
+                             load_causes(args.evals_dir / "agent-made-causes.yml"),
+                             public=public_repos)
             if args.guidance is not None and private_subjects is None else None)
         text = finish(doc, public_repos)
         validate(doc)

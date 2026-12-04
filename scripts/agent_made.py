@@ -18,9 +18,11 @@ created it, read from local full-history checkouts with `git log`, no network:
     (`--diff-filter=A`), a section's `## <heading>` line in its file, a check
     id's first appearance under `templates/agent-checks/` (`git log -S`).
 
-A section that was renamed dates from its rename; a skill carried over when
-the registry restarted (ADR 0013) dates from the restart. Both are noted as
-the method's known floor, never guessed past.
+A section that was renamed dates from its rename. A skill whose first add is
+a bulk copy or a rename (the registry restart, ADR 0013; cms-platform's copy
+from adamdaniel.ai) takes the origin traced by hand past it from
+`evals/agent-made-origins.yml` (method `traced`), but only while that first
+add is still the row's `floor` commit; otherwise the copy stays the floor.
 
 The commit's `origin` is `loop`, `agent` or `person`, tested in that order
 (skills-evals#1214), because the loop's own work also carries agent marks:
@@ -70,12 +72,14 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import loop_activity
+import yaml
 
 RULE_HEADING = "## Turn lessons into checks, skills and guidance"
 RULE_FALLBACK = "becomes a check first"
 BASE_MD = "agents-md/base.md"
 CHECKS_DIR = "templates/agent-checks"
 KINDS = ("check", "skill", "section")
+ORIGINS_FILE = Path(__file__).resolve().parent.parent / "evals" / "agent-made-origins.yml"
 
 # Keep in step with the gates' `user.name` (test_loop_identities_match_the_gates).
 _LOOP_AUTHORS = frozenset({"skills-evals draft-gate bot", "skills-evals improve-gate bot"})
@@ -271,16 +275,48 @@ def _section_range(repo: Path, heading: str, path: str) -> str | None:
     return f"{start},{end}"
 
 
+def load_traced(path: Path = ORIGINS_FILE) -> dict:
+    """{(registry, skill): row} from evals/agent-made-origins.yml."""
+    rows = (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("skills") or []
+    out = {}
+    for r in rows:
+        if r.get("origin") not in ("agent", "loop", "person", None):
+            raise ValueError(f"{path.name}: {r.get('skill')}: bad origin {r.get('origin')!r}")
+        out[(r["registry"], r["skill"])] = r
+    return out
+
+
+def _apply_traced(item: dict, row: dict | None, rule: str | None,
+                  public: frozenset | None) -> None:
+    """Replace a skill's first-add answer with its traced origin, when that
+    first add is still the copy or rename the row was traced past. A commit
+    in a repository not on the `public` list is left out, with its name."""
+    if row is None or not item["commit"] or item["commit"] != str(row["floor"])[:12]:
+        return
+    created = row.get("created")
+    shown = row.get("repo") in (public or frozenset())
+    item.update({"origin": row.get("origin"), "created": created,
+                 "commit": row.get("commit") if shown else None, "method": "traced",
+                 "under_rule": created >= rule if created and rule else None})
+    if shown:
+        item["repo"] = row["repo"]
+
+
 def build(doc: dict, guidance: Path | None, registries: dict, manifest: list | None,
-          causes: list | None = None) -> dict:
+          causes: list | None = None, traced: dict | None = None,
+          public: frozenset | None = None) -> dict:
     """The `agent_made` block for an explorer document `doc`.
 
     `guidance` is the _agent-guidance checkout; `registries` maps a registry
     name to its checkout path; `manifest` is agents-md/eval-coverage.yml's rows.
     Any of them missing or shallow leaves those subjects' origin unknown.
     `causes` is evals/agent-made-causes.yml's rows (kind, id, trigger, source).
+    `traced` is load_traced()'s map; None reads the repository's file.
+    `public` is the public repositories' names: a traced commit elsewhere is
+    published without its sha or repository.
     """
     cause = _cause_rows(causes)
+    traced = load_traced() if traced is None else traced
     g_ok = usable(guidance)
     rule = rule_since(guidance) if g_ok else None
     g_caps = captures(guidance) if g_ok else {}
@@ -320,6 +356,7 @@ def build(doc: dict, guidance: Path | None, registries: dict, manifest: list | N
             edits = loop_edits(reg_ok[reg], commit, "--",
                                f":(glob)plugins/*/skills/{ident}/**", f"skills/{ident}/")
         items.append(_record("skill", ident, commit, method, rule, impact, cause, edits))
+        _apply_traced(items[-1], traced.get((reg, ident)), rule, public)
 
     files = {r["id"]: r.get("file", BASE_MD) for r in (manifest or [])
              if isinstance(r, dict) and "id" in r}
