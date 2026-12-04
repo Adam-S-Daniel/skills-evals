@@ -3597,6 +3597,8 @@
        "commit",
        "method",
        "under_rule",
+       "trigger",
+       "source",
        "loop_edits",
        "impact"
       ],
@@ -3650,6 +3652,21 @@
         "type": [
          "boolean",
          "null"
+        ]
+       },
+       "trigger": {
+        "enum": [
+         "asked",
+         "approved",
+         "unasked",
+         null
+        ]
+       },
+       "source": {
+        "enum": [
+         "session",
+         "memory",
+         null
         ]
        },
        "loop_edits": {
@@ -3721,6 +3738,8 @@
         "by_origin",
         "agent_under_rule",
         "agent_verdicts",
+        "agent_triggers",
+        "agent_from_memory",
         "loop_edits"
        ],
        "properties": {
@@ -3757,6 +3776,38 @@
          }
         },
         "agent_under_rule": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "agent_triggers": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "asked",
+          "approved",
+          "unasked",
+          "unknown"
+         ],
+         "properties": {
+          "asked": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "approved": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "unasked": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "unknown": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "agent_from_memory": {
          "type": "integer",
          "minimum": 0
         },
@@ -3793,6 +3844,8 @@
         "by_origin",
         "agent_under_rule",
         "agent_verdicts",
+        "agent_triggers",
+        "agent_from_memory",
         "loop_edits"
        ],
        "properties": {
@@ -3829,6 +3882,38 @@
          }
         },
         "agent_under_rule": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "agent_triggers": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "asked",
+          "approved",
+          "unasked",
+          "unknown"
+         ],
+         "properties": {
+          "asked": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "approved": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "unasked": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "unknown": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "agent_from_memory": {
          "type": "integer",
          "minimum": 0
         },
@@ -3865,6 +3950,8 @@
         "by_origin",
         "agent_under_rule",
         "agent_verdicts",
+        "agent_triggers",
+        "agent_from_memory",
         "loop_edits"
        ],
        "properties": {
@@ -3901,6 +3988,38 @@
          }
         },
         "agent_under_rule": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "agent_triggers": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "asked",
+          "approved",
+          "unasked",
+          "unknown"
+         ],
+         "properties": {
+          "asked": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "approved": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "unasked": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "unknown": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "agent_from_memory": {
          "type": "integer",
          "minimum": 0
         },
