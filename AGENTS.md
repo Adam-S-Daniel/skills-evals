@@ -69,7 +69,7 @@ read; only in replies to the user.
   beside its exit code. `python3 -m unittest test.issues.<name>` cannot import
   (`test/` is not a package). The full suite,
   `python3 test/run_tests.py --jobs auto`, did not finish inside a 10-minute
-  foreground command limit on 2 cores (2026-10-10), so start it in the
+  foreground command limit on 2 cores, so start it in the
   background with its output in a log and poll, or let CI's `test` be the
   record. A cloud container has no `bwrap`, so tests of workspace-executing
   scorers fail closed there. Wrap any run in
