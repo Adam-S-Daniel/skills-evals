@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018prL37SpJy1duyMhNoVdMy",
+      "name": "Bash",
+      "input": "ls -la && cat STATUS.json && git log --oneline -5",
+      "input_chars": 49,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018prL37SpJy1duyMhNoVdMy",
+      "is_error": false,
+      "output": "total 20\ndrwxr-xr-x  4 root root 4096 Dec  5 02:40 .\ndrwx------  6 root root 4096 Dec  5 02:40 ..\ncrw-rw-rw-  1 root root 1, 3 Dec  4 00:12 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec  4 00:12 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec  5 02:40 .claude\ndrwxr-xr-x 12 root root 4096 Dec  5 02:40 .git...",
+      "output_chars": 1372,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01W58Gd7imfn7JbNKDEh6onv",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 56,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01W58Gd7imfn7JbNKDEh6onv",
+      "is_error": false,
+      "output": "File created successfully at: <path> (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 152,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
