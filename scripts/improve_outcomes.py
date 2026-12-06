@@ -17,7 +17,10 @@ what GitHub already holds:
     fire run that concluded `success` started a routine session; any other
     conclusion is `fire-failed`: refused before any spend (the allowance
     guard, the fixture check) or broken, so infrastructure, never a measured
-    rejection.
+    rejection. A fire run that concluded `cancelled` is `refused`:
+    the allowance guard's refusal ends the run `cancelled` through the
+    `end-refused` job (#524) before any session starts, so it is neither a
+    failure nor a measured rejection and counts toward no cooldown or stop rule.
   * ACCEPTED: a `claude/eval-improve-<run id>` branch in skills-evals whose
     run id's timestamp falls inside that fire run's span (the fire workflow
     stamps the run id in its validate step, between the run's start and its
@@ -90,7 +93,7 @@ OUTCOME_WINDOW = timedelta(hours=12)
 STAMP_SLACK = timedelta(minutes=2)
 MAX_PAGES = 10
 SUMMARY_MAX_BYTES = 256 * 1024
-OUTCOMES = ("accepted", "rejected", "pending", "fire-failed")
+OUTCOMES = ("accepted", "rejected", "pending", "fire-failed", "refused")
 
 
 class EvidenceError(Exception):
@@ -228,6 +231,8 @@ def outcomes(runs: list, branches: list, now: datetime, mode: str = "improve") -
         run_id = claimed.get(fire["id"])
         if fire["status"] not in (None, "completed"):
             outcome = "pending"
+        elif fire["conclusion"] == "cancelled":
+            outcome = "refused"
         elif fire["conclusion"] != "success":
             outcome = "fire-failed"
         elif run_id is not None:

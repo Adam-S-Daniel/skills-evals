@@ -857,6 +857,8 @@ def pause(skill: str, records: list, prs: list, on_hold: list, now: datetime,
         return "an attempt is in flight"
     failed = 0
     for record in reversed(mine):
+        if record["outcome"] == "refused":
+            continue  # an allowance-guard refusal started nothing: neutral
         if record["outcome"] != "fire-failed":
             break
         failed += 1

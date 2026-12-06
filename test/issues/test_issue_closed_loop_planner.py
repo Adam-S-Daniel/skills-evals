@@ -152,6 +152,15 @@ class TitleAndOutcomeTests(unittest.TestCase):
         self.assertEqual(got, [(1, "accepted"), (2, "rejected"), (3, "fire-failed"),
                                (4, "pending"), (5, "pending")])
 
+    def test_a_cancelled_fire_is_a_refusal_not_a_failure(self):
+        # The allowance guard's refusal ends the run `cancelled` (#524).
+        t = NOW - timedelta(days=3)
+        runs = [fire(1, "Fire eval routine: improve writing-adrs ", t, conclusion="cancelled"),
+                fire(2, "Fire eval routine: improve writing-adrs ", t + timedelta(hours=1),
+                     conclusion="failure")]
+        got = [(r["fire_run"], r["outcome"]) for r in io_mod.outcomes(runs, [], NOW)]
+        self.assertEqual(got, [(1, "refused"), (2, "fire-failed")])
+
     def test_an_unreadable_branch_skill_matches_only_a_unique_span(self):
         t = NOW - timedelta(days=1)
         runs = [fire(1, "Fire eval routine: improve a ", t, seconds=120),
@@ -372,6 +381,18 @@ class PauseTests(unittest.TestCase):
         self.assertIsNone(self.pause(two))
         three = two + [rec("writing-adrs", "fire-failed", NOW - timedelta(hours=1))]
         self.assertIn("failed 3 times", self.pause(three))
+
+    def test_refusals_neither_count_nor_break_the_failure_streak(self):
+        failed = [rec("writing-adrs", "fire-failed", NOW - timedelta(hours=h)) for h in (5, 4)]
+        refused = [rec("writing-adrs", "refused", NOW - timedelta(hours=h)) for h in (3, 2, 1)]
+        # Three refusals after two failures: still only two failures, so no pause.
+        self.assertIsNone(self.pause(failed + refused))
+        # Refusals alone never pause.
+        self.assertIsNone(self.pause(refused))
+        # A refusal between failures does not hide the third failure.
+        mixed = [failed[0], refused[0], failed[1],
+                 rec("writing-adrs", "fire-failed", NOW - timedelta(hours=1))]
+        self.assertIn("failed 3 times", self.pause(mixed))
 
     def test_after_a_merge_wait_for_the_with_arm(self):
         accepted = [rec("writing-adrs", "accepted", NOW - timedelta(days=5))]
