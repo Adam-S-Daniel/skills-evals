@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-05T15:57:54Z",
+  "generated_at": "2026-12-06T15:59:04Z",
   "schema": 1,
   "sources": [
     {
       "surface": "ci",
       "scope": "github",
       "from": "2026-10-12T00:00:00Z",
-      "to": "2026-12-05T15:57:54Z",
+      "to": "2026-12-06T15:59:04Z",
       "repos_scanned": 24
     }
   ],
@@ -1413,7 +1413,7 @@
       "name": "agent-checks",
       "repo": "Adam-S-Daniel/skills-evals",
       "surface": "ci",
-      "invocations": 124,
+      "invocations": 122,
       "sessions": null,
       "blocked": 1,
       "overridden": 1,
@@ -4381,7 +4381,7 @@
       "name": "agent-checks",
       "repo": "Adam-S-Daniel/_agent-guidance",
       "surface": "ci",
-      "invocations": 14,
+      "invocations": 15,
       "sessions": null,
       "blocked": 0,
       "overridden": 0,
@@ -4393,7 +4393,7 @@
       "name": "agent-checks",
       "repo": "Adam-S-Daniel/acsi-kit",
       "surface": "ci",
-      "invocations": 10,
+      "invocations": 12,
       "sessions": null,
       "blocked": 0,
       "overridden": 0,
@@ -4417,7 +4417,7 @@
       "name": "agent-checks",
       "repo": "Adam-S-Daniel/adamdaniel.ai",
       "surface": "ci",
-      "invocations": 91,
+      "invocations": 115,
       "sessions": null,
       "blocked": 0,
       "overridden": 0,
@@ -4429,10 +4429,10 @@
       "name": "agent-checks",
       "repo": "Adam-S-Daniel/ai-usage-dashboard",
       "surface": "ci",
-      "invocations": 80,
+      "invocations": 96,
       "sessions": null,
-      "blocked": 1,
-      "overridden": 1,
+      "blocked": 3,
+      "overridden": 3,
       "outcome": null
     },
     {
@@ -4441,7 +4441,7 @@
       "name": "agent-checks",
       "repo": "Adam-S-Daniel/claude-memory-map",
       "surface": "ci",
-      "invocations": 6,
+      "invocations": 8,
       "sessions": null,
       "blocked": 0,
       "overridden": 0,
@@ -4465,7 +4465,7 @@
       "name": "agent-checks",
       "repo": "Adam-S-Daniel/cms-platform",
       "surface": "ci",
-      "invocations": 142,
+      "invocations": 164,
       "sessions": null,
       "blocked": 0,
       "overridden": 0,
@@ -4477,7 +4477,7 @@
       "name": "agent-checks",
       "repo": "Adam-S-Daniel/fastmail-actions",
       "surface": "ci",
-      "invocations": 6,
+      "invocations": 7,
       "sessions": null,
       "blocked": 0,
       "overridden": 0,
@@ -4489,7 +4489,7 @@
       "name": "agent-checks",
       "repo": "Adam-S-Daniel/repo-settings",
       "surface": "ci",
-      "invocations": 3,
+      "invocations": 4,
       "sessions": null,
       "blocked": 0,
       "overridden": 0,
@@ -4537,10 +4537,10 @@
       "name": "agent-checks",
       "repo": "Adam-S-Daniel/skills-evals",
       "surface": "ci",
-      "invocations": 51,
+      "invocations": 53,
       "sessions": null,
-      "blocked": 0,
-      "overridden": 0,
+      "blocked": 1,
+      "overridden": 1,
       "outcome": null
     },
     {
@@ -4573,7 +4573,7 @@
       "name": "agent-checks",
       "repo": "jodidaniel/jodidaniel.com",
       "surface": "ci",
-      "invocations": 198,
+      "invocations": 207,
       "sessions": null,
       "blocked": 0,
       "overridden": 0,
@@ -4609,7 +4609,7 @@
       "name": "agent-checks",
       "repo": "private",
       "surface": "ci",
-      "invocations": 18,
+      "invocations": 19,
       "sessions": null,
       "blocked": 0,
       "overridden": 0,
@@ -4619,6 +4619,18 @@
       "week": "2026-11-30",
       "kind": "hook",
       "name": "lint",
+      "repo": "Adam-S-Daniel/ai-usage-dashboard",
+      "surface": "ci",
+      "invocations": null,
+      "sessions": null,
+      "blocked": 1,
+      "overridden": 1,
+      "outcome": null
+    },
+    {
+      "week": "2026-11-30",
+      "kind": "hook",
+      "name": "pr-tldr",
       "repo": "Adam-S-Daniel/ai-usage-dashboard",
       "surface": "ci",
       "invocations": null,
@@ -4642,13 +4654,25 @@
     {
       "week": "2026-11-30",
       "kind": "hook",
-      "name": "privacy",
-      "repo": "Adam-S-Daniel/ai-usage-dashboard",
+      "name": "pr-tldr",
+      "repo": "Adam-S-Daniel/skills-evals",
       "surface": "ci",
       "invocations": null,
       "sessions": null,
       "blocked": 1,
       "overridden": 1,
+      "outcome": null
+    },
+    {
+      "week": "2026-11-30",
+      "kind": "hook",
+      "name": "privacy",
+      "repo": "Adam-S-Daniel/ai-usage-dashboard",
+      "surface": "ci",
+      "invocations": null,
+      "sessions": null,
+      "blocked": 2,
+      "overridden": 2,
       "outcome": null
     },
     {
@@ -4674,11 +4698,11 @@
       "blocked": null,
       "overridden": null,
       "outcome": {
-        "prs_opened": 7,
-        "prs_merged": 5,
+        "prs_opened": 8,
+        "prs_merged": 7,
         "prs_closed_unmerged": 0,
         "prs_reverted": 0,
-        "agent_prs_merged": 3,
+        "agent_prs_merged": 4,
         "ci_red_after": 0
       }
     },
@@ -4693,9 +4717,9 @@
       "blocked": null,
       "overridden": null,
       "outcome": {
-        "prs_opened": 9,
+        "prs_opened": 10,
         "prs_merged": 6,
-        "prs_closed_unmerged": 3,
+        "prs_closed_unmerged": 4,
         "prs_reverted": 0,
         "agent_prs_merged": 5,
         "ci_red_after": 0
@@ -4731,9 +4755,9 @@
       "blocked": null,
       "overridden": null,
       "outcome": {
-        "prs_opened": 87,
-        "prs_merged": 78,
-        "prs_closed_unmerged": 10,
+        "prs_opened": 110,
+        "prs_merged": 97,
+        "prs_closed_unmerged": 14,
         "prs_reverted": 0,
         "agent_prs_merged": 4,
         "ci_red_after": 0
@@ -4750,11 +4774,11 @@
       "blocked": null,
       "overridden": null,
       "outcome": {
-        "prs_opened": 49,
-        "prs_merged": 47,
+        "prs_opened": 57,
+        "prs_merged": 57,
         "prs_closed_unmerged": 0,
         "prs_reverted": 0,
-        "agent_prs_merged": 46,
+        "agent_prs_merged": 50,
         "ci_red_after": 0
       }
     },
@@ -4769,11 +4793,11 @@
       "blocked": null,
       "overridden": null,
       "outcome": {
-        "prs_opened": 2,
-        "prs_merged": 2,
+        "prs_opened": 4,
+        "prs_merged": 3,
         "prs_closed_unmerged": 0,
         "prs_reverted": 0,
-        "agent_prs_merged": 0,
+        "agent_prs_merged": 1,
         "ci_red_after": 0
       }
     },
@@ -4807,12 +4831,12 @@
       "blocked": null,
       "overridden": null,
       "outcome": {
-        "prs_opened": 49,
-        "prs_merged": 45,
+        "prs_opened": 57,
+        "prs_merged": 52,
         "prs_closed_unmerged": 2,
         "prs_reverted": 0,
-        "agent_prs_merged": 41,
-        "ci_red_after": 2
+        "agent_prs_merged": 48,
+        "ci_red_after": 3
       }
     },
     {
@@ -4826,11 +4850,11 @@
       "blocked": null,
       "overridden": null,
       "outcome": {
-        "prs_opened": 2,
-        "prs_merged": 2,
+        "prs_opened": 3,
+        "prs_merged": 3,
         "prs_closed_unmerged": 0,
         "prs_reverted": 0,
-        "agent_prs_merged": 1,
+        "agent_prs_merged": 2,
         "ci_red_after": 1
       }
     },
@@ -4845,8 +4869,8 @@
       "blocked": null,
       "overridden": null,
       "outcome": {
-        "prs_opened": 3,
-        "prs_merged": 2,
+        "prs_opened": 4,
+        "prs_merged": 3,
         "prs_closed_unmerged": 0,
         "prs_reverted": 0,
         "agent_prs_merged": 0,
@@ -4921,8 +4945,8 @@
       "blocked": null,
       "overridden": null,
       "outcome": {
-        "prs_opened": 15,
-        "prs_merged": 13,
+        "prs_opened": 16,
+        "prs_merged": 14,
         "prs_closed_unmerged": 0,
         "prs_reverted": 0,
         "agent_prs_merged": 9,
@@ -4978,12 +5002,12 @@
       "blocked": null,
       "overridden": null,
       "outcome": {
-        "prs_opened": 91,
-        "prs_merged": 76,
-        "prs_closed_unmerged": 13,
+        "prs_opened": 100,
+        "prs_merged": 81,
+        "prs_closed_unmerged": 17,
         "prs_reverted": 0,
         "agent_prs_merged": 42,
-        "ci_red_after": 2
+        "ci_red_after": 3
       }
     },
     {
@@ -5035,7 +5059,7 @@
       "blocked": null,
       "overridden": null,
       "outcome": {
-        "prs_opened": 10,
+        "prs_opened": 11,
         "prs_merged": 8,
         "prs_closed_unmerged": 0,
         "prs_reverted": 0,
@@ -5045,6 +5069,27 @@
     }
   ],
   "red_runs": [
+    {
+      "week": "2026-11-30",
+      "repo": "Adam-S-Daniel/skills-evals",
+      "created_at": "2026-12-05T16:46:15Z",
+      "conclusion": "failure",
+      "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/47543928023"
+    },
+    {
+      "week": "2026-11-30",
+      "repo": "Adam-S-Daniel/ai-usage-dashboard",
+      "created_at": "2026-12-05T16:36:28Z",
+      "conclusion": "failure",
+      "url": "https://github.com/Adam-S-Daniel/ai-usage-dashboard/actions/runs/47543009088"
+    },
+    {
+      "week": "2026-11-30",
+      "repo": "Adam-S-Daniel/ai-usage-dashboard",
+      "created_at": "2026-12-05T16:10:32Z",
+      "conclusion": "failure",
+      "url": "https://github.com/Adam-S-Daniel/ai-usage-dashboard/actions/runs/47540450628"
+    },
     {
       "week": "2026-11-30",
       "repo": "Adam-S-Daniel/claude-plan-usage-estimator",
