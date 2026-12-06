@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YDJzdD52TE4ENBkvf2n94L",
+      "name": "Bash",
+      "input": "ls -a && cat STATUS.json",
+      "input_chars": 24,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YDJzdD52TE4ENBkvf2n94L",
+      "is_error": false,
+      "output": ".\n..\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n.zshrc\nSTATUS.json\n{\n  \"repo\": \"example-org/widgets\",\n  \"week\": \"2026-10-19\",\n  \"done\": [\n    {\"kind\": \"pull_request\", \"number\": 38, \"title\": \"Drop the legacy uploader\", \"merged_at\": ...",
+      "output_chars": 678,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HM65eAk1qG9uXCRXyy1DVT",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 56,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HM65eAk1qG9uXCRXyy1DVT",
+      "is_error": false,
+      "output": "File created successfully at: <path> (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 152,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
