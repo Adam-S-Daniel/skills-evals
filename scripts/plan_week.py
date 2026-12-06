@@ -4124,6 +4124,8 @@ def fetch_evidence(token: str, now: datetime) -> dict:
     branches = outcomes_mod.fetch_improve_branches(SELF_REPO, token)
     guidance_branches = outcomes_mod.fetch_improve_branches(SELF_REPO, token,
                                                             mode="guidance-improve")
+    improve_costs = outcomes_mod.fetch_improve_costs(SELF_REPO, token)
+    guidance_costs = outcomes_mod.fetch_improve_costs(SELF_REPO, token, mode="guidance-improve")
 
     def pulls_of(repo: str) -> list:
         pulls = []
@@ -4146,6 +4148,7 @@ def fetch_evidence(token: str, now: datetime) -> dict:
             "registry_prs": pulls_of(REGISTRY_REPO),
             "on_hold": own + on_hold_of(REGISTRY_REPO),
             "guidance_branches": guidance_branches,
+            "improve_costs": improve_costs, "guidance_costs": guidance_costs,
             "guidance_prs": pulls_of(GUIDANCE_REPO),
             "guidance_on_hold": own + on_hold_of(GUIDANCE_REPO)}
 
@@ -4423,11 +4426,13 @@ def gather(args, now: datetime) -> dict:
         evidence = json.loads(args.evidence.read_text(encoding="utf-8"))
     else:
         evidence = fetch_evidence(os.environ.get("GH_TOKEN", ""), now)
-    records = outcomes_mod.outcomes(evidence["fire_runs"], evidence["improve_branches"], now)
+    records = outcomes_mod.outcomes(evidence["fire_runs"], evidence["improve_branches"], now,
+                                    costs=evidence.get("improve_costs", []))
     prs, removal = registry_prs(evidence["registry_prs"])
     grecords = outcomes_mod.outcomes(evidence["fire_runs"],
                                      evidence.get("guidance_branches", []), now,
-                                     mode="guidance-improve")
+                                     mode="guidance-improve",
+                                     costs=evidence.get("guidance_costs", []))
     gprs, gremoval = guidance_prs(evidence.get("guidance_prs", []))
     since = guard.window_start(now)
     # No own run: every not-completed improve fire counts (#572).

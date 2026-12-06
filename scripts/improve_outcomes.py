@@ -28,6 +28,12 @@ what GitHub already holds:
     measured rejection, a refusal or a run that never finished; the evidence
     cannot tell them apart, so every one counts toward the cooldown and the
     stop rule, the conservative direction.
+  * LOST: no such branch `OUTCOME_WINDOW` after the fire, but the run's own
+    cost record (`improve-costs/<run id>.json` on `persistent/eval-results`,
+    whose stamp falls inside the fire's span and whose target is the same)
+    says `outcome: accepted`. The candidate was accepted and the routine never
+    pushed it (skills-evals#1221): infrastructure, never a measured rejection,
+    so it starts no cooldown and counts toward no stop rule.
   * PENDING: younger than that, with no branch yet.
 
 A guidance section's improve run (routine-eval-fire.yml's `guidance-improve`
@@ -90,7 +96,7 @@ OUTCOME_WINDOW = timedelta(hours=12)
 STAMP_SLACK = timedelta(minutes=2)
 MAX_PAGES = 10
 SUMMARY_MAX_BYTES = 256 * 1024
-OUTCOMES = ("accepted", "rejected", "pending", "fire-failed")
+OUTCOMES = ("accepted", "rejected", "pending", "fire-failed", "lost")
 
 
 class EvidenceError(Exception):
@@ -200,7 +206,20 @@ def charged_fires(runs: list) -> list:
     return sorted(fires, key=lambda f: (f["started"], f["id"]))
 
 
-def outcomes(runs: list, branches: list, now: datetime, mode: str = "improve") -> list:
+def _lost_fire(fire: dict, key: str, costs: list) -> bool:
+    """True when a cost record says this fire's run was accepted: its stamp is
+    inside the fire's span and its target is the fire's subject."""
+    for cost in costs:
+        stamp = run_id_time(cost.get("run_id")) if isinstance(cost, dict) else None
+        if stamp is not None and cost.get("outcome") == "accepted" \
+                and cost.get("target") == fire[key] \
+                and fire["started"] - STAMP_SLACK <= stamp <= fire["updated"] + STAMP_SLACK:
+            return True
+    return False
+
+
+def outcomes(runs: list, branches: list, now: datetime, mode: str = "improve",
+             costs: list = ()) -> list:
     """One record per `mode` fire, oldest first:
     {<key>, fire_run, at, outcome, run_id}, <key> `skill` (or `section` for
     guidance-improve). `branches` are {run_id, <key>} for each of that
@@ -208,7 +227,9 @@ def outcomes(runs: list, branches: list, now: datetime, mode: str = "improve") -
     `claude/eval-guidance-improve-<run id>`), <key> None when its summary
     could not be read. A branch is matched to at most one fire: the fire
     whose span holds its stamp and whose subject agrees (an unreadable one
-    matches only when one fire's span holds it)."""
+    matches only when one fire's span holds it). `costs` are the mode's cost
+    records ({run_id, target, outcome}); an accepted one with no branch makes
+    the fire `lost` once the window has passed."""
     key = KINDS[mode]["key"]
     fires = improve_fires(runs, mode)
     claimed: dict = {}
@@ -233,7 +254,7 @@ def outcomes(runs: list, branches: list, now: datetime, mode: str = "improve") -
         elif run_id is not None:
             outcome = "accepted"
         elif now - fire["started"] >= OUTCOME_WINDOW:
-            outcome = "rejected"
+            outcome = "lost" if _lost_fire(fire, key, costs) else "rejected"
         else:
             outcome = "pending"
         records.append({key: fire[key], "fire_run": fire["id"],
@@ -376,3 +397,40 @@ def fetch_improve_branches(repo: str, token: str, get=github_get,
             subject = None
         branches.append({"run_id": run_id, key: subject})
     return branches
+
+
+COSTS_DIR = "improve-costs"
+COSTS_BRANCH = "persistent/eval-results"
+COST_MAX_BYTES = 64 * 1024
+COST_NAME_RE = re.compile(r"([0-9]{8}T[0-9]{6}Z-[0-9a-f]{6})\.json")
+
+
+def fetch_improve_costs(repo: str, token: str, get=github_get, mode: str = "improve") -> list:
+    """{run_id, target, outcome} for each of `mode`'s cost records on the
+    results branch. A record is untrusted data: only those three fields are
+    read, each only when it has the expected shape."""
+    query = urllib.parse.urlencode({"ref": COSTS_BRANCH})
+    listing = get(f"/repos/{_repo(repo)}/contents/{COSTS_DIR}?{query}", token) or []
+    if not isinstance(listing, list):
+        raise EvidenceError("the contents API answered without a file list")
+    kind = KINDS[mode]
+    costs = []
+    for entry in listing:
+        name = entry.get("name") if isinstance(entry, dict) else None
+        match = COST_NAME_RE.fullmatch(name) if isinstance(name, str) else None
+        if match is None:
+            continue
+        body = get(f"/repos/{repo}/contents/{COSTS_DIR}/{name}?{query}", token,
+                   raw=True, cap=COST_MAX_BYTES)
+        try:
+            doc = json.loads(body) if body else None
+        except (ValueError, UnicodeDecodeError, RecursionError):
+            continue
+        if not isinstance(doc, dict) or doc.get("mode") != mode \
+                or doc.get("run_id") != match[1]:
+            continue
+        target, outcome = doc.get("target"), doc.get("outcome")
+        if isinstance(target, str) and kind["name_re"].fullmatch(target) \
+                and isinstance(outcome, str):
+            costs.append({"run_id": match[1], "target": target, "outcome": outcome})
+    return costs

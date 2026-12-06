@@ -152,6 +152,46 @@ class TitleAndOutcomeTests(unittest.TestCase):
         self.assertEqual(got, [(1, "accepted"), (2, "rejected"), (3, "fire-failed"),
                                (4, "pending"), (5, "pending")])
 
+    def test_an_accepted_cost_record_with_no_branch_is_lost(self):
+        t = NOW - timedelta(days=2)
+        run_id = stamp(t + timedelta(seconds=10))
+        cost = {"run_id": run_id, "target": "writing-adrs", "outcome": "accepted"}
+        runs = [fire(1, "Fire eval routine: improve writing-adrs ", t)]
+        other = [{**cost, "target": "other"}, {**cost, "outcome": "rejected"},
+                 {**cost, "run_id": stamp(t - timedelta(hours=3))}]
+
+        def outcome(branches, costs, now=NOW):
+            return io_mod.outcomes(runs, branches, now, costs=costs)[0]["outcome"]
+
+        self.assertEqual(outcome([], [cost]), "lost")
+        # With its branch it is accepted; without a matching accepted record, rejected.
+        self.assertEqual(outcome([{"run_id": run_id, "skill": "writing-adrs"}], [cost]),
+                         "accepted")
+        self.assertEqual(outcome([], other), "rejected")
+        self.assertEqual(outcome([], []), "rejected")
+        # Inside the window the attempt is still pending.
+        self.assertEqual(outcome([], [cost], now=t + timedelta(hours=1)), "pending")
+
+    def test_improve_costs_are_read_as_data(self):
+        good = {"run_id": "20261124T114514Z-16b13f", "mode": "improve", "target": "writing-adrs",
+                "outcome": "accepted"}
+        files = {"20261124T114514Z-16b13f.json": good,
+                 "20261124T114515Z-16b13f.json": {**good, "run_id": "20261124T114514Z-16b13f"},
+                 "20261124T114516Z-aaaaaa.json": {**good, "run_id": "20261124T114516Z-aaaaaa",
+                                                   "mode": "guidance-improve"},
+                 "20261124T114517Z-bbbbbb.json": {**good, "run_id": "20261124T114517Z-bbbbbb",
+                                                   "target": "../x"},
+                 "README.md": good}
+
+        def get(path, token, raw=False, cap=0):
+            if "/contents/improve-costs?" in path:
+                return [{"name": name} for name in files]
+            return json.dumps(files[path.split("improve-costs/")[1].split("?")[0]]).encode()
+
+        got = io_mod.fetch_improve_costs("o/r", "t", get=get)
+        self.assertEqual(got, [{"run_id": "20261124T114514Z-16b13f", "target": "writing-adrs",
+                                "outcome": "accepted"}])
+
     def test_an_unreadable_branch_skill_matches_only_a_unique_span(self):
         t = NOW - timedelta(days=1)
         runs = [fire(1, "Fire eval routine: improve a ", t, seconds=120),
@@ -372,6 +412,10 @@ class PauseTests(unittest.TestCase):
         self.assertIsNone(self.pause(two))
         three = two + [rec("writing-adrs", "fire-failed", NOW - timedelta(hours=1))]
         self.assertIn("failed 3 times", self.pause(three))
+
+    def test_a_lost_attempt_starts_no_cooldown(self):
+        lost = [rec("writing-adrs", "lost", NOW - timedelta(days=h)) for h in (3, 2, 1)]
+        self.assertIsNone(self.pause(lost))
 
     def test_after_a_merge_wait_for_the_with_arm(self):
         accepted = [rec("writing-adrs", "accepted", NOW - timedelta(days=5))]
