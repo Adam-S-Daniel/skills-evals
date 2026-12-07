@@ -1195,6 +1195,8 @@ def cloud_guidance_tally(root, now: datetime, weeks: int = DEFAULT_WEEKS) -> dic
             if kept is None or when < kept[0]:
                 first[record["session"]] = (when, record)
     tally = {"guidance": {}, "checks": {}, "listed_full": {}, "listing_recorded": False,
+             "versions": [version_record(when, skill_usage.SURFACE_CLOUD, record)
+                          for when, record in first.values()],
              "records_scanned": len(first),
              "earliest": min((when for when, _ in first.values()), default=None)}
     for when, record in first.values():
@@ -1211,6 +1213,115 @@ def cloud_guidance_tally(root, now: datetime, weeks: int = DEFAULT_WEEKS) -> dic
         if installed and listing == "full":
             tally["listed_full"][week] = tally["listed_full"].get(week, 0) + 1
     return tally
+
+
+# --- Guidance versions per surface (skills-evals#1223) -----------------------
+# A session's loaded base.md version is the 8-hex `guidance_version` of its
+# guidance-load record: local ones in the hook's own sessions.jsonl (read with
+# `--guidance-records`), cloud ones in cloud-guidance.jsonl. The census
+# publishes only whether it equals the current version ("current" or "older"),
+# per surface and a fixed entrypoint enum, never a version id.
+
+VERSION_RE = re.compile(r"[0-9a-f]{8}", re.ASCII)
+#: The transcript entrypoints named; any other value publishes as `other`, a
+#: record with none as `unknown`.
+ENTRYPOINTS = ("cli", "claude-desktop", "sdk-cli", "local-agent", "remote_projects",
+               "remote_trigger", "remote_mobile")
+ENTRYPOINT_OTHER, ENTRYPOINT_UNKNOWN = "other", "unknown"
+#: A surface still loading an older version this long after base.md changed
+#: is an alert, and the newest session of the last this many days is read.
+VERSION_ALERT_AFTER = timedelta(days=2)
+VERSION_RECENT = timedelta(days=7)
+LOCAL_RECORDS_FILE = "sessions.jsonl"
+
+
+def default_guidance_records() -> str:
+    """Where the guidance-load hook writes local records, by its own rule."""
+    state = os.environ.get("XDG_STATE_HOME") or os.path.join(
+        os.path.expanduser("~"), ".local", "state")
+    return os.path.join(state, "fleet-guidance", LOCAL_RECORDS_FILE)
+
+
+def version_record(when: datetime, surface: str, record: dict) -> dict | None:
+    """One session's version facts from a guidance-load record: {when,
+    surface, name (entrypoint enum), version}; None unless it is a full
+    session with a well-formed version."""
+    version = record.get("guidance_version")
+    if record.get("state") != GUIDANCE_FULL or not isinstance(version, str) \
+            or not VERSION_RE.fullmatch(version):
+        return None
+    entry = record.get("surface")
+    name = (ENTRYPOINT_UNKNOWN if entry is None else
+            entry if isinstance(entry, str) and entry in ENTRYPOINTS else ENTRYPOINT_OTHER)
+    return {"when": when, "surface": surface, "name": name, "version": version}
+
+
+def local_version_records(path, now: datetime, weeks: int = DEFAULT_WEEKS) -> list[dict]:
+    """`version_record`s from the hook's sessions.jsonl at `path`, one per
+    session (the earliest line), inside the census window. A record of a
+    remote session is the cloud's, so it is skipped here. Unreadable files and
+    malformed lines are skipped without a trace."""
+    wanted = set(window_weeks(now, weeks))
+    start = datetime.fromisoformat(skill_usage.week_monday(window_weeks(now, weeks)[-1])
+                                   ).replace(tzinfo=timezone.utc)
+    target = Path(path)
+    if target.is_symlink() or not target.is_file():
+        return []
+    try:
+        lines = target.read_text(encoding="utf-8").splitlines()
+    except (OSError, UnicodeDecodeError):
+        return []
+    first: dict[str, tuple[datetime, dict]] = {}
+    for line in lines:
+        try:
+            record = json.loads(line)
+        except ValueError:
+            continue
+        if not isinstance(record, dict) or record.get("kind") != "guidance-load" \
+                or record.get("remote") is True or not isinstance(record.get("session"), str) \
+                or not isinstance(record.get("ts"), str):
+            continue
+        when = parse_ts(record["ts"])
+        when = None if when is None else when.astimezone(timezone.utc)
+        if when is None or when < start or iso_week(when) not in wanted:
+            continue
+        kept = first.get(record["session"])
+        if kept is None or when < kept[0]:
+            first[record["session"]] = (when, record)
+    return [r for r in (version_record(w, skill_usage.SURFACE_LOCAL, rec)
+                        for w, rec in first.values()) if r is not None]
+
+
+def version_report(records: list, now: datetime, current: str | None = None) -> dict | None:
+    """The `guidance-version` rows and source facts for `records`.
+
+    The current version is `current` when given, else the version of the
+    newest cloud session (a cloud session installs main's base.md). None
+    without a record to tell it by. `changed_at` is when that version was
+    first seen in any record, so it is a floor if the window began later.
+    Returns {"rows": {(week, surface, name, outcome): n}, "changed_at",
+    "surfaces": [{surface, name, newest}]}, where `newest` reads each surface
+    and entrypoint's newest full session of the last seven days."""
+    records = [r for r in records if r is not None]
+    if current is None:
+        cloud = [r for r in records if r["surface"] == skill_usage.SURFACE_CLOUD]
+        current = max(cloud, key=lambda r: r["when"])["version"] if cloud else None
+    if current is None:
+        return None
+    seen = [r["when"] for r in records if r["version"] == current]
+    rows: dict = {}
+    newest: dict = {}
+    for r in records:
+        outcome = "current" if r["version"] == current else "older"
+        key = (iso_week(r["when"]), r["surface"], r["name"], outcome)
+        rows[key] = rows.get(key, 0) + 1
+        if r["when"] > now - VERSION_RECENT and r["when"] <= now:
+            slot = (r["surface"], r["name"])
+            if slot not in newest or r["when"] > newest[slot][0]:
+                newest[slot] = (r["when"], outcome)
+    return {"rows": rows, "changed_at": min(seen) if seen else None,
+            "surfaces": [{"surface": s, "name": n, "newest": o}
+                         for (s, n), (_, o) in sorted(newest.items())]}
 
 
 def census_counts(projects_dir: Path, now: datetime,
@@ -1687,7 +1798,8 @@ def build_weekly_document(tally: dict, now: datetime,
                           weeks: int = DEFAULT_WEEKS, hooks: dict | None = None,
                           cloud: dict | None = None, digests: tuple | None = None,
                           skill_keys: frozenset | None = None,
-                          cloud_hooks: dict | None = None) -> dict:
+                          cloud_hooks: dict | None = None,
+                          versions: dict | None = None) -> dict:
     """`usage/weekly-local.json`, built by `harness/skill_usage.py`, which
     owns its schema. The window starts at the Monday of its oldest week.
     `hooks` is `hook_tally()`'s result; None adds no hook rows or source.
@@ -1697,7 +1809,8 @@ def build_weekly_document(tally: dict, now: datetime,
     allowlist the census counted by name; it is published on the transcripts
     source so a reader can tell an untracked skill (counted under `other`)
     from an unused one. `cloud_hooks` is `cloud_hook_tally()`'s; None adds no
-    cloud hook rows or source."""
+    cloud hook rows or source. `versions` is `version_report()`'s; None adds
+    no `guidance-version` rows or source (skills-evals#1223)."""
     rows = [skill_usage.row(week, "skill", name, n,
                             tally["sessions"].get(name, {}).get(week, 0))
             for name, by_week in tally["invocations"].items()
@@ -1742,12 +1855,15 @@ def build_weekly_document(tally: dict, now: datetime,
             iso_week(cloud_hooks["earliest"]))).replace(tzinfo=timezone.utc)
         cloud_hook_source = {"from": max(start, first),
                              "records_scanned": cloud_hooks["records_scanned"]}
+    if versions is not None:
+        rows += [skill_usage.guidance_version_row(week, surface, name, outcome, n)
+                 for (week, surface, name, outcome), n in versions["rows"].items()]
     doc = skill_usage.document(rows, now, start, tally["sessions_scanned"],
                                None if hooks is None else hooks["runs_scanned"],
                                cloud_source,
                                None if skill_keys is None else
                                [k for k in skill_keys if SKILL_KEY_RE.fullmatch(k)],
-                               cloud_hook_source)
+                               cloud_hook_source, versions)
     if digests is not None:
         add_digest_rows(doc, *digests, now)
     return doc
@@ -2347,6 +2463,12 @@ def main() -> int:
                         help="agent-checks run logs, separated by the OS path "
                              "separator; missing files are skipped (default: "
                              "agent-checks' own default path)")
+    parser.add_argument("--guidance-records", default=None,
+                        help="the guidance-load hook's local sessions.jsonl; a missing "
+                             "file is skipped (default: the hook's own default path)")
+    parser.add_argument("--guidance-version", default=None,
+                        help="the current base.md version (8 hex); default is the "
+                             "newest cloud session's")
     parser.add_argument("--cloud-guidance", type=Path, default=None,
                         help="checkout of the private persistent/usage-events "
                              "branch; its events/*/cloud-guidance.jsonl are read "
@@ -2459,6 +2581,14 @@ def main() -> int:
                                         known if known is not None else frozenset())
                        if args.cloud_guidance is not None and args.cloud_guidance.is_dir()
                        else None)
+        if args.guidance_version is not None and not VERSION_RE.fullmatch(args.guidance_version):
+            print("--guidance-version is not 8 lowercase hex characters", file=sys.stderr)
+            return 2
+        version_records = local_version_records(
+            args.guidance_records or default_guidance_records(), now, args.weeks)
+        if cloud is not None:
+            version_records += cloud.get("versions", [])
+        versions = version_report(version_records, now, args.guidance_version)
         digests = None
         if args.event_store is not None:
             stored, start = store_digests(args.event_store), window_from(now, args.weeks)
@@ -2481,7 +2611,7 @@ def main() -> int:
                 digests = (plan, digest_rows(plan, entries, mirrors)[0])
         _write_json(args.weekly_out,
                     build_weekly_document(tally, now, args.weeks, hooks, cloud, digests,
-                                          allowlist, cloud_hooks))
+                                          allowlist, cloud_hooks, versions))
         calls = sum(sum(by_week.values()) for by_week in tally["invocations"].values())
         reads = sum(sum(by_week.values()) for by_week in tally.get("reads", {}).values())
         status += f"; {calls} skill invocations, {reads} skill reads -> {args.weekly_out}"

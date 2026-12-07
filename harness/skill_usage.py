@@ -112,6 +112,14 @@ planner that read a missing census as "nobody uses anything" would rank every
 skill last on the strength of a machine that did not run.
 
 Stdlib only, no network; the caller supplies `now`.
+
+`guidance-version` rows (skills-evals#1223) say, per week, surface (`local` or
+`cloud`) and entrypoint (`name`: a fixed enum, `other` or `unknown`), how many
+full-guidance sessions loaded the current base.md (`outcome: "current"`) or an
+older one (`"older"`); the version id is never published. Their source,
+`scope: "guidance-versions"`, carries `changed_at` (when the current version
+was first seen in any record) and each surface's `newest` reading over the
+last 7 days, which the explorer turns into an alert two days after the change.
 """
 
 from __future__ import annotations
@@ -128,7 +136,12 @@ SCHEMA = 1
 SURFACE_LOCAL = "local"
 SURFACE_CLOUD = "cloud"
 #: Kinds that count sessions: their invocations are always null.
-SESSION_KINDS = ("guidance", "guidance-check", "listing")
+SESSION_KINDS = ("guidance", "guidance-check", "listing", "guidance-version")
+#: The source that says whether a base.md change has reached each surface
+#: (skills-evals#1223): `changed_at`, and per surface the newest full
+#: session's `newest` reading, `current` or `older`.
+VERSION_SCOPE = "guidance-versions"
+VERSION_OUTCOMES = ("current", "older")
 CLOUD_SCOPE = "guidance-records"
 #: The source of the cloud `hook` rows: present only when hook records exist.
 CLOUD_HOOK_SCOPE = "hook-records"
@@ -207,6 +220,29 @@ def listing_row(iso_week_label: str, state: str, sessions: int,
     return {**row(iso_week_label, "listing", state, None, sessions), "surface": surface}
 
 
+def guidance_version_row(iso_week_label: str, surface: str, entrypoint: str,
+                         outcome: str, sessions: int) -> dict:
+    """One `guidance-version` row: `sessions` full-guidance sessions that week
+    on `surface` (local or cloud), started from `entrypoint` (a fixed enum,
+    never a free string), whose loaded base.md version was `outcome`
+    (`current` or `older` than the current base.md). The version id itself is
+    never published."""
+    return {**row(iso_week_label, "guidance-version", entrypoint, None, sessions),
+            "surface": surface, "outcome": outcome}
+
+
+def version_source(floor: datetime, now: datetime, changed_at: datetime | None,
+                   surfaces: list[dict]) -> dict:
+    """The source of the `guidance-version` rows. `changed_at` is when the
+    current base.md version was first seen in any record (None: no current
+    version could be told). `surfaces` lists {surface, name, newest} for each
+    surface and entrypoint with a full session in the last seven days."""
+    return {"surface": SURFACE_LOCAL, "scope": VERSION_SCOPE,
+            "from": floor.strftime(STAMP), "to": now.strftime(STAMP),
+            "changed_at": None if changed_at is None else changed_at.strftime(STAMP),
+            "surfaces": surfaces}
+
+
 def guidance_check_row(iso_week_label: str, result: str, sessions: int) -> dict:
     """One cloud guidance-check row: `sessions` sessions that week whose
     check value report was `result` (match, mismatch, none, absent or unknown)."""
@@ -264,7 +300,8 @@ def document(rows: list[dict], now: datetime, window_from: datetime,
              sessions_scanned: int, hook_runs_scanned: int | None = None,
              cloud_guidance: dict | None = None,
              skill_keys: list | None = None,
-             cloud_hooks: dict | None = None) -> dict:
+             cloud_hooks: dict | None = None,
+             guidance_versions: dict | None = None) -> dict:
     """The whole file: exactly `generated_at`, `schema`, `sources`, `rows`.
 
     `cloud_guidance` is {"from": datetime, "records_scanned": n, optionally
@@ -288,6 +325,9 @@ def document(rows: list[dict], now: datetime, window_from: datetime,
     if cloud_hooks is not None:
         sources.append(cloud_hook_source(cloud_hooks["from"], now,
                                          cloud_hooks["records_scanned"]))
+    if guidance_versions is not None:
+        sources.append(version_source(window_from, now, guidance_versions["changed_at"],
+                                      guidance_versions["surfaces"]))
     return {
         "generated_at": now.strftime(STAMP),
         "schema": SCHEMA,
@@ -298,7 +338,8 @@ def document(rows: list[dict], now: datetime, window_from: datetime,
 
 def _sort_key(entry: dict) -> tuple:
     return (entry["week"], entry["kind"], entry["name"], entry["repo"] or "",
-            entry["surface"], entry.get("digest") or "", entry["runner"] or "")
+            entry["surface"], entry.get("digest") or "", entry["runner"] or "",
+            entry.get("outcome") or "")
 
 
 #: What a publish whose private store could not be read carries forward from

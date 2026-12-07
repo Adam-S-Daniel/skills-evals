@@ -165,7 +165,7 @@ class ShapeAndMathTests(unittest.TestCase):
         self.assertEqual(sorted(d), ["activity", "alerts", "context_drift_held", "context_drift_unknown",
                                      "coverage", "discarded_runs", "evals", "fires_without_results",
                                      "fixture_queue", "generated_at",
-                                     "guidance", "hooks", "lesson_funnel", "lessons",
+                                     "guidance", "guidance_versions", "hooks", "lesson_funnel", "lessons",
                                      "newest_run", "policy", "removal_policy", "removed_skills",
                                      "roster", "schema_version",
                                      "skills", "source", "spend", "usage"])

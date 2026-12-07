@@ -323,6 +323,8 @@ _DIGEST_RE = re.compile(r"(?<![0-9a-fA-F])[0-9a-fA-F]{64}(?![0-9a-fA-F])")
 COPY_WEEKS = 2
 #: A `skill-records` source read longer ago than this decides no alert.
 COPY_SOURCE_DAYS = 14
+#: Days a surface may keep loading an older base.md before it alerts (#1223).
+GUIDANCE_VERSION_ALERT_DAYS = 2
 #: Auto-heal (Adam, 2026-11-29: show the alert only when healing fails):
 #: the newest completed _agent-guidance skills-lock-bump run must have
 #: succeeded and started this recently for cloud delivery to count as
@@ -1994,6 +1996,47 @@ def usage_counts(tree: Path) -> tuple:
     return counts, window
 
 
+def guidance_versions(tree: Path, now: datetime) -> tuple:
+    """(`guidance_versions` for the document, its alerts) from the
+    `guidance-versions` source of `usage/weekly-local.json` (skills-evals#1223).
+
+    One `guidance-version` alert per surface and entrypoint whose newest full
+    session of the last week loaded an older base.md than the current one, once
+    base.md has been current for `GUIDANCE_VERSION_ALERT_DAYS` days. The
+    summary is {"changed_at", "alert_after_days", "surfaces": [{surface, name,
+    newest}]}, or None when the source is missing, stale, or could not tell the
+    current version: unknown, never clean."""
+    doc = skill_usage.load(tree / "usage" / "weekly-local.json")
+    source = None if doc is None else next(
+        (s for s in doc["sources"] if s.get("scope") == skill_usage.VERSION_SCOPE), None)
+    read = skill_usage.parse_ts(source.get("to")) if source else None
+    changed = skill_usage.parse_ts(source.get("changed_at")) if source else None
+    surfaces = source.get("surfaces") if source else None
+    if (read is None or changed is None or read > now or not isinstance(surfaces, list)
+            or now - read > timedelta(days=COPY_SOURCE_DAYS)):
+        return None, []
+    kept = [{"surface": e["surface"], "name": e["name"], "newest": e["newest"]}
+            for e in surfaces if isinstance(e, dict)
+            and e.get("surface") in (skill_usage.SURFACE_LOCAL, skill_usage.SURFACE_CLOUD)
+            and e.get("name") in (*model_usage_census.ENTRYPOINTS, model_usage_census.ENTRYPOINT_OTHER,
+                                model_usage_census.ENTRYPOINT_UNKNOWN)
+            and e.get("newest") in skill_usage.VERSION_OUTCOMES]
+    alerts = []
+    if now - changed >= timedelta(days=GUIDANCE_VERSION_ALERT_DAYS):
+        for entry in kept:
+            if entry["newest"] == "older":
+                found = {"kind": "guidance-version", "subject": "guidance",
+                         "surface": entry["surface"], "entrypoint": entry["name"],
+                         "changed_at": changed.strftime(skill_usage.STAMP),
+                         "text": (f"The newest {entry['surface']} session started from "
+                                  f"{entry['name']} still loaded an older version of the fleet "
+                                  f"guidance, although the current one has stood since "
+                                  f"{changed.date().isoformat()}.")}
+                alerts.append({**found, "finding_id": copy_alert_issues.finding_id(found)})
+    return {"changed_at": changed.strftime(skill_usage.STAMP),
+            "alert_after_days": GUIDANCE_VERSION_ALERT_DAYS, "surfaces": kept}, alerts
+
+
 def usage_digests(tree: Path) -> dict | None:
     """{"rows": skill-digest rows, "sources": {surface: skill-records source}}
     from `usage/weekly-local.json`; None without a readable file or without
@@ -2433,6 +2476,8 @@ def build(tree: Path, roster_path: Path, policy_path: Path, evals_dir: Path, as_
     alerts = build_alerts(gates_doc, regressions if isinstance(regressions, dict) else None,
                           issues or {}, {s["name"] for s in skills}, {s["id"] for s in sections}, cells)
     alerts += copy_alerts
+    version_summary, version_alerts = guidance_versions(tree, now)
+    alerts += version_alerts
     drift_unknown = drift_held = 0
     if (evals_dir / "scheduled.yml").is_file():
         try:
@@ -2497,7 +2542,7 @@ def build(tree: Path, roster_path: Path, policy_path: Path, evals_dir: Path, as_
         "skills": skills, "removed_skills": removed_list,
         "guidance": {"sections": sections, "removed": removed_sections(guidance_dir)},
         "discarded_runs": fleet_discards(skills, sections),
-        "coverage": coverage, "alerts": alerts,
+        "coverage": coverage, "alerts": alerts, "guidance_versions": version_summary,
         "context_drift_unknown": drift_unknown,
         "context_drift_held": drift_held, "fires_without_results": fires,
         "fixture_queue": fixture_queue, "lessons": lesson_doc, "usage": usage_window,
