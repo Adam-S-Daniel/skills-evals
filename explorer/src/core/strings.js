@@ -297,7 +297,7 @@ function buildStrings(you) {
   alertsNoneOther: 'No other open alerts.',
   alertKinds: { regression: 'Trending toward removal', retire: 'Suggested for removal', retired: 'Removed',
     'not-schedulable': 'Not being evaluated', 'context-drift': 'Context out of date',
-    'loaded-copy': 'Sessions load an old copy' },
+    'loaded-copy': 'Sessions load an old copy', 'guidance-version': 'Old guidance version' },
   // A regression alert on a target the loop has already decided: the scores
   // fell, but the decision is still the loop's verdict, not a trend to removal.
   alertRegressionDecided: 'Score fell, verdict stands',
