@@ -22,25 +22,11 @@
 # Rows below carry forward every DESIGN.md table row whose skill exists in a
 # registry today. `wj-next-break` and `sync-skills` are in that table but in no
 # registry now, so they have no row (a row would be a stale skip).
-# `test-canary`'s reason is corrected, not carried: no propagation arm
-# references it. Closed issue #17 built the propagation arms against
-# adam-agentskills' bundle only, so a cms-platform-bundle probe that asserts
-# test-canary is not built, and no open issue tracks it.
 # `add-from-address` and `add-received-from-addresses` are not in DESIGN.md's
 # table: the owner decided to skip them (relayed in the skills-evals#225 fix
 # round), and each SKILL.md says it only dispatches a fastmail-actions workflow
 # that acts on a real Fastmail account with a real API token.
 skips:
-  - registry: cms-platform
-    skill: test-canary
-    decision: no A/B
-    reason: >-
-      rechecked 2026-12-02, holds (SKILL.md unchanged since 2026-10-28;
-      proposed for removal in issue #1210): fails criterion 3 (the skill is a
-      no-op marker, so a with arm has nothing to score) and criterion 5 (a
-      verdict would change nothing); internal canary; carries no guidance; no
-      probe asserts its delivery (not built, untracked; closed issue #17
-      built other propagation arms)
   - registry: adam-agentskills
     skill: sync-cc-settings-between-wsl-and-windows
     decision: defer
