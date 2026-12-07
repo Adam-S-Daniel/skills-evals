@@ -14,15 +14,15 @@
   ],
   "problems": [],
   "publication": {
-    "as_of": "2026-12-06T17:16:27Z",
-    "guidance_revision": "ce959e74e0fe4cdeaf87fc13cb96615faa213bbe",
+    "as_of": "2026-12-07T21:58:55Z",
+    "guidance_revision": "fcf7af362e4cd0bf8b21f2d702cc7b3d3f5c38e1",
     "public_registry_revisions": {
-      "adam-agentskills": "0e0ecdbd2a094695ee2645769e1eeb6fd766d587",
-      "adamdaniel.ai": "df39cd030bd04de8004d190c9a5e2bf32fa16ecc",
-      "cms-platform": "c057a0c61b3fc3bfc408197249ed361e4df7d734"
+      "adam-agentskills": "3ea550ca74ba9f5071d05aff5372d9eead458f93",
+      "adamdaniel.ai": "6d1cff92b1f3006e9b527d6c16328aecc2cf6e5c",
+      "cms-platform": "b773f30024bb62252c2e44ecce2ae25ac8a1fcb4"
     },
-    "repository_revision": "377605b59879617e25cd3d5bac7132b7cea7c988",
-    "run_id": "47678038306"
+    "repository_revision": "53f3a79d4e54889eac7b1a148469e89cc48834a5",
+    "run_id": "47928815711"
   },
   "registries": [
     {
@@ -228,8 +228,8 @@
       "counts": {
         "covered": 8,
         "gap": 0,
-        "skipped": 3,
-        "total": 11
+        "skipped": 2,
+        "total": 10
       },
       "layout": "skills/*/SKILL.md",
       "name": "cms-platform",
@@ -315,14 +315,6 @@
           "registry": "cms-platform",
           "skill": "preview-environments",
           "status": "skipped"
-        },
-        {
-          "bundle": null,
-          "fixtures": 0,
-          "reason": "rechecked 2026-12-02, holds (SKILL.md unchanged since 2026-10-28; proposed for removal in issue #1210): fails criterion 3 (the skill is a no-op marker, so a with arm has nothing to score) and criterion 5 (a verdict would change nothing); internal canary; carries no guidance; no probe asserts its delivery (not built, untracked; closed issue #17 built other propagation arms)",
-          "registry": "cms-platform",
-          "skill": "test-canary",
-          "status": "skipped"
         }
       ],
       "url": "https://github.com/Adam-S-Daniel/cms-platform"
@@ -368,7 +360,7 @@
   "totals": {
     "covered": 26,
     "gap": 2,
-    "skipped": 10,
-    "total": 38
+    "skipped": 9,
+    "total": 37
   }
 }
