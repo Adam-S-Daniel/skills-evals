@@ -540,7 +540,12 @@ def build_lesson_funnel(funnel_path: Path | None, lesson_issues_path: Path | Non
       * hook-proposal issues in skills-evals (`--lesson-funnel` `hook_proposals`):
         closed completed is a check, closed not planned or as a duplicate nothing;
       * lesson-check pull requests (`agent/lesson-check-<id>` in
-        _agent-guidance, `--lesson-funnel` `lesson_check_prs`): merged is a check;
+        _agent-guidance, `--lesson-funnel` `lesson_check_prs`): merged is a check
+        only when its row says `adds_check` (it changes the fleet check file);
+        merged without it only recorded "not checkable", so it is nothing, and
+        a merged row that does not say is unknown. A PR for a lesson that a
+        counted memory issue already carries (`memory-<issue>-<n>`) is not
+        counted again;
       * memory promotion issues: closed completed is a check when its target is
         `agent-checks`, else guidance;
       * new-skill drafts (`draft-skill/<subject>` pull requests, `--draft-prs`):
@@ -574,6 +579,9 @@ def build_lesson_funnel(funnel_path: Path | None, lesson_issues_path: Path | Non
             note("hook-proposal", _issue_outcome(row, "check"))
     else:
         missing.append("hook-proposal")
+    memory_numbers = {row["number"] for row in (issues or {}).get("memory") or []
+                      if isinstance(row, dict) and memory_issue(row) is not None
+                      and type(row.get("number")) is int}
     if funnel is not None and isinstance(funnel.get("lesson_check_prs"), list):
         seen = set()
         for row in funnel["lesson_check_prs"]:
@@ -584,7 +592,15 @@ def build_lesson_funnel(funnel_path: Path | None, lesson_issues_path: Path | Non
                     or type(row.get("merged")) is not bool):
                 continue
             seen.add(row["number"])
-            note("lesson-check", _pr_outcome("merged" if row["merged"] else row["state"], "check"))
+            memory = re.search(r"memory-(\d+)-", row["head"])
+            if memory and int(memory.group(1)) in memory_numbers:
+                continue  # counted once, as the memory issue it came from
+            if row["merged"]:
+                adds = row.get("adds_check")
+                note("lesson-check", "check" if adds is True else
+                     "nothing" if adds is False else "unknown")
+            else:
+                note("lesson-check", _pr_outcome(row["state"], "check"))
     else:
         missing.append("lesson-check")
     if issues is not None and isinstance(issues.get("memory"), list):

@@ -632,15 +632,34 @@ jobs:
             && gh api --method GET --paginate --slurp \
               "repos/Adam-S-Daniel/_agent-guidance/pulls?state=all&per_page=100" \
               > "$RUNNER_TEMP/guidance-pulls.json" 2>/dev/null \
+            && { echo '{}' > "$RUNNER_TEMP/lesson-check-adds.json"
+                 # Whether a merged lesson-check PR adds a check or only
+                 # records "not checkable": it changes the fleet check file.
+                 # A failed lookup leaves the PR out (outcome unknown).
+                 for n in $(jq -r '[.[][] | select(.head.ref | startswith("agent/lesson-check-"))
+                                    | select(.merged_at != null) | .number] | .[]' \
+                              "$RUNNER_TEMP/guidance-pulls.json"); do
+                   if v=$(gh api --method GET --paginate \
+                            "repos/Adam-S-Daniel/_agent-guidance/pulls/$n/files?per_page=100" \
+                            --jq '.[].filename' 2>/dev/null); then
+                     if grep -qxF -- templates/agent-checks/agent-checks <<<"$v"; then b=true; else b=false; fi
+                     jq --arg n "$n" --argjson b "$b" '. + {($n): $b}' \
+                       "$RUNNER_TEMP/lesson-check-adds.json" > "$RUNNER_TEMP/adds.tmp" \
+                       && mv "$RUNNER_TEMP/adds.tmp" "$RUNNER_TEMP/lesson-check-adds.json"
+                   fi
+                 done; } \
             && jq -n --slurpfile hooks "$RUNNER_TEMP/hook-proposals.json" \
               --slurpfile pulls "$RUNNER_TEMP/guidance-pulls.json" \
+              --slurpfile adds "$RUNNER_TEMP/lesson-check-adds.json" \
               '{hook_proposals: [$hooks[0][][] | {number, state, state_reason, labels: [.labels[] | {name}]}
                                  + (if .pull_request then {pull_request: true} else {} end)],
                 lesson_check_prs: [$pulls[0][][] | select(.head.ref | startswith("agent/lesson-check-"))
-                                   | {head: .head.ref, number, state, merged: (.merged_at != null)}]}' \
+                                   | {head: .head.ref, number, state, merged: (.merged_at != null)}
+                                   + (if ($adds[0][(.number | tostring)] | type) == "boolean"
+                                      then {adds_check: $adds[0][(.number | tostring)]} else {} end)]}' \
               > "$out.tmp" 2>/dev/null \
             && mv "$out.tmp" "$out"; } || rc=$?
-          rm -f "$RUNNER_TEMP/hook-proposals.json" "$RUNNER_TEMP/guidance-pulls.json" "$out.tmp"
+          rm -f "$RUNNER_TEMP/hook-proposals.json" "$RUNNER_TEMP/guidance-pulls.json" "$RUNNER_TEMP/lesson-check-adds.json" "$RUNNER_TEMP/adds.tmp" "$out.tmp"
           if [ "$rc" -ne 0 ]; then
             rm -f "$out"
             echo "lesson outcomes unavailable (exit $rc)"

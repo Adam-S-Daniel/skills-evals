@@ -2768,7 +2768,7 @@ def main(argv: list[str] | None = None) -> int:
                         help="include_spend: whether `spend` is published")
     parser.add_argument("--lesson-funnel", type=Path, metavar="FILE",
                         help="{hook_proposals: [issue rows], lesson_check_prs: [{head, number, "
-                             "state, merged}]}; absent is unknown")
+                             "state, merged, adds_check?}]}; absent is unknown")
     parser.add_argument("--removal-state", type=Path, metavar="FILE",
                         help="{prs: [...], issues: [...]}: removal pull requests and issues "
                              "(load_removal_state); absent is unknown")

@@ -576,7 +576,11 @@ INFRASTRUCTURE_ERRORS = ("scorer_unavailable", "scorer_sandbox_unavailable",
                          # BUDGET_STOP_ERROR): no agent ran, so scoring it 0
                          # handed the arm that did run a free win and kept
                          # its cell from ever retiring.
-                         "budget_stop")
+                         "budget_stop",
+                         # The harness's own sandbox probe failed
+                         # (run_eval.py `sandbox_probe_failure`): the agent
+                         # never ran, so it must not score 0.
+                         "sandbox_unavailable")
 #: The start of a FAILED check's detail that names a scorer failure rather
 #: than anything the agent did: harness/scorers/commands.py's
 #: `ScorerSandboxUnavailable` message, `scorer_sandbox_unavailable exit=<n>`,
