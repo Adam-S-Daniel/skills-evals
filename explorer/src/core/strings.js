@@ -322,6 +322,7 @@ function buildStrings(you) {
   trendingIssue: (n) => n ? 'Issue #' + n : 'Details',
   // Numbers are rounded to 2 decimals by the caller, never here.
   trendOnFixture: 'On eval ',
+  alertPair: { alone: 'Section alone. ', in_situ: 'With the rest of the guidance. ' },
   trendKindNoun: { skill: 'skill', guidance: 'section' },
   // Sentence pieces for a "Trending toward removal" row. The caller formats
   // every number and builds the sentence, so a term can be a button.

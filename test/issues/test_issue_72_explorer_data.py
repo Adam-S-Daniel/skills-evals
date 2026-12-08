@@ -1056,6 +1056,30 @@ class AlertTests(unittest.TestCase):
         with self.assertRaises(jsonschema.ValidationError):
             jsonschema.validate(alert, {"$defs": schema["$defs"], "$ref": "#/$defs/alert"})
 
+    def test_a_guidance_regression_alert_names_its_pair(self):
+        # 2026-12-08: a section's alone and in-situ alerts read as one alert
+        # because the pair was dropped. It is carried, worded and validated.
+        rows = {"rows": [
+            {"subject": "guidance", "id": "sec-one", "fixture": "fx", "model": "model-b",
+             "pair": pair, "verdict": "regressed", "reason": "r"}
+            for pair in ("in_situ", "alone")] + [
+            {"subject": "skill", "id": "alpha", "fixture": "fx", "model": "model-a",
+             "pair": "alone", "verdict": "regressed", "reason": "r"}]}
+        alerts = [a for a in explorer_data.build_alerts(self.GATES, rows, {}, {"alpha"}, {"sec-one"})
+                  if a["kind"] == "regression"]
+        by = {(a["name"], a.get("pair")): a for a in alerts}
+        self.assertEqual(set(by), {("sec-one", "in_situ"), ("sec-one", "alone"), ("alpha", None)})
+        self.assertNotEqual(by[("sec-one", "in_situ")]["text"], by[("sec-one", "alone")]["text"])
+        self.assertIn("(section alone)", by[("sec-one", "alone")]["text"])
+        self.assertIn("(with the rest of the guidance)", by[("sec-one", "in_situ")]["text"])
+        import json, jsonschema
+        schema = json.loads(explorer_data.SCHEMA_PATH.read_text(encoding="utf-8"))
+        for alert in alerts:
+            jsonschema.validate(alert, {"$defs": schema["$defs"], "$ref": "#/$defs/alert"})
+        with self.assertRaises(jsonschema.ValidationError):
+            jsonschema.validate(dict(alerts[0], pair="both"),
+                                {"$defs": schema["$defs"], "$ref": "#/$defs/alert"})
+
     def test_alerts_about_unlisted_subjects_are_dropped(self):
         self.assertFalse([a for a in self.alerts() if a["name"] == "hidden"])
 

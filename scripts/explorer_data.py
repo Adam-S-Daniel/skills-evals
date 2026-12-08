@@ -316,6 +316,8 @@ MODE_NAMES = {("in_situ", "with"): "full", ("in_situ", "without"): "full_minus_s
 #: The section-alone pair's own arm, published only when `alone_decides`. Its
 #: control, `none`, is kept for the whole-guidance headline (full vs none).
 ALONE_MODES = frozenset({MODE_NAMES[("alone", "with")]})
+#: A guidance regression alert's pair, as its text words it.
+PAIR_WORDS = {"in_situ": "with the rest of the guidance", "alone": "section alone"}
 REGRESSION_MARKER = "skills-evals:regression:"
 _URL_RE = re.compile(r"https?://\S+")
 _DIGEST_RE = re.compile(r"(?<![0-9a-fA-F])[0-9a-fA-F]{64}(?![0-9a-fA-F])")
@@ -658,11 +660,16 @@ def build_alerts(gates_doc: dict, regressions: dict | None, issues: dict,
             continue
         policy = ((regressions or {}).get("policy") or {}).get("skills" if subject == "skill" else "guidance")
         detail = regression.bad_detail(row, policy) if isinstance(policy, dict) else None
+        # A guidance section has two pairs per cell (harness/gates.py
+        # GUIDANCE_PAIRS): without `pair` its alone and in-situ alerts read alike.
+        pair = row.get("pair") if subject == "guidance" and row.get("pair") in PAIR_WORDS else None
         alert = {"kind": "regression", "subject": subject, "name": name,
                  "model": row.get("model"), "fixture": row.get("fixture"),
                  "verdict": row["verdict"], **(detail or {}),
+                 **({"pair": pair} if pair else {}),
                  "text": f"{name} {row['verdict']}"
                          + (f" on {row['fixture']}" if row.get("fixture") else "")
+                         + (f" ({PAIR_WORDS[pair]})" if pair else "")
                          + (f": {row['reason']}" if row.get("reason") else "") + ".",
                  "url": regression_url(issues, subject, name)}
         alerts.append(alert)
