@@ -7,7 +7,7 @@
     "paired_context_delivery_verified": false,
     "total": 187
   },
-  "generated_at": "2026-12-07T17:30:53Z",
+  "generated_at": "2026-12-08T17:09:30Z",
   "include_private_names": false,
   "paused_removed": [
     {
@@ -26,9 +26,9 @@
     {
       "counts": {
         "covered": 16,
-        "gap": 0,
+        "gap": 1,
         "skipped": 7,
-        "total": 23
+        "total": 24
       },
       "layout": "plugins/*/skills/*/SKILL.md",
       "name": "adam-agentskills",
@@ -122,6 +122,14 @@
           "registry": "adam-agentskills",
           "skill": "workflow-path-audit",
           "status": "covered"
+        },
+        {
+          "bundle": "adam-coding-local",
+          "fixtures": 0,
+          "reason": null,
+          "registry": "adam-agentskills",
+          "skill": "claude-experiments",
+          "status": "gap"
         },
         {
           "bundle": "adam-coding-local",
@@ -225,8 +233,8 @@
       "counts": {
         "covered": 8,
         "gap": 0,
-        "skipped": 3,
-        "total": 11
+        "skipped": 2,
+        "total": 10
       },
       "layout": "skills/*/SKILL.md",
       "name": "cms-platform",
@@ -312,14 +320,6 @@
           "registry": "cms-platform",
           "skill": "preview-environments",
           "status": "skipped"
-        },
-        {
-          "bundle": null,
-          "fixtures": 0,
-          "reason": "rechecked 2026-12-02, holds (SKILL.md unchanged since 2026-10-28; proposed for removal in issue #1210): fails criterion 3 (the skill is a no-op marker, so a with arm has nothing to score) and criterion 5 (a verdict would change nothing); internal canary; carries no guidance; no probe asserts its delivery (not built, untracked; closed issue #17 built other propagation arms)",
-          "registry": "cms-platform",
-          "skill": "test-canary",
-          "status": "skipped"
         }
       ]
     },
@@ -363,8 +363,8 @@
   "status": "complete",
   "totals": {
     "covered": 26,
-    "gap": 2,
-    "skipped": 10,
+    "gap": 3,
+    "skipped": 9,
     "total": 38
   },
   "unresolved": []

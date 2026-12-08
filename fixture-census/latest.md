@@ -2,11 +2,11 @@
 
 | Registry | Skills | Covered | Skipped | GAP |
 |---|---:|---:|---:|---:|
-| adam-agentskills | 23 | 16 | 7 | 0 |
-| cms-platform | 11 | 8 | 3 | 0 |
+| adam-agentskills | 24 | 16 | 7 | 1 |
+| cms-platform | 10 | 8 | 2 | 0 |
 | adamdaniel.ai | 1 | 1 | 0 | 0 |
 | adam-agentskills-private | 3 | 1 | 0 | 2 |
-| **Total** | 38 | 26 | 10 | 2 |
+| **Total** | 38 | 26 | 9 | 3 |
 
 ## adam-agentskills
 
@@ -23,6 +23,7 @@
 | adam-coding-anywhere | skills-doctor | covered | 5 |  |
 | adam-coding-anywhere | vendor-release-impact-issues | covered | 5 |  |
 | adam-coding-anywhere | workflow-path-audit | covered | 6 |  |
+| adam-coding-local | claude-experiments | GAP | 0 |  |
 | adam-coding-local | launch-top-level-claude-session | covered | 4 |  |
 | adam-coding-local | migrate-claude-memory | skipped | 0 | rechecked 2026-11-25, holds on criterion 1 only: the 2026-11-25 local census (3002 sessions from 2026-10-05) counts no use, and the skill is in the local-only adam-coding-local plugin, so no cloud session loads it; its last recorded use is the week of 2026-09-21. Its surface is Bash over ~/.claude/projects, which a fake HOME can stand in for, so reopen it if use grows |
 | adam-coding-local | sync-cc-settings-between-wsl-and-windows | skipped | 0 | rechecked 2026-11-18, holds: fails criterion 1 (no recorded local use since 2026-09-14; the 2026-11-18 local census, from 2026-09-28, still counts none) and criterion 3 (needs Windows PowerShell 7 and the WSL UNC share, which a fixture cannot fake cheaply) |
@@ -50,7 +51,6 @@
 |  | platform-release-and-bump | covered | 1 |  |
 |  | post-failure-comment | covered | 1 |  |
 |  | preview-environments | skipped | 0 | rechecked 2026-11-07, holds: fails criterion 3 (the procedure acts on live AWS with real credentials, which a hermetic fixture cannot score) and criterion 2 (its failure mode, staleness, is now checked by cms-platform&#x27;s e2e/skill-references-fresh.test.js and adam-agentskills&#x27; scheduled scripts/check\_skill\_freshness.py); no recorded use, local since 2026-09-14 or cloud since 2026-11-02 |
-|  | test-canary | skipped | 0 | rechecked 2026-12-02, holds (SKILL.md unchanged since 2026-10-28; proposed for removal in issue #1210): fails criterion 3 (the skill is a no-op marker, so a with arm has nothing to score) and criterion 5 (a verdict would change nothing); internal canary; carries no guidance; no probe asserts its delivery (not built, untracked; closed issue #17 built other propagation arms) |
 
 ## adamdaniel.ai
 
