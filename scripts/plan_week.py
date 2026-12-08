@@ -1926,8 +1926,13 @@ def eval_items(ctx: dict, now: datetime) -> tuple:
         stakes = cell.get("stakes", "normal")
         if stakes == "none":
             continue  # a check enforces it; evals/stakes.yml names the check
-        # High stakes go first in every band but safety.
-        rank = 0 if stakes == "high" else 1
+        subject = ("guidance", cell["section"]) if cell.get("section") \
+            else ("skill", cell["skill"])
+        # High stakes go first in every band but safety, after a merged
+        # improvement's re-test (2026-12-08, skills-evals#1255: a re-test of
+        # launch-top-level-claude-session waited past a week behind other
+        # cells; cross-check improvement-retest-wait allows 7 days).
+        rank = -1 if awaiting_retest(ctx, subject) else 0 if stakes == "high" else 1
         item = eval_item(cell, ctx)
         price = costs.get(cell["model"], math.inf)
         least = min(cell["with_runs"], cell["without_runs"])
@@ -2019,8 +2024,6 @@ def eval_items(ctx: dict, now: datetime) -> tuple:
             band, order = None, None
         if band is None:
             continue
-        subject = ("guidance", cell["section"]) if cell.get("section") \
-            else ("skill", cell["skill"])
         block = (ctx.get("guidance_policy") if cell.get("section")
                  else ctx.get("policy")) or {}
         if (band == "recheck" or rechecking) and block.get("recheck_window_fire") is False:

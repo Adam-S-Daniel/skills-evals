@@ -125,6 +125,7 @@ evals/
     fixture.yaml           # tagged verifier exit, structural refs, caller set, replay restraint
     seed/                  # older consumer pins and fixed platform release machinery
   sync-cc-settings-between-wsl-and-windows/  # reviewed trigger-eval-set.json only, no fixture yet
+  budgeting-experiment-and-eval-runs/  # reviewed trigger-eval-set.json only, no fixture yet
   skills-doctor/           # A/B eval, Class B: diagnose what a session is
     bucketed-account-store/ # actually being delivered, when the account store
       fixture.yaml         # is bucketed per account and its copy of a skill is
@@ -215,6 +216,7 @@ scripts/
                            # measured rates averaged over the basis window in evals/forecast.yml,
                            # its old edge faded (ADR 0018)
   automatic_spend.py       # scheduled and event-fired jobs (tasks, workflows, workstation tasks) -> meter spend by category (evals/automatic-spend.yml)
+  cross_checks.py          # daily: each entry of evals/cross-checks.yml compares a measurement with a second source, one issue per failing check
 docs/
   rules.md, rules.json     # the keep, remove, pause and re-check rules, generated from the policy YAMLs
   forecasts/               # dated catch-up forecasts: measured assumptions and the report each run produced

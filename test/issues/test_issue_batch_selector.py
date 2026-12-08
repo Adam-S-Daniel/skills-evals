@@ -340,6 +340,23 @@ class PlanTests(unittest.TestCase):
         plan = self.plan(cells, previous, skills=skill("an improve pull request is open"))
         self.assertNotIn("evals/improved", {f["fixture"] for f in plan["fires"]})
 
+    def test_a_just_improved_subject_is_re_tested_ahead_of_high_stakes(self):
+        # skills-evals#1255: a merged improvement waited past the 7 days the
+        # improvement-retest-wait cross-check allows; when room fits one fire
+        # its re-test goes before even a high-stakes member's cell.
+        previous = record(1, [("skill", "in", 1)], started=NOW)
+        cells = [scell("in", stakes="high"), scell("improved")]
+        skills = {"improved": {"fixtures": 1, "holdout": "", "registry_ok": True,
+                               "verdict": "insufficient", "pause": plan_week.REMEASURE_PAUSE,
+                               "evidence": {"headroom": None, "targets": []}}}
+        plan = self.plan(cells, previous, skills=skills, room=0.05)
+        self.assertEqual([f["fixture"] for f in plan["fires"]], ["evals/improved"])
+        # Without the re-test pause, the high-stakes member goes first.
+        skills["improved"]["pause"] = None
+        both = record(1, [("skill", "in", 1), ("skill", "improved", 1)], started=NOW)
+        plan = self.plan(cells, both, skills=skills, room=0.05)
+        self.assertEqual([f["fixture"] for f in plan["fires"]], ["evals/in"])
+
     def test_every_guidance_member_is_in_the_focus(self):
         members = [("guidance", f"g{i}", 1) for i in range(4)]
         cells = [gcell(f"g{i}") for i in range(5)]
