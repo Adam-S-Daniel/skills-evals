@@ -307,8 +307,12 @@ IMPROVE ELIGIBILITY (rule A), per skill with fixtures under evals/<skill>/:
      fixtures is at least `MIN_GAIN` (propose_skill_edit's default gain). A
      skill below it (one that already passes at least 90% of its checks) can
      not be improved by an edit, so it becomes a `needs-harder-fixtures` work
-     item instead: the next step is a fixture it fails. Retiring skills and
-     skills outside adam-agentskills get none.
+     item instead: the next step is a fixture it fails. Retiring skills,
+     skills outside adam-agentskills and kept skills get none: no band fires
+     a new fixture's cell once its subject's verdict is `keep` (`eval_items`),
+     so the fixture would never be scored and the request never met
+     (2026-12-08). A kept skill still gets `needs-fixtures`, which is met by
+     the count alone.
   3. a target: some train check fails in at least 25% of at least 6 scored
      with-arm trials, at least twice, and has passed at least once in some
      arm. Infrastructure trials are not evidence (gates.trial_record).
@@ -356,8 +360,8 @@ IMPROVE ELIGIBILITY (rule A), per skill with fixtures under evals/<skill>/:
   `guidance-edit`, routed to a local run of the proposer) remains only for
   an eligible section whose id the fire workflow's `section` pattern
   (^[a-z0-9][a-z0-9-]{0,63}$) refuses. One with fewer fixtures and headroom
-  gets `needs-fixtures`, one without headroom `needs-harder-fixtures`, each
-  carrying its `section`. A section whose eval-coverage.yml row is `gap`
+  gets `needs-fixtures`, one without headroom `needs-harder-fixtures` (none
+  for a kept section, as for a kept skill), each carrying its `section`. A section whose eval-coverage.yml row is `gap`
   (tracked, no fixture yet; `guidance_gaps`) and that retirement does not
   own gets `needs-fixtures` with zero fixtures and unknown headroom, so its
   first fixture is asked for too.
@@ -2533,6 +2537,18 @@ def retirement_owner(ctx: dict, name: str, skill: dict | None = None,
     return None
 
 
+def subject_verdict(ctx: dict, name: str, guidance: bool = False) -> str | None:
+    """The gate verdict of a skill, or with `guidance` of a guidance section:
+    the one every cell of the subject carries (`gather`). A skill's is read
+    from ctx["gate_verdicts"] when gather supplied it, as `retirement_owner`
+    reads it."""
+    if guidance:
+        return ((ctx.get("guidance") or {}).get(name) or {}).get("verdict")
+    verdicts = ctx.get("gate_verdicts")
+    return (verdicts.get(name) if verdicts is not None
+            else ((ctx.get("skills") or {}).get(name) or {}).get("verdict"))
+
+
 def improve_items(ctx: dict, now: datetime) -> tuple:
     """(improve fires, work items, per-skill status, per-section guidance
     status, improve ranking). Candidates, skills and guidance sections, are
@@ -2558,7 +2574,12 @@ def improve_items(ctx: dict, now: datetime) -> tuple:
             reasons.append("its fixtures do not all name adam-agentskills")
         if headroom is None or headroom < MIN_GAIN:
             reasons.append("no train headroom")
-            if headroom is not None and skill["registry_ok"] and owner is None:
+            # A kept subject gets no harder-fixture request (2026-12-08): no
+            # band fires a new fixture's cell once its subject is kept
+            # (`eval_items`: more runs cannot change a keep), so the fixture
+            # would never be scored and the request could never be met.
+            if headroom is not None and skill["registry_ok"] and owner is None \
+                    and subject_verdict(ctx, name) != "keep":
                 work.append({"kind": "needs-harder-fixtures", "change_type": "fixture",
                              "skill": name, "fixtures": skill["fixtures"],
                              "headroom": headroom, "route": "issue"})
@@ -2673,8 +2694,13 @@ def improve_items(ctx: dict, now: datetime) -> tuple:
             # sections, which reach no session, merged unrun; skills-evals#862).
             # A paused section still gets fixture work when it lacks fixtures
             # or headroom (as on the skill side): a pause ends, and a harder
-            # fixture is what ends a ceiling pause.
+            # fixture is what ends a ceiling pause. A kept section gets no
+            # harder-fixture request, as on the skill side: its new fixture
+            # would never be fired.
             kind = "needs-harder-fixtures" if headroom < MIN_GAIN else "needs-fixtures"
+            if kind == "needs-harder-fixtures" \
+                    and subject_verdict(ctx, section, guidance=True) == "keep":
+                continue
             guidance_work.append({
                 "kind": kind, "change_type": "fixture", "skill": "", "section": section,
                 "fixtures": info["fixtures"], "headroom": headroom, "value": v,
@@ -2731,7 +2757,15 @@ def throttle_fixture_work(ctx: dict, work: list) -> tuple:
     subjects that have no verdict yet (skills-evals#1046). A new fixture adds
     a cell per roster model, so one on an undecided subject makes its
     verdict later and dearer. Of `work`'s `needs-fixtures` and
-    `needs-harder-fixtures` items, for a subject whose verdict is not `keep`:
+    `needs-harder-fixtures` items:
+
+      0. a skill's request, `keep` verdict or not, is withheld while a
+         fixture built for an earlier request is not on the schedule yet
+         (`awaiting_schedule`, the skill's `awaiting_schedule`): the plan
+         does not count that fixture or see a cell for it, so it would list
+         the same need again and the worker would build a duplicate;
+
+    and for a subject whose verdict is not `keep`:
 
       1. `needs-fixtures` is withheld, unless the subject has no fixture at
          all (nothing yet can decide it);
@@ -2745,7 +2779,15 @@ def throttle_fixture_work(ctx: dict, work: list) -> tuple:
          not apply.
 
     The share behind the allowance is `undecided_fixture_share` in
-    evals/batch-policy.yml. A subject whose verdict is `keep` is untouched.
+    evals/batch-policy.yml. Rules 1 to 3 leave a subject whose verdict is
+    `keep` untouched: the one request it can get is `needs-fixtures`
+    (`improve_items` lists no `needs-harder-fixtures` for it), which the
+    count of scheduled fixtures alone meets. Together the rules keep a
+    request from outrunning the last fixture built for it, which matters
+    because work_item_issues.py puts `agent-ready` back on a listed need:
+    rule 0 covers that fixture until it is scheduled, and from then on its
+    cell is one that can still move an undecided subject's verdict, so
+    rules 1 and 2 withhold the request until the cell is measured.
     Withheld items are {kind, skill, section, reason}."""
     allowance, price = ctx.get("fixture_allowance"), fixture_request_price(ctx)
     cells: dict = {}
@@ -2759,13 +2801,12 @@ def throttle_fixture_work(ctx: dict, work: list) -> tuple:
             continue
         section = item.get("section") or ""
         name = section or item["skill"]
-        if section:
-            verdict = ((ctx.get("guidance") or {}).get(section) or {}).get("verdict")
-        else:
-            verdicts = ctx.get("gate_verdicts")
-            verdict = (verdicts.get(name) if verdicts is not None
-                       else (ctx["skills"].get(name) or {}).get("verdict"))
-        if verdict == "keep":
+        if not section and ((ctx.get("skills") or {}).get(name) or {}).get("awaiting_schedule"):
+            withheld.append({"kind": item["kind"], "skill": item["skill"], "section": section,
+                             "reason": "a fixture built for this skill is not on the "
+                                       "schedule yet: wait for it before asking for another"})
+            continue
+        if subject_verdict(ctx, name, guidance=bool(section)) == "keep":
             kept.append(item)
             continue
         reason = None
@@ -3980,6 +4021,42 @@ def bare_cells(evals_dir: Path, gates_doc: dict, fire_runs: list) -> list:
     return out
 
 
+def awaiting_schedule(evals_dir: Path) -> dict:
+    """{skill directory: [fixture paths]} of the fixtures a request's pull
+    request added that are not on the schedule yet: listed in
+    evals/unscheduled.yml with `draft_new_skill.ISOLATION_REASON` (a skill
+    fixture arrives there, and routine-fixture-supply.yml gives it a context
+    and moves it to scheduled.yml), present on main, and carrying a valid
+    `origin:` (`fixture_pr_gate.origin_problem`). Until then it has no
+    planner cell and is not counted among its skill's fixtures, so the plan
+    still shows the need it was built for (`throttle_fixture_work`, rule 0).
+    Only a fixture with an origin is waited for: scripts/fixture_queue.py
+    reports that one when it stays off the schedule, so the wait cannot go
+    unseen. A missing file lists nothing; a malformed one raises ValueError
+    (`compute_gates.unscheduled_paths`)."""
+    import compute_gates  # noqa: PLC0415
+    import draft_new_skill  # noqa: PLC0415
+    import fixture_pr_gate  # noqa: PLC0415
+    import yaml  # noqa: PLC0415
+    if not compute_gates.unscheduled_paths(evals_dir):
+        return {}
+    rows = yaml.safe_load((evals_dir / "unscheduled.yml").read_text(encoding="utf-8"))["fixtures"]
+    out: dict = {}
+    for row in rows:
+        parts = row["path"].split("/")
+        if row.get("reason") != draft_new_skill.ISOLATION_REASON \
+                or len(parts) not in (2, 3) or parts[0] != "evals":
+            continue
+        try:
+            doc = yaml.safe_load((evals_dir.parent / row["path"] / "fixture.yaml")
+                                 .read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError, yaml.YAMLError):
+            continue
+        if isinstance(doc, dict) and fixture_pr_gate.origin_problem(doc.get("origin")) is None:
+            out.setdefault(parts[1], []).append(row["path"])
+    return out
+
+
 def skill_contexts(evals_dir: Path, tree: Path, as_of: str, registries: dict,
                    gates_doc: dict, records: list, prs: list, on_hold: list,
                    now: datetime) -> dict:
@@ -3988,6 +4065,10 @@ def skill_contexts(evals_dir: Path, tree: Path, as_of: str, registries: dict,
     import gates
     import yaml
     index = compute_gates.build_index(tree, evals_dir, as_of)
+    try:
+        waiting = awaiting_schedule(evals_dir)
+    except ValueError:
+        raise PlanError(SCHEDULE_FILES_MALFORMED) from None
     models = gates_doc["roster_models"]
     roster_changed = _git_time(evals_dir.parent, "evals/roster.yml")
     out = {}
@@ -4021,6 +4102,7 @@ def skill_contexts(evals_dir: Path, tree: Path, as_of: str, registries: dict,
                                _registry_time(registries, skill)) if t]
         out[skill] = {
             "fixtures": len(names), "holdout": holdout,
+            "awaiting_schedule": waiting.get(skill, []),
             "registry_ok": urls == {REGISTRY_URL},
             "verdict": gates_doc["skills"].get(skill, {}).get("verdict", "insufficient"),
             "evidence": train_evidence(cells, train),
