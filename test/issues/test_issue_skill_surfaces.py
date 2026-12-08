@@ -47,11 +47,21 @@ class ClassifyTests(unittest.TestCase):
         self.assertEqual(ss.classify("claude-desktop", "/tmp/x", "<scheduled-task>"), "harness")
 
     def test_windows_and_macos_temp_paths(self):
-        for cwd in ("C:\\Users\\example\\AppData\\Local\\Temp\\run", "D:\\work\\Temp\\run",
+        for cwd in ("C:\\Users\\example\\AppData\\Local\\Temp\\run",
+                    "c:\\users\\example\\appdata\\local\\temp",
+                    "/mnt/c/Users/example/AppData/Local/Temp/run",
+                    "C:\\Windows\\Temp\\run", "/var/tmp/run", "/tmp",
                     "/private/var/folders/ab/cd/T/run", "/var/folders/ab/cd/T/run"):
             with self.subTest(cwd=cwd):
                 self.assertEqual(ss.classify("cli", cwd, "hi"), "harness")
-        self.assertEqual(ss.classify("cli", "/home/example/t/run", "hi"), "cli")
+
+    def test_project_folders_named_temp_or_t_are_real_work(self):
+        for cwd in ("/home/example/t/run", "D:\\work\\Temp\\run", "D:\\repos\\temp",
+                    "/home/example/repos/T/app", "/home/example/temp", "/srv/tmp/app",
+                    "/home/example/tmp", "C:\\Users\\example\\Temp\\notes",
+                    "/home/example/var/folders/ab/cd/T/run"):
+            with self.subTest(cwd=cwd):
+                self.assertEqual(ss.classify("cli", cwd, "hi"), "cli")
 
     def test_scheduled_task_needs_the_desktop_entrypoint(self):
         self.assertEqual(ss.classify("cli", PROJECT, "<scheduled-task>x"), "cli")
