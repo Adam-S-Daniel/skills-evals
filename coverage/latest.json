@@ -14,23 +14,23 @@
   ],
   "problems": [],
   "publication": {
-    "as_of": "2026-12-08T05:41:33Z",
-    "guidance_revision": "ed49d8e85cc31f08305bda2ad24731a97ed3e651",
+    "as_of": "2026-12-08T20:35:28Z",
+    "guidance_revision": "016e2d704440f6dbc95ee6e5753a801d37b83463",
     "public_registry_revisions": {
-      "adam-agentskills": "c334139a3a260f347789bb944d67a012fbe9fc3b",
-      "adamdaniel.ai": "f014cdf597195f993398636ac596b633960456ba",
-      "cms-platform": "1b3e0d344e3c190804893495585794ae1d281f70"
+      "adam-agentskills": "8d0239c7b967e7fe58365f888cff58caeb881e8b",
+      "adamdaniel.ai": "1fb218856f2e7e067929abe85f9d8317e0b2eab0",
+      "cms-platform": "70b74920872000998805c6173b2c703769ea11fb"
     },
-    "repository_revision": "53f3a79d4e54889eac7b1a148469e89cc48834a5",
-    "run_id": "47996166201"
+    "repository_revision": "1a9dfcbbd9e2d31efd695e8eaeea5427b863aab2",
+    "run_id": "48155390983"
   },
   "registries": [
     {
       "counts": {
         "covered": 16,
-        "gap": 0,
+        "gap": 1,
         "skipped": 7,
-        "total": 23
+        "total": 24
       },
       "layout": "plugins/*/skills/*/SKILL.md",
       "name": "adam-agentskills",
@@ -124,6 +124,14 @@
           "registry": "adam-agentskills",
           "skill": "workflow-path-audit",
           "status": "covered"
+        },
+        {
+          "bundle": "adam-coding-local",
+          "fixtures": 0,
+          "reason": null,
+          "registry": "adam-agentskills",
+          "skill": "budgeting-experiment-and-eval-runs",
+          "status": "gap"
         },
         {
           "bundle": "adam-coding-local",
@@ -359,8 +367,8 @@
   "schema": 1,
   "totals": {
     "covered": 26,
-    "gap": 2,
+    "gap": 3,
     "skipped": 9,
-    "total": 37
+    "total": 38
   }
 }
