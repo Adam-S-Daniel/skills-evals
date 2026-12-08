@@ -23,9 +23,13 @@ SURFACES (a fixed vocabulary, so the ids are safe to publish):
 desktop-scheduled (the first prompt opens with `<scheduled-task`, and the
 entrypoint starts with `claude-desktop`) > remote-control (the first prompt
 opens with `<wake `, `<relay from="coordinator"`, `<coordinator-relay` or
-`<project_claude_message`, or a `projectsSession` flag, or a `bridge-session`
-entry) > desktop-code (entrypoint `claude-desktop*`) > cli (entrypoint `cli`)
+`<project_claude_message`, or a `projectsSession` flag) > desktop-code (entrypoint `claude-desktop*`) > cli (entrypoint `cli`)
 > claude-p (entrypoint `sdk-cli`) > other.
+
+A `bridge-session` entry is NOT a remote-control mark: Remote Control is on by
+default, so most interactive CLI and Desktop Code-tab sessions carry one (in
+the 2026-12-08 review, 118 of 139 WSL CLI sessions and 14 of 16 Desktop Code-tab
+sessions did).
 
 EXCLUDED BY DEFAULT from any rate: the surfaces in `EXCLUDED_BY_DEFAULT`, and
 any session whose first prompt opens with `<scheduled-task` on ANY surface
@@ -73,7 +77,7 @@ def is_scheduled(first_prompt_text) -> bool:
 
 
 def classify(entrypoint, cwd, first_prompt_text, *, projects_session: bool = False,
-             bridge: bool = False, root=None) -> str:
+             root=None) -> str:
     """The surface id of one session; see the module docstring for precedence.
     `root` is the transcript root's kind (`cowork` marks a Cowork session)."""
     entry = entrypoint if isinstance(entrypoint, str) else ""
@@ -84,7 +88,7 @@ def classify(entrypoint, cwd, first_prompt_text, *, projects_session: bool = Fal
         return "cowork"
     if entry.startswith("claude-desktop") and is_scheduled(prompt):
         return "desktop-scheduled"
-    if projects_session or bridge or _THREAD_RE.match(prompt):
+    if projects_session or _THREAD_RE.match(prompt):
         return "remote-control"
     if entry.startswith("claude-desktop"):
         return "desktop-code"

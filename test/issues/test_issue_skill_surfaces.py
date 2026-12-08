@@ -66,7 +66,9 @@ class ClassifyTests(unittest.TestCase):
                     self.assertEqual(ss.classify(entry, PROJECT, prompt), "remote-control")
         self.assertEqual(ss.classify("cli", PROJECT, "hi", projects_session=True),
                          "remote-control")
-        self.assertEqual(ss.classify("cli", PROJECT, "hi", bridge=True), "remote-control")
+        # Remote Control is on by default, so a bridge-session entry alone is no thread.
+        with self.assertRaises(TypeError):
+            ss.classify("cli", PROJECT, "hi", bridge=True)
 
     def test_cowork_by_entrypoint_or_root(self):
         self.assertEqual(ss.classify("cli", PROJECT, "hi", root="cowork"), "cowork")

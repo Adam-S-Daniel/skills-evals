@@ -1418,7 +1418,7 @@ def _surface_rows(states: dict, wanted: set) -> dict:
             continue  # only a subagent transcript was seen: not a session
         surface = session_surface.classify(
             meta["entrypoint"], meta["cwd"], meta["prompt"],
-            projects_session=meta["projects"], bridge=meta["bridge"], root=meta["root"])
+            projects_session=meta["projects"], root=meta["root"])
         if session_surface.is_scheduled(meta["prompt"]) \
                 and surface not in session_surface.EXCLUDED_BY_DEFAULT:
             surface = session_surface.SCHEDULED_OTHER
@@ -1554,7 +1554,7 @@ def _census_root(root: Path, wanted: set, oldest: datetime, counts: dict,
         first_when = first_uuid = None
         is_sub = "subagents" in transcript.parts
         meta = {"entrypoint": None, "cwd": None, "prompt": None, "projects": False,
-                "bridge": False, "root": kind_of_root}
+                "root": kind_of_root}
         file_session = None
         file_calls: list[str] = []
         texts: list[str] | None = None
@@ -1579,8 +1579,6 @@ def _census_root(root: Path, wanted: set, oldest: datetime, counts: dict,
                     if file_session is None and isinstance(entry.get("sessionId"), str) \
                             and entry["sessionId"]:
                         file_session = entry["sessionId"]
-                    if kind == "bridge-session":
-                        meta["bridge"] = True
                     if entry.get("projectsSession") is True:
                         meta["projects"] = True
                     for field, source in (("entrypoint", "entrypoint"), ("cwd", "cwd")):
