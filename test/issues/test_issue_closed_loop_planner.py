@@ -152,14 +152,54 @@ class TitleAndOutcomeTests(unittest.TestCase):
         self.assertEqual(got, [(1, "accepted"), (2, "rejected"), (3, "fire-failed"),
                                (4, "pending"), (5, "pending")])
 
-    def test_a_cancelled_fire_is_a_refusal_not_a_failure(self):
-        # The allowance guard's refusal ends the run `cancelled` (#524).
+    def test_a_cancelled_fire_with_the_refusal_signal_is_refused(self):
+        # The allowance guard's refusal ends the run `cancelled` through the
+        # `end-refused` job (#524); only that signal makes it a refusal.
         t = NOW - timedelta(days=3)
         runs = [fire(1, "Fire eval routine: improve writing-adrs ", t, conclusion="cancelled"),
                 fire(2, "Fire eval routine: improve writing-adrs ", t + timedelta(hours=1),
                      conclusion="failure")]
-        got = [(r["fire_run"], r["outcome"]) for r in io_mod.outcomes(runs, [], NOW)]
+        got = [(r["fire_run"], r["outcome"])
+               for r in io_mod.outcomes(runs, [], NOW, refused_runs={1})]
         self.assertEqual(got, [(1, "refused"), (2, "fire-failed")])
+
+    def test_a_timed_out_fire_is_a_failure_not_a_refusal(self):
+        # The fire job's `timeout-minutes` wall also ends a run `cancelled`,
+        # but `end-refused` never ran, so it must count toward the retry cap.
+        t = NOW - timedelta(days=3)
+        runs = [fire(1, "Fire eval routine: improve writing-adrs ", t, conclusion="cancelled")]
+        self.assertEqual([r["outcome"] for r in io_mod.outcomes(runs, [], NOW)], ["fire-failed"])
+        self.assertEqual([r["outcome"] for r in io_mod.outcomes(runs, [], NOW, refused_runs=set())],
+                         ["fire-failed"])
+
+    def test_the_refusal_signal_is_the_end_refused_job_having_run(self):
+        t = NOW - timedelta(days=3)
+        title = "Fire eval routine: improve writing-adrs "
+        runs = [fire(1, title, t, conclusion="cancelled"),
+                fire(2, title, t + timedelta(hours=1), conclusion="cancelled"),
+                fire(3, title, t + timedelta(hours=2), conclusion="cancelled"),
+                fire(4, title, t + timedelta(hours=3), conclusion="failure"),
+                fire(5, "Fire eval routine: guidance-improve sec ", t, conclusion="cancelled")]
+        started = "2026-11-02T10:00:00Z"
+        jobs = {1: [{"name": "fire", "conclusion": "success", "started_at": started},
+                    {"name": "end-refused", "conclusion": "cancelled", "started_at": started}],
+                # The fire job timed out: end-refused was skipped.
+                2: [{"name": "fire", "conclusion": "cancelled", "started_at": started},
+                    {"name": "end-refused", "conclusion": "skipped", "started_at": None}],
+                3: [{"name": "fire", "conclusion": "cancelled", "started_at": started}],
+                5: [{"name": "end-refused", "conclusion": "cancelled", "started_at": started}]}
+        asked = []
+
+        def get(path, token, **kw):
+            asked.append(path)
+            return {"jobs": jobs[int(path.split("/runs/")[1].split("/")[0])]}
+        self.assertEqual(io_mod.fetch_refused_runs("Adam-S-Daniel/skills-evals", "t", runs, get),
+                         [1, 5])
+        # Only cancelled fires are looked up.
+        self.assertEqual(len(asked), 4)
+        with self.assertRaises(io_mod.EvidenceError):
+            io_mod.fetch_refused_runs("Adam-S-Daniel/skills-evals", "t", runs[:1],
+                                      lambda path, token, **kw: None)
 
     def test_an_unreadable_branch_skill_matches_only_a_unique_span(self):
         t = NOW - timedelta(days=1)
@@ -390,9 +430,22 @@ class PauseTests(unittest.TestCase):
         # Refusals alone never pause.
         self.assertIsNone(self.pause(refused))
         # A refusal between failures does not hide the third failure.
-        mixed = [failed[0], refused[0], failed[1],
+        mixed = [rec("writing-adrs", "fire-failed", NOW - timedelta(hours=6)),
+                 rec("writing-adrs", "refused", NOW - timedelta(hours=5)),
+                 rec("writing-adrs", "fire-failed", NOW - timedelta(hours=4)),
                  rec("writing-adrs", "fire-failed", NOW - timedelta(hours=1))]
         self.assertIn("failed 3 times", self.pause(mixed))
+
+    def test_a_refusal_does_not_restart_the_failure_cooldown(self):
+        # Three failures, the newest older than the cooldown, then a refusal
+        # an hour ago: the cooldown ran from the last failure, so it is over.
+        failures = [rec("writing-adrs", "fire-failed", NOW - plan_week.COOLDOWN - timedelta(days=d))
+                    for d in (3, 2, 1)]
+        refusal = rec("writing-adrs", "refused", NOW - timedelta(hours=1))
+        self.assertIsNone(self.pause(failures + [refusal]))
+        # And a failure inside the cooldown still pauses, refusal after it or not.
+        recent = failures[:2] + [rec("writing-adrs", "fire-failed", NOW - timedelta(days=2))]
+        self.assertIn("failed 3 times", self.pause(recent + [refusal]))
 
     def test_after_a_merge_wait_for_the_with_arm(self):
         accepted = [rec("writing-adrs", "accepted", NOW - timedelta(days=5))]
