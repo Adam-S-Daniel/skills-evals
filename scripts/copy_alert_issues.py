@@ -383,6 +383,12 @@ def version_issue_text(alerts: list, generated_at: str, run_url: str | None) -> 
     return "Guidance version: a surface still loads an older base.md", "\n".join(lines) + "\n"
 
 
+def _surface_lines(body: str) -> list:
+    """The surface list of a guidance-version issue body, for comparing."""
+    return [line for line in body.splitlines()
+            if line.startswith("- `") and " sessions started from `" in line]
+
+
 def plan_version(doc: dict, issues: list, run_url: str | None) -> list:
     """The actions for the document's guidance-version alerts: one issue for
     all of them. `doc` has passed plan()'s shape check."""
@@ -392,11 +398,12 @@ def plan_version(doc: dict, issues: list, run_url: str | None) -> list:
         if isinstance(raw, dict) and raw.get("kind") == "guidance-version":
             one = checked_version(raw)
             alerts[(one["surface"], one["entrypoint"])] = one
-    # Known clean: the document's own reading is a summary with no older surface.
+    # Known: the document's own reading is a summary, not an unreadable source.
     summary = doc.get("guidance_versions")
-    clean = isinstance(summary, dict) and isinstance(summary.get("surfaces"), list) \
-        and not any(isinstance(e, dict) and e.get("newest") == "older"
-                    for e in summary["surfaces"])
+    known = isinstance(summary, dict) and isinstance(summary.get("surfaces"), list)
+    # An older surface with no alert is inside the grace period after a change.
+    in_grace = known and any(isinstance(e, dict) and e.get("newest") == "older"
+                             for e in summary["surfaces"])
     slot = {"open": None, "closed": None}
     for issue in sorted(issues, key=lambda i: i["number"]):
         if any(line.strip() == _VERSION_MARKER for line in issue["body"].splitlines()) \
@@ -405,15 +412,22 @@ def plan_version(doc: dict, issues: list, run_url: str | None) -> list:
     tail = f"\n\n{work_item_issues.RUN_PREFIX}{run_url}" if run_url else ""
     if alerts:
         ordered = [alerts[k] for k in sorted(alerts)]
+        title, body = version_issue_text(ordered, stamp, run_url)
         if slot["open"]:
-            return [{"alert": "guidance-version", "issue": slot["open"]["number"],
-                     "action": "none", "reason": "the open issue stands"}]
+            found = slot["open"]
+            if _surface_lines(found["body"]) == _surface_lines(body):
+                return [{"alert": "guidance-version", "issue": found["number"],
+                         "action": "none", "reason": "the open issue stands"}]
+            return [{"alert": "guidance-version", "issue": found["number"],
+                     "action": "update-issue", "reason": "the lagging surfaces changed",
+                     "body": body}]
         if slot["closed"]:
             return [{"alert": "guidance-version", "issue": slot["closed"]["number"],
                      "action": "reopen-issue", "reason": "the alert is back",
-                     "comment": f"A surface loads an older base.md again as of {stamp} UTC. "
-                                "Reopening." + tail}]
-        title, body = version_issue_text(ordered, stamp, run_url)
+                     "body": body,
+                     "comment": f"A surface loads an older base.md again as of {stamp} UTC; "
+                                "the issue text now lists the current surfaces. Reopening."
+                                + tail}]
         return [{"alert": "guidance-version", "issue": None, "action": "create-issue",
                  "reason": "no issue", "title": title, "body": body}]
     found = slot["open"]
@@ -422,9 +436,13 @@ def plan_version(doc: dict, issues: list, run_url: str | None) -> list:
     if HOLD_LABEL in (found.get("labels") or []):
         return [{"alert": "guidance-version", "issue": found["number"], "action": "none",
                  "reason": "the owner holds the issue (on-hold)"}]
-    if not clean:
+    if not known:
         return [{"alert": "guidance-version", "issue": found["number"], "action": "none",
                  "reason": "the usage source reads unknown, not clean"}]
+    if in_grace:
+        return [{"alert": "guidance-version", "issue": found["number"], "action": "none",
+                 "reason": "a surface is older but still inside the grace period "
+                           "after the latest base.md change"}]
     return [{"alert": "guidance-version", "issue": found["number"], "action": "close-issue",
              "reason": "every surface is current",
              "comment": f"The explorer document of {stamp} UTC reads every surface's newest "
@@ -439,12 +457,25 @@ def commands(action: dict) -> list:
         return [["gh", "issue", "create", "-R", EVALS_REPO, "--title", action["title"],
                  *labels, "--body-file", "-"]]
     if action["action"] == "reopen-issue":
-        return [["gh", "issue", "reopen", issue, "-R", EVALS_REPO],
+        # A version issue also rewrites its body, which lists the surfaces.
+        edit = [["gh", "issue", "edit", issue, "-R", EVALS_REPO, "--body-file", "-"]] \
+            if action.get("body") else []
+        return [["gh", "issue", "reopen", issue, "-R", EVALS_REPO], *edit,
                 ["gh", "issue", "comment", issue, "-R", EVALS_REPO, "--body-file", "-"]]
+    if action["action"] == "update-issue":
+        return [["gh", "issue", "edit", issue, "-R", EVALS_REPO, "--body-file", "-"]]
     if action["action"] == "close-issue":
         return [["gh", "issue", "comment", issue, "-R", EVALS_REPO, "--body-file", "-"],
                 ["gh", "issue", "close", issue, "-R", EVALS_REPO, "--reason", "completed"]]
     return []
+
+
+def stdin_for(command: list, action: dict) -> str | None:
+    """The text a `--body-file -` command reads: a comment command the
+    comment, every other one (create, edit) the body."""
+    if command[1:3] == ["issue", "comment"]:
+        return action.get("comment")
+    return action.get("body") or action.get("comment")
 
 
 def main(argv: list | None = None, *, gh=retire_skill.default_gh, out=sys.stdout) -> int:
@@ -477,10 +508,10 @@ def main(argv: list | None = None, *, gh=retire_skill.default_gh, out=sys.stdout
             return 1
     failed = 0
     for action in actions:
-        stdin = action.get("body") or action.get("comment")
         try:
             for command in commands(action):
-                gh(command[1:], stdin if "--body-file" in command else None)
+                gh(command[1:], stdin_for(command, action) if "--body-file" in command
+                   else None)
         except retire_skill.RetireError as exc:
             failed += 1
             print(f"copy_alert_issues: {action['alert']}: {exc}", file=sys.stderr)

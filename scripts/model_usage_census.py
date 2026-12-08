@@ -1233,6 +1233,9 @@ ENTRYPOINT_OTHER, ENTRYPOINT_UNKNOWN = "other", "unknown"
 #: is an alert, and the newest session of the last this many days is read.
 VERSION_ALERT_AFTER = timedelta(days=2)
 VERSION_RECENT = timedelta(days=7)
+#: The cloud sessions this close to the newest one vote for the current
+#: version, so one fallback or branch-install session does not decide it.
+VERSION_VOTE = timedelta(days=2)
 LOCAL_RECORDS_FILE = "sessions.jsonl"
 
 
@@ -1296,33 +1299,75 @@ def local_version_records(path, now: datetime, weeks: int = DEFAULT_WEEKS) -> li
 def version_report(records: list, now: datetime, current: str | None = None) -> dict | None:
     """The `guidance-version` rows and source facts for `records`.
 
-    The current version is `current` when given, else the version of the
-    newest cloud session (a cloud session installs main's base.md). None
+    The current version is `current` when given, else the version most cloud
+    sessions loaded within `VERSION_VOTE` of the newest cloud session (a
+    cloud session installs main's base.md; a tie goes to the newer). None
     without a record to tell it by. `changed_at` is when that version was
     first seen in any record, so it is a floor if the window began later.
+
+    A version is `older` only when it is known to be superseded: first seen
+    before the current one, and not on a cloud session since the current one
+    first reached the cloud. Any other version that is not the current one
+    (a surface ahead of the cloud, a fallback or branch install, a hash of
+    differently encoded text) cannot be told from older by a hash, so it is
+    left out of the rows and of `newest`: never an alert on a guess. With an
+    explicit `current` that no record shows, every other version is `older`.
+
     Returns {"rows": {(week, surface, name, outcome): n}, "changed_at",
     "surfaces": [{surface, name, newest}]}, where `newest` reads each surface
-    and entrypoint's newest full session of the last seven days."""
+    and entrypoint's newest full session of the last seven days. An `older`
+    newest session that began before `changed_at` is left out: that surface
+    has been idle since before the change, and had nothing newer to load."""
     records = [r for r in records if r is not None]
     if current is None:
         cloud = [r for r in records if r["surface"] == skill_usage.SURFACE_CLOUD]
-        current = max(cloud, key=lambda r: r["when"])["version"] if cloud else None
+        newest_cloud = max((r["when"] for r in cloud), default=None)
+        votes: dict = {}
+        for r in cloud:
+            if r["when"] >= newest_cloud - VERSION_VOTE:
+                count, last = votes.get(r["version"], (0, r["when"]))
+                votes[r["version"]] = (count + 1, max(last, r["when"]))
+        current = max(votes, key=votes.get) if votes else None
     if current is None:
         return None
     seen = [r["when"] for r in records if r["version"] == current]
+    first_seen: dict = {}
+    cloud_last: dict = {}
+    for r in records:
+        first_seen[r["version"]] = min(r["when"], first_seen.get(r["version"], r["when"]))
+        if r["surface"] == skill_usage.SURFACE_CLOUD:
+            cloud_last[r["version"]] = max(r["when"], cloud_last.get(r["version"], r["when"]))
+    cloud_current = [r["when"] for r in records
+                     if r["version"] == current and r["surface"] == skill_usage.SURFACE_CLOUD]
+
+    def outcome_of(version: str) -> str | None:
+        if version == current:
+            return "current"
+        if not seen:
+            return "older"
+        if first_seen[version] >= min(seen):
+            return None
+        if cloud_current and version in cloud_last and cloud_last[version] >= min(cloud_current):
+            return None
+        return "older"
+
+    changed_at = min(seen) if seen else None
     rows: dict = {}
     newest: dict = {}
     for r in records:
-        outcome = "current" if r["version"] == current else "older"
+        outcome = outcome_of(r["version"])
+        if outcome is None:
+            continue
         key = (iso_week(r["when"]), r["surface"], r["name"], outcome)
         rows[key] = rows.get(key, 0) + 1
         if r["when"] > now - VERSION_RECENT and r["when"] <= now:
             slot = (r["surface"], r["name"])
             if slot not in newest or r["when"] > newest[slot][0]:
                 newest[slot] = (r["when"], outcome)
-    return {"rows": rows, "changed_at": min(seen) if seen else None,
+    return {"rows": rows, "changed_at": changed_at,
             "surfaces": [{"surface": s, "name": n, "newest": o}
-                         for (s, n), (_, o) in sorted(newest.items())]}
+                         for (s, n), (w, o) in sorted(newest.items())
+                         if not (o == "older" and changed_at is not None and w < changed_at)]}
 
 
 def census_counts(projects_dir: Path, now: datetime,

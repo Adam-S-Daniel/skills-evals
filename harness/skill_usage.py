@@ -134,7 +134,9 @@ Stdlib only, no network; the caller supplies `now`.
 `guidance-version` rows (skills-evals#1223) say, per week, surface (`local` or
 `cloud`) and entrypoint (`name`: a fixed enum, `other` or `unknown`), how many
 full-guidance sessions loaded the current base.md (`outcome: "current"`) or an
-older one (`"older"`); the version id is never published. Their source,
+older one (`"older"`, a version known to be superseded; a version that cannot
+be told from older, such as a surface ahead of the cloud, is left out); the
+version id is never published. Their source,
 `scope: "guidance-versions"`, carries `changed_at` (when the current version
 was first seen in any record) and each surface's `newest` reading over the
 last 7 days, which the explorer turns into an alert two days after the change.
@@ -156,6 +158,11 @@ SURFACE_LOCAL = "local"
 SURFACE_CLOUD = "cloud"
 #: Kinds that count sessions: their invocations are always null.
 SESSION_KINDS = ("guidance", "guidance-check", "listing", "guidance-version")
+#: The session kinds of the cloud `guidance-records` source, which are the only
+#: ones `carry` may copy when the private store is unreadable. The
+#: `guidance-version` rows belong to their own source (`VERSION_SCOPE`), which
+#: is never carried, so carrying them would publish rows with no source.
+CARRIED_SESSION_KINDS = ("guidance", "guidance-check", "listing")
 #: The source that says whether a base.md change has reached each surface
 #: (skills-evals#1223): `changed_at`, and per surface the newest full
 #: session's `newest` reading, `current` or `older`.
@@ -378,7 +385,7 @@ def _sort_key(entry: dict) -> tuple:
 #: (summary label, source scope, row kinds, surface). Each entry is matched by
 #: scope AND surface and aged by its own source's `to`, so a local guidance
 #: row is never carried.
-CARRIED = (("cloud", CLOUD_SCOPE, SESSION_KINDS, SURFACE_CLOUD),
+CARRIED = (("cloud", CLOUD_SCOPE, CARRIED_SESSION_KINDS, SURFACE_CLOUD),
            ("skill copies", DIGEST_SCOPE, (DIGEST_KIND,), SURFACE_LOCAL),
            ("cloud skill copies", DIGEST_SCOPE, (DIGEST_KIND, READ_KIND), SURFACE_CLOUD),
            ("cloud hooks", CLOUD_HOOK_SCOPE, ("hook",), SURFACE_CLOUD))
