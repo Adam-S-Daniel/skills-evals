@@ -426,7 +426,11 @@ model) and improve fires (one skill, with a fixed holdout) in eight bands:
    fewer fixtures becomes a "needs fixtures" work item. A skill that already
    passes at least 90% of its checks has no headroom for an edit to gain, so
    it becomes a "needs harder fixtures" work item: write a fixture it fails.
-   A skill or guidance section owned by retirement gets neither item.
+   A skill or guidance section owned by retirement gets neither item. One
+   whose verdict is `keep` gets no "needs harder fixtures" item (2026-12-08):
+   no band fires a new fixture's cell once its subject is kept, so the
+   fixture would never be scored and the request could never be met. It
+   still gets "needs fixtures", which the fixture count alone meets.
 6. **Re-checks**: decided cells not measured since their re-check age (current
    values: [docs/rules.md](rules.md)). A re-check is skipped only while the
    subject's removal is `pr-open`, `worker`, `waiting-turn`, `queued`,
@@ -1346,7 +1350,14 @@ three lines after its marker: `Kind:`, `Subject:` (the skill, or
 `guidance/<section>`) and `Reason:` (fixed text from the plan's numbers,
 such as `train headroom 0.03, 5 fixture(s)` or `usage weight 0, no trigger
 set`). Missing labels are created, never edited, and an open issue missing
-its kind label gets it on the next run.
+its kind label gets it on the next run. The fleet worker's `stale-claims.js`
+(_agent-guidance) releases a request whose pull request merged by removing
+`agent-working` without adding `agent-ready`; the sweep then closes the
+issue when the plan no longer lists the need, and puts `agent-ready` back
+when it still does, unless the issue carries `agent-blocked`, `needs-thread`
+or `on-hold`. A request the throttle withholds is not listed, so an
+undecided subject's issue waits, without `agent-ready`, until the fixture
+last built for it has been measured.
 
 A fixture request asks the fleet worker to build from **real fleet work**
 first (Adam, 2026-11-03, skills-evals#656): a merged pull request in a fleet

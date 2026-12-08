@@ -75,9 +75,13 @@ need and `<!-- skills-evals:needs-trigger-set:<skill> -->` for a trigger set. On
                                       after this sweep judged it. Also left
                                       alone: `agent-blocked`, `needs-thread`
                                       and `on-hold`, which keep the worker
-                                      away; and a need plan_week.py withholds
-                                      while a fixture on main has no scored
-                                      trial yet (it is then not listed). A need no
+                                      away; and a need the throttle withholds
+                                      (not listed: plan_week.py withholds an
+                                      undecided subject's request while the
+                                      fixture last built for it is unmeasured,
+                                      and lists no harder-fixture request for
+                                      a kept subject, whose new fixture is
+                                      never run). A need no
                                       longer listed takes the close rows above
                                       once agent-working is gone. An issue
                                       without a `labels` list is left as is
@@ -534,7 +538,9 @@ def plan(items: dict, issues: list, run_url: str | None) -> list:
                    "or it is used more often, retiring or out of scope")
         elif kind in FIXTURE_NEEDS:
             why = ("the plan no longer lists this need: the subject has the fixtures "
-                   "and headroom it needed, or it is retiring, paused or out of scope")
+                   "and headroom it needed, or it is kept (a kept subject's new fixture "
+                   "is never run, so it gets no harder-fixture request), retiring, "
+                   "paused or out of scope")
         elif kind == "routine-outage":
             why = "the routine is delivering again"
         else:

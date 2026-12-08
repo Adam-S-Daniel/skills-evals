@@ -483,6 +483,17 @@ class WorkItemIssueTests(unittest.TestCase):
                 held = [{**released[0], "labels": labels}]
                 self.assertEqual(self.writes(self.run_main(items, held)[1]), [])
 
+    def test_a_withheld_need_whose_claim_was_released_is_not_relabeled(self):
+        # The throttle withholds an undecided subject's request while the
+        # fixture last built for it is unmeasured: the issue stands, and the
+        # worker is not sent to write another before that one has results.
+        kind = "needs-harder-fixtures"
+        body = work_item_issues.body_of(self.HARDER, "writing-adrs", None)[1]
+        items = {"routine_down": False, "work": [], "subjects": {"skills": ["writing-adrs"]},
+                 "withheld": [{"kind": kind, "skill": "writing-adrs", "section": ""}]}
+        released = [{"number": 33, "state": "open", "body": body, "labels": [kind]}]
+        self.assertEqual(self.writes(self.run_main(items, released)[1]), [])
+
     def test_a_need_no_longer_listed_closes_once_agent_working_is_gone(self):
         kind = "needs-harder-fixtures"
         body = work_item_issues.body_of(self.HARDER, "writing-adrs", None)[1]
