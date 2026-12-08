@@ -266,6 +266,35 @@ class HookUseTests(unittest.TestCase):
     def check(self, hooks, name, repo=None):
         return next(c for c in hooks["checks"] if c["name"] == name and c["repo"] == repo)
 
+    def test_descriptions_come_from_descriptions_yml_and_default_to_null(self):
+        write(self.t.root / "ac" / "descriptions.yml",
+              "checks:\n  rules-dir: Refuses a rules directory.\n  secret-file: 7\n"
+              "  lesson-alpha: ''\n  repo-local: Runs the repo's own checks.\n")
+        h = self.hooks([hook_row("2026-10-26", "repo-local", "Adam-S-Daniel/open-one", 1, 0)])
+        self.assertEqual(self.check(h, "rules-dir")["description"], "Refuses a rules directory.")
+        self.assertIsNone(self.check(h, "secret-file")["description"])   # not a string
+        self.assertIsNone(self.check(h, "lesson-alpha")["description"])  # empty
+        self.assertIsNone(self.check(h, "lesson-beta")["description"])   # no entry
+
+    def test_repo_local_rows_take_the_repo_local_description(self):
+        write(self.t.root / "ac" / "descriptions.yml", "checks:\n  repo-local: Runs the repo's own checks.\n")
+        write(self.t.root / "one" / ".agent-checks" / "local.sh", "true\n")
+        write(self.t.tree / "usage" / "weekly-local.json", usage_file([]))
+        h = pub.build_hooks(self.t.tree, NOW, self.t.root / "ac",
+                            {"Adam-S-Daniel/open-one": self.t.root / "one"}, PUBLIC, POLICY)
+        self.assertEqual(self.check(h, "repo-local", "Adam-S-Daniel/open-one")["description"],
+                         "Runs the repo's own checks.")
+
+    def test_a_missing_or_unreadable_descriptions_file_gives_null_everywhere(self):
+        h = self.hooks([])
+        self.assertTrue(h["checks"])
+        self.assertTrue(all(c["description"] is None for c in h["checks"]))
+        for body in ("checks: [1, 2]\n", "- not a mapping\n", "checks: {a: b\n"):
+            write(self.t.root / "ac" / "descriptions.yml", body)
+            self.assertIsNone(pub.check_descriptions(self.t.root / "ac"), body)
+            self.assertTrue(all(c["description"] is None for c in self.hooks([])["checks"]))
+        self.assertIsNone(pub.check_descriptions(None))
+
     def test_use_is_summed_per_week_surface_and_repository(self):
         h = self.hooks([hook_row("2026-10-26", "rules-dir", "Adam-S-Daniel/open-one", 5, 1),
                         hook_row("2026-10-26", "rules-dir", "Adam-S-Daniel/open-one", 2, 0),

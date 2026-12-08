@@ -2626,7 +2626,7 @@ def _finish_contract(doc: dict, public: frozenset) -> None:
     hooks = doc.get("hooks")
     if hooks is not None:
         rows = [c for c in hooks.get("checks") or []]
-        _exact(rows, ("name", "where", "repo", "source_url", "use", "window_totals", "verdict",
+        _exact(rows, ("name", "where", "repo", "source_url", "description", "use", "window_totals", "verdict",
                       "verdict_reason", "overrides_measured"), "a hook check")
         cells = [u for c in rows for u in c["use"] or []]
         cells += [u for surface in (hooks.get("totals") or {}).values() for u in surface]

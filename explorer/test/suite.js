@@ -2069,6 +2069,17 @@ await test('the loop thresholds come from the data: an absent policy shows unkno
   eq(hookNext({ verdict: null, since: 0 }, null, 1).key, 'unknown', 'no window length, no due date');
 });
 
+await test('a check page shows the description the data carries, else the placeholder (no built-in list)', () => {
+  const page = (description) => {
+    const d = ET_DOC();
+    if (description !== undefined) d.hooks.checks[0].description = description;
+    return textOf(renderRoute(d, { name: 'hooks', id: 'c1' }, {})).replace(/\s+/g, ' ');
+  };
+  ok(page('Refuses a thing <b>never</b> allowed.').includes('Refuses a thing <b>never</b> allowed.'), 'the data description, as plain text');
+  for (const v of [null, '', '   ', 7, undefined]) ok(page(v).includes(STRINGS.hookEnforcesMissing), 'placeholder for ' + String(v));
+  ok(!page('Refuses a thing.').includes(STRINGS.hookEnforcesMissing), 'no placeholder beside a description');
+});
+
 await test('a check page says what its totals hold beyond the published rows (hidden private repos)', async () => {
   const { hiddenPrivate } = await import('../src/views/hooks.js');
   const w = { from: '2026-09-21', to: '2026-11-13', weeks: 8 };
