@@ -65,6 +65,7 @@ PRIVATE_BUCKET = "private repos"
 GUIDANCE_REPO = "Adam-S-Daniel/_agent-guidance"
 RUNNER_URL = f"https://github.com/{GUIDANCE_REPO}/blob/main/templates/agent-checks/agent-checks"
 CI_JOB_NAME = "agent-checks"
+DESCRIPTIONS_FILE = "descriptions.yml"
 REPO_LOCAL = "repo-local"
 REPO_RE = re.compile(r"(?P<owner>[A-Za-z0-9-]{1,39})/(?P<name>[A-Za-z0-9._-]{1,100})")
 _CHECK_ID_RE = re.compile(r"[a-z0-9][a-z0-9-]{0,63}")
@@ -253,6 +254,23 @@ def fleet_checks(agent_checks_dir: Path | None) -> list | None:
             for i in sorted(ids)]
 
 
+def check_descriptions(agent_checks_dir: Path | None) -> dict | None:
+    """`checks:` of descriptions.yml beside the runner (id -> one sentence),
+    keeping only non-empty string values under string ids. None when the file
+    is missing, unreadable or not a mapping with a `checks` mapping."""
+    if agent_checks_dir is None:
+        return None
+    try:
+        doc = yaml.safe_load((Path(agent_checks_dir) / DESCRIPTIONS_FILE).read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, yaml.YAMLError):
+        return None
+    checks = doc.get("checks") if isinstance(doc, dict) else None
+    if not isinstance(checks, dict):
+        return None
+    return {k: v.strip() for k, v in checks.items()
+            if isinstance(k, str) and isinstance(v, str) and v.strip()}
+
+
 def fleet_check_ids(source: bytes) -> set | None:
     """The check ids in the fleet runner's source, parsed as Bash (never a
     line scan): the literal first argument of every `note_ran` call, and the
@@ -409,6 +427,9 @@ def build_hooks(tree: Path, now: datetime, agent_checks_dir: Path | None,
     shown = len(private_seen) >= policy["min_private_repos"]
     if not shown:
         checks.pop((REPO_LOCAL, PRIVATE_BUCKET), None)
+    # The plain sentence for each check, from _agent-guidance's descriptions.yml
+    # (null for a check with no entry, or without a readable file).
+    descriptions = check_descriptions(agent_checks_dir) or {}
 
     def rows_of(cells: dict, hidden: bool = False) -> list:
         """The cells, newest first; the private bucket only when it is shown,
@@ -426,7 +447,8 @@ def build_hooks(tree: Path, now: datetime, agent_checks_dir: Path | None,
         # too: like `totals`, they are sums that name no repository. Leaving
         # it out read every block in a private repository as no block at all.
         every = rows_of(use.get(key, {}), hidden=True) if rows is not None else None
-        entry.update(use=mine, **verdict(every, start, policy))
+        entry.update(use=mine, description=descriptions.get(entry["name"]),
+                     **verdict(every, start, policy))
         entries.append(entry)
     out = {"window": {"weeks": policy["window_weeks"], "from": start,
                        "to": now.date().isoformat()},

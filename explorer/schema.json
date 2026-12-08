@@ -1941,6 +1941,13 @@
       }
      ]
     },
+    "description": {
+     "anyOf": [
+      { "type": "string", "minLength": 1 },
+      { "type": "null" }
+     ],
+     "description": "One plain sentence on what the check enforces, from _agent-guidance templates/agent-checks/descriptions.yml; null when the file or the check's entry is missing."
+    },
     "source_url": {
      "anyOf": [
       {
@@ -2056,6 +2063,7 @@
     }
    },
    "required": [
+    "description",
     "name",
     "overrides_measured",
     "repo",
