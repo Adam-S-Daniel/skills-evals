@@ -7785,6 +7785,36 @@ def _run_guidance_arm(arm: dict, fixture: dict, seed: Path, ctx: dict,
             if seed.is_dir():
                 shutil.copytree(seed, workspace, dirs_exist_ok=True)
             seed_prep.prepare_seed(workspace, fixture)
+            # `deps:` and `setup:` run here, in the order `materialize_workspace`
+            # uses (after `prepare_seed`, before `seed_guard` and the baseline
+            # commit). This branch built its workspace by hand and skipped them,
+            # so a fixture whose state comes from `setup:` (a stand-in origin, a
+            # hook, a branch) was scored against a workspace never built
+            # (skills-evals#1229).
+            setup_error = run_setup(workspace, fixture)
+            if setup_error is not None:
+                setup_extra = {"subject": "guidance", "section": ctx["section"],
+                               "mode": arm["mode"], "bytes": None,
+                               "delivery": ctx["delivery"], "hook_verdict": None,
+                               "installed": None, "decoy": None,
+                               "hook_returncode": None, "guard": None,
+                               **ctx.get("record", {}),
+                               "judge_conditional": hold is not None}
+                if fixture.get("_real_work"):
+                    setup_extra["guidance_violations"] = (
+                        guidance_violations.measure(None, None, None))
+                error = {"type": setup_error["error"],
+                         "detail": setup_error.get("detail", "")}
+                _write_summary(args.results_dir, None, arm["name"], timestamp,
+                               error, None, None, None, None, key=ctx["key"],
+                               extra=setup_extra, harness_version=harness_version,
+                               permission_mode=permission_mode, effort=effort,
+                               agent_model=agent_model)
+                return {"arm": arm["name"], "mode": arm["mode"], "error": error,
+                        "agent": None, "objective_checks": None, "judge": None,
+                        "guard": None, "inconclusive": True, "models_used": [],
+                        **({"guidance_violations": setup_extra["guidance_violations"]}
+                           if "guidance_violations" in setup_extra else {})}
             seed_error = seed_prep.seed_guard(workspace, fixture)
             if seed_error is not None:
                 raise guidance.GuidanceError(seed_error["detail"])
@@ -8201,7 +8231,10 @@ def _run_guidance(args: argparse.Namespace, fixture: dict,
             # Every guidance arm strips and guards its copy of the seed; the
             # objective-only path scores the workspace the same way.
             seed_prep.prepare_seed(workspace, fixture)
-            seed_error = seed_prep.seed_guard(workspace, fixture)
+            # As the arm path and the skill path's objective-only: `deps:` and
+            # `setup:` first, so checks read the workspace the agent gets.
+            seed_error = (run_setup(workspace, fixture)
+                          or seed_prep.seed_guard(workspace, fixture))
             if seed_error is not None:
                 print(f"setup failed: {seed_error['detail']}")
                 return 2
