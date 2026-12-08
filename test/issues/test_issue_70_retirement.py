@@ -398,6 +398,11 @@ class CellTests(unittest.TestCase):
         runs[0]["trials"][0] = gates.trial_record(trial(infra=True))
         self.assertEqual(cell(runs[:5], runs[5:])["with"]["runs"], 5)
 
+    def test_a_trial_the_sandbox_probe_refused_is_not_the_agents(self):
+        # The harness's own probe (run_eval.py `sandbox_probe_failure`) found
+        # no sandbox, so the agent never ran: not a 0 for the agent.
+        self.assertTrue(gates.trial_record(trial(error="sandbox_unavailable"))["infrastructure"])
+
     def test_a_trial_the_budget_stop_never_started_is_not_the_agents(self):
         # post-failure-comment, 2026-12-02: the account meter crossed its stop
         # after the with arm ran, so the without trial never started
