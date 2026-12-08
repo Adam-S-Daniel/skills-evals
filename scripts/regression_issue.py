@@ -46,7 +46,9 @@ the verdict, and the loop reruns it at the subject's re-check
 and nothing to close it: on 2026-11-28 every such issue was on a cell the
 verdict did not rest on, which the planner no longer runs. So a decided
 subject keeps no regression issue; the explorer lists its fall as "Score
-fell, verdict stands". A missing or unreadable document decides nothing,
+fell, verdict stands". A skill the explorer lists under `removed_skills` is
+decided as `retired`: it has no row in `skills`, and its old runs would
+otherwise keep the issue open for good. A missing or unreadable document decides nothing,
 and the lifecycle above runs as if it were absent.
 
 A failed `gh` call for one subject is recorded and the others still run; the
@@ -281,6 +283,12 @@ def decided_subjects(path) -> dict:
             if isinstance(row, dict) and isinstance(row.get(key), str) \
                     and row.get("verdict") in DECIDED:
                 out[(subject, row[key])] = row["verdict"]
+    # A skill the registry retired has no live verdict row: the explorer
+    # lists it under `removed_skills`. Its removal is the loop's final decision.
+    removed = doc.get("removed_skills")
+    for row in removed if isinstance(removed, list) else []:
+        if isinstance(row, dict) and isinstance(row.get("name"), str):
+            out.setdefault(("skill", row["name"]), "retired")
     return out
 
 

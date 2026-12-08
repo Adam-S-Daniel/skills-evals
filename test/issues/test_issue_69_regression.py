@@ -681,10 +681,11 @@ class IssueTests(unittest.TestCase):
         self.assertEqual(plan["actions"][0]["would_run"][0][:3], ["gh", "issue", "create"])
         self.assertTrue(self.out.is_file())
 
-    def verdicts(self, skills=(), sections=()) -> str:
+    def verdicts(self, skills=(), sections=(), removed=()) -> str:
         path = self.dir / "explorer-latest.json"
         path.write_text(json.dumps({
             "skills": [{"name": n, "verdict": v} for n, v in skills],
+            "removed_skills": [{"name": n} for n in removed],
             "guidance": {"sections": [{"id": n, "verdict": v} for n, v in sections]}}))
         return str(path)
 
@@ -701,6 +702,16 @@ class IssueTests(unittest.TestCase):
         self.assertEqual(skill[1][0][-2:], ["--reason", "not planned"])
         # The undecided section's issue is still followed, here updated.
         self.assertEqual([a[:2] for a, _ in gh.writes if a[2] == "8"], [["issue", "edit"]])
+
+    def test_a_retired_skill_closes_its_issue_as_not_planned(self):
+        gh = FakeGh([record(7, "<!-- skills-evals:regression:alpha -->\nold\n")])
+        path = self.verdicts(removed=["alpha"])
+        code, _out, err = self.main(gh, "--verdicts", path)
+        self.assertEqual((code, err), (0, ""))
+        skill = [(a, s) for a, s in gh.writes if a[2] == "7"]
+        self.assertEqual([a[:2] for a, _ in skill], [["issue", "comment"], ["issue", "close"]])
+        self.assertIn("verdict `retired`", skill[0][1])
+        self.assertEqual(skill[1][0][-2:], ["--reason", "not planned"])
 
     def test_a_decided_subject_gets_no_new_issue(self):
         gh = FakeGh()
