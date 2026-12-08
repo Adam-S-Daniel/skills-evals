@@ -692,7 +692,14 @@ def eval_fire_cost(tree: Path, limits: dict) -> float:
 
 
 def improve_charge(tree: Path, limits: dict) -> float:
-    """What one improve fire is charged, for the whole window."""
+    """What one improve fire is charged, for the whole window.
+
+    The fallback for a fire with no cost record. `eval_fire_cost` is the mean
+    over every ingested run, skill and guidance alike, so a skill improve and
+    a guidance-improve fire are charged the same. Left as is on purpose
+    (2026-12-08): matching each kind's own mean would lower the
+    guidance-improve charge (guidance runs measured about 0.00092 against
+    0.00106 for skill runs), and the spend guard is Adam's to loosen."""
     return IMPROVE_FIRE_UNITS * eval_fire_cost(tree, limits)
 
 
