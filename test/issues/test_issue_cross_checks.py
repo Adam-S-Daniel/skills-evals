@@ -17,6 +17,7 @@ Hermetic: synthetic data (example.com only), `gh` faked, the clock fixed.
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 import io
 import json
 import re
@@ -174,6 +175,58 @@ def replay_agent_ready(fixed: bool):
     return doc_base(), FakeGh(issues={EX: rows, "Adam-S-Daniel/_agent-guidance": []}), None
 
 
+MISSING = ("no such file: .remote/pushes.log \u2014 this check reads it as evidence, "
+           "so an absent file fails it")
+GUIDANCE_MODES = ("full", "full-minus-section", "section", "none")
+
+
+def fake_digest(directory: Path) -> str:
+    """A fixture directory's digest: its fixture.yaml's sha256, so an edit
+    changes it (run_eval.fixture_digest needs a Git checkout)."""
+    return hashlib.sha256((directory / "fixture.yaml").read_bytes()).hexdigest()
+
+
+def write_fixture(root: Path, text: str = "name: fix\n") -> str:
+    folder = root / "evals" / "guidance" / "sec" / "fix"
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "fixture.yaml").write_text(text)
+    return fake_digest(folder)
+
+
+def write_guidance_fire(root: Path, fire: str, stamp: str, digest: str, details: list,
+                        errors=None) -> None:
+    """One fire of guidance fixture `sec/fix`: an arm per entry of `details`
+    (the detail of its one objective check), modes in GUIDANCE_MODES order."""
+    for i, detail in enumerate(details):
+        folder = (root / "routine-results" / fire / "guidance" / "sec" / stamp
+                  / f"arm_{GUIDANCE_MODES[i % 4]}_{i}")
+        folder.mkdir(parents=True)
+        (folder / "summary.json").write_text(json.dumps({
+            "subject": "guidance", "section": "sec", "mode": GUIDANCE_MODES[i % 4],
+            "fixture_name": "fix", "fixture_digest": digest,
+            "error": ({"type": errors[i]} if errors and errors[i] else None),
+            "objective_checks": [{"id": "pushed", "passed": False, "detail": detail}]}))
+
+
+def evidence_tree(fixed: bool = False, *, stale: bool = False, fires: int = 2,
+                  errors: bool = False):
+    def write(root: Path):
+        digest = write_fixture(root)
+        recorded = "0" * 64 if stale else digest
+        days = ("20261204", "20261206", "20261208")[-fires:]
+        for n, day in enumerate(days):
+            details = [MISSING] * 4
+            if fixed and n == len(days) - 1:
+                details[1] = "pushes.log: matched"
+            write_guidance_fire(root, f"{day}T120000Z-{n:06x}", f"{day}T120100Z", recorded,
+                                details, ["agent_error"] * 4 if errors else None)
+    return write
+
+
+def replay_missing_evidence(fixed: bool):
+    return doc_base(), FakeGh(), evidence_tree(fixed)
+
+
 REPLAYS = {
     "fixture-queue-open-count": replay_fixture_queue,
     "guidance-run-rows": replay_guidance_rows,
@@ -183,6 +236,7 @@ REPLAYS = {
     "lesson-funnel-vs-ledger": replay_lesson_funnel,
     "spend-weekly-fresh": replay_spend,
     "agent-ready-issue-unworked": replay_agent_ready,
+    "evidence-file-never-written": replay_missing_evidence,
 }
 
 
@@ -192,7 +246,8 @@ def evaluate(check: dict, build, fixed: bool) -> cc.Result:
         results = Path(tmp)
         if write:
             write(results)
-        return cc.evaluate(check, cc.Env(doc, results, gh, NOW))
+        return cc.evaluate(check, cc.Env(doc, results, gh, NOW, evals=results / "evals",
+                                         digest=fake_digest))
 
 
 class ReplayTests(unittest.TestCase):
@@ -227,6 +282,7 @@ class ReplayTests(unittest.TestCase):
             "lesson-funnel-vs-ledger": {"tolerance": {"absolute": 100}},
             "spend-weekly-fresh": {"days": 365},
             "agent-ready-issue-unworked": {"days": 365},
+            "evidence-file-never-written": {"missing_evidence": {"runs": 99}},
         }
         for cid, change in loosened.items():
             with self.subTest(check=cid):
@@ -254,6 +310,63 @@ class ReviewFixTests(unittest.TestCase):
                     json.dumps({"generated_at": ago(-0.02)}))
             return doc_base(), FakeGh(), write
         self.assertEqual(evaluate(BY_ID["spend-weekly-fresh"], build, True).status, "pass")
+
+
+class MissingEvidenceTests(unittest.TestCase):
+    """skills-evals#1229: the same evidence path missing in every arm of a
+    fixture's newest current runs is a workspace never built."""
+
+    CHECK = BY_ID["evidence-file-never-written"]
+
+    def read(self, write) -> cc.Result:
+        return evaluate(self.CHECK, lambda fixed: (doc_base(), FakeGh(), write), True)
+
+    def test_the_same_path_missing_in_every_arm_fails_and_names_it(self):
+        result = self.read(evidence_tree())
+        self.assertEqual(result.status, "fail")
+        self.assertIn("guidance/sec/fix (.remote/pushes.log)", result.detail)
+
+    def test_one_arm_that_has_the_file_passes(self):
+        self.assertEqual(self.read(evidence_tree(fixed=True)).status, "pass")
+
+    def test_runs_of_an_older_fixture_digest_never_count(self):
+        self.assertEqual(self.read(evidence_tree(stale=True)).status, "pass")
+
+    def test_too_few_runs_or_one_fire_passes(self):
+        self.assertEqual(self.read(evidence_tree(fires=1)).status, "pass")
+
+    def test_errored_arms_belong_to_the_arm_errors_check(self):
+        self.assertEqual(self.read(evidence_tree(errors=True)).status, "pass")
+
+    def test_with_arms_alone_do_not_fail(self):
+        def write(root: Path):
+            digest = write_fixture(root)
+            for n, day in enumerate(("20261205", "20261207")):
+                folder = root / "routine-results" / f"{day}T120000Z-{n:06x}"
+                write_guidance_fire(root, folder.name, f"{day}T120100Z", digest, [MISSING] * 4)
+                for arm in folder.rglob("summary.json"):
+                    data = json.loads(arm.read_text())
+                    data["mode"] = "full"
+                    arm.write_text(json.dumps(data))
+        self.assertEqual(self.read(write).status, "pass")
+
+    def test_an_edited_fixture_starts_over(self):
+        def write(root: Path):
+            evidence_tree()(root)
+            write_fixture(root, "name: fix\nsetup_timeout_s: 20\n")
+        self.assertEqual(self.read(write).status, "pass")
+
+    def test_no_results_checkout_reads_unknown(self):
+        self.assertEqual(cc.evaluate(self.CHECK, cc.Env(doc_base(), None, FakeGh(), NOW)).status,
+                         "unknown")
+
+    def test_a_bad_runs_value_is_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "c.yml"
+            path.write_text(yaml.safe_dump({"checks": [{**self.CHECK,
+                                                        "missing_evidence": {"runs": 1}}]}))
+            with self.assertRaises(cc.CheckError):
+                cc.load_checks(path)
 
 
 class SelectTests(unittest.TestCase):

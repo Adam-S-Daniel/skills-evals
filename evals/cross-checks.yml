@@ -9,8 +9,8 @@
 #   agree     left, right (value specs) with left_as/right_as: number (default) | count | sum | set, tolerance
 #             {absolute, relative}, relation: equal (default) | subset
 #   nonzero   days, and timestamps (+ min_count) or items + counted
-#   no_repeat days, and issues {repos, labels_any, labels_none, body_regex}
-#             or arm_errors {runs}
+#   no_repeat days, and issues {repos, labels_any, labels_none, body_regex},
+#             arm_errors {runs} or missing_evidence {runs}
 # Only public sources: the explorer document, files on persistent/eval-results
 # and GitHub reads of public repositories. Never write a rule's number from
 # docs/rules.md here; link the page.
@@ -184,3 +184,23 @@ checks:
       labels_any: [agent-ready]
       labels_none: [on-hold, agent-working, agent-blocked, needs-thread]
       body_not_regex: 'Finding-ID: skills-evals/cross-check-'
+
+  - id: evidence-file-never-written
+    kind: no_repeat
+    description: >-
+      No fixture may report the same evidence file missing (`no such file:`)
+      in every with and without arm of its newest runs at its current content:
+      that is a workspace that was never built, not a task too hard for both
+      arms.
+    caught:
+      case: >-
+        Guidance arms without a context never ran the fixture's setup, so
+        eight fixtures scored against a workspace with no .remote/ stand-in
+        for five weeks; seven never passed a check in 140 arm runs and were
+        parked as floors.
+      ref: https://github.com/Adam-S-Daniel/skills-evals/issues/1229
+      date: 2026-12-07
+    since: 2026-12-08
+    days: 2
+    missing_evidence:
+      runs: 8
