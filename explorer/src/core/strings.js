@@ -612,7 +612,11 @@ function buildStrings(you) {
   colTotal: 'Total', colAsked: 'Asked by you', colApproved: 'You approved', colUnasked: 'Agent unasked', colUnclassified: 'Not yet classified', colFromMemory: 'From memory', colCause: 'Cause',
   agentCause: { asked: 'Asked', approved: 'Approved', unasked: 'Unasked', session: 'session', memory: 'memory' },
   colByLoop: 'By the loop', colLoopEdits: 'Loop edits', colByPeople: 'By people', colAfterRule: 'After the rule', colAgentImpact: 'Impact of agent-made', colMade: 'Made', colImpact: 'Impact',
-  agentMadeImpact: { check: (runs, blocked) => runs + (runs === '1' ? ' run, ' : ' runs, ') + blocked + ' blocked', skill: (uses) => uses + (uses === '1' ? ' use' : ' uses'), section: () => '' },
+  /* `checks` is the summed line over every agent-made check: one hook run runs
+     each check, so the sum counts check executions, not hook runs (2026-12-08:
+     89,119 were labeled runs). */
+  agentMadeImpact: { check: (runs, blocked) => runs + (runs === '1' ? ' run, ' : ' runs, ') + blocked + ' blocked',
+    checks: (n, blocked) => n + (n === '1' ? ' check execution, ' : ' check executions, ') + blocked + ' blocked', skill: (uses) => uses + (uses === '1' ? ' use' : ' uses'), section: () => '' },
   agentVerdicts: { retire: 'Decided: remove', 'retire-pending': 'Removal pending', retired: 'Removed' },
   colUnknown: 'Unknown', agentMadeOlder: (n) => 'Older targets (' + n + ')',
   agentMadeVerdicts: (list) => list ? 'verdicts: ' + list : 'no verdicts yet',
