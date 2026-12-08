@@ -10,7 +10,6 @@ Usage: DASHBOARD_HOME=<private dashboard folder> python3 -I dashboard/refresh/co
 """
 import json
 import os
-import shutil
 import sys
 from pathlib import Path
 
