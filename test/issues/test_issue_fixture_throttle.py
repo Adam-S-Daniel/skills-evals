@@ -48,28 +48,61 @@ def reasons(withheld):
 
 class KeptSubjectTests(unittest.TestCase):
 
-    def test_a_keep_subject_is_never_throttled(self):
+    def test_a_keep_subject_lists_no_fixture_request(self):
+        # Its cells enter no band outside the re-check and a never-run
+        # fixture has no newest run, so a new fixture is never fired:
+        # the request is dropped, not filed and not withheld, so its issue
+        # closes instead of staying open.
         work = [item("needs-fixtures", "a"), item("needs-harder-fixtures", "a")]
         kept, withheld = plan_week.throttle_fixture_work(
             ctx({"a": "keep"}, allowance=0.0), work)
-        self.assertEqual((kept, withheld), (work, []))
+        self.assertEqual((kept, withheld), ([], []))
+        guided = ctx({}, guidance={"s": {"verdict": "keep", "unscored": ["f"]}})
+        self.assertEqual(plan_week.throttle_fixture_work(
+            guided, [item("needs-harder-fixtures", section="s")]), ([], []))
 
-    def test_a_fixture_not_yet_scored_withholds_even_a_keep_subject(self):
-        # A fixture merged this week has no trials at the next plan; asking
-        # for another before it is measured would duplicate it.
-        work = [item("needs-fixtures", "a"), item("needs-harder-fixtures", "a")]
-        base = ctx({"a": "keep"}, allowance=0.0)
-        base["skills"] = {"a": {"unscored": ["new-fixture"]}}
+    def test_a_keep_subjects_new_fixture_is_not_fired_even_in_a_recheck_window(self):
+        from datetime import datetime, timezone
+        now = datetime(2026, 12, 8, tzinfo=timezone.utc)
+        base = {"skill": "k", "model": "heavy", "verdict": "keep", "with_runs": 0,
+                "without_runs": 0, "newest": None, "usd_per_fire": None, "empty_fires": 0}
+        cells = [{**base, "fixture": "evals/k/new", "class": "missing"},
+                 {**base, "fixture": "evals/k/old", "class": "benefit", "with_runs": 9,
+                  "without_runs": 9, "newest": "20260101T000000Z",
+                  "recheck": {"due": "20261101T000000Z"}}]
+        plan = plan_week.build_plan(
+            {"policy": {}, "reservation": 0.035, "overrun": 0.005, "improve_charge": 0.10,
+             "room": 1.0, "points_per_usd": None, "model_weights": {"heavy": 1.0},
+             "removal_prs": [], "cells": cells, "skills": {}, "lessons": []}, now)
+        self.assertEqual([f["fixture"] for f in plan["fires"]], ["evals/k/old"])
+
+    def test_an_unscored_fixture_no_cell_can_fire_does_not_block_requests(self):
+        # A held, private, parked or unscheduled fixture never gets a scored
+        # trial; waiting on it would withhold every request forever.
+        work = [item("needs-fixtures", "a", fixtures=1)]
+        for cells in ([], [{**cell("insufficient", "a"), "fixture": "evals/a/new",
+                            "schedulable": False}],
+                      [{**cell("ceiling", "a"), "fixture": "evals/a/new"}],
+                      [{**cell("paused", "a"), "fixture": "evals/a/new"}]):
+            base = ctx({"a": "insufficient"}, cells)
+            base["skills"] = {"a": {"unscored": ["new"]}}
+            kept, withheld = plan_week.throttle_fixture_work(base, work)
+            self.assertNotIn("no scored trial", " ".join(w["reason"] for w in withheld),
+                             cells)
+
+    def test_an_unscored_fixture_a_cell_will_fire_withholds_requests(self):
+        work = [item("needs-fixtures", "a", fixtures=1), item("needs-harder-fixtures", "a")]
+        base = ctx({"a": "insufficient"},
+                   [{**cell("missing", "a"), "fixture": "evals/a/new"}], allowance=0.0)
+        base["skills"] = {"a": {"unscored": ["new"]}}
         kept, withheld = plan_week.throttle_fixture_work(base, work)
         self.assertEqual((kept, reasons(withheld)),
                          ([], [("needs-fixtures", "a"), ("needs-harder-fixtures", "a")]))
         self.assertIn("no scored trial", withheld[0]["reason"])
         base["skills"] = {"a": {"unscored": []}}
-        self.assertEqual(plan_week.throttle_fixture_work(base, work), (work, []))
-        guided = ctx({}, guidance={"s": {"verdict": "keep", "unscored": ["f"]}})
-        kept, withheld = plan_week.throttle_fixture_work(
-            guided, [item("needs-harder-fixtures", section="s")])
-        self.assertEqual((kept, reasons(withheld)), ([], [("needs-harder-fixtures", "s")]))
+        self.assertNotIn("no scored trial",
+                         " ".join(w["reason"] for w in
+                                  plan_week.throttle_fixture_work(base, work)[1]))
 
     def test_unscored_fixtures_names_those_with_no_scored_with_arm_trial(self):
         scored = {"with": [{"trials": [{"scored": True}]}], "without": []}
@@ -177,7 +210,7 @@ class AllowanceTests(unittest.TestCase):
         work = [item("needs-fixtures", "k"), item("needs-harder-fixtures", "a")]
         context = ctx({"k": "keep", "a": "insufficient"}, self.parked("a"), allowance=PRICE)
         kept, _ = plan_week.throttle_fixture_work(context, work)
-        self.assertEqual(kept, work)
+        self.assertEqual(kept, work[1:])
 
 
 class PlanTests(unittest.TestCase):

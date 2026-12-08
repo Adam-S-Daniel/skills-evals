@@ -426,6 +426,14 @@ class TrainEvidenceTests(unittest.TestCase):
 POLICY = {**gates.load_gate_policy()["skills"], "recheck_window_fire": True}
 
 
+def unthrottled(test):
+    """These tests read which fixture requests the planner generates; the
+    throttle's own rules (a keep subject lists none) are pinned in
+    test_issue_fixture_throttle.py."""
+    return mock.patch.object(plan_week, "throttle_fixture_work",
+                             lambda _ctx, work: (work, []))(test)
+
+
 def cell(fixture, model, cls, runs=0, newest=None, usd=None, empty=0, skill=None):
     return {"skill": skill or fixture.split("/")[1], "fixture": fixture, "model": model,
             "class": cls, "with_runs": runs, "without_runs": runs, "newest": newest,
@@ -651,6 +659,7 @@ class BandTests(unittest.TestCase):
         self.assertEqual(len(plan["fires"]), 30)
         self.assertEqual(plan["unplanned"]["missing"], 10)
 
+    @unthrottled
     def test_improve_eligibility_and_needs_fixtures(self):
         skills = {"ok": skill(), "few": skill(fixtures=2, headroom=0.5),
                   "few-flat": skill(fixtures=1, headroom=0.05),
@@ -670,6 +679,7 @@ class BandTests(unittest.TestCase):
         self.assertIn("no failing check to target", status["aimless"]["reasons"])
         self.assertIn("no train headroom", status["flat"]["reasons"])
 
+    @unthrottled
     def test_a_skill_above_ninety_percent_wants_harder_fixtures_not_an_edit(self):
         skills = {"high": skill(headroom=0.05), "eligible": skill(headroom=0.3),
                   "retiring": skill(headroom=0.05, verdict="retire"),
@@ -680,6 +690,7 @@ class BandTests(unittest.TestCase):
             "kind": "needs-harder-fixtures", "change_type": "fixture", "skill": "high",
             "fixtures": 4, "headroom": 0.05, "route": "issue"}])
 
+    @unthrottled
     def test_skill_usage_weight_orders_improvements_unknown_is_neutral(self):
         skills = {"a": skill(headroom=0.5), "b": skill(headroom=0.3), "c": skill(headroom=0.2),
                   "d": skill(fixtures=1, headroom=0.9), "e": skill(fixtures=1, headroom=0.4)}
@@ -781,6 +792,7 @@ class TriggerLaneTests(unittest.TestCase):
         return {name: {"trigger_set": has, "hook_candidate": name == "rules"}
                 for name, has in sets.items()}
 
+    @unthrottled
     def test_fresh_near_zero_usage_gets_a_trigger_fire_or_item_unknown_gets_none(self):
         triggers = self.triggers(quiet=True, silent=False, rules=False, unknown=True,
                                  busy=True, retiring=True)
@@ -1497,6 +1509,7 @@ class ImproveValueTests(unittest.TestCase):
             "kind": "guidance-improve", "change_type": "guidance-edit", "section": "Sec_1",
             "fixtures": 4, "headroom": 0.4, "route": plan_week.GUIDANCE_IMPROVE_ROUTE})
 
+    @unthrottled
     def test_guidance_sections_that_are_not_eligible(self):
         plan = plan_week.build_plan(ctx(
             guidance={"few": gsection(fixtures=2, headroom=0.5),
@@ -1519,6 +1532,7 @@ class ImproveValueTests(unittest.TestCase):
         self.assertFalse(any(s["eligible"] for s in status.values()))
         self.assertEqual(plan["fires"], [])
 
+    @unthrottled
     def test_an_out_of_scope_section_gets_no_fixture_work(self):
         # Its cells are held (`scope_holds`), so a new fixture would never
         # run; a paused section still gets one (skills-evals#862).
@@ -1533,6 +1547,7 @@ class ImproveValueTests(unittest.TestCase):
         plan = plan_week.build_plan(ctx(guidance=sections, guidance_use=10.0, room=1.0), NOW)
         self.assertEqual(sorted(w["section"] for w in plan["work"]), ["few", "lang", "paused"])
 
+    @unthrottled
     def test_a_tracked_section_with_no_fixtures_asks_for_its_first(self):
         plan = plan_week.build_plan(ctx(
             guidance={"few": gsection(fixtures=2, headroom=0.5)},

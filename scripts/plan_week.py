@@ -2738,17 +2738,40 @@ def fixture_request_price(ctx: dict) -> float | None:
     return policy["pairs_per_cell"] * sum(costs.get(m, dearest) for m in models)
 
 
+def _fireable_unscored(unscored, cells: list) -> list:
+    """`unscored` fixture names that some schedulable, unparked cell of the
+    subject (`cells`) will fire. A fixture no cell can fire (not scheduled,
+    held, private, or parked) never gets a scored trial, so counting it would
+    withhold the subject's requests with nothing to wait for."""
+    import gates
+    fireable = {Path(c.get("fixture") or "").name for c in cells
+                if c.get("schedulable", True) and c.get("class") not in gates.PARKED_CLASSES}
+    return [n for n in unscored or [] if n in fireable]
+
+
 def throttle_fixture_work(ctx: dict, work: list) -> tuple:
     """(work to file, withheld), the throttle on fixture requests for
     subjects that have no verdict yet (skills-evals#1046). A new fixture adds
     a cell per roster model, so one on an undecided subject makes its
     verdict later and dearer. Of `work`'s `needs-fixtures` and
-    `needs-harder-fixtures` items, for a subject whose verdict is not `keep`:
+    `needs-harder-fixtures` items:
 
-      0. any request, `keep` verdict or not, is withheld while the subject
-         has a fixture on main with no scored trial yet (`unscored_fixtures`,
-         the subject's `unscored`): the fixture a worker just merged has not
-         been measured, so another would duplicate it;
+      A. a subject whose verdict is `keep` is dropped, neither filed nor
+         withheld (so its open issue closes at the next sweep). Its cells
+         enter no band outside the re-check (`eval_items`: a kept missing
+         cell has no newest run, so it is never due, and a re-check fires a
+         kept cell only from its own newest run), so a fixture merged for it
+         is never fired and could not change anything. A re-check window
+         open on another cell of the subject does not change that.
+
+    For a subject whose verdict is not `keep`:
+
+      0. any request is withheld while the subject has a fixture on main
+         with no scored trial yet that a cell will fire (`unscored_fixtures`,
+         the subject's `unscored`, narrowed by `_fireable_unscored`): the
+         fixture a worker just merged has not been measured, so another
+         would duplicate it. One no cell will ever fire (unscheduled, held,
+         private or parked) does not count, or it would block for good;
       1. `needs-fixtures` is withheld, unless the subject has no fixture at
          all (nothing yet can decide it);
       2. `needs-harder-fixtures` is withheld unless every counted cell is
@@ -2761,7 +2784,7 @@ def throttle_fixture_work(ctx: dict, work: list) -> tuple:
          not apply.
 
     The share behind the allowance is `undecided_fixture_share` in
-    evals/batch-policy.yml. A subject whose verdict is `keep` is untouched.
+    evals/batch-policy.yml.
     Withheld items are {kind, skill, section, reason}."""
     allowance, price = ctx.get("fixture_allowance"), fixture_request_price(ctx)
     cells: dict = {}
@@ -2777,19 +2800,18 @@ def throttle_fixture_work(ctx: dict, work: list) -> tuple:
         name = section or item["skill"]
         info = ((ctx.get("guidance") or {}).get(section) if section
                 else (ctx.get("skills") or {}).get(name)) or {}
-        if info.get("unscored"):
+        if section:
+            verdict = info.get("verdict")
+        else:
+            verdicts = ctx.get("gate_verdicts")
+            verdict = (verdicts.get(name) if verdicts is not None else info.get("verdict"))
+        if verdict == "keep":
+            continue  # rule A: its new fixture would never be fired
+        if _fireable_unscored(info.get("unscored"),
+                              cells.get(("guidance" if section else "skill", name), [])):
             withheld.append({"kind": item["kind"], "skill": item["skill"], "section": section,
                              "reason": "a fixture on main has no scored trial yet: "
                                        "wait for its results before asking for another"})
-            continue
-        if section:
-            verdict = ((ctx.get("guidance") or {}).get(section) or {}).get("verdict")
-        else:
-            verdicts = ctx.get("gate_verdicts")
-            verdict = (verdicts.get(name) if verdicts is not None
-                       else (ctx["skills"].get(name) or {}).get("verdict"))
-        if verdict == "keep":
-            kept.append(item)
             continue
         reason = None
         if item["kind"] == "needs-fixtures":
