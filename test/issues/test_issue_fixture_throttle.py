@@ -54,6 +54,30 @@ class KeptSubjectTests(unittest.TestCase):
             ctx({"a": "keep"}, allowance=0.0), work)
         self.assertEqual((kept, withheld), (work, []))
 
+    def test_a_fixture_not_yet_scored_withholds_even_a_keep_subject(self):
+        # A fixture merged this week has no trials at the next plan; asking
+        # for another before it is measured would duplicate it.
+        work = [item("needs-fixtures", "a"), item("needs-harder-fixtures", "a")]
+        base = ctx({"a": "keep"}, allowance=0.0)
+        base["skills"] = {"a": {"unscored": ["new-fixture"]}}
+        kept, withheld = plan_week.throttle_fixture_work(base, work)
+        self.assertEqual((kept, reasons(withheld)),
+                         ([], [("needs-fixtures", "a"), ("needs-harder-fixtures", "a")]))
+        self.assertIn("no scored trial", withheld[0]["reason"])
+        base["skills"] = {"a": {"unscored": []}}
+        self.assertEqual(plan_week.throttle_fixture_work(base, work), (work, []))
+        guided = ctx({}, guidance={"s": {"verdict": "keep", "unscored": ["f"]}})
+        kept, withheld = plan_week.throttle_fixture_work(
+            guided, [item("needs-harder-fixtures", section="s")])
+        self.assertEqual((kept, reasons(withheld)), ([], [("needs-harder-fixtures", "s")]))
+
+    def test_unscored_fixtures_names_those_with_no_scored_with_arm_trial(self):
+        scored = {"with": [{"trials": [{"scored": True}]}], "without": []}
+        infra = {"with": [{"trials": [{"scored": True, "infrastructure": True}]}], "without": []}
+        empty = {"with": [], "without": [{"trials": [{"scored": True}]}]}
+        cells = {("a", "m1"): scored, ("b", "m1"): infra, ("c", "m1"): empty, ("c", "m2"): empty}
+        self.assertEqual(plan_week.unscored_fixtures(cells, ["a", "b", "c", "d"]), ["b", "c", "d"])
+
     def test_other_work_items_pass_through(self):
         work = [{"kind": "needs-trigger-set", "skill": "a"}]
         self.assertEqual(plan_week.throttle_fixture_work(ctx(allowance=0.0), work), (work, []))

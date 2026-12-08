@@ -72,7 +72,12 @@ need and `<!-- skills-evals:needs-trigger-set:<skill> -->` for a trigger set. On
   agent-working                       Refs PR merged by removing agent-working
                                       and NOT adding agent-ready, so the worker
                                       takes a still-standing need again only
-                                      after this sweep judged it. A need no
+                                      after this sweep judged it. Also left
+                                      alone: `agent-blocked`, `needs-thread`
+                                      and `on-hold`, which keep the worker
+                                      away; and a need plan_week.py withholds
+                                      while a fixture on main has no scored
+                                      trial yet (it is then not listed). A need no
                                       longer listed takes the close rows above
                                       once agent-working is gone. An issue
                                       without a `labels` list is left as is
@@ -124,6 +129,11 @@ KINDS = ("fixture-broken", "routine-outage", *READY_KINDS)
 _MARKER = re.compile(r"<!-- skills-evals:(" + "|".join(KINDS) + r"):(\S+) -->")
 #: The label the fleet worker's issue pass works (agent-issue-worker.md).
 READY_LABEL = "agent-ready"
+#: Labels that keep an issue away from the worker: it takes none of them
+#: (agent-issue-worker.md, step 2, skips agent-working and agent-blocked;
+#: on-hold is the owner's pause; needs-thread waits on a person), so
+#: `agent-ready` is never added to one.
+NOT_READY_LABELS = frozenset({"agent-working", "agent-blocked", "needs-thread", "on-hold"})
 #: Each label this script may put on an issue: (color, description), used
 #: only to create a missing label; an existing one is never edited.
 LABELS = {
@@ -491,7 +501,8 @@ def plan(items: dict, issues: list, run_url: str | None) -> list:
                     action.update(action="refresh-body", body=body,
                                   reason="the issue's instructions are out of date")
             labels = found.get("labels")
-            if labels is not None and READY_LABEL not in labels and "agent-working" not in labels:
+            if labels is not None and READY_LABEL not in labels \
+                    and not NOT_READY_LABELS.intersection(labels):
                 ready.append({"kind": kind, "key": key, "issue": found["number"],
                               "action": "add-ready-label",
                               "reason": "the need still stands and no worker holds it"})

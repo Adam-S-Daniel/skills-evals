@@ -925,6 +925,18 @@ def guidance_lane(section: str, records: list, prs: list, removals: list) -> str
 # ---------------------------------------------------------------------------
 # Rule A's evidence: train headroom and targets, from pooled with-arm trials.
 
+def unscored_fixtures(cells: dict, names: list) -> list:
+    """The fixtures on main (`names`) with no scored with-arm trial in any
+    cell of `cells` (gates.pool_cells' output): a fixture merged since the
+    last results landed, or one whose runs are all unscored. A request for
+    more fixtures waits on them (`throttle_fixture_work`), so a worker does
+    not write a second fixture before the first has been measured."""
+    scored = {fixture for (fixture, _model), pool in cells.items()
+              for run in pool["with"] for trial in run["trials"]
+              if trial.get("scored") and not trial.get("infrastructure")}
+    return [n for n in names if n not in scored]
+
+
 def train_evidence(cells: dict, train: list) -> dict:
     """{pass_rate, headroom, with_trials, targets} over the train fixtures'
     cells. `cells` is gates.pool_cells' output: {(fixture, model): {"with":
@@ -2733,6 +2745,10 @@ def throttle_fixture_work(ctx: dict, work: list) -> tuple:
     verdict later and dearer. Of `work`'s `needs-fixtures` and
     `needs-harder-fixtures` items, for a subject whose verdict is not `keep`:
 
+      0. any request, `keep` verdict or not, is withheld while the subject
+         has a fixture on main with no scored trial yet (`unscored_fixtures`,
+         the subject's `unscored`): the fixture a worker just merged has not
+         been measured, so another would duplicate it;
       1. `needs-fixtures` is withheld, unless the subject has no fixture at
          all (nothing yet can decide it);
       2. `needs-harder-fixtures` is withheld unless every counted cell is
@@ -2759,6 +2775,13 @@ def throttle_fixture_work(ctx: dict, work: list) -> tuple:
             continue
         section = item.get("section") or ""
         name = section or item["skill"]
+        info = ((ctx.get("guidance") or {}).get(section) if section
+                else (ctx.get("skills") or {}).get(name)) or {}
+        if info.get("unscored"):
+            withheld.append({"kind": item["kind"], "skill": item["skill"], "section": section,
+                             "reason": "a fixture on main has no scored trial yet: "
+                                       "wait for its results before asking for another"})
+            continue
         if section:
             verdict = ((ctx.get("guidance") or {}).get(section) or {}).get("verdict")
         else:
@@ -4021,6 +4044,7 @@ def skill_contexts(evals_dir: Path, tree: Path, as_of: str, registries: dict,
                                _registry_time(registries, skill)) if t]
         out[skill] = {
             "fixtures": len(names), "holdout": holdout,
+            "unscored": unscored_fixtures(cells, names),
             "registry_ok": urls == {REGISTRY_URL},
             "verdict": gates_doc["skills"].get(skill, {}).get("verdict", "insufficient"),
             "evidence": train_evidence(cells, train),
@@ -4103,6 +4127,7 @@ def guidance_contexts(evals_dir: Path, tree: Path, as_of: str, gates_doc: dict,
                                _git_time(guidance_dir, row["file"]) if row else None) if t]
         out[section] = {
             "fixtures": len(found), "holdout": holdout,
+            "unscored": unscored_fixtures(cells, names),
             "holdout_fixture": found[-1] if enough else "",
             "verdict": (gates_doc.get("guidance") or {}).get(section, {}).get(
                 "verdict", "insufficient"),

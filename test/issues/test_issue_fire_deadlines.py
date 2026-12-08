@@ -477,7 +477,9 @@ class WorkItemIssueTests(unittest.TestCase):
                              [["issue", "edit", "31", "-R", work_item_issues.EVALS_REPO,
                                "--add-label", "agent-ready"]])
             # Held by a worker, or already ready, or labels unknown: untouched.
-            for labels in ([kind, "agent-working"], [kind, "agent-ready"], None):
+            # Also untouched: the labels that keep the worker away.
+            for labels in ([kind, "agent-working"], [kind, "agent-ready"], None,
+                           [kind, "agent-blocked"], [kind, "needs-thread"], [kind, "on-hold"]):
                 held = [{**released[0], "labels": labels}]
                 self.assertEqual(self.writes(self.run_main(items, held)[1]), [])
 
