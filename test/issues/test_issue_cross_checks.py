@@ -48,10 +48,11 @@ class FakeGh:
     """`gh` over canned repositories: issues, pulls, files and issue events,
     plus a log of every write."""
 
-    def __init__(self, issues=None, pulls=None, files=None, events=None, fail=()):
+    def __init__(self, issues=None, pulls=None, files=None, events=None, fail=(), fail_events=False):
         self.issues, self.pulls = issues or {}, pulls or {}
         self.files, self.events, self.fail = files or {}, events or {}, set(fail)
         self.calls: list = []
+        self.fail_events = fail_events
 
     def __call__(self, args, stdin=None, token=None):
         self.calls.append((list(args), stdin))
@@ -66,6 +67,8 @@ class FakeGh:
         if url.endswith("/labels?per_page=100"):
             return "half-built-or-broken\nagent-ready\n"
         if "/issues/" in url and url.endswith("/events"):
+            if self.fail_events:
+                raise retire_skill.RetireError("gh api exited 1")
             number = int(url.split("/")[-2])
             return "".join(json.dumps({"reason": r}) + "\n"
                            for r in self.events.get(number, []))
@@ -108,8 +111,9 @@ def write_run(root: Path, name: str, errors: list) -> None:
 def replay_fixture_queue(fixed: bool):
     marker = "<!-- skills-evals:needs-fixtures:example-skill-{} -->"
     rows = [issue(10 + i, marker.format(i), ["agent-working", "needs-fixtures"]) for i in range(3)]
+    rows.append(issue(20, "<!-- skills-evals:needs-trigger-set:example-skill -->", ["agent-ready"]))
     doc = doc_base()
-    doc["fixture_queue"]["totals"]["requests_open"] = 3 if fixed else 1
+    doc["fixture_queue"]["totals"]["requests_open"] = 4 if fixed else 1
     return doc, FakeGh(issues={EX: rows}), None
 
 
@@ -165,7 +169,8 @@ def replay_spend(fixed: bool):
 
 def replay_agent_ready(fixed: bool):
     labels = ["agent-ready", "agent-working"] if fixed else ["agent-ready"]
-    rows = [issue(603, "text", labels, created=20)]
+    rows = [issue(603, "text", labels, created=20),
+            issue(604, "Finding-ID: skills-evals/cross-check-example", ["agent-ready"], created=20)]
     return doc_base(), FakeGh(issues={EX: rows, "Adam-S-Daniel/_agent-guidance": []}), None
 
 
@@ -237,6 +242,18 @@ class ReplayTests(unittest.TestCase):
                                      cc.Env(doc, None, FakeGh(), NOW)).status, "unknown")
         self.assertEqual(cc.evaluate(BY_ID["improvement-retest-wait"],
                                      cc.Env({}, None, FakeGh(), NOW)).status, "unknown")
+
+
+class ReviewFixTests(unittest.TestCase):
+
+    def test_a_reading_slightly_in_the_future_is_fresh(self):
+        def build(fixed):
+            def write(root: Path):
+                (root / "spend").mkdir()
+                (root / "spend" / "weekly.json").write_text(
+                    json.dumps({"generated_at": ago(-0.02)}))
+            return doc_base(), FakeGh(), write
+        self.assertEqual(evaluate(BY_ID["spend-weekly-fresh"], build, True).status, "pass")
 
 
 class SelectTests(unittest.TestCase):
@@ -366,6 +383,38 @@ class LifecycleTests(unittest.TestCase):
         code, out, _ = self.run_main(gh)
         self.assertNotIn("retire", out)
         self.assertEqual([c[:2] for c in gh.writes()], [["issue", "reopen"], ["issue", "comment"]])
+
+    def test_an_on_hold_issue_is_never_touched_open_or_closed(self):
+        for state in ("open", "closed"):
+            rows = [self.existing(state=state, labels=["on-hold"])]
+            rows[0]["body"] += "an older reading\n"
+            gh = FakeGh(issues={EX: rows})
+            self.run_main(gh)
+            self.assertEqual(gh.writes(), [], state)
+
+    def test_a_check_closed_as_not_planned_files_nothing_until_a_person_reopens(self):
+        gh = FakeGh(issues={EX: [self.existing(state="closed")]}, events={50: ["not_planned"]})
+        _, out, _ = self.run_main(gh)
+        self.assertEqual(gh.writes(), [])
+        self.assertNotIn("retire", out)
+        done = FakeGh(issues={EX: [self.existing(state="closed")]}, events={50: ["completed"]})
+        self.run_main(done)
+        self.assertEqual([c[:2] for c in done.writes()], [["issue", "reopen"], ["issue", "comment"]])
+        # an earlier not-planned close followed by a completed one is not declined
+        mixed = FakeGh(issues={EX: [self.existing(state="closed")]},
+                       events={50: ["not_planned", "completed"]})
+        self.run_main(mixed)
+        self.assertEqual(len(mixed.writes()), 2)
+
+    def test_unreadable_close_events_make_the_check_unknown_for_the_lifecycle(self):
+        for rows in ([], [self.existing(state="closed")], [self.existing()]):
+            gh = FakeGh(issues={EX: rows}, fail_events=True)
+            code, _, _ = self.run_main(gh)
+            self.assertEqual(gh.writes(), [])
+            self.assertEqual(code, 1)
+        clean = FakeGh(issues={EX: []}, fail_events=True)
+        self.run_main(clean, fixed=True)
+        self.assertEqual(clean.writes(), [])
 
     def test_the_log_names_only_ids_and_results(self):
         gh = FakeGh(issues={EX: []})

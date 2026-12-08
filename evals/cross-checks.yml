@@ -19,8 +19,9 @@ checks:
     kind: agree
     description: >-
       The explorer's open fixture requests must equal the open skills-evals
-      issues that carry a needs-fixtures or needs-harder-fixtures marker,
-      whichever of agent-ready or agent-working they hold.
+      issues that carry a needs-fixtures, needs-harder-fixtures or needs-trigger-set marker,
+      whichever of agent-ready or agent-working they hold (a trigger-set request
+      is one too).
     caught:
       case: >-
         The queue listed only agent-ready issues, so a request the fleet worker
@@ -34,7 +35,7 @@ checks:
       issues:
         repo: Adam-S-Daniel/skills-evals
         state: open
-        body_regex: '<!-- skills-evals:needs-(?:harder-)?fixtures:'
+        body_regex: '<!-- skills-evals:needs-(?:harder-)?(?:fixtures|trigger-set):'
     right_as: count
 
   - id: guidance-run-rows
@@ -182,3 +183,4 @@ checks:
         - Adam-S-Daniel/_agent-guidance
       labels_any: [agent-ready]
       labels_none: [on-hold, agent-working, agent-blocked, needs-thread]
+      body_not_regex: 'Finding-ID: skills-evals/cross-check-'

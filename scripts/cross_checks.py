@@ -72,6 +72,8 @@ READY_LABEL = work_item_issues.READY_LABEL
 HOLD_LABEL = "on-hold"
 KINDS = ("agree", "nonzero", "no_repeat")
 RETIRE_AFTER = 2
+#: A reading stamped slightly ahead of the runner's clock is fresh, not absent.
+CLOCK_SKEW = dt.timedelta(hours=1)
 _ID = re.compile(r"[a-z0-9][a-z0-9-]{0,63}")
 _REPO = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,99}/[A-Za-z0-9_][A-Za-z0-9._-]{0,99}")
 _PATH = re.compile(r"[A-Za-z0-9._/-]{1,200}")
@@ -220,8 +222,11 @@ def issue_matches(row: dict, spec: dict) -> bool:
         return False
     if labels & set(spec.get("labels_none") or ()):
         return False
+    body = row.get("body") or ""
+    if spec.get("body_not_regex") and re.search(spec["body_not_regex"], body):
+        return False
     regex = spec.get("body_regex")
-    return not regex or re.search(regex, row.get("body") or "") is not None
+    return not regex or re.search(regex, body) is not None
 
 
 def values(spec, env: Env) -> list:
@@ -317,7 +322,7 @@ def run_nonzero(check: dict, env: Env) -> Result:
     limit = env.now - dt.timedelta(days=float(check["days"]))
     if "timestamps" in check:
         times = [parse_time(v) for v in values(check["timestamps"], env)]
-        recent = [t for t in times if limit <= t <= env.now]
+        recent = [t for t in times if limit <= t <= env.now + CLOCK_SKEW]
         need = int(check.get("min_count", 1))
         return Result("pass" if len(recent) >= need else "fail",
                       f"{len(recent)} readings in the last {check['days']:g} days, {need} needed")
@@ -549,16 +554,26 @@ def group_issues(issues: list) -> dict:
 
 
 def plan(checks: list, results: dict, issues: list, retire: set, run_url: str | None,
-         stamp: str) -> list:
+         stamp: str, declined: frozenset = frozenset(), unreadable: frozenset = frozenset()) -> list:
     """The issue actions for the results ({id: Result}). `retire` holds the ids
-    reported for retirement, which file and reopen nothing more."""
+    reported for retirement, which file and reopen nothing more; `declined` the
+    ids whose newest closed issue was closed as not planned (nothing is filed
+    until a person reopens it or the check passes); `unreadable` the ids whose
+    close events could not be read (unknown for the lifecycle). An on-hold issue
+    (open, or the newest closed one) is never touched."""
     known = group_issues(issues)
     tail = f"\n\n{work_item_issues.RUN_PREFIX}{run_url}" if run_url else ""
     actions = []
     for check in checks:
         cid, result = check["id"], results[check["id"]]
         slot = known.get(cid, {"open": None, "closed": [], "all": []})
-        if result.status == "unknown":
+        if result.status == "unknown" or cid in unreadable:
+            continue
+        held = [i for i in (slot["open"], slot["closed"][0] if slot["closed"] else None)
+                if i and HOLD_LABEL in (i.get("labels") or [])]
+        if held:
+            actions.append({"alert": cid, "issue": held[0]["number"], "action": "none",
+                            "reason": "the owner holds the issue (on-hold)"})
             continue
         if result.status == "fail":
             if cid in retire:
@@ -571,6 +586,9 @@ def plan(checks: list, results: dict, issues: list, retire: set, run_url: str | 
                                 "action": "none" if same else "update-issue",
                                 "reason": "the open issue stands" if same else "the reading changed",
                                 "body": body})
+            elif cid in declined:
+                actions.append({"alert": cid, "issue": slot["closed"][0]["number"],
+                                "action": "none", "reason": "the newest issue was closed as not planned"})
             elif slot["closed"]:
                 actions.append({"alert": cid, "issue": slot["closed"][0]["number"],
                                 "action": "reopen-issue", "reason": "the check fails again",
@@ -582,13 +600,9 @@ def plan(checks: list, results: dict, issues: list, retire: set, run_url: str | 
                                 "reason": "no issue", "title": title, "body": body,
                                 "labels": [ALERT_LABEL, READY_LABEL]})
         elif slot["open"]:
-            if HOLD_LABEL in (slot["open"].get("labels") or []):
-                actions.append({"alert": cid, "issue": slot["open"]["number"], "action": "none",
-                                "reason": "the owner holds the issue (on-hold)"})
-            else:
-                actions.append({"alert": cid, "issue": slot["open"]["number"],
-                                "action": "close-issue", "reason": "the check passes",
-                                "comment": f"The check passes as of {stamp} UTC. Closing." + tail})
+            actions.append({"alert": cid, "issue": slot["open"]["number"],
+                            "action": "close-issue", "reason": "the check passes",
+                            "comment": f"The check passes as of {stamp} UTC. Closing." + tail})
     return actions
 
 
@@ -610,32 +624,38 @@ def commands(action: dict) -> list:
     return []
 
 
-def not_planned_closes(gh, number: int) -> int:
-    """How many times an issue was closed as not planned, from its events."""
+def close_reasons(gh, number: int) -> list:
+    """The reasons of an issue's close events, oldest first."""
     text = gh(["api", "--paginate", f"repos/{EVALS_REPO}/issues/{number}/events",
                "--jq", '.[] | select(.event == "closed") | {reason: .state_reason}'])
-    return sum(1 for row in _lines(text) if row.get("reason") == "not_planned")
+    return [row.get("reason") for row in _lines(text)]
 
 
 def retire_ids(checks: list, issues: list, gh) -> tuple:
-    """(ids whose issues were closed as not planned RETIRE_AFTER times, the
-    count of event reads that failed)."""
+    """(ids whose issues were closed as not planned RETIRE_AFTER times, ids whose
+    newest closed issue was last closed as not planned, ids whose events could
+    not be read)."""
     known = group_issues(issues)
-    out, failed = set(), 0
+    retire, declined, unreadable = set(), set(), set()
     for check in checks:
         slot = known.get(check["id"])
         if not slot:
             continue
-        total = 0
+        total, newest = 0, None
         try:
             for issue in slot["all"]:
-                total += not_planned_closes(gh, issue["number"])
+                reasons = close_reasons(gh, issue["number"])
+                total += reasons.count("not_planned")
+                if slot["closed"] and issue is slot["closed"][0]:
+                    newest = reasons[-1] if reasons else None
         except (retire_skill.RetireError, Unreadable):
-            failed += 1
+            unreadable.add(check["id"])
             continue
         if total >= RETIRE_AFTER:
-            out.add(check["id"])
-    return out, failed
+            retire.add(check["id"])
+        if newest == "not_planned":
+            declined.add(check["id"])
+    return retire, declined, unreadable
 
 
 def summary_text(checks: list, results: dict, retire: set) -> str:
@@ -675,9 +695,11 @@ def main(argv: list | None = None, *, gh=retire_skill.default_gh, out=sys.stdout
     failed = 0
     try:
         issues = work_item_issues.fetch_issues(gh)
-        retire, failed = retire_ids(checks, issues, gh)
+        retire, declined, unreadable = retire_ids(checks, issues, gh)
+        failed = len(unreadable)
         actions = plan(checks, results, issues, retire, args.run_url,
-                       now.strftime("%Y-%m-%dT%H:%M:%SZ"))
+                       now.strftime("%Y-%m-%dT%H:%M:%SZ"), frozenset(declined),
+                       frozenset(unreadable))
     except retire_skill.RetireError as exc:
         print(f"cross_checks: {exc}", file=sys.stderr)
         return 1
