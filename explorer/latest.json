@@ -1,6 +1,6 @@
 {
  "activity": {
-  "fetched_at": "2026-12-08T21:36:02Z",
+  "fetched_at": "2026-12-08T21:42:03Z",
   "issues": [
    {
     "created_at": "2026-12-04T17:08:36Z",
@@ -337,28 +337,28 @@
   ],
   "runs": [
    {
-    "conclusion": null,
-    "created_at": "2026-12-08T21:36:35Z",
-    "event": "workflow_dispatch",
-    "repo": "Adam-S-Daniel/skills-evals",
-    "run_id": 48167138430,
-    "state": "in_progress",
-    "title": "Count target arrivals",
-    "updated_at": "2026-12-08T21:36:41Z",
-    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/48167138430",
-    "workflow": "Count target arrivals"
-   },
-   {
-    "conclusion": null,
+    "conclusion": "success",
     "created_at": "2026-12-08T21:36:34Z",
     "event": "workflow_dispatch",
     "repo": "Adam-S-Daniel/skills-evals",
     "run_id": 48167133724,
-    "state": "in_progress",
+    "state": "completed",
     "title": "Refresh loop pull requests",
-    "updated_at": "2026-12-08T21:36:39Z",
+    "updated_at": "2026-12-08T21:37:53Z",
     "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/48167133724",
     "workflow": "Refresh loop pull requests"
+   },
+   {
+    "conclusion": "success",
+    "created_at": "2026-12-08T21:36:35Z",
+    "event": "workflow_dispatch",
+    "repo": "Adam-S-Daniel/skills-evals",
+    "run_id": 48167138430,
+    "state": "completed",
+    "title": "Count target arrivals",
+    "updated_at": "2026-12-08T21:37:43Z",
+    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/48167138430",
+    "workflow": "Count target arrivals"
    },
    {
     "conclusion": "success",
@@ -3673,7 +3673,7 @@
     "workflow": "Scheduled-run health audit"
    }
   ],
-  "since": "2026-11-24T21:36:02Z"
+  "since": "2026-11-24T21:42:03Z"
  },
  "agent_made": {
   "items": [
@@ -3682,8 +3682,8 @@
     "created": "2026-11-04T04:30:04Z",
     "id": "agents-md-size",
     "impact": {
-     "blocked": 1,
-     "runs": 425,
+     "blocked": 2,
+     "runs": 445,
      "verdict": "earning"
     },
     "kind": "check",
@@ -3700,7 +3700,7 @@
     "id": "bump-branch-push",
     "impact": {
      "blocked": 0,
-     "runs": 3668,
+     "runs": 3786,
      "verdict": "never-blocked"
     },
     "kind": "check",
@@ -3717,7 +3717,7 @@
     "id": "captures-cause",
     "impact": {
      "blocked": 3,
-     "runs": 717,
+     "runs": 834,
      "verdict": "earning"
     },
     "kind": "check",
@@ -3734,7 +3734,7 @@
     "id": "dated-phrasing",
     "impact": {
      "blocked": 0,
-     "runs": 585,
+     "runs": 598,
      "verdict": "never-blocked"
     },
     "kind": "check",
@@ -3751,7 +3751,7 @@
     "id": "gha-template-injection",
     "impact": {
      "blocked": 0,
-     "runs": 538,
+     "runs": 546,
      "verdict": "never-blocked"
     },
     "kind": "check",
@@ -3768,7 +3768,7 @@
     "id": "lesson-memory-485-1",
     "impact": {
      "blocked": 1,
-     "runs": 7640,
+     "runs": 7790,
      "verdict": "earning"
     },
     "kind": "check",
@@ -3785,7 +3785,7 @@
     "id": "local-identity",
     "impact": {
      "blocked": 1223,
-     "runs": 2134,
+     "runs": 2151,
      "verdict": "earning"
     },
     "kind": "check",
@@ -3802,7 +3802,7 @@
     "id": "persistent-delete",
     "impact": {
      "blocked": 0,
-     "runs": 12871,
+     "runs": 12989,
      "verdict": "never-blocked"
     },
     "kind": "check",
@@ -3853,7 +3853,7 @@
     "id": "push-to-default",
     "impact": {
      "blocked": 498,
-     "runs": 12871,
+     "runs": 12989,
      "verdict": "earning"
     },
     "kind": "check",
@@ -3870,7 +3870,7 @@
     "id": "rules-dir",
     "impact": {
      "blocked": 0,
-     "runs": 15191,
+     "runs": 15341,
      "verdict": "never-blocked"
     },
     "kind": "check",
@@ -3887,7 +3887,7 @@
     "id": "secret-file",
     "impact": {
      "blocked": 0,
-     "runs": 15628,
+     "runs": 15784,
      "verdict": "never-blocked"
     },
     "kind": "check",
@@ -3904,7 +3904,7 @@
     "id": "skill-shell",
     "impact": {
      "blocked": 0,
-     "runs": 15608,
+     "runs": 15764,
      "verdict": "never-blocked"
     },
     "kind": "check",
@@ -3921,7 +3921,7 @@
     "id": "staged-index",
     "impact": {
      "blocked": 500,
-     "runs": 12871,
+     "runs": 12989,
      "verdict": "earning"
     },
     "kind": "check",
@@ -5068,9 +5068,9 @@
   "rule_since": "2026-10-26T14:40:02Z",
   "summary": {
    "check": {
-    "agent_blocked": 2240,
+    "agent_blocked": 2241,
     "agent_from_memory": 0,
-    "agent_runs": 93107,
+    "agent_runs": 94216,
     "agent_triggers": {
      "approved": 4,
      "asked": 8,
@@ -65094,7 +65094,7 @@
     "without_pass_rate": 0.9409722222222222
    }
   ],
-  "generated_at": "2026-12-08T21:35:02Z",
+  "generated_at": "2026-12-08T21:40:51Z",
   "requests": [
    {
     "claimed": true,
@@ -66378,7 +66378,7 @@
    "requests_open": 16
   }
  },
- "generated_at": "2026-12-08T21:11:10Z",
+ "generated_at": "2026-12-08T21:39:25Z",
  "guidance": {
   "removed": [
    {
@@ -107433,7 +107433,7 @@
      },
      {
       "blocked": 0,
-      "invocations": 1,
+      "invocations": 6,
       "overridden": null,
       "repo": "Adam-S-Daniel/skills-evals",
       "surface": "cloud",
@@ -107441,7 +107441,7 @@
      },
      {
       "blocked": 0,
-      "invocations": 6,
+      "invocations": 8,
       "overridden": null,
       "repo": "Adam-S-Daniel/cms-platform",
       "surface": "cloud",
@@ -107449,7 +107449,7 @@
      },
      {
       "blocked": 0,
-      "invocations": 10,
+      "invocations": 14,
       "overridden": null,
       "repo": "Adam-S-Daniel/adam-agentskills",
       "surface": "cloud",
@@ -107676,9 +107676,9 @@
     "verdict_reason": "blocked in 8 weeks; no source counts its overrides",
     "where": "fleet",
     "window_totals": {
-     "blocked": 1,
-     "invocations": 425,
-     "invocations_counted": 425,
+     "blocked": 2,
+     "invocations": 445,
+     "invocations_counted": 445,
      "overridden": null,
      "override_rate": null
     }
@@ -107724,7 +107724,7 @@
      },
      {
       "blocked": 0,
-      "invocations": 20,
+      "invocations": 34,
       "overridden": null,
       "repo": "Adam-S-Daniel/skills-evals",
       "surface": "cloud",
@@ -107732,7 +107732,7 @@
      },
      {
       "blocked": 0,
-      "invocations": 10,
+      "invocations": 12,
       "overridden": null,
       "repo": "Adam-S-Daniel/cms-platform",
       "surface": "cloud",
@@ -107748,7 +107748,7 @@
      },
      {
       "blocked": 0,
-      "invocations": 14,
+      "invocations": 20,
       "overridden": null,
       "repo": "Adam-S-Daniel/adam-agentskills",
       "surface": "cloud",
@@ -107756,7 +107756,7 @@
      },
      {
       "blocked": 0,
-      "invocations": 17,
+      "invocations": 18,
       "overridden": null,
       "repo": "Adam-S-Daniel/_agent-guidance",
       "surface": "cloud",
@@ -107892,12 +107892,12 @@
      }
     ],
     "verdict": "never-blocked",
-    "verdict_reason": "ran 3668 times in 8 weeks, blocked none",
+    "verdict_reason": "ran 3786 times in 8 weeks, blocked none",
     "where": "fleet",
     "window_totals": {
      "blocked": 0,
-     "invocations": 3668,
-     "invocations_counted": 3668,
+     "invocations": 3786,
+     "invocations_counted": 3786,
      "overridden": null,
      "override_rate": null
     }
@@ -107935,9 +107935,17 @@
      },
      {
       "blocked": 0,
-      "invocations": 20,
+      "invocations": 34,
       "overridden": null,
       "repo": "Adam-S-Daniel/skills-evals",
+      "surface": "cloud",
+      "week": "2026-12-07"
+     },
+     {
+      "blocked": 0,
+      "invocations": 1,
+      "overridden": null,
+      "repo": "Adam-S-Daniel/cms-platform",
       "surface": "cloud",
       "week": "2026-12-07"
      },
@@ -107951,7 +107959,7 @@
      },
      {
       "blocked": 1,
-      "invocations": 13,
+      "invocations": 19,
       "overridden": null,
       "repo": "Adam-S-Daniel/adam-agentskills",
       "surface": "cloud",
@@ -107959,7 +107967,7 @@
      },
      {
       "blocked": 0,
-      "invocations": 13,
+      "invocations": 14,
       "overridden": null,
       "repo": "Adam-S-Daniel/_agent-guidance",
       "surface": "cloud",
@@ -107987,8 +107995,8 @@
     "where": "fleet",
     "window_totals": {
      "blocked": 3,
-     "invocations": 717,
-     "invocations_counted": 717,
+     "invocations": 834,
+     "invocations_counted": 834,
      "overridden": null,
      "override_rate": null
     }
@@ -108034,7 +108042,7 @@
      },
      {
       "blocked": 0,
-      "invocations": 1,
+      "invocations": 6,
       "overridden": null,
       "repo": "Adam-S-Daniel/skills-evals",
       "surface": "cloud",
@@ -108042,7 +108050,7 @@
      },
      {
       "blocked": 0,
-      "invocations": 8,
+      "invocations": 10,
       "overridden": null,
       "repo": "Adam-S-Daniel/cms-platform",
       "surface": "cloud",
@@ -108050,7 +108058,7 @@
      },
      {
       "blocked": 0,
-      "invocations": 17,
+      "invocations": 23,
       "overridden": null,
       "repo": "Adam-S-Daniel/adam-agentskills",
       "surface": "cloud",
@@ -108306,12 +108314,12 @@
      }
     ],
     "verdict": "never-blocked",
-    "verdict_reason": "ran 585 times in 8 weeks, blocked none",
+    "verdict_reason": "ran 598 times in 8 weeks, blocked none",
     "where": "fleet",
     "window_totals": {
      "blocked": 0,
-     "invocations": 585,
-     "invocations_counted": 585,
+     "invocations": 598,
+     "invocations_counted": 598,
      "overridden": null,
      "override_rate": null
     }
@@ -108341,7 +108349,7 @@
      },
      {
       "blocked": 0,
-      "invocations": 2,
+      "invocations": 8,
       "overridden": null,
       "repo": "Adam-S-Daniel/skills-evals",
       "surface": "cloud",
@@ -108357,7 +108365,7 @@
      },
      {
       "blocked": 0,
-      "invocations": 4,
+      "invocations": 6,
       "overridden": null,
       "repo": "Adam-S-Daniel/_agent-guidance",
       "surface": "cloud",
@@ -108565,12 +108573,12 @@
      }
     ],
     "verdict": "never-blocked",
-    "verdict_reason": "ran 538 times in 8 weeks, blocked none",
+    "verdict_reason": "ran 546 times in 8 weeks, blocked none",
     "where": "fleet",
     "window_totals": {
      "blocked": 0,
-     "invocations": 538,
-     "invocations_counted": 538,
+     "invocations": 546,
+     "invocations_counted": 546,
      "overridden": null,
      "override_rate": null
     }
@@ -108616,7 +108624,7 @@
      },
      {
       "blocked": 0,
-      "invocations": 42,
+      "invocations": 69,
       "overridden": null,
       "repo": "Adam-S-Daniel/skills-evals",
       "surface": "cloud",
@@ -108624,7 +108632,7 @@
      },
      {
       "blocked": 0,
-      "invocations": 22,
+      "invocations": 24,
       "overridden": null,
       "repo": "Adam-S-Daniel/cms-platform",
       "surface": "cloud",
@@ -108640,7 +108648,7 @@
      },
      {
       "blocked": 0,
-      "invocations": 33,
+      "invocations": 45,
       "overridden": null,
       "repo": "Adam-S-Daniel/adam-agentskills",
       "surface": "cloud",
@@ -108648,7 +108656,7 @@
      },
      {
       "blocked": 0,
-      "invocations": 36,
+      "invocations": 38,
       "overridden": null,
       "repo": "Adam-S-Daniel/_agent-guidance",
       "surface": "cloud",
@@ -108876,8 +108884,8 @@
     "where": "fleet",
     "window_totals": {
      "blocked": 1,
-     "invocations": 7640,
-     "invocations_counted": 7640,
+     "invocations": 7790,
+     "invocations_counted": 7790,
      "overridden": null,
      "override_rate": null
     }
@@ -109047,8 +109055,8 @@
     "where": "fleet",
     "window_totals": {
      "blocked": 1223,
-     "invocations": 2134,
-     "invocations_counted": 2134,
+     "invocations": 2151,
+     "invocations_counted": 2151,
      "overridden": null,
      "override_rate": null
     }
@@ -109094,7 +109102,7 @@
      },
      {
       "blocked": 0,
-      "invocations": 20,
+      "invocations": 34,
       "overridden": null,
       "repo": "Adam-S-Daniel/skills-evals",
       "surface": "cloud",
@@ -109102,7 +109110,7 @@
      },
      {
       "blocked": 0,
-      "invocations": 10,
+      "invocations": 12,
       "overridden": null,
       "repo": "Adam-S-Daniel/cms-platform",
       "surface": "cloud",
@@ -109118,7 +109126,7 @@
      },
      {
       "blocked": 0,
-      "invocations": 14,
+      "invocations": 20,
       "overridden": null,
       "repo": "Adam-S-Daniel/adam-agentskills",
       "surface": "cloud",
@@ -109126,7 +109134,7 @@
      },
      {
       "blocked": 0,
-      "invocations": 17,
+      "invocations": 18,
       "overridden": null,
       "repo": "Adam-S-Daniel/_agent-guidance",
       "surface": "cloud",
@@ -109478,12 +109486,12 @@
      }
     ],
     "verdict": "never-blocked",
-    "verdict_reason": "ran 12871 times in 8 weeks, blocked none",
+    "verdict_reason": "ran 12989 times in 8 weeks, blocked none",
     "where": "fleet",
     "window_totals": {
      "blocked": 0,
-     "invocations": 12871,
-     "invocations_counted": 12871,
+     "invocations": 12989,
+     "invocations_counted": 12989,
      "overridden": null,
      "override_rate": null
     }
@@ -109580,7 +109588,7 @@
      },
      {
       "blocked": 0,
-      "invocations": 20,
+      "invocations": 34,
       "overridden": null,
       "repo": "Adam-S-Daniel/skills-evals",
       "surface": "cloud",
@@ -109588,7 +109596,7 @@
      },
      {
       "blocked": 0,
-      "invocations": 10,
+      "invocations": 11,
       "overridden": null,
       "repo": "Adam-S-Daniel/cms-platform",
       "surface": "cloud",
@@ -109604,7 +109612,7 @@
      },
      {
       "blocked": 0,
-      "invocations": 13,
+      "invocations": 19,
       "overridden": null,
       "repo": "Adam-S-Daniel/adam-agentskills",
       "surface": "cloud",
@@ -109612,7 +109620,7 @@
      },
      {
       "blocked": 0,
-      "invocations": 17,
+      "invocations": 18,
       "overridden": null,
       "repo": "Adam-S-Daniel/_agent-guidance",
       "surface": "cloud",
@@ -109777,7 +109785,7 @@
     "window_totals": {
      "blocked": 8,
      "invocations": null,
-     "invocations_counted": 3432,
+     "invocations_counted": 3549,
      "overridden": null,
      "override_rate": null
     }
@@ -109823,7 +109831,7 @@
      },
      {
       "blocked": 0,
-      "invocations": 20,
+      "invocations": 34,
       "overridden": null,
       "repo": "Adam-S-Daniel/skills-evals",
       "surface": "cloud",
@@ -109831,7 +109839,7 @@
      },
      {
       "blocked": 0,
-      "invocations": 10,
+      "invocations": 12,
       "overridden": null,
       "repo": "Adam-S-Daniel/cms-platform",
       "surface": "cloud",
@@ -109847,7 +109855,7 @@
      },
      {
       "blocked": 0,
-      "invocations": 14,
+      "invocations": 20,
       "overridden": null,
       "repo": "Adam-S-Daniel/adam-agentskills",
       "surface": "cloud",
@@ -109855,7 +109863,7 @@
      },
      {
       "blocked": 0,
-      "invocations": 17,
+      "invocations": 18,
       "overridden": null,
       "repo": "Adam-S-Daniel/_agent-guidance",
       "surface": "cloud",
@@ -110211,8 +110219,8 @@
     "where": "fleet",
     "window_totals": {
      "blocked": 498,
-     "invocations": 12871,
-     "invocations_counted": 12871,
+     "invocations": 12989,
+     "invocations_counted": 12989,
      "overridden": null,
      "override_rate": null
     }
@@ -110258,7 +110266,7 @@
      },
      {
       "blocked": 0,
-      "invocations": 42,
+      "invocations": 69,
       "overridden": null,
       "repo": "Adam-S-Daniel/skills-evals",
       "surface": "cloud",
@@ -110266,7 +110274,7 @@
      },
      {
       "blocked": 0,
-      "invocations": 22,
+      "invocations": 24,
       "overridden": null,
       "repo": "Adam-S-Daniel/cms-platform",
       "surface": "cloud",
@@ -110282,7 +110290,7 @@
      },
      {
       "blocked": 0,
-      "invocations": 33,
+      "invocations": 45,
       "overridden": null,
       "repo": "Adam-S-Daniel/adam-agentskills",
       "surface": "cloud",
@@ -110290,7 +110298,7 @@
      },
      {
       "blocked": 0,
-      "invocations": 36,
+      "invocations": 38,
       "overridden": null,
       "repo": "Adam-S-Daniel/_agent-guidance",
       "surface": "cloud",
@@ -110642,12 +110650,12 @@
      }
     ],
     "verdict": "never-blocked",
-    "verdict_reason": "ran 15191 times in 8 weeks, blocked none",
+    "verdict_reason": "ran 15341 times in 8 weeks, blocked none",
     "where": "fleet",
     "window_totals": {
      "blocked": 0,
-     "invocations": 15191,
-     "invocations_counted": 15191,
+     "invocations": 15341,
+     "invocations_counted": 15341,
      "overridden": null,
      "override_rate": null
     }
@@ -110693,7 +110701,7 @@
      },
      {
       "blocked": 0,
-      "invocations": 42,
+      "invocations": 69,
       "overridden": null,
       "repo": "Adam-S-Daniel/skills-evals",
       "surface": "cloud",
@@ -110701,7 +110709,7 @@
      },
      {
       "blocked": 0,
-      "invocations": 22,
+      "invocations": 24,
       "overridden": null,
       "repo": "Adam-S-Daniel/cms-platform",
       "surface": "cloud",
@@ -110717,7 +110725,7 @@
      },
      {
       "blocked": 0,
-      "invocations": 33,
+      "invocations": 45,
       "overridden": null,
       "repo": "Adam-S-Daniel/adam-agentskills",
       "surface": "cloud",
@@ -110725,7 +110733,7 @@
      },
      {
       "blocked": 0,
-      "invocations": 36,
+      "invocations": 38,
       "overridden": null,
       "repo": "Adam-S-Daniel/_agent-guidance",
       "surface": "cloud",
@@ -111077,12 +111085,12 @@
      }
     ],
     "verdict": "never-blocked",
-    "verdict_reason": "ran 15628 times in 8 weeks, blocked none",
+    "verdict_reason": "ran 15784 times in 8 weeks, blocked none",
     "where": "fleet",
     "window_totals": {
      "blocked": 0,
-     "invocations": 15628,
-     "invocations_counted": 15628,
+     "invocations": 15784,
+     "invocations_counted": 15784,
      "overridden": null,
      "override_rate": null
     }
@@ -111128,7 +111136,7 @@
      },
      {
       "blocked": 0,
-      "invocations": 42,
+      "invocations": 69,
       "overridden": null,
       "repo": "Adam-S-Daniel/skills-evals",
       "surface": "cloud",
@@ -111136,7 +111144,7 @@
      },
      {
       "blocked": 0,
-      "invocations": 22,
+      "invocations": 24,
       "overridden": null,
       "repo": "Adam-S-Daniel/cms-platform",
       "surface": "cloud",
@@ -111152,7 +111160,7 @@
      },
      {
       "blocked": 0,
-      "invocations": 33,
+      "invocations": 45,
       "overridden": null,
       "repo": "Adam-S-Daniel/adam-agentskills",
       "surface": "cloud",
@@ -111160,7 +111168,7 @@
      },
      {
       "blocked": 0,
-      "invocations": 36,
+      "invocations": 38,
       "overridden": null,
       "repo": "Adam-S-Daniel/_agent-guidance",
       "surface": "cloud",
@@ -111488,12 +111496,12 @@
      }
     ],
     "verdict": "never-blocked",
-    "verdict_reason": "ran 15608 times in 8 weeks, blocked none",
+    "verdict_reason": "ran 15764 times in 8 weeks, blocked none",
     "where": "fleet",
     "window_totals": {
      "blocked": 0,
-     "invocations": 15608,
-     "invocations_counted": 15608,
+     "invocations": 15764,
+     "invocations_counted": 15764,
      "overridden": null,
      "override_rate": null
     }
@@ -111539,7 +111547,7 @@
      },
      {
       "blocked": 0,
-      "invocations": 20,
+      "invocations": 34,
       "overridden": null,
       "repo": "Adam-S-Daniel/skills-evals",
       "surface": "cloud",
@@ -111547,7 +111555,7 @@
      },
      {
       "blocked": 0,
-      "invocations": 10,
+      "invocations": 12,
       "overridden": null,
       "repo": "Adam-S-Daniel/cms-platform",
       "surface": "cloud",
@@ -111563,7 +111571,7 @@
      },
      {
       "blocked": 0,
-      "invocations": 14,
+      "invocations": 20,
       "overridden": null,
       "repo": "Adam-S-Daniel/adam-agentskills",
       "surface": "cloud",
@@ -111571,7 +111579,7 @@
      },
      {
       "blocked": 0,
-      "invocations": 17,
+      "invocations": 18,
       "overridden": null,
       "repo": "Adam-S-Daniel/_agent-guidance",
       "surface": "cloud",
@@ -111927,8 +111935,8 @@
     "where": "fleet",
     "window_totals": {
      "blocked": 500,
-     "invocations": 12871,
-     "invocations_counted": 12871,
+     "invocations": 12989,
+     "invocations_counted": 12989,
      "overridden": null,
      "override_rate": null
     }
@@ -111950,7 +111958,7 @@
      },
      {
       "blocked": 0,
-      "invocations": 42,
+      "invocations": 69,
       "overridden": null,
       "repo": "Adam-S-Daniel/skills-evals",
       "surface": "cloud",
@@ -112030,12 +112038,12 @@
      }
     ],
     "verdict": "never-blocked",
-    "verdict_reason": "ran 1894 times in 8 weeks, blocked none",
+    "verdict_reason": "ran 1921 times in 8 weeks, blocked none",
     "where": "repo",
     "window_totals": {
      "blocked": 0,
-     "invocations": 1894,
-     "invocations_counted": 1894,
+     "invocations": 1921,
+     "invocations_counted": 1921,
      "overridden": null,
      "override_rate": null
     }
@@ -112049,8 +112057,8 @@
   "private_repos_shown": false,
   "read_at": {
    "ci": "2026-12-08T19:08:59Z",
-   "cloud": "2026-12-08T17:37:16Z",
-   "local": "2026-12-08T17:37:16Z"
+   "cloud": "2026-12-08T21:37:16Z",
+   "local": "2026-12-08T21:37:16Z"
   },
   "totals": {
    "ci": [
@@ -113274,7 +113282,7 @@
    "cloud": [
     {
      "blocked": 1,
-     "invocations": 155,
+     "invocations": 205,
      "overridden": null,
      "repo": null,
      "surface": "cloud",
@@ -113315,8 +113323,8 @@
    ],
    "local": [
     {
-     "blocked": 2,
-     "invocations": 527,
+     "blocked": 3,
+     "invocations": 634,
      "overridden": null,
      "repo": null,
      "surface": "local",
@@ -113372,7 +113380,7 @@
     }
    ]
   },
-  "unlisted": 106,
+  "unlisted": 107,
   "window": {
    "from": "2026-10-19",
    "to": "2026-12-08",
@@ -123836,7 +123844,7 @@
    },
    "use_by": {
     "last_use_week": null,
-    "projected_usd": 10.685762725977654,
+    "projected_usd": 10.722079671187894,
     "removable_from": "2026-12-28",
     "state": "date",
     "use_by": "2026-12-26",
@@ -148815,7 +148823,7 @@
  "source": {
   "repository": "Adam-S-Daniel/skills-evals",
   "repository_commit": "5cde0d7078b2e216e4141fea8849ceddeb75c8c1",
-  "results_commit": "cafafab7114ee96b42afb9b3b2cc68b573d5148d"
+  "results_commit": "96f4aeb3dea71932851b38b3b2e09d7d3ca33016"
  },
  "spend": {
   "generated_at": "2026-12-08T12:37:11Z",
@@ -148940,11 +148948,11 @@
   "cloud": {
    "events_scanned": 13,
    "from": "2026-10-19T00:00:00Z",
-   "to": "2026-12-08T17:37:16Z"
+   "to": "2026-12-08T21:37:16Z"
   },
   "from": "2026-10-19T00:00:00Z",
-  "sessions_scanned": 1547,
+  "sessions_scanned": 1526,
   "surface": "local",
-  "to": "2026-12-08T17:37:16Z"
+  "to": "2026-12-08T21:37:16Z"
  }
 }
