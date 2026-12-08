@@ -349,13 +349,13 @@ class DashboardBuildTests(unittest.TestCase):
         import allowance_guard as g
         er = self.tmp / "er3"
         (er / "routine-results").mkdir(parents=True)
-        for now in [g.MANUAL_RESETS[0] + timedelta(hours=1), datetime(2026, 11, 12, 17, 0, tzinfo=timezone.utc),
+        for now in [g.account_week.manual_resets()[0] + timedelta(hours=1), datetime(2026, 11, 12, 17, 0, tzinfo=timezone.utc),
                     datetime(2026, 11, 9, 17, 0, tzinfo=timezone.utc)]:
             row = build.allowance(er, now)[0]
             reset = datetime.strptime(row["week_resets_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
             self.assertGreater(reset, now)
             self.assertLessEqual(reset - now, g.WINDOW)
-            self.assertEqual((reset - g.ACCOUNT_WEEK_RESET) % g.WINDOW, timedelta(0), "a scheduled Monday 17:00 UTC")
+            self.assertEqual((reset - g.account_week.anchor()) % g.WINDOW, timedelta(0), "a scheduled Monday 17:00 UTC")
 
     def test_class_the_spend_file_survives_the_ingest_gate_the_schema_and_the_public_export(self):
         """Every key build.py's spend output emits passes check_spend and $defs.spend_file and
@@ -605,7 +605,7 @@ class DashboardBuildTests(unittest.TestCase):
         return datetime(2026, 11, 5, 13, 0, tzinfo=timezone.utc)  # a Thursday, in the week of 2026-11-02
 
     def cb_starts(self):
-        return build.week_starts(build.COST_START, self.cb_now())
+        return build.week_starts(build.account_week.cost_start(), self.cb_now())
 
     def sample(self, at, cost, session="cse_s1", created="2026-10-25T17:00:00Z", updated=None, **kw):
         return {"v": 1, "at": at, "source": "refresh", "thread_id": "cmsg_thread0001", "session_id": session,
@@ -617,7 +617,7 @@ class DashboardBuildTests(unittest.TestCase):
         self.assertEqual([s.date().isoformat() for s in starts], ["2026-10-19", "2026-10-26", "2026-11-02"])
         self.assertEqual(build.week_of(datetime(2026, 10, 26, 16, 59, tzinfo=timezone.utc), starts), 0)
         self.assertEqual(build.week_of(datetime(2026, 10, 26, 17, 0, tzinfo=timezone.utc), starts), 1)
-        self.assertEqual(build.week_starts(build.COST_START, datetime(2026, 10, 1, tzinfo=timezone.utc)), [])
+        self.assertEqual(build.week_starts(build.account_week.cost_start(), datetime(2026, 10, 1, tzinfo=timezone.utc)), [])
 
     def test_session_spend_between_two_samples_splits_at_the_week_boundary(self):
         # $10 rose over 48 hours; 24 of them fall before Monday 2026-10-26 17:00.

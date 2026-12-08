@@ -162,13 +162,15 @@ class ShapeAndMathTests(unittest.TestCase):
         # The public data contract adds evals, hooks, lesson_funnel, activity and
         # spend, keeping schema_version 1
         # (test_issue_public_data_contract.py covers them).
-        self.assertEqual(sorted(d), ["activity", "alerts", "context_drift_held", "context_drift_unknown",
+        self.assertEqual(sorted(d), ["activity", "alerts", "calendar", "context_drift_held", "context_drift_unknown",
                                      "coverage", "discarded_runs", "evals", "fires_without_results",
                                      "fixture_queue", "generated_at",
                                      "guidance", "hooks", "lesson_funnel", "lessons",
                                      "newest_run", "policy", "removal_policy", "removed_skills",
                                      "roster", "schema_version",
                                      "skills", "source", "spend", "usage"])
+        self.assertEqual(d["calendar"], {"anchor": "2026-10-26T17:00:00Z", "manual_resets": ["2026-11-04T18:15:00Z"],
+                                         "cost_start": "2026-10-19T17:00:00Z"})
         self.assertIsNone(d["usage"])
         # No evals/scheduled.yml, so no fixture is in the #545 scope, nor in
         # #555's: no fire file either, so the summary is unknown.

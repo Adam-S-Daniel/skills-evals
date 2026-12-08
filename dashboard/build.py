@@ -35,6 +35,8 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "scripts"))
+sys.path.insert(0, str(REPO / "harness"))
+import account_week  # noqa: E402
 from eval_facts import (add_costs, arm_model, cli_version, cost, fired_at, iso, judge,  # noqa: E402,F401
                         objective, scored_runs)
 import loop_activity  # noqa: E402
@@ -122,7 +124,7 @@ def allowance(er, now):
     st = g.account(Path(er), limits, now, (len(runs), 0), since=since, loop_reserve=False)
     found = g.newest_snapshot(runs)
     # The next scheduled reset (Monday 17:00 UTC), even when a manual reset started this window.
-    resets = iso(g.ACCOUNT_WEEK_RESET + ((now - g.ACCOUNT_WEEK_RESET) // g.WINDOW + 1) * g.WINDOW)
+    resets = iso(account_week.next_reset(now))
     return [{
         "measure": "eval_spend_since_reset", "window_start": iso(since), "points": st["spent"] * 100, "runs": st["runs"],
         "account_week_used": None if st["account_used"] is None else st["account_used"] * 100,
@@ -474,8 +476,8 @@ def waiting(snap, needs_owner, reviews, open_heads, thread_dump, link_states, si
 
 # --- Cost and benefit tab --------------------------------------------------------
 
-# A cost week starts Monday 17:00 UTC (the account's weekly reset) and is labeled by that date.
-COST_START = datetime(2026, 10, 19, 17, 0, tzinfo=timezone.utc)
+# A cost week starts at the account's weekly reset (Monday 17:00 UTC) and is labeled by that date;
+# the first is `cost_start` in evals/account-week.yml.
 WEEK = timedelta(days=7)
 #: The rate a run or fire with no token counts is priced at (evals/budget.yml, its one home).
 BUDGET_CONFIG = REPO / "evals" / "budget.yml"
@@ -508,10 +510,7 @@ def load_jsonl(path):
 
 
 def week_starts(start, now):
-    out = [start]
-    while out[-1] + WEEK <= now:
-        out.append(out[-1] + WEEK)
-    return out if now >= start else []
+    return account_week.week_starts(start, now)
 
 
 def week_of(t, starts):
@@ -730,7 +729,7 @@ def scheduled_week_usd(sched, starts, now, key="usd_per_week"):
     return out
 
 
-def cost_benefit(er, plan_rows, usage_rows, samples, owner_msgs, prs, explorer, now, start=COST_START,
+def cost_benefit(er, plan_rows, usage_rows, samples, owner_msgs, prs, explorer, now, start=None,
                  raw=None, legacy_rate=None, sched=None, fire_sessions=()):
     """(weeks rows, summary rows) for the Spend and use group's cost panel. `raw`, a
     dict, receives the week rows, the totals and the rates before rounding.
@@ -751,6 +750,7 @@ def cost_benefit(er, plan_rows, usage_rows, samples, owner_msgs, prs, explorer, 
     legacy_rate = legacy_usd_per_point() if legacy_rate is None else legacy_rate
     plan = [r for r in plan_rows if r.get("run_id") != PLACEHOLDER_ID]
     usage_rows = [r for r in usage_rows if r["kind"] != PLACEHOLDER_ID]
+    start = start or account_week.cost_start()
     starts = week_starts(start, now)
     fire_sessions = set(fire_sessions)
     dev_usd, dev_est = session_spend([r for r in samples if r.get("session_id") not in fire_sessions], starts)

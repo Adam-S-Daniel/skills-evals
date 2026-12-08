@@ -27,6 +27,7 @@ harness/
   run_propagation.py       # runner: Tier-2 propagation arms
   roster.py                # model roster: availability + usage -> arms/judge/preflight
   timeweeks.py             # ISO-week arithmetic shared by the roster and the census
+  account_week.py          # the account's allowance week (evals/account-week.yml), read by the guard, the forecast, the dashboard and the explorer's data
   skill_usage.py           # usage/weekly-local.json: its schema, and per-skill weight for the planner
   scorers/
     objective.py           # scriptable assertions on the output workspace

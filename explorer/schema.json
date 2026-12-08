@@ -432,6 +432,9 @@
     }
    ]
   },
+  "calendar": {
+   "$ref": "#/$defs/calendar"
+  },
   "agent_made": {
    "anyOf": [
     {
@@ -467,6 +470,7 @@
  "required": [
   "activity",
   "alerts",
+  "calendar",
   "context_drift_unknown",
   "context_drift_held",
   "coverage",
@@ -3263,6 +3267,20 @@
     "with",
     "without"
    ],
+   "additionalProperties": false
+  },
+  "calendar": {
+   "description": "The account's allowance week (evals/account-week.yml through harness/account_week.py): the page labels spend weeks from it.",
+   "type": "object",
+   "properties": {
+    "anchor": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$" },
+    "manual_resets": {
+     "type": "array",
+     "items": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$" }
+    },
+    "cost_start": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$" }
+   },
+   "required": ["anchor", "manual_resets", "cost_start"],
    "additionalProperties": false
   },
   "spend": {

@@ -28,7 +28,7 @@ import { renderRoute, usesUtcDays } from '../src/views/page.js';
 import { runName, hasCron } from '../src/views/ops.js';
 import { applyCap, SKIP_OVER, refreshCap, markScroller, skipTarget } from '../src/views/bits.js';
 import { runsTable } from '../src/views/subject.js';
-import { agentMadeRows, spendWeeks } from '../src/views/impact.js';
+import { agentMadeRows, spendWeeks, weekFrom } from '../src/views/impact.js';
 import { conversionTotals, conversionView, conversionBody, PLANNER_CHANGE } from '../src/private/conversion.js';
 import { utilityTotals, periodStart, inPeriod, NO_USE, noUseShare } from '../src/views/utility.js';
 import { textOf, findAll, h, toDom, SVG_TAGS } from '../src/core/h.js';
@@ -75,7 +75,9 @@ function fakeDash(table) {
     fire() { listeners.forEach((fn) => fn()); }
   };
 }
-const doc = (extra) => Object.assign({ schema_version: SCHEMA_VERSION, generated_at: '2026-10-31T21:00:00Z', skills: [], guidance: { sections: [] } }, extra);
+/* The account week the data document carries (evals/account-week.yml). */
+const CALENDAR = { anchor: '2026-10-26T17:00:00Z', manual_resets: ['2026-11-04T18:15:00Z'], cost_start: '2026-10-19T17:00:00Z' };
+const doc = (extra) => Object.assign({ schema_version: SCHEMA_VERSION, generated_at: '2026-10-31T21:00:00Z', skills: [], guidance: { sections: [] }, calendar: CALENDAR }, extra);
 /* Display rates (spend.rates): $0.50 of eval runs and $10 of threads per point, so points read off by eye. */
 const RATES = { eval_usd_per_point: 0.5, scheduled_task_usd_per_point: 2, thread_usd_per_point: 10 };
 const SPEND_RATES = { generated_at: '2026-11-12T01:00:00Z', weeks: [], total: null, rates: RATES };
@@ -1372,6 +1374,24 @@ await test('recommendation 6: spend shows this week and last week side by side i
   ok(!stale.includes('This week') && !stale.includes('Last week') && stale.includes('Mon Nov 9 from Nov 9, 2026, 12:00 PM ET'), stale.slice(0, 500));
   const prior = flat(renderRoute(doc({ generated_at: '2026-11-17T12:00:00Z', spend: { weeks } }), { name: 'spend', id: null }, {}));
   ok(prior.includes('last week from Nov 9, 2026, 12:00 PM ET') && !prior.includes('This week'), 'the day before the new week starts: still last week');
+});
+await test('golden: every spend week from the first cost week on starts where the hard-coded 17:00 UTC put it', () => {
+  for (let week = Date.parse('2026-10-19T00:00:00Z'); week <= Date.parse('2027-06-28T00:00:00Z'); week += 7 * 86400000) {
+    const label = new Date(week).toISOString().slice(0, 10);
+    eq(weekFrom(label, doc({})), Date.parse(label + 'T17:00:00Z'), label);
+  }
+  ok(Number.isNaN(weekFrom('2026-11-09', doc({ calendar: { anchor: 5 } }))), 'an anchor that is not a time names no boundary');
+});
+await test('spend week starts come from the data document\'s calendar, not a hard-coded hour', () => {
+  const weeks = [{ week: '2026-11-09', eval_runs: 3, api_usd: 1, thread_spend_usd: 1, run_usd: 1, run_points: 1 }];
+  const text = (d) => flat(renderRoute(d, { name: 'spend', id: null }, {})).replace(/\s+/g, ' ');
+  const base = { generated_at: '2026-11-12T17:00:00Z', spend: { generated_at: '2026-11-12T01:00:00Z', weeks, rates: RATES } };
+  ok(text(doc(base)).includes('this week from Nov 9, 2026, 12:00 PM ET'), 'the committed 17:00 UTC anchor is noon ET in November');
+  const moved = doc(Object.assign({}, base, { calendar: Object.assign({}, CALENDAR, { anchor: '2026-10-26T20:30:00Z' }) }));
+  ok(text(moved).includes('this week from Nov 9, 2026, 3:30 PM ET'), 'a calendar at 20:30 UTC moves the boundary: ' + text(moved).slice(0, 500));
+  const without = Object.assign(doc(base), { calendar: undefined });
+  ok(text(without).includes('from unknown'), 'a document with no calendar names no boundary');
+  ok(!text(without).includes('this week from'), 'and does not call a week this one');
 });
 await test('recommendation 19: every route of the old six groups still opens a page, and each group leads with one question', () => {
   const all = Object.keys(ROUTE_GROUPS);

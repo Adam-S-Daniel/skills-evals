@@ -245,8 +245,8 @@ credential into a dump.
 ## Cost and benefit
 
 `build.py` writes two datasets for the Spend and use group's cost panel. A week runs Monday
-17:00 UTC to the next Monday and is labeled by its start date; the first is set by
-`COST_START`.
+17:00 UTC to the next Monday and is labeled by its start date; the first is
+`cost_start` in `evals/account-week.yml` (read through `harness/account_week.py`).
 
 - `cost_benefit_weeks`: per week, plan eval runs (`run_count`, `run_points_est` from their
   dollars at the eval rate, and `run_meter_points`, the meter's own movement during skill eval

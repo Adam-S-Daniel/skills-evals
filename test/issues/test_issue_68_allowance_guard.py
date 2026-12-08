@@ -1988,7 +1988,7 @@ class WeekWindowTests(unittest.TestCase):
 
     def test_a_manual_reset_restarts_the_window_until_the_next_monday(self):
         reset = self.at(2026, 11, 4, 18, 15)
-        self.assertIn(reset, guard.MANUAL_RESETS)
+        self.assertIn(reset, guard.account_week.manual_resets())
         cases = {
             self.at(2026, 11, 4, 18, 14, 59): self.at(2026, 11, 2, 17, 0),
             reset: reset,
