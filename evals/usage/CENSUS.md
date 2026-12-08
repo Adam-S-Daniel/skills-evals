@@ -94,6 +94,21 @@ trigger a commit.
   one-turn arm without session persistence and moves a multi-turn arm's
   transcripts out of `~/.claude/projects` when it ends.
 
+## Surface rows
+
+Each weekly `skill-surface` row counts the local sessions that began that week
+on one surface (`harness/session_surface.py`: `desktop-code`,
+`desktop-scheduled`, `remote-control`, `cli`, `claude-p`, `harness`, `cowork`,
+`other`, plus `scheduled-other` for a scheduled-task session on any other
+surface): `sessions` is the sessions, `invocations` the sessions that called a
+skill other than the orchestration skills (`launch-top-level-claude-session`,
+`schedule`, `loop`). A subagent transcript joins its parent session. The
+`skill-surface-raw` kind has the same shape but counts every Skill call; it is
+a second view of the same sessions. Read rates only through
+`skill_usage.surface_rates`: it leaves out `desktop-scheduled`, `harness` and
+`scheduled-other` unless asked, and sums sessions and uses over the weeks
+before dividing.
+
 ## Listing rows
 
 Each weekly row with `kind: "listing"` counts the local sessions whose first
