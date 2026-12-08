@@ -988,9 +988,11 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(self.doc["permissions"], {})
 
     def test_runs_from_main_on_schedule_and_dispatch(self):
-        self.assertEqual(self.job["if"], "github.ref == 'refs/heads/main'")
+        # Not the ingest backstop (#1244): only the retirement job answers it.
+        self.assertEqual(self.job["if"], "github.ref == 'refs/heads/main' "
+                         "&& github.event_name != 'workflow_run'")
         self.assertNotIn("needs", self.job)
-        self.assertEqual(set(self.doc[True]), {"schedule", "workflow_dispatch"})
+        self.assertEqual(set(self.doc[True]), {"schedule", "workflow_run", "workflow_dispatch"})
 
     def test_no_interpolation_in_run_and_every_action_is_locked(self):
         for step in self.job["steps"]:
