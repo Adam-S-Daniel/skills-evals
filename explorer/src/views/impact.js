@@ -142,7 +142,7 @@ export function agentMadeRows(doc) {
     const s = a.summary[k];
     const verdicts = Object.keys(s.agent_verdicts || {}).filter((v) => v !== 'none').sort()
       .map((v) => verdictLabel(k, v) + ' ' + s.agent_verdicts[v]).join(', ');
-    const use = k === 'check' ? STRINGS.agentMadeImpact.check(fmtCount(s.agent_runs || 0), fmtCount(s.agent_blocked || 0))
+    const use = k === 'check' ? STRINGS.agentMadeImpact.checks(fmtCount(s.agent_runs || 0), fmtCount(s.agent_blocked || 0))
       : k === 'skill' ? STRINGS.agentMadeImpact.skill(fmtCount(s.agent_invocations || 0)) : '';
     const t = s.agent_triggers || {};
     const asked = t.asked || 0, approved = t.approved || 0, unasked = t.unasked || 0;

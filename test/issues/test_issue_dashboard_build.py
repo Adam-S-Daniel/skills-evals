@@ -88,6 +88,43 @@ class DashboardBuildTests(unittest.TestCase):
         self.assertEqual((bare[0]["with_share"], bare[0]["without_share"]), (0.9, 0.6))
         self.assertTrue(by_skill["writing-adrs"]["report_url"].startswith("https://example.com/r/routine-results/"))
 
+    def test_guidance_runs_under_results_are_read_once_and_only_when_asked(self):
+        # 2026-12-08: a section's "every scored run" table read routine-results/
+        # only, so 702 guidance rows were listed where the gate counted 1,207.
+        import eval_facts
+        one = {"objective_checks": [{"passed": True}, {"passed": True}], "models_used": ["claude-opus-9-9"],
+               "section": "links", "fixture_name": "handoff"}
+        def guidance_run(base):
+            write(base / "with_guidance_full" / "summary.json", {"arm": "with_guidance_full", **one})
+            write(base / "with_guidance_full_minus_section" / "summary.json",
+                  {"arm": "with_guidance_full_minus_section", **one,
+                   "objective_checks": [{"passed": True}, {"passed": False}]})
+            (base / "report.md").write_text("report")
+        guidance_run(self.results / "results" / "guidance" / "links" / "20260104T090000Z")
+        # A folder under results/ that is not a bare stamp is not a run.
+        guidance_run(self.results / "results" / "guidance" / "links" / "ts")
+        # A skill run under results/ is not read: only a guidance section's pair.
+        write(self.results / "results" / "writing-adrs" / "20260104T080000Z" / "with_skill" / "summary.json",
+              summary("with_skill", 9, 10))
+        def guided(on):
+            rows, _ = eval_facts.scored_runs(str(self.results), "https://example.com/r/", guidance_results=on)
+            return [r for r in rows if r["skill"] == "guidance/links"]
+        self.assertEqual(len(guided(False)), 1, "off by default: the dashboard's spend panel")
+        both = guided(True)
+        self.assertEqual([r["run_id"] for r in both], ["20260105T140000Z-cccccc", "20260104T090000Z"])
+        extra = both[1]
+        self.assertEqual((extra["fired_at"], extra["with_skill"], extra["without_skill"]),
+                         ("2026-01-04T09:00:00Z", 2, 1))
+        self.assertEqual(extra["report_url"],
+                         "https://example.com/r/results/guidance/links/20260104T090000Z/report.md")
+        rows, _ = eval_facts.scored_runs(str(self.results), "https://example.com/r/", guidance_results=True)
+        self.assertEqual(sorted(r["skill"] for r in rows), ["guidance/links", "guidance/links", "writing-adrs"])
+        # And a copy of a stamped results run inside routine-results is read once.
+        copy = self.results / "routine-results" / "20260104T090000Z-dddddd" / "guidance" / "links" / "20260104T090000Z"
+        guidance_run(copy)
+        self.assertEqual([r["run_id"] for r in guided(True)],
+                         ["20260105T140000Z-cccccc", "20260104T090000Z-dddddd"])
+
     def test_empty_results_get_placeholder_rows(self):
         empty = self.tmp / "empty"
         empty.mkdir()
@@ -971,6 +1008,15 @@ class DashboardBuildTests(unittest.TestCase):
         write(tree / "spend" / "weekly.json", doc)
         got = explorer_public.build_spend(tree, True)
         self.assertEqual([w["week"] for w in got["weeks"]], ["2026-10-26", "2026-10-19"], "the public export reads it whole")
+
+    def test_plan_meter_points_is_marked_reference_only_where_it_is_published(self):
+        # 2026-12-08: published with no value for guidance runs and read by no page.
+        schema = json.loads((REPO / "explorer" / "schema.json").read_text(encoding="utf-8"))
+        for where in (schema["$defs"]["spend_week"]["properties"],
+                      schema["$defs"]["spend_file"]["properties"]["weeks"]["items"]["properties"]):
+            self.assertIn("Reference only", where["plan_meter_points"]["description"])
+        pages = "".join(p.read_text(encoding="utf-8") for p in (REPO / "explorer" / "src").rglob("*.js"))
+        self.assertNotIn("plan_meter_points", pages, "a page now reads it: drop the reference-only mark")
 
     def test_spend_carries_loop_jobs_only_with_a_fire_ledger(self):
         """--spend adds `loop_jobs` when ROUTINE_FIRES_LEDGER names a ledger (with --workflows-root), and omits it otherwise."""

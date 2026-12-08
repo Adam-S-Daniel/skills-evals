@@ -36,7 +36,7 @@ import { textOf, findAll, h, toDom, SVG_TAGS } from '../src/core/h.js';
 const hrefSet = (hrefs) => new Set(hrefs);
 import { hashFor, parseRoute, GROUPS as ROUTE_GROUPS } from '../src/core/route.js';
 import { sectionItems, skillItems } from '../src/core/items.js';
-import { trendingRows } from '../src/views/trending.js';
+import { trendingRows, changeNodes } from '../src/views/trending.js';
 import { changeRows, pullKind, pullSubject } from '../src/views/changes.js';
 import { LOOP_KINDS, LOOP_TITLE, LOOP_BRANCH, isLoopPull, LIST_CAP } from '../src/views/loop.js';
 import { fmtUsd, fmtDay, fmtCalendarDay, fmtDayKey, fmtWeekStart, fmtWeekOf, fmtResetLabel, weekKeyOf, dayKeysBetween } from '../src/core/format.js';
@@ -348,7 +348,8 @@ await test('made by agents: absent is not reported', () => {
 await test('made by agents: counts by kind, agent items newest first, linked to their pages', () => {
   const r = agentMadeRows(amDoc());
   eq(r.kinds.map((k) => [k.kind, k.total, k.agent, k.afterRule].join(':')).join(','), 'check:1:1:1,skill:1:1:0,section:1:0:0');
-  eq(r.kinds[0].impact, '12 runs, 3 blocked; verdicts: blocks 1');
+  // The summed line counts check executions, not hook runs (2026-12-08).
+  eq(r.kinds[0].impact, '12 check executions, 3 blocked; verdicts: blocks 1');
   eq(r.kinds.map((k) => k.loopEdits).join(','), '0,2,0');
   ok(textOf(renderRoute(amDoc(), { name: 'spend', id: null }, {})).includes(STRINGS.colLoopEdits), 'loop edits column shown');
   eq(r.items.map((i) => i.id).join(','), 'demo-check,demo-skill');
@@ -400,6 +401,20 @@ await test('fixture requests fold in PRs and fixtures and sort open, oldest firs
   eq([done.kind, done.state, done.ageDays].join('|'), 'trigger set|closed|');
   eq(fixtureQueue(fqDoc({ findings: [{ kind: 'stuck-pr', severity: 'high' }] }), FQ_REF).findings.length, 1);
   eq(fixtureQueue(fqDoc({ requests: [], fixtures: [] }), FQ_REF).rows.length, 0);
+});
+await test('a guidance regression names its pair, so its alone and in-situ alerts differ', () => {
+  const base = { kind: 'regression', subject: 'guidance', name: 's', fixture: null, measure: 'advantage', previous: 0.2, current: 0 };
+  const said = (a) => changeNodes(a).map((n) => (typeof n === 'string' ? n : textOf(n))).join('');
+  ok(said(Object.assign({ pair: 'alone' }, base)).startsWith(STRINGS.alertPair.alone));
+  ok(said(Object.assign({ pair: 'in_situ' }, base)).startsWith(STRINGS.alertPair.in_situ));
+  ok(said(Object.assign({ pair: 'alone' }, base)) !== said(Object.assign({ pair: 'in_situ' }, base)));
+  eq(said(base), said(Object.assign({ pair: 'other' }, base)), 'no or unknown pair adds nothing');
+});
+await test('fixture requests: a claimed request reads as claimed and sorts with the open ones', () => {
+  const reqs = fqDoc().fixture_queue.requests.map((r) => (r.issue === 11 ? Object.assign({}, r, { claimed: true }) : r));
+  const q = fixtureQueue(fqDoc({ requests: reqs }), FQ_REF);
+  eq(q.rows.map((r) => r.issue + ':' + r.state).join(','), '12:open,11:claimed,13:closed');
+  eq(q.rows[1].ageDays, 1, 'a claimed request is still open, so it has an age');
 });
 
 // --- review 2026-11-12, batch A: each fix is tested through the public entry points ----------

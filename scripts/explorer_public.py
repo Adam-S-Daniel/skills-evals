@@ -210,7 +210,7 @@ def build_evals(tree: Path, report_base: str, skill_names: set, section_ids: set
     (skill vs no skill per model), `latest_summary`, `bare_runs` and
     `bare_summary`. A row whose subject is not listed is dropped before any
     summary is made, so a private run moves no number."""
-    rows, bare = eval_facts.scored_runs(str(tree), report_base)
+    rows, bare = eval_facts.scored_runs(str(tree), report_base, guidance_results=True)
 
     def listed(row) -> bool:
         skill = str(row.get("skill"))
