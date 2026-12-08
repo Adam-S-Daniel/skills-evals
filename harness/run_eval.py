@@ -2684,6 +2684,46 @@ def managed_hooks_refusal(files=None, dropins=None) -> str | None:
 # Trees: the whole subtree is the CLI's, whatever it holds; the CLI loads no
 # configuration from any of them.
 _CLI_WORKSPACE_TREES = (".cc-writes",)
+# `.claude/worktrees/<name>/` is where the fleet guidance tells an agent to
+# check out a git worktree (#1245), so a checkout is not a configuration
+# write. Only content the CLI cannot load as configuration is exempt: a path
+# with a `.claude` component, one of these file names at any depth (Claude Code
+# reads them from the working directory and its subdirectories), a symlink, or
+# anything else but a regular file or directory stays watched. Compared
+# case-insensitively.
+_WORKTREE_CONFIG_NAMES = frozenset({
+    ".claude", ".claude.json", "claude.md", "claude.local.md", "agents.md",
+    ".mcp.json"})
+_GITFILE_RE = re.compile(rb"gitdir: [^\r\n]{1,1024}\r?\n?")
+
+
+def _worktree_verdict(root: Path, rel: str, path: Path) -> str | None:
+    """For `rel` (relative to the workspace's `.claude`) inside a worktree
+    checkout, "skip" (a file the CLI cannot load as configuration), "descend"
+    (a directory to look into, itself unrecorded) or None (watched as usual).
+    The checkout's `.git` gitfile is skipped only when it names a directory
+    under the workspace's own `.git/worktrees/`."""
+    parts = rel.split("/")
+    if len(parts) < 3 or parts[0] != "worktrees":
+        return None
+    if any(part.casefold() in _WORKTREE_CONFIG_NAMES for part in parts[2:]):
+        return None
+    if ".git" in parts[2:-1] or (parts[-1] == ".git" and len(parts) > 3):
+        return None  # inside a nested `.git`: hooks, config, filters
+    info = os.lstat(path)
+    if stat.S_ISDIR(info.st_mode):
+        return None if parts[-1] == ".git" else "descend"
+    if not stat.S_ISREG(info.st_mode):
+        return None
+    if parts[2:] == [".git"]:
+        data = path.read_bytes()[:2048] if info.st_size <= 2048 else b""
+        if not _GITFILE_RE.fullmatch(data):
+            return None
+        target = Path(os.path.normpath(data[len(b"gitdir: "):].strip().decode(
+            "utf-8", "surrogateescape")))
+        allowed = Path(os.path.normpath(root.parent / ".git" / "worktrees"))
+        return "skip" if target.is_absolute() and _within(target, allowed) else None
+    return "skip"
 _CLI_PROFILE_TREES = (".cc-writes", "backups", "bridge-spawn", "projects",
                       "seed-admin", "session-env", "sessions", "shell-snapshots")
 # Markers: exempt only as what the CLI writes, a regular file (not a symlink
@@ -2809,10 +2849,13 @@ def _exempt(path: Path, rel: str, trees, markers, empty_dirs) -> bool:
 
 
 def _config_snapshot(root: Path, label: str, trees=(), markers=None,
-                     empty_dirs=(), only=None) -> dict[str, bytes | None]:
+                     empty_dirs=(), only=None,
+                     worktrees: bool = False) -> dict[str, bytes | None]:
     """Every file and symlink under `root` by `label`-prefixed relative path
     (a file's SHA-256, a symlink's target), minus the CLI's bookkeeping.
-    `only` limits the walk to those top-level names."""
+    `only` limits the walk to those top-level names. `worktrees` exempts the
+    content of `worktrees/<name>/` that cannot load as configuration
+    (`_worktree_verdict`)."""
     root = Path(root)
     markers = markers or {}
     out: dict[str, bytes | None] = {}
@@ -2833,6 +2876,12 @@ def _config_snapshot(root: Path, label: str, trees=(), markers=None,
             key = f"{label}/{rel}"
             try:
                 if _exempt(path, rel, trees, markers, empty_dirs):
+                    continue
+                verdict = _worktree_verdict(root, rel, path) if worktrees else None
+                if verdict == "skip":
+                    continue
+                if verdict == "descend":
+                    kept.append(name)
                     continue
             except FileNotFoundError:
                 # Listed, then gone (another session, or the agent): a
@@ -3056,7 +3105,7 @@ def _agent_config_snapshot(workspace: Path, config_dir: Path | None = None,
     `path_dirs` (`_agent_path_dirs`), named relative to the workspace when it
     lies there lexically (`_path_dir_snapshot`)."""
     out = _config_snapshot(Path(workspace) / ".claude", ".claude",
-                           trees=_CLI_WORKSPACE_TREES)
+                           trees=_CLI_WORKSPACE_TREES, worktrees=True)
     for path in path_dirs:
         path = Path(path)
         label = (f"PATH:{path.relative_to(workspace).as_posix()}"
