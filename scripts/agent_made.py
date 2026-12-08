@@ -400,6 +400,8 @@ def summarize(items: list[dict]) -> dict:
                "agent_under_rule": sum(1 for i in agent if i["under_rule"]),
                "agent_verdicts": dict(sorted(verdicts.items()))}
         if kind == "check":
+            # Summed over checks: one hook run runs every check, so this
+            # counts check executions, not hook runs; the page says so.
             row["agent_runs"] = sum(i["impact"].get("runs") or 0 for i in agent)
             row["agent_blocked"] = sum(i["impact"].get("blocked") or 0 for i in agent)
         if kind == "skill":

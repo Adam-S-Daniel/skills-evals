@@ -182,6 +182,7 @@ sys.path.insert(0, str(REPO_ROOT / "harness"))
 # module wanted from scripts/, and nothing there may shadow anything else.
 sys.path.append(str(REPO_ROOT / "scripts"))
 from timeweeks import iso_week, parse_ts, window_start, window_weeks  # noqa: E402
+import session_surface  # noqa: E402
 import skill_digest  # noqa: E402
 import skill_usage  # noqa: E402
 
@@ -1507,6 +1508,38 @@ def root_kind(path) -> str:
     return "wsl"
 
 
+def _prompt_text(message: dict) -> str:
+    """The text of a user message, for session classification only."""
+    content = message.get("content")
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        return "\n".join(i["text"] for i in content
+                         if isinstance(i, dict) and isinstance(i.get("text"), str))
+    return ""
+
+
+def _surface_rows(states: dict, wanted: set) -> dict:
+    """{(iso_week, surface row name): [sessions, used, used raw]} from the
+    per-session states `_census_root` collected (see session_surface)."""
+    out: dict = {}
+    for state in states.values():
+        meta, when = state["meta"], state["first_week"]
+        if meta is None or when not in wanted:
+            continue  # only a subagent transcript was seen: not a session
+        surface = session_surface.classify(
+            meta["entrypoint"], meta["cwd"], meta["prompt"],
+            projects_session=meta["projects"], root=meta["root"])
+        if session_surface.is_scheduled(meta["prompt"]) \
+                and surface not in session_surface.EXCLUDED_BY_DEFAULT:
+            surface = session_surface.SCHEDULED_OTHER
+        cell = out.setdefault((when, surface), [0, 0, 0])
+        cell[0] += 1
+        cell[1] += bool(session_surface.effective_skills(state["calls"]))
+        cell[2] += bool(state["calls"])
+    return out
+
+
 def census_all(projects_dir, now: datetime, weeks: int = DEFAULT_WEEKS,
                allowlist: frozenset[str] | None = None,
                events: list | None = None,
@@ -1563,11 +1596,15 @@ def census_all(projects_dir, now: datetime, weeks: int = DEFAULT_WEEKS,
     #: {session: {"called", "reads"}} across every root, so a session stored
     #: twice, or split into subagent transcripts, is one session.
     tally["read_state"], tally["read_ids"] = {}, set()
+    #: {session: {"meta", "first_week", "calls"}} for the skill-surface rows:
+    #: a subagent transcript adds its Skill calls to its parent's state.
+    tally["surface_state"] = {}
     for root in roots:
         if root.is_dir():
             claimed |= _census_root(root, wanted, oldest, counts, tally, seen_files,
                                     claimed, allowlist, events if record else None,
                                     repos, machine, private, copies)
+    tally["surfaces"] = _surface_rows(tally.pop("surface_state"), wanted)
     reads = tally["reads"] = {}
     for state in tally.pop("read_state").values():
         for name, (when, key) in state["reads"].items():
@@ -1626,6 +1663,11 @@ def _census_root(root: Path, wanted: set, oldest: datetime, counts: dict,
         by_parent: dict[str, dict] = {}
         title = None
         first_when = first_uuid = None
+        is_sub = "subagents" in transcript.parts
+        meta = {"entrypoint": None, "cwd": None, "prompt": None, "projects": False,
+                "root": kind_of_root}
+        file_session = None
+        file_calls: list[str] = []
         texts: list[str] | None = None
         listing: str | None = None
         tally["sessions_scanned"] += 1
@@ -1645,6 +1687,19 @@ def _census_root(root: Path, wanted: set, oldest: datetime, counts: dict,
                     if first_when is None:
                         first_when = parse_ts(entry.get("timestamp"))
                         first_uuid = entry.get("uuid")
+                    if file_session is None and isinstance(entry.get("sessionId"), str) \
+                            and entry["sessionId"]:
+                        file_session = entry["sessionId"]
+                    if entry.get("projectsSession") is True:
+                        meta["projects"] = True
+                    for field, source in (("entrypoint", "entrypoint"), ("cwd", "cwd")):
+                        if meta[field] is None and isinstance(entry.get(source), str):
+                            meta[field] = entry[source]
+                    if meta["prompt"] is None and kind == "user" \
+                            and entry.get("isMeta") is not True \
+                            and entry.get("isSidechain") is not True \
+                            and isinstance(entry.get("message"), dict):
+                        meta["prompt"] = _prompt_text(entry["message"]).strip() or None
                     if kind == "attachment":
                         found = _instruction_texts(entry)
                         if found is not None:
@@ -1727,6 +1782,7 @@ def _census_root(root: Path, wanted: set, oldest: datetime, counts: dict,
                             given = item.get("input")
                             raw = given.get("skill") if isinstance(given, dict) else None
                             name = skill_key(raw, allowlist, private)
+                            file_calls.append(raw if isinstance(raw, str) else "")
                             _bump(skills, name, week)
                             invoked.add((name, week))
                             if record and _text(raw):
@@ -1751,6 +1807,14 @@ def _census_root(root: Path, wanted: set, oldest: datetime, counts: dict,
             continue
         for name, week in invoked:
             _bump(sessions, name, week)
+        if allowlist is not None:
+            sid = file_session or (transcript.parent.parent.name if is_sub
+                                   else str(transcript))
+            state = tally["surface_state"].setdefault(
+                sid, {"meta": None, "first_week": None, "calls": []})
+            state["calls"] += file_calls
+            if not is_sub and state["meta"] is None and first_when is not None:
+                state["meta"], state["first_week"] = meta, iso_week(first_when)
         # One guidance state per session, in the week of its first timestamped
         # entry; a session stored twice (Cowork, or under two roots) counts once.
         # A subagent transcript loads no memory of its own, so it would only
@@ -1815,6 +1879,9 @@ def build_weekly_document(tally: dict, now: datetime,
                             tally["sessions"].get(name, {}).get(week, 0))
             for name, by_week in tally["invocations"].items()
             for week, n in by_week.items()]
+    for (week, name), (n, used, raw) in tally.get("surfaces", {}).items():
+        rows.append(skill_usage.surface_row(week, name, n, used))
+        rows.append(skill_usage.surface_row(week, name, n, raw, raw=True))
     rows += [skill_usage.read_row(skill_usage.week_monday(week), name, n)
              for name, by_week in tally.get("reads", {}).items()
              for week, n in by_week.items()]

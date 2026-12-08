@@ -924,7 +924,9 @@ def spend_file(raw, now, plan=None):
     parts for reference (`run_usd`, `api_usd`, `scheduled_usd`) and development's `thread_spend_usd`,
     never in a system total; cost per verdict is a total over all weeks, so it lives once in `total`, never on
     a week. `rates` carries measured dollars per point, which the pages convert a single run's dollars
-    with (cost_benefit)."""
+    with (cost_benefit). `plan_meter_points` is reference only (cost_benefit's `run_meter_points`): no page
+    reads it, and guidance runs carry no meter reading (eval_facts.scored_runs), so it undercounts; it
+    stays because the public document's `spend_week` requires it (explorer/schema.json), which marks it so."""
     out = [{"week": w["week"], "eval_runs": w["run_count"], "plan_meter_points": w["run_meter_points"],
             "run_usd": w.get("run_usd"), "scheduled_usd": w.get("scheduled_usd"), "api_usd": w["api_usd"],
             "run_points": w.get("run_points_est"), "scheduled_points": w.get("sched_points"),

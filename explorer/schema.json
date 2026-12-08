@@ -952,6 +952,13 @@
      "pattern": "^skills-evals/[A-Za-z0-9._-]{1,250}$",
      "description": "The Finding-ID of the half-built-or-broken issue scripts/copy_alert_issues.py files for this alert, so the dashboard lists the two once."
     },
+    "pair": {
+     "enum": [
+      "in_situ",
+      "alone"
+     ],
+     "description": "A guidance regression's pair (harness/gates.py GUIDANCE_PAIRS): the section beside the rest of the guidance, or the section alone"
+    },
     "verdict": {
      "enum": [
       "regressed",
@@ -3475,7 +3482,8 @@
        },
        "plan_meter_points": {
         "type": "number",
-        "minimum": 0
+        "minimum": 0,
+        "description": "Reference only, in no total and on no page: the weekly meter's movement during the week's skill eval runs. Guidance runs carry no meter reading, so it undercounts the week; run_points is the system's use"
        },
        "api_usd": {
         "type": "number",
@@ -3546,6 +3554,7 @@
      ]
     },
     "plan_meter_points": {
+     "description": "Reference only, in no total and on no page: the weekly meter's movement during the week's skill eval runs. Guidance runs carry no meter reading, so it undercounts the week; run_points is the system's use",
      "anyOf": [
       {
        "type": "number",

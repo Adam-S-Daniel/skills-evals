@@ -316,6 +316,8 @@ MODE_NAMES = {("in_situ", "with"): "full", ("in_situ", "without"): "full_minus_s
 #: The section-alone pair's own arm, published only when `alone_decides`. Its
 #: control, `none`, is kept for the whole-guidance headline (full vs none).
 ALONE_MODES = frozenset({MODE_NAMES[("alone", "with")]})
+#: A guidance regression alert's pair, as its text words it.
+PAIR_WORDS = {"in_situ": "with the rest of the guidance", "alone": "section alone"}
 REGRESSION_MARKER = "skills-evals:regression:"
 _URL_RE = re.compile(r"https?://\S+")
 _DIGEST_RE = re.compile(r"(?<![0-9a-fA-F])[0-9a-fA-F]{64}(?![0-9a-fA-F])")
@@ -411,14 +413,22 @@ def _removal_pr_url(text: str, heading_end: int, repo: str) -> str | None:
     """The first pull request of `repo` that the entry body (the text after
     its heading up to the next `## ` line) names, as a full URL, or None: a
     pull request URL (so also a `[#N](URL)` link) or a bare `PR #N`; issue
-    links never count."""
+    links never count. A bare `PR #N` right after another repository's name
+    (`old-registry PR #172`, `cms-platform PR #9`: a word with a hyphen, a
+    dot, a slash or an underscore) is that repository's, not `repo`'s
+    (2026-12-08: bell-schedule's undo link opened an unrelated PR #172)."""
     nxt = _NEXT_ENTRY_RE.search(text, heading_end)
     body = text[heading_end:nxt.start() if nxt else len(text)]
     base = f"https://github.com/Adam-S-Daniel/{repo}"
-    found = re.search(rf"{re.escape(base)}/pull/(\d+)(?!\d)|\bPR #(\d+)(?!\d)(?!\]\()", body)
-    if found is None:
-        return None
-    return f"{base}/pull/{found.group(1) or found.group(2)}"
+    pattern = rf"{re.escape(base)}/pull/(\d+)(?!\d)|(?:\b([A-Za-z0-9][\w./-]*) )?\bPR #(\d+)(?!\d)(?!\]\()"
+    for found in re.finditer(pattern, body):
+        if found.group(1):
+            return f"{base}/pull/{found.group(1)}"
+        owner = found.group(2)
+        if owner and owner != repo and re.search(r"[-./_]", owner):
+            continue  # another repository's pull request
+        return f"{base}/pull/{found.group(3)}"
+    return None
 
 
 def removed_sections(guidance_dir: Path | None) -> list:
@@ -660,11 +670,16 @@ def build_alerts(gates_doc: dict, regressions: dict | None, issues: dict,
             continue
         policy = ((regressions or {}).get("policy") or {}).get("skills" if subject == "skill" else "guidance")
         detail = regression.bad_detail(row, policy) if isinstance(policy, dict) else None
+        # A guidance section has two pairs per cell (harness/gates.py
+        # GUIDANCE_PAIRS): without `pair` its alone and in-situ alerts read alike.
+        pair = row.get("pair") if subject == "guidance" and row.get("pair") in PAIR_WORDS else None
         alert = {"kind": "regression", "subject": subject, "name": name,
                  "model": row.get("model"), "fixture": row.get("fixture"),
                  "verdict": row["verdict"], **(detail or {}),
+                 **({"pair": pair} if pair else {}),
                  "text": f"{name} {row['verdict']}"
                          + (f" on {row['fixture']}" if row.get("fixture") else "")
+                         + (f" ({PAIR_WORDS[pair]})" if pair else "")
                          + (f": {row['reason']}" if row.get("reason") else "") + ".",
                  "url": regression_url(issues, subject, name)}
         alerts.append(alert)
@@ -2813,7 +2828,7 @@ def main(argv: list[str] | None = None) -> int:
                         help="include_spend: whether `spend` is published")
     parser.add_argument("--lesson-funnel", type=Path, metavar="FILE",
                         help="{hook_proposals: [issue rows], lesson_check_prs: [{head, number, "
-                             "state, merged}]}; absent is unknown")
+                             "state, merged, adds_check?}]}; absent is unknown")
     parser.add_argument("--removal-state", type=Path, metavar="FILE",
                         help="{prs: [...], issues: [...]}: removal pull requests and issues "
                              "(load_removal_state); absent is unknown")

@@ -98,6 +98,24 @@ source). A session that also called the skill counts only the call, so a
 `skill-read` row never repeats a `skill` or cloud `skill-digest` use, and
 `weight` adds both. A registry checkout is maintenance, never a read use.
 
+SKILL SURFACES (2026-12-08): a `skill-surface` row, one per (week, surface),
+counts local sessions by the surface they ran on (`harness/session_surface.py`
+owns the ids and the rules): `name` is a surface id or `scheduled-other`,
+`sessions` the sessions that began that week (a subagent transcript joins its
+parent and is not a session) and `invocations` the sessions among them that
+used a skill, counting only EFFECTIVE Skill tool calls (not the orchestration
+skills `launch-top-level-claude-session`, `schedule`, `loop`). A
+`skill-surface-raw` row has the same shape but counts every Skill call, so
+the orchestration skills too; it is a second view of the same sessions, so
+never sum the two kinds. `desktop-scheduled`, `harness` and `scheduled-other`
+(a session whose first prompt opens with `<scheduled-task` on any other
+surface) are EXCLUDED from rates by default: every reader goes through
+`surface_rates`, which leaves them out unless `include_excluded=True`, and
+sums sessions and used over any set of weeks before dividing, so rates are
+comparable per ISO week and over a period. Typed slash commands are not Skill
+tool calls and are not counted here. The names are a fixed vocabulary; no cwd,
+prompt or id is published.
+
 `week` is the Monday (UTC) of the ISO week. Rows are sorted by week, kind,
 name, repo. `sessions` is the number of distinct transcript files that invoked the
 name that week; `sessions_scanned` is how many transcript files were read
@@ -130,6 +148,7 @@ import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from session_surface import EXCLUDED_ROW_NAMES, ROW_NAMES
 from timeweeks import parse_ts, week_monday, window_weeks
 
 SCHEMA = 1
@@ -156,6 +175,10 @@ DIGEST_SCOPE = "skill-records"
 DIGEST_KIND = "skill-digest"
 #: Sessions that read an installed copy of a skill without calling it.
 READ_KIND = "skill-read"
+#: Sessions by surface that used a skill (effective calls only), and the same
+#: counting every Skill call. Rows of both kinds have `sessions` >= `invocations`.
+SURFACE_KIND = "skill-surface"
+SURFACE_RAW_KIND = "skill-surface-raw"
 #: Why a `skill-digest` row names no prefix. The first eight are the private
 #: records' `DIGEST_NULL_REASONS` (scripts/model_usage_census.py; a test keeps
 #: them equal); the last three are decided when the rows are built. Fixed: a
@@ -189,6 +212,14 @@ def read_row(week_monday_text: str, name: str, sessions: int,
     return {"week": week_monday_text, "kind": READ_KIND, "name": name, "repo": None,
             "surface": surface, "invocations": sessions, "sessions": sessions,
             "blocked": None, "overridden": None, "outcome": None, "runner": None}
+
+
+def surface_row(iso_week_label: str, name: str, sessions: int, used: int,
+                raw: bool = False) -> dict:
+    """One `skill-surface` row (`skill-surface-raw` when `raw`): of `sessions`
+    sessions on surface `name` that week, `used` called a skill."""
+    return {**row(iso_week_label, SURFACE_RAW_KIND if raw else SURFACE_KIND, name,
+                  used, sessions)}
 
 
 def hook_row(iso_week_label: str, name: str, repo: str | None, runs: int,
@@ -411,6 +442,8 @@ def check_public(doc, allowlist, public_repos) -> list[str]:
         if kind != DIGEST_KIND:
             if "digest" in row:
                 problems.append("a digest on a row that is not skill-digest")
+            if kind in (SURFACE_KIND, SURFACE_RAW_KIND) and row.get("name") not in ROW_NAMES:
+                problems.append("a skill-surface name outside the surface vocabulary")
             if kind in ("skill", READ_KIND) and not (row.get("name") == "other"
                                         or row.get("name") in allowlist):
                 problems.append("a skill name outside the allowlist")
@@ -766,3 +799,37 @@ def session_rate(doc, now: datetime, days: int = 28) -> float | None:
             return None
         return scanned * (timedelta(days=days) / (end - start))
     return None
+
+
+def surface_rates(doc, weeks=None, include_excluded: bool = False,
+                  raw: bool = False) -> dict:
+    """{surface: {"sessions", "used", "rate"}} summed over `weeks` (week Monday
+    strings such as `2026-08-31`, or ISO labels such as `2026-W36`; None means
+    every week in `doc`). `rate` is used / sessions, None with no sessions.
+    `desktop-scheduled`, `harness` and `scheduled-other` are left out unless
+    `include_excluded`. `raw` reads the `skill-surface-raw` rows (orchestration
+    skills counted). A surface with no row is absent: unknown, not zero."""
+    if not isinstance(doc, dict):
+        return {}
+    wanted = None
+    if weeks is not None:
+        wanted = {week_monday(w) if re.fullmatch(r"\d{4}-W\d{2}", w) else w for w in weeks}
+    kind = SURFACE_RAW_KIND if raw else SURFACE_KIND
+    out: dict = {}
+    for entry in doc.get("rows", []):
+        if not isinstance(entry, dict) or entry.get("kind") != kind:
+            continue
+        name = entry.get("name")
+        if name not in ROW_NAMES or (wanted is not None and entry.get("week") not in wanted):
+            continue
+        if not include_excluded and name in EXCLUDED_ROW_NAMES:
+            continue
+        sessions, used = entry.get("sessions"), entry.get("invocations")
+        if not (_count(sessions) and _count(used)):
+            continue
+        bucket = out.setdefault(name, {"sessions": 0, "used": 0, "rate": None})
+        bucket["sessions"] += sessions
+        bucket["used"] += used
+    for bucket in out.values():
+        bucket["rate"] = bucket["used"] / bucket["sessions"] if bucket["sessions"] else None
+    return out

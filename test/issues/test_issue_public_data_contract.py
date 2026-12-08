@@ -436,9 +436,17 @@ class LessonFunnelTests(unittest.TestCase):
                 {"number": 5, "state": "closed", "labels": [{"name": "hook-proposal"}],
                  "pull_request": True}],
             "lesson_check_prs": [
-                {"head": "agent/lesson-check-one", "number": 10, "state": "closed", "merged": True},
+                {"head": "agent/lesson-check-one", "number": 10, "state": "closed", "merged": True,
+                 "adds_check": True},
                 {"head": "agent/lesson-check-two", "number": 11, "state": "closed", "merged": False},
-                {"head": "feature/other", "number": 12, "state": "closed", "merged": True}]})
+                {"head": "feature/other", "number": 12, "state": "closed", "merged": True},
+                # Only recorded "not checkable"; unknown (no field); and a PR for a
+                # lesson its memory issue (#20) already counts.
+                {"head": "agent/lesson-check-three", "number": 13, "state": "closed", "merged": True,
+                 "adds_check": False},
+                {"head": "agent/lesson-check-four", "number": 14, "state": "closed", "merged": True},
+                {"head": "agent/lesson-check-memory-20-1", "number": 15, "state": "closed",
+                 "merged": True, "adds_check": True}]})
         self.issues = write(self.t.root / "issues.json", {
             "memory": [
                 {"repo": "Adam-S-Daniel/open-one", "number": 20, "state": "closed",
@@ -474,7 +482,8 @@ class LessonFunnelTests(unittest.TestCase):
         by = f["by_source"]
         self.assertEqual({k: v for k, v in by["hook-proposal"].items() if v},
                          {"check": 1, "nothing": 1, "open": 1})
-        self.assertEqual({k: v for k, v in by["lesson-check"].items() if v}, {"check": 1, "nothing": 1})
+        self.assertEqual({k: v for k, v in by["lesson-check"].items() if v},
+                         {"check": 1, "nothing": 2, "unknown": 1})
         # The private repository's memory issue is not counted.
         self.assertEqual({k: v for k, v in by["memory"].items() if v}, {"guidance": 1, "check": 1})
         self.assertEqual({k: v for k, v in by["draft-skill"].items() if v}, {"skill": 1, "open": 1})
@@ -482,7 +491,7 @@ class LessonFunnelTests(unittest.TestCase):
         self.assertEqual({k: v for k, v in by["skill-proposal"].items() if v},
                          {"nothing": 1, "unknown": 1})
         self.assertEqual((f["check"], f["skill"], f["guidance"], f["nothing"], f["open"], f["unknown"]),
-                         (3, 1, 1, 3, 2, 1))
+                         (3, 1, 1, 4, 2, 2))
         self.assertEqual(f["sources_missing"], [])
 
     def test_a_missing_source_is_named_and_none_at_all_is_unknown(self):

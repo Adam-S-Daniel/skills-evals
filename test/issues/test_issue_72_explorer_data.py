@@ -587,6 +587,24 @@ class RemovedSectionsTests(unittest.TestCase):
         self.assertEqual(self._skill_urls("- Change: gone (PR #7).\n")["gamma-skill"],
                          "https://github.com/Adam-S-Daniel/adam-agentskills/pull/7")
 
+    def test_another_repositorys_bare_pr_number_is_not_this_repositorys(self):
+        # 2026-12-08: "old-registry PR #172" in bell-schedule's entry opened
+        # adam-agentskills PR #172, an unrelated pull request.
+        urls = self._skill_urls("- Change: removed (archived with the old registry in\n"
+                                "  old-registry PR #172.\n")
+        self.assertIn("head%3Aretire-skill%2Fgamma-skill", urls["gamma-skill"])
+        urls = self._skill_urls("- Change: see cms-platform PR #9, then PR #11.\n")
+        self.assertEqual(urls["gamma-skill"],
+                         "https://github.com/Adam-S-Daniel/adam-agentskills/pull/11")
+        urls = self._skill_urls("- Change: removed in adam-agentskills PR #12.\n")
+        self.assertEqual(urls["gamma-skill"],
+                         "https://github.com/Adam-S-Daniel/adam-agentskills/pull/12")
+        self.assertEqual(self._skill_urls("- PR #14.\n")["gamma-skill"],
+                         "https://github.com/Adam-S-Daniel/adam-agentskills/pull/14")
+        urls = self._skill_urls("- Change: the removal PR #13.\n")
+        self.assertEqual(urls["gamma-skill"],
+                         "https://github.com/Adam-S-Daniel/adam-agentskills/pull/13")
+
     def test_the_first_pull_request_in_body_order_wins(self):
         urls = self._skill_urls(
             "- Change: see PR #5, then https://github.com/Adam-S-Daniel/adam-agentskills/pull/6\n")
@@ -1055,6 +1073,30 @@ class AlertTests(unittest.TestCase):
         alert["counts"]["with"]["current"]["checks_total"] = "many"
         with self.assertRaises(jsonschema.ValidationError):
             jsonschema.validate(alert, {"$defs": schema["$defs"], "$ref": "#/$defs/alert"})
+
+    def test_a_guidance_regression_alert_names_its_pair(self):
+        # 2026-12-08: a section's alone and in-situ alerts read as one alert
+        # because the pair was dropped. It is carried, worded and validated.
+        rows = {"rows": [
+            {"subject": "guidance", "id": "sec-one", "fixture": "fx", "model": "model-b",
+             "pair": pair, "verdict": "regressed", "reason": "r"}
+            for pair in ("in_situ", "alone")] + [
+            {"subject": "skill", "id": "alpha", "fixture": "fx", "model": "model-a",
+             "pair": "alone", "verdict": "regressed", "reason": "r"}]}
+        alerts = [a for a in explorer_data.build_alerts(self.GATES, rows, {}, {"alpha"}, {"sec-one"})
+                  if a["kind"] == "regression"]
+        by = {(a["name"], a.get("pair")): a for a in alerts}
+        self.assertEqual(set(by), {("sec-one", "in_situ"), ("sec-one", "alone"), ("alpha", None)})
+        self.assertNotEqual(by[("sec-one", "in_situ")]["text"], by[("sec-one", "alone")]["text"])
+        self.assertIn("(section alone)", by[("sec-one", "alone")]["text"])
+        self.assertIn("(with the rest of the guidance)", by[("sec-one", "in_situ")]["text"])
+        import json, jsonschema
+        schema = json.loads(explorer_data.SCHEMA_PATH.read_text(encoding="utf-8"))
+        for alert in alerts:
+            jsonschema.validate(alert, {"$defs": schema["$defs"], "$ref": "#/$defs/alert"})
+        with self.assertRaises(jsonschema.ValidationError):
+            jsonschema.validate(dict(alerts[0], pair="both"),
+                                {"$defs": schema["$defs"], "$ref": "#/$defs/alert"})
 
     def test_alerts_about_unlisted_subjects_are_dropped(self):
         self.assertFalse([a for a in self.alerts() if a["name"] == "hidden"])
