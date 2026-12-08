@@ -33,7 +33,12 @@ what GitHub already holds:
     whose stamp falls inside the fire's span and whose target is the same)
     says `outcome: accepted`. The candidate was accepted and the routine never
     pushed it (skills-evals#1221): infrastructure, never a measured rejection,
-    so it starts no cooldown and counts toward no stop rule.
+    so it starts no cooldown and counts toward no stop rule. It is not free:
+the planner counts a lost attempt in the same consecutive-infrastructure
+streak as a failed fire (`INFRA_RETRIES`), because the cost record is written
+by the routine itself and a candidate its own gate self-check rejects still
+records `accepted`; a section the gate always rejects must not be re-fired
+for ever.
   * PENDING: younger than that, with no branch yet.
 
 A guidance section's improve run (routine-eval-fire.yml's `guidance-improve`
@@ -405,20 +410,36 @@ COST_MAX_BYTES = 64 * 1024
 COST_NAME_RE = re.compile(r"([0-9]{8}T[0-9]{6}Z-[0-9a-f]{6})\.json")
 
 
-def fetch_improve_costs(repo: str, token: str, get=github_get, mode: str = "improve") -> list:
-    """{run_id, target, outcome} for each of `mode`'s cost records on the
-    results branch. A record is untrusted data: only those three fields are
-    read, each only when it has the expected shape."""
+#: The contents API lists at most this many files of a directory and says
+#: nothing when it cuts the list.
+CONTENTS_LISTING_CAP = 1000
+
+
+def fetch_improve_costs(repo: str, token: str, get=github_get,
+                        since: datetime | None = None) -> dict:
+    """{mode: [{run_id, target, outcome}, ...]} for every mode in KINDS, read
+    from the cost records on the results branch with one listing. A record is
+    untrusted data: only those three fields are read, each only when it has
+    the expected shape. With `since`, a record whose stamp is older than it
+    (less the stamp slack) is not downloaded: no fire in the planner's window
+    can own it. A listing at the contents API's cap may have been cut, so it
+    is an error (fail closed), as a full runs window is; a missing directory
+    is no records."""
     query = urllib.parse.urlencode({"ref": COSTS_BRANCH})
     listing = get(f"/repos/{_repo(repo)}/contents/{COSTS_DIR}?{query}", token) or []
     if not isinstance(listing, list):
         raise EvidenceError("the contents API answered without a file list")
-    kind = KINDS[mode]
-    costs = []
+    if len(listing) >= CONTENTS_LISTING_CAP:
+        raise EvidenceError(f"the {COSTS_DIR} listing reached the API's "
+                            f"{CONTENTS_LISTING_CAP}-file cap and may be truncated")
+    costs = {mode: [] for mode in KINDS}
     for entry in listing:
         name = entry.get("name") if isinstance(entry, dict) else None
         match = COST_NAME_RE.fullmatch(name) if isinstance(name, str) else None
         if match is None:
+            continue
+        stamp = run_id_time(match[1])
+        if since is not None and stamp is not None and stamp < since - STAMP_SLACK:
             continue
         body = get(f"/repos/{repo}/contents/{COSTS_DIR}/{name}?{query}", token,
                    raw=True, cap=COST_MAX_BYTES)
@@ -426,11 +447,11 @@ def fetch_improve_costs(repo: str, token: str, get=github_get, mode: str = "impr
             doc = json.loads(body) if body else None
         except (ValueError, UnicodeDecodeError, RecursionError):
             continue
-        if not isinstance(doc, dict) or doc.get("mode") != mode \
-                or doc.get("run_id") != match[1]:
+        mode = doc.get("mode") if isinstance(doc, dict) else None
+        if mode not in KINDS or doc.get("run_id") != match[1]:
             continue
         target, outcome = doc.get("target"), doc.get("outcome")
-        if isinstance(target, str) and kind["name_re"].fullmatch(target) \
+        if isinstance(target, str) and KINDS[mode]["name_re"].fullmatch(target) \
                 and isinstance(outcome, str):
-            costs.append({"run_id": match[1], "target": target, "outcome": outcome})
+            costs[mode].append({"run_id": match[1], "target": target, "outcome": outcome})
     return costs
