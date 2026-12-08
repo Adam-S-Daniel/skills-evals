@@ -1287,6 +1287,20 @@ await test('the routines table shows each scheduled task\'s cost in points, with
   ok(t.includes('Points a week') && t.includes('\u22488.4 points') && t.includes('\u22480.30 points'), t.slice(0, 400));
   ok(t.includes(STRINGS.noValue), 'an unmeasured task reads as no value, never a guess');
 });
+await test('the standing-yes panel lists the rows with links, or says why there are none', () => {
+  const row = (id, date, thread, what, links) => ({ id, day: '2026-12-08', date, thread, what, links });
+  const rows = [row('r5', 'Dec 8, 11:58 AM', 'Finish it', 'merged two bumps', [{ url: 'https://github.com/o/r/pull/1', label: 'r#1' }, { url: 'https://example.com/x', label: 'example.com' }])];
+  const panel = (data) => makeExt(fakeDash(data ? { standing_yes: okData(data) } : {})).opsTop().map(flat).join(' ');
+  const t = panel(rows);
+  ok(t.includes('Standing yes: last 7 days') && t.includes('Date (ET)') && t.includes('Dec 8, 11:58 AM') && t.includes('Finish it') && t.includes('merged two bumps'), t);
+  const links = [];
+  (function walk(n) { if (n && n.tag === 'a') links.push(n.attrs.href); if (n && n.children) n.children.forEach(walk); })({ children: makeExt(fakeDash({ standing_yes: okData(rows) })).opsTop() });
+  ok(links.includes('https://github.com/o/r/pull/1'), 'a github link is a link');
+  ok(!links.includes('https://example.com/x'), 'other hosts show as text');
+  ok(panel([{ id: 'empty', what: 'No uses in the last 7 days', links: [] }]).includes('No uses in the last 7 days'));
+  ok(panel([{ id: 'missing', what: 'Log not found', links: [] }]).includes('Log not found'));
+  ok(!panel(null).includes('Standing yes'), 'without the dataset the panel hides');
+});
 await test('R11: no Decisions column, cleanup list or decisions panel is built, and no string for them is left', () => {
   const dash = fakeDash({ cost_benefit_summary: okData([{ key: 'k', label: 'L', value: 1, target: null, status: null, note: '' }]),
     cost_benefit_weeks: okData([{ week: '2026-11-02', run_count: 1, run_points_est: 1, api_usd: 1, dev_usd: 1, dev_points: 1, changes: 0, real_work_reach: 0, owner_messages: 0, decisions: 4 }]),
