@@ -61,8 +61,7 @@ name, the signal, a SHORT excerpt after redaction, and the suspected subject.
 Never a path, never a raw session id. Redaction replaces emails, tokens and
 key=value secrets, UUIDs and session ids, home-directory user names, the
 local login and host names, and every match of the privacy denylist (one
-regex per line, `#` comments, case-insensitive: the format of
-adam-agentskills' scripts/check_privacy_denylist.py). The denylist is
+regex per line, `#` comments, case-insensitive). The denylist is
 required: without one this script refuses to mine or file.
 """
 
