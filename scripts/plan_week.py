@@ -269,7 +269,10 @@ and only from the policy's `start`. `batch_state` decides it each plan:
   effect: bands 2, 3, 4 and 8 (BATCH_BANDS) take only member cells; the
     guidance focus is every guidance member, not the top
     GUIDANCE_FOCUS_SECTIONS. Safety, re-checks, improvements and bare
-    baselines are unchanged.
+    baselines are unchanged. A non-member whose improvement merged and is
+    not yet re-measured (`awaiting_retest`: rule C's REMEASURE_PAUSE) also
+    passes, until its first with-arm run lands: otherwise its re-test, and
+    with it the subject's next improvement, waited for the next batch.
   record: BATCH_RECORD (batches/current.json) on the results branch, read
     with the results tree. A plan that starts a batch writes it to
     `--batch-out` and sets `batch_started=true`; the weekly workflow's
@@ -839,6 +842,19 @@ def pending_window(title: dict | None) -> timedelta:
 # ---------------------------------------------------------------------------
 # Rule C: is a skill paused?
 
+#: `pause`'s reason while a merged improvement waits for its first with-arm
+#: run; such a subject's cells pass THE BATCH's member filter (`awaiting_retest`).
+REMEASURE_PAUSE = "an improvement merged; waiting for the with arm to be re-measured"
+
+
+def awaiting_retest(ctx: dict, subject: tuple) -> bool:
+    """Whether `subject` ((kind, name)) has a merged improvement whose text
+    no with-arm run has measured yet (`pause` says REMEASURE_PAUSE)."""
+    kind, name = subject
+    info = (ctx.get("guidance") if kind == "guidance" else ctx.get("skills")) or {}
+    return (info.get(name) or {}).get("pause") == REMEASURE_PAUSE
+
+
 def pause(skill: str, records: list, prs: list, on_hold: list, now: datetime,
           changed_at: datetime | None, remeasured_after, key: str = "skill") -> str | None:
     """Why `skill` may not be attempted now, or None. `records` are
@@ -891,7 +907,7 @@ def pause(skill: str, records: list, prs: list, on_hold: list, now: datetime,
         return "an accepted candidate has no registry pull request yet"
     if kind == "merged":
         if not remeasured_after(at):
-            return "an improvement merged; waiting for the with arm to be re-measured"
+            return REMEASURE_PAUSE
         return None
     streak = 0
     for kind, _ in reversed(measured):
@@ -2012,13 +2028,16 @@ def eval_items(ctx: dict, now: datetime) -> tuple:
         if (band == "recheck" or rechecking) and _retiring(ctx, subject):
             continue  # a removal is pending: a re-check run would be wasted
         if members is not None and band in BATCH_BANDS and subject not in members \
-                and not provisional:
+                and not provisional and not awaiting_retest(ctx, subject):
             # THE BATCH: measured once its subject joins one. A provisional
             # pooled keep is exempt (round 4 review): it is a verdict already
             # reached that only the current rest's own runs can confirm or
             # undo, as the recheck band fired it before round 4, and a
             # section a blocking sibling keeps out of the batch must not
-            # strand it.
+            # strand it. A subject whose merged improvement is not yet
+            # re-measured is exempt too (2026-12-08: adam-agentskills PR 141
+            # merged Nov 10 and its first current-text run came Nov 24, the
+            # improve lane paused meanwhile); only until a with-arm run lands.
             continue
         if band in CHEAPER_FIRST_BANDS and id(cell) in held:
             continue  # its cheaper model's cell of the same fixture goes first
