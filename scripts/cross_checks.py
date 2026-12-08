@@ -51,9 +51,7 @@ check is a finding, not an error); 1 when a `gh` call failed; 2 on bad input.
 from __future__ import annotations
 
 import argparse
-import base64
 import datetime as dt
-import fnmatch
 import json
 import re
 import sys
