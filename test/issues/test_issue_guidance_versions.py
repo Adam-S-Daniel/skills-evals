@@ -117,6 +117,40 @@ class ReportTests(unittest.TestCase):
             {"surface": "local", "name": "claude-desktop", "newest": "older"},
             {"surface": "local", "name": "cli", "newest": "older"}])
 
+    def test_a_surface_idle_since_before_the_change_is_not_stale(self):
+        # The local cli's newest session predates the change (the cloud first
+        # loaded CURRENT at(1)): it had nothing newer to load, so it is not read.
+        records = [seen(at(5), "cloud", "remote_projects", OLD),
+                   seen(at(1), "cloud", "remote_projects", CURRENT),
+                   seen(at(3), "local", "cli", OLD),
+                   seen(at(0.5), "local", "claude-desktop", OLD)]
+        report = census.version_report(records, NOW)
+        self.assertEqual([(s["name"], s["newest"]) for s in report["surfaces"]],
+                         [("remote_projects", "current"), ("claude-desktop", "older")])
+        # Its session still counts in the weekly rows.
+        self.assertEqual(report["rows"][("2026-W49", "local", "cli", "older")], 1)
+
+    def test_one_fallback_cloud_session_does_not_flip_every_surface(self):
+        fallback = "ffffffff"
+        records = [seen(at(1.5), "cloud", "remote_projects", OLD),
+                   seen(at(1.2), "cloud", "remote_projects", OLD),
+                   seen(at(1.0), "cloud", "remote_projects", OLD),
+                   seen(at(0.1), "cloud", "remote_projects", fallback),
+                   seen(at(0.5), "local", "cli", OLD)]
+        report = census.version_report(records, NOW)
+        self.assertEqual(report["changed_at"], at(1.5))
+        outcomes = {k[3] for k in report["rows"]}
+        self.assertEqual(outcomes, {"current"})
+
+    def test_a_surface_ahead_of_the_cloud_is_not_older(self):
+        ahead = "eeeeeeee"
+        records = [seen(at(2), "cloud", "remote_projects", CURRENT),
+                   seen(at(1), "cloud", "remote_projects", CURRENT),
+                   seen(at(0.5), "local", "cli", ahead)]
+        report = census.version_report(records, NOW)
+        self.assertEqual([k for k in report["rows"] if k[1] == "local"], [])
+        self.assertEqual([s["surface"] for s in report["surfaces"]], ["cloud"])
+
     def test_an_override_names_the_current_version_and_none_means_unknown(self):
         records = [seen(at(1), "local", "cli", OLD)]
         self.assertIsNone(census.version_report(records, NOW))
@@ -129,7 +163,8 @@ class ReportTests(unittest.TestCase):
         self.assertEqual([s["surface"] for s in report["surfaces"]], ["cloud"])
 
     def test_the_published_document_holds_no_version_id(self):
-        report = census.version_report([seen(at(1), "cloud", "cli", CURRENT),
+        report = census.version_report([seen(at(6), "cloud", "cli", OLD),
+                                        seen(at(1), "cloud", "cli", CURRENT),
                                         seen(at(1), "local", "cli", OLD)], NOW)
         doc = census.build_weekly_document(
             {"invocations": {}, "sessions": {}, "sessions_scanned": 0}, NOW, 4,
@@ -138,6 +173,7 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(sorted((r["surface"], r["name"], r["outcome"], r["sessions"],
                                  r["invocations"]) for r in kinds),
                          [("cloud", "cli", "current", 1, None),
+                          ("cloud", "cli", "older", 1, None),
                           ("local", "cli", "older", 1, None)])
         text = json.dumps(doc)
         self.assertNotIn(CURRENT, text)
@@ -188,6 +224,19 @@ class ExplorerAlertTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             self.assertEqual(explorer_data.guidance_versions(Path(tmp), NOW), (None, []))
 
+    def test_guidance_version_rows_are_not_carried_with_the_cloud_rows(self):
+        # Their source is `guidance-versions`, which is never carried, so a
+        # carried row would be published with no source.
+        previous = skill_usage.document(
+            [skill_usage.guidance_version_row("2026-W50", "cloud", "cli", "current", 1),
+             {**skill_usage.guidance_row("2026-W50", "full", 1), "surface": "cloud"}],
+            NOW - timedelta(days=1), NOW - timedelta(days=28), 0,
+            None, {"from": NOW - timedelta(days=28), "records_scanned": 1})
+        new = skill_usage.document([], NOW, NOW - timedelta(days=28), 0)
+        carried = skill_usage.carry(previous, new)
+        self.assertEqual(carried["cloud"], 1)
+        self.assertEqual([r["kind"] for r in new["rows"]], ["guidance"])
+
     def test_a_bad_entrypoint_or_outcome_is_dropped(self):
         summary, alerts = self.run_it(5, [{"surface": "local", "name": "../x", "newest": "older"},
                                           {"surface": "local", "name": "cli", "newest": "maybe"}])
@@ -207,9 +256,10 @@ def version_doc(alerts=(), summary="clean"):
             "guidance_versions": summary}
 
 
-def version_issue(number, state="open", labels=()):
+def version_issue(number, state="open", labels=(), surfaces=("local", "cli")):
+    listed = f"- `{surfaces[0]}` sessions started from `{surfaces[1]}`\n"
     return {"number": number, "state": state, "labels": list(labels),
-            "body": f"Kind: broken\n{cai._VERSION_MARKER}\n\ntext\n"}
+            "body": f"Kind: broken\n{cai._VERSION_MARKER}\n\n{listed}text\n"}
 
 
 class IssueTests(unittest.TestCase):
@@ -234,6 +284,35 @@ class IssueTests(unittest.TestCase):
         self.assertEqual(cai.plan_version(doc, [version_issue(7)], None)[0]["action"], "none")
         self.assertEqual(cai.plan_version(doc, [version_issue(7, "closed")], None)[0]["action"],
                          "reopen-issue")
+
+    def test_a_reopened_issue_lists_the_current_surfaces(self):
+        doc = version_doc([version_alert("cloud", "remote_projects")], None)
+        action = cai.plan_version(doc, [version_issue(7, "closed")], None)[0]
+        self.assertEqual(action["action"], "reopen-issue")
+        self.assertIn("`cloud` sessions started from `remote_projects`", action["body"])
+        self.assertNotIn("`local` sessions started from `cli`", action["body"])
+        kinds = [c[1:3] for c in cai.commands(action)]
+        self.assertEqual(kinds, [["issue", "reopen"], ["issue", "edit"], ["issue", "comment"]])
+        # Each command reads its own text: the edit the body, the comment the comment.
+        reads = [cai.stdin_for(c, action) for c in cai.commands(action) if "--body-file" in c]
+        self.assertEqual(reads, [action["body"], action["comment"]])
+
+    def test_an_open_issue_is_updated_when_its_surface_list_changes(self):
+        doc = version_doc([version_alert("cloud", "remote_projects")], None)
+        action = cai.plan_version(doc, [version_issue(7)], None)[0]
+        self.assertEqual(action["action"], "update-issue")
+        self.assertEqual(cai.commands(action)[0][1:3], ["issue", "edit"])
+        same = version_doc([version_alert()], None)
+        self.assertEqual(cai.plan_version(same, [version_issue(7)], None)[0]["action"], "none")
+
+    def test_an_older_surface_inside_the_grace_period_keeps_the_issue_open_truthfully(self):
+        grace = version_doc(summary={"changed_at": "2026-12-07T00:00:00Z", "alert_after_days": 2,
+                                     "surfaces": [{"surface": "local", "name": "cli",
+                                                   "newest": "older"}]})
+        action = cai.plan_version(grace, [version_issue(7)], None)[0]
+        self.assertEqual(action["action"], "none")
+        self.assertNotIn("unknown", action["reason"])
+        self.assertIn("grace", action["reason"])
 
     def test_a_clean_reading_closes_and_an_unknown_one_does_not(self):
         issues = [version_issue(7)]
