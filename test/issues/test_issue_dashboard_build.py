@@ -1009,6 +1009,15 @@ class DashboardBuildTests(unittest.TestCase):
         got = explorer_public.build_spend(tree, True)
         self.assertEqual([w["week"] for w in got["weeks"]], ["2026-10-26", "2026-10-19"], "the public export reads it whole")
 
+    def test_plan_meter_points_is_marked_reference_only_where_it_is_published(self):
+        # 2026-12-08: published with no value for guidance runs and read by no page.
+        schema = json.loads((REPO / "explorer" / "schema.json").read_text(encoding="utf-8"))
+        for where in (schema["$defs"]["spend_week"]["properties"],
+                      schema["$defs"]["spend_file"]["properties"]["weeks"]["items"]["properties"]):
+            self.assertIn("Reference only", where["plan_meter_points"]["description"])
+        pages = "".join(p.read_text(encoding="utf-8") for p in (REPO / "explorer" / "src").rglob("*.js"))
+        self.assertNotIn("plan_meter_points", pages, "a page now reads it: drop the reference-only mark")
+
     def test_spend_carries_loop_jobs_only_with_a_fire_ledger(self):
         """--spend adds `loop_jobs` when ROUTINE_FIRES_LEDGER names a ledger (with --workflows-root), and omits it otherwise."""
         import os

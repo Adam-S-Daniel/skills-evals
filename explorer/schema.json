@@ -3415,7 +3415,8 @@
        },
        "plan_meter_points": {
         "type": "number",
-        "minimum": 0
+        "minimum": 0,
+        "description": "Reference only, in no total and on no page: the weekly meter's movement during the week's skill eval runs. Guidance runs carry no meter reading, so it undercounts the week; run_points is the system's use"
        },
        "api_usd": {
         "type": "number",
@@ -3486,6 +3487,7 @@
      ]
     },
     "plan_meter_points": {
+     "description": "Reference only, in no total and on no page: the weekly meter's movement during the week's skill eval runs. Guidance runs carry no meter reading, so it undercounts the week; run_points is the system's use",
      "anyOf": [
       {
        "type": "number",
