@@ -23,9 +23,25 @@ Three kinds of entry (the YAML header says how each is written):
   must fall in the last `days`) or `items` + `counted` (every item older than
   `days` needs a counted time at or after its own).
 * `no_repeat`: something that must not stay or repeat past `days`: `issues`
-  (open issues matching a filter older than `days`) or `arm_errors` (the same
+  (open issues matching a filter older than `days`), `arm_errors` (the same
   error type on every arm of each of the newest `runs` eval runs, which span
-  at least `days`).
+  at least `days`) or `missing_evidence` (below).
+
+MISSING EVIDENCE (skills-evals#1229, 2026-12-08). A fixture whose workspace is
+never built scores as a floor: both arms fail, and the gate and the scope pass
+read that as "too hard" and park it. The check detail tells the two apart: the
+same evidence file reported `no such file:` (a `require_present` check,
+harness/scorers/objective.py) in every arm of every run means nobody, with or
+without the subject, ever produced it. For each fixture on main, only the arm
+runs whose recorded `fixture_digest` is the fixture's digest on main
+(`run_eval.fixture_digest`) are read, so an edited fixture's older runs never
+count; arm runs that carry an `error` are skipped (the `arm_errors` check owns
+them). Whole fires are taken newest first until the window holds at least
+`runs` arm runs, two fires and `days` days; a fixture fails when that window
+also holds a with and a without arm and one path is missing in every arm run of
+it. A fixture with too few current runs passes. Accepted limit: a task no agent
+ever finishes the step that writes the file also fails; the detail names the
+path so the reader can tell which case it is.
 
 A check reads `pass`, `fail` or `unknown` (a source could not be read, so
 nothing is filed or closed). One issue per check id in skills-evals, labeled
@@ -61,6 +77,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import compute_gates  # noqa: E402
 import copy_alert_issues  # noqa: E402
 import retire_skill  # noqa: E402
 import work_item_issues  # noqa: E402
@@ -79,6 +96,8 @@ _REPO = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,99}/[A-Za-z0-9_][A-Za-z0-9._-]{
 _PATH = re.compile(r"[A-Za-z0-9._/-]{1,200}")
 _FINDING = re.compile(r"Finding-ID: " + re.escape(FINDING_PREFIX) + r"(\S+)")
 _STAMP = re.compile(r"(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z-[0-9a-f]+")
+_MISSING = re.compile(r"no such file: (.+?) \u2014 ")
+_EVIDENCE = re.compile(r"[A-Za-z0-9._/*?\[\]-]{1,200}")
 _SEGMENT = re.compile(r"([A-Za-z0-9_-]+)(?:\[(?:(\w+)(!=|\^=|=)([^\]]*))?\])?")
 
 
@@ -115,11 +134,24 @@ def stamp_of(run_name: str) -> dt.datetime:
 
 class Env:
     """What a check reads: the explorer document, the results checkout, a
-    `gh` callable and the clock, each fixed for the run."""
+    `gh` callable and the clock, each fixed for the run; and, for
+    `missing_evidence`, the fixtures on main (`evals`) and how a fixture
+    directory is digested (`digest`, `run_eval.fixture_digest` by default)."""
 
-    def __init__(self, doc, results, gh, now: dt.datetime):
+    def __init__(self, doc, results, gh, now: dt.datetime, evals: Path | None = None,
+                 digest=None):
         self.doc, self.results, self.gh, self.now = doc, results, gh, now
+        self.evals = evals if evals is not None else compute_gates.REPO_ROOT / "evals"
+        self.digest = digest or compute_gates.run_eval.fixture_digest
         self._rows: dict = {}
+        self._digests: dict = {}
+
+    def fixture_digest(self, directory: Path):
+        """The digest of a fixture directory on main, or None, read once."""
+        if directory not in self._digests:
+            self._digests[directory] = (self.digest(directory)
+                                        if (directory / "fixture.yaml").is_file() else None)
+        return self._digests[directory]
 
     def rows(self, kind: str, repo: str, state: str) -> list:
         """Issues or pull requests of one public repository, read once."""
@@ -372,8 +404,93 @@ def arm_errors(env: Env, runs: int) -> list:
     return out
 
 
+def _missing_paths(doc: dict) -> set:
+    """The evidence paths a summary's objective checks report absent."""
+    out = set()
+    for one in doc.get("objective_checks") or []:
+        detail = one.get("detail") if isinstance(one, dict) else None
+        match = _MISSING.match(detail) if isinstance(detail, str) else None
+        if match:
+            out |= {p for p in match.group(1).split(", ") if _EVIDENCE.fullmatch(p)}
+    return out
+
+
+def _evidence_run(key: tuple, entry: dict, env: Env):
+    """(fixture label, fire, time, role, missing paths) of one arm run whose
+    fixture digest is the fixture's on main and which carries no error, or
+    None. A run of several trials misses a path only when every trial does."""
+    run_dir, subject, stamp, fixture, arm = key
+    try:
+        summary = json.loads(entry["summary"].read_text(encoding="utf-8")) \
+            if entry["summary"] else None
+        trials = [json.loads(p.read_text(encoding="utf-8")) for _, p in sorted(entry["trials"])]
+    except (OSError, ValueError) as exc:
+        raise Unreadable("a run summary is unreadable") from exc
+    if not isinstance(summary, dict) or summary.get("error") \
+            or not isinstance(summary.get("fixture_digest"), str):
+        return None
+    if subject.startswith("guidance/"):
+        name = summary.get("fixture_name")
+        role = compute_gates.GUIDANCE_MODES.get(summary.get("mode"), (None, None))[1]
+        if not (isinstance(name, str) and compute_gates.ingest.NAME_RE.fullmatch(name)):
+            return None
+        directory, label = env.evals / subject / name, f"{subject}/{name}"
+    else:
+        role = summary.get("role") or compute_gates.run_eval._ROLES.get(arm)
+        directory = env.evals / subject / (fixture or "")
+        label = "/".join(p for p in (subject, fixture) if p)
+    if role not in ("with", "without") \
+            or env.fixture_digest(directory) != summary["fixture_digest"]:
+        return None
+    scored = [t for t in trials if isinstance(t, dict) and not t.get("error")] \
+        if trials else [summary]
+    if not scored:
+        return None
+    missing = set.intersection(*(_missing_paths(t) for t in scored))
+    parts = run_dir.split("/")
+    fire = "/".join(parts[:2]) if parts[0] == "routine-results" else run_dir
+    try:
+        when = stamp_of(f"{stamp}-0")
+    except ValueError:
+        return None
+    return label, fire, when, role, missing
+
+
+def missing_evidence(check: dict, env: Env) -> Result:
+    """The `missing_evidence` reading (module docstring, MISSING EVIDENCE)."""
+    if env.results is None or not (env.results / "routine-results").is_dir():
+        raise Unreadable("no results checkout")
+    need, days = int(check["missing_evidence"]["runs"]), float(check["days"])
+    by_fixture: dict = {}
+    for key, entry in compute_gates._summaries(env.results).items():
+        run = _evidence_run(key, entry, env)
+        if run:
+            by_fixture.setdefault(run[0], {}).setdefault(run[1], []).append(run[2:])
+    failing = []
+    for label, fires in sorted(by_fixture.items()):
+        window: list = []
+        newest_first = sorted(fires, key=lambda f: max(r[0] for r in fires[f]), reverse=True)
+        for taken, fire in enumerate(newest_first, start=1):
+            window += fires[fire]
+            times = [r[0] for r in window]
+            span = (max(times) - min(times)).total_seconds() / 86400
+            if len(window) >= need and taken >= 2 and span >= days:
+                break
+        else:
+            continue  # too few current runs to tell
+        roles = {r[1] for r in window}
+        common = set.intersection(*(r[2] for r in window))
+        if roles == {"with", "without"} and common:
+            failing.append(f"{label} ({', '.join(sorted(common))})")
+    return Result("pass" if not failing else "fail",
+                  f"{len(failing)} fixtures miss the same evidence file in every arm of "
+                  f"their newest current runs: {_words(failing)}")
+
+
 def run_no_repeat(check: dict, env: Env) -> Result:
     days = float(check["days"])
+    if "missing_evidence" in check:
+        return missing_evidence(check, env)
     if "issues" in check:
         one = check["issues"]
         limit = env.now - dt.timedelta(days=days)
@@ -489,6 +606,11 @@ def load_checks(path: Path) -> list:
                 one = check["issues"]
                 _need(isinstance(one, dict) and isinstance(one.get("repos"), list) and one["repos"]
                       and all(_REPO.fullmatch(str(r)) for r in one["repos"]), cid, "issues.repos")
+            elif "missing_evidence" in check:
+                _need(isinstance(check["missing_evidence"], dict)
+                      and isinstance(check["missing_evidence"].get("runs"), int)
+                      and check["missing_evidence"]["runs"] >= 2, cid,
+                      "missing_evidence.runs is 2 or more")
             else:
                 _need(isinstance(check.get("arm_errors"), dict)
                       and isinstance(check["arm_errors"].get("runs"), int)
