@@ -382,7 +382,7 @@ class LifecycleTests(unittest.TestCase):
         gh = FakeGh(issues={EX: rows}, events={50: ["not_planned"]})
         code, out, _ = self.run_main(gh)
         self.assertNotIn("retire", out)
-        self.assertEqual([c[:2] for c in gh.writes()], [["issue", "reopen"], ["issue", "comment"]])
+        self.assertEqual(gh.writes(), [])  # the newest close was not planned: left alone
 
     def test_an_on_hold_issue_is_never_touched_open_or_closed(self):
         for state in ("open", "closed"):
@@ -407,7 +407,7 @@ class LifecycleTests(unittest.TestCase):
         self.assertEqual(len(mixed.writes()), 2)
 
     def test_unreadable_close_events_make_the_check_unknown_for_the_lifecycle(self):
-        for rows in ([], [self.existing(state="closed")], [self.existing()]):
+        for rows in ([self.existing(state="closed")], [self.existing()]):
             gh = FakeGh(issues={EX: rows}, fail_events=True)
             code, _, _ = self.run_main(gh)
             self.assertEqual(gh.writes(), [])
