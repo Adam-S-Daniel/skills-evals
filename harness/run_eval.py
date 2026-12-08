@@ -2691,6 +2691,10 @@ _CLI_PROFILE_TREES = (".cc-writes", "backups", "bridge-spawn", "projects",
 # the given size in bytes; anything else at that path is a change. The lock
 # is a directory the CLI creates and removes, exempt only while empty.
 _BUILTIN_PLUGIN_STORE = "plugins/store/cc-plugin-*_builtin-" + "[0-9a-f]" * 12 + ".json"
+# CLI 2.1.339 (first seen 2026-12-07 21:55Z in the routine) writes the same
+# built-in agents-md store under a new name. Spelled out in full: only that
+# built-in plugin's store is exempt; any other plugin's store stays watched.
+_BUILTIN_PLUGIN_STORE_DISK = "plugins/store/cc-plugin-agents-md@disk.txt"
 # The CLI's account plugin sync stamps each synced set's directory, possibly
 # after the arm's CLI returned (#594): seen locally recreating a cleaned pair
 # profile. Like the skills one below, it is a timestamp and loads nothing.
@@ -2733,6 +2737,7 @@ _CLI_PROFILE_MARKERS = {
     # because `*` crosses `/`: a bare `*.json` would also match a
     # `.json/hooks/hooks.json` planted beneath a directory of that name.
     _BUILTIN_PLUGIN_STORE: 65536,
+    _BUILTIN_PLUGIN_STORE_DISK: 65536,
 }
 _CLI_PROFILE_EMPTY_DIRS = (".claude.json.lock",)
 # A shared profile (the operator's real `~/.claude`, or an inherited
@@ -2752,7 +2757,9 @@ _SHARED_PROFILE_MARKERS = {"plugins/cache/*/.orphaned_at": 4096,
                            # The CLI 2.1.310 catalog cache (see above).
                            "plugins/plugin-directory-cache-v2.json": 16 * 1024 * 1024,
                            # The CLI 2.1.311 built-in plugin store (see above).
-                           _BUILTIN_PLUGIN_STORE: 65536}
+                           _BUILTIN_PLUGIN_STORE: 65536,
+                           # Its CLI 2.1.339 name (see above).
+                           _BUILTIN_PLUGIN_STORE_DISK: 65536}
 
 
 def _is_empty_json_object(path: Path, limit: int) -> bool:
