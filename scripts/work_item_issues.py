@@ -76,11 +76,12 @@ need and `<!-- skills-evals:needs-trigger-set:<skill> -->` for a trigger set. On
                                       alone: `agent-blocked`, `needs-thread`
                                       and `on-hold`, which keep the worker
                                       away; and a need the throttle withholds
-                                      (not listed: plan_week.py withholds an
-                                      undecided subject's request while the
-                                      fixture last built for it is unmeasured,
-                                      and lists no harder-fixture request for
-                                      a kept subject, whose new fixture is
+                                      (not listed: plan_week.py withholds a
+                                      request while the fixture last built
+                                      for it is unscheduled or, on an
+                                      undecided subject, unmeasured, and
+                                      lists no harder-fixture request for a
+                                      kept subject, whose new fixture is
                                       never run). A need no
                                       longer listed takes the close rows above
                                       once agent-working is gone. An issue

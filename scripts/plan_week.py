@@ -2757,7 +2757,15 @@ def throttle_fixture_work(ctx: dict, work: list) -> tuple:
     subjects that have no verdict yet (skills-evals#1046). A new fixture adds
     a cell per roster model, so one on an undecided subject makes its
     verdict later and dearer. Of `work`'s `needs-fixtures` and
-    `needs-harder-fixtures` items, for a subject whose verdict is not `keep`:
+    `needs-harder-fixtures` items:
+
+      0. a skill's request, `keep` verdict or not, is withheld while a
+         fixture built for an earlier request is not on the schedule yet
+         (`awaiting_schedule`, the skill's `awaiting_schedule`): the plan
+         does not count that fixture or see a cell for it, so it would list
+         the same need again and the worker would build a duplicate;
+
+    and for a subject whose verdict is not `keep`:
 
       1. `needs-fixtures` is withheld, unless the subject has no fixture at
          all (nothing yet can decide it);
@@ -2771,14 +2779,15 @@ def throttle_fixture_work(ctx: dict, work: list) -> tuple:
          not apply.
 
     The share behind the allowance is `undecided_fixture_share` in
-    evals/batch-policy.yml. A subject whose verdict is `keep` is untouched:
-    the one request it can get is `needs-fixtures` (`improve_items` lists no
-    `needs-harder-fixtures` for it), which the fixture count alone meets.
-    Rules 1 and 2 are also what keep a request from outrunning the last
-    fixture built for it: that fixture's scheduled cell is one that can
-    still move the verdict, so the request stays withheld until the cell is
-    measured, and work_item_issues.py puts `agent-ready` back only on a
-    listed need.
+    evals/batch-policy.yml. Rules 1 to 3 leave a subject whose verdict is
+    `keep` untouched: the one request it can get is `needs-fixtures`
+    (`improve_items` lists no `needs-harder-fixtures` for it), which the
+    count of scheduled fixtures alone meets. Together the rules keep a
+    request from outrunning the last fixture built for it, which matters
+    because work_item_issues.py puts `agent-ready` back on a listed need:
+    rule 0 covers that fixture until it is scheduled, and from then on its
+    cell is one that can still move an undecided subject's verdict, so
+    rules 1 and 2 withhold the request until the cell is measured.
     Withheld items are {kind, skill, section, reason}."""
     allowance, price = ctx.get("fixture_allowance"), fixture_request_price(ctx)
     cells: dict = {}
@@ -2792,6 +2801,11 @@ def throttle_fixture_work(ctx: dict, work: list) -> tuple:
             continue
         section = item.get("section") or ""
         name = section or item["skill"]
+        if not section and ((ctx.get("skills") or {}).get(name) or {}).get("awaiting_schedule"):
+            withheld.append({"kind": item["kind"], "skill": item["skill"], "section": section,
+                             "reason": "a fixture built for this skill is not on the "
+                                       "schedule yet: wait for it before asking for another"})
+            continue
         if subject_verdict(ctx, name, guidance=bool(section)) == "keep":
             kept.append(item)
             continue
@@ -4007,6 +4021,42 @@ def bare_cells(evals_dir: Path, gates_doc: dict, fire_runs: list) -> list:
     return out
 
 
+def awaiting_schedule(evals_dir: Path) -> dict:
+    """{skill directory: [fixture paths]} of the fixtures a request's pull
+    request added that are not on the schedule yet: listed in
+    evals/unscheduled.yml with `draft_new_skill.ISOLATION_REASON` (a skill
+    fixture arrives there, and routine-fixture-supply.yml gives it a context
+    and moves it to scheduled.yml), present on main, and carrying a valid
+    `origin:` (`fixture_pr_gate.origin_problem`). Until then it has no
+    planner cell and is not counted among its skill's fixtures, so the plan
+    still shows the need it was built for (`throttle_fixture_work`, rule 0).
+    Only a fixture with an origin is waited for: scripts/fixture_queue.py
+    reports that one when it stays off the schedule, so the wait cannot go
+    unseen. A missing file lists nothing; a malformed one raises ValueError
+    (`compute_gates.unscheduled_paths`)."""
+    import compute_gates  # noqa: PLC0415
+    import draft_new_skill  # noqa: PLC0415
+    import fixture_pr_gate  # noqa: PLC0415
+    import yaml  # noqa: PLC0415
+    if not compute_gates.unscheduled_paths(evals_dir):
+        return {}
+    rows = yaml.safe_load((evals_dir / "unscheduled.yml").read_text(encoding="utf-8"))["fixtures"]
+    out: dict = {}
+    for row in rows:
+        parts = row["path"].split("/")
+        if row.get("reason") != draft_new_skill.ISOLATION_REASON \
+                or len(parts) not in (2, 3) or parts[0] != "evals":
+            continue
+        try:
+            doc = yaml.safe_load((evals_dir.parent / row["path"] / "fixture.yaml")
+                                 .read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError, yaml.YAMLError):
+            continue
+        if isinstance(doc, dict) and fixture_pr_gate.origin_problem(doc.get("origin")) is None:
+            out.setdefault(parts[1], []).append(row["path"])
+    return out
+
+
 def skill_contexts(evals_dir: Path, tree: Path, as_of: str, registries: dict,
                    gates_doc: dict, records: list, prs: list, on_hold: list,
                    now: datetime) -> dict:
@@ -4015,6 +4065,10 @@ def skill_contexts(evals_dir: Path, tree: Path, as_of: str, registries: dict,
     import gates
     import yaml
     index = compute_gates.build_index(tree, evals_dir, as_of)
+    try:
+        waiting = awaiting_schedule(evals_dir)
+    except ValueError:
+        raise PlanError(SCHEDULE_FILES_MALFORMED) from None
     models = gates_doc["roster_models"]
     roster_changed = _git_time(evals_dir.parent, "evals/roster.yml")
     out = {}
@@ -4048,6 +4102,7 @@ def skill_contexts(evals_dir: Path, tree: Path, as_of: str, registries: dict,
                                _registry_time(registries, skill)) if t]
         out[skill] = {
             "fixtures": len(names), "holdout": holdout,
+            "awaiting_schedule": waiting.get(skill, []),
             "registry_ok": urls == {REGISTRY_URL},
             "verdict": gates_doc["skills"].get(skill, {}).get("verdict", "insufficient"),
             "evidence": train_evidence(cells, train),

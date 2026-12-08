@@ -708,7 +708,10 @@ withholds `needs-harder-fixtures` unless every counted cell is parked at the
 ceiling, and files what remains only while its priced total fits a weekly
 allowance, `undecided_fixture_share` of the weekly cap in
 [`evals/batch-policy.yml`](../evals/batch-policy.yml). The plan JSON lists
-what it withheld under `fixture_throttle`. A skill run
+what it withheld under `fixture_throttle`. It also withholds any skill's
+request, kept or not, while a fixture built for an earlier request is still
+in `evals/unscheduled.yml`: the plan does not count that fixture yet, so it
+would ask for the same one again. A skill run
 tests main's copy of its subject and refuses, with nothing spent, when the
 registry checkout is not clean at its main (ADR 0012, addendum "main's
 copy"); the routine's fire still reads as a success. So a cell with two such
@@ -1355,9 +1358,11 @@ its kind label gets it on the next run. The fleet worker's `stale-claims.js`
 `agent-working` without adding `agent-ready`; the sweep then closes the
 issue when the plan no longer lists the need, and puts `agent-ready` back
 when it still does, unless the issue carries `agent-blocked`, `needs-thread`
-or `on-hold`. A request the throttle withholds is not listed, so an
-undecided subject's issue waits, without `agent-ready`, until the fixture
-last built for it has been measured.
+or `on-hold`. A request the throttle withholds is not listed, so its issue
+waits without `agent-ready`: a skill's while a fixture built for it is still
+in `evals/unscheduled.yml` waiting for `routine-fixture-supply.yml` to
+schedule it (the plan does not count it yet), and an undecided subject's
+until the scheduled fixture's cell has been measured.
 
 A fixture request asks the fleet worker to build from **real fleet work**
 first (Adam, 2026-11-03, skills-evals#656): a merged pull request in a fleet

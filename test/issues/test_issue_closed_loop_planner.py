@@ -681,6 +681,23 @@ class BandTests(unittest.TestCase):
             "kind": "needs-harder-fixtures", "change_type": "fixture", "skill": "high",
             "fixtures": 4, "headroom": 0.05, "route": "issue"}])
 
+    def test_an_undecided_skill_at_the_ceiling_gets_its_harder_fixture_request(self):
+        # End to end through the throttle: rule 2 files it, since no cell can
+        # still move the verdict.
+        skills = {"high": skill(headroom=0.05, verdict="insufficient")}
+        cells = [{**cell("evals/high/a", "heavy", "ceiling"), "verdict": "insufficient"}]
+        plan = plan_week.build_plan(ctx(skills=skills, cells=cells, room=1.0), NOW)
+        self.assertEqual([(w["kind"], w["skill"]) for w in plan["work"]
+                          if w["kind"] in plan_week.FIXTURE_REQUESTS],
+                         [("needs-harder-fixtures", "high")])
+        self.assertEqual(plan["fixture_throttle"], [])
+        # While the fixture built for it waits for the schedule, it is withheld.
+        skills["high"]["awaiting_schedule"] = ["evals/high/new"]
+        plan = plan_week.build_plan(ctx(skills=skills, cells=cells, room=1.0), NOW)
+        self.assertEqual([w for w in plan["work"] if w["kind"] in plan_week.FIXTURE_REQUESTS], [])
+        self.assertEqual([(w["kind"], w["skill"]) for w in plan["fixture_throttle"]],
+                         [("needs-harder-fixtures", "high")])
+
     def test_a_kept_skill_gets_no_harder_fixture_request(self):
         # No band fires a new fixture's cell once its subject is kept, so the
         # fixture would never be scored and the request could never be met.

@@ -466,8 +466,13 @@ class WorkItemIssueTests(unittest.TestCase):
     def test_a_standing_need_whose_claim_was_released_gets_agent_ready_back(self):
         # stale-claims.js (_agent-guidance) removes agent-working and leaves
         # agent-ready off; this sweep judges the need and relabels it.
+        section = {"kind": "needs-fixtures", "change_type": "fixture", "skill": "",
+                   "section": "example-section", "fixtures": 2, "headroom": 0.4,
+                   "route": "issue"}
         for item, kind, key in ((self.HARDER, "needs-harder-fixtures", "writing-adrs"),
+                                (section, "needs-fixtures", "guidance/example-section"),
                                 (self.TRIGGER, "needs-trigger-set", self.TRIGGER["skill"])):
+            self.assertEqual(work_item_issues.key_of(item), key)
             body = work_item_issues.body_of(item, key, None)[1]
             items = {"routine_down": False, "work": [item]}
             released = [{"number": 31, "state": "open", "body": body, "labels": [kind]}]
