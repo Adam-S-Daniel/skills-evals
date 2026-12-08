@@ -58,7 +58,7 @@ number, computed by their code, never recomputed here:
 
 Usage:
   python3 scripts/loop_status.py status --results-tree <checkout> [--forecast f.json]
-      [--week-used 76 --week-at <ISO> --week-resets <ISO>]
+      [--week-used 76 --week-at <ISO> --week-resets <ISO> | --meter-latest meter-latest.json]
   python3 scripts/loop_status.py collect --work <dir> [--meter-history <csv>]
       [--week-used ... --week-at ... --week-resets ...]
 
@@ -101,6 +101,9 @@ LIVE_MAX_AGE = timedelta(hours=1)
 #: rounds to a whole percent; the guard's own snapshot is the CLI's, which
 #: truncates.
 LIVE_READER = guard.allowance_points.USAGE_ENDPOINT
+#: The id of the weekly meter in AI Usage's meter-latest.json: the usage
+#: endpoint's `seven_day` window, the one the collector maps to `--week-used`.
+METER_WEEK_WINDOW = "seven_day"
 #: How long a subprocess (git, gh) may take before `collect` gives up on it.
 STEP_TIMEOUT = 120
 
@@ -145,6 +148,42 @@ def live_reading(used_pct, at: datetime | None, resets: datetime | None,
         return None
     elapsed = min(1.0, max(0.0, 1 - left / guard.WINDOW.total_seconds()))
     return {"used": used_pct / 100, "at": at, "elapsed": elapsed}
+
+
+def read_meter_latest(path: Path | None) -> tuple[tuple | None, str | None]:
+    """AI Usage's `meter-latest.json` as the (used, at, resets) triple the
+    collector passes as `--week-used/--week-at/--week-resets`: the
+    `seven_day` window's `used_pct` and `resets_at`, and the file's
+    `fetched_at` (the collector's own mapping, AiUsage.psm1 Get-LoopSource).
+    Returns (None, reason) with a fixed reason for a missing file, bad JSON,
+    an unknown schema or no usable weekly window, and (None, None) for no
+    path. Whether the reading is fresh enough is `live_reading`'s call."""
+    if path is None:
+        return None, None
+    try:
+        doc = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None, "the meter-latest file could not be read"
+    if not isinstance(doc, dict) or doc.get("schema") != 1:
+        return None, "the meter-latest file is not a schema 1 document"
+    week = next((w for w in doc.get("windows") or []
+                 if isinstance(w, dict) and w.get("id") == METER_WEEK_WINDOW), None)
+    used = week.get("used_pct") if week else None
+    if (not week or isinstance(used, bool) or not isinstance(used, (int, float))
+            or not week.get("resets_at") or not doc.get("fetched_at")):
+        return None, "the meter-latest file has no weekly window"
+    return (float(used), str(doc["fetched_at"]), str(week["resets_at"])), None
+
+
+def apply_meter_latest(args) -> str | None:
+    """Fold `--meter-latest` into `args.week_*`. The file wins over the
+    `--week-*` arguments when it holds a weekly reading (the collector's
+    config rule); a file that does not leaves them as given, so it behaves
+    as an absent file. Returns the reason it was not used, else None."""
+    reading, why = read_meter_latest(getattr(args, "meter_latest", None))
+    if reading:
+        args.week_used, args.week_at, args.week_resets = reading
+    return why
 
 
 def verdict(state: dict) -> tuple[str, str]:
@@ -588,6 +627,9 @@ def main(argv: list[str] | None = None, now: datetime | None = None, **stand_ins
                    help="status: forecast_catch_up.py output to show")
     p.add_argument("--meter-history", type=Path, default=None,
                    help="collect: the meter history CSV forecast_catch_up.py measures non-eval use from")
+    p.add_argument("--meter-latest", type=Path, default=None,
+                   help="AI Usage's meter-latest.json; its seven_day window stands in for "
+                        "--week-used/--week-at/--week-resets and wins over them when valid")
     p.add_argument("--week-used", type=float, default=None,
                    help="the collector's weekly reading, in percent")
     p.add_argument("--week-at", default=None, help="when it was read (ISO)")
@@ -601,6 +643,9 @@ def main(argv: list[str] | None = None, now: datetime | None = None, **stand_ins
     p.add_argument("--now", default=None, help=argparse.SUPPRESS)
     args = p.parse_args(argv)
     now = now or parse_iso(args.now) or datetime.now(timezone.utc)
+    why = apply_meter_latest(args)
+    if why:
+        print(f"loop status: {why}", file=sys.stderr)
     try:
         if args.command == "collect":
             if not args.work:
