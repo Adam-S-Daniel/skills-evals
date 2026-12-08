@@ -129,7 +129,13 @@ read; only in replies to the user.
 - **Workflow triggers and salient paths.** `test` (ci.yml) is the one
   required check. Every workflow's triggers and salient-path handling are
   tabled in [`docs/workflows.md`](docs/workflows.md); keep that table in step
-  when a trigger or filter moves.
+  when a trigger or filter moves. Edit a workflow with
+  `/adam-coding-anywhere:workflow-path-audit`.
+
+- **Visualization work loads the `dataviz` skill first.** A chart, axis,
+  legend, gridline, color or any other visualization (the explorer in
+  `explorer/src`, `dashboard/`, any page) loads `dataviz` before the first
+  line of chart code.
 
 - **The self-improvement loop runs with no human in it** (Adam's rule).
   Agents decide and act on their own across the loop's repos, and put as few
