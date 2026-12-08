@@ -252,7 +252,7 @@ for a `paused-ceiling` work item that asks for a harder fixture: a paused
 fixture has no planner cell to carry a `fixture-ceiling` one.
 HEADROOM cells are the `no-benefit` and `no-clear-effect` ones. First match:
 
-  * no fixture on main -> `insufficient`;
+  * no scheduled fixture on main (none, or all unscheduled or drafts) -> `insufficient`;
   * any `benefit` -> `keep`;
   * any `insufficient` or missing cell -> `insufficient`;
   * every cell broken -> `cannot-discriminate`;
@@ -2767,6 +2767,14 @@ def _shows_ceiling(cell: dict, policy: dict) -> bool:
         and without >= policy["high_stop_min_without"]
 
 
+#: `_verdict`'s reason with no expected fixture: compute_gates.expected_content
+#: leaves out a fixture listed in evals/unscheduled.yml or marked a draft, so a
+#: skill whose fixtures are all unscheduled has fixtures on main and none here
+#: (2026-12-08: it read "no fixture on main").
+NO_SCHEDULED_FIXTURE = ("no scheduled fixture on main (none, or each one is listed in "
+                        "evals/unscheduled.yml or is a draft)")
+
+
 def _verdict(cells: list, any_fixture: bool, policy: dict) -> dict:
     """{verdict, reason} and, for `retire`, {removal, removal_reason}, over
     classified cells (module docstring, THE VERDICT)."""
@@ -2774,7 +2782,7 @@ def _verdict(cells: list, any_fixture: bool, policy: dict) -> dict:
     classes = {c["class"] for c in counted}
     headroom = [c for c in counted if c["class"] in ("no-benefit", "no-clear-effect")]
     if not any_fixture:
-        return {"verdict": "insufficient", "reason": "no fixture on main"}
+        return {"verdict": "insufficient", "reason": NO_SCHEDULED_FIXTURE}
     if any(c.get("scope_paused") == "removed" for c in cells):
         # The eval scope pass paused the fixture because the skill is gone
         # from its registry: there is nothing left to keep or remove, and no

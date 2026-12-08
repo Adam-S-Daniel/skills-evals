@@ -834,7 +834,7 @@ class VerdictTests(unittest.TestCase):
     def test_a_skill_with_no_fixture_on_main_is_insufficient(self):
         result = self.verdict(self.flat("model-a"), ["model-a"], {})
         self.assertEqual((result["verdict"], result["cells"]), ("insufficient", []))
-        self.assertIn("no fixture", result["reason"])
+        self.assertIn("no scheduled fixture", result["reason"])
 
     def test_the_without_arm_pools_across_skill_content(self):
         runs = (series("with", FLAT, FLAT_JUDGE, tested="new")
