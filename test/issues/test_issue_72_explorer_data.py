@@ -587,6 +587,24 @@ class RemovedSectionsTests(unittest.TestCase):
         self.assertEqual(self._skill_urls("- Change: gone (PR #7).\n")["gamma-skill"],
                          "https://github.com/Adam-S-Daniel/adam-agentskills/pull/7")
 
+    def test_another_repositorys_bare_pr_number_is_not_this_repositorys(self):
+        # 2026-12-08: "old-registry PR #172" in bell-schedule's entry opened
+        # adam-agentskills PR #172, an unrelated pull request.
+        urls = self._skill_urls("- Change: removed (archived with the old registry in\n"
+                                "  old-registry PR #172.\n")
+        self.assertIn("head%3Aretire-skill%2Fgamma-skill", urls["gamma-skill"])
+        urls = self._skill_urls("- Change: see cms-platform PR #9, then PR #11.\n")
+        self.assertEqual(urls["gamma-skill"],
+                         "https://github.com/Adam-S-Daniel/adam-agentskills/pull/11")
+        urls = self._skill_urls("- Change: removed in adam-agentskills PR #12.\n")
+        self.assertEqual(urls["gamma-skill"],
+                         "https://github.com/Adam-S-Daniel/adam-agentskills/pull/12")
+        self.assertEqual(self._skill_urls("- PR #14.\n")["gamma-skill"],
+                         "https://github.com/Adam-S-Daniel/adam-agentskills/pull/14")
+        urls = self._skill_urls("- Change: the removal PR #13.\n")
+        self.assertEqual(urls["gamma-skill"],
+                         "https://github.com/Adam-S-Daniel/adam-agentskills/pull/13")
+
     def test_the_first_pull_request_in_body_order_wins(self):
         urls = self._skill_urls(
             "- Change: see PR #5, then https://github.com/Adam-S-Daniel/adam-agentskills/pull/6\n")

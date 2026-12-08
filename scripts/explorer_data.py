@@ -411,14 +411,22 @@ def _removal_pr_url(text: str, heading_end: int, repo: str) -> str | None:
     """The first pull request of `repo` that the entry body (the text after
     its heading up to the next `## ` line) names, as a full URL, or None: a
     pull request URL (so also a `[#N](URL)` link) or a bare `PR #N`; issue
-    links never count."""
+    links never count. A bare `PR #N` right after another repository's name
+    (`old-registry PR #172`, `cms-platform PR #9`: a word with a hyphen, a
+    dot, a slash or an underscore) is that repository's, not `repo`'s
+    (2026-12-08: bell-schedule's undo link opened an unrelated PR #172)."""
     nxt = _NEXT_ENTRY_RE.search(text, heading_end)
     body = text[heading_end:nxt.start() if nxt else len(text)]
     base = f"https://github.com/Adam-S-Daniel/{repo}"
-    found = re.search(rf"{re.escape(base)}/pull/(\d+)(?!\d)|\bPR #(\d+)(?!\d)(?!\]\()", body)
-    if found is None:
-        return None
-    return f"{base}/pull/{found.group(1) or found.group(2)}"
+    pattern = rf"{re.escape(base)}/pull/(\d+)(?!\d)|(?:\b([A-Za-z0-9][\w./-]*) )?\bPR #(\d+)(?!\d)(?!\]\()"
+    for found in re.finditer(pattern, body):
+        if found.group(1):
+            return f"{base}/pull/{found.group(1)}"
+        owner = found.group(2)
+        if owner and owner != repo and re.search(r"[-./_]", owner):
+            continue  # another repository's pull request
+        return f"{base}/pull/{found.group(3)}"
+    return None
 
 
 def removed_sections(guidance_dir: Path | None) -> list:
