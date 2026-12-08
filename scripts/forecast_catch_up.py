@@ -408,8 +408,8 @@ def subject_estimate(cells: list) -> dict:
 
 def pair_usd(gates: dict) -> dict:
     """{model: mean $ per pair} over every counted cell in the verdict
-    document: each cell's `cost_usd` (both arms, judge included) over its
-    `pairs`."""
+    document: each cell's `cost_usd` (both arms' agent cost; the judge's is
+    not in it) over its `pairs`."""
     spent, pairs = {}, {}
     for kind in ("skills", "guidance"):
         for subject in (gates.get(kind) or {}).values():
