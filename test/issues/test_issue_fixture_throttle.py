@@ -54,6 +54,25 @@ class KeptSubjectTests(unittest.TestCase):
             ctx({"a": "keep"}, allowance=0.0), work)
         self.assertEqual((kept, withheld), (work, []))
 
+    def test_a_keep_subjects_new_fixture_is_not_fired_even_in_a_recheck_window(self):
+        # The premise behind `improve_items` listing no harder-fixture request
+        # for a kept subject: its new fixture's cell has no newest run, so it
+        # is never due and no band fires it, even while a sibling cell's
+        # re-check window is open. If this changes, revisit that rule.
+        from datetime import datetime, timezone
+        now = datetime(2026, 12, 8, tzinfo=timezone.utc)
+        base = {"skill": "k", "model": "heavy", "verdict": "keep", "with_runs": 0,
+                "without_runs": 0, "newest": None, "usd_per_fire": None, "empty_fires": 0}
+        cells = [{**base, "fixture": "evals/k/new", "class": "missing"},
+                 {**base, "fixture": "evals/k/old", "class": "benefit", "with_runs": 9,
+                  "without_runs": 9, "newest": "20260101T000000Z",
+                  "recheck": {"due": "20261101T000000Z"}}]
+        plan = plan_week.build_plan(
+            {"policy": {}, "reservation": 0.035, "overrun": 0.005, "improve_charge": 0.10,
+             "room": 1.0, "points_per_usd": None, "model_weights": {"heavy": 1.0},
+             "removal_prs": [], "cells": cells, "skills": {}, "lessons": []}, now)
+        self.assertEqual([f["fixture"] for f in plan["fires"]], ["evals/k/old"])
+
     def test_other_work_items_pass_through(self):
         work = [{"kind": "needs-trigger-set", "skill": "a"}]
         self.assertEqual(plan_week.throttle_fixture_work(ctx(allowance=0.0), work), (work, []))
