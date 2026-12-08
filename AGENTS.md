@@ -76,6 +76,13 @@ file you read; only in replies to the user.
   else red on a provisioned host (still `bwrap`, where it is missing) compare by
   failing test IDs with a run on `main`, never by the count.
 
+- **A local batch of eval runs on the owner's machine starts with the
+  `budgeting-experiment-and-eval-runs` skill**
+  (`/adam-coding-local:budgeting-experiment-and-eval-runs`): a loop over
+  `scripts/local_eval.py` or `harness/run_eval.py`, or skill-creator's
+  description loop. It checks the weekly meter before the first run.
+  `evals/budget.yml` still governs every run; the skill never loosens it.
+
 - **A routine eval run that ends in about two minutes with no results branch**
   usually never ran a trial. Read the eval runner routine session's final
   message first, for a sandbox-unavailable error or a config-guard refusal,
