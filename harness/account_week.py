@@ -212,6 +212,19 @@ def _minute(moment: datetime | None):
     return (moment + timedelta(seconds=30)).replace(second=0, microsecond=0)
 
 
+def reset_listed(before_at: datetime, after_at: datetime,
+                 calendar: Calendar | None = None) -> bool:
+    """Whether the calendar has a reset (the scheduled weekly one or a
+    pressed one in `manual_resets`) between two readings, `PRESSED_SLACK` of
+    slack on each side. The one test of "listed": `pressed_resets` marks each
+    fall with it, and the allowance guard asks it of every fall it reads
+    through (scripts/allowance_guard.py `reset_carry`)."""
+    cal = calendar or CALENDAR
+    lo, hi = before_at - PRESSED_SLACK, after_at + PRESSED_SLACK
+    weekly = cal.anchor + WEEK * ((hi - cal.anchor) // WEEK)
+    return any(lo <= r <= hi for r in (weekly, *cal.manual_resets))
+
+
 def pressed_resets(readings, calendar: Calendar | None = None) -> list:
     """Every pressed reset the readings show, oldest first, each marked
     `listed` when the calendar has a reset between its two readings.
@@ -234,10 +247,7 @@ def pressed_resets(readings, calendar: Calendar | None = None) -> list:
             continue
         if not nxt.percent < before.percent:
             continue
-        lo, hi = before.at - PRESSED_SLACK, after.at + PRESSED_SLACK
-        weekly = cal.anchor + WEEK * ((hi - cal.anchor) // WEEK)
-        listed = any(lo <= r <= hi for r in (weekly, *cal.manual_resets))
-        out.append(PressedReset(before, after, listed))
+        out.append(PressedReset(before, after, reset_listed(before.at, after.at, cal)))
     return out
 
 
