@@ -968,7 +968,12 @@ def reset_carry(runs: list[Path], high: bool = True) -> float:
     and asks for a fall to about zero: the guard must act on the first reading
     after the press, and a wrong guess only holds the loop longer. After a
     fall the meter counts from zero, so the use before it is the earlier
-    reading, and a second fall adds the readings before both."""
+    reading, and a second fall adds the readings before both. A week that
+    ends between two readings (the earlier one's `resetsAt` had come, or the
+    calendar lists a reset between them: a Monday, or a pressed one) ends the
+    carry too, whether or not that pair fell: the readers that look back a
+    rolling seven days (`hold`, fixture_queue's `pace_held`) would otherwise
+    carry last week's use into the new one."""
     rows = []
     for at, snapshot in _snapshots(runs):
         info = snapshot.get("info")
@@ -984,9 +989,13 @@ def reset_carry(runs: list[Path], high: bool = True) -> float:
         before_low, before_top = allowance_points.reading_range(
             before * 100, allowance_points.CLI)
         _, after_top = allowance_points.reading_range(after * 100, allowance_points.CLI)
+        if resets <= after_at.timestamp() or account_week.reset_listed(before_at, after_at):
+            # A week ended between the two readings, by the meter's own reset
+            # time or the calendar's: use from before it is not this week's.
+            carry = 0.0
+            continue
         # Below by more than the range: its top sits under the earlier bottom.
-        if before_low - after_top <= FALL_EPSILON or resets <= after_at.timestamp() \
-                or account_week.reset_listed(before_at, after_at):
+        if before_low - after_top <= FALL_EPSILON:
             continue
         carry += (before_top if high else before_low) / 100
     return carry
@@ -1211,7 +1220,9 @@ def account(tree: Path, limits: dict, now: datetime,
     that free old fires; the unresulted recent fires are held in full and the
     rest are charged `per_run_overrun`. `pace_room` is `pace` of the same runs'
     newest meter snapshot; `account_used` and `week_elapsed` are None when
-    there is no usable one. `improve` is the same pair for the improve
+    there is no usable one; `account_used` is the reading plus `account_carried`,
+    the use before a reset the calendar lacks (`reset_carry`; 0.0 without one).
+    `improve` is the same pair for the improve
     fires among them: each is charged `improve_charge` for the whole window
     and is never matched against ingested runs, except that `improve_started`,
     their start times, lets those that started `IMPROVE_MAX_RUN` or more
@@ -1301,6 +1312,9 @@ def account(tree: Path, limits: dict, now: datetime,
     recent = max(0, min(fires_24h - recent_runs, unresulted))
     charge = improve_charge(tree, limits)
     room, used, elapsed = pace(runs, limits, now)
+    # What `used` holds beyond the reading itself (`reset_carry`), so a text
+    # can say so instead of showing the sum as a reading.
+    carried = reset_carry(runs) if used is not None else 0.0
     # Match each improve fire to its measured cost record (#577).
     matched = []
     if improve_fires:
@@ -1385,7 +1399,7 @@ def account(tree: Path, limits: dict, now: datetime,
             "cap_configured": limits["weekly_cap"], "loop_reserve": reserved,
             "eval_routine_per_fire": per_fire, "eval_routine_source": routine_source,
             "pace_room": room,
-            "account_used": used, "week_elapsed": elapsed,
+            "account_used": used, "account_carried": carried, "week_elapsed": elapsed,
             "improve_fires": improve_7d + len(matched), "improve_charge": charge,
             "improve_matched": len(matched),
             "improve_matched_cost": sum(cost for _, cost in matched),
@@ -1545,7 +1559,10 @@ def describe(state: dict) -> str:
                     if state.get("pace_probe") else ""))
     used = state.get("account_used")
     if state.get("pace_room", 0.0) > 0 or used is not None:
-        return (f"{line}; account at {points(used or 0.0)}% with "
+        carried = state.get("account_carried") or 0.0
+        reading = (f" (the {points((used or 0.0) - carried)}% reading plus the {points(carried)}% "
+                   f"before a reset the calendar lacks, added back)" if carried else "")
+        return (f"{line}; account at {points(used or 0.0)}%{reading} with "
                 f"{points(state.get('week_elapsed') or 0.0)}% of its week gone, "
                 f"so pace allows {points(state.get('pace_room', 0.0))} points before pending fires"
                 + (f"; the account reading bounds committed use at "

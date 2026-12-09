@@ -31,7 +31,9 @@ are the account's, not the runs').
 
 from __future__ import annotations
 
+import contextlib
 import dataclasses
+import io
 import json
 import random
 import shutil
@@ -47,6 +49,8 @@ sys.path.insert(0, str(ROOT / "harness"))
 sys.path.insert(0, str(ROOT / "scripts"))
 import account_week  # noqa: E402
 import allowance_guard as guard  # noqa: E402
+import fixture_queue  # noqa: E402
+import loop_status  # noqa: E402
 
 UTC = timezone.utc
 #: evals/budget.yml's numbers at the time of the replay's tests.
@@ -425,6 +429,88 @@ class ResetCarry(Replay):
         for key in ("spent", "runs", "reservation", "improve_charge", "cap"):
             self.assertEqual(ours[key], theirs[key], key)
         self.assertGreater(ours["bound"], theirs["bound"])
+
+
+class AcrossTheMonday(Replay):
+    """The carry ends with the week. `hold` and fixture_queue's `pace_held`
+    read the last seven days, not the calendar's window, so they see readings
+    from before a Monday reset: an unlisted press on Saturday must not hold
+    the loop through the next week."""
+
+    MONDAY = datetime(2026, 11, 30, 17, 0, tzinfo=UTC)
+    BUDGET = ROOT / "evals" / "budget.yml"
+
+    def tree_with_press(self) -> Path:
+        tree = self.tree()
+        # Saturday 85%, then 1% with the same Monday ahead (the press), then
+        # 5% on Tuesday of the next week, whose reset is a week later.
+        write_run(tree, "20261128T100000Z", [snapshot(datetime(2026, 11, 28, 10, 30, tzinfo=UTC), 0.85, self.MONDAY)])
+        write_run(tree, "20261128T140000Z", [snapshot(datetime(2026, 11, 28, 14, 30, tzinfo=UTC), 0.01, self.MONDAY)])
+        write_run(tree, "20261201T100000Z", [snapshot(datetime(2026, 12, 1, 10, 30, tzinfo=UTC), 0.05, self.MONDAY + guard.WINDOW)])
+        return tree
+
+    def hold(self, tree: Path, now: datetime) -> str:
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = guard.main(["hold", "--results-tree", str(tree), "--budget", str(self.BUDGET)], now=now)
+        self.assertEqual(code, 0)
+        return out.getvalue().strip()
+
+    def test_the_hold_lifts_at_the_calendar_reset(self):
+        tree = self.tree_with_press()
+        saturday, tuesday = datetime(2026, 11, 28, 15, 0, tzinfo=UTC), datetime(2026, 12, 1, 11, 0, tzinfo=UTC)
+        # Before the Monday the press is read through: 1% plus the 85%.
+        self.assertEqual(self.hold(tree, saturday), "pace_hold=true")
+        self.assertTrue(fixture_queue.pace_held(tree, self.BUDGET, saturday))
+        # After it the week is new: 5% of a week 11% gone is under the pace line.
+        self.assertEqual(self.hold(tree, tuesday), "pace_hold=false")
+        self.assertFalse(fixture_queue.pace_held(tree, self.BUDGET, tuesday))
+        self.assertEqual(guard.reset_carry(guard.ingested_runs(tree, tuesday)), 0.0)
+        self.assertEqual(guard.reset_carry(guard.ingested_runs(tree, tuesday), high=False), 0.0)
+
+    def test_the_guard_and_the_rolling_readers_agree_after_the_monday(self):
+        tree = self.tree_with_press()
+        now = datetime(2026, 12, 1, 11, 0, tzinfo=UTC)
+        runs = guard.ingested_runs(tree, now, guard.window_start(now))
+        state = guard.account(tree, LIMITS, now, (len(runs), 0), loop_reserve=False)
+        self.assertFalse(state["pace_hold"])
+        self.assertEqual(guard.pace(guard.ingested_runs(tree, now), LIMITS, now),
+                         guard.pace(runs, LIMITS, now))
+
+    def test_the_texts_say_the_figure_is_a_reading_plus_what_was_added_back(self):
+        # `account_used` stays the figure the guard decides on; the state and
+        # its texts name the part that is not a reading.
+        tree = self.tree_with_press()
+        shutil.rmtree(tree / "routine-results" / "20261201T100000Z-a1b2c3")  # not yet taken
+        now = datetime(2026, 11, 28, 15, 0, tzinfo=UTC)
+        runs = guard.ingested_runs(tree, now, guard.window_start(now))
+        state = guard.account(tree, LIMITS, now, (len(runs), 0), loop_reserve=False)
+        self.assertAlmostEqual(state["account_carried"], 0.86, places=12)
+        self.assertAlmostEqual(state["account_used"], 0.87, places=12)
+        line = guard.describe(state)
+        self.assertIn("account at 87.0% (the 1.0% reading plus the 86.0% before a reset the calendar lacks, added back)", line)
+        why = loop_status.verdict(state)[1]
+        self.assertIn("without a reset on the calendar", why)
+        self.assertIn("calendar's next weekly reset", why)
+        # Without a fall the texts are the ones they were.
+        clean = {**state, "account_carried": 0.0, "account_used": 0.01}
+        self.assertNotIn("added back", guard.describe(clean))
+        self.assertNotIn("calendar", loop_status.verdict(clean)[1])
+
+    def test_a_pressed_reset_in_the_calendar_ends_the_carry_too(self):
+        # A fall, then a listed press: the carry before the press is last
+        # week's, though the later readings share its `resetsAt`.
+        tree = self.tree()
+        resets = datetime(2026, 12, 7, 17, 0, tzinfo=UTC)
+        write_run(tree, "20261201T100000Z", [snapshot(datetime(2026, 12, 1, 10, 0, tzinfo=UTC), 0.60, resets)])
+        write_run(tree, "20261201T120000Z", [snapshot(datetime(2026, 12, 1, 12, 0, tzinfo=UTC), 0.02, resets)])
+        write_run(tree, "20261202T100000Z", [snapshot(datetime(2026, 12, 2, 10, 0, tzinfo=UTC), 0.10, resets)])
+        runs = guard.ingested_runs(tree, datetime(2026, 12, 3, tzinfo=UTC), datetime(2026, 11, 30, tzinfo=UTC))
+        self.assertAlmostEqual(guard.reset_carry(runs), 0.61, places=12)
+        press = datetime(2026, 12, 2, 0, 0, tzinfo=UTC)
+        listed = dataclasses.replace(account_week.CALENDAR, manual_resets=(press,))
+        with mock.patch.object(account_week, "CALENDAR", listed):
+            self.assertEqual(guard.reset_carry(runs), 0.0)
 
 
 class NeverMoreRoom(Replay):
