@@ -24,15 +24,13 @@ def _number(value):
 def meter_range(week):
     """(low, high) points the weekly meter truly moved over a run, from the
     seven_day window's `from` and `to` fractions as the CLI read them (whole
-    percents, truncated: allowance_points.delta_range), the low end held at
+    percents, truncated: allowance_points.week_range), the low end held at
     zero. (None, None) when the delta is missing or the window reset."""
     if not (isinstance(week, dict) and _number(week.get("delta"))
             and _number(week.get("from")) and _number(week.get("to"))
             and week.get("window_reset") is not True):
         return None, None
-    low, high = allowance_points.delta_range(
-        week["from"] * 100, week["to"] * 100, allowance_points.CLI)
-    return max(0.0, low), max(0.0, high)
+    return allowance_points.week_range(week["from"], week["to"])
 
 
 def estimated_points(usage):

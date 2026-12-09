@@ -250,11 +250,21 @@ def reading_range(percent, reader: str) -> tuple[float, float]:
 def delta_range(before, after, reader: str) -> tuple[float, float]:
     """(low, high) in points of how far the meter truly moved between two
     whole-percent readings from `reader`: the later reading's range less the
-    earlier one's. A CLI delta of 0 is anything below a point either way, so a
-    one-run delta under a point says nothing of the run's own use."""
-    b_low, b_high = reading_range(before, reader)
-    a_low, a_high = reading_range(after, reader)
-    return a_low - b_high, a_high - b_low
+    earlier one's (the package's `delta_bounds`). A CLI delta of 0 is anything
+    below a point either way, so a one-run delta under a point says nothing of
+    the run's own use."""
+    low, high = _package().delta_bounds(before, after, reader)
+    return float(low), float(high)
+
+
+def week_range(before, after, reader: str = CLI) -> tuple[float, float]:
+    """(low, high) points the weekly meter truly moved over a run, from the
+    seven_day window's `from` and `to` fractions (0.63 is a reading of 63) as
+    `reader` saw them, with the low end held at zero (a week that did not reset
+    never moves down). The one place the run readers turn those fractions into
+    points."""
+    low, high = delta_range(float(before) * 100, float(after) * 100, reader)
+    return max(0.0, low), max(0.0, high)
 
 
 def estimate_session(models, usd=None, legacy_usd_per_point=None,
