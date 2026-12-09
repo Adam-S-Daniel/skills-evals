@@ -423,9 +423,9 @@ export function taskCostLine(rows) {
    row whose `what` says why ("No uses in the last 7 days", "Log not found"). */
 function standingYesPanel(dash) {
   const rows = some(dash, 'standing_yes');
-  return rows && panel(P.syH, table([
+  return rows && panel(P.syH, [h('p', { class: 'note' }, P.syN), table([
     { label: P.syD, sort: (r) => r.day, cell: (r) => r.date }, col(P.colThread, 'thread', clean), col(P.colWhat, 'what', clean),
-    { label: P.syL, cell: (r) => r.links.map((l) => plink(l.url, clean(l.label))) }], rows));
+    { label: P.syL, cell: (r) => r.links.map((l) => plink(l.url, clean(l.label))) }], rows)]);
 }
 
 export function makeExt(dash, opts) {
@@ -544,9 +544,9 @@ export function makeExt(dash, opts) {
         { label: P.colNote, cell: (r) => clean(etSchedule(r.note || '', now())) }], rows, { cap: 10 })] : null),
       panel(P.checkinsHeading, ok('checkins') ? table([
         col(P.colWhen, 'when', at),
-        { label: P.colWhat, cell: (r) => clean(r.what) }], some(dash, 'checkins')) : null),
-      standingYesPanel(dash)];
+        { label: P.colWhat, cell: (r) => clean(r.what) }], some(dash, 'checkins')) : null)];
     },
+    changesBottom() { return standingYesPanel(dash); },
     runs() {
       const PROBLEM = ['Failed', 'Cancelled', 'Needs approval'];
       const took = (v, r) => (v === null || v === undefined ? (r.state === 'Queued' ? 'queued' : 'running')

@@ -126,5 +126,6 @@ export function changesView(doc, ctx) {
   return h('div', null,
     timesLine(doc, filter ? ['activity'] : ['activity', 'runs', 'queue', 'lessons']),
     panel(STRINGS.changesHeading, changesList(doc, filter, extra)),
+    ext && ext.changesBottom ? ext.changesBottom(ctx) : null,
     filter ? null : [trendingView(doc, 'all'), panel(STRINGS.funnelHeading, funnelView(doc)), panel(STRINGS.fqHeading, fixtureRequestsView(doc, parseTime(doc.generated_at))), lessonsView(doc, 'all')]);
 }

@@ -67,7 +67,7 @@ export const P = {
   colRunsWeek: 'Runs a week', colPtsRun: 'Points a run', colPtsWeek: 'Points a week',
   taskCost: (all, inLoop, out, ev, none) => 'Scheduled tasks: ' + all + ' a week (' + inLoop + ' in the loop, ' + out + ' outside)' + (ev ? '; eval runner ' + ev + ', in eval runs' : '') + (none ? '; ' + none + ' unmeasured' : '') + '.',
   routinesTable: 'Routines', checkinsHeading: 'Scheduled check-ins',
-  syH: 'Standing yes: last 7 days', syD: 'Date (ET)', syL: 'Link',
+  syH: 'Steps Claude took on its own judgment (last 7 days)', syN: 'Part of the loop: actions threads took under your standing yes, without asking first. One line each in standing-yes/log.md.', syD: 'Date (ET)', syL: 'Link',
   runsHeading: 'Workflow and routine runs', runsNote: (every) => 'The loop\'s GitHub Actions runs in the attached repos and its scheduled-task runs, last 7 days, newest first. Only problems show until you clear the box. Each refresh (every ' + every + ' hours) adds the newest runs.', colTook: 'Took',
   prsHeading: 'Pull requests', openPrs: 'Open', mergedPrs: 'Recently merged', colOpened: 'Opened', colMerged: 'Merged', colTitle: 'Title',
   issuesHeading: 'Open issues', colUpdated: 'Updated',
