@@ -1073,7 +1073,8 @@ class HarnessRunTests(t371.PairCase):
                "--results-dir", str(self.results), "--timeout", "60", "--timestamp", t371.TS,
                "--run-id", RUN, "--run-billing", "subscription", *flags]
         return subprocess.run(cmd, capture_output=True, text=True,
-                              env=t371._child_env(self.tmp, **extra), cwd=str(t371.REPO_ROOT), timeout=600)
+                              env=t371._child_env(self.tmp, **extra), cwd=str(t371.REPO_ROOT), timeout=600,
+                              check=False)
 
     def test_every_summary_of_a_run_has_a_block_equal_to_a_fresh_build(self):
         for flags in ((), ("--trials", "2")):
@@ -1222,7 +1223,7 @@ class IngestTests(t_ingest.GitCase):
             [sys.executable, "ingest_routine_results.py", "validate",
              "--repo", str(self.repo), "--base", "main", "--source", t_ingest.BRANCH,
              "--branch", t_ingest.BRANCH, "--out", str(out)],
-            capture_output=True, text=True, env=env, cwd=str(alone / "scripts"), timeout=120)
+            capture_output=True, text=True, env=env, cwd=str(alone / "scripts"), timeout=120, check=False)
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         self.assertIn("feed_blocks_stripped=0", proc.stdout)
         self.assertIn("usage_feed", self.staged(out))
