@@ -1869,11 +1869,12 @@ before any re-check pair existed.
   the full alpha. Accepted for the Nov 15 rule; doubling it would cross at
   half alpha and undo #1248. The re-check bounds how stale the claim gets.
 - **Known limit.** A single-rest keep made only under the cap extension,
-  past the policy's cap, is not carried: an older rest's window keeps the
-  policy's cap.
-  One consequence: a keep that the pooled routes made later is now dated
-  from its earlier single-rest crossing (`decided_at`), while `keep_since`
-  stays the newest confirmation.
+  past the policy's cap, beside a first rest that is now an older one, is
+  not carried: an older rest's window keeps the policy's cap.
+- **A visible change to existing cells.** A keep that the pooled routes
+  made later is now dated from its earlier single-rest crossing
+  (`decided_at`, so RUN UTILITY's decisive pairs and decision day move
+  earlier), while `keep_since` stays the newest confirmation.
 - **The re-check rule beats the re-pin rule (#1249).** The Nov 13 re-pin
   rule re-pinned a drifted fixture once its newest run passed the re-check
   age, which is exactly when a keep falls due, so the re-pin erased
@@ -1891,4 +1892,7 @@ before any re-check pair existed.
   all at an earlier fixture digest reads "pooling key incomplete: ... (the
   fixture's digest changed, by a re-pin or an edit to the fixture ...)".
 - Rules themselves: [`docs/rules.md`](../rules.md), "Guidance only" and
-  "The re-check window". No threshold changes.
+  "The re-check window"; its "Guidance only" sentence already says a keep
+  made beside an earlier rest stands. The held pin is a re-pin rule, not a
+  keep rule, so it lives in `docs/how-it-works.md` item 4 and here. No
+  threshold changes.

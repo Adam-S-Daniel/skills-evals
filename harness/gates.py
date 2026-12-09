@@ -354,7 +354,8 @@ guidance cell's removal; a run skipped as anomalous does, as for a skill.
     confirmations. Those pairs all predate the second rest, so no later pair
     moves it; the current-rest removal still overrides it. Known limits: a
     single-rest keep made only under THE CAP EXTENSION (past the policy's
-    cap) is not carried, since an older rest's window keeps the policy's cap;
+    cap) beside a first rest that is now an older one is not carried, since
+    an older rest's window keeps the policy's cap;
     and the cell's keep is the union of this test and the two half-alpha
     routes, so its family-wise keep error can reach twice the keep alpha
     (ADR 0014's 2026-12-09 addendum).
