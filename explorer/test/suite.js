@@ -1362,17 +1362,21 @@ await test('the routines table shows each scheduled task\'s cost in points, with
 await test('the standing-yes panel lists the rows with links, or says why there are none', () => {
   const row = (id, date, thread, what, links) => ({ id, day: '2026-12-08', date, thread, what, links });
   const rows = [row('r5', 'Dec 8, 11:58 AM', 'Finish it', 'merged two bumps', [{ url: 'https://github.com/o/r/pull/1', label: 'r#1' }, { url: 'https://example.com/x', label: 'example.com' }])];
-  const panel = (data) => makeExt(fakeDash(data ? { standing_yes: okData(data) } : {})).opsTop().map(flat).join(' ');
+  const panel = (data) => flat(makeExt(fakeDash(data ? { standing_yes: okData(data) } : {})).changesBottom());
   const t = panel(rows);
-  ok(t.includes('Standing yes: last 7 days') && t.includes('Date (ET)') && t.includes('Dec 8, 11:58 AM') && t.includes('Finish it') && t.includes('merged two bumps'), t);
+  ok(t.includes('Steps Claude took on its own judgment (last 7 days)') && t.includes('Part of the loop: actions threads took under your standing yes') && t.includes('Date (ET)') && t.includes('Dec 8, 11:58 AM') && t.includes('Finish it') && t.includes('merged two bumps'), t);
   const links = [];
-  (function walk(n) { if (n && n.tag === 'a') links.push(n.attrs.href); if (n && n.children) n.children.forEach(walk); })({ children: makeExt(fakeDash({ standing_yes: okData(rows) })).opsTop() });
+  (function walk(n) { if (n && n.tag === 'a') links.push(n.attrs.href); if (n && n.children) n.children.forEach(walk); })({ children: [makeExt(fakeDash({ standing_yes: okData(rows) })).changesBottom()] });
   eq(links.length, 1, 'only the github link is an anchor; other hosts show as text');
   eq(new URL(links[0]).host, 'github.com');
   eq(new URL(links[0]).pathname, '/o/r/pull/1');
   ok(panel([{ id: 'empty', what: 'No uses in the last 7 days', links: [] }]).includes('No uses in the last 7 days'));
   ok(panel([{ id: 'missing', what: 'Log not found', links: [] }]).includes('Log not found'));
-  ok(!panel(null).includes('Standing yes'), 'without the dataset the panel hides');
+  ok(!panel(null).includes('Steps Claude took'), 'without the dataset the panel hides');
+  const d = fakeDash({ standing_yes: okData(rows) });
+  const ext = makeExt(d);
+  ok(flat(renderRoute(doc(), { name: 'changes', id: null }, { ext })).includes('Steps Claude took on its own judgment'), 'the Changes view shows the panel');
+  ok(!flat(renderRoute(doc(), { name: 'activity', id: null }, { ext })).includes('Steps Claude took'), 'the Activity log no longer shows it');
 });
 await test('R11: no Decisions column, cleanup list or decisions panel is built, and no string for them is left', () => {
   const dash = fakeDash({ cost_benefit_summary: okData([{ key: 'k', label: 'L', value: 1, target: null, status: null, note: '' }]),

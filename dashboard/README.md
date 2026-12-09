@@ -167,7 +167,7 @@ Steps 0, 4 and 6 to 12 run after them in one Sonnet subagent, which reads those 
    `refresh.sh` also runs `refresh/copy_standing_yes.py`, which copies the standing-yes log
    (the file at `site.json` `standing_yes_log`, read only) to `inputs/standing_yes.md`. A missing
    key or an unreadable log prints a `SKIP:` line, removes the old copy and does not stop the run;
-   the page's "Standing yes: last 7 days" panel then reads "Log not found". Put that line in the
+   the page's "Steps Claude took on its own judgment (last 7 days)" panel (Changes tab) then reads "Log not found". Put that line in the
    run's log when it prints.
 
    Build details: `build.py` needs PyYAML and imports `scripts/allowance_guard.py` and
