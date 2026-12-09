@@ -724,6 +724,12 @@ def decided_count(explorer):
     return sum(1 for r in rows if r.get("verdict") not in (None, "insufficient"))
 
 
+def removed_with_runs(explorer):
+    """Removed skills with recorded eval runs (explorer `removed_skills`, #1306): their dollars are in the spend
+    totals but they are in no listed skill's verdict, and their removal was itself a decision."""
+    return sum(1 for r in explorer.get("removed_skills") or [] if r.get("discarded_runs"))
+
+
 def week_uses(change, label, usage_rows):
     """Uses in one cost week of a change's subject: a skill's invocations, or the sessions that loaded guidance."""
     if change["kind"].startswith("guidance"):
@@ -924,6 +930,7 @@ def cost_benefit(er, plan_rows, usage_rows, samples, owner_msgs, prs, explorer, 
                         "run_points": run_points, "scheduled_points": sched_points,
                         "scheduled_since": starts[min(sched_pts)].date().isoformat() if sched_pts else None,
                         "api_usd": api_usd, "thread_spend_usd": thread_usd, "verdicts": verdicts,
+                        "verdicts_including_removed": verdicts + removed_with_runs(explorer),
                         "cost_per_verdict": system / verdicts if verdicts else None}
     if not weeks:
         weeks = [{"week": PLACEHOLDER_ID, "run_count": None, "run_points_est": None, "run_meter_points": None,
@@ -970,6 +977,13 @@ def half_built(dump, now):
                      "closed_at": None}], summary
 
 
+#: How the scheduled-task columns (`scheduled_usd`, `scheduled_points`) of spend/weekly.json are made
+#: (`scheduled_week_usd`): a model, the same figure every full week since the fire ledger's first run.
+SCHEDULED_BASIS = "estimate"
+SCHEDULED_MODEL = ("each scheduled task's recorded runs a week times its median run cost, repeated for every "
+                   "week from the first recorded run; the current week for its elapsed part")
+
+
 def spend_file(raw, now, plan=None):
     """The weekly totals in spend/weekly.json's shape (explorer/schema.json,
     `spend_file`), from cost_benefit's unrounded weeks: totals only, never a
@@ -1001,7 +1015,9 @@ def spend_file(raw, now, plan=None):
             row["locked_at"] = iso(now)
         out.append(row)
     out = sorted(out + list(raw.get("kept_rows") or []), key=lambda r: r["week"])
-    doc = {"schema": 1, "generated_at": iso(now), "weeks": out}
+    doc = {"schema": 1, "generated_at": iso(now), "weeks": out,
+           # The scheduled columns are a flat modeled rate, not a measurement of that week (#1306).
+           "scheduled_basis": SCHEDULED_BASIS, "scheduled_model": SCHEDULED_MODEL}
     if raw.get("total"):
         doc["total"] = raw["total"]
     if raw.get("rates"):
