@@ -1129,6 +1129,21 @@ class DashboardBuildTests(unittest.TestCase):
         self.assertEqual(doc["plan"], "Example plan")
         self.assertNotIn("plan", build.spend_file(raw, NOW))
 
+    def test_scheduled_columns_are_labeled_an_estimate(self):
+        # #1306: scheduled_usd is a flat modeled rate (scheduled_week_usd), not a weekly measurement.
+        doc = build.spend_file({"weeks": []}, NOW)
+        self.assertEqual(doc["scheduled_basis"], "estimate")
+        self.assertIn("median run cost", doc["scheduled_model"])
+        self.assertLessEqual(len(doc["scheduled_model"]), 300)
+
+    def test_verdicts_including_removed_adds_removed_skills_with_runs(self):
+        explorer = {"skills": [{"verdict": "keep"}, {"verdict": "insufficient"}],
+                    "guidance": {"sections": [{"verdict": "remove"}]},
+                    "removed_skills": [{"discarded_runs": {"total": 3}}, {"discarded_runs": None}, {}]}
+        self.assertEqual(build.decided_count(explorer), 2)
+        self.assertEqual(build.removed_with_runs(explorer), 1)
+        self.assertEqual(build.removed_with_runs({}), 0)
+
     def test_allowance_counts_the_window_the_guard_enforces(self):
         """Spend since the Monday 17:00 UTC reset, not a rolling seven days (the guard's `window_start`)."""
         now = datetime(2026, 11, 12, 17, 0, tzinfo=timezone.utc)
