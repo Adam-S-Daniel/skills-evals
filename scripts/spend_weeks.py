@@ -14,12 +14,19 @@ function takes the week starts (`week_starts`) it works over.
 
 The scheduled and development columns of a week come from the refresh only (`spend/weekly.json`); this
 module never computes them.
+
+A week is locked once (skills-evals#1274, section 4.3, W4): the refresh stamps `locked_at` on its row of
+`spend/weekly.json` at the first refresh after the week ended `LOCK_AFTER` ago with no eval fire of it still
+waiting for ingest, or after `LOCK_BY` regardless, and from then on copies the row from the results branch
+unchanged (the ingest gate refuses a file that edits or drops it). `eval_weeks` takes a locked week's
+columns from its row, so no later table, rate, code change or late result moves them.
 """
 from __future__ import annotations
 
 import glob
 import json
 import os
+import re
 import sys
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -37,6 +44,18 @@ BUDGET_CONFIG = REPO / "evals" / "budget.yml"
 #: The run-level `usage.reasons.meter` of an API-billed summary (harness/run_eval.py `_API_BILLED`);
 #: a test holds this copy to the harness's.
 API_BILLED = "API-billed run: the subscription's account meter does not apply"
+
+
+#: A week ended this long ago is locked at the next refresh once no eval fire of it waits for ingest.
+LOCK_AFTER = timedelta(days=7)
+#: ... and this long after it ended, regardless.
+LOCK_BY = timedelta(days=14)
+#: The columns `eval_weeks` computes, so the ones a locked row supplies.
+EVAL_COLUMNS = ("eval_runs", "run_points", "run_usd", "api_usd")
+#: How much of a week's start the fire window may miss and still count as covering it: the refresh
+#: runs daily, so the window's far edge is a day or less past the first minute a week can be judged.
+FIRE_WINDOW_SLACK = timedelta(days=1)
+_STAMP_RE = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z")
 
 
 def points_table() -> str:
@@ -66,6 +85,59 @@ def week_of(t: datetime | None, starts: list[datetime]) -> int | None:
 def week_label(start: datetime) -> str:
     """A week's label in `spend/weekly.json`: its Monday's date."""
     return start.date().isoformat()
+
+
+def locked_rows(tree: Path | str) -> dict[str, dict]:
+    """{week label: row} of every locked week in `spend/weekly.json` under `tree` (the results branch's
+    file): a row of a schema 1 file that carries a `locked_at` stamp and numbers in the four eval columns.
+    A missing or unreadable file, or a row of another shape, locks nothing; the ingest gate
+    (scripts/ingest_routine_results.py) only lets a file through that keeps every locked row, so this is
+    the read side of a rule the gate holds."""
+    try:
+        doc = json.loads((Path(tree) / "spend" / "weekly.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    weeks = doc.get("weeks") if isinstance(doc, dict) and doc.get("schema") == 1 else None
+    out = {}
+    for row in weeks if isinstance(weeks, list) else []:
+        if isinstance(row, dict) and isinstance(row.get("week"), str) \
+                and isinstance(row.get("locked_at"), str) and _STAMP_RE.fullmatch(row["locked_at"]) \
+                and all(isinstance(row.get(k), (int, float)) and not isinstance(row.get(k), bool)
+                        for k in EVAL_COLUMNS):
+            out[row["week"]] = row
+    return out
+
+
+def fires_wait(fires: dict | None, as_of: datetime | None, start: datetime) -> bool:
+    """Whether an eval fire of the week starting at `start` may still be waiting for ingest, read from
+    the explorer document's `fires_without_results` block (`fires`, built at `as_of`; scripts/explorer_data.py):
+    the successful eval fires of its last `window_days` days that no results came back for, as `sweeps`
+    of start, end and count. True unless the block is there, was built after the week ended, reaches
+    back to the week's start (to `FIRE_WINDOW_SLACK`) and has no sweep inside the week. There is no
+    older record of fires: past that window the 14-day rule (`lock_due`) decides alone."""
+    if not isinstance(fires, dict) or as_of is None or as_of < start + WEEK:
+        return True
+    days = fires.get("window_days")
+    if isinstance(days, bool) or not isinstance(days, int) or as_of - timedelta(days=days) > start + FIRE_WINDOW_SLACK:
+        return True
+    sweeps = fires.get("sweeps")
+    if not isinstance(sweeps, list) or not isinstance(fires.get("without_results"), int):
+        return True
+    for sweep in sweeps:
+        try:
+            first, last = parse(sweep["start"]), parse(sweep["end"])
+        except (KeyError, TypeError, ValueError):
+            return True
+        if first is None or last is None or (first < start + WEEK and last >= start):
+            return True
+    return False
+
+
+def lock_due(start: datetime, now: datetime, fire_waits: bool) -> bool:
+    """Whether the refresh at `now` locks the week starting at `start`: it ended at least `LOCK_AFTER`
+    ago and no eval fire of it waits for ingest (`fires_wait`), or it ended at least `LOCK_BY` ago."""
+    since = now - (start + WEEK)
+    return since >= LOCK_BY or (since >= LOCK_AFTER and not fire_waits)
 
 
 def eval_run_points(er, plan_rows: list[dict], starts: list[datetime], legacy_rate: float,
@@ -162,13 +234,19 @@ def eval_weeks(tree: Path | str, now: datetime, legacy_rate: float, scale: float
     """The eval columns of every cost week from `start` to the one holding `now`, from the results tree
     `tree` (the `persistent/eval-results` checkout): ({week label: {"eval_runs", "run_points", "run_usd",
     "api_usd"}}, measured eval dollars per point). The same functions dashboard/build.py `cost_benefit`
-    runs, over the same rows (`scored_runs` without guidance results, as the dashboard reads them)."""
+    runs, over the same rows (`scored_runs` without guidance results, as the dashboard reads them).
+
+    A locked week (`locked_rows`) takes its four columns from its row of `spend/weekly.json` under `tree`
+    and none from the runs. The measured rate still pools every run: it is a display rate of the current
+    table, in no week's row."""
     starts = week_starts(start or account_week.cost_start(), now)
     rows, _bare = eval_facts.scored_runs(str(tree), "")
     counts, _meter = run_counts(rows, starts)
     points, usd, token_usd, token_points = eval_run_points(str(tree), rows, starts, legacy_rate, scale)
     api = api_billed_usd(str(tree), starts)
-    weeks = {week_label(s): {"eval_runs": counts.get(i, 0), "run_points": points.get(i, 0),
-                             "run_usd": usd.get(i, 0), "api_usd": api.get(i, 0)}
+    locked = locked_rows(tree)
+    weeks = {week_label(s): ({k: locked[week_label(s)][k] for k in EVAL_COLUMNS} if week_label(s) in locked else
+                             {"eval_runs": counts.get(i, 0), "run_points": points.get(i, 0),
+                              "run_usd": usd.get(i, 0), "api_usd": api.get(i, 0)})
              for i, s in enumerate(starts)}
     return weeks, eval_rate(token_usd, token_points, legacy_rate, scale)

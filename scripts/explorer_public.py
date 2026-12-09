@@ -810,7 +810,8 @@ def build_spend(tree: Path, enabled: bool, now: datetime | None = None,
     (skills-evals#1265 section 4.7): with `now` and a results tree that has
     `routine-results/`, each week's `eval_runs`, `run_points`, `run_usd` and
     `api_usd` are recomputed from the tree by scripts/spend_weeks.py, the
-    function the refresh runs, and a week the file lacks (the current one,
+    function the refresh runs (a locked week, one whose row carries `locked_at`,
+    keeps its row's columns; `locked_at` is not published), and a week the file lacks (the current one,
     until the next refresh) is added with its scheduled and development
     columns null. `total` and `rates.eval_usd_per_point` follow from the
     result. Scheduled and development columns, `plan_meter_points`,

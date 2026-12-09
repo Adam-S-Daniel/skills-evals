@@ -1011,6 +1011,42 @@ class DashboardBuildTests(unittest.TestCase):
         got = explorer_public.build_spend(tree, True)
         self.assertEqual([w["week"] for w in got["weeks"]], ["2026-10-26", "2026-10-19"], "the public export reads it whole")
 
+    def test_a_locked_week_on_the_results_branch_is_copied_by_the_refresh_and_its_figures_feed_the_pages(self):
+        """skills-evals#1274 W4: `--results`' spend/weekly.json holds a locked row; the refresh writes it
+        back unchanged, the dashboard's week rows and totals use its figures, and an open week that
+        is due is stamped once."""
+        locked = {"week": "2026-10-19", "table": "atlas-2026-10-29", "eval_runs": 7, "plan_meter_points": 4.0,
+                  "run_usd": 12.0, "scheduled_usd": 3.0, "api_usd": 1.5, "run_points": 123.456789,
+                  "scheduled_points": 2.5, "thread_spend_usd": 6.0, "plan": "Example plan",
+                  "locked_at": "2026-11-09T17:00:00Z"}
+        write(self.results / "spend" / "weekly.json", {"schema": 1, "generated_at": "2026-11-09T17:00:00Z", "weeks": [locked]})
+        now = datetime(2026, 12, 16, 12, 0, tzinfo=timezone.utc)
+        spend, out = self.tmp / "weekly.json", self.tmp / "ds"
+        build.main(["--results", str(self.results), "--inputs", str(DASH / "inputs.example"),
+                    "--config", str(DASH / "config.example"), "--out", str(out), "--now", now.isoformat(),
+                    "--spend", str(spend)])
+        doc = json.loads(spend.read_text())
+        rows = {w["week"]: w for w in doc["weeks"]}
+        self.assertEqual(rows["2026-10-19"], locked, "copied unchanged, its own table and stamp included")
+        # The weeks the refresh adds are stamped once, with this refresh's time, and name the pin's table.
+        stamped = {w["week"] for w in doc["weeks"] if w.get("locked_at") == "2026-12-16T12:00:00Z"}
+        self.assertEqual(stamped, {"2026-10-26", "2026-11-02", "2026-11-09", "2026-11-16", "2026-11-23"})
+        self.assertEqual({rows[k]["table"] for k in stamped}, {allowance_points.read_lock()["table"]})
+        self.assertNotIn("locked_at", rows["2026-12-14"])
+        weeks = {w["week"]: w for w in json.loads((out / "cost_benefit_weeks.json").read_text())}
+        self.assertEqual((weeks["2026-10-19"]["run_count"], weeks["2026-10-19"]["run_points_est"],
+                          weeks["2026-10-19"]["api_usd"], weeks["2026-10-19"]["dev_usd"]), (7, 123.46, 1.5, 6.0))
+        self.assertAlmostEqual(doc["total"]["run_points"], sum(w["run_points"] for w in doc["weeks"]))
+        self.assertGreaterEqual(doc["total"]["run_points"], 123.456789)
+        # The file passes the gate and the schema, and the gate keeps the locked row.
+        sys.path.insert(0, str(REPO / "scripts"))
+        import ingest_routine_results as ingest
+        import jsonschema
+        schema = json.loads((REPO / "explorer" / "schema.json").read_text())
+        jsonschema.validate(doc, schema["$defs"]["spend_file"], cls=jsonschema.validators.validator_for(schema))
+        ingest.check_spend(doc, spend.read_text(), "built spend file")
+        ingest.check_locked_kept(json.dumps({"weeks": [locked]}).encode(), spend.read_bytes(), "built spend file")
+
     def test_plan_meter_points_is_marked_reference_only_where_it_is_published(self):
         # 2026-12-08: published with no value for guidance runs and read by no page.
         schema = json.loads((REPO / "explorer" / "schema.json").read_text(encoding="utf-8"))
