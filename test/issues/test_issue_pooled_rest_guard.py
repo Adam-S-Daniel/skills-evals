@@ -582,6 +582,7 @@ class SingleRestKeepTests(unittest.TestCase):
         # re-check age does not restart.
         withs = sorted((r for r in runs if r["role"] == "with"), key=lambda r: r["timestamp"])
         self.assertEqual(guard["keep_since"], withs[11]["timestamp"])
+        self.assertIn(withs[11]["timestamp"], guard["keep_confirmations"])
         # The bug: without the single-rest keep the cell was insufficient.
         with mock.patch.object(gates, "_single_rest_keep", return_value=None):
             self.assertEqual(cell_of(runs, STANDS)["class"], "insufficient")

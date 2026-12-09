@@ -1857,13 +1857,20 @@ before any re-check pair existed.
 - **Kept: the removal guard.** A removal decided on the current rest's
   evidence overrides a single-rest keep as it overrides any standing keep;
   the route then reports p = 1. With the setting off, nothing changes.
-- **The level.** The single-rest keep is the test that ran, and was
-  published, while the cell had one rest: its claim is the one the cell
-  already made at that time, at the cell's share of the keep confidence.
-  What the change removes is the withdrawal, not a new chance to keep. Over
-  a cell's life the keep event is the union of that test and the two
-  half-alpha routes after the second rest, as it already was when the Nov
-  22 verdict was published; the re-check bounds how stale the claim gets.
+- **The level, stated plainly.** The cell's keep is now the union of the
+  single-rest test (at the full keep alpha) and the two half-alpha routes
+  after the second rest, so its family-wise keep error can reach twice the
+  keep alpha. Where the cell was scored while it had one rest, that union
+  already held in practice (the Nov 22 keep was published, then withdrawn);
+  the change removes the withdrawal. Where it never was (runs ingested
+  after the second rest appeared, or a backfilled history), the single-rest
+  route is a test added after the fact. The `objective-single-rest` route
+  reports its p undoubled, so the explorer's keep confidence reads it at
+  the full alpha. Accepted for the Nov 15 rule; doubling it would cross at
+  half alpha and undo #1248. The re-check bounds how stale the claim gets.
+- **Known limit.** A single-rest keep made only under the cap extension,
+  past the policy's cap, is not carried: an older rest's window keeps the
+  policy's cap.
   One consequence: a keep that the pooled routes made later is now dated
   from its earlier single-rest crossing (`decided_at`), while `keep_since`
   stays the newest confirmation.
@@ -1877,7 +1884,9 @@ before any re-check pair existed.
   paused), whatever its runs' age, and `scripts/repin_drifted_fixtures.py`
   computes the gates to know it. A kept fixture's pin therefore holds until
   its keep is withdrawn; its drift is counted as held, not alerted. A
-  person can still re-pin it by hand.
+  person can still re-pin it by hand. The re-pinner refuses to run when a
+  `--registry` checkout is missing, since no keep could be found without
+  it.
 - **The reason names the cause.** A skill cell whose runs on its model are
   all at an earlier fixture digest reads "pooling key incomplete: ... (the
   fixture's digest changed, by a re-pin or an edit to the fixture ...)".

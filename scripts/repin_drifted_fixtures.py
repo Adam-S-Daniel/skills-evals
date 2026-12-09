@@ -168,6 +168,13 @@ def main(argv: list[str] | None = None) -> int:
         now = explorer_data.plan_week._stamp_time(as_of)
         repositories = context.parse_context_repos(args.context_repo)
         registries = run_eval.resolve_registries(args.registry, None, REPO_ROOT)
+        # Fail closed (#1249): a registry flag naming no checkout would leave
+        # every tested digest unknown, so no keep would be found and a kept
+        # fixture would be re-pinned after all.
+        missing = [v for v in args.registry
+                   if not Path(v.split("=", 1)[-1]).is_dir()]
+        if missing or not args.registry:
+            raise ValueError("a --registry checkout is missing")
         alerting = alerting_free(REPO_ROOT, args.results_tree, repositories, now, as_of,
                                  explorer_data.compute_gates.flag_registries(args.registry))
     except (ValueError, OSError, context.ContextError, explorer_data.plan_week.PlanError) as error:

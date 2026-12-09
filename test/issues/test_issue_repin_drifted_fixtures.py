@@ -175,6 +175,14 @@ class RepinTests(unittest.TestCase):
         self.assertEqual(seen["kept"], kept)
         self.assertEqual(gates_read.call_args.args[3], {"reg": "x"})
 
+    def test_a_missing_registry_checkout_refuses(self):
+        # #1249: without a registry no keep is found, so a kept fixture
+        # would be re-pinned; the step refuses instead.
+        base = ["--results-tree", str(self.root), "--as-of", "2026-12-02T00:00:00Z"]
+        self.assertEqual(rp.main(base), 2)
+        self.assertEqual(rp.main(base + ["--registry",
+                                         f"adam-agentskills={self.root / 'absent'}"]), 2)
+
     def test_bad_arguments_exit_two(self):
         self.assertEqual(rp.main(["--results-tree", str(self.root), "--as-of", "nonsense"]), 2)
 

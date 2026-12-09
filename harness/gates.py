@@ -308,7 +308,9 @@ guidance cell's removal; a run skipped as anomalous does, as for a skill.
     older rest alone never keeps; such a cell stays `insufficient` and is
     fired), and a keep test over the current rest's pairs alone, so a cell
     that helps today keeps at its cap whatever the older rests showed.
-    Each route's `keep_tests` p is doubled for the same reason. A cell with
+    Each route's `keep_tests` p is doubled for the same reason (all but
+    THE SINGLE-REST KEEP's `objective-single-rest`, below, which ran at the
+    full keep alpha). A cell with
     no older pair in its window (ONE REST, the pooled adversarial round
     4's M2) is classified exactly as a `current` cell: one keep route at
     the full keep alpha, and `rest_guard` null.
@@ -350,7 +352,12 @@ guidance cell's removal; a run skipped as anomalous does, as for a skill.
     the alpha it crossed at, the rest it was made beside; its route
     `objective-single-rest` in `keep_tests`) and counts among the keep's
     confirmations. Those pairs all predate the second rest, so no later pair
-    moves it; the current-rest removal still overrides it.
+    moves it; the current-rest removal still overrides it. Known limits: a
+    single-rest keep made only under THE CAP EXTENSION (past the policy's
+    cap) is not carried, since an older rest's window keeps the policy's cap;
+    and the cell's keep is the union of this test and the two half-alpha
+    routes, so its family-wise keep error can reach twice the keep alpha
+    (ADR 0014's 2026-12-09 addendum).
 
 THE RE-CHECK WINDOW (Adam, 2026-11-15; `recheck_window`, on in both blocks
 of evals/gate-policy.yml). Before it, a keep was final once its keep test
@@ -1763,7 +1770,8 @@ def _classify(pairs: list, policy: dict, family: int = 1,
             " (a pooled keep, not final: a removal on the current rest's evidence "
             "overrides it, and it lapses at the current rest's cap, unless the current "
             "rest's own keep test rejects first)")
-        if final and keep_at is not None and keep_at == single_keep:
+        if final and keep_at is not None and keep_at == single_keep \
+                and keep_at not in (current_keep, pooled_keep):
             provisional = (" (made while the cell's pairs sat beside one rest, at the "
                            "full keep alpha: it stands as a standing keep)")
         if lapsed:
@@ -2655,10 +2663,11 @@ def pool_cells(runs: list, skill: str, models: list, expected: dict,
                "with_context": with_context, "without_context": without_context}
         for model in models:
             stamps = sorted(r["timestamp"] for r in mine if r["model"] == model)
-            # Output only (#1249): runs on this model at another fixture
-            # digest, when none is at today's, so the reason can name a
-            # re-pin (a fixture digest change) as the cause.
-            at_pin = any(r["model"] == model and r["fixture_digest"] == fdig for r in mine)
+            # Output only (#1249): runs on this model at another known
+            # fixture digest, when no run of the fixture on any model is at
+            # today's, so the reason can name a re-pin (a fixture digest
+            # change) as the cause.
+            at_pin = any(r["fixture_digest"] == fdig for r in mine)
             repinned = 0 if fdig is None or at_pin else sum(
                 1 for r in mine if r["model"] == model and r["fixture_digest"] is not None
                 and r["fixture_digest"] != fdig)
