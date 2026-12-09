@@ -2261,7 +2261,7 @@ await test('formatting in Europe/Berlin: day keys and labels follow the zone acr
   eq(m.clock, '1:30 AM Germany Time');
   eq(m.date, 'Mar 29');
   eq(Z.utcDayStartWords(), '1 AM Germany Time (2 AM during daylight saving time)');
-  eq(Z.spendWeekStartWords(), 'Monday at 6 PM Germany Time (7 PM during daylight saving time)');
+  eq(Z.spendWeekStartWords({ calendar: CALENDAR }), 'Monday at 6 PM Germany Time (7 PM during daylight saving time)');
 });
 await test('formatting in Asia/Tokyo and America/Sao_Paulo: no daylight saving, an offset ahead of UTC, and a half-hour offset', async () => {
   const at = (iso) => Date.parse(iso);
@@ -2271,13 +2271,16 @@ await test('formatting in Asia/Tokyo and America/Sao_Paulo: no daylight saving, 
   eq(F.fmtDateTime(at('2026-01-15T12:00:00Z')), 'Jan 15, 2026, 9:00 PM Japan Time');
   eq(F.fmtDateTime(at('2026-07-15T12:00:00Z')), 'Jul 15, 2026, 9:00 PM Japan Time', 'the same offset in summer');
   eq(Z.utcDayStartWords(), '9 AM Japan Time', 'no daylight saving sentence');
-  eq(Z.spendWeekStartWords(), 'Tuesday at 2 AM Japan Time');
+  eq(Z.spendWeekStartWords({ calendar: CALENDAR }), 'Tuesday at 2 AM Japan Time');
   const kolkata = await zoneModules('Asia/Kolkata');
   eq(kolkata.zone.utcDayStartWords(), '5:30 AM India Time');
   const ny = await zoneModules('America/New_York');
   eq(ny.zone.ZONE_ABBR, 'ET');
   eq(ny.zone.utcDayStartWords(), '7 PM ET the evening before (8 PM during daylight saving time)');
-  eq(ny.zone.spendWeekStartWords(), 'Monday at noon ET (1 PM during daylight saving time)');
+  eq(ny.zone.spendWeekStartWords({ calendar: CALENDAR }), 'Monday at noon ET (1 PM during daylight saving time)');
+  eq(ny.zone.spendWeekStartWords({ calendar: { anchor: '2026-10-27T20:30:00Z' } }), 'Tuesday at 3:30 PM ET (4:30 PM during daylight saving time)', 'the words follow the calendar\'s time of day and weekday');
+  eq(ny.zone.spendWeekStartWords({}, 'nope'), 'nope', 'no calendar names no start');
+  eq(ny.zone.spendWeekStartWords({ calendar: { anchor: 5 } }, 'nope'), 'nope', 'an anchor that is not a time names no start');
   const sydney = await zoneModules('Australia/Sydney');
   eq(sydney.zone.utcDayStartWords(), '10 AM Sydney Time (11 AM during daylight saving time)', 'the southern summer is the daylight season');
 });
