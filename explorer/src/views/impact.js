@@ -121,7 +121,7 @@ function spendView(doc, refMs) {
     : w[k] === null ? STRINGS.noValue : usd(w[k]));
   const rows = [{ label: STRINGS.spendTests, k: 'evals' }, { label: STRINGS.spendScheduled, k: 'sched' }, { label: STRINGS.spendTotal, k: 'total' }, { label: STRINGS.spendApi, k: 'api' }];
   const which = (w) => (weekWhich(w.week, refMs, doc) === 'this' ? 'this week' : weekWhich(w.week, refMs, doc) === 'last' ? 'last week' : fmtWeekStart(w.week, refMs));
-  return [h('p', { class: 'note' }, STRINGS.impactSpendNote), two.length ? h('p', { class: 'note' }, STRINGS.spendWeeksNote(two.map((w) => which(w) + ' from ' + weekStart(w.week, doc)).join(', '))) : null, s.generated_at ? srcLineFor(doc, 'spend') : null,
+  return [h('p', { class: 'note' }, STRINGS.impactSpendNote), two.length ? h('p', { class: 'note' }, STRINGS.spendWeeksNote(two.map((w) => which(w) + ' from ' + weekStart(w.week, doc)).join(', '), doc)) : null, s.generated_at ? srcLineFor(doc, 'spend') : null,
     two.length ? table([{ label: '', cell: (r) => r.label }].concat(two.map((w) => ({ label: STRINGS.spendWeekHead(weekWhich(w.week, refMs, doc), fmtWeekStart(w.week, refMs)), num: true,
       cell: (r) => cell(w, r.k) }))), rows) : null,
     share ? h('p', null, STRINGS.spendNoUse(Math.round(share.share * 100) + '%', spendText(share.noUse, 'eval'), spendText(share.total, 'eval'), share.top.map(([name, cost]) => name + ' (' + spendText(cost, 'eval') + ')').join(' and ')),
@@ -223,7 +223,7 @@ export function impactView(doc, ctx) {
   return h('div', null,
     timesLine(doc, ['spend', 'usage', 'hooksLocal', 'hooksCi', 'hooksCloud']),
     panel(STRINGS.impactSpend, spendView(doc, refMs)),
-    covers('cost') ? ext.cost(ctx) : null,
+    covers('cost') ? ext.cost(ctx, doc) : null,
     panel(STRINGS.agentMade, agentMadeView(doc, refMs)),
     panel(STRINGS.impactUseWeeks, hookWeeksView(doc, refMs)),
     // The private usage table covers both lists, private repos included.

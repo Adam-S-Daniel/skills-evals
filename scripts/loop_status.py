@@ -200,6 +200,11 @@ def verdict(state: dict) -> tuple[str, str]:
             return "pace_hold", ("The latest weekly usage reading is too old to trust, so evals are "
                                  "paused. One eval run is allowed about every six hours to get a "
                                  "fresh reading, and none is due yet.")
+        if state.get("account_carried"):
+            return "pace_hold", ("The weekly meter fell without a reset on the calendar (a pressed "
+                                 "reset that is not listed), so the use before the fall still counts "
+                                 "and your weekly usage is ahead of the pace line: no evals start. "
+                                 "They start again at the calendar's next weekly reset.")
         return "pace_hold", ("Your weekly usage is ahead of the pace line, so no evals start. "
                              "They start again once the pace line catches up.")
     fits = guard.fits(state)

@@ -1,0 +1,12 @@
+Pinned copy of the usage feed port's schema and fixtures (version 1).
+
+repo:    Adam-S-Daniel/ai-usage-dashboard
+commit:  a4db2702589e0803b90734546c6310eebdcda5f9
+paths:   tests/fixtures/ports/usage-feed/ (every file in this folder except this one, unedited)
+page:    docs/ports/usage-feed.md at that commit, sha256 3a04cb5270f99862ff3b7aa1325c3e45ef7d32556ea8c9caa3d5395151dee643
+         (the rules the tests apply are in test/issues/test_issue_usage_feed.py, written from that page)
+
+The expected rows were derived there by tools/feed-fixture-rows.py from the usage
+estimator at table 2026-11-20. Nothing here is imported from, or changed for, the
+other repository: to move the pin, copy the folder again from a newer commit and
+change the commit above in the same change.
