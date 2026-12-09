@@ -72,6 +72,13 @@ class RemovalRefusedTests(unittest.TestCase):
         self.assertIn("missing-actions-secret", str(ctx.exception))
         self.assertIn("0% in both arms", str(ctx.exception))
 
+    def test_plan_takes_no_action_instead_of_failing_the_run(self):
+        # A refusal would exit 2 on every scheduled run until the fixture
+        # changes; the dead-check alert carries the news instead.
+        action = retire_skill.plan(retire_doc(["missing-actions-secret"]), {}, gh=None)
+        self.assertEqual(action["action"], "none")
+        self.assertIn("missing-actions-secret", action["reason"])
+
     def test_retire_without_dead_checks_stands(self):
         self.assertEqual(retire_skill.retiring(retire_doc([])), SKILL)
 

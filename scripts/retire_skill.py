@@ -512,6 +512,13 @@ class RetireError(Exception):
     """A refusal: nothing is written."""
 
 
+class DeadCheckRefusal(RetireError):
+    """A `retire` verdict resting on a dead fixture check (skills-evals#1305).
+    `plan` turns it into no action, not a failed run: the scheduled run would
+    otherwise go red every time until the fixture changes, and the explorer's
+    `dead-check` alert already names the check."""
+
+
 def default_gh(args: list, stdin: str | None = None, token: str | None = None) -> str:
     """Run `gh` and return its stdout; its output is never echoed on failure,
     since an API error body can carry data a public log must not. `token`,
@@ -710,7 +717,7 @@ def retiring(gates: dict) -> str | None:
         raise RetireError(f"{skill}: a retire verdict with no cell with headroom")
     dead = dead_check_reason(cells)
     if dead:
-        raise RetireError(f"{skill}: refusing the removal: {dead}")
+        raise DeadCheckRefusal(f"{skill}: refusing the removal: {dead}")
     pairs = [(c["fixture"], c["model"]) for c in cells]
     fixtures = {f for f, _ in pairs}
     want = {(f, m) for f in fixtures for m in roster}
@@ -1520,7 +1527,10 @@ def plan(gates: dict, registries: dict, gh, run_url: str | None = None,
     With no `retire` verdict, and `unused_loader` (returns the removal policy
     and the exempt skills, see `unused_inputs`), an unused skill may be
     removed instead (`unused_plan`); a `retire` verdict always has priority."""
-    skill = retiring(gates)
+    try:
+        skill = retiring(gates)
+    except DeadCheckRefusal as exc:
+        return {"action": "none", "mode": mode_of(gates), "reason": str(exc)}
     mode = mode_of(gates)
     if skill is None:
         if unused_loader is not None:
