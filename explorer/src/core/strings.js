@@ -394,6 +394,9 @@ function buildStrings(you) {
   failParse: 'The results file loaded, but it is not readable.',
   failSchema: (got) => 'The results file is in a format this page does not understand (version ' + got + '; this page reads version ' + SCHEMA_VERSION + ').',
   failBadUrl: 'The page was asked to read results from an address it does not trust, so it did not.',
+  failRender: (m) => 'The results file is fine, but this view hit an error while being drawn: ' + m,
+  failRenderWhat: 'The other views may still work. If this keeps happening, please open an issue at ' + ISSUES_URL + ' with the error above.',
+  panelFail: (m) => 'This panel could not be drawn: ' + m,
   failFile: (url) => 'File: ' + url,
   failWhat: 'Sorry about that. Try reloading in a few minutes. If it keeps happening, the results file may have moved; please open an issue at ' + ISSUES_URL + ' with the file name above.'
 ,

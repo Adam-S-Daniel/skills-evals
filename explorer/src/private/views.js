@@ -425,7 +425,7 @@ function standingYesPanel(dash) {
   const rows = some(dash, 'standing_yes');
   return rows && panel(P.syH, [h('p', { class: 'note' }, P.syN), table([
     { label: P.syD, sort: (r) => r.day, cell: (r) => r.date }, col(P.colThread, 'thread', clean), col(P.colWhat, 'what', clean),
-    { label: P.syL, cell: (r) => r.links.map((l) => plink(l.url, clean(l.label))) }], rows)]);
+    { label: P.syL, cell: (r) => (r.links || []).map((l) => plink(l.url, clean(l.label))) }], rows)]);
 }
 
 export function makeExt(dash, opts) {
