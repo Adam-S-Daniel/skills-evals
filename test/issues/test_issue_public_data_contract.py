@@ -33,6 +33,7 @@ sys.path.insert(0, str(ROOT / "test" / "issues"))
 
 import eval_facts  # noqa: E402
 import spend_weeks  # noqa: E402
+import allowance_points  # noqa: E402 - harness/, on sys.path through spend_weeks
 import explorer_data  # noqa: E402
 import explorer_public as pub  # noqa: E402
 from test_issue_72_explorer_data import AS_OF, SHA_A, SHA_B, Tree  # noqa: E402
@@ -710,16 +711,30 @@ class SpendTests(unittest.TestCase):
     def test_weekly_totals_only_when_included(self):
         spend = pub.build_spend(self.t.tree, True)
         self.assertEqual(spend["generated_at"], "2026-10-31T12:00:00Z")
+        # skills-evals#1274 W0 golden: the figures are what they were; each week gained its `table`,
+        # the one evals/usage-weights.lock pins for a row (these two) that the file gave none.
+        table = spend_weeks.points_table()
+        self.assertEqual(table, allowance_points.read_lock()["table"])
         self.assertEqual(spend["weeks"], [
-            {"week": "2026-10-26", "eval_runs": 3, "plan_meter_points": 1, "api_usd": 0,
+            {"week": "2026-10-26", "table": table, "eval_runs": 3, "plan_meter_points": 1, "api_usd": 0,
              "thread_spend_usd": 2, "run_usd": 1.5, "scheduled_usd": None, "run_points": 0.75,
              "scheduled_points": None, "plan": "Pro"},
-            {"week": "2026-10-19", "eval_runs": 12, "plan_meter_points": 30.5, "api_usd": 4.25,
+            {"week": "2026-10-19", "table": table, "eval_runs": 12, "plan_meter_points": 30.5, "api_usd": 4.25,
              "thread_spend_usd": 18.123456789, "run_usd": None, "scheduled_usd": None, "run_points": None,
              "scheduled_points": None, "plan": "Max 20x"}])
         self.assertIsNone(spend["total"], "a file without a total publishes none")
         self.assertNotIn("invented", json.dumps(spend))
         self.assertNotIn("thread-0001", json.dumps(spend))
+
+    def test_a_week_keeps_the_table_the_file_names_and_a_malformed_one_drops_the_week(self):
+        rows = [{"week": "2026-10-19", "table": "atlas-2026-10-29", "eval_runs": 1},
+                {"week": "2026-10-26", "table": "../x", "eval_runs": 2},
+                {"week": "2026-11-02", "table": 7, "eval_runs": 3},
+                {"week": "2026-11-09", "eval_runs": 4}]
+        write(self.t.tree / "spend" / "weekly.json", {**self.FILE, "weeks": rows})
+        weeks = pub.build_spend(self.t.tree, True)["weeks"]
+        self.assertEqual([(w["week"], w["table"]) for w in weeks],
+                         [("2026-11-09", spend_weeks.points_table()), ("2026-10-19", "atlas-2026-10-29")])
 
     def test_the_eval_columns_are_pinned_to_the_recomputation_from_the_results_tree(self):
         # With a clock and the tree's routine-results/, the eval columns are the recomputation's, not the

@@ -130,9 +130,12 @@ SPEND_KEYS = frozenset({"schema", "generated_at", "plan", "weeks", "total", "loo
 SPEND_RATES_KEYS = frozenset({"eval_usd_per_point", "scheduled_task_usd_per_point", "thread_usd_per_point"})
 SPEND_LOOP_JOBS_KEYS = frozenset({"as_of", "points_per_week", "usd_per_week"})
 SPEND_EVAL_ROUTINE_KEYS = frozenset({"as_of", "points_per_fire", "usd_per_fire", "fires"})
-SPEND_WEEK_KEYS = frozenset({"week", "eval_runs", "plan_meter_points", "api_usd",
+SPEND_WEEK_KEYS = frozenset({"week", "table", "eval_runs", "plan_meter_points", "api_usd",
                              "thread_spend_usd", "cost_per_verdict", "plan", "run_usd",
                              "scheduled_usd", "run_points", "scheduled_points"})
+#: A week row names the weight table its points figures are priced with
+#: (skills-evals#1274, W0). A copy of explorer_public's `_TABLE_RE`; a test holds them equal.
+SPEND_TABLE_RE = re.compile(r"[0-9A-Za-z][0-9A-Za-z._-]{0,63}")
 SPEND_TOTAL_KEYS = frozenset({"since", "verdicts", "usd", "run_usd", "thread_spend_usd",
                               "api_usd", "cost_per_verdict", "scheduled_usd", "scheduled_since",
                               "run_points", "scheduled_points"})
@@ -1802,7 +1805,8 @@ def validate_cost(repo: str, base: str, source: str, branch: str,
     same merge-base, additions-only and mode rules, then exactly ONE file at
     exactly `improve-cost/<run id>/cost.json`, at most COST_CAP bytes, UTF-8
     JSON with no duplicate key or non-finite constant, passing
-    improve_cost.check_record, for the branch's own run id. A record whose
+    improve_cost.check_record at its current schema (older records stay
+    readable on the results branch, but none is new), for the branch's own run id. A record whose
     target is a private skill (plan_week.private_skills over main's
     evals/) or names no committed fixture set is refused: its name alone
     must never reach the public results branch. The destination is built
@@ -1821,6 +1825,11 @@ def validate_cost(repo: str, base: str, source: str, branch: str,
         improve_cost.check_record(doc)
     except improve_cost.Invalid as exc:
         raise Rejected(f"{name!r}: {exc}") from None
+    if doc["schema_version"] != improve_cost.SCHEMA_VERSION:
+        # check_record still accepts the older schemas, which the results branch
+        # holds; a NEW record must be the current one, whose `points` names its
+        # weight table (skills-evals#1274, W0).
+        raise Rejected(f"{name!r}: schema_version is not the current {improve_cost.SCHEMA_VERSION}")
     if doc["run_id"] != run_id:
         raise Rejected(f"{name!r}: run_id is not the branch's")
     evals = evals_dir if evals_dir is not None else Path(repo) / "evals"
@@ -1907,7 +1916,8 @@ def validate_spend(repo: str, base: str, source: str, branch: str,
 def check_spend(doc: dict, text: str, where: str) -> None:
     """Weekly totals only, past what the schema says: no key outside
     SPEND_KEYS / SPEND_WEEK_KEYS, a `generated_at`, at most SPEND_MAX_WEEKS
-    weeks, each a distinct Monday, a plan name in PLAN_RE, and no session,
+    weeks, each a distinct Monday that names its weight table (`table`, in
+    SPEND_TABLE_RE), a plan name in PLAN_RE, and no session,
     thread, message or trigger id or `@` anywhere in the text."""
     extra = set(doc) - SPEND_KEYS
     if extra:
@@ -1935,6 +1945,9 @@ def check_spend(doc: dict, text: str, where: str) -> None:
             raise Rejected(f"{where}: week {i} is not a date") from None
         if day.weekday() != 0:
             raise Rejected(f"{where}: week {i} does not start on a Monday")
+        table = week.get("table")
+        if not isinstance(table, str) or not SPEND_TABLE_RE.fullmatch(table):
+            raise Rejected(f"{where}: week {i} does not name its weight table")
         if week["week"] in seen:
             raise Rejected(f"{where}: week {i} repeats an earlier week")
         seen.add(week["week"])

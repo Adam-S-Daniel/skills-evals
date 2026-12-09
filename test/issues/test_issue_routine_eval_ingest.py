@@ -1184,6 +1184,21 @@ class CostBranchTests(GitCase):
                   for p in (self.tmp / "staged").rglob("*") if p.is_file()}
         self.assertEqual(staged, {dest: data})
 
+    def test_a_new_record_must_be_at_the_current_schema(self):
+        """skills-evals#1274 W0: check_record still reads the older schemas the results branch
+        holds, but a pushed record is new, so it must be the one whose `points` names its table."""
+        for version in (1, 2):
+            with self.subTest(version=version):
+                self.git("reset", "-q", "--hard", "main")
+                doc = cost_record()
+                doc["schema_version"] = version
+                if version == 1:
+                    del doc["points"]
+                    doc["proposal"] = None
+                improve_cost.check_record(doc)
+                self.commit({COST_PATH: cost_bytes(doc)})
+                self.assertCostRejected("schema_version is not the current")
+
     def test_accepts_a_guidance_section_with_fixtures(self):
         self.commit({COST_PATH: cost_bytes(cost_record(mode="guidance-improve",
                                                        target=SECTION))})

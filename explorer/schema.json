@@ -3494,13 +3494,19 @@
      "items": {
       "type": "object",
       "required": [
-       "week"
+       "week",
+       "table"
       ],
       "properties": {
        "week": {
         "description": "the Monday the week starts on",
         "type": "string",
         "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+       },
+       "table": {
+        "description": "the id of the weight table every points figure of the row is priced with (evals/usage-weights.lock; skills-evals#1274, W2)",
+        "type": "string",
+        "pattern": "^[0-9A-Za-z][0-9A-Za-z._-]{0,63}$"
        },
        "eval_runs": {
         "type": "integer",
@@ -3567,6 +3573,11 @@
     "week": {
      "type": "string",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "table": {
+     "description": "the id of the weight table the week's points figures are priced with (evals/usage-weights.lock)",
+     "type": "string",
+     "pattern": "^[0-9A-Za-z][0-9A-Za-z._-]{0,63}$"
     },
     "eval_runs": {
      "anyOf": [
@@ -3643,6 +3654,7 @@
     "eval_runs",
     "plan",
     "plan_meter_points",
+    "table",
     "thread_spend_usd",
     "week"
    ],

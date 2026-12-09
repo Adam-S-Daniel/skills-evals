@@ -777,8 +777,12 @@ def build_activity(path: Path | None, public: frozenset | None, as_of: datetime,
 #: The one published shape of a spend week. `spend/weekly.json` (written by
 #: the dashboard refresh; explorer/schema.json `$defs.spend_file` documents
 #: it) may carry more; only these keys are copied.
-SPEND_WEEK_KEYS = ("week", "eval_runs", "plan_meter_points", "api_usd", "thread_spend_usd",
+SPEND_WEEK_KEYS = ("week", "table", "eval_runs", "plan_meter_points", "api_usd", "thread_spend_usd",
                    "run_usd", "scheduled_usd", "run_points", "scheduled_points", "plan")
+#: A weight table id (harness/allowance_points.py reads one from evals/usage-weights.lock);
+#: every spend week names the table its points figures are priced with. A copy of the ingest's
+#: SPEND_TABLE_RE; a test holds them equal.
+_TABLE_RE = re.compile(r"[0-9A-Za-z][0-9A-Za-z._-]{0,63}")
 #: The one published shape of the since-the-start total (`total` in
 #: `spend/weekly.json`), the sentence "Since <date>: $X for N decided verdicts".
 #: `usd` is the system's use (eval runs, scheduled tasks, API credit);
@@ -798,7 +802,9 @@ def build_spend(tree: Path, enabled: bool, now: datetime | None = None,
     """The document's `spend`: None unless `enabled` and `spend/weekly.json`
     is a schema 1 file with a `weeks` list. Each week copies SPEND_WEEK_KEYS
     only, numbers kept at full precision; a week with a bad value is dropped
-    whole, and `plan` falls back to the file's top-level `plan`.
+    whole, and `plan` falls back to the file's top-level `plan`. Each week names the
+    weight table its points are priced with (`table`): the file's own, or the one
+    evals/usage-weights.lock pins for a row from before the key existed or one added here.
 
     The eval columns are current to the last ingest, not to the daily refresh
     (skills-evals#1265 section 4.7): with `now` and a results tree that has
@@ -826,12 +832,20 @@ def build_spend(tree: Path, enabled: bool, now: datetime | None = None,
         plan = row.get("plan", default_plan)
         if plan is not None and not (isinstance(plan, str) and _PLAN_RE.fullmatch(plan)):
             continue
+        # A file written before skills-evals#1274 (W0) has no `table`: its points were priced with
+        # the one table the lock pins, the only one that has priced a stored figure.
+        table = row.get("table", None)
+        if table is None:
+            table = spend_weeks.points_table()
+        elif not (isinstance(table, str) and _TABLE_RE.fullmatch(table)):
+            continue
         runs = row.get("eval_runs")
-        keys = SPEND_WEEK_KEYS[2:-1]
+        keys = SPEND_WEEK_KEYS[3:-1]
         numbers = [row.get(k) for k in keys]
         if not (runs is None or _count(runs)) or not all(v is None or _number(v) for v in numbers):
             continue
-        weeks.append({"week": row["week"], "eval_runs": runs, **dict(zip(keys, numbers)), "plan": plan})
+        weeks.append({"week": row["week"], "table": table, "eval_runs": runs, **dict(zip(keys, numbers)),
+                      "plan": plan})
     total = _spend_total(doc.get("total"))
     rates = _spend_rates(doc.get("rates"))
     fresh = _fresh_eval_weeks(tree, now, budget)
@@ -842,8 +856,9 @@ def build_spend(tree: Path, enabled: bool, now: datetime | None = None,
             w.update(eval_weeks.get(w["week"], {}))
         for label, columns in eval_weeks.items():
             if label not in filed:
-                weeks.append({"week": label, "plan_meter_points": None, "thread_spend_usd": None,
-                              "scheduled_usd": None, "scheduled_points": None, "plan": default_plan, **columns})
+                weeks.append({"week": label, "table": spend_weeks.points_table(), "plan_meter_points": None,
+                              "thread_spend_usd": None, "scheduled_usd": None, "scheduled_points": None,
+                              "plan": default_plan, **columns})
         if total is not None:
             total = _fresh_total(total, eval_weeks)
         rates = _spend_rates({**(doc["rates"] if isinstance(doc.get("rates"), dict) else {}),

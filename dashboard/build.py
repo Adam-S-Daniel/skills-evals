@@ -41,7 +41,7 @@ from eval_facts import (add_costs, arm_model, cli_version, cost, fired_at, iso, 
                         objective, scored_runs)
 import loop_activity  # noqa: E402
 from spend_weeks import (API_BILLED, api_billed_usd, eval_rate as measured_eval_rate, eval_run_points,  # noqa: E402,F401
-                         parse, run_counts, week_of, week_starts)
+                         parse, points_table, run_counts, week_of, week_starts)
 
 PLACEHOLDER_ID = "none"
 HB_FIXED_WINDOW = timedelta(days=7)
@@ -854,8 +854,10 @@ def spend_file(raw, now, plan=None):
     a week. `rates` carries measured dollars per point, which the pages convert a single run's dollars
     with (cost_benefit). `plan_meter_points` is reference only (cost_benefit's `run_meter_points`): no page
     reads it, and guidance runs carry no meter reading (eval_facts.scored_runs), so it undercounts; it
-    stays because the public document's `spend_week` requires it (explorer/schema.json), which marks it so."""
-    out = [{"week": w["week"], "eval_runs": w["run_count"], "plan_meter_points": w["run_meter_points"],
+    stays because the public document's `spend_week` requires it (explorer/schema.json), which marks it so.
+    Each week names the weight table its points are priced with (`table`, from evals/usage-weights.lock)."""
+    table = points_table()
+    out = [{"week": w["week"], "table": table, "eval_runs": w["run_count"], "plan_meter_points": w["run_meter_points"],
             "run_usd": w.get("run_usd"), "scheduled_usd": w.get("scheduled_usd"), "api_usd": w["api_usd"],
             "run_points": w.get("run_points_est"), "scheduled_points": w.get("sched_points"),
             "thread_spend_usd": w["dev_usd"]}
