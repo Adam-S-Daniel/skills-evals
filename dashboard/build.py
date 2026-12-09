@@ -37,11 +37,13 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "scripts"))
 sys.path.insert(0, str(REPO / "harness"))
 import account_week  # noqa: E402
+import allowance_points  # noqa: E402
 from eval_facts import (add_costs, arm_model, cli_version, cost, fired_at, iso, judge,  # noqa: E402,F401
                         objective, scored_runs)
 import loop_activity  # noqa: E402
 from spend_weeks import (API_BILLED, api_billed_usd, eval_rate as measured_eval_rate, eval_run_points,  # noqa: E402,F401
-                         fires_wait, lock_due, locked_rows, parse, points_table, run_counts, week_of, week_starts)
+                         fires_wait, label_start, lock_due, locked_rows, parse, run_counts, week_of, week_starts,
+                         week_table)
 
 PLACEHOLDER_ID = "none"
 HB_FIXED_WINDOW = timedelta(days=7)
@@ -597,6 +599,17 @@ def lock_columns(locked, starts, columns):
     return out
 
 
+def current_run_points(er, plan, starts, now, legacy_rate, scale, run_pts):
+    """The eval runs' summed points with every week at the current table (skills-evals#1274 section 4.2): a
+    figure that compares weeks, as allowance per verdict does, uses one table. A week the current table priced
+    keeps its figure in `run_pts` (as charged, a locked week's row included), so with one table in the index
+    this is the sum of `run_pts`; only a week of an older table is priced again from its runs' token counts."""
+    current = allowance_points.charged_table(starts[-1]) if starts else None
+    older = {i for i, s in enumerate(starts) if week_table(s, now) != current}
+    again = eval_run_points(er, plan, starts, legacy_rate, scale, current)[0] if older else {}
+    return sum(again.get(i, 0) for i in older) + sum(v for i, v in run_pts.items() if i not in older)
+
+
 def thread_usd_per_point(rows, build_usd, starts, now, eval_points, other_points=None):
     """(project-thread dollars per point or None, basis, weeks used), derived from the account meter.
 
@@ -761,8 +774,11 @@ def cost_benefit(er, plan_rows, usage_rows, samples, owner_msgs, prs, explorer, 
     last = complete[-1] if complete else None
     thread_usd, api_usd, sched_total = sum(dev_usd.values()), sum(api.values()), sum(sched_usd.values())
     run_points, dev_points = sum(run_pts.values()), to_dev_points(thread_usd)
+    cur_run_points = current_run_points(er, plan, starts, now, legacy_rate, scale, run_pts)
     sched_points = sum(sched_pts.values()) if sched_pts else None
     points = None if sched_points is None else run_points + sched_points
+    # Allowance per verdict compares every week, so it is priced at one table, the current one.
+    cur_points = None if sched_points is None else cur_run_points + sched_points
     reached = 0
     for c in changes:
         if any(week_uses(c, s.date().isoformat(), usage_rows) for s in starts if c["merged_at"] < s + WEEK):
@@ -777,9 +793,10 @@ def cost_benefit(er, plan_rows, usage_rows, samples, owner_msgs, prs, explorer, 
     sched_week = sched.get("points_per_week") if sched else None
     summary = [
         {"key": "points_per_verdict", "label": "Allowance per decided verdict",
-         "value": points / verdicts if verdicts and points is not None else None, "target": None, "status": None,
+         "value": cur_points / verdicts if verdicts and cur_points is not None else None, "target": None,
+         "status": None,
          "note": f"Approximate. What the system used of the weekly Max allowance since {since}: "
-                 f"{approx(points, 'points')} (eval runs {approx(run_points, 'points')}, scheduled tasks "
+                 f"{approx(cur_points, 'points')} (eval runs {approx(cur_run_points, 'points')}, scheduled tasks "
                  + (f"{approx(sched_points, 'points')} from {sched_since}" if sched_pts else "no value")
                  + f") over {verdicts} decided verdicts. Development is not included"},
         {"key": "api_usd_per_verdict", "label": "API credit per decided verdict",
@@ -899,19 +916,19 @@ def spend_file(raw, now, plan=None):
     with (cost_benefit). `plan_meter_points` is reference only (cost_benefit's `run_meter_points`): no page
     reads it, and guidance runs carry no meter reading (eval_facts.scored_runs), so it undercounts; it
     stays because the public document's `spend_week` requires it (explorer/schema.json), which marks it so.
-    Each week names the weight table its points are priced with (`table`, from evals/usage-weights.lock).
+    Each week names the weight table its points are priced with (`table`: the one in force that week,
+    spend_weeks.week_table, among those evals/usage-weights.lock accepts).
 
     A locked week (skills-evals#1274 W4, spend_weeks.py) is the row already on the results branch, copied
     unchanged (`locked_row`, with its own `table` and `locked_at`); a week `cost_benefit` marked `lock` is
     written with `locked_at` = `now`, the one time it is stamped. A locked row of a week no longer among
     the weeks (`kept_rows`) is carried too, since the gate refuses a file that drops it."""
-    table = points_table()
     out = []
     for w in raw.get("weeks") or []:
         if w.get("locked_row"):
             out.append(w["locked_row"])
             continue
-        row = {"week": w["week"], "table": table, "eval_runs": w["run_count"], "plan_meter_points": w["run_meter_points"],
+        row = {"week": w["week"], "table": week_table(label_start(w["week"]), now), "eval_runs": w["run_count"], "plan_meter_points": w["run_meter_points"],
                "run_usd": w.get("run_usd"), "scheduled_usd": w.get("scheduled_usd"), "api_usd": w["api_usd"],
                "run_points": w.get("run_points_est"), "scheduled_points": w.get("sched_points"),
                "thread_spend_usd": w["dev_usd"]}
@@ -954,7 +971,8 @@ def task_breakdown(inputs, config, workflows_root, now, ledger=None, window_days
     fires = automatic_spend.load_fires([ledger])
     workflows = automatic_spend.scan_workflows(Path(workflows_root))
     return automatic_spend.breakdown(cfg, triggers, fires, workflows, [], now, window_days,
-                                     legacy_usd_per_point(), budget_allowance_scale()), fires
+                                     legacy_usd_per_point(), budget_allowance_scale(),
+                                     automatic_spend.allowance_points.current_table(now)), fires
 
 
 def scheduled_tasks(tb):
@@ -1009,6 +1027,7 @@ def loop_jobs(inputs, config, workflows_root, now, ledger=None, window_days=14, 
     usd, points = doc["loop_meter_usd_per_week"], doc["loop_meter_points_per_week"]
     legacy = legacy_usd_per_point()
     scale = budget_allowance_scale()
+    table_id = automatic_spend.allowance_points.current_table(now)
     # No in-loop job may count as zero. One with a rate but no fire on its current
     # model is priced at its dearest recorded fire on any model; one never costed
     # at all (a new task) at the dearest fire of any in-loop task. A rate that
@@ -1023,7 +1042,7 @@ def loop_jobs(inputs, config, workflows_root, now, ledger=None, window_days=14, 
         if j["fires_per_week"] is None:
             return None
         priced = []
-        for price in (lambda r: automatic_spend.fire_points(r, legacy, scale), automatic_spend._cost):
+        for price in (lambda r: automatic_spend.fire_points(r, legacy, scale, table_id), automatic_spend._cost):
             found = dearest({j["id"]}, price)
             priced.append(found if found is not None else dearest(loop_ids, price))
         if priced[0] is None:
@@ -1060,7 +1079,8 @@ def eval_routine(inputs, config, workflows_root, now, ledger=None, window_days=1
                 continue
             if job.get("model") and row.get("last_served_model") != job["model"]:
                 continue
-            priced = automatic_spend.fire_points(row, legacy, scale)
+            priced = automatic_spend.fire_points(row, legacy, scale,
+                                                 automatic_spend.allowance_points.current_table(now))
             if priced is None:
                 continue
             points.append(priced)

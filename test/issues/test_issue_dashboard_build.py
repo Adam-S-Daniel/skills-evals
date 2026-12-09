@@ -995,7 +995,7 @@ class DashboardBuildTests(unittest.TestCase):
         for w in doc["weeks"]:
             self.assertEqual(set(w), {"week", "table", "eval_runs", "plan_meter_points", "run_usd", "scheduled_usd",
                                       "api_usd", "run_points", "scheduled_points", "thread_spend_usd"})
-            self.assertEqual(w["table"], allowance_points.read_lock()["table"])
+            self.assertEqual(w["table"], allowance_points.read_lock()["tables"][0])
             self.assertIsInstance(w["eval_runs"], int)
         total = doc["total"]
         self.assertEqual(total["since"], "2026-10-19")
@@ -1047,7 +1047,7 @@ class DashboardBuildTests(unittest.TestCase):
         # The weeks the refresh adds are stamped once, with this refresh's time, and name the pin's table.
         stamped = {w["week"] for w in doc["weeks"] if w.get("locked_at") == "2026-12-16T12:00:00Z"}
         self.assertEqual(stamped, {"2026-10-26", "2026-11-02", "2026-11-09", "2026-11-16", "2026-11-23"})
-        self.assertEqual({rows[k]["table"] for k in stamped}, {allowance_points.read_lock()["table"]})
+        self.assertEqual({rows[k]["table"] for k in stamped}, {allowance_points.read_lock()["tables"][0]})
         self.assertNotIn("locked_at", rows["2026-12-14"])
         # The same refresh with no fire ledger (a degraded one) stamps no new week, and still copies the locked row.
         degraded = self.tmp / "degraded.json"
@@ -1120,7 +1120,7 @@ class DashboardBuildTests(unittest.TestCase):
         self.assertNotIn("cost_per_verdict", w)
         # skills-evals#1274 W0 golden: the new `table` key is the only change to a week row, and
         # it is the id evals/usage-weights.lock pins, read from it.
-        self.assertEqual(w["table"], allowance_points.read_lock()["table"])
+        self.assertEqual(w["table"], allowance_points.read_lock()["tables"][0])
         self.assertEqual({k: v for k, v in w.items() if k != "table"},
                          {"week": "2026-10-19", "eval_runs": 3, "plan_meter_points": 1.23456,
                           "run_usd": 0.1234567, "scheduled_usd": 0.7654321, "api_usd": 0.333333,

@@ -58,11 +58,21 @@ EVAL_COLUMNS = ("eval_runs", "run_points", "run_usd", "api_usd")
 FIRE_WINDOW_SLACK = timedelta(days=1)
 
 
-def points_table() -> str:
-    """The id of the weight table every points figure in a cost week is priced with: the one
-    `evals/usage-weights.lock` pins (harness/allowance_points.py), read from it and never written here.
-    A week row of `spend/weekly.json` carries it as `table` (skills-evals#1274, W0)."""
-    return allowance_points.table()["id"]
+def week_table(start: datetime, now: datetime | None = None) -> str:
+    """The id of the weight table a cost week's points figures are priced with, as charged
+    (skills-evals#1274 section 4.2): the accepted table in force at the week's last instant, or at `now`
+    while the week is still running (`allowance_points.charged_table`). A table starts at a weekly reset,
+    so a week has one; if one does not, the later table names the week. A week row of `spend/weekly.json`
+    carries it as `table` (W0)."""
+    last = start + WEEK - timedelta(microseconds=1)
+    return allowance_points.charged_table(last if now is None else min(last, now))
+
+
+def label_start(label: str) -> datetime:
+    """The start of the cost week a `spend/weekly.json` row labels (`week_label`): its Monday's date at
+    the time of day the cost weeks begin (`evals/account-week.yml` `cost_start`)."""
+    first = account_week.cost_start()
+    return datetime.combine(datetime.fromisoformat(label).date(), first.timetz())
 
 
 def parse(ts: str | None) -> datetime | None:
@@ -137,13 +147,21 @@ def lock_due(start: datetime, now: datetime, fire_waits: bool) -> bool:
 
 
 def eval_run_points(er, plan_rows: list[dict], starts: list[datetime], legacy_rate: float,
-                    scale: float = 1) -> tuple[dict, dict, float, float]:
+                    scale: float = 1, table_id: str | None = None) -> tuple[dict, dict, float, float]:
     """({week index: points}, {week index: dollars}, token dollars, token points) of the routine eval runs under
     `routine-results/`, each run's approximate allowance points from its trial summaries' token counts by type
-    (scripts/allowance_guard.py run_points; a role with none at `legacy_rate`). A run whose summaries cannot be
-    priced that way is its scored rows' dollars (`plan_rows`, eval_facts.scored_runs) at `legacy_rate`. The
-    last two are summed over runs priced wholly from tokens: their ratio is the measured eval dollars per point."""
+    (scripts/allowance_guard.py run_points; a role with none at the table's rate, `legacy_rate` for the newest
+    accepted table). A run whose summaries cannot be priced that way is its scored rows' dollars (`plan_rows`,
+    eval_facts.scored_runs) at that rate. The last two are summed over runs priced wholly from tokens: their ratio
+    is the measured eval dollars per point.
+
+    Two ways to price (skills-evals#1274 section 4.2). The weekly points are as charged: each run at the table in
+    force when it fired (`allowance_guard.run_table`), so a table added later never moves an earlier week. The
+    last two figures compare runs across weeks, so they are priced at the current table, the one in force at the
+    start of the newest week in `starts`. With one table in the index every figure is the same either way.
+    `table_id` prices every run at that table instead (the current one, to compare weeks)."""
     import allowance_guard
+    current = allowance_points.charged_table(starts[-1]) if starts else None
     row_usd = {}
     for r in plan_rows:
         row_usd[r["run_id"]] = row_usd.get(r["run_id"], 0) + (r.get("cost_usd") or 0)
@@ -155,15 +173,20 @@ def eval_run_points(er, plan_rows: list[dict], starts: list[datetime], legacy_ra
             continue
         if i is None:
             continue
-        found = allowance_guard.run_points(run_dir, legacy_rate, scale)
+        charged = table_id or allowance_guard.run_table(run_dir)
+        found = allowance_guard.run_points(run_dir, legacy_rate, scale, charged)
         if found is None:
             spent = row_usd.get(run_dir.name, 0)
-            found = {"points": spent / legacy_rate * scale, "usd": spent, "from_tokens": False}
+            found = {"points": spent / allowance_points.table_rate(legacy_rate, charged) * scale,
+                     "usd": spent, "from_tokens": False}
         points[i] = points.get(i, 0) + found["points"]
         usd[i] = usd.get(i, 0) + found["usd"]
         if found["from_tokens"]:
-            token_usd += found["usd"]
-            token_points += found["points"]
+            pooled = found if charged == current else allowance_guard.run_points(
+                run_dir, legacy_rate, scale, current)
+            if pooled is not None and pooled["from_tokens"]:
+                token_usd += pooled["usd"]
+                token_points += pooled["points"]
     return points, usd, token_usd, token_points
 
 
