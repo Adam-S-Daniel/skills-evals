@@ -107,12 +107,13 @@ function nameTables(kids, title) {
 /* An error's name and message, for a failure the reader sees. */
 export const errText = (e) => String((e && e.name ? e.name + ': ' + e.message : e) || 'unknown error');
 
-/* f(), or a one-line failure panel under `title` when it throws, so one bad
+/* f(), or a one-line failure panel under `title` (the panel's own heading;
+   null for a backstop around several panels) when it throws, so one bad
    panel cannot blank the whole view. */
 export function guard(title, f) {
   try { return f(); } catch (e) {
     try { console.error(e); } catch (x) { /* no console */ }
-    return h('section', { class: 'block' }, h('h2', null, title), h('p', { class: 'panel failure', role: 'alert' }, STRINGS.panelFail(errText(e))));
+    return h('section', { class: 'block' }, title ? h('h2', null, title) : null, h('p', { class: 'panel failure', role: 'alert' }, STRINGS.panelFail(errText(e))));
   }
 }
 
