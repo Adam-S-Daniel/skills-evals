@@ -491,6 +491,18 @@ await test('C3: the guard\'s own room_points is used when present, and rows with
   const t = textOf(needs(ALLOW({ room_points: 0, points: 90 }))).replace(/\s+/g, ' ');
   ok(t.includes('Room for new evals now: about 0.0 points'), t);
 });
+await test('the account line says how much of its figure the guard carried over a reset the calendar lacks, only when there is some', () => {
+  const rows = (extra) => [Object.assign({ points: 5, pace_room_points: 14.1, account_week_used: 52, account_reading_at: '2026-11-12T17:00:00Z', week_resets_at: '2026-11-16T17:00:00Z' }, extra)];
+  const budget = BUDGET.data;
+  eq(capUse(rows({ account_carried_points: 38 }), budget).carried, 38, 'passed through');
+  for (const none of [{}, { account_carried_points: 0 }, { account_carried_points: null }]) eq(capUse(rows(none), budget).carried, 0, JSON.stringify(none));
+  const t = textOf(needs(ALLOW({ account_week_used: 52, account_carried_points: 38 }))).replace(/\s+/g, ' ');
+  ok(t.includes('Whole account this week: 52 points, including 38 points from before a reset that is not on the loop\'s calendar, stop line 90 points.'), t);
+  for (const none of [{}, { account_carried_points: 0 }]) {
+    const u = textOf(needs(ALLOW(Object.assign({ account_week_used: 52 }, none)))).replace(/\s+/g, ' ');
+    ok(u.includes('Whole account this week: 52 points, stop line 90 points.') && !u.includes('before a reset'), u);
+  }
+});
 await test('C4: each panel prints its own block time, never one document time, and the page names its own sources\' times', () => {
   const d = doc({ generated_at: '2026-11-12T16:54:13Z', activity: { fetched_at: '2026-11-12T17:45:57Z', since: '2026-10-29T17:00:00Z', repos: ['Adam-S-Daniel/skills-evals'],
     runs: [{ repo: 'Adam-S-Daniel/skills-evals', run_id: 5, workflow: 'CI', title: 'CI', event: 'push', state: 'completed', conclusion: 'success', created_at: '2026-11-12T17:36:00Z', updated_at: '2026-11-12T17:40:00Z', url: 'https://github.com/Adam-S-Daniel/skills-evals/actions/runs/5' }],
