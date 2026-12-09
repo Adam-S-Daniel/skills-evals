@@ -126,6 +126,8 @@ def allowance(er, now):
     return [{
         "measure": "eval_spend_since_reset", "window_start": iso(since), "points": st["spent"] * 100, "runs": st["runs"],
         "account_week_used": None if st["account_used"] is None else st["account_used"] * 100,
+        # The part of that figure the guard added back for a meter fall the calendar lacks (0 when none).
+        "account_carried_points": (st.get("account_carried") or 0.0) * 100,
         "account_reading_at": iso(found[0]) if found else None, "week_resets_at": resets,
         "week_elapsed": st["week_elapsed"], "pace_room_points": st["pace_room"] * 100,
         "room_points": g.room(st) * 100, "committed_points": st["committed"] * 100,

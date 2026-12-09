@@ -115,6 +115,8 @@ export function capUse(allowance, budget) {
   const cap = (Number(b.weekly_cap) || 0) * 100;
   const left = Math.max(0, cap - (Number(a.points) || 0));
   return { spent: Number(a.points) || 0, cap, stop: (Number(b.stop_when_account_above) || 0) * 100, accountUsed: a.account_week_used,
+    /* Points the guard added back for a meter fall the calendar lacks; 0 when none. */
+    carried: Number(a.account_carried_points) || 0,
     /* The guard's own room when the row carries it, else re-derived. */
     room: typeof a.room_points === 'number' ? Math.max(0, a.room_points) : Math.max(left, Number(a.pace_room_points) || 0), reservation: ((Number(b.per_run_cap) || 0) + (Number(b.per_run_overrun) || 0)) * 100,
     readingAt: a.account_reading_at, resetsAt: a.week_resets_at,
@@ -319,7 +321,7 @@ export function allowanceView(cap, snapMs, id) {
     h('p', null, use),
     meter(cap.spent, scale, scale > 0 ? (cap.cap / scale) * 100 : undefined, cap.spent > cap.cap && !room),
     cap.spent > cap.cap && room ? h('p', { class: 'note' }, P.allowancePace) : null,
-    cap.accountUsed !== null && cap.accountUsed !== undefined ? [h('p', null, P.allowanceAccount(Math.round(cap.accountUsed), cap.stop.toFixed(0))), meter(cap.accountUsed, 100, cap.stop)] : null,
+    cap.accountUsed !== null && cap.accountUsed !== undefined ? [h('p', null, P.allowanceAccount(Math.round(cap.accountUsed), cap.stop.toFixed(0), Math.round(cap.carried))), meter(cap.accountUsed, 100, cap.stop)] : null,
     h('p', { class: 'note' }, P.allowanceRoom(cap.room.toFixed(1), cap.reservation.toFixed(1))),
     h('p', { class: 'note' }, P.allowanceReading(at(cap.readingAt), at(cap.resetsAt), cap.resetLabel))];
 }
