@@ -42,8 +42,10 @@ class PluginScriptBytecode(unittest.TestCase):
         self.scripts = self.config / PLUGIN
         self.scripts.mkdir(parents=True)
         (self.scripts / "helper.py").write_text("VALUE = 1\n")
-        (self.scripts / "run.py").write_text(
-            "import helper\nprint(helper.VALUE)\n")
+        # Run through its shebang, as an agent runs a plugin's script.
+        script = self.scripts / "run.py"
+        script.write_text(f"#!{sys.executable}\nimport helper\nprint(helper.VALUE)\n")
+        script.chmod(0o755)
 
     def snapshot(self, shared: bool) -> dict:
         return run_eval._agent_config_snapshot(self.workspace, self.config,
@@ -56,7 +58,7 @@ class PluginScriptBytecode(unittest.TestCase):
     def run_script(self, env: dict) -> None:
         # The way an arm's Bash tool runs it: a script that imports a sibling
         # module, so Python would cache `helper` in `__pycache__/`.
-        subprocess.run([sys.executable, str(self.scripts / "run.py")],
+        subprocess.run([str(self.scripts / "run.py")],
                        env=env, cwd=self.workspace, check=True,
                        capture_output=True, timeout=60)
 
