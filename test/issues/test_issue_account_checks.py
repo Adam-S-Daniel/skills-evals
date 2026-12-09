@@ -178,21 +178,18 @@ class SharingTests(unittest.TestCase):
 def trial_summary(run_id: str, billing: str, calls: list, *, scope="trial", model="claude-opus-5-5",
                   counts=(1000, 500, 20000, 4000), cost=0.5) -> dict:
     """A trial summary with one `agent` role whose calls are `(ended_at, duration_ms)`."""
-    # The summary's own field names, spelled out of parts: a literal that names a
-    # count of tokens next to a file write reads to CodeQL as a stored secret.
-    unit = "_" + "tok" + "ens"
-    usage = {f"input{unit}": counts[0], f"output{unit}": counts[1],
-             f"cache_read_input{unit}": counts[2], f"cache_creation_input{unit}": counts[3],
-             "cost_usd": cost}
     measured = {
         "scope": scope, "started_at": None, "ended_at": calls[-1][0], "calls": [
             {"role": "agent", "index": i, "started_at": None, "ended_at": ended,
              "duration_ms": length, "outcome": "ok"} for i, (ended, length) in enumerate(calls)],
         "meter": {"snapshots": [], "omitted": 0}, "reasons": {},
         "agent": {"calls": len(calls), "duration_ms": 0, "num_turns": len(calls), "cost_usd": cost,
-                  "cost_basis": None, "cache_creation": {f"ephemeral_5m_input{unit}": counts[3],
-                                                         f"ephemeral_1h_input{unit}": 0},
-                  "reasons": {}, "models": {model: usage}}}
+                  "cost_basis": None, "cache_creation": {"ephemeral_5m_input_tokens": counts[3],
+                                                         "ephemeral_1h_input_tokens": 0},
+                  "reasons": {}, "models": {model: {
+                      "input_tokens": counts[0], "output_tokens": counts[1],
+                      "cache_read_input_tokens": counts[2],
+                      "cache_creation_input_tokens": counts[3], "cost_usd": cost}}}}
     return {"skill": "example-skill", "arm": "with", "harness": {"effort": "high"},
             "run": {"id": run_id, "billing": billing},
             "usage": {"measured": measured}}
