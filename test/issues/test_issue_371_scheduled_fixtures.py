@@ -223,15 +223,16 @@ def fixtures() -> dict[str, dict]:
 
 
 class ScheduledFixturesFollowTheRoster(unittest.TestCase):
-    def test_the_schedule_names_twenty_three_skill_and_twenty_eight_guidance_fixtures(self):
+    def test_the_schedule_names_twenty_three_skill_and_thirty_four_guidance_fixtures(self):
         paths = [row["path"] for row in scheduled()]
-        self.assertEqual(len(paths), 51)
-        self.assertEqual(len(set(paths)), 51)
+        self.assertEqual(len(paths), 57)
+        self.assertEqual(len(set(paths)), 57)
         self.assertEqual(len(fixtures()), 23)
-        # Guidance fixtures off the schedule (2026-11-03 scope decision) need
-        # no unscheduled.yml row; they are simply not scheduled.
+        # A guidance fixture off the schedule needs an unscheduled.yml row
+        # or a scope-auto.yml pause, as a skill fixture does
+        # (skills-evals#1318; EveryFixtureIsScheduledOrExplained).
         scheduled_guidance = sorted(set(all_fixtures()) - set(fixtures()))
-        self.assertEqual(len(scheduled_guidance), 28)
+        self.assertEqual(len(scheduled_guidance), 34)
         on_disk = {str(p.parent.relative_to(ROOT)) for p in
                    (ROOT / "evals/guidance").glob("[!_]*/*/fixture.yaml")}
         self.assertLessEqual(set(scheduled_guidance), on_disk)
@@ -398,14 +399,37 @@ def skill_fixture_paths(root: Path) -> dict[str, dict]:
     return out
 
 
+def guidance_fixture_paths(root: Path) -> dict[str, dict]:
+    """Every non-draft guidance fixture under `root`/evals/guidance, by its
+    `evals/...` path: a fixture.yaml with `subject: guidance`, in a section
+    directory that does not start with `_`. Parsed as YAML."""
+    out = {}
+    for file in sorted((root / "evals/guidance").glob("[!_]*/*/fixture.yaml")):
+        doc = yaml.safe_load(file.read_text(encoding="utf-8"))
+        if isinstance(doc, dict) and doc.get("subject") == "guidance" \
+                and doc.get("draft") is not True:
+            out[file.parent.relative_to(root).as_posix()] = doc
+    return out
+
+
 def schedule_problems(root: Path) -> list[str]:
     """Violations of Adam's 2026-11-02 rule (require a reason to leave a
-    fixture out) in `root`/evals/scheduled.yml and unscheduled.yml."""
+    fixture out) in `root`/evals/scheduled.yml and unscheduled.yml. Guidance
+    fixtures follow it too (skills-evals#1318): the planner fires only
+    scheduled ones, while compute_gates.expected_guidance expects every one
+    not listed, so an unlisted unscheduled one held its section at
+    `insufficient` forever. A guidance fixture the eval scope pass paused is
+    in `evals/scope-auto.yml` instead, and has no unscheduled row."""
     scheduled_rows = yaml.safe_load((root / "evals/scheduled.yml").read_text(encoding="utf-8"))["fixtures"]
     scheduled_paths = [row["path"] for row in scheduled_rows]
     listed = yaml.safe_load((root / "evals/unscheduled.yml").read_text(encoding="utf-8"))["fixtures"]
     listed_paths = [row["path"] for row in listed]
-    skill_fixtures = skill_fixture_paths(root)
+    auto_file = root / "evals/scope-auto.yml"
+    auto_rows = (yaml.safe_load(auto_file.read_text(encoding="utf-8")) or {}).get("rows") \
+        if auto_file.is_file() else None
+    paused_paths = {row["path"] for row in auto_rows or []}
+    guidance_fixtures = guidance_fixture_paths(root)
+    skill_fixtures = {**skill_fixture_paths(root), **guidance_fixtures}
     problems = []
     for path in sorted(set(listed_paths)):
         if listed_paths.count(path) > 1:
@@ -415,10 +439,14 @@ def schedule_problems(root: Path) -> list[str]:
         if not isinstance(reason, str) or not reason.strip():
             problems.append(f"{path}: no reason")
         if path not in skill_fixtures:
-            problems.append(f"{path}: not a non-draft skill fixture")
+            problems.append(f"{path}: not a non-draft skill or guidance fixture")
         if path in scheduled_paths:
             problems.append(f"{path}: both scheduled and unscheduled")
+        if path in guidance_fixtures and path in paused_paths:
+            problems.append(f"{path}: both paused and unscheduled")
     for path in skill_fixtures:
+        if path in guidance_fixtures and path in paused_paths:
+            continue
         if path not in scheduled_paths and path not in listed_paths:
             problems.append(f"{path}: neither scheduled nor listed in unscheduled.yml")
     return problems
@@ -456,8 +484,38 @@ class EveryFixtureIsScheduledOrExplained(unittest.TestCase):
                          {"evals/demo/a": skill, "evals/demo/b": skill})
         problems = schedule_problems(tmp)
         for expected in ("evals/demo/b: listed twice", "evals/demo/a: both scheduled and unscheduled",
-                         "evals/demo/b: no reason", "evals/demo/gone: not a non-draft skill fixture"):
+                         "evals/demo/b: no reason", "evals/demo/gone: not a non-draft skill or guidance fixture"):
             self.assertIn(expected, problems)
+
+    def test_guidance_fixtures_need_a_schedule_row_a_pause_or_a_reason(self):
+        def guide(section):
+            return {"subject": "guidance", "section": section, "prompt": "x"}
+        tmp = self._tree([{"path": "evals/guidance/sec/a", "readiness": "n"}],
+                         [{"path": "evals/guidance/sec/c", "reason": "r"},
+                          {"path": "evals/guidance/sec/d", "reason": "r"}],
+                         {"evals/guidance/sec/a": guide("sec"), "evals/guidance/sec/b": guide("sec"),
+                          "evals/guidance/sec/c": guide("sec"), "evals/guidance/sec/d": guide("sec"),
+                          "evals/guidance/sec/e": guide("sec"),
+                          "evals/guidance/sec/f": dict(guide("sec"), draft=True),
+                          "evals/guidance/_shared/g": guide("_shared")})
+        (tmp / "evals/scope-auto.yml").write_text(yaml.safe_dump({"rows": [
+            {"path": "evals/guidance/sec/d", "rule": "ceiling"},
+            {"path": "evals/guidance/sec/e", "rule": "ceiling"}]}), encoding="utf-8")
+        self.assertEqual(sorted(schedule_problems(tmp)),
+                         ["evals/guidance/sec/b: neither scheduled nor listed in unscheduled.yml",
+                          "evals/guidance/sec/d: both paused and unscheduled"])
+
+    def test_the_gate_leaves_out_a_listed_guidance_fixture(self):
+        # The other half of the rule: compute_gates.expected_guidance must
+        # not expect a cell the planner will never fire.
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import compute_gates  # noqa: PLC0415
+        guide = {"subject": "guidance", "section": "sec", "prompt": "x"}
+        tmp = self._tree([{"path": "evals/guidance/sec/a", "readiness": "n"}],
+                         [{"path": "evals/guidance/sec/b", "reason": "r"}],
+                         {"evals/guidance/sec/a": guide, "evals/guidance/sec/b": guide,
+                          "evals/guidance/sec/c": dict(guide, draft=True)})
+        self.assertEqual(set(compute_gates.expected_guidance(tmp / "evals", "sec", None)), {"a"})
 
 
 if __name__ == "__main__":
