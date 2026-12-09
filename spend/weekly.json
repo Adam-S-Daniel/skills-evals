@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-09T15:58:46Z",
+ "generated_at": "2026-12-09T19:50:57Z",
  "weeks": [
   {
    "week": "2026-10-19",
@@ -94,43 +94,46 @@
   {
    "week": "2026-12-07",
    "table": "2026-11-20",
-   "eval_runs": 1,
+   "eval_runs": 9,
    "plan_meter_points": 0,
-   "run_usd": 1.2125282,
-   "scheduled_usd": 28.999657356162988,
+   "run_usd": 5.448155799999999,
+   "scheduled_usd": 31.38837944069275,
    "api_usd": 0,
-   "run_points": 0.06140121676955087,
-   "scheduled_points": 2.348150393211578,
-   "thread_spend_usd": 759.0294362300042
+   "run_points": 0.30982834218378236,
+   "scheduled_points": 2.5415691854811944,
+   "thread_spend_usd": 812.8242459500042
   }
  ],
+ "scheduled_basis": "estimate",
+ "scheduled_model": "each scheduled task's recorded runs a week times its median run cost, repeated for every week from the first recorded run; the current week for its elapsed part",
  "total": {
   "since": "2026-10-19",
-  "usd": 2624.316868201164,
-  "run_usd": 1753.010314520001,
-  "scheduled_usd": 651.221419176163,
-  "run_points": 105.10756277044463,
-  "scheduled_points": 52.73047928551927,
+  "usd": 2630.9412178856937,
+  "run_usd": 1757.245942120001,
+  "scheduled_usd": 653.6101412606928,
+  "run_points": 105.35598989585887,
+  "scheduled_points": 52.92389807778889,
   "scheduled_since": "2026-10-26",
   "api_usd": 220.08513450499998,
-  "thread_spend_usd": 7236.58846773,
+  "thread_spend_usd": 7290.383277450001,
   "verdicts": 16,
-  "cost_per_verdict": 164.01980426257276
+  "verdicts_including_removed": 19,
+  "cost_per_verdict": 164.43382611785586
  },
  "rates": {
-  "eval_usd_per_point": 17.156689158063497,
+  "eval_usd_per_point": 17.161816878563958,
   "scheduled_task_usd_per_point": 12.35,
   "thread_usd_per_point": 19.019673841721062
  },
  "loop_jobs": {
-  "as_of": "2026-12-09T15:58:46Z",
+  "as_of": "2026-12-09T19:50:57Z",
   "points_per_week": 4.059669665587045,
   "usd_per_week": 50.136920370000006
  },
  "eval_routine": {
-  "as_of": "2026-12-09T15:58:46Z",
-  "points_per_fire": 0.03068328744939271,
-  "fires": 13,
-  "usd_per_fire": 0.37893859999999996
+  "as_of": "2026-12-09T19:50:57Z",
+  "points_per_fire": 0.030709048582995953,
+  "fires": 14,
+  "usd_per_fire": 0.37925675
  }
 }
