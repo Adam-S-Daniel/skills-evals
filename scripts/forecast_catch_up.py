@@ -70,6 +70,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "harness"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import account_week  # noqa: E402
 import allowance_guard  # noqa: E402
 import allowance_points  # noqa: E402
 import budget as budget_file  # noqa: E402
@@ -517,8 +518,6 @@ def recheck_usd_per_week(gates: dict, costs: dict, overhead: float,
     return total
 
 
-#: A Monday 17:00 UTC weekly reset of the account allowance (evals/budget.yml).
-RESET_ANCHOR = datetime(2026, 10, 26, 17, tzinfo=timezone.utc)
 #: A week is whole when its readings start and end within this of its bounds.
 PACE_REPLAY_EDGE = timedelta(hours=6)
 #: The replay's time step: the owner's collector reads the meter every 5 minutes.
@@ -554,22 +553,22 @@ def non_eval_week_curves(readings: list, eval_runs: list, end: datetime,
     are left out): the meter (`seven_day` readings, linear between them)
     less the eval points spent so far that week, never falling, every
     `PACE_REPLAY_STEP`. A week with a manual reset
-    (allowance_guard.MANUAL_RESETS) or readings that miss either edge by more
+    (the calendar's `manual_resets`) or readings that miss either edge by more
     than `PACE_REPLAY_EDGE` is left out. Each item is {"week_start", "total",
     "weight", "curve": [(hours since the reset, points), ...]}, oldest
     first."""
     out = []
-    current = RESET_ANCHOR + WEEK * math.floor((end - RESET_ANCHOR) / WEEK)
+    current = account_week.scheduled_week_start(end)
     for back in range(weeks + math.ceil(fade / 7) + 2, 0, -1):
         start = current - WEEK * back
-        if start < RESET_ANCHOR:
+        if start < account_week.anchor():
             continue
         stop = start + WEEK
         weight = replay_week_weight((end - stop) / timedelta(days=1), weeks, fade)
         if weight <= 0:
             continue
         span = sorted((t, p) for t, p in readings if start <= t < stop)
-        manual = any(start < r < stop for r in allowance_guard.MANUAL_RESETS)
+        manual = account_week.manual_reset_within(start, stop)
         if (len(span) >= 2 and not manual and span[0][0] - start <= PACE_REPLAY_EDGE
                 and stop - span[-1][0] <= PACE_REPLAY_EDGE):
             runs = sorted((t, p) for t, p in eval_runs if start <= t < stop)
@@ -702,16 +701,15 @@ def measured_usd_per_point(results_tree: Path, legacy_rate, scale=1,
 
 def with_resets(span: list) -> list:
     """`span` (sorted meter readings) with a zero reading at each reset that
-    falls strictly between two readings, a weekly one (RESET_ANCHOR plus
-    whole weeks) or a manual one (allowance_guard.MANUAL_RESETS): the meter
+    falls strictly between two readings, a weekly one (the calendar's anchor
+    plus whole weeks) or a manual one (its `manual_resets`): the meter
     restarts from 0 there, so the use up to the first reading after it
     counts as a rise, even when that reading is above the last one before
     the reset (a collector gap across it). A fall with no reset between is a
     misread, and the rise skips it."""
     out = [span[0]]
     for (t0, _), (t1, p1) in zip(span, span[1:]):
-        weekly = RESET_ANCHOR + WEEK * math.floor((t1 - RESET_ANCHOR) / WEEK)
-        resets = [r for r in (weekly, *allowance_guard.MANUAL_RESETS) if t0 < r < t1]
+        resets = account_week.resets_between(t0, t1)
         if resets:
             out.append((max(resets), 0.0))
         out.append((t1, p1))
@@ -1169,9 +1167,8 @@ def eval_pace(runs: list, cap_points: float, now: datetime,
     from the first reset at or after `since` (the basis window's start); the
     median. None when no week did."""
     paces = []
-    start = RESET_ANCHOR
-    if since is not None and since > start:
-        start += WEEK * math.ceil((since - start) / WEEK)
+    start = account_week.first_reset_at_or_after(since) if since is not None \
+        else account_week.anchor()
     while start < now:
         total = 0.0
         for t, points in sorted(runs):

@@ -83,6 +83,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "harness"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import account_week  # noqa: E402
 import allowance_guard as guard  # noqa: E402
 import budget as budget_file  # noqa: E402
 import cache_ttl  # noqa: E402
@@ -128,8 +129,7 @@ def points(fraction) -> float | None:
 
 def next_reset(now: datetime) -> datetime:
     """The account's next scheduled weekly reset after `now`."""
-    weeks = (now - guard.ACCOUNT_WEEK_RESET) // guard.WINDOW + 1
-    return guard.ACCOUNT_WEEK_RESET + weeks * guard.WINDOW
+    return account_week.next_reset(now)
 
 
 def live_reading(used_pct, at: datetime | None, resets: datetime | None,

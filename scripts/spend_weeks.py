@@ -8,7 +8,7 @@ One place computes them, at two moments (skills-evals#1265, section 4.7):
   * every explorer data build (scripts/explorer_public.py `build_spend`), which recomputes them from
     the results tree it already has, so the explorer's eval figures are current to the last ingest.
 
-A cost week starts Monday 17:00 UTC (the account's weekly reset) and is labeled by that date; a run
+A cost week starts at the account's weekly reset (`cost_start` in evals/account-week.yml, Monday 17:00 UTC) and is labeled by that date; a run
 belongs to the week it fired in, whole (`week_of`). Nothing here reads the network or the clock: every
 function takes the week starts (`week_starts`) it works over.
 
@@ -21,16 +21,15 @@ import glob
 import json
 import os
 import sys
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
 from pathlib import Path
 
-import eval_facts
-from eval_facts import cost, fired_at
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "harness"))
+import account_week  # noqa: E402
+import eval_facts  # noqa: E402
+from eval_facts import cost, fired_at  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
-#: A cost week starts Monday 17:00 UTC. Equal to dashboard/build.py's `COST_START`, which a test holds
-#: to this copy until the account-week calendar replaces both (skills-evals#1265 section 4.7).
-COST_START = datetime(2026, 10, 19, 17, 0, tzinfo=timezone.utc)
 WEEK = timedelta(days=7)
 #: The rate a run or fire with no token counts is priced at (evals/budget.yml, its one home).
 BUDGET_CONFIG = REPO / "evals" / "budget.yml"
@@ -46,10 +45,7 @@ def parse(ts: str | None) -> datetime | None:
 
 
 def week_starts(start: datetime, now: datetime) -> list[datetime]:
-    out = [start]
-    while out[-1] + WEEK <= now:
-        out.append(out[-1] + WEEK)
-    return out if now >= start else []
+    return account_week.week_starts(start, now)
 
 
 def week_of(t: datetime | None, starts: list[datetime]) -> int | None:
@@ -154,12 +150,12 @@ def budget_rates(path: Path | str | None = None) -> tuple[float, float] | None:
 
 
 def eval_weeks(tree: Path | str, now: datetime, legacy_rate: float, scale: float = 1,
-               start: datetime = COST_START) -> tuple[dict, float]:
+               start: datetime | None = None) -> tuple[dict, float]:
     """The eval columns of every cost week from `start` to the one holding `now`, from the results tree
     `tree` (the `persistent/eval-results` checkout): ({week label: {"eval_runs", "run_points", "run_usd",
     "api_usd"}}, measured eval dollars per point). The same functions dashboard/build.py `cost_benefit`
     runs, over the same rows (`scored_runs` without guidance results, as the dashboard reads them)."""
-    starts = week_starts(start, now)
+    starts = week_starts(start or account_week.cost_start(), now)
     rows, _bare = eval_facts.scored_runs(str(tree), "")
     counts, _meter = run_counts(rows, starts)
     points, usd, token_usd, token_points = eval_run_points(str(tree), rows, starts, legacy_rate, scale)

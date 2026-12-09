@@ -290,8 +290,8 @@ Three layers enforce it:
 2. **The pre-fire check** (`scripts/allowance_guard.py check`, a step of
    `routine-eval-fire.yml` before the fire, in every mode). It adds up the
    account's current allowance week, from its last weekly reset
-   (`ACCOUNT_WEEK_RESET` plus whole weeks: Monday 17:00 UTC, so daylight
-   saving does not move it; a rolling seven days until 2026-10-26; a manual reset the owner pressed, listed in `MANUAL_RESETS`, starts it at that instant for the rest of its week): each ingested run on `persistent/eval-results` at its
+   (the `anchor` in `evals/account-week.yml` plus whole weeks: Monday 17:00 UTC, so daylight
+   saving does not move it; a rolling seven days until 2026-10-26; a manual reset the owner pressed, listed in its `manual_resets`, starts it at that instant for the rest of its week; `harness/account_week.py` reads the file for the guard, the forecast, the dashboard and the explorer): each ingested run on `persistent/eval-results` at its
    estimated points (its trial summaries' token counts by type, priced as
    below), with no overrun since 2026-11-25 (Adam: "Count runs at their
    measured cost") but plus its routine session's measured cost, once per

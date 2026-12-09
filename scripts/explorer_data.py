@@ -279,6 +279,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import agent_made  # noqa: E402
 import compute_gates  # noqa: E402
+import account_week  # noqa: E402  (harness/, via compute_gates)
 import copy_alert_issues  # noqa: E402
 import draft_new_skill  # noqa: E402
 import eval_scope  # noqa: E402
@@ -2562,7 +2563,9 @@ def build(tree: Path, roster_path: Path, policy_path: Path, evals_dir: Path, as_
         "context_drift_held": drift_held, "fires_without_results": fires,
         "fixture_queue": fixture_queue, "lessons": lesson_doc, "usage": usage_window,
         "evals": evals_doc, "hooks": hooks, "lesson_funnel": funnel, "activity": activity_doc,
-        "spend": explorer_public.build_spend(tree, spend, now)}
+        "spend": explorer_public.build_spend(tree, spend, now),
+        # The account week (evals/account-week.yml): the page labels spend weeks from it.
+        "calendar": account_week.document()}
 
 
 def finish(doc: dict, public_repos: frozenset | None = None) -> str:

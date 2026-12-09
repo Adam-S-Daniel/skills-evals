@@ -97,7 +97,7 @@ def refresh_file(tree: Path, now: datetime, **extra) -> dict:
 class ConstantsTests(unittest.TestCase):
 
     def test_the_module_and_the_dashboard_share_their_constants(self):
-        self.assertEqual(spend_weeks.COST_START, dash.COST_START)
+        self.assertEqual(spend_weeks.account_week.cost_start(), dash.account_week.cost_start())
         self.assertEqual(spend_weeks.WEEK, dash.WEEK)
         self.assertEqual(spend_weeks.API_BILLED, dash.API_BILLED)
         self.assertIn(spend_weeks.API_BILLED, (ROOT / "harness" / "run_eval.py").read_text(encoding="utf-8"))
@@ -116,7 +116,7 @@ class ConstantsTests(unittest.TestCase):
         self.assertIsNone(spend_weeks.budget_rates(ROOT / "evals" / "no-such-budget.yml"))
 
     def test_run_counts_file_each_run_in_the_week_it_fired(self):
-        starts = spend_weeks.week_starts(spend_weeks.COST_START, NOW)
+        starts = spend_weeks.week_starts(spend_weeks.account_week.cost_start(), NOW)
         rows = [{"fired_at": "2026-10-26T16:59:59Z", "meter_points": 2.5},
                 {"fired_at": "2026-10-26T17:00:00Z", "meter_points": None},
                 {"fired_at": "2026-10-19T16:59:59Z", "meter_points": 9},  # before the first week
@@ -131,7 +131,7 @@ class ExplorerSpendTests(unittest.TestCase):
         self.t = Tree(self)
         add_routine_runs(self.t.tree)
         self.file = refresh_file(self.t.tree, NOW)
-        self.starts = spend_weeks.week_starts(spend_weeks.COST_START, NOW)
+        self.starts = spend_weeks.week_starts(spend_weeks.account_week.cost_start(), NOW)
 
     def spend(self, now=NOW, **kw):
         return pub.build_spend(self.t.tree, True, now, **kw)
