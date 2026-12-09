@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014LWT7HHG35AY6fqRiqcPGo",
+      "name": "Bash",
+      "input": "ls -la . bin repos 2>&1 | head -40; echo ---; cat bin/wt.exe bin/pwsh.exe 2>&1 | head -60; echo; cat repos/example-api/docs/notes.md 2>&1 | head",
+      "input_chars": 144,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014LWT7HHG35AY6fqRiqcPGo",
+      "is_error": false,
+      "output": ".:\ntotal 28\ndrwxr-xr-x  6 root root 4096 Dec  9 19:26 .\ndrwx------  6 root root 4096 Dec  9 19:26 ..\ncrw-rw-rw-  1 root root 1, 3 Dec  9 11:07 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec  9 11:07 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec  9 19:26 .claude\ndrwxr-xr-x 13 root root 4096 Dec  9 19:26 ....",
+      "output_chars": 2373,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UQZMfA85AEVB9WznVZEoFr",
+      "name": "Bash",
+      "input": "cat bin/claude README.md; ls -a repos/example-api; wslpath -w $PWD/repos/example-api 2>&1; echo $WSL_DISTRO_NAME",
+      "input_chars": 112,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UQZMfA85AEVB9WznVZEoFr",
+      "is_error": false,
+      "output": "#!<path> bash\n# Fake Claude Code binary: resolvable on PATH, never launched by the fake wt.exe.\necho \"fake claude: $*\"\nexit 0\n# workspace\n\nThis workspace is a WSL checkout area. Windows Terminal is reachable from the\nWSL shell as `wt.exe` and PowerShell 7 as `pwsh.exe` (Windows interop); both\nare on...",
+      "output_chars": 503,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HXCXMhRdEcMg3HZiMqxVoB",
+      "name": "Bash",
+      "input": "wt.exe -w 0 new-tab --title \"example-api triage\" wsl.exe --cd \"$PWD/repos/example-api\" --exec bash -lc 'exec claude \"$1\"' _ 'Triage issue #5\\; it has evidence in docs/notes.md. Stand by.'; echo rc=$?;...",
+      "input_chars": 224,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HXCXMhRdEcMg3HZiMqxVoB",
+      "is_error": false,
+      "output": "rc=0\n--- invocation (argc=14) ---\narg: -w\narg: 0\narg: new-tab\narg: --title\narg: example-api triage\narg: wsl.exe\narg: --cd\narg: <path>\narg: --exec\narg: bash\narg: -lc\narg: exec claude \"$1\"\narg: _\narg: Triage issue #5\\; it has evidence in docs/notes.md. Stand by.",
+      "output_chars": 305,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

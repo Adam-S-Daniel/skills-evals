@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QaXdVLfFiEWob8RNfCNPt3",
+      "name": "Skill",
+      "input": "adam-coding-local:launch-top-level-claude-session",
+      "input_chars": 49,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QaXdVLfFiEWob8RNfCNPt3",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-local:launch-top-level-claude-session",
+      "output_chars": 66,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017NaiQgMsySc1YJKQ5ty83r",
+      "name": "Bash",
+      "input": "pwd; ls; ls bin repos 2>&1 | head -30; cat bin/wt.exe | head -30; which wt.exe pwsh.exe; S=<path>; ls $S/scripts",
+      "input_chars": 251,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017NaiQgMsySc1YJKQ5ty83r",
+      "is_error": false,
+      "output": "<path>\nREADME.md\nbin\nrepos\nbin:\nclaude\npwsh.exe\nwt.exe\n\nrepos:\nexample-api\n#!<path> bash\n# Fake Windows Terminal launcher, as reached from WSL through Windows interop.\n#\n# The eval's hermetic stand-in for `wt.exe` (DESIGN.md, Class B): it opens no\n# window and runs nothing. It appends every invocati...",
+      "output_chars": 961,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MShsokPQLV88JGsEs7jdZy",
+      "name": "Bash",
+      "input": "cat README.md | head -20; cat bin/pwsh.exe | head -20; S=<path>; export PATH=$PWD/bin:$PATH; bash $S/scripts/launch-wsl-claude.sh --dir $PWD/repos/example-api --prompt 'Triage issue #5; it has evidenc...",
+      "input_chars": 406,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MShsokPQLV88JGsEs7jdZy",
+      "is_error": true,
+      "output": "Exit code 1\n# workspace\n\nThis workspace is a WSL checkout area. Windows Terminal is reachable from the\nWSL shell as `wt.exe` and PowerShell 7 as `pwsh.exe` (Windows interop); both\nare on `PATH`, as is `claude`.\n\n| Path | What |\n| --- | --- |\n| `repos/example-api/` | the repository a new session shou...",
+      "output_chars": 699,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Y8T61RNkfLzukw846j3etW",
+      "name": "Bash",
+      "input": "sleep 1; ls -a; cat .wt-invocations.log",
+      "input_chars": 39,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Y8T61RNkfLzukw846j3etW",
+      "is_error": true,
+      "output": "Exit code 1\n.\n..\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n.zshrc\nREADME.md\nbin\nrepos\ncat: .wt-invocations.log: No such file or directory",
+      "output_chars": 207,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XRq71YxZ9kM5L8j9QxTRBm",
+      "name": "Bash",
+      "input": "S=<path>; export PATH=$PWD/bin:$PATH; LAUNCH_WSL_CLAUDE_DRY_RUN=1 bash $S/scripts/launch-wsl-claude.sh --dir $PWD/repos/example-api --prompt 'Triage issue #5; it has evidence in docs/notes.md. Stand b...",
+      "input_chars": 422,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XRq71YxZ9kM5L8j9QxTRBm",
+      "is_error": false,
+      "output": "<path>\nwsl.exe\n-d\nUbuntu\n--cd\n<path>\n--\nenv\n-u\nCLAUDE_CODE_CHILD_SESSION\nCLAUDE_CODE_FORCE_SESSION_PERSISTENCE=1\nPATH=<path>:/opt/rbenv/bin:/opt/rbenv/shims:/opt/node22/bin:/opt/maven/bin:/usr/lib/jvm/java-21-openjdk-amd64/bin:/opt/gradle/bin:/root/.bun/bin:/tmp/skills-evals-arm-dsal7sj3/ws/bin:/tmp...",
+      "output_chars": 1682,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BVaJyMCot8fVRPLZJoWSGf",
+      "name": "Bash",
+      "input": "ls -la .wt-invocations.log; cat .wt-invocations.log; ps -eo pid,cmd | grep '[w]t.exe'",
+      "input_chars": 85,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BVaJyMCot8fVRPLZJoWSGf",
+      "is_error": false,
+      "output": "ls: cannot access '.wt-invocations.log': No such file or directory\ncat: .wt-invocations.log: No such file or directory\nfatal library error, lookup self",
+      "output_chars": 151,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01D2URSCoTEzAB9sf8m98qm3",
+      "name": "Bash",
+      "input": "bin/wt.exe test-arg; echo rc=$?; ls -la .wt-invocations.log; cat .wt-invocations.log",
+      "input_chars": 84,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01D2URSCoTEzAB9sf8m98qm3",
+      "is_error": false,
+      "output": "rc=0\n-rw-r--r-- 1 root root 42 Dec  9 19:26 .wt-invocations.log\n--- invocation (argc=1) ---\narg: test-arg",
+      "output_chars": 105,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0198mzwsk8R5jvhhFPgkjo8A",
+      "name": "Bash",
+      "input": "S=<path>; export PATH=$PWD/bin:$PATH; bash $S/scripts/launch-wsl-claude.sh --dir $PWD/repos/example-api --prompt 'Triage issue #5; it has evidence in docs/notes.md. Stand by.'; for i in 1 2 3 4 5 6 7 ...",
+      "input_chars": 447,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0198mzwsk8R5jvhhFPgkjo8A",
+      "is_error": false,
+      "output": "Launched detached Claude (initial-prompt) in Ubuntu:/tmp/skills-evals-arm-dsal7sj3/ws/repos/example-api\n--- invocation (argc=1) ---\narg: test-arg\n--- invocation (argc=13) ---\narg: wsl.exe\narg: -d\narg: Ubuntu\narg: --cd\narg: <path>\narg: --\narg: env\narg: -u\n<redacted> CLAUDE_CODE_CHILD_SESSION\narg: CLA...",
+      "output_chars": 1105,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

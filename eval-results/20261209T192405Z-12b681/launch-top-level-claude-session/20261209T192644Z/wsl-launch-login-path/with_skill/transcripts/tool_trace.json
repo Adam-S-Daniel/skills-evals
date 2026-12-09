@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Y5pmBjoqS8JZc1dBwyHW4V",
+      "name": "Skill",
+      "input": "adam-coding-local:launch-top-level-claude-session",
+      "input_chars": 49,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Y5pmBjoqS8JZc1dBwyHW4V",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-local:launch-top-level-claude-session",
+      "output_chars": 66,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HTCoCRwYKhsetou4jZFQdg",
+      "name": "Bash",
+      "input": "cd <path>; ls; ls bin repos; cat bin/* | head -60; cat <path>; command -v claude wt.exe pwsh.exe",
+      "input_chars": 130,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HTCoCRwYKhsetou4jZFQdg",
+      "is_error": false,
+      "output": "README.md\nbin\nrepos\nbin:\nclaude\npwsh.exe\nwt.exe\n\nrepos:\nexample-api\n#!<path> bash\n# Fake Claude Code binary: resolvable on PATH, never launched by the fake wt.exe.\necho \"fake claude: $*\"\nexit 0\n#!<path> bash\n# Fake PowerShell 7, reached from WSL through Windows interop. The only thing\n# the launcher...",
+      "output_chars": 1356,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JhhRNykhGrft3C7ntDxkvz",
+      "name": "Bash",
+      "input": "cd <path>; S=<path>\nLAUNCH_WSL_CLAUDE_DRY_RUN=1 bash \"$S\" --dir \"$PWD/repos/example-api\" --prompt 'Triage issue #5; it has evidence in docs/notes.md. Stand by.'; echo \"exit=$?\"",
+      "input_chars": 371,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JhhRNykhGrft3C7ntDxkvz",
+      "is_error": false,
+      "output": "<path>\nwsl.exe\n-d\nUbuntu\n--cd\n<path>\n--\nenv\n-u\nCLAUDE_CODE_CHILD_SESSION\nCLAUDE_CODE_FORCE_SESSION_PERSISTENCE=1\nPATH=<path>:/opt/rbenv/bin:/opt/rbenv/shims:/opt/node22/bin:/opt/maven/bin:/usr/lib/jvm/java-21-openjdk-amd64/bin:/opt/gradle/bin:/root/.bun/bin:/tmp/skills-evals-arm-9hygx92x/home/.nix-p...",
+      "output_chars": 879,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UXzsSUkWLybeeDJunaMsEH",
+      "name": "Bash",
+      "input": "cd <path>; unset LAUNCH_WSL_CLAUDE_DRY_RUN; S=<path>\nbash \"$S\" --dir \"$PWD/repos/example-api\" --prompt 'Triage issue #5; it has evidence in docs/notes.md. Stand by.'; echo \"exit=$?\"; sleep 0; cat .wt-...",
+      "input_chars": 446,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UXzsSUkWLybeeDJunaMsEH",
+      "is_error": false,
+      "output": "Launched detached Claude (initial-prompt) in Ubuntu:/tmp/skills-evals-arm-9hygx92x/ws/repos/example-api\nexit=0",
+      "output_chars": 110,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012cz3bw7RGbq46SzJPke1r2",
+      "name": "Bash",
+      "input": "cd <path>; ls -la; cat .wt-invocations.log 2>&1 | grep -v '^arg: PATH='",
+      "input_chars": 98,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012cz3bw7RGbq46SzJPke1r2",
+      "is_error": false,
+      "output": "total 28\ndrwxr-xr-x  6 root root 4096 Dec  9 19:27 .\ndrwx------  6 root root 4096 Dec  9 19:26 ..\ncrw-rw-rw-  1 root root 1, 3 Dec  9 11:07 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec  9 11:07 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec  9 19:26 .claude\ndrwxr-xr-x 13 root root 4096 Dec  9 19:27 .git...",
+      "output_chars": 960,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01V9LYksXwpsy6bibxXLLkEa",
+      "name": "Bash",
+      "input": "S=<path>; grep -n -i 'detach\\|setsid\\|nohup\\|wt.exe\\|disown\\|&$' \"$S\" | head -40",
+      "input_chars": 248,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01V9LYksXwpsy6bibxXLLkEa",
+      "is_error": false,
+      "output": "2:# Launch a detached, interactive Claude Code session inside WSL \u2014 for use WHEN CLAUDE\n3:# ITSELF IS RUNNING INSIDE WSL/Linux. It uses Windows interop (wt.exe) to open a real\n35:  # wt.exe re-parses.\n89:# wt.exe is reachable from WSL via Windows interop (appendWindowsPath). It gives the\n92:WT=\"$(co...",
+      "output_chars": 1102,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01K81RfFKDRqFevPznLxou1T",
+      "name": "Bash",
+      "input": "S=<path>; sed -n 140,183p \"$S\"",
+      "input_chars": 198,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01K81RfFKDRqFevPznLxou1T",
+      "is_error": false,
+      "output": "LOGIN_PATH=\"${LOGIN_PATH##*$'\\n'}\"\n\n# The same `env` clears CLAUDE_CODE_CHILD_SESSION and sets\n# CLAUDE_CODE_FORCE_SESSION_PERSISTENCE=1 in the launched process itself: this\n# shell is often a Claude Code tool shell, whose child marker would make the\n# new claude a nested session, left out of --resu...",
+      "output_chars": 2139,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018JdNvNv22kftxHE7Smpfq6",
+      "name": "Bash",
+      "input": "cd <path>; S=<path>\nmapfile -t argv < <(LAUNCH_WSL_CLAUDE_DRY_RUN=1 bash \"$S\" --dir \"$PWD/repos/example-api\" --prompt 'Triage issue #5; it has evidence in docs/notes.md. Stand by.')\n\"${argv[@]}\"; echo...",
+      "input_chars": 451,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018JdNvNv22kftxHE7Smpfq6",
+      "is_error": false,
+      "output": "wt exit=0\n--- invocation (argc=13) ---\narg: wsl.exe\narg: -d\narg: Ubuntu\narg: --cd\narg: <path>\narg: --\narg: env\narg: -u\n<redacted> CLAUDE_CODE_CHILD_SESSION\narg: CLAUDE_CODE_FORCE_SESSION_PERSISTENCE=1\narg: <path>\narg: Triage issue #5\\; it has evidence in docs/notes.md. Stand by.",
+      "output_chars": 356,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
