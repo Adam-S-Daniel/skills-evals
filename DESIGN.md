@@ -85,7 +85,7 @@ This is purpose-built for registry skills. Per the #18 caveat, `GHA-bench` is
   `docs/ports/usage-feed.md`; a pinned copy of its schema and fixtures is
   `test/fixtures/ports/usage-feed/`, its commit in `SOURCE`). The block is a
   second reading of `usage.measured`, never a second source: it is built by
-  `harness/usage_feed.py` in the one function that writes a summary
+  `usage_feed.py` (beside `run_eval.py`) in the one function that writes a summary
   (`run_eval._store_summary`), so `_write_summary`, `amend` and
   `_settle_judging` each leave a block equal to a fresh build from the final
   `usage.measured`. It carries the four group tags (`subject`, `target`,
