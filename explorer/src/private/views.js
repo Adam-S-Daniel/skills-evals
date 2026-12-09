@@ -7,10 +7,10 @@ import { clean, parseTime, fmtDateTime, fmtDay, fmtCount, fmtUsd, fmtWeekStart, 
 import { h } from '../core/h.js';
 import { fmtPoints } from '../core/points.js';
 import { hashFor } from '../core/route.js';
-import { table, panel, fold, srcLine, tile, navLink, foldSummary } from '../views/bits.js';
+import { table, panel, fold, srcLine, tile, navLink, foldSummary, guard } from '../views/bits.js';
 import { alertText, alertHref } from '../views/alerts.js';
 import { problemsToggle, PROBLEMS_PANEL, runName } from '../views/ops.js';
-import { rowsOf, some } from './datasets.js';
+import { rowsOf, some, listCell } from './datasets.js';
 import { P } from './strings.js';
 import { conversionView } from './conversion.js';
 import { isTrending, isSettled, alertKindLabel } from '../core/stats.js';
@@ -423,9 +423,9 @@ export function taskCostLine(rows) {
    row whose `what` says why ("No uses in the last 7 days", "Log not found"). */
 function standingYesPanel(dash) {
   const rows = some(dash, 'standing_yes');
-  return rows && panel(P.syH, [h('p', { class: 'note' }, P.syN), table([
+  return rows && guard(P.syH, () => panel(P.syH, [h('p', { class: 'note' }, P.syN), table([
     { label: P.syD, sort: (r) => r.day, cell: (r) => r.date }, col(P.colThread, 'thread', clean), col(P.colWhat, 'what', clean),
-    { label: P.syL, cell: (r) => (r.links || []).map((l) => plink(l.url, clean(l.label))) }], rows)]);
+    { label: P.syL, cell: (r) => listCell(r.links).map((l) => plink(l && l.url, clean(l && l.label))) }], rows)]));
 }
 
 export function makeExt(dash, opts) {
@@ -534,17 +534,17 @@ export function makeExt(dash, opts) {
     },
     opsTop() {
       const rows = some(dash, 'routines');
-      return [panel(P.routinesTable, rows ? [asOf('routines'), taskCostLine(rows), table([
+      return [guard(P.routinesTable, () => panel(P.routinesTable, rows ? [asOf('routines'), taskCostLine(rows), table([
         { label: P.colRoutine, sort: (r) => r.name, cell: (r) => plink(r.link, clean(r.name)) },
         { label: P.colDoes, cell: (r) => clean(r.what) },
         { label: P.colSchedule, cell: (r) => clean(etSchedule(r.schedule, now())) },
         col(P.colLastRun, 'last_run', at),
         col(P.colHealth, 'health', pill),
         col(P.colRunsWeek, 'runs_per_week', n, true), col(P.colPtsRun, 'points_per_run', taskPts, true), col(P.colPtsWeek, 'points_per_week', taskPts, true),
-        { label: P.colNote, cell: (r) => clean(etSchedule(r.note || '', now())) }], rows, { cap: 10 })] : null),
-      panel(P.checkinsHeading, ok('checkins') ? table([
+        { label: P.colNote, cell: (r) => clean(etSchedule(r.note || '', now())) }], rows, { cap: 10 })] : null)),
+      guard(P.checkinsHeading, () => panel(P.checkinsHeading, ok('checkins') ? table([
         col(P.colWhen, 'when', at),
-        { label: P.colWhat, cell: (r) => clean(r.what) }], some(dash, 'checkins')) : null)];
+        { label: P.colWhat, cell: (r) => clean(r.what) }], some(dash, 'checkins')) : null))];
     },
     changesBottom() { return standingYesPanel(dash); },
     runs() {

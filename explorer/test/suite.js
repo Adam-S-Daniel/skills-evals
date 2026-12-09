@@ -1378,6 +1378,24 @@ await test('the standing-yes panel lists the rows with links, or says why there 
   ok(flat(renderRoute(doc(), { name: 'changes', id: null }, { ext })).includes('Steps Claude took on its own judgment'), 'the Changes view shows the panel');
   ok(!flat(renderRoute(doc(), { name: 'activity', id: null }, { ext })).includes('Steps Claude took'), 'the Activity log no longer shows it');
 });
+await test('the standing-yes links draw when the Dashboard hands them over as JSON text (Dec 9 phone error)', () => {
+  // The Dashboard runtime gives a file dataset's nested list to the page as JSON text, not an array.
+  const rows = [{ id: 'r1', day: '2026-12-09', date: 'Dec 9, 2:00 PM', thread: 'T', what: 'w', links: JSON.stringify([{ url: 'https://github.com/o/r/pull/7', label: 'r#7' }]) }];
+  const hrefs = [];
+  (function walk(n) { if (n && n.tag === 'a') hrefs.push(n.attrs.href); if (n && n.children) n.children.forEach(walk); })({ children: [makeExt(fakeDash({ standing_yes: okData(rows) })).changesBottom()] });
+  eq(hrefs.length, 1, 'the link from JSON text is an anchor');
+  eq(new URL(hrefs[0]).pathname, '/o/r/pull/7');
+  const t = flat(makeExt(fakeDash({ standing_yes: okData([Object.assign({}, rows[0], { links: '{not json' })]) })).changesBottom());
+  ok(t.includes('Steps Claude took') && !t.includes(STRINGS.panelFail('')), 'unreadable link text draws the row without links');
+});
+await test('a panel that throws shows its own heading once, never the view name', () => {
+  const quiet = console.error; console.error = () => {};
+  let node;
+  try { node = renderRoute(doc(), { name: 'changes', id: null }, { ext: { changesBottom: () => { throw new TypeError('boom'); } } }); } finally { console.error = quiet; }
+  ok(flat(node).includes(STRINGS.panelFail('TypeError: boom')), 'says why');
+  const heads = findAll(node, (n) => (n.tag === 'h1' || n.tag === 'h2') && textOf(n).trim() === STRINGS.groups.changes);
+  ok(heads.length <= 1, 'the view name heads the view at most once, not the failure too: ' + heads.length);
+});
 await test('R11: no Decisions column, cleanup list or decisions panel is built, and no string for them is left', () => {
   const dash = fakeDash({ cost_benefit_summary: okData([{ key: 'k', label: 'L', value: 1, target: null, status: null, note: '' }]),
     cost_benefit_weeks: okData([{ week: '2026-11-02', run_count: 1, run_points_est: 1, api_usd: 1, dev_usd: 1, dev_points: 1, changes: 0, real_work_reach: 0, owner_messages: 0, decisions: 4 }]),

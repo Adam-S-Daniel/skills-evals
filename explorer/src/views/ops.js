@@ -76,9 +76,9 @@ export function opsView(doc, ctx) {
   const covers = (k) => !!(ext && ext.covers && ext.covers(k));
   return h('div', null,
     timesLine(doc, ['activity']),
-    ext && ext.opsTop ? guard(STRINGS.groups.activity, () => ext.opsTop(ctx)) : null,
+    ext && ext.opsTop ? guard(null, () => ext.opsTop(ctx)) : null,
     guard(STRINGS.opsRuns, () => (covers('runs') ? ext.runs(ctx) : panel(STRINGS.opsRuns, runsView(doc, refMs), PROBLEMS_PANEL))),
     guard(STRINGS.opsPrs, () => (covers('prs') ? ext.prs(ctx) : panel(STRINGS.opsPrs, prsView(doc, refMs)))),
     guard(STRINGS.opsIssues, () => (covers('issues') ? ext.issues(ctx) : panel(STRINGS.opsIssues, issuesView(doc, refMs)))),
-    ext && ext.opsBottom ? guard(STRINGS.groups.activity, () => ext.opsBottom(ctx)) : null);
+    ext && ext.opsBottom ? guard(null, () => ext.opsBottom(ctx)) : null);
 }
