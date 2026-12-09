@@ -783,6 +783,37 @@ class SpendTests(unittest.TestCase):
         explorer_data.finish(on)
         explorer_data.validate(on)
 
+    def test_the_account_section_is_the_ratios_and_the_count_under_the_spend_flag(self):
+        account = {"schema": 1, "generated_at": "2026-12-08T13:00:00Z",
+                   "eval_points": {"week": "2026-11-30", "loop": 8.45, "ai_usage": 8.44},
+                   "calendar": {"unlisted_resets": 1},
+                   "account_ratio": {"days": 7, "low": 0.80123456789, "high": 0.9},
+                   "loop_ratio": {"days": 28, "points": 31.5, "low": None, "high": None}}
+        write(self.t.tree / "checks" / "account.json", account)
+        got = pub.build_account(self.t.tree, True)
+        self.assertEqual(set(got), set(pub.ACCOUNT_KEYS))
+        self.assertEqual(got["unlisted_resets"], 1)
+        self.assertEqual(got["account_ratio"]["low"], 0.80123456789)
+        self.assertNotIn("8.45", json.dumps(got), "the week's own totals are not published")
+        self.assertNotIn("2026-11-30", json.dumps(got))
+        self.assertIsNone(pub.build_account(self.t.tree, False))
+        self.assertIsNone(pub.build_account(self.t.tree / "elsewhere", True))
+        for bad in ({**account, "extra": 1}, {**account, "schema": 2},
+                    {**account, "calendar": {"unlisted_resets": "1"}}):
+            write(self.t.tree / "checks" / "account.json", bad)
+            self.assertIsNone(pub.build_account(self.t.tree, True))
+        write(self.t.tree / "checks" / "account.json", account)
+        on = explorer_data.build(self.t.tree, self.t.roster, self.t.policy, self.t.evals, AS_OF,
+                                 SHA_A, SHA_B, spend=True)
+        self.assertEqual(on["account"], got)
+        explorer_data.finish(on)
+        explorer_data.validate(on)
+        self.assertIsNone(self.t.build()["account"])
+        bad = copy.deepcopy(on)
+        bad["account"]["eval_points"] = {"loop": 1}
+        with self.assertRaises(explorer_data.Refused):
+            explorer_data.finish(bad)
+
     def test_the_committed_export_policy_includes_spend(self):
         self.assertTrue(pub.include_spend(ROOT / "evals" / "public-export.yml"))
         off = write(self.t.root / "export.yml", "include_spend: false\n")
