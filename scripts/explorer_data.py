@@ -607,13 +607,37 @@ def private_census(registry_flags: list[str], evals_dir: Path) -> tuple[dict, di
     return rows, {"as_of": None, **totals}
 
 
+#: _agent-guidance's plain sentence per section, beside the manifest
+#: (agents-md/descriptions.yml, `sections:` id -> text).
+SECTION_DESCRIPTIONS = "descriptions.yml"
+
+
+def section_descriptions(manifest: Path) -> dict:
+    """`sections:` of descriptions.yml beside the manifest, non-empty strings
+    under string ids only; {} when the file is missing or malformed, so an
+    _agent-guidance checkout from before the file existed still builds."""
+    try:
+        doc = yaml.safe_load((manifest.parent / SECTION_DESCRIPTIONS).read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, yaml.YAMLError):
+        return {}
+    sections = doc.get("sections") if isinstance(doc, dict) else None
+    if not isinstance(sections, dict):
+        return {}
+    return {k: v.strip() for k, v in sections.items()
+            if isinstance(k, str) and isinstance(v, str) and v.strip()}
+
+
 def load_manifest(path: Path | None) -> list:
+    """The manifest's rows with an id, each given `description` from
+    descriptions.yml beside it (None without an entry)."""
     if path is None:
         return []
     rows = yaml.safe_load(path.read_text(encoding="utf-8"))
     if not isinstance(rows, list):
         raise ValueError("the guidance manifest is not a list")
-    return [r for r in rows if isinstance(r, dict) and isinstance(r.get("id"), str)]
+    described = section_descriptions(path)
+    return [{**r, "description": described.get(r["id"])}
+            for r in rows if isinstance(r, dict) and isinstance(r.get("id"), str)]
 
 
 def load_causes(path: Path) -> list | None:
@@ -2467,6 +2491,7 @@ def build(tree: Path, roster_path: Path, policy_path: Path, evals_dir: Path, as_
         runs = by_section.get(row["id"], [])
         sections.append({
             "id": row["id"], "heading": row.get("heading", row["id"]),
+            "description": row.get("description"),
             "bytes": row.get("bytes"), "status": row.get("status"),
             "skip_reason": row.get("reason"), "verdict": verdict.get("verdict"),
             "verdict_reason": verdict.get("reason"),

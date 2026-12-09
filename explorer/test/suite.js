@@ -8,7 +8,7 @@ import * as acorn from 'acorn';
 import vm from 'node:vm';
 import os from 'node:os';
 import { spawnSync } from 'node:child_process';
-import { bundle, bundleResult, bundleModule, loadDisplay, applyIssueRepos, buildDatasets, buildPublicPage, buildPrivatePage, buildArtifactPage, singleQuoted } from '../build.js';
+import { bundle, bundleResult, bundleModule, loadDisplay, applyIssueRepos, buildDatasets, buildPublicPage, buildPrivatePage, buildArtifactPage, singleQuoted, compactCss } from '../build.js';
 import { validateDisplay } from '../display-check.js';
 import { registerLoaders } from '../src/private/loaders.js';
 import { readDashboard, dashboardSource, DATASET_ID } from '../src/adapters/dashboard.js';
@@ -371,6 +371,22 @@ await test('made by agents: the split by cause renders as columns, with a cause 
   ok(!text.includes('By agents'), 'the single column is gone');
 });
 
+await test('made by agents: each item says what it enforces, and phones show items as cards', () => {
+  const d = amDoc();
+  d.agent_made.items[0].what = 'Refuses a demo commit.';
+  const node = renderRoute(d, { name: 'spend', id: null }, {});
+  const text = textOf(node);
+  ok(text.includes(STRINGS.colEnforces) && text.includes('Refuses a demo commit.'), text);
+  // On a phone the item rows are cards: the name and the description span them.
+  const tables = findAll(node, (n) => n.tag === 'table' && /\bcards\b/.test(n.attrs.class || ''));
+  ok(tables.length > 0, 'a cards table');
+  const wide = findAll(tables[0], (n) => n.tag === 'td' && /\bwide\b/.test(n.attrs.class || '')).map((n) => n.attrs['data-label']);
+  ok(wide.length > 0 && wide.every((l) => l === STRINGS.colName || l === STRINGS.colEnforces), wide.join(','));
+  // No description (an older document): a dash, never an empty cell.
+  const tds = tables.flatMap((t) => findAll(t, (n) => n.tag === 'td' && n.attrs['data-label'] === STRINGS.colEnforces)).map((n) => textOf(n).trim());
+  eq(tds.join('|'), 'Refuses a demo commit.|' + STRINGS.noValue);
+});
+
 // --- fixture requests (ported from dashboard/build.py's fixture_queue) ----------------------
 const FQ_REF = Date.parse('2026-11-03T12:00:00Z');
 const fqDoc = (kw) => ({ fixture_queue: Object.assign({
@@ -709,6 +725,11 @@ await test('the private page fits an ArtifactData document once JSON-serialized'
   const size = Buffer.byteLength(JSON.stringify({ text: page }), 'utf8');
   ok(size < 262144, 'serialized private page is ' + size + ' bytes, over the 262,144 limit');
 });
+await test('the private page\'s stylesheet drops only whitespace no rule needs', () => {
+  eq(compactCss('.a > .b ,\n  .c { color: red; font-family: "A B", \'C: D\'; }\n@container (max-width: 560px) { .d { x: 1; } }'),
+    '.a>.b,.c{color:red;font-family:"A B",\'C: D\'}@container (max-width:560px){.d{x:1}}');
+  eq(compactCss('.ex td:not([data-label=""])::before { content: attr(data-label); }'), '.ex td:not([data-label=""])::before{content:attr(data-label)}');
+});
 await test('the private page\'s string literals are requoted without changing a value', () => {
   const src = 'module.exports=["plain","it\'s","say \\"hi\\"","back\\\\slash","line\\nbreak","\\u00e9",`tpl "kept"`,/"re"/.source,{"key-1":"v"}["key-1"]];';
   const out = singleQuoted(src);
@@ -771,7 +792,7 @@ await test('the private page lays out by its own width, not the window', () => {
   const priv = fs.readFileSync(PRIVATE_PAGE, 'utf8');
   ok(/#ex-root \{[^}]*container-type: inline-size/.test(priv), '#ex-root is a size container');
   eq((priv.match(/@media \((?:max|min)-width/g) || []).length, 0, 'width @media left in the private page');
-  ok(/@container \(max-width: 760px\)/.test(priv), 'the narrow layout is a container query');
+  ok(/@container \(max-width: ?760px\)/.test(priv), 'the narrow layout is a container query');
   const pub = fs.readFileSync(PAGE, 'utf8');
   ok(/@media \(max-width: 760px\)/.test(pub) && !/@container/.test(pub), 'the public page still uses the window width');
 });
@@ -2094,8 +2115,10 @@ await test('Needs you: every row links to its evidence, a folded row while still
   ok(findAll(summary, (n) => (n.attrs.class || '') === 'fold-shut' && textOf(n).includes('Show all 5')).length === 1, 'a shut fold says Show all 5');
 });
 await test('Folds swap their label on open in every build', async () => {
-  for (const html of [await buildPublicPage(), await buildPrivatePage(), await buildArtifactPage()]) {
-    ok(html.includes('details[open] > summary > .fold-open { display: inline; }') && html.includes('.ex details > summary > .fold-open, .ex details[open] > summary > .fold-shut { display: none; }'), 'the swap rules ship');
+  const rules = ['details[open] > summary > .fold-open { display: inline; }', '.ex details > summary > .fold-open, .ex details[open] > summary > .fold-shut { display: none; }'];
+  // The private page ships its stylesheet compacted.
+  for (const [html, form] of [[await buildPublicPage(), (r) => r], [await buildPrivatePage(), compactCss], [await buildArtifactPage(), (r) => r]]) {
+    ok(rules.every((r) => html.includes(form(r))), 'the swap rules ship');
   }
 });
 await test('Public alerts: an alert with no url links to its subject page', () => {

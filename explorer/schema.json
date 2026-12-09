@@ -2892,6 +2892,16 @@
     "heading": {
      "type": "string"
     },
+    "description": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
     "bytes": {
      "anyOf": [
       {
@@ -3828,6 +3838,13 @@
          "session",
          "memory",
          null
+        ]
+       },
+       "what": {
+        "description": "What the target enforces: a check's or section's plain description, or the first sentence of a skill's.",
+        "type": [
+         "string",
+         "null"
         ]
        },
        "loop_edits": {

@@ -609,6 +609,7 @@ function buildStrings(you) {
   agentMadeNote: (since) => 'Targets by who made them: an agent, the loop or a person. "After the rule" counts agent-made ones from ' + since + ' on, when the guidance began asking agents for them.',
   agentMadeKinds: { check: 'Git hook checks', skill: 'Skills', section: 'Guidance sections' },
   agentMadeKind: { check: 'Check', skill: 'Skill', section: 'Section' },
+  colEnforces: 'What it enforces',
   colTotal: 'Total', colAsked: 'Asked by you', colApproved: 'You approved', colUnasked: 'Agent unasked', colUnclassified: 'Not yet classified', colFromMemory: 'From memory', colCause: 'Cause',
   agentCause: { asked: 'Asked', approved: 'Approved', unasked: 'Unasked', session: 'session', memory: 'memory' },
   colByLoop: 'By the loop', colLoopEdits: 'Loop edits', colByPeople: 'By people', colAfterRule: 'After the rule', colAgentImpact: 'Impact of agent-made', colMade: 'Made', colImpact: 'Impact',
