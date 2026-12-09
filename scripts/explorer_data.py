@@ -277,9 +277,9 @@ import yaml
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-import account_week  # noqa: E402  (harness/, via compute_gates)
 import agent_made  # noqa: E402
 import compute_gates  # noqa: E402
+import account_week  # noqa: E402  (harness/, via compute_gates)
 import copy_alert_issues  # noqa: E402
 import draft_new_skill  # noqa: E402
 import eval_scope  # noqa: E402
