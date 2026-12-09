@@ -42,6 +42,10 @@ field again before the document is written.
   * `spend`: weekly totals from `spend/weekly.json`, only with
     `include_spend: true` (SPEND_WEEK_KEYS; never a per-session or per-thread
     row).
+  * `account`: the two ratios of meter rise to logged points and the count of
+    unlisted pressed resets from `checks/account.json`
+    (scripts/account_checks.py), only with `include_spend: true`; the week's
+    two point figures are not copied (ACCOUNT_KEYS).
 """
 
 from __future__ import annotations
@@ -58,6 +62,7 @@ import eval_facts
 import improve_outcomes
 import loop_activity
 import skill_usage
+import account_checks
 import spend_weeks
 import timeweeks  # harness/, put on sys.path by explorer_data's imports
 
@@ -894,6 +899,25 @@ def _fresh_total(total: dict, eval_weeks: dict) -> dict:
     usd = run_usd + (total["scheduled_usd"] or 0) + api_usd
     return {**total, "run_usd": run_usd, "api_usd": api_usd, "run_points": run_points, "usd": usd,
             "cost_per_verdict": usd / total["verdicts"] if total["verdicts"] else None}
+
+
+#: What the document's `account` copies of `checks/account.json`: the ratios and the count.
+#: The week's two point figures (`eval_points`) are the account's own totals and stay out.
+ACCOUNT_KEYS = ("generated_at", "account_ratio", "loop_ratio", "unlisted_resets")
+
+
+def build_account(tree: Path, enabled: bool) -> dict | None:
+    """The document's `account`: None unless `enabled` and `checks/account.json`
+    is a file account_checks.problems passes. Only ACCOUNT_KEYS are copied, the
+    numbers at full precision; the count and the ratios are null when the
+    file says it could not work them out."""
+    if not enabled:
+        return None
+    doc = _read_json(tree / "checks" / "account.json")
+    if account_checks.problems(doc):
+        return None
+    return {"generated_at": doc["generated_at"], "account_ratio": doc["account_ratio"],
+            "loop_ratio": doc["loop_ratio"], "unlisted_resets": doc["calendar"]["unlisted_resets"]}
 
 
 def _spend_rates(raw) -> dict | None:
