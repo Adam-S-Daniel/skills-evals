@@ -241,7 +241,8 @@ class AcceptTests(GitCase):
         sha = self.commit(files)
         out = self.tmp / "staged"
         result = self.validate(expect=sha, out=out)
-        self.assertEqual(result, {"run_id": RUN_ID, "sha": sha, "files": "3"})
+        self.assertEqual(result, {"run_id": RUN_ID, "sha": sha, "files": "3",
+                                  "feed_blocks_stripped": "0"})
         staged = {str(p.relative_to(out)): p.read_bytes()
                   for p in out.rglob("*") if p.is_file()}
         prefix = f"{ingest.SOURCE_ROOT}/"
