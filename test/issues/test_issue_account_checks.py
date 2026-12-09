@@ -621,7 +621,7 @@ class CensusStepTests(unittest.TestCase):
     def run_script(self, *args, extra=None):
         env = dict(self.env, **(extra or {}))
         return subprocess.run(["bash", str(self.SCRIPT), *args], env=env, capture_output=True,
-                              text=True, timeout=180)
+                              text=True, timeout=180, check=False)
 
     def results_file(self, path="checks/account.json"):
         return self.git("show", f"persistent/eval-results:{path}", cwd=self.origin)
