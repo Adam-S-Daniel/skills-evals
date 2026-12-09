@@ -596,6 +596,7 @@ function buildStrings(you) {
     editSkill: 'The edit passed the improve check on an eval it had not seen.',
     editGuidance: 'The edit passed the guidance check.',
     removeNoBenefit: 'Its eval runs showed no benefit on any model.',
+    removeRetireVerdict: 'Its eval verdict was retire on every model; the PR names each cell\'s class.',
     removeUnused: 'It was not used in real work.',
     removeSkill: 'Its eval runs showed no benefit, or it went unused.',
     removeSection: 'Its eval runs showed no benefit on any model.',
