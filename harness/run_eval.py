@@ -81,6 +81,7 @@ import seed_prep  # noqa: E402
 import answer_leak  # noqa: E402
 import allowance_points  # noqa: E402
 import budget  # noqa: E402
+import usage_feed  # noqa: E402
 import workspace_git  # noqa: E402
 
 
@@ -5327,7 +5328,7 @@ class _RunTelemetry:
                 summary["usage"].update(level)
             except (OSError, ValueError, KeyError, AttributeError):
                 continue
-            path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
+            _store_summary(path, summary)
         self.written = []
 
     def report_lines(self, cli_version: str | None) -> list[str]:
@@ -5447,6 +5448,26 @@ def _capped_details(entries):
     return entries
 
 
+def _store_summary(path: Path, summary: dict) -> None:
+    """Write one summary, carrying the `usage_feed` block that goes with the
+    `usage.measured` it holds NOW. Every write and rewrite of a summary goes
+    through here (`_write_summary`, `_settle_judging`, `_RunTelemetry.finish`),
+    so a judge call added after the first write, or a run-level figure set at
+    the end, never leaves a block that disagrees with the counts beside it.
+    The block is rebuilt, never carried over; a summary the block would take
+    past usage_feed.SUMMARY_MAX_BYTES, or one it cannot be built for, is
+    written without one (harness/usage_feed.py)."""
+    summary.pop("usage_feed", None)
+    usage = summary.get("usage")
+    measured = usage.get("measured") if isinstance(usage, dict) else None
+    block = usage_feed.build(
+        measured, summary.get("run"), usage_feed.tags_from_summary(summary),
+        base_bytes=len(json.dumps(summary, indent=2).encode("utf-8")))
+    if block is not None:
+        summary["usage_feed"] = block
+    path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
+
+
 def _write_summary(results_dir: Path, skill: str | None, arm_name: str,
                    timestamp: str, error: dict | None, agent: dict | None,
                    objective_checks: list | None, judge_result: dict | None,
@@ -5527,8 +5548,7 @@ def _write_summary(results_dir: Path, skill: str | None, arm_name: str,
     summary["sandbox_probe"] = sandbox_probe_status()
     summary["run"] = _TELEMETRY.run(harness_version)
     summary["usage"] = _TELEMETRY.usage(usage_trials)
-    with open(arm_dir / "summary.json", "w", encoding="utf-8") as f:
-        json.dump(summary, f, indent=2)
+    _store_summary(arm_dir / "summary.json", summary)
     if arm_dir / "summary.json" not in _TELEMETRY.written:
         _TELEMETRY.written.append(arm_dir / "summary.json")
     if raw is not None:
@@ -6904,7 +6924,7 @@ def _settle_judging(hold: list, decided: bool) -> None:
             block, models, started, results, outcome, events = entry["call"]()
             _TELEMETRY.amend(summary, "judge", started, results, outcome, events)
         summary["judge"], summary["judge_models_used"] = block, models
-        entry["path"].write_text(json.dumps(summary, indent=2), encoding="utf-8")
+        _store_summary(entry["path"], summary)
         entry["result"]["judge"] = block
 
 

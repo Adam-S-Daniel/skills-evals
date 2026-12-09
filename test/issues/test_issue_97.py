@@ -3356,6 +3356,9 @@ class TestIssue97(unittest.TestCase):
                      tmp / "evals" / "usage-weights.lock")
         shutil.copytree(REPO_ROOT / "vendor", tmp / "vendor",
                         ignore=shutil.ignore_patterns("__pycache__"))
+        # harness/usage_feed.py reads the block checker beside the scripts (#1265).
+        (tmp / "scripts").mkdir()
+        shutil.copy2(REPO_ROOT / "scripts" / "usage_feed_check.py", tmp / "scripts")
         for rel, old, new in replacements:
             path = tmp / "harness" / rel
             source = path.read_text(encoding="utf-8")

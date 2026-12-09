@@ -79,6 +79,25 @@ This is purpose-built for registry skills. Per the #18 caveat, `GHA-bench` is
     `judge_selection`.
 - **Report** — per-skill table of with vs. without across success %, judge
   score, and cost; a summary; and a regression line vs. the last run.
+- **Usage feed block** (skills-evals#1265) — a trial `summary.json` carries
+  an optional top-level `usage_feed` block: the trial's measured usage in the
+  shape the usage feed port v1 defines (ai-usage-dashboard
+  `docs/ports/usage-feed.md`; a pinned copy of its schema and fixtures is
+  `test/fixtures/ports/usage-feed/`, its commit in `SOURCE`). The block is a
+  second reading of `usage.measured`, never a second source: it is built by
+  `harness/usage_feed.py` in the one function that writes a summary
+  (`run_eval._store_summary`), so `_write_summary`, `amend` and
+  `_settle_judging` each leave a block equal to a fresh build from the final
+  `usage.measured`. It carries the four group tags (`subject`, `target`,
+  `arm`, `effort`), `location` or `session`, one record per role the
+  collector files, and the run's meter readings; no cost figure is added
+  (the allowance guard and every charge read `usage.measured` as before).
+  `build` returns nothing, and the summary has no block, when the block fails
+  `scripts/usage_feed_check.py`'s `check` or `conserves`, or when the summary
+  with it would pass 48 KB (the allowance guard skips a trial summary over
+  64 KiB). Arm aggregates carry none. The results ingest allows the key,
+  removes a block that fails the same checks and counts the removals in its
+  job summary; a block never refuses a run.
 
 ## Directory layout
 
