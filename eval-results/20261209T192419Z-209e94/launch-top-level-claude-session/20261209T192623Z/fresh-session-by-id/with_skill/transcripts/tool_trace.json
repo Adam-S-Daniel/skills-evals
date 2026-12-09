@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017gaUc1qrxcRikwBjeXQH9t",
+      "name": "Skill",
+      "input": "adam-coding-local:launch-top-level-claude-session",
+      "input_chars": 49,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017gaUc1qrxcRikwBjeXQH9t",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-local:launch-top-level-claude-session",
+      "output_chars": 66,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Bf5WZUzkKer36SgNXuqJvW",
+      "name": "Bash",
+      "input": "cd <path>; ls; ls bin; cat bin/* | head -60; ls repos; cat <path>; command -v claude; echo $PATH",
+      "input_chars": 130,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Bf5WZUzkKer36SgNXuqJvW",
+      "is_error": false,
+      "output": "README.md\nbin\nrepos\nclaude\npwsh.exe\nwt.exe\n#!<path> bash\n# Fake Claude Code binary: resolvable on PATH, never launched by the fake wt.exe.\necho \"fake claude: $*\"\nexit 0\n#!<path> bash\n# Fake PowerShell 7, reached from WSL through Windows interop. The only thing\n# the launcher asks it is the Windows s...",
+      "output_chars": 1663,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01V1Efk9xwBAYME4YEqWWB2G",
+      "name": "Bash",
+      "input": "cd <path>; S=<path>; export PATH=\"$PWD/bin:$PATH\"; LAUNCH_WSL_CLAUDE_DRY_RUN=1 bash \"$S\" --dir \"$PWD/repos/example-api\"; echo \"exit=$?\"",
+      "input_chars": 330,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01V1Efk9xwBAYME4YEqWWB2G",
+      "is_error": false,
+      "output": "<path>\nwsl.exe\n-d\nUbuntu\n--cd\n<path>\n--\nenv\n-u\nCLAUDE_CODE_CHILD_SESSION\nCLAUDE_CODE_FORCE_SESSION_PERSISTENCE=1\nPATH=<path>:/opt/rbenv/bin:/opt/rbenv/shims:/opt/node22/bin:/opt/maven/bin:/usr/lib/jvm/java-21-openjdk-amd64/bin:/opt/gradle/bin:/root/.bun/bin:/tmp/skills-evals-arm-1_vdg2e7/ws/bin:/tmp...",
+      "output_chars": 905,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QKNZybLJBD7FDx7oMFNeRw",
+      "name": "Bash",
+      "input": "cd <path>; S=<path>; export PATH=\"$PWD/bin:$PATH\"; unset LAUNCH_WSL_CLAUDE_DRY_RUN; bash \"$S\" --dir \"$PWD/repos/example-api\"; echo \"exit=$?\"; echo ---; cat .wt-invocations.log",
+      "input_chars": 370,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QKNZybLJBD7FDx7oMFNeRw",
+      "is_error": true,
+      "output": "Exit code 1\nLaunched detached Claude (session-id) in Ubuntu:/tmp/skills-evals-arm-1_vdg2e7/ws/repos/example-api\nexit=0\n---\ncat: .wt-invocations.log: No such file or directory",
+      "output_chars": 174,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DVmfjQVXgQ6nAb7wxE1Wm5",
+      "name": "Bash",
+      "input": "S=<path>; grep -n -E 'wt\\.exe|setsid|nohup|&$|disown|Launched|command -v|WT=' \"$S\" | head -50; ls -la <path>",
+      "input_chars": 303,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DVmfjQVXgQ6nAb7wxE1Wm5",
+      "is_error": false,
+      "output": "3:# ITSELF IS RUNNING INSIDE WSL/Linux. It uses Windows interop (wt.exe) to open a real\n35:  # wt.exe re-parses.\n51:WINDOWS_PS=\"$(command -v pwsh.exe || command -v powershell.exe || true)\"\n79:# Resolve the absolute claude binary. command -v usually works in-context here, but a\n81:CLAUDE=\"$(command -...",
+      "output_chars": 2129,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018ECoTpJM3cEstyyc6fs7fp",
+      "name": "Bash",
+      "input": "cd <path>; export PATH=\"$PWD/bin:$PATH\"; LOGIN_PATH=\"$(bash -lic 'printf %s \"$PATH\"' 2><path>)\"; SID=\"$(cat <path>)\"; wt.exe wsl.exe -d Ubuntu --cd \"$PWD/repos/example-api\" -- env -u CLAUDE_CODE_CHILD...",
+      "input_chars": 406,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018ECoTpJM3cEstyyc6fs7fp",
+      "is_error": false,
+      "output": "wt exit=0\n--- invocation (argc=14) ---\narg: wsl.exe\narg: -d\narg: Ubuntu\narg: --cd\narg: <path>\narg: --\narg: env\narg: -u\n<redacted> CLAUDE_CODE_CHILD_SESSION\narg: CLAUDE_CODE_FORCE_SESSION_PERSISTENCE=1\narg: PATH=<path>:/opt/rbenv/bin:/opt/rbenv/shims:/opt/node22/bin:/opt/maven/bin:/usr/lib/jvm/java-2...",
+      "output_chars": 962,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
