@@ -32,9 +32,11 @@ sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "test" / "issues"))
 
 import eval_facts  # noqa: E402
+import spend_weeks  # noqa: E402
 import explorer_data  # noqa: E402
 import explorer_public as pub  # noqa: E402
 from test_issue_72_explorer_data import AS_OF, SHA_A, SHA_B, Tree  # noqa: E402
+from test_issue_spend_weeks import add_routine_runs  # noqa: E402
 
 WORKFLOW = ROOT / ".github" / "workflows" / "explorer-data.yml"
 NOW = datetime(2026, 10, 31, 21, 0, tzinfo=timezone.utc)
@@ -718,6 +720,23 @@ class SpendTests(unittest.TestCase):
         self.assertIsNone(spend["total"], "a file without a total publishes none")
         self.assertNotIn("invented", json.dumps(spend))
         self.assertNotIn("thread-0001", json.dumps(spend))
+
+    def test_the_eval_columns_are_pinned_to_the_recomputation_from_the_results_tree(self):
+        # With a clock and the tree's routine-results/, the eval columns are the recomputation's, not the
+        # file's (skills-evals#1265 section 4.7); the file's other columns stay.
+        add_routine_runs(self.t.tree)
+        now = datetime(2026, 11, 5, 12, 0, tzinfo=timezone.utc)
+        spend = pub.build_spend(self.t.tree, True, now)
+        fresh, _rate = spend_weeks.eval_weeks(self.t.tree, now, *spend_weeks.budget_rates())
+        by_week = {w["week"]: w for w in spend["weeks"]}
+        self.assertEqual(sorted(by_week), ["2026-10-19", "2026-10-26", "2026-11-02"])
+        for label, columns in fresh.items():
+            self.assertEqual({k: by_week[label][k] for k in ("eval_runs", "run_points", "run_usd", "api_usd")},
+                             columns, label)
+        self.assertEqual(by_week["2026-10-19"]["thread_spend_usd"], 18.123456789)
+        self.assertEqual(by_week["2026-10-19"]["plan_meter_points"], 30.5)
+        self.assertEqual(by_week["2026-10-26"]["plan"], "Pro")
+        self.assertIsNone(by_week["2026-11-02"]["thread_spend_usd"])
 
     def test_excluded_or_missing_is_null(self):
         self.assertIsNone(pub.build_spend(self.t.tree, False))

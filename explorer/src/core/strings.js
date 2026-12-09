@@ -625,7 +625,7 @@ function buildStrings(you) {
   impactUseChecks: 'Real-work use by git hook check',
   impactSpend: 'Spend',
   impactSpendTotal: (since, pts, evals, sched, schedFrom, api, verdicts, each, apiEach) => 'Since ' + since + ': ' + pts + ' (eval runs ' + evals + ', scheduled tasks ' + sched + (schedFrom ? ' from ' + schedFrom : '') + ') and ' + api + ' API credit for ' + verdicts + ' decided verdicts, ' + each + ' and ' + apiEach + ' each.',
-  impactSpendNote: 'The system\'s own use. Allowance spend is in approximate points (≈; hover for the rate); API credit in dollars.',
+  impactSpendNote: 'The system\'s own use. Allowance spend is in approximate points (≈; hover for the rate); API credit in dollars. Eval runs and API credit are counted at each ingest of results; scheduled tasks and development come from the daily refresh, so a week it has not reached yet reads no value for them. An eval run is counted whole in the week it fired, so a run that straddles a week start can put the eval figure about a point away from the AI Usage dashboard\'s, which counts each hour of the run in its own week.',
   spendTests: 'Eval runs', spendScheduled: 'Scheduled tasks', spendApi: 'API credit', spendTotal: 'Allowance total',
   spendDev: (weeks, since) => 'Development (project threads building the system), apart from all of the above: ' + weeks + (since ? '; ' + since + ' in all' : '') + '.',
   spendWeekHead: (which, start) => (which === 'this' ? 'This week' : which === 'last' ? 'Last week' : start),

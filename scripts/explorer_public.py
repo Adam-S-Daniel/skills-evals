@@ -58,6 +58,7 @@ import eval_facts
 import improve_outcomes
 import loop_activity
 import skill_usage
+import spend_weeks
 import timeweeks  # harness/, put on sys.path by explorer_data's imports
 
 FLEET_OWNERS = ("Adam-S-Daniel", "jodidaniel")
@@ -792,11 +793,25 @@ SPEND_RATES_KEYS = ("eval_usd_per_point", "scheduled_task_usd_per_point", "threa
 _PLAN_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9 ._()+-]{0,39}")
 
 
-def build_spend(tree: Path, enabled: bool) -> dict | None:
+def build_spend(tree: Path, enabled: bool, now: datetime | None = None,
+                budget: tuple | None = None) -> dict | None:
     """The document's `spend`: None unless `enabled` and `spend/weekly.json`
     is a schema 1 file with a `weeks` list. Each week copies SPEND_WEEK_KEYS
     only, numbers kept at full precision; a week with a bad value is dropped
-    whole, and `plan` falls back to the file's top-level `plan`."""
+    whole, and `plan` falls back to the file's top-level `plan`.
+
+    The eval columns are current to the last ingest, not to the daily refresh
+    (skills-evals#1265 section 4.7): with `now` and a results tree that has
+    `routine-results/`, each week's `eval_runs`, `run_points`, `run_usd` and
+    `api_usd` are recomputed from the tree by scripts/spend_weeks.py, the
+    function the refresh runs, and a week the file lacks (the current one,
+    until the next refresh) is added with its scheduled and development
+    columns null. `total` and `rates.eval_usd_per_point` follow from the
+    result. Scheduled and development columns, `plan_meter_points`,
+    `verdicts` and the scheduled totals stay the file's. `budget` is
+    spend_weeks.budget_rates' (legacy rate, scale), read from evals/budget.yml
+    when None; without it, `now` or `routine-results/` the file's eval
+    columns pass through unchanged."""
     if not enabled:
         return None
     doc = _read_json(tree / "spend" / "weekly.json")
@@ -817,9 +832,52 @@ def build_spend(tree: Path, enabled: bool) -> dict | None:
         if not (runs is None or _count(runs)) or not all(v is None or _number(v) for v in numbers):
             continue
         weeks.append({"week": row["week"], "eval_runs": runs, **dict(zip(keys, numbers)), "plan": plan})
+    total = _spend_total(doc.get("total"))
+    rates = _spend_rates(doc.get("rates"))
+    fresh = _fresh_eval_weeks(tree, now, budget)
+    if fresh is not None:
+        eval_weeks, eval_rate = fresh
+        filed = {r["week"] for r in doc["weeks"] if isinstance(r, dict)}
+        for w in weeks:
+            w.update(eval_weeks.get(w["week"], {}))
+        for label, columns in eval_weeks.items():
+            if label not in filed:
+                weeks.append({"week": label, "plan_meter_points": None, "thread_spend_usd": None,
+                              "scheduled_usd": None, "scheduled_points": None, "plan": default_plan, **columns})
+        if total is not None:
+            total = _fresh_total(total, eval_weeks)
+        rates = _spend_rates({**(doc["rates"] if isinstance(doc.get("rates"), dict) else {}),
+                              "eval_usd_per_point": eval_rate})
     weeks.sort(key=lambda w: w["week"], reverse=True)
-    return {"generated_at": _stamp(doc.get("generated_at")), "weeks": weeks,
-            "total": _spend_total(doc.get("total")), "rates": _spend_rates(doc.get("rates"))}
+    return {"generated_at": _stamp(doc.get("generated_at")), "weeks": weeks, "total": total, "rates": rates}
+
+
+def _fresh_eval_weeks(tree: Path, now: datetime | None, budget: tuple | None):
+    """(spend_weeks.eval_weeks' columns by week label, eval dollars per point), or None when they
+    cannot be recomputed: no `now` (or one before the first cost week), no `routine-results/` in the
+    tree, or no readable budget."""
+    if now is None or not (tree / "routine-results").is_dir():
+        return None
+    rates = budget or spend_weeks.budget_rates()
+    if rates is None:
+        return None
+    fresh = spend_weeks.eval_weeks(tree, now, *rates)
+    return fresh if fresh[0] else None
+
+
+def _fresh_total(total: dict, eval_weeks: dict) -> dict:
+    """`total` with its eval parts summed from the recomputed weeks, oldest first, and the system's
+    dollars and per-verdict cost made to agree: dollars are eval runs, scheduled tasks (the file's
+    total) and API credit, as dashboard/build.py cost_benefit adds them."""
+    ordered = [eval_weeks[k] for k in sorted(eval_weeks)]
+    run_usd = api_usd = run_points = 0
+    for w in ordered:
+        run_usd += w["run_usd"]
+        api_usd += w["api_usd"]
+        run_points += w["run_points"]
+    usd = run_usd + (total["scheduled_usd"] or 0) + api_usd
+    return {**total, "run_usd": run_usd, "api_usd": api_usd, "run_points": run_points, "usd": usd,
+            "cost_per_verdict": usd / total["verdicts"] if total["verdicts"] else None}
 
 
 def _spend_rates(raw) -> dict | None:
