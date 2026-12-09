@@ -36,6 +36,7 @@ import allowance_points as ap  # noqa: E402
 import automatic_spend  # noqa: E402
 import budget as budget_file  # noqa: E402
 import forecast_catch_up as forecast  # noqa: E402
+import ingest_routine_results as ingest  # noqa: E402
 import loop_status  # noqa: E402
 import spend_weeks  # noqa: E402
 import test_issue_spend_weeks as sw  # noqa: E402
@@ -76,7 +77,7 @@ def scaled(weights: dict, table_id: str) -> dict:
     return out
 
 
-def two_table_vendor(tmp: Path) -> tuple[Path, Path]:
+def two_table_vendor(tmp: Path, rate: float = T2_RATE) -> tuple[Path, Path]:
     """(lock, vendor): a copy of the vendored package and its lock, with a second table in the index
     (`T2`, effective `EFFECTIVE`, the first table's weights times `FACTOR`) and in the lock's accepted ids."""
     vendor = tmp / "vendor"
@@ -86,7 +87,7 @@ def two_table_vendor(tmp: Path) -> tuple[Path, Path]:
     base = json.loads((data / "weights" / f"{T1}.json").read_text(encoding="utf-8"))
     (data / "weights" / f"{T2}.json").write_text(json.dumps(scaled(base, T2)), encoding="utf-8")
     index = json.loads((data / "index.json").read_text(encoding="utf-8"))
-    index["tables"].append({"id": T2, "effective": EFFECTIVE, "usd_per_point": T2_RATE})
+    index["tables"].append({"id": T2, "effective": EFFECTIVE, "usd_per_point": rate})
     (data / "index.json").write_text(json.dumps(index), encoding="utf-8")
     lock = yaml.safe_load((ROOT / "evals" / "usage-weights.lock").read_text(encoding="utf-8"))
     lock["tables"] = [T1, T2]
@@ -98,10 +99,11 @@ def two_table_vendor(tmp: Path) -> tuple[Path, Path]:
 
 
 @contextlib.contextmanager
-def second_table(tmp: Path, accepted: bool = True):
+def second_table(tmp: Path, accepted: bool = True, rate: float = T2_RATE):
     """The adapter over the two-table test vendor (the index lists T2; the lock accepts it unless
-    `accepted` is False)."""
-    lock, vendor = two_table_vendor(tmp)
+    `accepted` is False). Only the data directory is the copy: the package's code is always imported
+    from the repo's own vendor/ (`ap.PACKAGE_PATH`), so nothing here outlives the temporary directory."""
+    lock, vendor = two_table_vendor(tmp, rate)
     if not accepted:
         doc = yaml.safe_load(lock.read_text(encoding="utf-8"))
         doc["tables"] = [T1]
@@ -192,6 +194,52 @@ class IndexTests(TmpCase):
             self.assertEqual(ap.table_rate(T2_RATE, T2), T2_RATE)
             self.assertEqual(ap.table_rate(T2_RATE, T1), 12.35)
             self.assertEqual(ap.table_rate(T2_RATE, "not-a-table"), T2_RATE)
+
+
+class NoEarlyDropTests(TmpCase):
+    """A table accepted before its `effective` date, with a higher dollar rate, must not make any record
+    charge fewer points while the earlier table is still the one in force."""
+
+    HIGHER = 20.0
+
+    def record(self, **extra) -> dict:
+        return {"run_id": "20261030T100000Z-aaaaaa", "agent_usd": 6.0, "judge_usd": 0.0, "guard_usd": 0.0,
+                "trigger_calls": 0, "proposal": None, "points": None, "mode": "skill-edit", "target": "x",
+                **extra}
+
+    def test_a_record_with_no_points_is_charged_at_the_rate_of_the_table_in_force_then(self):
+        limits = {**LIMITS, "legacy_usd_per_point": self.HIGHER}  # the budget a pin bump to T2 would carry
+        with second_table(self.tmp, rate=self.HIGHER):
+            self.assertEqual(ap.newest_table(), T2)
+            self.assertEqual(ap.current_table(BEFORE), T1)
+            self.assertAlmostEqual(guard.record_charge(self.record(), limits, 0.5), 6.0 / 12.35 / 100, places=12)
+            # A record with points but none naming a table (schema 2) is the same for its dollars-only rest.
+            tokens = {"points": 1.0, "low": 1.0, "high": 1.0, "usd": 2.0, "complete": True}
+            self.assertAlmostEqual(guard.record_charge(self.record(points=tokens), limits, 0.5),
+                                   (1.0 + (6.0 - 2.0) / 12.35) / 100, places=12)
+
+    def test_a_lower_budget_rate_still_charges_more_and_one_table_is_unchanged(self):
+        low = {**LIMITS, "legacy_usd_per_point": 6.0}
+        self.assertAlmostEqual(guard.record_charge(self.record(), low, 0.5), 6.0 / 6.0 / 100, places=12)
+        self.assertAlmostEqual(guard.record_charge(self.record(), LIMITS, 0.5), 6.0 / 12.35 / 100, places=12)
+
+    def test_a_week_priced_at_the_older_table_keeps_its_rate_while_the_newer_one_is_accepted(self):
+        blocks = [{"agent": {"calls": 1, "models": None, "cost_usd": 3.0}}]
+        with second_table(self.tmp, rate=self.HIGHER):
+            early = ap.estimate_blocks(blocks, self.HIGHER, table_id=ap.current_table(BEFORE))
+        self.assertAlmostEqual(early["points"], 3.0 / 12.35, places=12)
+
+
+class IngestEstimateTests(TmpCase):
+
+    def test_a_run_id_with_no_fire_time_is_rejected_not_a_traceback(self):
+        run_id = "20261399T100000Z-abcdef"  # matches the run id shape; month 13
+        summary = self.tmp / "routine-results" / run_id / "k" / "summary.json"
+        summary.parent.mkdir(parents=True)
+        summary.write_text(json.dumps({"usage": {"cost_estimate": {"usd": 1.0, "reasons": {}}}}),
+                           encoding="utf-8")
+        with self.assertRaisesRegex(ingest.Rejected, "no fire time"):
+            ingest.estimate(self.tmp, run_id)
 
 
 class EstimateTests(TmpCase):

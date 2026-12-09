@@ -1731,8 +1731,14 @@ def estimate(tree: Path, run_id: str) -> dict:
     legacy_rate = _legacy_rate()
     scale = _allowance_scale()
     # As charged: the table in force when the run fired, not when it was ingested.
-    table_id = _harness()[0].charged_table(
-        datetime.strptime(run_id[:16], "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc))
+    allowance_points = _harness()[0]
+    try:
+        fired = datetime.strptime(run_id[:16], "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc)
+        table_id = allowance_points.charged_table(fired)
+    except allowance_points.LockError:
+        raise
+    except ValueError:
+        raise Rejected("run id has no fire time a weight table prices") from None
     why = ("no run ingested before this one measured both a weekly meter delta "
            "and the dollars it spans")
     invocations = []

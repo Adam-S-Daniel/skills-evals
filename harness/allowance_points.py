@@ -135,9 +135,15 @@ def read_lock(path: Path | None = None, vendor: Path | None = None) -> dict:
     return lock
 
 
+#: Where the package's code is imported from: this repo's own `vendor/`, never `VENDOR`, which a test
+#: may point at a temporary copy whose data it edits. Importing from a copy that is later deleted
+#: would leave `usage_weights` pointing at files that are gone.
+PACKAGE_PATH = ROOT / "vendor"
+
+
 def _package():
-    if str(VENDOR) not in sys.path:
-        sys.path.insert(0, str(VENDOR))
+    if str(PACKAGE_PATH) not in sys.path:
+        sys.path.insert(0, str(PACKAGE_PATH))
     import usage_weights  # noqa: PLC0415 (vendored, path set above)
     return usage_weights
 
@@ -216,6 +222,20 @@ def table_rate(rate: float, table_id: str, lock: Path | None = None) -> float:
     rate. A table the lock does not accept leaves `rate` as it is."""
     try:
         return rate if table_id == newest_table(lock) else rate_for(table_id, lock)
+    except LockError:
+        return rate
+
+
+def record_rate(rate: float, table_id: str, lock: Path | None = None) -> float:
+    """The dollars per point for a stored record's dollars-only part, from the
+    table that priced it (or was in force when it ran): the lower of `rate`, the
+    budget's `legacy_usd_per_point`, and the index's rate for the table. The
+    budget can raise a charge (a lower rate) but never lower one below the
+    index, so accepting a table with a higher rate before its `effective` date
+    cannot charge an earlier record fewer points. A table the lock does not
+    accept leaves `rate` as it is."""
+    try:
+        return min(rate, rate_for(table_id, lock))
     except LockError:
         return rate
 

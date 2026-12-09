@@ -823,9 +823,13 @@ def record_charge(record: dict, limits: dict, unit_charge: float) -> float | Non
         rest = max(0.0, dollars - tokens["usd"])
         if rest > EPSILON and rate is None:
             return None
-        if rate is not None and tokens.get("table") is not None:
-            # As charged: the rate of the table that priced the record.
-            rate = allowance_points.table_rate(rate, tokens["table"])
+    if rate is not None:
+        # As charged: the rate of the table that priced the record, or for one with no
+        # table (no tokens, or schema 2) the table in force when its run id was stamped.
+        table_id = (tokens or {}).get("table") or allowance_points.charged_table(
+            _parse_stamp(record["run_id"][:16]))
+        rate = allowance_points.record_rate(rate, table_id)
+    if tokens is not None:
         # The record's points and the legacy rate are Ultra-table points.
         charge = (tokens["points"] + (rest / rate if rest > EPSILON else 0.0)) \
             * scale / 100
