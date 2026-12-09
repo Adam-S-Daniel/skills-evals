@@ -12,9 +12,10 @@ import { VERDICT_CHIPS } from '../core/stats.js';
 import { noUseShare } from './utility.js';
 import { weekChart, weekScale } from './weekchart.js';
 import { spendText, fmtPoints } from '../core/points.js';
-const num = (x) => (typeof x === 'number' && isFinite(x) ? x : null);
+import { isNum } from '../core/util.js';
+const num = (x) => (isNum(x) ? x : null);
 
-const usd = (x) => (typeof x === 'number' && isFinite(x) ? fmtUsd(x) : STRINGS.noValue);
+const usd = (x) => (isNum(x) ? fmtUsd(x) : STRINGS.noValue);
 
 function hookWeeksView(doc, refMs) {
   const weeks = hookWeeks(doc);

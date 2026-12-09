@@ -4,6 +4,7 @@ import { useGlossVoice } from './glosses.js';
 import { SCHEMA_VERSION, WINDOW_WEEKS, MIN_PAIRED_RUNS, HELPS_MIN_GAIN, WORSE_TOLERANCE, pts, ordinal, countWord } from './rules.js';
 import { fmtUsd } from './format.js';
 import { ZONE_ABBR, utcDayStartWords, spendWeekStartWords } from './zone.js';
+const BAR_NOTE = ' The bar is the share of checks passed in these eval runs.';
 
 /* The footnote on UTC-counted days: when such a day starts in the display zone. */
 const dayNote = (lead) => lead + utcDayStartWords() + '. Every clock time is ' + ZONE_ABBR + '.';
@@ -187,12 +188,12 @@ function buildStrings(you) {
     guidance: (m) => 'Checks passed on ' + m + ', by arm',
     whole: (m) => 'Checks passed on ' + m + ': all the guidance vs none' },
   barDefs: {
-    with: 'The normal setup, including this skill. The bar is the share of checks passed in these eval runs.',
-    without: 'The same setup with only this skill taken out. The bar is the share of checks passed in these eval runs.',
-    section: 'Claude had this section and no other guidance. The bar is the share of checks passed in these eval runs.',
-    none: 'Claude had no guidance at all. The bar is the share of checks passed in these eval runs.',
-    all: 'The full guidance, every section. The bar is the share of checks passed in these eval runs.',
-    ablated: 'The full guidance with only this section taken out. The bar is the share of checks passed in these eval runs.'
+    with: 'The normal setup, including this skill.' + BAR_NOTE,
+    without: 'The same setup with only this skill taken out.' + BAR_NOTE,
+    section: 'Claude had this section and no other guidance.' + BAR_NOTE,
+    none: 'Claude had no guidance at all.' + BAR_NOTE,
+    all: 'The full guidance, every section.' + BAR_NOTE,
+    ablated: 'The full guidance with only this section taken out.' + BAR_NOTE
   },
   // The whole-guidance comparison taken apart (views/wholecharts.js).
   spreadTitle: 'Checks passed section by section: all the guidance vs none',
