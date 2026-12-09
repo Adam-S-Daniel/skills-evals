@@ -40,15 +40,11 @@ import account_week  # noqa: E402
 from eval_facts import (add_costs, arm_model, cli_version, cost, fired_at, iso, judge,  # noqa: E402,F401
                         objective, scored_runs)
 import loop_activity  # noqa: E402
+from spend_weeks import (API_BILLED, api_billed_usd, eval_rate as measured_eval_rate, eval_run_points,  # noqa: E402,F401
+                         parse, run_counts, week_of, week_starts)
 
 PLACEHOLDER_ID = "none"
 HB_FIXED_WINDOW = timedelta(days=7)
-
-
-def parse(ts):
-    if not ts:
-        return None
-    return datetime.fromisoformat(ts.replace("Z", "+00:00"))
 
 
 def day_text(d):
@@ -485,9 +481,6 @@ BAR_DUE = "2026-12-15"
 BAR_JUDGED_AT = datetime(2026, 12, 16, tzinfo=timezone.utc)
 BAR_MIN_CHANGES = 3
 BAR_MAX_BUILD_POINTS = 10
-# The run-level `usage.reasons.meter` of an API-billed summary (harness/run_eval.py `_API_BILLED`);
-# a test holds this copy to the harness's.
-API_BILLED = "API-billed run: the subscription's account meter does not apply"
 # Loop PR head-branch prefix -> kind of change.
 LOOP_KINDS = {"eval-improve/": "edit", "draft-skill/": "new skill", "retire-skill/": "removal",
               "eval-guidance-improve/": "guidance edit", "retire-guidance/": "guidance removal"}
@@ -507,17 +500,6 @@ def load_jsonl(path):
             if isinstance(row, dict) and row.get("v", 1) == 1:
                 rows.append(row)
     return rows
-
-
-def week_starts(start, now):
-    return account_week.week_starts(start, now)
-
-
-def week_of(t, starts):
-    """Index of the week holding instant t, or None outside the weeks."""
-    if t is None or not starts or t < starts[0] or t >= starts[-1] + WEEK:
-        return None
-    return int((t - starts[0]) / WEEK)
 
 
 def spread(amount, a, b, starts):
@@ -592,36 +574,6 @@ def budget_allowance_scale(path=None):
         return 1
 
 
-def eval_run_points(er, plan_rows, starts, legacy_rate, scale=1):
-    """({week index: points}, {week index: dollars}, token dollars, token points) of the routine eval runs under
-    `routine-results/`, each run's approximate allowance points from its trial summaries' token counts by type
-    (scripts/allowance_guard.py run_points; a role with none at `legacy_rate`). A run whose summaries cannot be
-    priced that way is its scored rows' dollars (`plan_rows`, eval_facts.scored_runs) at `legacy_rate`. The
-    last two are summed over runs priced wholly from tokens: their ratio is the measured eval dollars per point."""
-    import allowance_guard
-    row_usd = {}
-    for r in plan_rows:
-        row_usd[r["run_id"]] = row_usd.get(r["run_id"], 0) + (r.get("cost_usd") or 0)
-    points, usd, token_usd, token_points = {}, {}, 0.0, 0.0
-    for run_dir in allowance_guard.all_runs(Path(er)):
-        try:
-            i = week_of(parse(fired_at(run_dir.name)), starts)
-        except ValueError:
-            continue
-        if i is None:
-            continue
-        found = allowance_guard.run_points(run_dir, legacy_rate, scale)
-        if found is None:
-            spent = row_usd.get(run_dir.name, 0)
-            found = {"points": spent / legacy_rate * scale, "usd": spent, "from_tokens": False}
-        points[i] = points.get(i, 0) + found["points"]
-        usd[i] = usd.get(i, 0) + found["usd"]
-        if found["from_tokens"]:
-            token_usd += found["usd"]
-            token_points += found["points"]
-    return points, usd, token_usd, token_points
-
-
 def thread_usd_per_point(rows, build_usd, starts, now, eval_points, other_points=None):
     """(project-thread dollars per point or None, basis, weeks used), derived from the account meter.
 
@@ -648,30 +600,6 @@ def thread_usd_per_point(rows, build_usd, starts, now, eval_points, other_points
     return usd / points, (f"thread dollars over the account meter's weekly reading less eval and scheduled-task points, {weeks} complete "
                           "weeks; the meter also counts use outside this project, so development points are an upper "
                           "bound"), weeks
-
-
-def api_billed_usd(er, starts):
-    """{week index: dollars} of API-billed eval runs (eval.yml's `results/` tree).
-
-    The marker is the run-level `usage.reasons.meter` that harness/run_eval.py writes into every summary
-    of an API-billed run; the week is the summary's `usage.started_at`. Trial summaries are skipped:
-    their arm's summary already carries their sum."""
-    out = {}
-    for path in sorted(glob.glob(os.path.join(er, "results", "**", "summary.json"), recursive=True)):
-        if "trial-" in path:
-            continue
-        try:
-            d = json.load(open(path))
-        except ValueError:
-            continue
-        usage_ = d.get("usage") if isinstance(d, dict) else None
-        if not isinstance(usage_, dict) or (usage_.get("reasons") or {}).get("meter") != API_BILLED:
-            continue
-        i = week_of(parse(usage_.get("started_at") or usage_.get("ended_at")), starts)
-        spent = cost(d)
-        if i is not None and spent:
-            out[i] = out.get(i, 0) + spent
-    return out
 
 
 def loop_changes(prs):
@@ -757,7 +685,7 @@ def cost_benefit(er, plan_rows, usage_rows, samples, owner_msgs, prs, explorer, 
     scale = budget_allowance_scale()
     run_pts, run_usd_week, token_usd, token_points = eval_run_points(er, plan, starts, legacy_rate, scale)
     # Dollars per point of the account's own week: the legacy rate is per Ultra point.
-    eval_rate = token_usd / token_points if token_usd > 0 and token_points > 0 else legacy_rate / scale
+    eval_rate = measured_eval_rate(token_usd, token_points, legacy_rate, scale)
     eval_rate_basis = ("measured: dollars over estimated points of the eval runs priced from token counts"
                        if token_points > 0 else "no eval run has token counts yet: evals/budget.yml legacy_usd_per_point")
     sched_usd = scheduled_week_usd(sched, starts, now)
@@ -771,18 +699,18 @@ def cost_benefit(er, plan_rows, usage_rows, samples, owner_msgs, prs, explorer, 
     changes = [c for c in loop_changes(prs) if week_of(c["merged_at"], starts) is not None]
     verdicts = decided_count(explorer)
     msgs = {m["message_id"]: m for m in owner_msgs if m.get("message_id") and parse(m.get("sent_at"))}
+    run_count, run_meter = run_counts(plan, starts)
     weeks, run_usd, week_run_usds = [], 0, []
     for i, s in enumerate(starts):
         label, end = s.date().isoformat(), s + WEEK
-        mine = [r for r in plan if week_of(parse(r["fired_at"]), starts) == i]
-        run_meter_points = sum(r["meter_points"] or 0 for r in mine)
+        run_meter_points = run_meter.get(i, 0)
         week_run_usd = run_usd_week.get(i, 0)
         run_usd += week_run_usd
         week_run_usds.append(week_run_usd)
         run_points_est = run_pts.get(i, 0)
         sched_points = sched_pts.get(i)
         weeks.append({
-            "week": label, "run_count": len(mine), "run_points_est": run_points_est, "run_meter_points": run_meter_points,
+            "week": label, "run_count": run_count.get(i, 0), "run_points_est": run_points_est, "run_meter_points": run_meter_points,
             "sched_points": sched_points,
             "total_points": None if sched_points is None else run_points_est + sched_points,
             "api_usd": api.get(i, 0), "dev_usd": dev_usd.get(i, 0), "dev_points": to_dev_points(dev_usd.get(i, 0)),

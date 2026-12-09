@@ -2563,7 +2563,7 @@ def build(tree: Path, roster_path: Path, policy_path: Path, evals_dir: Path, as_
         "context_drift_held": drift_held, "fires_without_results": fires,
         "fixture_queue": fixture_queue, "lessons": lesson_doc, "usage": usage_window,
         "evals": evals_doc, "hooks": hooks, "lesson_funnel": funnel, "activity": activity_doc,
-        "spend": explorer_public.build_spend(tree, spend),
+        "spend": explorer_public.build_spend(tree, spend, now),
         # The account week (evals/account-week.yml): the page labels spend weeks from it.
         "calendar": account_week.document()}
 

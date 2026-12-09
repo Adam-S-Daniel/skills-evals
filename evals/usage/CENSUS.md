@@ -564,6 +564,15 @@ private repository: branch `persistent/usage-events` of
 - **Regenerable for the last 8 weeks only.** If the branch is deleted, the
   next run recreates it as an orphan with a README, from what the machine
   still holds: the census window. Anything older exists only on the branch.
+- **A guard against that loss (optional).** With both `USAGE_EVENTS_URL` and
+  `USAGE_EVENTS_MIRROR` in the script's environment, a remote that lacks the
+  branch while the bare mirror at `USAGE_EVENTS_MIRROR` holds it is a deleted
+  branch, not a first run: the private step fails by name
+  (`branch vanished from the remote; the mirror still holds it, not
+  re-creating`), creates no orphan, and the public census is carried as for any
+  failed fetch. The caller keeps the mirror (a `git fetch` of `persistent/*`
+  into a bare repository, never pruned); wsl-automation's census wrapper does.
+  With either unset, nothing changes.
 - **No ruleset.** Rulesets cannot protect a branch of that private repository
   on this plan, so nothing guards it against deletion or a force push.
 - **Failure is isolated.** A private publish that fails prints one line

@@ -1369,6 +1369,10 @@ await test('recommendation 6: spend shows this week and last week side by side i
   const old = flat(renderRoute(doc({ spend: { generated_at: '2026-11-12T01:00:00Z', weeks: weeks.map((w) => ({ week: w.week, eval_runs: 1, plan_meter_points: 1, api_usd: 1, thread_spend_usd: 1 })) } }), { name: 'spend', id: null }, {}));
   ok(old.includes('Mon Nov 9') && !old.includes('In the last 30 days'), 'data without points or a ledger still renders, with no total or share');
   eq(spendWeeks(doc({ spend: { weeks: [{ week: '2026-11-09', api_usd: 1, thread_spend_usd: 1 }] } }))[0].evals, null, 'a missing part is no value');
+  // The current week, before the daily refresh has reached it: the eval parts are the ingest's, the rest null.
+  const current = flat(renderRoute(doc({ generated_at: '2026-11-12T17:00:00Z', spend: { generated_at: '2026-11-12T01:00:00Z', weeks: [{ week: '2026-11-09', eval_runs: 2, plan_meter_points: null, api_usd: 0, thread_spend_usd: null, run_usd: 5, scheduled_usd: null, run_points: 12, scheduled_points: null, plan: null }], rates: RATES } }), { name: 'spend', id: null }, {}));
+  ok(current.includes('\u224812.0 points') && current.includes(STRINGS.noValue), 'a week with null scheduled and development parts renders: ' + current.slice(0, 600));
+  ok(current.includes('counted whole in the week it fired') && current.includes('a week it has not reached yet reads no value'), 'the note says where each figure comes from');
   // Old data does not call an old week this one: the label follows the data's own time.
   const stale = flat(renderRoute(doc({ generated_at: '2026-11-25T17:00:00Z', spend: { weeks } }), { name: 'spend', id: null }, {}));
   ok(!stale.includes('This week') && !stale.includes('Last week') && stale.includes('Mon Nov 9 from Nov 9, 2026, 12:00 PM ET'), stale.slice(0, 500));
