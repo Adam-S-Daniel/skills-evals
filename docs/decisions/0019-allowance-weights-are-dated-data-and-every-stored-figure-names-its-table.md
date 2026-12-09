@@ -95,12 +95,12 @@ strict gate safe:
    priced a stored cost (#1274 section 4.2: the earlier prior priced
    nothing). A reader that instead refused the row would hide a week.
 
-For improve cost records the ingest accepts only `schema_version` 3 from a
-new push. `check_record`, which the guard also uses to read the records
-already on the results branch, still accepts versions 1 and 2, so no stored
-record is dropped and no fire's charge changes. A record from a run that
-started before the merge and is pushed after it is refused: its fire keeps
-the unit charge, the safe direction, and the failed ingest is the usual alarm.
+For improve cost records, `check_record` (which the ingest and the guard
+share) accepts versions 1 and 2 as before and requires `table` in the
+`points` of version 3. A run that started before the merge and pushes a
+schema 2 record after it is therefore still accepted, so the merge turns no
+ingest red; new records are schema 3 because `summarize` writes it. No stored
+record is dropped and no fire's charge changes.
 
 ## Consequences
 

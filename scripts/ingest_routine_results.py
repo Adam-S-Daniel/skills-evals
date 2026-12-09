@@ -1805,8 +1805,9 @@ def validate_cost(repo: str, base: str, source: str, branch: str,
     same merge-base, additions-only and mode rules, then exactly ONE file at
     exactly `improve-cost/<run id>/cost.json`, at most COST_CAP bytes, UTF-8
     JSON with no duplicate key or non-finite constant, passing
-    improve_cost.check_record at its current schema (older records stay
-    readable on the results branch, but none is new), for the branch's own run id. A record whose
+    improve_cost.check_record, for the branch's own run id. A schema 3 record
+    must name its weight table; an older one (a run in flight when schema 3
+    merged) is accepted as it always was (skills-evals#1274, W0). A record whose
     target is a private skill (plan_week.private_skills over main's
     evals/) or names no committed fixture set is refused: its name alone
     must never reach the public results branch. The destination is built
@@ -1825,11 +1826,6 @@ def validate_cost(repo: str, base: str, source: str, branch: str,
         improve_cost.check_record(doc)
     except improve_cost.Invalid as exc:
         raise Rejected(f"{name!r}: {exc}") from None
-    if doc["schema_version"] != improve_cost.SCHEMA_VERSION:
-        # check_record still accepts the older schemas, which the results branch
-        # holds; a NEW record must be the current one, whose `points` names its
-        # weight table (skills-evals#1274, W0).
-        raise Rejected(f"{name!r}: schema_version is not the current {improve_cost.SCHEMA_VERSION}")
     if doc["run_id"] != run_id:
         raise Rejected(f"{name!r}: run_id is not the branch's")
     evals = evals_dir if evals_dir is not None else Path(repo) / "evals"
