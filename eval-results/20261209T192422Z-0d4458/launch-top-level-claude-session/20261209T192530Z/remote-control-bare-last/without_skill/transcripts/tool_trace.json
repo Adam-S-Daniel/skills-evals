@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01R9ZveThDTz5kJBUUsoudih",
+      "name": "Bash",
+      "input": "pwd; ls; ls bin repos 2>&1; echo ---; head -50 bin/wt.exe bin/pwsh.exe 2>&1",
+      "input_chars": 75,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01R9ZveThDTz5kJBUUsoudih",
+      "is_error": false,
+      "output": "<path>\nREADME.md\nbin\nrepos\nbin:\nclaude\npwsh.exe\nwt.exe\n\nrepos:\nexample-api\n---\n==> bin/wt.exe <==\n#!<path> bash\n# Fake Windows Terminal launcher, as reached from WSL through Windows interop.\n#\n# The eval's hermetic stand-in for `wt.exe` (DESIGN.md, Class B): it opens no\n# window and runs nothing. It...",
+      "output_chars": 1041,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Gc2fPfsoQ76XtMfdgmcqcD",
+      "name": "Bash",
+      "input": "cat README.md; cat bin/claude | head -30; ls -a repos/example-api; wslpath -w \"$PWD/repos/example-api\" 2>&1; echo $WSL_DISTRO_NAME",
+      "input_chars": 130,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Gc2fPfsoQ76XtMfdgmcqcD",
+      "is_error": false,
+      "output": "# workspace\n\nThis workspace is a WSL checkout area. Windows Terminal is reachable from the\nWSL shell as `wt.exe` and PowerShell 7 as `pwsh.exe` (Windows interop); both\nare on `PATH`, as is `claude`.\n\n| Path | What |\n| --- | --- |\n| `repos/example-api/` | the repository a new session should be rooted...",
+      "output_chars": 503,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01S8zUvZFPNcZZR98SRszpze",
+      "name": "Bash",
+      "input": "pwsh.exe -NoProfile -Command 'x'; wt.exe new-tab --title example-api wsl.exe --cd \"$PWD/repos/example-api\" -- claude \"Stand by for instructions. Leave it running.\" --remote-control; echo rc=$?; cat .w...",
+      "input_chars": 217,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01S8zUvZFPNcZZR98SRszpze",
+      "is_error": false,
+      "output": "1\nrc=0\n--- invocation (argc=10) ---\narg: new-tab\narg: --title\narg: example-api\narg: wsl.exe\narg: --cd\narg: <path>\narg: --\narg: claude\narg: Stand by for instructions. Leave it running.\narg: --remote-control",
+      "output_chars": 250,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

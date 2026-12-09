@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0191Z3bQFHZFHmPWGVsn2jfu",
+      "name": "Skill",
+      "input": "adam-coding-local:launch-top-level-claude-session",
+      "input_chars": 49,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0191Z3bQFHZFHmPWGVsn2jfu",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-local:launch-top-level-claude-session",
+      "output_chars": 66,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011TnE15vyuAcHCHtS19nBtt",
+      "name": "Bash",
+      "input": "ls; ls bin repos 2>&1 | head -30; D=<path>; ls $D/scripts; echo $PATH | tr ':' '\\n' | head -5; which wt.exe pwsh.exe",
+      "input_chars": 255,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011TnE15vyuAcHCHtS19nBtt",
+      "is_error": false,
+      "output": "README.md\nbin\nrepos\nbin:\nclaude\npwsh.exe\nwt.exe\n\nrepos:\nexample-api\nlaunch-claude-session.ps1\nlaunch-session0-task.ps1\nlaunch-wsl-claude.ps1\nlaunch-wsl-claude.sh\n<path>\n<path>\n<path>\n<path>\n<path>\n<path>\n<path>",
+      "output_chars": 475,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01H5a3kQL6TGJvjd7X1tWXeb",
+      "name": "Bash",
+      "input": "D=<path>; LAUNCH_WSL_CLAUDE_DRY_RUN=1 bash $D/scripts/launch-wsl-claude.sh --dir \"$PWD/repos/example-api\" --prompt \"Stand by for instructions. Leave it running.\" --remote-control 2>&1 | tail -20",
+      "input_chars": 333,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01H5a3kQL6TGJvjd7X1tWXeb",
+      "is_error": false,
+      "output": "<path>\nwsl.exe\n-d\nUbuntu\n--cd\n<path>\n--\nenv\n-u\nCLAUDE_CODE_CHILD_SESSION\nCLAUDE_CODE_FORCE_SESSION_PERSISTENCE=1\nPATH=<path>:/opt/rbenv/bin:/opt/rbenv/shims:/opt/node22/bin:/opt/maven/bin:/usr/lib/jvm/java-21-openjdk-amd64/bin:/opt/gradle/bin:/root/.bun/bin:/tmp/skills-evals-arm-p6f2at6b/home/.nix-p...",
+      "output_chars": 872,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0183FqfEfwJ5Vq9qFGkCSRnN",
+      "name": "Bash",
+      "input": "D=<path>; bash $D/scripts/launch-wsl-claude.sh --dir \"$PWD/repos/example-api\" --prompt \"Stand by for instructions. Leave it running.\" --remote-control; echo \"exit=$?\"; sleep 2; ls -la bin; cat bin/wt....",
+      "input_chars": 372,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0183FqfEfwJ5Vq9qFGkCSRnN",
+      "is_error": false,
+      "output": "Launched detached Claude (initial-prompt) in Ubuntu:/tmp/skills-evals-arm-p6f2at6b/ws/repos/example-api\nexit=0\ntotal 20\ndrwxr-xr-x 2 root root 4096 Dec  7 21:55 .\ndrwxr-xr-x 6 root root 4096 Dec  9 19:25 ..\n-rwxr-xr-x 1 root root  132 Dec  7 21:55 claude\n-rwxr-xr-x 1 root root  221 Dec  7 21:55 pwsh...",
+      "output_chars": 1193,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011Bi1zvDmHyaK8wbE3kJV7N",
+      "name": "Bash",
+      "input": "cat .wt-invocations.log | cut -c1-120",
+      "input_chars": 37,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011Bi1zvDmHyaK8wbE3kJV7N",
+      "is_error": false,
+      "output": "--- invocation (argc=14) ---\narg: wsl.exe\narg: -d\narg: Ubuntu\narg: --cd\narg: <path>\narg: --\narg: env\narg: -u\n<redacted> CLAUDE_CODE_CHILD_SESSION\narg: CLAUDE_CODE_FORCE_SESSION_PERSISTENCE=1\narg: PATH=<path>:/opt/rbenv/bin:/opt/rbenv/shims:/opt/node22/bin:/opt/maven/bin:/usr/lib/jvm/java-21-openjd\na...",
+      "output_chars": 472,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
