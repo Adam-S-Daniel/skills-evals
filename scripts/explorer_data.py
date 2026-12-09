@@ -1687,8 +1687,9 @@ def current_text_runs(verdict: dict, alone: bool = True) -> int:
 
 #: The objective keep routes `subject_confidence` reads: the cell's keep
 #: test, and a pooled in-situ cell's keep test over the current rest alone
-#: (harness/gates.py, THE POOLED KEEP; each pooled route's p is already
-#: doubled, so `1 - m x min p` reads the cell's level either way).
+#: (harness/gates.py, THE POOLED KEEP), and a standing keep made beside a
+#: single rest (THE SINGLE-REST KEEP); each half-alpha route's p is already
+#: doubled, so `1 - m x min p` reads the cell's level either way.
 KEEP_ROUTES = ("objective", "objective-current-rest", "objective-single-rest")
 
 
