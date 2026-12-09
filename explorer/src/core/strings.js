@@ -27,7 +27,7 @@ function buildStrings(you) {
   weekOf: (start) => 'week of ' + start,
   utcNote: dayNote('Days and weeks on this page are counted in UTC, so a day here starts at '),
   utcNoteSpend: dayNote('Hook and eval-run days and weeks on this page are counted in UTC, so a day there starts at '),
-  spendWeeksNote: (list) => 'Spend weeks start ' + spendWeekStartWords() + ': ' + list + '.',
+  spendWeeksNote: (list, doc) => 'Spend weeks start ' + spendWeekStartWords(doc, 'at a time this page does not know') + ': ' + list + '.',
   showAll: (n) => 'Show all ' + n,
   showFewer: (n) => 'Show first ' + n,
   /* A fold's summary while it is open (foldSummary). */
