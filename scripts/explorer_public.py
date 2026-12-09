@@ -803,8 +803,8 @@ def build_spend(tree: Path, enabled: bool, now: datetime | None = None,
     is a schema 1 file with a `weeks` list. Each week copies SPEND_WEEK_KEYS
     only, numbers kept at full precision; a week with a bad value is dropped
     whole, and `plan` falls back to the file's top-level `plan`. Each week names the
-    weight table its points are priced with (`table`): the file's own, or the one
-    evals/usage-weights.lock pins for a row from before the key existed or one added here.
+    weight table its points are priced with (`table`): the file's own, or the one in force that week
+    (spend_weeks.week_table) for a row from before the key existed or one added here.
 
     The eval columns are current to the last ingest, not to the daily refresh
     (skills-evals#1265 section 4.7): with `now` and a results tree that has
@@ -833,11 +833,11 @@ def build_spend(tree: Path, enabled: bool, now: datetime | None = None,
         plan = row.get("plan", default_plan)
         if plan is not None and not (isinstance(plan, str) and _PLAN_RE.fullmatch(plan)):
             continue
-        # A file written before skills-evals#1274 (W0) has no `table`: its points were priced with
-        # the one table the lock pins, the only one that has priced a stored figure.
+        # A file written before skills-evals#1274 (W0) has no `table`: its points were priced as
+        # charged, with the table in force that week (spend_weeks.week_table).
         table = row.get("table", None)
         if table is None:
-            table = spend_weeks.points_table()
+            table = spend_weeks.week_table(spend_weeks.label_start(row["week"]), now)
         elif not (isinstance(table, str) and _TABLE_RE.fullmatch(table)):
             continue
         runs = row.get("eval_runs")
@@ -857,7 +857,8 @@ def build_spend(tree: Path, enabled: bool, now: datetime | None = None,
             w.update(eval_weeks.get(w["week"], {}))
         for label, columns in eval_weeks.items():
             if label not in filed:
-                weeks.append({"week": label, "table": spend_weeks.points_table(), "plan_meter_points": None,
+                weeks.append({"week": label, "table": spend_weeks.week_table(spend_weeks.label_start(label), now),
+                              "plan_meter_points": None,
                               "thread_spend_usd": None, "scheduled_usd": None, "scheduled_points": None,
                               "plan": default_plan, **columns})
         if total is not None:

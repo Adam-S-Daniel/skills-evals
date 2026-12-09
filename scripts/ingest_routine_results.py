@@ -76,7 +76,7 @@ rewrites a file that is there.
 from __future__ import annotations
 
 import argparse
-from datetime import datetime
+from datetime import datetime, timezone
 import json
 import math
 import os
@@ -1678,15 +1678,16 @@ def _allowance_scale():
         return 1
 
 
-def _estimated_points(blocks: list, legacy_rate, scale=1):
+def _estimated_points(blocks: list, legacy_rate, scale=1, table_id=None):
     """`usage.allowance_estimate`'s points, low, high and whether every role
-    was priced from tokens or the legacy rate, over trial `measured` blocks;
-    None when nothing was priced (no blocks, or no role with tokens or
-    dollars)."""
+    was priced from tokens or the legacy rate, over trial `measured` blocks,
+    at the weight table `table_id` names (the current one without it); None
+    when nothing was priced (no blocks, or no role with tokens or dollars)."""
     if not blocks:
         return None
     allowance_points, _ = _harness()
-    found = allowance_points.estimate_blocks(blocks, legacy_rate, scale=scale)
+    found = allowance_points.estimate_blocks(blocks, legacy_rate, scale=scale,
+                                             table_id=table_id)
     if not (found["roles_from_tokens"] or found["legacy_roles"]):
         return None
     return {key: found[key] for key in ("points", "low", "high", "complete")}
@@ -1729,6 +1730,9 @@ def estimate(tree: Path, run_id: str) -> dict:
     rate = calibration["points_per_usd"]
     legacy_rate = _legacy_rate()
     scale = _allowance_scale()
+    # As charged: the table in force when the run fired, not when it was ingested.
+    table_id = _harness()[0].charged_table(
+        datetime.strptime(run_id[:16], "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc))
     why = ("no run ingested before this one measured both a weekly meter delta "
            "and the dollars it spans")
     invocations = []
@@ -1739,7 +1743,7 @@ def estimate(tree: Path, run_id: str) -> dict:
             reasons.update(points_per_usd=why, points=why)
         invocations.append({**block, "points_per_usd": rate,
                             "points": None if rate is None else block["usd"] * rate,
-                            "estimated_points": _estimated_points(measured, legacy_rate, scale),
+                            "estimated_points": _estimated_points(measured, legacy_rate, scale, table_id),
                             "reasons": reasons})
     doc = {"schema_version": ESTIMATE_SCHEMA_VERSION, "run_id": run_id,
            "calibration": {**calibration, "basis": CALIBRATION_BASIS},

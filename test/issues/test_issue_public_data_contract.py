@@ -713,8 +713,8 @@ class SpendTests(unittest.TestCase):
         self.assertEqual(spend["generated_at"], "2026-10-31T12:00:00Z")
         # skills-evals#1274 W0 golden: the figures are what they were; each week gained its `table`,
         # the one evals/usage-weights.lock pins for a row (these two) that the file gave none.
-        table = spend_weeks.points_table()
-        self.assertEqual(table, allowance_points.read_lock()["table"])
+        table = spend_weeks.allowance_points.table()["id"]
+        self.assertEqual(table, allowance_points.read_lock()["tables"][0])
         self.assertEqual(spend["weeks"], [
             {"week": "2026-10-26", "table": table, "eval_runs": 3, "plan_meter_points": 1, "api_usd": 0,
              "thread_spend_usd": 2, "run_usd": 1.5, "scheduled_usd": None, "run_points": 0.75,
@@ -734,7 +734,7 @@ class SpendTests(unittest.TestCase):
         write(self.t.tree / "spend" / "weekly.json", {**self.FILE, "weeks": rows})
         weeks = pub.build_spend(self.t.tree, True)["weeks"]
         self.assertEqual([(w["week"], w["table"]) for w in weeks],
-                         [("2026-11-09", spend_weeks.points_table()), ("2026-10-19", "atlas-2026-10-29")])
+                         [("2026-11-09", spend_weeks.allowance_points.table()["id"]), ("2026-10-19", "atlas-2026-10-29")])
 
     def test_the_eval_columns_are_pinned_to_the_recomputation_from_the_results_tree(self):
         # With a clock and the tree's routine-results/, the eval columns are the recomputation's, not the
