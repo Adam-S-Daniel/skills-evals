@@ -47,6 +47,7 @@ TEST_DIR = Path(__file__).resolve().parent.parent
 REPO_ROOT = TEST_DIR.parent
 EXPORT_FIXTURES = TEST_DIR / "fixtures" / "ports" / "account-export"
 FEED_FIXTURES = TEST_DIR / "fixtures" / "ports" / "usage-feed"
+SUMMARY_FIXTURES = TEST_DIR / "fixtures" / "account-checks"
 sys.path.insert(0, str(REPO_ROOT / "harness"))
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
@@ -176,23 +177,27 @@ class SharingTests(unittest.TestCase):
 
 
 def trial_summary(run_id: str, billing: str, calls: list, *, scope="trial", model="claude-opus-5-5",
-                  counts=(1000, 500, 20000, 4000), cost=0.5) -> dict:
-    """A trial summary with one `agent` role whose calls are `(ended_at, duration_ms)`."""
-    measured = {
-        "scope": scope, "started_at": None, "ended_at": calls[-1][0], "calls": [
-            {"role": "agent", "index": i, "started_at": None, "ended_at": ended,
-             "duration_ms": length, "outcome": "ok"} for i, (ended, length) in enumerate(calls)],
-        "meter": {"snapshots": [], "omitted": 0}, "reasons": {},
-        "agent": {"calls": len(calls), "duration_ms": 0, "num_turns": len(calls), "cost_usd": cost,
-                  "cost_basis": None, "cache_creation": {"ephemeral_5m_input_tokens": counts[3],
-                                                         "ephemeral_1h_input_tokens": 0},
-                  "reasons": {}, "models": {model: {
-                      "input_tokens": counts[0], "output_tokens": counts[1],
-                      "cache_read_input_tokens": counts[2],
-                      "cache_creation_input_tokens": counts[3], "cost_usd": cost}}}}
-    return {"skill": "example-skill", "arm": "with", "harness": {"effort": "high"},
-            "run": {"id": run_id, "billing": billing},
-            "usage": {"measured": measured}}
+                  cost=0.5) -> dict:
+    """A trial summary with one `agent` role whose calls are `(ended_at, duration_ms)`.
+
+    Starts from a committed summary (the billing mode picks the file) and changes
+    only the run, the calls, the scope, the model and its dollars.
+    """
+    summary = json.loads((SUMMARY_FIXTURES / f"trial-summary-{billing}.json").read_text(encoding="utf-8"))
+    summary["run"]["id"] = run_id
+    measured = summary["usage"]["measured"]
+    measured["scope"] = scope
+    measured["ended_at"] = calls[-1][0]
+    measured["calls"] = [
+        {"role": "agent", "index": i, "started_at": None, "ended_at": ended,
+         "duration_ms": length, "outcome": "ok"} for i, (ended, length) in enumerate(calls)]
+    agent = measured["agent"]
+    agent["calls"] = agent["num_turns"] = len(calls)
+    agent["cost_usd"] = cost
+    models = agent["models"]
+    models[model] = models.pop(next(iter(models)))
+    models[model]["cost_usd"] = cost
+    return summary
 
 
 def write_summary(tree: Path, run_id: str, name: str, summary: dict) -> None:
