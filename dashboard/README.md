@@ -373,6 +373,17 @@ rejects a spend file that changes or drops a locked row of the file on the resul
 (`validate --results-ref`, and again in `place`); `locked_at` is not published in the explorer
 document.
 
+A degraded refresh locks nothing: with no session cost samples, no fire ledger or no
+`routine-results/` in `--results`, no new week is stamped, and it locks at the next healthy refresh
+(a week already locked stays so). The gate and the refresh share one test of a locked row
+(`ingest_routine_results.is_locked_row`: a UTC stamp and a number in each figure column), and the
+gate refuses a row that has a stamp without them.
+
+**Recovery.** If a wrong figure was ever locked, the gate will not let a refresh correct it. Edit
+that week's row in `spend/weekly.json` directly on `persistent/eval-results` (the owner's own commit
+to that branch, which the spend gate does not judge; keep `locked_at`), and the next refresh copies
+the corrected row. To unlock a week, delete its `locked_at` the same way.
+
 ## What stays hand-maintained, and why
 
 Everything else comes from a read. These lists are in `config/` because no

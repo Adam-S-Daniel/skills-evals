@@ -394,13 +394,15 @@ class SpendResolveAndPlaceTests(unittest.TestCase):
 
 
 LOCKED_AT = "2026-11-09T17:00:00Z"
+#: What a locked row holds besides its week, table and stamp (is_locked_row's numbers).
+FIGURES = {"eval_runs": 1, "plan_meter_points": 0.5, "run_usd": 1.0, "run_points": 2.0, "api_usd": 0,
+           "thread_spend_usd": 3.0, "scheduled_usd": None, "scheduled_points": None}
 
 
 def locked_doc(**changes) -> dict:
     """A results-branch file with its first week locked and its second open."""
     doc = spend_doc(**changes)
-    doc["weeks"][0] = {**doc["weeks"][0], "locked_at": LOCKED_AT, "run_usd": 1.25, "run_points": 7.5,
-                       "scheduled_usd": None, "scheduled_points": None}
+    doc["weeks"][0] = {**doc["weeks"][0], **FIGURES, "locked_at": LOCKED_AT, "run_usd": 1.25, "run_points": 7.5}
     return doc
 
 
@@ -447,7 +449,7 @@ class LockedWeekGateTests(GitCase):
         pushed = locked_doc(generated_at="2026-11-10T12:00:00Z", total={"since": "2026-10-26", "verdicts": 3})
         # The open week moves, a week is added and a later one locks; the first row is as it was.
         pushed["weeks"][1] = {**pushed["weeks"][1], "eval_runs": 99, "api_usd": 1234.5}
-        pushed["weeks"].append({"week": "2026-11-09", "table": "2026-11-20", "eval_runs": 1, "locked_at": LOCKED_AT})
+        pushed["weeks"].append({"week": "2026-11-09", "table": "2026-11-20", **FIGURES, "locked_at": LOCKED_AT})
         self.commit({ingest.SPEND_SOURCE: spend_bytes(pushed)})
         self.assertEqual(self.validate_against_results()["files"], "1")
 
@@ -458,15 +460,13 @@ class LockedWeekGateTests(GitCase):
                               ("the stamp", {"locked_at": "2026-11-10T17:00:00Z"}),
                               ("the lock removed", {"locked_at": None}),
                               ("a key added", {"thread_spend_usd": 1.0, "cost_per_verdict": 2.0}),
-                              ("a key dropped", {"run_points": None}),
-                              ("a figure's type", {"eval_runs": 12.0}),
-                              ("a null for a number", {"run_usd": None})):
+                              ("a figure's type", {"eval_runs": 12.0})):
             with self.subTest(label):
                 self.git("checkout", "-q", "main")
                 self.git("checkout", "-q", "-B", SPEND_BRANCH)
                 pushed = locked_doc()
                 week = {**pushed["weeks"][0], **change}
-                pushed["weeks"][0] = {k: v for k, v in week.items() if not (v is None and k in ("locked_at", "run_points"))}
+                pushed["weeks"][0] = {k: v for k, v in week.items() if not (v is None and k == "locked_at")}
                 self.assertLockedRejected(pushed, day="2026-10-26")
 
     def test_a_locked_row_that_is_missing_is_rejected(self):
@@ -485,9 +485,40 @@ class LockedWeekGateTests(GitCase):
         there = spend_doc()  # no row is locked
         self.results_has(there)
         pushed = spend_doc()
-        pushed["weeks"] = [{**pushed["weeks"][0], "eval_runs": 1, "locked_at": LOCKED_AT}]
+        pushed["weeks"] = [{**pushed["weeks"][0], **FIGURES, "locked_at": LOCKED_AT}]
         self.commit({ingest.SPEND_SOURCE: spend_bytes(pushed)})
         self.assertEqual(self.validate_against_results()["files"], "1")
+
+    def test_a_row_with_a_stamp_but_a_missing_or_non_numeric_figure_is_never_accepted(self):
+        """The gate and the refresh share one test of a locked row (`is_locked_row`), so a row the
+        refresh could not read as locked cannot land and stall every later push."""
+        for label, change in (("run_usd null", {"run_usd": None}), ("run_points missing", {"run_points": ...}),
+                              ("eval_runs a string", {"eval_runs": "3"}), ("api_usd true", {"api_usd": True}),
+                              ("thread_spend_usd null", {"thread_spend_usd": None}),
+                              ("plan_meter_points missing", {"plan_meter_points": ...}),
+                              ("scheduled_usd a string", {"scheduled_usd": "1"})):
+            with self.subTest(label):
+                self.git("checkout", "-q", "main")
+                self.git("checkout", "-q", "-B", SPEND_BRANCH)
+                pushed = spend_doc()
+                row = {**pushed["weeks"][0], **FIGURES, "locked_at": LOCKED_AT}
+                for key, value in change.items():
+                    if value is ...:
+                        del row[key]
+                    else:
+                        row[key] = value
+                pushed["weeks"][0] = row
+                self.commit({ingest.SPEND_SOURCE: spend_bytes(pushed)})
+                with self.assertRaisesRegex(ingest.Rejected, "complete locked row|does not match"):
+                    self.validate_spend()
+        # The same row whole, and with null scheduled columns, is a locked row for both sides.
+        row = {"week": "2026-10-26", "table": "2026-11-20", **FIGURES, "locked_at": LOCKED_AT}
+        self.assertTrue(ingest.is_locked_row(row))
+        self.assertTrue(ingest.is_locked_row({**row, "scheduled_usd": 1.5, "scheduled_points": 2}))
+        self.assertFalse(ingest.is_locked_row({k: v for k, v in row.items() if k != "locked_at"}))
+        self.assertFalse(ingest.is_locked_row({**row, "locked_at": "2026-11-09"}))
+        self.assertFalse(ingest.is_locked_row({**row, "run_usd": float("nan")}))
+        self.assertFalse(ingest.is_locked_row("a row"))
 
     def test_a_results_branch_with_no_spend_file_locks_nothing(self):
         self.results_has(raw=b"{}\n", path="README.md")

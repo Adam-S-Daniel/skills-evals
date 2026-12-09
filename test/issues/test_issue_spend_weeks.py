@@ -345,13 +345,19 @@ class LockRuleTests(unittest.TestCase):
         edge = self.START + timedelta(days=15)
         self.assertFalse(spend_weeks.fires_wait(good, edge, self.START))
 
-    def test_only_rows_with_a_stamp_and_numbers_in_the_eval_columns_are_locked(self):
+    def test_the_refresh_and_the_gate_share_one_test_of_a_locked_row(self):
+        import ingest_routine_results as gate
+        self.assertIs(spend_weeks.is_locked_row, gate.is_locked_row)
+
+    def test_only_rows_with_a_stamp_and_numbers_in_the_figure_columns_are_locked(self):
         tree = Path(self.id().replace(".", "_") + "_unused")  # never created: a missing file locks nothing
         self.assertEqual(spend_weeks.locked_rows(tree), {})
         row = {"week": "2026-10-19", "table": "t", "eval_runs": 3, "run_points": 1.5, "run_usd": 2.5, "api_usd": 0,
+               "plan_meter_points": 0.0, "thread_spend_usd": 1.0, "scheduled_usd": None, "scheduled_points": None,
                "locked_at": "2026-11-09T17:00:00Z"}
         bad = [{**row, "week": "2026-10-26", "locked_at": None}, {**row, "week": "2026-11-02", "eval_runs": None},
                {**row, "week": "2026-11-09", "run_points": True}, {**row, "week": "2026-11-16", "locked_at": "soon"},
+               {**row, "week": "2026-11-30", "thread_spend_usd": None}, {**row, "week": "2026-12-07", "run_usd": None},
                {k: v for k, v in row.items() if k != "locked_at"} | {"week": "2026-11-23"}, "not a row"]
         import tempfile
         with tempfile.TemporaryDirectory() as tmp:
@@ -434,6 +440,31 @@ class LockedWeekRefreshTests(unittest.TestCase):
         self.assertEqual(locked, {"2026-10-19", "2026-10-26", "2026-11-02", "2026-11-09", "2026-11-16", "2026-11-23"})
         self.assertEqual({w["locked_at"] for w in doc["weeks"] if "locked_at" in w}, {"2026-12-16T12:00:00Z"})
         self.assertEqual({w["table"] for w in doc["weeks"]}, {spend_weeks.points_table()})
+
+    def test_a_degraded_refresh_locks_nothing_and_the_next_healthy_one_does(self):
+        """No session cost samples, no fire ledger or no routine-results/ means the columns a lock would
+        freeze are missing, so no new week is stamped; the same weeks lock at the next healthy refresh."""
+        _w, _s, healthy = self.refresh()
+        self.assertTrue([w for w in healthy["weeks"] if "locked_at" in w])
+        for label, kw in (("no session costs", {"samples": []}), ("no fire ledger", {"sched": None})):
+            with self.subTest(label):
+                _w, _s, doc = self.refresh(**kw)
+                self.assertEqual([w["week"] for w in doc["weeks"] if "locked_at" in w], [])
+        with self.subTest("no routine-results"):
+            bare = Tree(self)
+            write(bare.tree / "explorer" / "latest.json", {"schema_version": 1})
+            self.t = bare
+            _w, _s, doc = self.refresh()
+            self.assertEqual([w["week"] for w in doc["weeks"] if "locked_at" in w], [])
+        # A week locked by an earlier healthy refresh stays locked through a degraded one.
+        self.t = Tree(self)
+        add_routine_runs(self.t.tree)
+        _w, _s, first = self.refresh(write_file=True)
+        _w, _s, degraded = self.refresh(samples=[], sched=None)
+        locked = [w for w in first["weeks"] if "locked_at" in w]
+        self.assertTrue(locked)
+        for row in locked:
+            self.assertIn(row, degraded["weeks"])
 
     def test_a_week_without_a_waiting_fire_locks_at_seven_days(self):
         now = utc("2026-12-16T12:00:00Z")  # the week of 11-30 ended 12-07 17:00, 8.8 days before

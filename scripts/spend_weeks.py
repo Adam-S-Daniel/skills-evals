@@ -26,7 +26,6 @@ from __future__ import annotations
 import glob
 import json
 import os
-import re
 import sys
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -35,6 +34,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "harness"))
 import account_week  # noqa: E402
 import allowance_points  # noqa: E402
 import eval_facts  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from ingest_routine_results import is_locked_row  # noqa: E402 (stdlib only: the gate's own test of a locked row)
 from eval_facts import cost, fired_at  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
@@ -55,7 +56,6 @@ EVAL_COLUMNS = ("eval_runs", "run_points", "run_usd", "api_usd")
 #: How much of a week's start the fire window may miss and still count as covering it: the refresh
 #: runs daily, so the window's far edge is a day or less past the first minute a week can be judged.
 FIRE_WINDOW_SLACK = timedelta(days=1)
-_STAMP_RE = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z")
 
 
 def points_table() -> str:
@@ -89,10 +89,9 @@ def week_label(start: datetime) -> str:
 
 def locked_rows(tree: Path | str) -> dict[str, dict]:
     """{week label: row} of every locked week in `spend/weekly.json` under `tree` (the results branch's
-    file): a row of a schema 1 file that carries a `locked_at` stamp and numbers in the four eval columns.
-    A missing or unreadable file, or a row of another shape, locks nothing; the ingest gate
-    (scripts/ingest_routine_results.py) only lets a file through that keeps every locked row, so this is
-    the read side of a rule the gate holds."""
+    file): a row of a schema 1 file that the ingest gate counts as locked (`is_locked_row`, the one test
+    both share). A missing or unreadable file, or a row of another shape, locks nothing; the gate only
+    lets a file through that keeps every locked row, so this is the read side of a rule the gate holds."""
     try:
         doc = json.loads((Path(tree) / "spend" / "weekly.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -100,10 +99,7 @@ def locked_rows(tree: Path | str) -> dict[str, dict]:
     weeks = doc.get("weeks") if isinstance(doc, dict) and doc.get("schema") == 1 else None
     out = {}
     for row in weeks if isinstance(weeks, list) else []:
-        if isinstance(row, dict) and isinstance(row.get("week"), str) \
-                and isinstance(row.get("locked_at"), str) and _STAMP_RE.fullmatch(row["locked_at"]) \
-                and all(isinstance(row.get(k), (int, float)) and not isinstance(row.get(k), bool)
-                        for k in EVAL_COLUMNS):
+        if is_locked_row(row):
             out[row["week"]] = row
     return out
 

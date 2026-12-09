@@ -702,7 +702,10 @@ def cost_benefit(er, plan_rows, usage_rows, samples, owner_msgs, prs, explorer, 
     A locked week (spend_weeks.locked_rows over `er`'s `spend/weekly.json`, skills-evals#1274 W4) takes every
     column its row holds from the row, so nothing computed today moves it, the pooled rates included;
     `raw` marks it `locked_row` (the row itself, for `spend_file` to copy) and marks a week this refresh
-    locks `lock`. A week with a row but no longer among the weeks (`start` moved) is `raw["kept_rows"]`."""
+    locks `lock`. A week with a row but no longer among the weeks (`start` moved) is `raw["kept_rows"]`.
+    A degraded refresh locks nothing: with no session cost samples, no fire ledger (`sched` None) or no
+    `routine-results/` in `er`, the columns a lock would freeze are missing or empty, so the week waits
+    for a healthy refresh."""
     legacy_rate = legacy_usd_per_point() if legacy_rate is None else legacy_rate
     plan = [r for r in plan_rows if r.get("run_id") != PLACEHOLDER_ID]
     usage_rows = [r for r in usage_rows if r["kind"] != PLACEHOLDER_ID]
@@ -823,9 +826,10 @@ def cost_benefit(er, plan_rows, usage_rows, samples, owner_msgs, prs, explorer, 
                         else "Missed: cut back to guidance-only evals", "note": f"Both bars were due {day_text(BAR_DUE)}"})
     if raw is not None:
         fires, as_of = explorer.get("fires_without_results"), parse(explorer.get("generated_at"))
+        healthy = bool(samples) and sched is not None and os.path.isdir(os.path.join(er, "routine-results"))
         raw["weeks"] = [{**w, "run_usd": u, "scheduled_usd": sched_usd.get(i),
                          "locked_row": locked.get(w["week"]),
-                         "lock": w["week"] not in locked and lock_due(starts[i], now, fires_wait(fires, as_of, starts[i]))}
+                         "lock": healthy and w["week"] not in locked and lock_due(starts[i], now, fires_wait(fires, as_of, starts[i]))}
                         for i, (w, u) in enumerate(zip(weeks, week_run_usds))]
         raw["kept_rows"] = [row for label, row in sorted(locked.items())
                             if label not in {s.date().isoformat() for s in starts}]

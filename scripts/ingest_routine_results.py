@@ -144,6 +144,11 @@ SPEND_WEEK_KEYS = frozenset({"week", "table", "locked_at", "eval_runs", "plan_me
 #: and from then on the row is written once. `validate_spend` and `place` refuse a file that changes
 #: or drops one that is on the results branch. The stamp is a UTC second, as the refresh writes it.
 SPEND_LOCKED_RE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z")
+#: The columns a locked row must hold as numbers: the refresh copies them out of it
+#: (dashboard/build.py `lock_columns`, scripts/spend_weeks.py `eval_weeks`). The two scheduled columns
+#: may be null (no fire ledger yet) and are copied as they are.
+SPEND_LOCKED_NUMBERS = ("eval_runs", "run_points", "run_usd", "api_usd", "plan_meter_points",
+                        "thread_spend_usd")
 #: A week row names the weight table its points figures are priced with
 #: (skills-evals#1274, W0). A copy of explorer_public's `_TABLE_RE`; a test holds them equal.
 SPEND_TABLE_RE = re.compile(r"[0-9A-Za-z][0-9A-Za-z._-]{0,63}")
@@ -1990,8 +1995,19 @@ def spend_file_at(repo: str, ref: str) -> bytes | None:
     return git(repo, "cat-file", "blob", oid)
 
 
+def is_locked_row(row) -> bool:
+    """Whether a week row of the spend file is locked: the ONE test the gate (`check_locked_kept`,
+    `check_spend`) and the refresh (scripts/spend_weeks.py `locked_rows`) share, so they cannot disagree
+    about which rows are written once. A week's date, a `locked_at` stamp in SPEND_LOCKED_RE, a number in
+    each of SPEND_LOCKED_NUMBERS and a number or null in the two scheduled columns."""
+    return (isinstance(row, dict) and isinstance(row.get("week"), str)
+            and isinstance(row.get("locked_at"), str) and bool(SPEND_LOCKED_RE.fullmatch(row["locked_at"]))
+            and all(is_number(row.get(k)) for k in SPEND_LOCKED_NUMBERS)
+            and all(row.get(k) is None or is_number(row.get(k)) for k in ("scheduled_usd", "scheduled_points")))
+
+
 def check_locked_kept(there: bytes, pushed: bytes, where: str) -> None:
-    """The write-once rule (skills-evals#1274, W4): every week row that carries `locked_at` in `there`
+    """The write-once rule (skills-evals#1274, W4): every locked week row (`is_locked_row`) in `there`
     (the spend file already on the results branch) is in `pushed` (the file about to replace it) with
     exactly the same JSON, a number as written (3 is not 3.0). A locked row that differs or is missing
     is a rejection that names only its week's date. Rows of weeks not locked there, and weeks `pushed`
@@ -2008,7 +2024,7 @@ def check_locked_kept(there: bytes, pushed: bytes, where: str) -> None:
     canonical = lambda row: json.dumps(row, sort_keys=True, separators=(",", ":"))
     pushed_rows = {w["week"]: canonical(w) for w in new_weeks if isinstance(w, dict) and "week" in w}
     for row in old_weeks if isinstance(old_weeks, list) else []:
-        if not isinstance(row, dict) or "locked_at" not in row:
+        if not is_locked_row(row):
             continue
         if pushed_rows.get(row.get("week")) != canonical(row):
             day = row.get("week") if isinstance(row.get("week"), str) and \
@@ -2053,9 +2069,11 @@ def check_spend(doc: dict, text: str, where: str) -> None:
         table = week.get("table")
         if not isinstance(table, str) or not SPEND_TABLE_RE.fullmatch(table):
             raise Rejected(f"{where}: week {i} does not name its weight table")
-        if "locked_at" in week and not (isinstance(week["locked_at"], str)
-                                        and SPEND_LOCKED_RE.fullmatch(week["locked_at"])):
-            raise Rejected(f"{where}: week {i} has a locked_at that is not a UTC time")
+        if "locked_at" in week and not is_locked_row(week):
+            # A row the refresh could not read as locked must never become one: the gate would hold it
+            # while the refresh recomputed it, and every later push would be refused.
+            raise Rejected(f"{where}: week {i} has a locked_at but is not a complete locked row "
+                           "(a UTC time and a number in each of its figure columns)")
         if week["week"] in seen:
             raise Rejected(f"{where}: week {i} repeats an earlier week")
         seen.add(week["week"])
