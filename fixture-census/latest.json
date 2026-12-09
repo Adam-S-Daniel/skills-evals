@@ -1,34 +1,35 @@
 {
   "fixture_readiness": {
     "context_declared": 77,
-    "context_missing": 110,
+    "context_missing": 112,
     "draft": 11,
     "guidance_unproven": 0,
     "paired_context_delivery_verified": false,
-    "total": 187
+    "total": 189
   },
-  "generated_at": "2026-12-08T17:09:30Z",
+  "generated_at": "2026-12-09T19:24:40Z",
   "include_private_names": false,
   "paused_removed": [
-    {
-      "fixtures": 1,
-      "registry": "cms-platform",
-      "skill": "consumer-repo-provisioning"
-    },
     {
       "fixtures": 1,
       "registry": "cms-platform",
       "skill": "github-actions-sha-pinning"
     }
   ],
-  "problems": [],
+  "problems": [
+    {
+      "kind": "orphan_fixture",
+      "registry": "cms-platform",
+      "skill": "consumer-repo-provisioning"
+    }
+  ],
   "registries": [
     {
       "counts": {
-        "covered": 16,
-        "gap": 1,
-        "skipped": 7,
-        "total": 24
+        "covered": 18,
+        "gap": 0,
+        "skipped": 8,
+        "total": 26
       },
       "layout": "plugins/*/skills/*/SKILL.md",
       "name": "adam-agentskills",
@@ -45,10 +46,26 @@
         },
         {
           "bundle": "adam-anything-anywhere",
+          "fixtures": 1,
+          "reason": null,
+          "registry": "adam-agentskills",
+          "skill": "scheduled-task-setup",
+          "status": "covered"
+        },
+        {
+          "bundle": "adam-anything-anywhere",
           "fixtures": 5,
           "reason": null,
           "registry": "adam-agentskills",
           "skill": "writing-adrs",
+          "status": "covered"
+        },
+        {
+          "bundle": "adam-coding-anywhere",
+          "fixtures": 1,
+          "reason": null,
+          "registry": "adam-agentskills",
+          "skill": "audit-by-tracing",
           "status": "covered"
         },
         {
@@ -126,10 +143,10 @@
         {
           "bundle": "adam-coding-local",
           "fixtures": 0,
-          "reason": null,
+          "reason": "new on 2026-12-08, so no use is recorded yet, and it is in the local-only adam-coding-local plugin, so no cloud session loads it. Its surface is a folder holding usage.json and config.json plus a `claude` binary on PATH, which a fixture can fake cheaply, so reopen it once the census shows use; the tool's own unit tests cover its meter and registration logic meanwhile",
           "registry": "adam-agentskills",
-          "skill": "claude-experiments",
-          "status": "gap"
+          "skill": "budgeting-experiment-and-eval-runs",
+          "status": "skipped"
         },
         {
           "bundle": "adam-coding-local",
@@ -362,10 +379,10 @@
   "schema": 2,
   "status": "complete",
   "totals": {
-    "covered": 26,
-    "gap": 3,
-    "skipped": 9,
-    "total": 38
+    "covered": 28,
+    "gap": 2,
+    "skipped": 10,
+    "total": 40
   },
   "unresolved": []
 }

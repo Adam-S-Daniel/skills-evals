@@ -2,18 +2,20 @@
 
 | Registry | Skills | Covered | Skipped | GAP |
 |---|---:|---:|---:|---:|
-| adam-agentskills | 24 | 16 | 7 | 1 |
+| adam-agentskills | 26 | 18 | 8 | 0 |
 | cms-platform | 10 | 8 | 2 | 0 |
 | adamdaniel.ai | 1 | 1 | 0 | 0 |
 | adam-agentskills-private | 3 | 1 | 0 | 2 |
-| **Total** | 38 | 26 | 9 | 3 |
+| **Total** | 40 | 28 | 10 | 2 |
 
 ## adam-agentskills
 
 | Bundle | Skill | Status | Fixtures | Reason |
 |---|---|---|---:|---|
 | adam-anything-anywhere | finding-unknowns | covered | 1 |  |
+| adam-anything-anywhere | scheduled-task-setup | covered | 1 |  |
 | adam-anything-anywhere | writing-adrs | covered | 5 |  |
+| adam-coding-anywhere | audit-by-tracing | covered | 1 |  |
 | adam-coding-anywhere | ci-job-performance | covered | 5 |  |
 | adam-coding-anywhere | disarm-inherited-reach | covered | 1 |  |
 | adam-coding-anywhere | fan-out-triage | covered | 5 |  |
@@ -23,7 +25,7 @@
 | adam-coding-anywhere | skills-doctor | covered | 5 |  |
 | adam-coding-anywhere | vendor-release-impact-issues | covered | 5 |  |
 | adam-coding-anywhere | workflow-path-audit | covered | 6 |  |
-| adam-coding-local | claude-experiments | GAP | 0 |  |
+| adam-coding-local | budgeting-experiment-and-eval-runs | skipped | 0 | new on 2026-12-08, so no use is recorded yet, and it is in the local-only adam-coding-local plugin, so no cloud session loads it. Its surface is a folder holding usage.json and config.json plus a \`claude\` binary on PATH, which a fixture can fake cheaply, so reopen it once the census shows use; the tool&#x27;s own unit tests cover its meter and registration logic meanwhile |
 | adam-coding-local | launch-top-level-claude-session | covered | 4 |  |
 | adam-coding-local | migrate-claude-memory | skipped | 0 | rechecked 2026-11-25, holds on criterion 1 only: the 2026-11-25 local census (3002 sessions from 2026-10-05) counts no use, and the skill is in the local-only adam-coding-local plugin, so no cloud session loads it; its last recorded use is the week of 2026-09-21. Its surface is Bash over ~/.claude/projects, which a fake HOME can stand in for, so reopen it if use grows |
 | adam-coding-local | sync-cc-settings-between-wsl-and-windows | skipped | 0 | rechecked 2026-11-18, holds: fails criterion 1 (no recorded local use since 2026-09-14; the 2026-11-18 local census, from 2026-09-28, still counts none) and criterion 3 (needs Windows PowerShell 7 and the WSL UNC share, which a fixture cannot fake cheaply) |
@@ -64,17 +66,16 @@ Skill names withheld for this private registry; counts above. `--include-private
 
 ## Problems
 
-None.
+- orphan_fixture: cms-platform `consumer-repo-provisioning`
 
 ## Paused as removed
 
 Fixtures whose skill is gone from its registry, kept by the eval scope pass. Not a failure; a renamed skill shows here too.
 
-- cms-platform `consumer-repo-provisioning`: 1 fixture(s)
 - cms-platform `github-actions-sha-pinning`: 1 fixture(s)
 
 ## Fixture metadata readiness
 
-- Fixtures: 187; draft: 11.
-- Context declared: 77; missing: 110; guidance unproven: 0.
+- Fixtures: 189; draft: 11.
+- Context declared: 77; missing: 112; guidance unproven: 0.
 - Paired context delivery verified: no. These counts validate metadata only; ADR 0012 currently resolves context without delivering it to either arm.
