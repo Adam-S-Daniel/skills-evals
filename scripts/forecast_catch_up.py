@@ -70,6 +70,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "harness"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import account_week  # noqa: E402
 import allowance_guard  # noqa: E402
 import allowance_points  # noqa: E402
 import budget as budget_file  # noqa: E402
@@ -408,8 +409,8 @@ def subject_estimate(cells: list) -> dict:
 
 def pair_usd(gates: dict) -> dict:
     """{model: mean $ per pair} over every counted cell in the verdict
-    document: each cell's `cost_usd` (both arms, judge included) over its
-    `pairs`."""
+    document: each cell's `cost_usd` (both arms' agent cost; the judge's is
+    not in it) over its `pairs`."""
     spent, pairs = {}, {}
     for kind in ("skills", "guidance"):
         for subject in (gates.get(kind) or {}).values():
@@ -517,8 +518,6 @@ def recheck_usd_per_week(gates: dict, costs: dict, overhead: float,
     return total
 
 
-#: A Monday 17:00 UTC weekly reset of the account allowance (evals/budget.yml).
-RESET_ANCHOR = datetime(2026, 10, 26, 17, tzinfo=timezone.utc)
 #: A week is whole when its readings start and end within this of its bounds.
 PACE_REPLAY_EDGE = timedelta(hours=6)
 #: The replay's time step: the owner's collector reads the meter every 5 minutes.
@@ -554,22 +553,22 @@ def non_eval_week_curves(readings: list, eval_runs: list, end: datetime,
     are left out): the meter (`seven_day` readings, linear between them)
     less the eval points spent so far that week, never falling, every
     `PACE_REPLAY_STEP`. A week with a manual reset
-    (allowance_guard.MANUAL_RESETS) or readings that miss either edge by more
+    (the calendar's `manual_resets`) or readings that miss either edge by more
     than `PACE_REPLAY_EDGE` is left out. Each item is {"week_start", "total",
     "weight", "curve": [(hours since the reset, points), ...]}, oldest
     first."""
     out = []
-    current = RESET_ANCHOR + WEEK * math.floor((end - RESET_ANCHOR) / WEEK)
+    current = account_week.scheduled_week_start(end)
     for back in range(weeks + math.ceil(fade / 7) + 2, 0, -1):
         start = current - WEEK * back
-        if start < RESET_ANCHOR:
+        if start < account_week.anchor():
             continue
         stop = start + WEEK
         weight = replay_week_weight((end - stop) / timedelta(days=1), weeks, fade)
         if weight <= 0:
             continue
         span = sorted((t, p) for t, p in readings if start <= t < stop)
-        manual = any(start < r < stop for r in allowance_guard.MANUAL_RESETS)
+        manual = account_week.manual_reset_within(start, stop)
         if (len(span) >= 2 and not manual and span[0][0] - start <= PACE_REPLAY_EDGE
                 and stop - span[-1][0] <= PACE_REPLAY_EDGE):
             runs = sorted((t, p) for t, p in eval_runs if start <= t < stop)
@@ -648,7 +647,8 @@ def run_start(run_dir: Path) -> datetime | None:
 
 
 def measured_usd_per_point(results_tree: Path, legacy_rate, scale=1,
-                           since: datetime | None = None, weight=None) -> dict | None:
+                           since: datetime | None = None, weight=None,
+                           table_id: str | None = None) -> dict | None:
     """Eval dollars per allowance point measured on the ingested runs under
     `results_tree`: each routine run's trial `usage.measured` blocks priced
     from token counts by type (`allowance_points.estimate_blocks`, as
@@ -660,7 +660,9 @@ def measured_usd_per_point(results_tree: Path, legacy_rate, scale=1,
     own week. With `since` (the basis window's start) only runs started then
     or later count, and with `weight` (a run's start to its weight in the
     faded basis window, `basis_weight`) each run's dollars and points count
-    for that weight. None when no run is priced wholly from tokens."""
+    for that weight. None when no run is priced wholly from tokens. Every run
+    is priced at `table_id`, the current table without it: the forecast
+    compares runs of different weeks, so they share one table."""
     usd = points = low = high = 0.0
     runs = 0
     for run_dir in allowance_guard.all_runs(results_tree):
@@ -682,7 +684,8 @@ def measured_usd_per_point(results_tree: Path, legacy_rate, scale=1,
                 blocks.append(measured)
         if not blocks:
             continue
-        found = allowance_points.estimate_blocks(blocks, legacy_rate, scale=scale)
+        found = allowance_points.estimate_blocks(blocks, legacy_rate, scale=scale,
+                                                 table_id=table_id)
         if not (found["complete"] and found["roles_from_tokens"]) or found["points"] <= 0:
             continue
         usd += share * sum(float(block[role]["cost_usd"]) for block in blocks
@@ -702,16 +705,15 @@ def measured_usd_per_point(results_tree: Path, legacy_rate, scale=1,
 
 def with_resets(span: list) -> list:
     """`span` (sorted meter readings) with a zero reading at each reset that
-    falls strictly between two readings, a weekly one (RESET_ANCHOR plus
-    whole weeks) or a manual one (allowance_guard.MANUAL_RESETS): the meter
+    falls strictly between two readings, a weekly one (the calendar's anchor
+    plus whole weeks) or a manual one (its `manual_resets`): the meter
     restarts from 0 there, so the use up to the first reading after it
     counts as a rise, even when that reading is above the last one before
     the reset (a collector gap across it). A fall with no reset between is a
     misread, and the rise skips it."""
     out = [span[0]]
     for (t0, _), (t1, p1) in zip(span, span[1:]):
-        weekly = RESET_ANCHOR + WEEK * math.floor((t1 - RESET_ANCHOR) / WEEK)
-        resets = [r for r in (weekly, *allowance_guard.MANUAL_RESETS) if t0 < r < t1]
+        resets = account_week.resets_between(t0, t1)
         if resets:
             out.append((max(resets), 0.0))
         out.append((t1, p1))
@@ -1073,7 +1075,7 @@ def _iso(text: str) -> datetime:
 
 
 def eval_run_points(results_tree: Path, legacy_usd_per_point=None, scale=1,
-                    routine_points: float = 0.0) -> list:
+                    routine_points: float = 0.0, table_id: str | None = None) -> list:
     """(start time, meter points) of each routine eval run, from its run id
     (YYYYMMDDTHHMMSSZ-...): what the guard charges it
     (allowance_guard.run_points, priced from token counts by type, plus
@@ -1085,14 +1087,18 @@ def eval_run_points(results_tree: Path, legacy_usd_per_point=None, scale=1,
 
     Without the routine session the forecast took that use for other use:
     5.7 of the 12.4 eval points in the week of 2026-11-23, most of it early
-    in the week, where the pace-hold replay finds the evals' room."""
+    in the week, where the pace-hold replay finds the evals' room.
+
+    The forecast looks forward and compares weeks, so every run is priced at
+    `table_id`, the current table without it, not the table in force when it
+    fired (skills-evals#1274 section 4.2)."""
     out = []
     for run_dir in allowance_guard.all_runs(results_tree):
         when = run_start(run_dir)
         if when is None:
             continue
         if legacy_usd_per_point is not None:
-            found = allowance_guard.run_points(run_dir, legacy_usd_per_point, scale)
+            found = allowance_guard.run_points(run_dir, legacy_usd_per_point, scale, table_id)
             if found and found["from_tokens"]:
                 out.append((when, float(found["points"]) + routine_points))
                 continue
@@ -1141,7 +1147,8 @@ def improve_points_per_week(results_tree: Path, limits: dict, now: datetime,
     seen here: the guard charges it the unit charge from the fire ledger.
     Faded over `fade` days, each record counts for its age's weight
     (`basis_weight`) and the days covered are the weight summed over them."""
-    unit = allowance_guard.improve_charge(results_tree, limits)
+    unit = allowance_guard.improve_charge(results_tree, limits,
+                                          allowance_points.current_table(now))
     since = now - timedelta(days=days + fade / 2)
     first = max(since, IMPROVE_RECORDS_SINCE)
     covered = (now - first) / timedelta(days=1) if fade <= 0 else \
@@ -1169,9 +1176,8 @@ def eval_pace(runs: list, cap_points: float, now: datetime,
     from the first reset at or after `since` (the basis window's start); the
     median. None when no week did."""
     paces = []
-    start = RESET_ANCHOR
-    if since is not None and since > start:
-        start += WEEK * math.ceil((since - start) / WEEK)
+    start = account_week.first_reset_at_or_after(since) if since is not None \
+        else account_week.anchor()
     while start < now:
         total = 0.0
         for t, points in sorted(runs):
@@ -1292,8 +1298,9 @@ def main(argv: list | None = None) -> int:
     curves = None
     routine_points, sources["eval_routine_points_per_run"] = routine_charge(
         args.results_tree, now, budget)
+    current = allowance_points.current_table(now)
     runs = eval_run_points(args.results_tree, budget["legacy_usd_per_point"],
-                           budget.get("allowance_scale", 1), routine_points)
+                           budget.get("allowance_scale", 1), routine_points, current)
     if args.meter_history:
         readings = [(_iso(r["ts_utc"]), float(r["percent"]))
                     for r in csv.DictReader(args.meter_history.open(encoding="utf-8"))
@@ -1318,7 +1325,7 @@ def main(argv: list | None = None) -> int:
                    measured_usd_per_point(args.results_tree, budget["legacy_usd_per_point"],
                                           budget.get("allowance_scale", 1), reach,
                                           lambda t: basis_weight((now - t) / timedelta(days=1),
-                                                                 basis["days"], fade)),
+                                                                 basis["days"], fade), current),
                    curves, improve)
     if automatic is not None and "non_eval_points_per_week" not in assumptions:
         if assumptions.get("interactive_points_per_week") is not None:

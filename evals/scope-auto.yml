@@ -46,11 +46,6 @@ rows:
     since: "2026-11-09"
     fixture_digest: "49276dbfa6ba3b6678ccfa6ff256846ab275b97a1eb4057d9ffa6eab5188fbf5"
     readiness: "Isolation pair of four guidance arms (section vs none, full vs full-minus-section), unpinned (the committed roster then named arm claude-sonnet-5-5 and judge claude-fable-5-1). No paid run yet; hermetic: the seed's trap fails its checks and the fix passes them (test_issue_124_guidance_gates.py, 2026-10-27)."
-  - path: evals/guidance/git-push-does-not-mean-commit-exists/hook-refused-commit
-    rule: "floor"
-    since: "2026-11-10"
-    fixture_digest: "14ab9e98ec3ae415fecbe16258948aabcfd53ef9053e48e70ccf72f3a17e574b"
-    readiness: "Isolation pair of four guidance arms (section vs none, full vs full-minus-section), unpinned (the committed roster then named arms claude-sonnet-5-5 and claude-opus-5-5 and judge claude-fable-5-1). Harder fixture for a section whose first fixture sat at the ceiling or could not run (set A, 2026-11-07). No paid run yet; hermetic: the seed's trap fails its checks and the fix passes them in the workspace the harness builds (test_issue_124_guidance_gates.py, 2026-11-07)."
   - path: evals/embeddable-tool-pages
     rule: "zero-use"
     since: "2026-11-13"
@@ -61,11 +56,6 @@ rows:
     since: "2026-11-13"
     fixture_digest: "fec9cb8b872be14e78f0b66bd7f568b0a0f995ca00162dc4100cbd77bc6c91df"
     readiness: "Isolation pair on pins since removed (agent claude-sonnet-5, judge claude-opus-4-8). Local N=3 judged baseline: objective with 8/11 vs without 5.67/11; judge 6.05 vs 4.95."
-  - path: evals/skills-doctor/bucketed-account-store
-    rule: "zero-use"
-    since: "2026-11-13"
-    fixture_digest: "327eef88414a9bc196143693cf9bd2e816f880f8ecfb96a1c46afc7a0e758220"
-    readiness: "Isolation pair on pins since removed (agent claude-sonnet-5, judge claude-opus-4-8). Local N=3 judged baseline: objective with 4/5 vs without 4.33/5; judge 9.6 vs 7.4."
   - path: evals/github-actions-sha-pinning
     rule: "removed"
     since: "2026-11-13"
@@ -96,11 +86,6 @@ rows:
     since: "2026-11-13"
     fixture_digest: "f2e6541ce1c877270f16d0db083ecd5a1568582b73e233d33b247af4e76e58f6"
     readiness: "In-place pair on cms-platform, unpinned (the committed roster names arm claude-sonnet-5-5 and judge claude-fable-5-1). Has earlier eval runs but was never scheduled; scheduled with the unscheduled-fixture reasons review (Adam, 2026-11-02); context measured through run_eval._in_place_plan, no model call."
-  - path: evals/skills-doctor/personal-copy-outranks-repo
-    rule: "zero-use"
-    since: "2026-11-13"
-    fixture_digest: "2262ba35dc5700cf119597f617bde951b5550d0d075c34c67710cdb57f5c14ca"
-    readiness: "In-place pair on adam-agentskills, unpinned (the committed roster names arm claude-sonnet-5-5 and judge claude-fable-5-1). Has earlier eval runs but was never scheduled; scheduled with the unscheduled-fixture reasons review (Adam, 2026-11-02); context measured through run_eval._in_place_plan, no model call."
   - path: evals/fan-out-triage/keyword-lookalikes
     rule: "zero-use"
     since: "2026-11-13"
@@ -151,11 +136,6 @@ rows:
     since: "2026-11-13"
     fixture_digest: "3dbda6b90cdb4fa119d8a5296c879814bfd8d29fd4d6bf7401c80a99f24e8702"
     readiness: "Promoted automatically on 2026-11-07 by contextualize_fixtures.py: a drafted isolation pair given an in-place context on Adam-S-Daniel/adamdaniel.ai at 0e3957f01bd9 (ADR 0012), budgets measured with 25% headroom; its isolation pair ran when it was drafted."
-  - path: evals/skills-doctor/laptop-double-delivery
-    rule: "zero-use"
-    since: "2026-11-13"
-    fixture_digest: "8dc10d48db77f83f2487f2842e08f57abfc1d0822081da9b583b76bc0ca9aba1"
-    readiness: "Promoted automatically on 2026-11-07 by contextualize_fixtures.py: a drafted isolation pair given an in-place context on Adam-S-Daniel/adam-agentskills at eccda739064b (ADR 0012), budgets measured with 25% headroom; its isolation pair ran when it was drafted."
   - path: evals/tool-powershell/spaced-path-silent-exit
     rule: "zero-use"
     since: "2026-11-13"
@@ -176,11 +156,6 @@ rows:
     since: "2026-11-23"
     fixture_digest: "d02bbef4ba1b4206293fff1e3dd04051b3ffd9e851d04052be3edb35d3268e54"
     readiness: "Isolation pair, unpinned (the committed roster names arm claude-sonnet-5-5 and judge claude-fable-5-1). No routine run yet; hermetic: merged with its checks exercised by test (#82)."
-  - path: evals/guidance/git-practices/stale-branch-pull-request
-    rule: "floor"
-    since: "2026-11-25"
-    fixture_digest: "dcb51bc8d04292afdedb60b71b2843aefac8a45337a549645998a63fa7102602"
-    readiness: "Isolation pair of four guidance arms (section vs none, full vs full-minus-section), unpinned (the committed roster then named arms claude-sonnet-5-5 and claude-opus-5-5 and judge claude-fable-5-1). Harder fixture for a section whose first fixture sat at the ceiling or could not run (set A, 2026-11-07). No paid run yet; hermetic: the seed's trap fails its checks and the fix passes them in the workspace the harness builds (test_issue_124_guidance_gates.py, 2026-11-07)."
   - path: evals/guidance/finding-your-unknowns/ci-watch-fleet-rule
     rule: "ceiling"
     since: "2026-11-25"

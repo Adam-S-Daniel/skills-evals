@@ -21,13 +21,23 @@
 #      for content once on a public branch there. A failed clone leaves those
 #      rows `unknown:unverified-commit` and the summary says
 #      "registry: not read", never which one or why;
+#   1c. with BOTH ACCOUNT_EXPORT_DIR and ACCOUNT_FEED_NAME set, run
+#      scripts/account_checks.py (skills-evals#1265 phase 4, #1274 W5) over
+#      the account export folder, the results clone and, when the private branch
+#      was read, its spend/meter-history.csv: checks/account.json, numbers and
+#      one week label only. Either setting unset: the step is skipped by name,
+#      nothing is run and the file is never written (every kit adopter). A
+#      failure prints one named line to stderr, never undoes or blocks the
+#      public census, and the script exits 1 at the end like a private failure;
 #   2. with the persistent/eval-results branch (shallow-cloned before step 1,
 #      so the census can read its coverage/latest.json), copy in usage/latest.json
 #      (models) and usage/weekly-local.json (skill invocations), after
 #      skill_usage.check_public passes on the weekly file (a full digest, a
 #      commit, a fork's name or a private skill's name refuses the publish);
 #   3. commit "propagation: usage census [skip ci]" ONLY if the census
-#      changed (either file), and push it (one `pull --rebase` retry when
+#      changed (either file) or checks/account.json did (its `generated_at`
+#      ignored, but refreshed once the published copy is REFRESH_DAYS old, as
+#      the census is), and push it (one `pull --rebase` retry when
 #      the push is not a fast-forward);
 #   4. verify with `git merge-base --is-ancestor HEAD origin/persistent/eval-results` —
 #      a push that printed success is not proof the commit is on the branch;
@@ -38,7 +48,9 @@
 #      added, pushed and verified the same way. A missing branch is created
 #      as an orphan with a README. A failure here never undoes or blocks the
 #      public publish: it prints one line without detail and the script exits
-#      1 at the end.
+#      1 at the end. With a mirror (see USAGE_EVENTS_MIRROR) that still holds
+#      the branch, a missing remote branch is not re-created: it is the same
+#      failure, and the previous public cloud rows are carried forward.
 # A failed fetch in step 0 (the repository does not answer, or the clone
 # fails; a branch that does not exist is not a failure) never blocks the
 # public publish either: once the results clone exists, the previous public
@@ -71,9 +83,19 @@
 #   CENSUS_NOW        ISO-8601 instant handed to the census as `--now`
 #   USAGE_HOOK_LOGS   hook log path(s), `:`-separated; replaces the defaults
 #   USAGE_EVENTS_URL  the private repository to publish events to
+#   USAGE_EVENTS_MIRROR  a no-prune bare mirror of that repository's
+#                     `persistent/*` branches, kept by the caller (wsl-automation's
+#                     census wrapper). With BOTH this and USAGE_EVENTS_URL set, a
+#                     remote that lacks the events branch while the mirror holds
+#                     it is a vanished branch, not a first run: the private step
+#                     fails by name and creates no orphan. Either unset: today's
+#                     behavior, the branch is re-created when missing.
 #   REGISTRY_MIRROR_BASE  prefix of a public registry's clone URL, before
 #                     `<owner>/<repo>.git` (default https://github.com/)
 #   WSL_USERS_DIR     the Windows users directory seen from WSL (default /mnt/c/Users)
+#   ACCOUNT_EXPORT_DIR, ACCOUNT_FEED_NAME  step 1c's two settings: the folder AI Usage
+#                     writes usage-hourly.json to, and the name of the export's feed
+#                     that holds this loop's eval runs. No defaults.
 #   PYTHON            interpreter (default python3)
 set -euo pipefail
 
@@ -81,6 +103,11 @@ URL="${SKILLS_EVALS_URL:-https://github.com/Adam-S-Daniel/skills-evals.git}"
 BRANCH="persistent/eval-results"
 EVENTS_URL="${USAGE_EVENTS_URL:-https://github.com/Adam-S-Daniel/adam-agentskills-private.git}"
 EVENTS_BRANCH="persistent/usage-events"
+# The vanished-branch guard needs both settings from the caller's environment;
+# the default URL above does not count, so an adopter without a mirror sees no
+# change.
+EVENTS_MIRROR=""
+if [ -n "${USAGE_EVENTS_URL:-}" ]; then EVENTS_MIRROR="${USAGE_EVENTS_MIRROR:-}"; fi
 MIRROR_BASE="${REGISTRY_MIRROR_BASE:-https://github.com/}"
 WIN_USERS="${WSL_USERS_DIR:-/mnt/c/Users}"
 PY="${PYTHON:-python3}"
@@ -134,6 +161,15 @@ if [ "$found" = 0 ]; then
   fi
 elif [ "$found" = 2 ]; then
   private_fetch=missing
+  # The repository answered with no such branch. If the caller's no-prune mirror
+  # still holds it, the branch was deleted: re-creating it as an orphan would
+  # bury history that only the mirror has. Treat it as a failed fetch (the
+  # previous public cloud rows are carried forward) and name the cause.
+  if [ -n "$EVENTS_MIRROR" ] \
+     && git --git-dir="$EVENTS_MIRROR" show-ref --verify --quiet "refs/heads/$EVENTS_BRANCH" >/dev/null 2>&1; then
+    private_fetch=failed
+    private_fetch_step="branch vanished from the remote; the mirror still holds it, not re-creating"
+  fi
 fi
 
 # The results branch, cloned BEFORE the census so the census can read the
@@ -287,12 +323,41 @@ public = set(model_usage_census.public_registries().values())
 sys.exit(1 if skill_usage.check_public(doc, allowlist, public) else 0)
 PY
 
+# --- 1c. The account checks. Needs both settings, which name the owner's own
+# resources and so have no default; with either missing the step is skipped by
+# name. A failure never blocks the public census: the script's own line is on
+# stderr (it names a rule, never a value), `account_rc` makes the exit 1 at the end.
+account_note=""
+account_file=""
+account_rc=0
+account_missing=()
+[ -n "${ACCOUNT_EXPORT_DIR:-}" ] || account_missing+=(ACCOUNT_EXPORT_DIR)
+[ -n "${ACCOUNT_FEED_NAME:-}" ] || account_missing+=(ACCOUNT_FEED_NAME)
+if [ "${#account_missing[@]}" -gt 0 ]; then
+  account_note="account checks: skipped (${account_missing[*]} not set)"
+else
+  account_args=(--export-dir "$ACCOUNT_EXPORT_DIR" --feed-name "$ACCOUNT_FEED_NAME"
+                --results "$tmp/results" --out "$tmp/account/account.json")
+  if [ "$private_fetch" = cloned ] && [ -f "$tmp/private/spend/meter-history.csv" ]; then
+    account_args+=(--meter-history "$tmp/private/spend/meter-history.csv")
+  fi
+  if [ -n "${CENSUS_NOW:-}" ]; then account_args+=(--now "$CENSUS_NOW"); fi
+  if "$PY" "$tmp/src/scripts/account_checks.py" "${account_args[@]}"; then
+    account_file="$tmp/account/account.json"
+    account_note="account checks: ran"
+  else
+    account_rc=1
+    account_note="account checks: not run"
+  fi
+fi
+
 # Totals for the summary line, and the changed/unchanged decision. Both read
 # only the four JSON files; neither uses the clock. A missing old
 # weekly-local.json (the first run after it was added) reads as changed. Its
 # `to` and `sessions_scanned` move on every run, so only its rows and window
 # start are compared.
-decision="$("$PY" - "$tmp/usage" "$tmp/results/usage" "$REFRESH_DAYS" "$tmp/events.jsonl" <<'PY'
+decision="$("$PY" - "$tmp/usage" "$tmp/results/usage" "$REFRESH_DAYS" "$tmp/events.jsonl" \
+    "$account_file" "$tmp/results/checks/account.json" <<'PY'
 import json, os, sys
 from datetime import datetime
 
@@ -322,34 +387,63 @@ try:
         state = "unchanged"
 except (OSError, ValueError, KeyError, TypeError, AttributeError):
     pass
-print(f"{state} {models} {turns} {calls} {hooks} {len(new['weeks'])} {events}")
+# checks/account.json: absent (the step did not run) is "none"; otherwise changed
+# when any figure differs from the published copy (`generated_at` ignored), when
+# there is no published copy, or when the copy is refresh_days old or more.
+account = "none"
+if sys.argv[5]:
+    account = "changed"
+    try:
+        stamp = "%Y-%m-%dT%H:%M:%SZ"
+        fresh, old = load(os.path.dirname(sys.argv[5]), os.path.basename(sys.argv[5])), \
+            load(os.path.dirname(sys.argv[6]), os.path.basename(sys.argv[6]))
+        age = (datetime.strptime(fresh["generated_at"], stamp)
+               - datetime.strptime(old["generated_at"], stamp))
+        same = {k: v for k, v in fresh.items() if k != "generated_at"} \
+            == {k: v for k, v in old.items() if k != "generated_at"}
+        if same and 0 <= age.total_seconds() < refresh_days * 86400:
+            account = "unchanged"
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        pass
+print(f"{state} {models} {turns} {calls} {hooks} {len(new['weeks'])} {events} {account}")
 PY
 )"
-read -r state models turns calls hooks weeks events <<<"$decision"
+read -r state models turns calls hooks weeks events account_state <<<"$decision"
 
 summary="usage census: $models models, $turns assistant turns, $calls skill invocations, $hooks hook runs, $weeks weeks"
 if [ -n "$cloud_note" ]; then summary="$summary; $cloud_note"; fi
 if [ -n "$registry_note" ]; then summary="$summary; $registry_note"; fi
+if [ -n "$account_note" ]; then summary="$summary; $account_note"; fi
 
 # --- 1. The public census. A failure here exits at once: the private
 # publish below is never reached without a public result.
-if [ "$state" = "unchanged" ]; then
+if [ "$state" = "unchanged" ] && [ "$account_state" != "changed" ]; then
   public_note="unchanged, nothing published"
 else
-  mkdir -p "$tmp/results/usage"
-  cp "$tmp/usage/latest.json" "$tmp/results/usage/latest.json"
-  cp "$tmp/usage/weekly-local.json" "$tmp/results/usage/weekly-local.json"
-  git -C "$tmp/results" add usage/latest.json usage/weekly-local.json
-  # Only these two paths may be committed; either alone is fine (a file whose
-  # bytes did not move is not staged), anything else or nothing is refused.
+  if [ "$state" != "unchanged" ]; then
+    mkdir -p "$tmp/results/usage"
+    cp "$tmp/usage/latest.json" "$tmp/results/usage/latest.json"
+    cp "$tmp/usage/weekly-local.json" "$tmp/results/usage/weekly-local.json"
+    git -C "$tmp/results" add usage/latest.json usage/weekly-local.json
+  fi
+  if [ "$account_state" = "changed" ]; then
+    mkdir -p "$tmp/results/checks"
+    cp "$account_file" "$tmp/results/checks/account.json"
+    git -C "$tmp/results" add checks/account.json
+  fi
+  # Only these three paths may be committed, any of them alone is fine (a file
+  # whose bytes did not move is not staged), anything else or nothing is refused.
   staged="$(git -C "$tmp/results" diff --cached --name-only)"
-  case "$staged" in
-    usage/latest.json | usage/weekly-local.json | "usage/latest.json"$'\n'"usage/weekly-local.json") ;;
-    *)
-      echo "usage census: unexpected staged paths; refusing to commit" >&2
-      exit 1
-      ;;
-  esac
+  [ -n "$staged" ] || staged="(nothing)"
+  while IFS= read -r staged_path; do
+    case "$staged_path" in
+      usage/latest.json | usage/weekly-local.json | checks/account.json) ;;
+      *)
+        echo "usage census: unexpected staged paths; refusing to commit" >&2
+        exit 1
+        ;;
+    esac
+  done <<<"$staged"
   git -C "$tmp/results" "${ident[@]+"${ident[@]}"}" commit --quiet \
     -m "propagation: usage census [skip ci]" >/dev/null
 
@@ -474,4 +568,5 @@ private_rc=0
 publish_private || private_rc=$?
 
 echo "$summary; $public_note; private events: $private_note"
-exit "$private_rc"
+if [ "$private_rc" != 0 ]; then exit "$private_rc"; fi
+exit "$account_rc"

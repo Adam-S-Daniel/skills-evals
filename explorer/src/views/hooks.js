@@ -1,12 +1,12 @@
 /* Git hooks: one row per check, and a page per check. */
 import { STRINGS } from '../core/strings.js';
-import { HOOK_GLOSSES } from '../core/glosses.js';
 import { clean, parseTime, fmtCount, fmtDayKey, fmtWeekStart, fmtDay } from '../core/format.js';
 import { h, link } from '../core/h.js';
 import { hookItems, hookNext, cloudCounted } from '../core/hooks.js';
 import { hashFor } from '../core/route.js';
 import { table, srcLine, navLink, panel, badge, timesLine, srcLineFor } from './bits.js';
 import { weekChart } from './weekchart.js';
+import { has } from '../core/util.js';
 
 const pct = (x) => Math.round(x * 100) + '%';
 /* The window's weeks from the data (evals/hook-policy.yml), or null. */
@@ -28,7 +28,7 @@ function blockedCell(it) {
 }
 
 export function hookVerdict(it) {
-  const label = it.verdict && Object.prototype.hasOwnProperty.call(STRINGS.hookVerdicts, it.verdict) ? STRINGS.hookVerdicts[it.verdict] : STRINGS.hookVerdictNone;
+  const label = it.verdict && has(STRINGS.hookVerdicts, it.verdict) ? STRINGS.hookVerdicts[it.verdict] : STRINGS.hookVerdictNone;
   return badge(label, 'hv ' + (it.verdict || 'none'));
 }
 
@@ -131,7 +131,7 @@ export function hookPage(doc, name, ctx) {
   if (!it) return h('div', null, back, h('p', null, STRINGS.hookNotFound));
   const weeks = checkWeeks(it);
   const cloud = cloudCounted(doc) === true;
-  const gloss = Object.prototype.hasOwnProperty.call(HOOK_GLOSSES, it.name) ? HOOK_GLOSSES[it.name] : STRINGS.hookEnforcesMissing;
+  const gloss = typeof it.raw.description === 'string' && it.raw.description.trim() !== '' ? it.raw.description : STRINGS.hookEnforcesMissing;
   const src = link(it.raw.source_url, STRINGS.hookSourceLink);
   const byRepo = new Map();
   for (const u of it.use) {

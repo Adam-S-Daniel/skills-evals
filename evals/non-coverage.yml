@@ -36,6 +36,16 @@ skips:
       counts none) and criterion 3 (needs Windows PowerShell 7 and the WSL
       UNC share, which a fixture cannot fake cheaply)
   - registry: adam-agentskills
+    skill: budgeting-experiment-and-eval-runs
+    decision: defer
+    reason: >-
+      new on 2026-12-08, so no use is recorded yet, and it is in the
+      local-only adam-coding-local plugin, so no cloud session loads it. Its
+      surface is a folder holding usage.json and config.json plus a `claude`
+      binary on PATH, which a fixture can fake cheaply, so reopen it once the
+      census shows use; the tool's own unit tests cover its meter and
+      registration logic meanwhile
+  - registry: adam-agentskills
     skill: migrate-claude-memory
     decision: defer
     reason: >-

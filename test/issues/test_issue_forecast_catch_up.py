@@ -4,6 +4,7 @@ no results tree, no network, no clock."""
 
 from __future__ import annotations
 
+import dataclasses
 import json
 import math
 import sys
@@ -412,10 +413,16 @@ class PaceHoldReplay(unittest.TestCase):
     the pace line, so their week depends on when other use comes, not only
     its total (Adam, 2026-11-23)."""
 
-    START = fc.RESET_ANCHOR + fc.timedelta(days=14)  # after the Nov 4 manual reset
+    START = fc.account_week.anchor() + fc.timedelta(days=14)  # after the Nov 4 manual reset
 
     def h(self, hours):
         return self.START + fc.timedelta(hours=hours)
+
+    @staticmethod
+    def manual_resets(*resets):
+        """The calendar with only these pressed resets."""
+        return mock.patch.object(fc.account_week, "CALENDAR", dataclasses.replace(
+            fc.account_week.CALENDAR, manual_resets=resets))
 
     def curve(self, shape):
         """A week's curve every 5 minutes from `shape(hours) -> points`."""
@@ -472,7 +479,7 @@ class PaceHoldReplay(unittest.TestCase):
 
     def test_a_manual_reset_week_is_left_out(self):
         readings = [(self.h(0), 0.0), (self.h(167), 60.0)]
-        with mock.patch.object(fc.allowance_guard, "MANUAL_RESETS", (self.h(30),)):
+        with self.manual_resets(self.h(30)):
             self.assertEqual(fc.non_eval_week_curves(readings, [], self.h(169), 4), [])
         self.assertEqual(len(fc.non_eval_week_curves(readings, [], self.h(169), 4)), 1)
 
@@ -486,7 +493,7 @@ class PaceHoldReplay(unittest.TestCase):
                          [self.h(0).isoformat(), self.h(168).isoformat()])
         self.assertEqual([c["week_start"] for c in fc.non_eval_week_curves(readings, [], now, 1)],
                          [self.h(168).isoformat()])
-        with mock.patch.object(fc.allowance_guard, "MANUAL_RESETS", (self.h(200),)):
+        with self.manual_resets(self.h(200)):
             self.assertEqual(fc.non_eval_week_curves(readings, [], now, 1), [])
 
     def test_forecast_replays_the_hold_and_keeps_the_flat_figure(self):
@@ -643,7 +650,7 @@ class RoutineSessionBackTest(unittest.TestCase):
     documents why the session matters; EvalRunPoints holds the code that
     adds it."""
 
-    START = fc.RESET_ANCHOR + fc.timedelta(days=28)  # 2026-11-23 17:00 UTC
+    START = fc.account_week.anchor() + fc.timedelta(days=28)  # 2026-11-23 17:00 UTC
     CALLS, SESSION, RUNS = 6.75 / 187, 0.0304, 187
 
     def other(self, hours):
@@ -770,7 +777,7 @@ class EvalsRunFirst(unittest.TestCase):
         self.assertIsNone(doc["inputs"]["owner_squeeze"])
 
     def test_pace_is_measured_from_weeks_that_reached_the_cap(self):
-        reset = fc.RESET_ANCHOR
+        reset = fc.account_week.anchor()
         runs = [(reset + fc.timedelta(hours=h), 5.0) for h in (1, 5, 10, 15, 20)]  # 25 by hour 20
         runs += [(reset + fc.timedelta(days=7, hours=1), 3.0)]  # a week that never reached it
         pace = fc.eval_pace(runs, 25.0, reset + fc.timedelta(days=14))
@@ -872,7 +879,7 @@ class BasisWindow(unittest.TestCase):
 
     # Mid-week (four days after a Monday reset), with 35 days of readings
     # that start after the 2026-11-04 manual reset.
-    END = fc.RESET_ANCHOR + fc.timedelta(days=53)
+    END = fc.account_week.anchor() + fc.timedelta(days=53)
 
     def config(self, text):
         tmp = tempfile.TemporaryDirectory()
@@ -953,7 +960,7 @@ class BasisWindow(unittest.TestCase):
             used += (1.5 if 18 <= hour < 22 else 0.1) / 12
             if burst_at is not None and burst_at <= t < burst_at + fc.timedelta(hours=1):
                 used += burst / 12
-            if (t - fc.RESET_ANCHOR) % fc.WEEK < step:
+            if (t - fc.account_week.anchor()) % fc.WEEK < step:
                 used = 0.0
             out.append((t, float(math.floor(used + 0.5))))
             t += step
@@ -982,7 +989,7 @@ class BasisWindow(unittest.TestCase):
     def test_a_burst_late_in_a_young_week_moves_the_rate_by_its_share(self):
         # 40 points in one night, 2 days into the allowance week: the old
         # current-week rate took 40 * 7 / 2 = 140 a week of it.
-        end = fc.RESET_ANCHOR + fc.timedelta(days=49, hours=2 * 24)
+        end = fc.account_week.anchor() + fc.timedelta(days=49, hours=2 * 24)
         quiet = self.readings(end)
         loud = self.readings(end, burst_at=end - fc.timedelta(hours=3), burst=40.0)
         jump = self.figures(loud, end, 28)[0] - self.figures(quiet, end, 28)[0]
@@ -1002,10 +1009,10 @@ class BasisWindow(unittest.TestCase):
         self.assertEqual(len(fc.non_eval_week_curves(quiet, [], self.END, 14 // 7)), 2)
 
     def test_a_fall_without_a_reset_is_a_misread_not_a_restart(self):
-        t = fc.RESET_ANCHOR + fc.timedelta(days=15)
+        t = fc.account_week.anchor() + fc.timedelta(days=15)
         span = [(t, 10.0), (t + fc.timedelta(hours=1), 8.0), (t + fc.timedelta(hours=2), 11.0)]
         self.assertEqual(fc.with_resets(span), span)
-        reset = fc.RESET_ANCHOR + fc.timedelta(days=21)
+        reset = fc.account_week.anchor() + fc.timedelta(days=21)
         across = [(reset - fc.timedelta(minutes=5), 70.0), (reset + fc.timedelta(minutes=5), 1.0)]
         self.assertEqual(fc.with_resets(across), [across[0], (reset, 0.0), across[1]])
         # A collector gap across the reset: 3 before, 5 after is 5 of new use.
@@ -1016,7 +1023,7 @@ class BasisWindow(unittest.TestCase):
         self.assertEqual(fc.with_resets(on), on)
 
     def test_readings_at_one_instant_cover_no_time(self):
-        t = fc.RESET_ANCHOR + fc.timedelta(days=15)
+        t = fc.account_week.anchor() + fc.timedelta(days=15)
         self.assertIsNone(fc.meter_non_eval_points([(t, 1.0), (t, 2.0)], [], t, 7))
 
     # --- the other windowed rates ------------------------------------------
@@ -1031,7 +1038,7 @@ class BasisWindow(unittest.TestCase):
             root, 1 / 0.15, since=fc.datetime(2026, 11, 25, tzinfo=fc.timezone.utc)))
 
     def test_eval_pace_starts_at_the_windows_first_reset(self):
-        reset = fc.RESET_ANCHOR
+        reset = fc.account_week.anchor()
         runs = [(reset + fc.timedelta(hours=h), 5.0) for h in (1, 5, 10, 15, 20)]
         runs += [(reset + fc.timedelta(days=7, hours=h), 12.5) for h in (1, 2)]
         now = reset + fc.timedelta(days=14)
@@ -1089,7 +1096,7 @@ class FadedBasisWindow(unittest.TestCase):
 
     # Mid-week, with 60 days of readings that start after the 2026-11-04
     # manual reset.
-    END = fc.RESET_ANCHOR + fc.timedelta(days=95)
+    END = fc.account_week.anchor() + fc.timedelta(days=95)
     HOUR = fc.timedelta(hours=1)
 
     def readings(self, end, burst_at=None, burst=0.0):
@@ -1097,10 +1104,10 @@ class FadedBasisWindow(unittest.TestCase):
         a weekly reset."""
         out, used = [], 0.0
         step = fc.timedelta(minutes=5)
-        t = fc.RESET_ANCHOR + fc.WEEK * math.floor((end - fc.timedelta(days=60)
-                                                    - fc.RESET_ANCHOR) / fc.WEEK)
+        t = fc.account_week.anchor() + fc.WEEK * math.floor((end - fc.timedelta(days=60)
+                                                    - fc.account_week.anchor()) / fc.WEEK)
         while t <= end:
-            if (t - fc.RESET_ANCHOR) % fc.WEEK < step:
+            if (t - fc.account_week.anchor()) % fc.WEEK < step:
                 used = 0.0
             used += (1.5 if 18 <= t.hour < 22 else 0.1) / 12
             if burst_at is not None and burst_at <= t < burst_at + fc.timedelta(hours=1):
@@ -1171,7 +1178,7 @@ class FadedBasisWindow(unittest.TestCase):
     def test_new_use_counts_in_full_at_once(self):
         # The fade is only on the old edge: a burst tonight moves the rate
         # by its whole share, faded or not.
-        end = fc.RESET_ANCHOR + fc.timedelta(days=51)
+        end = fc.account_week.anchor() + fc.timedelta(days=51)
         quiet = self.readings(end)
         loud = self.readings(end, burst_at=end - fc.timedelta(hours=3), burst=40.0)
         for fade in (0, 7, 14, 28):
@@ -1196,7 +1203,7 @@ class FadedBasisWindow(unittest.TestCase):
         # One busy week (a 70-point evening at its end) in four: when the
         # reset drops it from a hard window the replayed room jumps; faded,
         # an hour across the reset barely moves it.
-        reset = fc.RESET_ANCHOR + fc.timedelta(days=91)
+        reset = fc.account_week.anchor() + fc.timedelta(days=91)
         readings = self.readings(reset + fc.timedelta(days=1),
                                  burst_at=reset - fc.timedelta(days=28, hours=6), burst=70.0)
 

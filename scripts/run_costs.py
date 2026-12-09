@@ -42,7 +42,7 @@ import json
 import math
 import re
 import sys
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "harness"))
@@ -216,9 +216,7 @@ def _meter_range(week: dict):
     if not (_number(week.get("from")) and _number(week.get("to"))
             and _number(week.get("delta")) and week.get("window_reset") is not True):
         return None
-    low, high = allowance_points.delta_range(
-        week["from"] * 100, week["to"] * 100, allowance_points.CLI)
-    return max(0.0, low), max(0.0, high)
+    return allowance_points.week_range(week["from"], week["to"])
 
 
 def rows(runs: dict, evals: Path | None = None) -> list[dict]:
@@ -235,8 +233,12 @@ def rows(runs: dict, evals: Path | None = None) -> list[dict]:
         stop = usage.get("budget_stop")
         fixture = ";".join(sorted(f for f in run["fixtures"] if f))
         span = _meter_range(week)
-        found = allowance_points.estimate_blocks(run["measured"], legacy, scale=scale) \
-            if run["measured"] else None
+        # As charged: the table in force when the run fired.
+        found = allowance_points.estimate_blocks(
+            run["measured"], legacy, scale=scale,
+            table_id=allowance_points.charged_table(
+                datetime.strptime(stamp.group(0), "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc))
+            if stamp else None) if run["measured"] else None
         if found and not (found["roles_from_tokens"] or found["legacy_roles"]):
             found = None
         out.append({

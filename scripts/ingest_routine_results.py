@@ -35,7 +35,7 @@ for $GITHUB_OUTPUT):
 
   resolve  --event-name NAME --event-path PATH    (adds kind=eval|cost|spend)
   validate --repo DIR --base REF --source REF --branch NAME
-           [--expect-sha SHA] --out DIR                (adds kind=, dest=)
+           [--expect-sha SHA] [--results-ref REF] --out DIR   (adds kind=, dest=)
   place    --staged DIR --tree DIR [--kind eval|cost|spend]
   estimate --tree DIR --run-id ID
 
@@ -57,6 +57,10 @@ id-bearing field) and stages it at `spend/weekly.json`; `place --kind spend`
 replaces the file there unless the one already there was generated later
 (`stale=true`, exit 0). Whether the public explorer shows it is
 evals/public-export.yml's `include_spend`, read by explorer_data.py.
+A week row that carries `locked_at` is written once (skills-evals#1274, W4):
+`validate --results-ref REF` (the workflow gives the results branch, fetched
+for a spend branch) rejects a file that changes or drops such a row on that
+ref, and `place --kind spend` checks the same on the tree it writes.
 
 `estimate` writes `routine-results/<run id>/cost_estimate.json` beside a run
 just placed (owner decision, 2026-11-01): each run_eval invocation's
@@ -72,7 +76,7 @@ rewrites a file that is there.
 from __future__ import annotations
 
 import argparse
-from datetime import datetime
+from datetime import datetime, timezone
 import json
 import math
 import os
@@ -81,6 +85,9 @@ import subprocess
 from fractions import Fraction
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import usage_feed_check  # noqa: E402 (stdlib only, beside this file: a scripts-only checkout has it)
 
 
 def _harness():
@@ -130,9 +137,21 @@ SPEND_KEYS = frozenset({"schema", "generated_at", "plan", "weeks", "total", "loo
 SPEND_RATES_KEYS = frozenset({"eval_usd_per_point", "scheduled_task_usd_per_point", "thread_usd_per_point"})
 SPEND_LOOP_JOBS_KEYS = frozenset({"as_of", "points_per_week", "usd_per_week"})
 SPEND_EVAL_ROUTINE_KEYS = frozenset({"as_of", "points_per_fire", "usd_per_fire", "fires"})
-SPEND_WEEK_KEYS = frozenset({"week", "eval_runs", "plan_meter_points", "api_usd",
+SPEND_WEEK_KEYS = frozenset({"week", "table", "locked_at", "eval_runs", "plan_meter_points", "api_usd",
                              "thread_spend_usd", "cost_per_verdict", "plan", "run_usd",
                              "scheduled_usd", "run_points", "scheduled_points"})
+#: A week row that carries `locked_at` is locked (skills-evals#1274, W4): the refresh stamps it once,
+#: and from then on the row is written once. `validate_spend` and `place` refuse a file that changes
+#: or drops one that is on the results branch. The stamp is a UTC second, as the refresh writes it.
+SPEND_LOCKED_RE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z")
+#: The columns a locked row must hold as numbers: the refresh copies them out of it
+#: (dashboard/build.py `lock_columns`, scripts/spend_weeks.py `eval_weeks`). The two scheduled columns
+#: may be null (no fire ledger yet) and are copied as they are.
+SPEND_LOCKED_NUMBERS = ("eval_runs", "run_points", "run_usd", "api_usd", "plan_meter_points",
+                        "thread_spend_usd")
+#: A week row names the weight table its points figures are priced with
+#: (skills-evals#1274, W0). A copy of explorer_public's `_TABLE_RE`; a test holds them equal.
+SPEND_TABLE_RE = re.compile(r"[0-9A-Za-z][0-9A-Za-z._-]{0,63}")
 SPEND_TOTAL_KEYS = frozenset({"since", "verdicts", "usd", "run_usd", "thread_spend_usd",
                               "api_usd", "cost_per_verdict", "scheduled_usd", "scheduled_since",
                               "run_points", "scheduled_points"})
@@ -390,7 +409,11 @@ SUMMARY_ALLOWED = SUMMARY_REQUIRED + (
     "fixture_name", "guidance_digests") + (
     # A guidance arm's own session receipt (#139, harness/guidance.py
     # receipt_verdict).
-    "receipt",)
+    "receipt",) + (
+    # The usage feed block (AI Usage's port; harness/usage_feed.py): optional,
+    # and held to usage_feed_check at ingest, where a block that fails it is
+    # removed and counted, never a reason to refuse the run.
+    "usage_feed",)
 #: A guidance summary's `guidance_digests` (harness/guidance.py content_digests).
 GUIDANCE_DIGEST_KEYS = ("section", "rest")
 #: Allowed, not required: the digest of the `section` arm's tokenless payload,
@@ -1223,6 +1246,26 @@ def cap_summary_details(doc) -> bool:
     return cut
 
 
+#: What a summary's usage feed block may add past SIZE_CAPS["summary.json"]
+#: before the block is judged: the port's 16 KB block as written with
+#: indentation, with room (harness/usage_feed.py builds none that takes a
+#: summary past 48 KB, so this is for a block this repo did not build).
+FEED_ALLOWANCE = 48 * 1024
+
+
+def usage_feed_problems(doc: dict) -> list:
+    """What keeps a summary's `usage_feed` block from being kept (empty when
+    it has none, or it passes): `usage_feed_check.check`, then `conserves`
+    against the summary's own `usage.measured`. A summary of any shape is
+    judged without an exception."""
+    if "usage_feed" not in doc:
+        return []
+    try:
+        return usage_feed_check.problems_in_summary(doc)
+    except (AttributeError, LookupError, TypeError, ValueError, RecursionError):
+        return ["usage_feed: not readable"]
+
+
 def check_summary(doc, where: str, parts: dict) -> None:
     _object(doc, where, SUMMARY_ALLOWED, SUMMARY_REQUIRED)
     if doc["arm"] != parts["arm"]:
@@ -1564,9 +1607,9 @@ def _week_moved(usage: dict):
 def _week_range(usage: dict):
     """(low, high) points the weekly meter truly moved over one invocation:
     its seven_day `from` and `to` fractions (0.63 is a reading of 63) as the
-    CLI's truncated whole percents, through `allowance_points.delta_range`,
-    with the low end held at zero (a week that did not reset never moves
-    down). The measured delta as both ends when `from` or `to` is missing.
+    CLI's truncated whole percents, through `allowance_points.week_range`
+    (the low end held at zero: a week that did not reset never moves down).
+    The measured delta as both ends when `from` or `to` is missing.
     None when `_week_moved` is None."""
     moved = _week_moved(usage)
     if moved is None:
@@ -1576,9 +1619,7 @@ def _week_range(usage: dict):
     if not (is_number(before) and is_number(after)):
         return moved, moved
     allowance_points, _ = _harness()
-    low, high = allowance_points.delta_range(
-        float(before) * 100, float(after) * 100, allowance_points.CLI)
-    return max(0.0, low), max(0.0, high)
+    return allowance_points.week_range(before, after)
 
 
 def calibrate(tree: Path, skip: str) -> dict:
@@ -1637,15 +1678,16 @@ def _allowance_scale():
         return 1
 
 
-def _estimated_points(blocks: list, legacy_rate, scale=1):
+def _estimated_points(blocks: list, legacy_rate, scale=1, table_id=None):
     """`usage.allowance_estimate`'s points, low, high and whether every role
-    was priced from tokens or the legacy rate, over trial `measured` blocks;
-    None when nothing was priced (no blocks, or no role with tokens or
-    dollars)."""
+    was priced from tokens or the legacy rate, over trial `measured` blocks,
+    at the weight table `table_id` names (the current one without it); None
+    when nothing was priced (no blocks, or no role with tokens or dollars)."""
     if not blocks:
         return None
     allowance_points, _ = _harness()
-    found = allowance_points.estimate_blocks(blocks, legacy_rate, scale=scale)
+    found = allowance_points.estimate_blocks(blocks, legacy_rate, scale=scale,
+                                             table_id=table_id)
     if not (found["roles_from_tokens"] or found["legacy_roles"]):
         return None
     return {key: found[key] for key in ("points", "low", "high", "complete")}
@@ -1688,6 +1730,15 @@ def estimate(tree: Path, run_id: str) -> dict:
     rate = calibration["points_per_usd"]
     legacy_rate = _legacy_rate()
     scale = _allowance_scale()
+    # As charged: the table in force when the run fired, not when it was ingested.
+    allowance_points = _harness()[0]
+    try:
+        fired = datetime.strptime(run_id[:16], "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc)
+        table_id = allowance_points.charged_table(fired)
+    except allowance_points.LockError:
+        raise
+    except ValueError:
+        raise Rejected("run id has no fire time a weight table prices") from None
     why = ("no run ingested before this one measured both a weekly meter delta "
            "and the dollars it spans")
     invocations = []
@@ -1698,7 +1749,7 @@ def estimate(tree: Path, run_id: str) -> dict:
             reasons.update(points_per_usd=why, points=why)
         invocations.append({**block, "points_per_usd": rate,
                             "points": None if rate is None else block["usd"] * rate,
-                            "estimated_points": _estimated_points(measured, legacy_rate, scale),
+                            "estimated_points": _estimated_points(measured, legacy_rate, scale, table_id),
                             "reasons": reasons})
     doc = {"schema_version": ESTIMATE_SCHEMA_VERSION, "run_id": run_id,
            "calibration": {**calibration, "basis": CALIBRATION_BASIS},
@@ -1754,7 +1805,7 @@ def validate(repo: str, base: str, source: str, branch: str,
         raise Rejected(f"the branch adds more than {MAX_FILES} files")
     prefix = f"{LEGACY_ROOTS.get((run_id, tip), SOURCE_ROOT)}/{run_id}/"
 
-    staged, total = [], 0
+    staged, total, stripped = [], 0, 0
     for name, _, oid in files:
         if not name.startswith(prefix):
             raise Rejected(f"{name!r}: not under {prefix!r}")
@@ -1763,7 +1814,10 @@ def validate(repo: str, base: str, source: str, branch: str,
         parts = parse_result_path(rel)
         kind = parts["kind"]
         size = int(git(repo, "cat-file", "-s", oid).decode().strip())
-        if size > SIZE_CAPS[kind]:
+        # A summary may exceed its cap by what its usage feed block adds: the
+        # block is removed below when it does not hold, and a run is never
+        # refused for it, so the cap is held to the size without it.
+        if size > SIZE_CAPS[kind] + (FEED_ALLOWANCE if kind == "summary.json" else 0):
             raise Rejected(f"{name!r}: {size} bytes is over the {kind} cap")
         total += size
         if total > MAX_TOTAL_BYTES:
@@ -1771,11 +1825,25 @@ def validate(repo: str, base: str, source: str, branch: str,
         data = git(repo, "cat-file", "blob", oid)
         if len(data) != size:
             raise Rejected(f"{name!r}: size changed while reading")
+        if size > SIZE_CAPS[kind] and b'"usage_feed"' not in data:
+            raise Rejected(f"{name!r}: {size} bytes is over the {kind} cap")
         text = decode_text(data, where)
         if kind == "summary.json":
             doc = load_json(text, where)
-            if cap_summary_details(doc):
+            changed = cap_summary_details(doc)
+            if isinstance(doc, dict) and usage_feed_problems(doc):
+                del doc["usage_feed"]
+                stripped += 1
+                changed = True
+            if changed:
                 data = (json.dumps(doc, indent=2)).encode("utf-8")
+            if len(data) > SIZE_CAPS[kind] and isinstance(doc, dict) and "usage_feed" in doc:
+                # Over the cap with a block that holds: the block is the excess.
+                del doc["usage_feed"]
+                stripped += 1
+                data = (json.dumps(doc, indent=2)).encode("utf-8")
+            if len(data) > SIZE_CAPS[kind]:
+                raise Rejected(f"{name!r}: {len(data)} bytes is over the {kind} cap")
             check_summary(doc, where, parts)
         elif kind == "tool_trace.json":
             check_tool_trace(load_json(text, where), where)
@@ -1794,7 +1862,8 @@ def validate(repo: str, base: str, source: str, branch: str,
         path = dest / rel
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
-    return {"run_id": run_id, "sha": tip, "files": str(len(staged))}
+    return {"run_id": run_id, "sha": tip, "files": str(len(staged)),
+            "feed_blocks_stripped": str(stripped)}
 
 
 def validate_cost(repo: str, base: str, source: str, branch: str,
@@ -1804,7 +1873,9 @@ def validate_cost(repo: str, base: str, source: str, branch: str,
     same merge-base, additions-only and mode rules, then exactly ONE file at
     exactly `improve-cost/<run id>/cost.json`, at most COST_CAP bytes, UTF-8
     JSON with no duplicate key or non-finite constant, passing
-    improve_cost.check_record, for the branch's own run id. A record whose
+    improve_cost.check_record, for the branch's own run id. A schema 3 record
+    must name its weight table; an older one (a run in flight when schema 3
+    merged) is accepted as it always was (skills-evals#1274, W0). A record whose
     target is a private skill (plan_week.private_skills over main's
     evals/) or names no committed fixture set is refused: its name alone
     must never reach the public results branch. The destination is built
@@ -1868,13 +1939,17 @@ def _one_added_file(repo: str, base: str, source: str, expect_sha: str | None,
 
 def validate_spend(repo: str, base: str, source: str, branch: str,
                    expect_sha: str | None, out: Path,
-                   schema_path: Path | None = None) -> dict:
+                   schema_path: Path | None = None, results_ref: str | None = None) -> dict:
     """The spend-branch twin of `validate_cost`: exactly ONE file at
     exactly SPEND_SOURCE, at most SPEND_CAP bytes, UTF-8 JSON with no
     duplicate key or non-finite constant, valid against explorer/schema.json
     `$defs.spend_file` (main's copy, with jsonschema), and weekly totals
-    only (`check_spend`). Staged at SPEND_DEST; the commit message is never
-    read."""
+    only (`check_spend`). With `results_ref`, the ref of the results branch
+    (`persistent/eval-results`), it also keeps every locked week there
+    (`check_locked_kept`): a row that carries `locked_at` on the results
+    branch must be in the pushed file exactly as it is there. A ref that
+    cannot be read is a rejection, never a pass. Staged at SPEND_DEST; the
+    commit message is never read."""
     import jsonschema  # noqa: PLC0415 - only a spend branch needs it
     match = SPEND_BRANCH_RE.fullmatch(branch)
     if not match:
@@ -1898,6 +1973,10 @@ def validate_spend(repo: str, base: str, source: str, branch: str,
         raise Rejected(f"{name!r}: {where} does not match $defs.spend_file "
                        f"({error.validator})")
     check_spend(doc, text, repr(name))
+    if results_ref is not None:
+        there = spend_file_at(repo, results_ref)
+        if there is not None:
+            check_locked_kept(there, data, repr(name))
     if out.exists() and any(out.iterdir()):
         raise Rejected("the staging directory is not empty")
     target = out / SPEND_DEST
@@ -1906,10 +1985,70 @@ def validate_spend(repo: str, base: str, source: str, branch: str,
     return {"run_id": run_id, "sha": tip, "files": "1"}
 
 
+def spend_file_at(repo: str, ref: str) -> bytes | None:
+    """The bytes of SPEND_DEST at commit `ref` (the results branch), or None when that commit has no
+    such file. A ref that does not resolve, or a path that is not a regular file within SPEND_CAP, is
+    a rejection: the write-once rule must never pass because the file could not be read."""
+    commit = resolve_commit(repo, ref)
+    listing = git(repo, "ls-tree", "-z", commit, "--", SPEND_DEST)
+    if not listing:
+        return None
+    try:
+        meta, _, path = listing.rstrip(b"\0").partition(b"\t")
+        mode, kind, oid = meta.decode("ascii").split(" ")
+    except (UnicodeDecodeError, ValueError):
+        raise Rejected("unexpected git ls-tree output") from None
+    if path != SPEND_DEST.encode() or mode != "100644" or kind != "blob" or not SHA_RE.fullmatch(oid):
+        raise Rejected("the results branch's spend file is not a regular file")
+    if int(git(repo, "cat-file", "-s", oid).decode().strip()) > SPEND_CAP:
+        raise Rejected(f"the results branch's spend file is over the {SPEND_CAP}-byte cap")
+    return git(repo, "cat-file", "blob", oid)
+
+
+def is_locked_row(row) -> bool:
+    """Whether a week row of the spend file is locked: the ONE test the gate (`check_locked_kept`,
+    `check_spend`) and the refresh (scripts/spend_weeks.py `locked_rows`) share, so they cannot disagree
+    about which rows are written once. A week's date, a `locked_at` stamp in SPEND_LOCKED_RE, a number in
+    each of SPEND_LOCKED_NUMBERS and a number or null in the two scheduled columns."""
+    return (isinstance(row, dict) and isinstance(row.get("week"), str)
+            and isinstance(row.get("locked_at"), str) and bool(SPEND_LOCKED_RE.fullmatch(row["locked_at"]))
+            and all(is_number(row.get(k)) for k in SPEND_LOCKED_NUMBERS)
+            and all(row.get(k) is None or is_number(row.get(k)) for k in ("scheduled_usd", "scheduled_points")))
+
+
+def check_locked_kept(there: bytes, pushed: bytes, where: str) -> None:
+    """The write-once rule (skills-evals#1274, W4): every locked week row (`is_locked_row`) in `there`
+    (the spend file already on the results branch) is in `pushed` (the file about to replace it) with
+    exactly the same JSON, a number as written (3 is not 3.0). A locked row that differs or is missing
+    is a rejection that names only its week's date. Rows of weeks not locked there, and weeks `pushed`
+    adds, are free. `there` is a file this gate accepted, so one that cannot be read is a rejection too."""
+    try:
+        old = load_json(decode_text(there, "the results branch's spend file"), "the results branch's spend file")
+        new = load_json(decode_text(pushed, where), where)
+    except Rejected as exc:
+        raise Rejected(f"{where}: cannot compare with the locked weeks: {exc}") from None
+    old_weeks = old.get("weeks") if isinstance(old, dict) else None
+    new_weeks = new.get("weeks") if isinstance(new, dict) else None
+    if not isinstance(new_weeks, list):
+        raise Rejected(f"{where}: has no weeks to compare with the locked ones")
+    canonical = lambda row: json.dumps(row, sort_keys=True, separators=(",", ":"))
+    pushed_rows = {w["week"]: canonical(w) for w in new_weeks if isinstance(w, dict) and "week" in w}
+    for row in old_weeks if isinstance(old_weeks, list) else []:
+        if not is_locked_row(row):
+            continue
+        if pushed_rows.get(row.get("week")) != canonical(row):
+            day = row.get("week") if isinstance(row.get("week"), str) and \
+                re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", row["week"]) else None
+            raise Rejected(f"{where}: the locked week {day or 'a week'} is written once: "
+                           "its row changed or is missing")
+
+
 def check_spend(doc: dict, text: str, where: str) -> None:
     """Weekly totals only, past what the schema says: no key outside
     SPEND_KEYS / SPEND_WEEK_KEYS, a `generated_at`, at most SPEND_MAX_WEEKS
-    weeks, each a distinct Monday, a plan name in PLAN_RE, and no session,
+    weeks, each a distinct Monday that names its weight table (`table`, in
+    SPEND_TABLE_RE) and, when locked, a `locked_at` stamp (SPEND_LOCKED_RE),
+    a plan name in PLAN_RE, and no session,
     thread, message or trigger id or `@` anywhere in the text."""
     extra = set(doc) - SPEND_KEYS
     if extra:
@@ -1937,6 +2076,14 @@ def check_spend(doc: dict, text: str, where: str) -> None:
             raise Rejected(f"{where}: week {i} is not a date") from None
         if day.weekday() != 0:
             raise Rejected(f"{where}: week {i} does not start on a Monday")
+        table = week.get("table")
+        if not isinstance(table, str) or not SPEND_TABLE_RE.fullmatch(table):
+            raise Rejected(f"{where}: week {i} does not name its weight table")
+        if "locked_at" in week and not is_locked_row(week):
+            # A row the refresh could not read as locked must never become one: the gate would hold it
+            # while the refresh recomputed it, and every later push would be refused.
+            raise Rejected(f"{where}: week {i} has a locked_at but is not a complete locked row "
+                           "(a UTC time and a number in each of its figure columns)")
         if week["week"] in seen:
             raise Rejected(f"{where}: week {i} repeats an earlier week")
         seen.add(week["week"])
@@ -1993,7 +2140,8 @@ def place(staged: Path, tree: Path, *, first_wins: bool = False,
     and `conflict=true` says so. With `latest_wins` (the spend file), a
     differing file is replaced unless its own `generated_at` is later than
     the staged one's; then nothing is written and `stale=true` says so (a
-    re-dispatched old branch never rolls the totals back)."""
+    re-dispatched old branch never rolls the totals back). A replacement
+    must keep every locked week of the file it replaces (`check_locked_kept`)."""
     plan = []
     tree_root = tree.resolve()
     for path in sorted(p for p in staged.rglob("*") if p.is_file()):
@@ -2017,6 +2165,9 @@ def place(staged: Path, tree: Path, *, first_wins: bool = False,
                     there, new = _generated_at(target.read_bytes()), _generated_at(data)
                     if there is not None and new is not None and there > new:
                         return {"changed": "false", "added": "0", "stale": "true"}
+                    # Checked again here, on the tree about to be written: a locked week stays as it is
+                    # on the branch even if another spend file landed since `validate_spend` read it.
+                    check_locked_kept(target.read_bytes(), data, repr(str(rel)))
                     plan.append((target, data))
                     continue
                 raise Rejected(f"{str(rel)!r}: already ingested with different content")
@@ -2093,6 +2244,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--branch", required=True)
     p.add_argument("--expect-sha", default="")
     p.add_argument("--out", required=True, type=Path)
+    p.add_argument("--results-ref", default="",
+                   help="a spend branch is held to the locked weeks of the file at this ref "
+                        "(the results branch); the workflow always gives it")
     p = sub.add_parser("place")
     p.add_argument("--staged", required=True, type=Path)
     p.add_argument("--tree", required=True, type=Path)
@@ -2111,7 +2265,8 @@ def main(argv: list[str] | None = None) -> int:
             result.update(kind="cost", dest=dest)
         elif args.command == "validate" and SPEND_BRANCH_RE.fullmatch(args.branch):
             result = validate_spend(args.repo, args.base, args.source, args.branch,
-                                    args.expect_sha or None, args.out)
+                                    args.expect_sha or None, args.out,
+                                    results_ref=args.results_ref or None)
             result.update(kind="spend", dest=SPEND_DEST)
         elif args.command == "validate":
             result = validate(args.repo, args.base, args.source, args.branch,

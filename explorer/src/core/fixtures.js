@@ -3,6 +3,7 @@
    requests and the fixtures whose `request` names it. */
 import { parseTime } from './format.js';
 import { DATA_REPO } from '../config.js';
+import { has } from './util.js';
 
 const EVALS_URL = 'https://github.com/' + DATA_REPO;
 export const FQ_KINDS = { 'needs-fixtures': 'new evals', 'needs-harder-fixtures': 'harder evals', 'needs-trigger-set': 'trigger set' };
@@ -31,8 +32,9 @@ export function fixtureQueue(doc, refMs) {
     const open = req.state === 'open';
     return {
       issue: req.issue, issueUrl: EVALS_URL + '/issues/' + req.issue,
-      kind: Object.prototype.hasOwnProperty.call(FQ_KINDS, req.kind) ? FQ_KINDS[req.kind] : String(req.kind || 'unknown'),
-      subject: String(req.subject || ''), state: open ? 'open' : 'closed', opened,
+      kind: has(FQ_KINDS, req.kind) ? FQ_KINDS[req.kind] : String(req.kind || 'unknown'),
+      /* A request the fleet worker has claimed (`agent-working`) is still open. */
+      subject: String(req.subject || ''), state: open ? (req.claimed === true ? 'claimed' : 'open') : 'closed', open, opened,
       ageDays: open && isFinite(opened) && isFinite(refMs) ? (refMs - opened) / 86400000 : null,
       prs: prs.length, prUrl: latest ? EVALS_URL + '/pull/' + latest.number : null,
       merged: prs.some((p) => p.state === 'merged' || p.merged_at),
@@ -51,7 +53,7 @@ export function fixtureQueue(doc, refMs) {
   const listed = new Set(rows.map((r) => r.issue));
   const unlisted = sum(fixtures.filter((f) => { const n = requestIssue(f.request); return n !== null && !listed.has(n); }));
   const noRequest = sum(fixtures.filter((f) => requestIssue(f.request) === null));
-  rows.sort((a, b) => (a.state === 'open' ? 0 : 1) - (b.state === 'open' ? 0 : 1) || (a.opened || 0) - (b.opened || 0));
+  rows.sort((a, b) => (a.open ? 0 : 1) - (b.open ? 0 : 1) || (a.opened || 0) - (b.opened || 0));
   const findings = Array.isArray(q.findings) ? q.findings.filter((f) => f && typeof f === 'object') : [];
   return { rows, unlisted, noRequest, totals: q.totals && typeof q.totals === 'object' ? q.totals : {}, findings, fixtures };
 }

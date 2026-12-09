@@ -67,8 +67,16 @@ ORCHESTRATION_SKILLS = ("launch-top-level-claude-session", "schedule", "loop")
 _SCHEDULED_RE = re.compile(r"\s*<scheduled-task\b")
 _THREAD_RE = re.compile(r'\s*(?:<wake[ >]|<relay from="coordinator"|<coordinator-relay'
                         r"|<project_claude_message)")
-_TEMP_RE = re.compile(r"^/tmp(?:/|$)|\\[Tt]emp(?:\\|$)|AppData[\\/]Local[\\/][Tt]emp(?:[\\/]|$)"
-                      r"|/T(?:/|$)|^/private/var/folders(?:/|$)|^/var/folders(?:/|$)")
+# System temp roots only, anchored at the start of the path: /tmp and /var/tmp,
+# macOS's per-user /var/folders/<x>/<y>/T, a Windows user's AppData\Local\Temp
+# (native or under /mnt/<drive>), and C:\Windows\Temp. A project folder that
+# merely has "temp" or "T" in its path is real work, not a harness run.
+_TEMP_RE = re.compile(
+    r"^/(?:var/)?tmp(?:/|$)"
+    r"|^(?:/private)?/var/folders/[^/]+/[^/]+/T(?:/|$)"
+    r"|^(?:[A-Za-z]:|/mnt/[A-Za-z])[\\/]Users[\\/][^\\/]+[\\/]AppData[\\/]Local[\\/]Temp(?:[\\/]|$)"
+    r"|^[A-Za-z]:[\\/]Windows[\\/]Temp(?:[\\/]|$)",
+    re.IGNORECASE)
 
 
 def is_scheduled(first_prompt_text) -> bool:
