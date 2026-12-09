@@ -176,7 +176,7 @@ class SharingTests(unittest.TestCase):
 
 
 def trial_summary(run_id: str, billing: str, calls: list, *, scope="trial", model="claude-opus-5-5",
-                  tokens=(1000, 500, 20000, 4000), cost=0.5) -> dict:
+                  counts=(1000, 500, 20000, 4000), cost=0.5) -> dict:
     """A trial summary with one `agent` role whose calls are `(ended_at, duration_ms)`."""
     measured = {
         "scope": scope, "started_at": None, "ended_at": calls[-1][0], "calls": [
@@ -184,12 +184,12 @@ def trial_summary(run_id: str, billing: str, calls: list, *, scope="trial", mode
              "duration_ms": length, "outcome": "ok"} for i, (ended, length) in enumerate(calls)],
         "meter": {"snapshots": [], "omitted": 0}, "reasons": {},
         "agent": {"calls": len(calls), "duration_ms": 0, "num_turns": len(calls), "cost_usd": cost,
-                  "cost_basis": None, "cache_creation": {"ephemeral_5m_input_tokens": tokens[3],
+                  "cost_basis": None, "cache_creation": {"ephemeral_5m_input_tokens": counts[3],
                                                          "ephemeral_1h_input_tokens": 0},
                   "reasons": {}, "models": {model: {
-                      "input_tokens": tokens[0], "output_tokens": tokens[1],
-                      "cache_read_input_tokens": tokens[2],
-                      "cache_creation_input_tokens": tokens[3], "cost_usd": cost}}}}
+                      "input_tokens": counts[0], "output_tokens": counts[1],
+                      "cache_read_input_tokens": counts[2],
+                      "cache_creation_input_tokens": counts[3], "cost_usd": cost}}}}
     return {"skill": "example-skill", "arm": "with", "harness": {"effort": "high"},
             "run": {"id": run_id, "billing": billing},
             "usage": {"measured": measured}}
@@ -215,17 +215,17 @@ class LoopSideTests(WithCalendar):
     RUN = "20261202T125000Z-aaaaaa"
     CALLS = (("2026-12-02T12:59:50Z", 10000), ("2026-12-02T13:00:40Z", 20000))
 
-    def points(self, tokens, model="claude-opus-5-5"):
+    def points(self, counts, model="claude-opus-5-5"):
         return allowance_points.entry_points(model, {
-            "input": tokens[0], "output": tokens[1], "cache_read": tokens[2], "cache_write_5m": tokens[3]})
+            "input": counts[0], "output": counts[1], "cache_read": counts[2], "cache_write_5m": counts[3]})
 
     def test_a_trial_is_shared_among_its_spans_by_duration_and_filed_at_each_span_end(self):
         tree = self.tmp / "results"
         write_summary(tree, self.RUN, "t1", trial_summary(self.RUN, "subscription", list(self.CALLS)))
         got = ac.loop_hours(tree, 12.35)
-        tokens = (1000, 500, 20000, 4000)
-        first = [split(n, [10000, 20000])[0] for n in tokens]
-        second = [split(n, [10000, 20000])[1] for n in tokens]
+        counts = (1000, 500, 20000, 4000)
+        first = [split(n, [10000, 20000])[0] for n in counts]
+        second = [split(n, [10000, 20000])[1] for n in counts]
         self.assertEqual(sorted(got), [T("2026-12-02T12:00:00Z"), T("2026-12-02T13:00:00Z")])
         self.assertAlmostEqual(got[T("2026-12-02T12:00:00Z")], self.points(first), places=12)
         self.assertAlmostEqual(got[T("2026-12-02T13:00:00Z")], self.points(second), places=12)
