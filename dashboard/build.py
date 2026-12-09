@@ -41,7 +41,7 @@ from eval_facts import (add_costs, arm_model, cli_version, cost, fired_at, iso, 
                         objective, scored_runs)
 import loop_activity  # noqa: E402
 from spend_weeks import (API_BILLED, api_billed_usd, eval_rate as measured_eval_rate, eval_run_points,  # noqa: E402,F401
-                         parse, points_table, run_counts, week_of, week_starts)
+                         fires_wait, lock_due, locked_rows, parse, points_table, run_counts, week_of, week_starts)
 
 PLACEHOLDER_ID = "none"
 HB_FIXED_WINDOW = timedelta(days=7)
@@ -574,6 +574,29 @@ def budget_allowance_scale(path=None):
         return 1
 
 
+def lock_columns(locked, starts, columns):
+    """`columns`, {key of a week row in spend/weekly.json: {week index: value}}, with each locked week's
+    entry (`locked`, spend_weeks.locked_rows) taken from its row: a number replaces it, a null or missing
+    value removes it, as the computed columns leave a week without one. Without a locked week they come
+    back as they are."""
+    if not locked:
+        return columns
+    out = {}
+    for key, values in columns.items():
+        merged = dict(values)
+        for i, s in enumerate(starts):
+            row = locked.get(s.date().isoformat())
+            if row is None:
+                continue
+            value = row.get(key)
+            if isinstance(value, (int, float)) and not isinstance(value, bool):
+                merged[i] = value
+            else:
+                merged.pop(i, None)
+        out[key] = {i: merged[i] for i in sorted(merged)}
+    return out
+
+
 def thread_usd_per_point(rows, build_usd, starts, now, eval_points, other_points=None):
     """(project-thread dollars per point or None, basis, weeks used), derived from the account meter.
 
@@ -674,7 +697,15 @@ def cost_benefit(er, plan_rows, usage_rows, samples, owner_msgs, prs, explorer, 
     apart (summary rows with group "development"), at the rate thread_usd_per_point derives from the
     account meter, and never added to a system total. A session in `fire_sessions` (the fire ledger's
     session ids) is a scheduled-task run that a project made, so it is left out of development.
-    `run_meter_points`, the meter's movement during skill eval runs, stays in the data for reference only."""
+    `run_meter_points`, the meter's movement during skill eval runs, stays in the data for reference only.
+
+    A locked week (spend_weeks.locked_rows over `er`'s `spend/weekly.json`, skills-evals#1274 W4) takes every
+    column its row holds from the row, so nothing computed today moves it, the pooled rates included;
+    `raw` marks it `locked_row` (the row itself, for `spend_file` to copy) and marks a week this refresh
+    locks `lock`. A week with a row but no longer among the weeks (`start` moved) is `raw["kept_rows"]`.
+    A degraded refresh locks nothing: with no session cost samples, no fire ledger (`sched` None) or no
+    `routine-results/` in `er`, the columns a lock would freeze are missing or empty, so the week waits
+    for a healthy refresh."""
     legacy_rate = legacy_usd_per_point() if legacy_rate is None else legacy_rate
     plan = [r for r in plan_rows if r.get("run_id") != PLACEHOLDER_ID]
     usage_rows = [r for r in usage_rows if r["kind"] != PLACEHOLDER_ID]
@@ -690,16 +721,23 @@ def cost_benefit(er, plan_rows, usage_rows, samples, owner_msgs, prs, explorer, 
                        if token_points > 0 else "no eval run has token counts yet: evals/budget.yml legacy_usd_per_point")
     sched_usd = scheduled_week_usd(sched, starts, now)
     sched_pts = scheduled_week_usd(sched, starts, now, "points_per_week")
+    run_count, run_meter = run_counts(plan, starts)
+    locked = locked_rows(er)
+    cols = lock_columns(locked, starts, {
+        "run_points": run_pts, "run_usd": run_usd_week, "api_usd": api_billed_usd(er, starts),
+        "eval_runs": run_count, "plan_meter_points": run_meter, "thread_spend_usd": dev_usd,
+        "scheduled_usd": sched_usd, "scheduled_points": sched_pts})
+    run_pts, run_usd_week, api, run_count = cols["run_points"], cols["run_usd"], cols["api_usd"], cols["eval_runs"]
+    run_meter, dev_usd, sched_usd, sched_pts = (cols["plan_meter_points"], cols["thread_spend_usd"],
+                                                cols["scheduled_usd"], cols["scheduled_points"])
     sched_rate = (sched["usd_per_week"] / sched["points_per_week"]
                   if sched and sched.get("points_per_week") and sched.get("usd_per_week") else None)
     thread_rate, basis, _ = thread_usd_per_point(plan, dev_usd, starts, now, run_pts, sched_pts)
     # No thread dollars is no development points at any rate; any other amount needs the derived rate.
     to_dev_points = lambda usd: 0.0 if not usd else None if thread_rate is None else usd / thread_rate
-    api = api_billed_usd(er, starts)
     changes = [c for c in loop_changes(prs) if week_of(c["merged_at"], starts) is not None]
     verdicts = decided_count(explorer)
     msgs = {m["message_id"]: m for m in owner_msgs if m.get("message_id") and parse(m.get("sent_at"))}
-    run_count, run_meter = run_counts(plan, starts)
     weeks, run_usd, week_run_usds = [], 0, []
     for i, s in enumerate(starts):
         label, end = s.date().isoformat(), s + WEEK
@@ -787,8 +825,14 @@ def cost_benefit(er, plan_rows, usage_rows, samples, owner_msgs, prs, explorer, 
                         "value": "Met: keep the eval system" if bar_changes and bar_build
                         else "Missed: cut back to guidance-only evals", "note": f"Both bars were due {day_text(BAR_DUE)}"})
     if raw is not None:
-        raw["weeks"] = [{**w, "run_usd": u, "scheduled_usd": sched_usd.get(i)}
+        fires, as_of = explorer.get("fires_without_results"), parse(explorer.get("generated_at"))
+        healthy = bool(samples) and sched is not None and os.path.isdir(os.path.join(er, "routine-results"))
+        raw["weeks"] = [{**w, "run_usd": u, "scheduled_usd": sched_usd.get(i),
+                         "locked_row": locked.get(w["week"]),
+                         "lock": healthy and w["week"] not in locked and lock_due(starts[i], now, fires_wait(fires, as_of, starts[i]))}
                         for i, (w, u) in enumerate(zip(weeks, week_run_usds))]
+        raw["kept_rows"] = [row for label, row in sorted(locked.items())
+                            if label not in {s.date().isoformat() for s in starts}]
         # Rates are reference only, for the pages' per-run dollars; totals above are summed points.
         raw["rates"] = {"eval_usd_per_point": eval_rate, "scheduled_task_usd_per_point": sched_rate,
                         "thread_usd_per_point": thread_rate}
@@ -855,13 +899,26 @@ def spend_file(raw, now, plan=None):
     with (cost_benefit). `plan_meter_points` is reference only (cost_benefit's `run_meter_points`): no page
     reads it, and guidance runs carry no meter reading (eval_facts.scored_runs), so it undercounts; it
     stays because the public document's `spend_week` requires it (explorer/schema.json), which marks it so.
-    Each week names the weight table its points are priced with (`table`, from evals/usage-weights.lock)."""
+    Each week names the weight table its points are priced with (`table`, from evals/usage-weights.lock).
+
+    A locked week (skills-evals#1274 W4, spend_weeks.py) is the row already on the results branch, copied
+    unchanged (`locked_row`, with its own `table` and `locked_at`); a week `cost_benefit` marked `lock` is
+    written with `locked_at` = `now`, the one time it is stamped. A locked row of a week no longer among
+    the weeks (`kept_rows`) is carried too, since the gate refuses a file that drops it."""
     table = points_table()
-    out = [{"week": w["week"], "table": table, "eval_runs": w["run_count"], "plan_meter_points": w["run_meter_points"],
-            "run_usd": w.get("run_usd"), "scheduled_usd": w.get("scheduled_usd"), "api_usd": w["api_usd"],
-            "run_points": w.get("run_points_est"), "scheduled_points": w.get("sched_points"),
-            "thread_spend_usd": w["dev_usd"]}
-           for w in raw.get("weeks") or []]
+    out = []
+    for w in raw.get("weeks") or []:
+        if w.get("locked_row"):
+            out.append(w["locked_row"])
+            continue
+        row = {"week": w["week"], "table": table, "eval_runs": w["run_count"], "plan_meter_points": w["run_meter_points"],
+               "run_usd": w.get("run_usd"), "scheduled_usd": w.get("scheduled_usd"), "api_usd": w["api_usd"],
+               "run_points": w.get("run_points_est"), "scheduled_points": w.get("sched_points"),
+               "thread_spend_usd": w["dev_usd"]}
+        if w.get("lock"):
+            row["locked_at"] = iso(now)
+        out.append(row)
+    out = sorted(out + list(raw.get("kept_rows") or []), key=lambda r: r["week"])
     doc = {"schema": 1, "generated_at": iso(now), "weeks": out}
     if raw.get("total"):
         doc["total"] = raw["total"]
