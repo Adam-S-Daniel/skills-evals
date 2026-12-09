@@ -1564,9 +1564,9 @@ def _week_moved(usage: dict):
 def _week_range(usage: dict):
     """(low, high) points the weekly meter truly moved over one invocation:
     its seven_day `from` and `to` fractions (0.63 is a reading of 63) as the
-    CLI's truncated whole percents, through `allowance_points.delta_range`,
-    with the low end held at zero (a week that did not reset never moves
-    down). The measured delta as both ends when `from` or `to` is missing.
+    CLI's truncated whole percents, through `allowance_points.week_range`
+    (the low end held at zero: a week that did not reset never moves down).
+    The measured delta as both ends when `from` or `to` is missing.
     None when `_week_moved` is None."""
     moved = _week_moved(usage)
     if moved is None:
@@ -1576,9 +1576,7 @@ def _week_range(usage: dict):
     if not (is_number(before) and is_number(after)):
         return moved, moved
     allowance_points, _ = _harness()
-    low, high = allowance_points.delta_range(
-        float(before) * 100, float(after) * 100, allowance_points.CLI)
-    return max(0.0, low), max(0.0, high)
+    return allowance_points.week_range(before, after)
 
 
 def calibrate(tree: Path, skip: str) -> dict:
