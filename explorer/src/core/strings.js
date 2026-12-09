@@ -298,7 +298,8 @@ function buildStrings(you) {
   alertsNoneOther: 'No other open alerts.',
   alertKinds: { regression: 'Trending toward removal', retire: 'Suggested for removal', retired: 'Removed',
     'not-schedulable': 'Not being evaluated', 'context-drift': 'Context out of date',
-    'loaded-copy': 'Sessions load an old copy', 'guidance-version': 'Old guidance' },
+    'loaded-copy': 'Sessions load an old copy', 'guidance-version': 'Old guidance',
+    'dead-check': 'Task check never passes' },
   // A regression alert on a target the loop has already decided: the scores
   // fell, but the decision is still the loop's verdict, not a trend to removal.
   alertRegressionDecided: 'Score fell, verdict stands',
@@ -595,6 +596,7 @@ function buildStrings(you) {
     editSkill: 'The edit passed the improve check on an eval it had not seen.',
     editGuidance: 'The edit passed the guidance check.',
     removeNoBenefit: 'Its eval runs showed no benefit on any model.',
+    removeRetireVerdict: 'Its eval verdict was retire on every model; the PR names each cell\'s class.',
     removeUnused: 'It was not used in real work.',
     removeSkill: 'Its eval runs showed no benefit, or it went unused.',
     removeSection: 'Its eval runs showed no benefit on any model.',

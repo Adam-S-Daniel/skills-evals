@@ -1238,6 +1238,41 @@ def _rest_window(pairs: list, keys: list, current, cap: int,
     return window, is_current, window_keys
 
 
+#: Pairs a cell needs before a check that never passed can be called dead
+#: (skills-evals#1305): fewer is a fresh cell, not evidence about the check.
+DEAD_CHECK_MIN_PAIRS = 5
+
+
+def dead_checks(window: list, min_pairs: int = DEAD_CHECK_MIN_PAIRS) -> list:
+    """The check ids that passed 0 times in BOTH arms over a cell's scored
+    window of (with run, without run) pairs, sorted; none while the window has
+    fewer than `min_pairs` pairs or the check was scored fewer than `min_pairs`
+    times in an arm. Such a check cannot tell the arms apart, and a verdict
+    resting on a fixture with one is not evidence of the subject's effect."""
+    if len(window) < min_pairs:
+        return []
+    totals: dict = {}
+    for pair in window:
+        for arm, run in zip(("with", "without"), pair):
+            numbers = run["numbers"]
+            for key, n in numbers.get("check_n", {}).items():
+                slot = totals.setdefault(key, {"with": [0, 0], "without": [0, 0]})[arm]
+                slot[0] += numbers.get("check_passed", {}).get(key, 0)
+                slot[1] += n
+    dead = [k for k, arms in totals.items()
+            if all(p == 0 and n >= min_pairs for p, n in arms.values())]
+    return sorted(_plain_check_id(k) for k in dead)
+
+
+def _plain_check_id(key: str) -> str:
+    """The check id a `check_key` was made from, when it was a string."""
+    try:
+        value = json.loads(key)
+    except (TypeError, ValueError):
+        return key
+    return value if isinstance(value, str) else key
+
+
 def _classify(pairs: list, policy: dict, family: int = 1,
               bet_prior: dict | None = None, rest: dict | None = None) -> dict:
     """Rules 1 to 8 of the module docstring (A CELL'S CLASS), over a cell's
@@ -1275,6 +1310,7 @@ def _classify(pairs: list, policy: dict, family: int = 1,
     keep_alpha = (1 - policy["benefit_confidence"]) / family
     remove_alpha = 1 - policy["retire_confidence"]
     out = {**arms, "cli_versions": cli, "pairs": len(pairs), "pairs_used": len(window),
+           "dead_checks": dead_checks(window),
            # Round 2's C1: the window is frozen, so more fires change nothing.
            # Pooled, each rest's window is, so the cell is at its cap when
            # the CURRENT rest's is: more fires beside it change nothing.

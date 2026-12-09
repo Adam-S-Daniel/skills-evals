@@ -41,6 +41,7 @@ function removalWhy(kind, title) {
   if (kind === 'removeSection') return W.removeSection;
   if (/: unused/.test(title || '')) return W.removeUnused;
   if (/no (marginal )?benefit/.test(title || '')) return W.removeNoBenefit;
+  if (/: retire verdict/.test(title || '')) return W.removeRetireVerdict;
   return W.removeSkill;
 }
 

@@ -672,6 +672,30 @@ def regression_url(issues: dict, subject: str, name: str):
     return url if isinstance(url, str) and url.startswith("https://github.com/") else None
 
 
+RULES_LINK = "Classes: https://github.com/Adam-S-Daniel/skills-evals/blob/main/docs/rules.md"
+
+
+def _cell_classes(verdict: dict) -> str:
+    """`2 no-benefit, 1 no-clear-effect`: each cell class of a verdict, so an
+    alert never claims a zero effect a no-clear-effect cell did not show."""
+    counts: dict = {}
+    for c in verdict.get("cells") or []:
+        if isinstance(c, dict) and isinstance(c.get("class"), str):
+            counts[c["class"]] = counts.get(c["class"], 0) + 1
+    return ", ".join(f"{n} {k}" for k, n in sorted(counts.items())) or "cell classes not listed"
+
+
+def _dead_check_alerts(kind_subject: str, name: str, verdict: dict) -> list:
+    dead = sorted({k for c in verdict.get("cells") or [] if isinstance(c, dict)
+                   for k in c.get("dead_checks") or [] if isinstance(k, str)})
+    if not dead:
+        return []
+    return [{"kind": "dead-check", "subject": kind_subject, "name": name,
+             "text": f"{name}'s fixture has check(s) that passed 0% in both arms: "
+                     f"{', '.join(dead)}. No verdict should rest on them (skills-evals#1305).",
+             "url": None}]
+
+
 def build_alerts(gates_doc: dict, regressions: dict | None, issues: dict,
                  skill_names: set, section_ids: set, cells: list = ()) -> list:
     """Retire verdicts, regression rows and held scheduled cells, about listed
@@ -681,13 +705,16 @@ def build_alerts(gates_doc: dict, regressions: dict | None, issues: dict,
     for name, verdict in sorted(gates_doc["skills"].items()):
         if verdict["verdict"] == "retire" and name in skill_names:
             alerts.append({"kind": "retire", "subject": "skill", "name": name,
-                           "text": f"{name} shows no measurable benefit and is due for "
-                                   f"retirement: {verdict['reason']}.", "url": None})
+                           "text": f"{name} has a retire verdict ({_cell_classes(verdict)}) "
+                                   f"and is due for retirement: {verdict['reason']}. "
+                                   f"{RULES_LINK}", "url": None})
+            alerts.extend(_dead_check_alerts("skill", name, verdict))
     for name, verdict in sorted((gates_doc.get("guidance") or {}).items()):
         if verdict["verdict"] == "retire" and name in section_ids:
             alerts.append({"kind": "retire", "subject": "guidance", "name": name,
-                           "text": f"The guidance section {name} shows no measurable benefit and "
-                                   f"is due for retirement: {verdict['reason']}.", "url": None})
+                           "text": f"The guidance section {name} has a retire verdict "
+                                   f"({_cell_classes(verdict)}) and is due for "
+                                   f"retirement: {verdict['reason']}. {RULES_LINK}", "url": None})
     for row in (regressions or {}).get("rows") or []:
         if not isinstance(row, dict) or row.get("verdict") not in ("regressed", "lost-delta"):
             continue
