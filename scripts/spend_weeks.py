@@ -26,6 +26,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "harness"))
 import account_week  # noqa: E402
+import allowance_points  # noqa: E402
 import eval_facts  # noqa: E402
 from eval_facts import cost, fired_at  # noqa: E402
 
@@ -36,6 +37,13 @@ BUDGET_CONFIG = REPO / "evals" / "budget.yml"
 #: The run-level `usage.reasons.meter` of an API-billed summary (harness/run_eval.py `_API_BILLED`);
 #: a test holds this copy to the harness's.
 API_BILLED = "API-billed run: the subscription's account meter does not apply"
+
+
+def points_table() -> str:
+    """The id of the weight table every points figure in a cost week is priced with: the one
+    `evals/usage-weights.lock` pins (harness/allowance_points.py), read from it and never written here.
+    A week row of `spend/weekly.json` carries it as `table` (skills-evals#1274, W0)."""
+    return allowance_points.table()["id"]
 
 
 def parse(ts: str | None) -> datetime | None:

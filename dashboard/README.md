@@ -348,6 +348,9 @@ points (measured, for reference) and the development rate. `explorer/src/core/po
 shows a week or total's own points and converts a single run's dollars with the measured
 rate, the only figure the explorer document holds in dollars.
 
+Each week row also carries `table`, the id of the weight table its points are priced with
+(`evals/usage-weights.lock`; [ADR 0019](../docs/decisions/0019-allowance-weights-are-dated-data-and-every-stored-figure-names-its-table.md)).
+
 ## What stays hand-maintained, and why
 
 Everything else comes from a read. These lists are in `config/` because no

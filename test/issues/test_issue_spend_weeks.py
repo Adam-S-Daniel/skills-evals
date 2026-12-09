@@ -153,6 +153,21 @@ class ExplorerSpendTests(unittest.TestCase):
         self.assertGreater(got["2026-10-19"]["run_points"], 0)
         self.assertEqual(got["2026-10-19"]["api_usd"], 3.5)
 
+    def test_a_file_from_before_the_table_key_gives_the_same_figures_with_the_pinned_table(self):
+        """skills-evals#1274 W0 golden: dropping `table` from every filed row (the file on the results
+        branch before the first refresh after this change) changes no figure."""
+        with_table = self.spend()
+        legacy = json.loads(json.dumps(self.file))
+        for w in legacy["weeks"]:
+            self.assertEqual(w["table"], spend_weeks.points_table())
+            del w["table"]
+        write(self.t.tree / "spend" / "weekly.json", legacy)
+        self.assertEqual(self.spend(), with_table)
+        self.assertEqual({w["table"] for w in with_table["weeks"]}, {spend_weeks.points_table()})
+        # Without a clock the file's rows pass through, and a legacy row is named the same way.
+        self.assertEqual(self.spend(now=None), pub.build_spend(self.t.tree, True))
+        self.assertEqual({w["table"] for w in self.spend(now=None)["weeks"]}, {spend_weeks.points_table()})
+
     def test_the_files_other_columns_are_kept(self):
         got = self.by_week(self.spend())
         filed = {w["week"]: w for w in self.file["weeks"]}
@@ -183,6 +198,7 @@ class ExplorerSpendTests(unittest.TestCase):
         for k in ("scheduled_usd", "scheduled_points", "thread_spend_usd", "plan_meter_points"):
             self.assertIsNone(current[k], k)
         self.assertEqual(current["plan"], "Max 20x")
+        self.assertEqual(current["table"], spend_weeks.points_table())
         self.assertEqual([w["week"] for w in self.spend()["weeks"]], ["2026-11-02", "2026-10-26", "2026-10-19"])
         # A file that has it is not given a second copy.
         write(self.t.tree / "spend" / "weekly.json", self.file)

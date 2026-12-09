@@ -19,6 +19,7 @@ spec = importlib.util.spec_from_file_location("dashboard_build", DASH / "build.p
 build = importlib.util.module_from_spec(spec)
 sys.modules["dashboard_build"] = build
 spec.loader.exec_module(build)
+import allowance_points  # noqa: E402 - harness/, put on sys.path by the dashboard build's imports
 
 NOW = datetime(2026, 1, 6, 13, 0, tzinfo=timezone.utc)
 SITE = {"thread_url": "https://claude.ai/code/project/p?thread=", "thread_titles": {}}
@@ -992,8 +993,9 @@ class DashboardBuildTests(unittest.TestCase):
         self.assertEqual((doc["schema"], doc["generated_at"]), (1, "2026-10-30T12:00:00Z"))
         self.assertEqual([w["week"] for w in doc["weeks"]], ["2026-10-19", "2026-10-26"])
         for w in doc["weeks"]:
-            self.assertEqual(set(w), {"week", "eval_runs", "plan_meter_points", "run_usd", "scheduled_usd", "api_usd",
-                                      "run_points", "scheduled_points", "thread_spend_usd"})
+            self.assertEqual(set(w), {"week", "table", "eval_runs", "plan_meter_points", "run_usd", "scheduled_usd",
+                                      "api_usd", "run_points", "scheduled_points", "thread_spend_usd"})
+            self.assertEqual(w["table"], allowance_points.read_lock()["table"])
             self.assertIsInstance(w["eval_runs"], int)
         total = doc["total"]
         self.assertEqual(total["since"], "2026-10-19")
@@ -1056,6 +1058,13 @@ class DashboardBuildTests(unittest.TestCase):
         self.assertEqual((w["plan_meter_points"], w["api_usd"], w["thread_spend_usd"], w["run_usd"], w["scheduled_usd"]),
                          (1.23456, 0.333333, 2.0000001, 0.1234567, 0.7654321))
         self.assertNotIn("cost_per_verdict", w)
+        # skills-evals#1274 W0 golden: the new `table` key is the only change to a week row, and
+        # it is the id evals/usage-weights.lock pins, read from it.
+        self.assertEqual(w["table"], allowance_points.read_lock()["table"])
+        self.assertEqual({k: v for k, v in w.items() if k != "table"},
+                         {"week": "2026-10-19", "eval_runs": 3, "plan_meter_points": 1.23456,
+                          "run_usd": 0.1234567, "scheduled_usd": 0.7654321, "api_usd": 0.333333,
+                          "run_points": None, "scheduled_points": None, "thread_spend_usd": 2.0000001})
         self.assertEqual(doc["total"]["cost_per_verdict"], 1 / 3)
         self.assertEqual(doc["plan"], "Example plan")
         self.assertNotIn("plan", build.spend_file(raw, NOW))
