@@ -2660,7 +2660,8 @@ def pool_cells(runs: list, skill: str, models: list, expected: dict,
             # re-pin (a fixture digest change) as the cause.
             at_pin = any(r["model"] == model and r["fixture_digest"] == fdig for r in mine)
             repinned = 0 if fdig is None or at_pin else sum(
-                1 for r in mine if r["model"] == model and r["fixture_digest"] != fdig)
+                1 for r in mine if r["model"] == model and r["fixture_digest"] is not None
+                and r["fixture_digest"] != fdig)
             cells[(fixture, model)] = {
                 "key": key, "on_model": len(stamps), "repinned_runs": repinned,
                 "newest_on_model": stamps[-1] if stamps else None,
