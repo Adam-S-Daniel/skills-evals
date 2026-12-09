@@ -473,7 +473,11 @@ class StandingKeepTests(unittest.TestCase):
         guard = cell["rest_guard"]
         self.assertIs(guard["keep_stands"], True)
         withs = sorted((r for r in runs if r["role"] == "with"), key=lambda r: r["timestamp"])
-        self.assertEqual(guard["keep_since"], withs[cell["decided_at"] - 1]["timestamp"])
+        # The newest confirmation: the pooled keep's pair. The keep itself
+        # was made earlier, while the pairs sat beside one rest (#1248).
+        self.assertEqual(guard["keep_since"], withs[guard["pooled_keep_at"] - 1]["timestamp"])
+        self.assertEqual(cell["decided_at"], guard["single_rest_keep"]["at"])
+        self.assertLess(cell["decided_at"], guard["pooled_keep_at"])
         # Off, neither field is reported.
         self.assertNotIn("keep_since", cell_of(runs + strat(MAIN, FLAT[:6], FLAT[:6], start=20))
                          ["rest_guard"])
@@ -536,6 +540,90 @@ class StandingKeepTests(unittest.TestCase):
         for name, runs in cases.items():
             with self.subTest(name):
                 self.assertEqual(cell_of(runs, off), cell_of(runs))
+
+
+#: skills-evals#1248's shape: twelve pairs whose keep test crosses the full
+#: keep alpha at pair 12 beside one rest, but not half of it.
+EDGE_WITH = [(100,) * 3, (80,) * 3, (100,) * 3, (90,) * 3, (100,) * 3, (90,) * 3,
+             (100,) * 3, (70,) * 3, (90,) * 3, (90,) * 3, (70,) * 3, (90,) * 3]
+EDGE_WITHOUT = [(70,) * 3, (70,) * 3, (60,) * 3, (70,) * 3, (90,) * 3, (70,) * 3,
+                (60,) * 3, (90,) * 3, (50,) * 3, (70,) * 3, (70,) * 3, (60,) * 3]
+
+
+class SingleRestKeepTests(unittest.TestCase):
+    """THE SINGLE-REST KEEP (skills-evals#1248, ADR 0014's 2026-12-09
+    addendum): under THE STANDING KEEP, a keep made while the cell's pairs
+    sat beside one rest is a standing keep, so the day a second rest
+    appears does not withdraw it (lockfile-repo x Sonnet, Nov 22 to 23)."""
+
+    def test_a_single_rest_keep_carries_when_a_second_rest_appears(self):
+        # Nov 22: one rest, the cell keeps at pair 12 at the full keep alpha.
+        before = cell_of(strat(MAIN, EDGE_WITH, EDGE_WITHOUT), STANDS)
+        self.assertEqual((before["class"], before["decided_at"]), ("benefit", 12),
+                         before["reason"])
+        self.assertIsNone(before["rest_guard"])
+        # Nov 23: the same twelve pairs, now beside an older rest digest.
+        runs = strat(OLD, EDGE_WITH, EDGE_WITHOUT)
+        cell = cell_of(runs, STANDS)
+        self.assertEqual((cell["class"], cell["decided_at"]), ("benefit", 12),
+                         cell["reason"])
+        guard = cell["rest_guard"]
+        self.assertIsNone(guard["pooled_keep_at"])  # half alpha: no pooled keep
+        self.assertIs(guard["keep_final"], True)
+        single = guard["single_rest_keep"]
+        self.assertEqual((single["at"], single["rest"]), (12, OLD))
+        self.assertAlmostEqual(single["alpha"], 1 - STANDS["benefit_confidence"])
+        self.assertIn("one rest", cell["reason"])
+        self.assertIn({"route": "objective-single-rest", "p": single["p"],
+                       "log_wealth": single["log_wealth"]}, cell["keep_tests"])
+        self.assertFalse(plan_week.provisional_keep(cell))
+        self.assertEqual(verdict(runs, STANDS)["verdict"], "keep")
+        # The keep's confirmation is the pair it was made at, so the
+        # re-check age does not restart.
+        withs = sorted((r for r in runs if r["role"] == "with"), key=lambda r: r["timestamp"])
+        self.assertEqual(guard["keep_since"], withs[11]["timestamp"])
+        # The bug: without the single-rest keep the cell was insufficient.
+        with mock.patch.object(gates, "_single_rest_keep", return_value=None):
+            self.assertEqual(cell_of(runs, STANDS)["class"], "insufficient")
+
+    def test_pairs_beside_the_new_rest_do_not_move_it(self):
+        runs = strat(OLD, EDGE_WITH, EDGE_WITHOUT) + strat(MAIN, FLAT[:3], FLAT[:3], start=20)
+        cell = cell_of(runs, STANDS)
+        self.assertEqual((cell["class"], cell["decided_at"]), ("benefit", 12),
+                         cell["reason"])
+
+    def test_a_keep_crossing_after_the_second_rest_is_not_single_rest(self):
+        # The first rest's pairs stop at six; the crossing would come only
+        # with pairs beside another rest, so ONE REST never kept it.
+        runs = strat(OLD, EDGE_WITH[:6], EDGE_WITHOUT[:6]) \
+            + strat(OLDER, EDGE_WITH[6:], EDGE_WITHOUT[6:], start=6)
+        cell = cell_of(runs, STANDS)
+        self.assertIsNone(cell["rest_guard"]["single_rest_keep"])
+        self.assertNotEqual(cell["class"], "benefit", cell["reason"])
+
+    def test_a_removal_on_the_current_rest_still_overrides_it(self):
+        # The removal guard is unchanged: no gain beside today's rest
+        # removes the section over a single-rest keep.
+        runs = strat(OLD, EDGE_WITH, EDGE_WITHOUT) \
+            + strat(MAIN, (FLAT * 2)[:30], (FLAT * 2)[:30], start=20)
+        cell = cell_of(runs, STANDS)
+        self.assertEqual(cell["class"], "no-benefit", cell["reason"])
+        guard = cell["rest_guard"]
+        self.assertEqual(guard["single_rest_keep"]["at"], 12)
+        self.assertIs(guard["keep_final"], False)
+        route = [t for t in cell["keep_tests"] if t["route"] == "objective-single-rest"]
+        self.assertEqual(route, [{"route": "objective-single-rest", "p": 1.0,
+                                  "log_wealth": None}])
+        with mock.patch.object(gates, "_single_rest_keep", return_value=None):
+            plain = cell_of(runs, STANDS)
+        self.assertEqual((plain["class"], plain["decided_at"]),
+                         (cell["class"], cell["decided_at"]))
+
+    def test_off_reports_no_single_rest_keep(self):
+        off = {**STANDS, "keep_stands_until_recheck": False}
+        cell = cell_of(strat(OLD, EDGE_WITH, EDGE_WITHOUT), off)
+        self.assertNotIn("single_rest_keep", cell["rest_guard"])
+        self.assertEqual(cell["class"], "insufficient")
 
 
 class RemovalGuardTests(unittest.TestCase):

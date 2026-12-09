@@ -341,6 +341,16 @@ guidance cell's removal; a run skipped as anomalous does, as for a skill.
     was made beside, not today's, with the re-check bounding how stale it
     gets. (Known limit, as for a provisional keep: a harm decision alone does
     not override it; the remove test's null is the easier one to reject.)
+  * THE SINGLE-REST KEEP (#1248, ADR 0014's 2026-12-09 addendum): under
+    THE STANDING KEEP, a keep made while every usable pair sat beside one
+    rest (ONE REST, at the full keep alpha) is a standing keep as well.
+    When a second rest appears, `_single_rest_keep` classifies the window up
+    to its first usable pair beside another rest as ONE REST did, and a
+    `benefit` there keeps the cell (`rest_guard.single_rest_keep`: the pair,
+    the alpha it crossed at, the rest it was made beside; its route
+    `objective-single-rest` in `keep_tests`) and counts among the keep's
+    confirmations. Those pairs all predate the second rest, so no later pair
+    moves it; the current-rest removal still overrides it.
 
 THE RE-CHECK WINDOW (Adam, 2026-11-15; `recheck_window`, on in both blocks
 of evals/gate-policy.yml). Before it, a keep was final once its keep test
@@ -1273,6 +1283,38 @@ def _plain_check_id(key: str) -> str:
     return value if isinstance(value, str) else key
 
 
+def _single_rest_keep(window: list, window_keys: list, usable_keys: list, policy: dict,
+                      family: int, bet_prior: dict | None) -> dict | None:
+    """THE SINGLE-REST KEEP (#1248) of a pooled cell under THE STANDING KEEP:
+    the keep its first rest's pairs made while they were its only usable
+    pairs (ONE REST), or None. The cell's window up to its first usable pair
+    beside another rest is classified as ONE REST classified it then, as a
+    `current` cell at the full keep alpha; a `benefit` there is a keep that
+    was made, and is returned as {"at": its usable pair (1-based, the same
+    pair in the pooled cell's usable order), "alpha": the alpha it crossed
+    at, "rest": the rest it was made beside, "p": its keep test's p,
+    "log_wealth": its keep test's log wealth}. Every pair it reads predates
+    the second rest, so later pairs never change it; THE STANDING KEEP's
+    removal guard still overrides it."""
+    if not usable_keys:
+        return None
+    first = usable_keys[0]
+    prefix = []
+    for pair, key in zip(window, window_keys):
+        usable = all(r["numbers"]["run_mean"] is not None for r in pair)
+        if usable and key != first:
+            break
+        if key == first:
+            prefix.append(pair)
+    era = _classify(prefix, policy, family, bet_prior, None)
+    at = era.get("decided_at")
+    if era["class"] != "benefit" or not isinstance(at, int) or not era.get("objective"):
+        return None
+    return {"at": at, "alpha": (1 - policy["benefit_confidence"]) / family, "rest": first,
+            "p": era["objective"]["keep_p"],
+            "log_wealth": era["objective"]["keep_log_wealth"]}
+
+
 def _classify(pairs: list, policy: dict, family: int = 1,
               bet_prior: dict | None = None, rest: dict | None = None) -> dict:
     """Rules 1 to 8 of the module docstring (A CELL'S CLASS), over a cell's
@@ -1654,11 +1696,28 @@ def _classify(pairs: list, policy: dict, family: int = 1,
                                              or current_keep <= remove_decided)
         standing = [current_keep] if final else []
         removed = remove_decided is not None
+        single = _single_rest_keep(window, window_keys, usable_keys, policy, family,
+                                   bet_prior) if stands else None
+        single_keep = single["at"] if single is not None else None
         if stands and pooled_keep is not None and not removed:
             # THE STANDING KEEP: neither provisional nor lapsing at the cap.
             # A removal on the current rest's evidence still overrides it,
             # which a re-check's pairs can bring.
             final = True
+        if single_keep is not None and not removed:
+            # THE SINGLE-REST KEEP (#1248): a keep made while the cell's
+            # pairs sat beside one rest (ONE REST, at the full keep alpha)
+            # is a standing keep too, so a second rest does not withdraw it.
+            # A removal on the current rest's evidence still overrides it.
+            final = True
+            standing.append(single_keep)
+        if stands:
+            out["rest_guard"]["single_rest_keep"] = single
+            if single is not None:
+                out["keep_tests"].append(
+                    {"route": "objective-single-rest",
+                     "p": single["p"] if not removed else 1.0,
+                     "log_wealth": single["log_wealth"] if not removed else None})
         if stands:
             out["rest_guard"]["keep_stands"] = True
             if final:
@@ -1670,7 +1729,8 @@ def _classify(pairs: list, policy: dict, family: int = 1,
                 # never moves it back (the review's round 2 blocker).
                 # Reporting only: the keep is decided above; THE RE-CHECK
                 # WINDOW times its re-check from it (`classify_cell`).
-                confirmed = [k for k in (pooled_keep, current_keep) if k is not None]
+                confirmed = [k for k in (pooled_keep, current_keep, single_keep)
+                             if k is not None]
                 for key in dict.fromkeys(usable_keys):
                     own = [i + 1 for i, k in enumerate(usable_keys) if k == key]
                     hit = first_crossing(keep_wealth(differences(
@@ -1703,6 +1763,9 @@ def _classify(pairs: list, policy: dict, family: int = 1,
             " (a pooled keep, not final: a removal on the current rest's evidence "
             "overrides it, and it lapses at the current rest's cap, unless the current "
             "rest's own keep test rejects first)")
+        if final and keep_at is not None and keep_at == single_keep:
+            provisional = (" (made while the cell's pairs sat beside one rest, at the "
+                           "full keep alpha: it stands as a standing keep)")
         if lapsed:
             # Round 4's m(d): every class a lapsed cell ends in says so.
             plain_done = done
@@ -2592,8 +2655,14 @@ def pool_cells(runs: list, skill: str, models: list, expected: dict,
                "with_context": with_context, "without_context": without_context}
         for model in models:
             stamps = sorted(r["timestamp"] for r in mine if r["model"] == model)
+            # Output only (#1249): runs on this model at another fixture
+            # digest, when none is at today's, so the reason can name a
+            # re-pin (a fixture digest change) as the cause.
+            at_pin = any(r["model"] == model and r["fixture_digest"] == fdig for r in mine)
+            repinned = 0 if fdig is None or at_pin else sum(
+                1 for r in mine if r["model"] == model and r["fixture_digest"] != fdig)
             cells[(fixture, model)] = {
-                "key": key, "on_model": len(stamps),
+                "key": key, "on_model": len(stamps), "repinned_runs": repinned,
                 "newest_on_model": stamps[-1] if stamps else None,
                 "run_stamps_on_model": stamps,
                 "with": [r for r in current_with if r["model"] == model
@@ -2691,8 +2760,14 @@ def retirement(index: dict, models: list, skill: str, policy: dict,
         if not pool["on_model"]:
             cell = {"class": "missing", "reason": "no run on this model"}
         elif missing:
+            cause = ""
+            if pool.get("repinned_runs") and set(missing) <= {"with_context",
+                                                               "without_context"}:
+                cause = (" (the fixture's digest changed, by a re-pin or an edit to "
+                         f"the fixture: this model's {pool['repinned_runs']} run(s) are all "
+                         "at an earlier fixture digest, which no longer pools)")
             cell = {"class": "insufficient",
-                    "reason": f"pooling key incomplete: {', '.join(missing)}"}
+                    "reason": f"pooling key incomplete: {', '.join(missing)}{cause}"}
             ledger += [[r, "discarded", "content_unknown"] for r in runs]
         else:
             carried = any(r["judge_carried"] for r in runs)
