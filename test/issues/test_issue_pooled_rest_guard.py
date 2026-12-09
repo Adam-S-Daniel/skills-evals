@@ -584,6 +584,22 @@ class SingleRestKeepTests(unittest.TestCase):
         self.assertEqual((off["class"], off["decided_at"]), ("benefit", 12), off["reason"])
         self.assertNotIn("single_rest_keep", off)
 
+    def test_the_planner_reads_a_one_rest_cell_at_half_the_keep_alpha(self):
+        # The review's finding: plan_week.keep_progress read the undoubled
+        # helps confidence of a one-rest cell, so a cell that cleared only
+        # the full keep alpha looked kept to the planner.
+        cell = cell_of(strat(MAIN, EDGE_WITH, EDGE_WITHOUT), STANDS)
+        level = STANDS["benefit_confidence"]
+        self.assertEqual(cell["class"], "insufficient")
+        self.assertGreaterEqual(cell["objective"]["helps_confidence"], level)
+        self.assertLess(plan_week.keep_progress(cell, level), 1.0)
+        self.assertAlmostEqual(plan_week.keep_progress(cell, level),
+                               (1 - cell["keep_tests"][0]["p"]) / level)
+        # Off, the cell keeps and the planner reads its objective as before.
+        off = cell_of(strat(MAIN, EDGE_WITH, EDGE_WITHOUT), POOLED)
+        self.assertEqual(plan_week.keep_progress(off, level),
+                         off["objective"]["helps_confidence"] / level)
+
     def test_a_single_rest_keep_carries_when_a_second_rest_appears(self):
         # One rest: the cell keeps at pair 9, under the pair floor (ONE
         # REST has none), at half the keep alpha.
