@@ -1195,6 +1195,62 @@ class DashboardBuildTests(unittest.TestCase):
                     found.append(f"build.py:{n.lineno}: {phrase!r} in {n.value[:80]}")
         self.assertEqual(found, [])
 
+    def test_standing_yes_keeps_the_last_seven_days_newest_first(self):
+        # NOW is 8:00 AM on Jan 6 in US Eastern, so the window is Dec 31 through Jan 6.
+        log = "\n".join([
+            "# Standing yes: log of uses", "Prose that mentions 2026-01-05 | in passing is not a row.",
+            "| Date (ET) | Thread | What was done | Link |", "|---|---|---|---|",
+            "2025-12-30 | Old | too old | https://github.com/example-owner/r/pull/1",
+            "2025-12-31 | Edge | oldest kept | https://github.com/example-owner/r/pull/2",
+            "| 2026-01-05 | Piped | with outer pipes | https://github.com/example-owner/r/issues/3 |",
+            "2026-01-05 11:58 AM | Timed | later that day | https://github.com/example-owner/r/pull/4 https://example.com/x",
+            "2026-01-05 | Plain | a | b | https://github.com/example-owner/r/pull/5",
+            "2026-01-07 | Future | after today | https://github.com/example-owner/r/pull/6",
+            "2026-02-30 | Bad date | never | https://github.com/example-owner/r/pull/7",
+        ])
+        rows = build.standing_yes(log, NOW)
+        self.assertEqual([r["thread"] for r in rows], ["Timed", "Plain", "Piped", "Edge"])
+        self.assertEqual(rows[0]["date"], "Jan 5, 11:58 AM")
+        self.assertEqual(rows[1]["date"], "Jan 5")
+        self.assertEqual(rows[1]["what"], "a|b", "a pipe inside the middle cell stays in the text")
+        self.assertEqual([(l["label"], l["url"]) for l in rows[0]["links"]],
+                         [("r#4", "https://github.com/example-owner/r/pull/4"), ("example.com", "https://example.com/x")])
+        self.assertEqual(rows[2]["links"][0]["label"], "r#3", "the trailing pipe is not part of the link")
+
+    def test_standing_yes_uses_the_eastern_date_not_the_utc_one(self):
+        late = datetime(2026, 1, 7, 2, 0, tzinfo=timezone.utc)  # still Jan 6 at 9 PM Eastern
+        self.assertEqual(build.standing_yes("2025-12-31 | T | w | l", late)[0]["thread"], "T")
+        later = datetime(2026, 1, 7, 6, 0, tzinfo=timezone.utc)  # Jan 7 at 1 AM Eastern: Dec 31 is out
+        self.assertEqual(build.standing_yes("2025-12-31 | T | w | l", later)[0]["id"], "empty")
+
+    def test_standing_yes_empty_and_missing_are_one_sentence_row_each(self):
+        self.assertEqual(build.standing_yes("# Standing yes\n\n| Date | Thread |\n|---|---|\n", NOW),
+                         [{"id": "empty", "day": None, "date": None, "thread": None,
+                           "what": "No uses in the last 7 days", "links": []}])
+        self.assertEqual(build.standing_yes("2025-01-01 | Old | w | l", NOW)[0]["id"], "empty")
+        missing = build.standing_yes(None, NOW)
+        self.assertEqual((missing[0]["id"], missing[0]["what"]), ("missing", "Log not found"))
+
+    def test_the_build_writes_the_standing_yes_dataset_and_never_fails_without_the_log(self):
+        out = self.tmp / "ds-sy"
+        # inputs.example carries a log shaped like the real one: it is built, newest first.
+        build.main(["--results", str(self.results), "--inputs", str(DASH / "inputs.example"),
+                    "--config", str(DASH / "config.example"), "--out", str(out), "--now", NOW.isoformat()])
+        rows = json.loads((out / "standing_yes.json").read_text())
+        self.assertEqual([r["thread"] for r in rows], ["Tidy the loop", "Fix the page"])
+        self.assertEqual([l["label"] for l in rows[0]["links"]], ["notes#12", "notes#13"])
+        # Without the input file the dataset is one "Log not found" row and the build still succeeds.
+        bare = self.tmp / "inputs-bare"
+        shutil.copytree(DASH / "inputs.example", bare)
+        (bare / "standing_yes.md").unlink()
+        out2 = self.tmp / "ds-sy2"
+        build.main(["--results", str(self.results), "--inputs", str(bare),
+                    "--config", str(DASH / "config.example"), "--out", str(out2), "--now", NOW.isoformat()])
+        self.assertEqual(json.loads((out2 / "standing_yes.json").read_text())[0]["what"], "Log not found")
+        defined = json.loads((DASH / "page" / "datasets.json").read_text())
+        self.assertIn("standing_yes", defined)
+        self.assertIn("standing_yes_log", json.loads((DASH / "config.example" / "site.json").read_text()))
+
 
 if __name__ == "__main__":
     unittest.main()

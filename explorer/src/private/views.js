@@ -419,6 +419,15 @@ export function taskCostLine(rows) {
     cap.length ? fmtPoints(sum(cap)) : '', meter.filter((r) => r.points_per_week === null).length));
 }
 
+/* The standing-yes log's last seven days, newest first. When there are none, build.py writes one
+   row whose `what` says why ("No uses in the last 7 days", "Log not found"). */
+function standingYesPanel(dash) {
+  const rows = some(dash, 'standing_yes');
+  return rows && panel(P.syH, table([
+    { label: P.syD, sort: (r) => r.day, cell: (r) => r.date }, col(P.colThread, 'thread', clean), col(P.colWhat, 'what', clean),
+    { label: P.syL, cell: (r) => r.links.map((l) => plink(l.url, clean(l.label))) }], rows));
+}
+
 export function makeExt(dash, opts) {
   const now = (opts && opts.now) || Date.now;
   const asOf = (id) => asOfLine(id, snapshotMs(dash));
@@ -535,7 +544,8 @@ export function makeExt(dash, opts) {
         { label: P.colNote, cell: (r) => clean(etSchedule(r.note || '', now())) }], rows, { cap: 10 })] : null),
       panel(P.checkinsHeading, ok('checkins') ? table([
         col(P.colWhen, 'when', at),
-        { label: P.colWhat, cell: (r) => clean(r.what) }], some(dash, 'checkins')) : null)];
+        { label: P.colWhat, cell: (r) => clean(r.what) }], some(dash, 'checkins')) : null),
+      standingYesPanel(dash)];
     },
     runs() {
       const PROBLEM = ['Failed', 'Cancelled', 'Needs approval'];

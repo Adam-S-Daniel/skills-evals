@@ -430,6 +430,69 @@ def checkins(trigger_list, channel_id, now):
     return rows or [{"when": None, "what": "None scheduled right now", "id": PLACEHOLDER_ID}]
 
 
+STANDING_YES_DAYS = 7
+STANDING_YES_ZONE = "America/New_York"
+_SY_DATE = re.compile(r"^(\d{4}-\d{2}-\d{2})(?:[ T]+(\d{1,2}):(\d{2})(?:\s*([AaPp])[Mm])?)?")
+_SY_URL = re.compile(r"https?://[^\s|<>)\]]+")
+
+
+def _sy_link_label(url):
+    """`repo#N` for a pull request or issue URL, else the repository name, else the host."""
+    parts = [p for p in url.split("//", 1)[-1].split("/") if p]
+    if len(parts) >= 4 and parts[3] in ("pull", "pulls", "issues") and len(parts) >= 5:
+        return f"{parts[2]}#{parts[4]}"
+    return parts[2] if len(parts) >= 3 else parts[0]
+
+
+def standing_yes(text, now):
+    """The standing-yes panel's rows: the log's table rows from the last STANDING_YES_DAYS days.
+
+    `text` is the log's markdown (None when the file is missing). A row is `date | thread | what
+    was done | link`, with or without the outer pipes; the date is US Eastern as the writer typed
+    it (optionally followed by a time), so it is compared against today's date in that zone and
+    never converted. Lines that do not start with a date (prose, header, separator) are skipped.
+    Newest first. A missing log reads as one `missing` row and an empty window as one `empty` row;
+    neither fails the build."""
+    if text is None:
+        return [{"id": "missing", "day": None, "date": None, "thread": None, "what": "Log not found", "links": []}]
+    from zoneinfo import ZoneInfo
+    today = now.astimezone(ZoneInfo(STANDING_YES_ZONE)).date()
+    oldest = today - timedelta(days=STANDING_YES_DAYS - 1)
+    found = []
+    for i, line in enumerate(text.splitlines()):
+        line = line.strip()
+        if line.startswith("|"):
+            line = line[1:]
+        if line.endswith("|"):
+            line = line[:-1]
+        cells = [c.strip() for c in line.split("|")]
+        m = _SY_DATE.match(cells[0]) if len(cells) >= 4 else None
+        if not m:
+            continue
+        try:
+            day = datetime.fromisoformat(m.group(1)).date()
+        except ValueError:
+            continue
+        if not oldest <= day <= today:
+            continue
+        minutes, shown = -1, None
+        if m.group(2):
+            hour, minute, ap = int(m.group(2)), int(m.group(3)), (m.group(4) or "").lower()
+            if ap:
+                hour = hour % 12 + (12 if ap == "p" else 0)
+            if hour < 24 and minute < 60:
+                minutes = hour * 60 + minute
+                shown = f"{hour % 12 or 12}:{minute:02d} {'PM' if hour >= 12 else 'AM'}"
+        links = [{"url": u, "label": _sy_link_label(u)} for u in _SY_URL.findall(cells[-1])]
+        found.append(((day, minutes, i), {"id": f"r{i}", "day": day.isoformat(),
+                                          "date": day_text(day) + (f", {shown}" if shown else ""),
+                                          "thread": cells[1], "what": "|".join(cells[2:-1]).strip(), "links": links}))
+    found.sort(key=lambda f: f[0], reverse=True)
+    rows = [r for _, r in found]
+    return rows or [{"id": "empty", "day": None, "date": None, "thread": None,
+                     "what": "No uses in the last 7 days", "links": []}]
+
+
 def waiting(snap, needs_owner, reviews, open_heads, thread_dump, link_states, site):
     """Everything that waits on the owner, from reads first and the manual list last.
 
@@ -1128,6 +1191,8 @@ def build(results, inputs, config, now, raw=None, tb=None):
     out["checkins"] = checkins(inp("trigger_list.json", []), site.get("project_channel_id"), now)
     out["waiting"] = waiting(snap, inp("needs_owner.json", []), inp("waiting_reviews.json", []),
                              inp("open_pr_heads.json", {}), thread_dump, inp("link_states.json", {}), site)
+    log = os.path.join(inputs, "standing_yes.md")
+    out["standing_yes"] = standing_yes(Path(log).read_text(encoding="utf-8", errors="replace") if os.path.isfile(log) else None, now)
     explorer = load(os.path.join(results, "explorer", "latest.json"), {})
     if not isinstance(explorer, dict) or not isinstance(explorer.get("schema_version"), int):
         sys.exit("explorer: results/explorer/latest.json is missing or not an explorer document")
