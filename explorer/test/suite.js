@@ -25,6 +25,7 @@ import { rowsOf, some } from '../src/private/datasets.js';
 import { judgeCell } from '../src/views/subject.js';
 import { useByLine, useBySort, useByCell } from '../src/views/cards.js';
 import { renderRoute, usesUtcDays } from '../src/views/page.js';
+import { buildFailure } from '../src/views/failure.js';
 import { runName, hasCron } from '../src/views/ops.js';
 import { applyCap, SKIP_OVER, refreshCap, markScroller, skipTarget } from '../src/views/bits.js';
 import { runsTable } from '../src/views/subject.js';
@@ -155,6 +156,27 @@ await test('the weekly chart break mark becomes an SVG-namespace element', () =>
   eq(poly[0].ns, 'http://www.w3.org/2000/svg');
 });
 // --- dashboard adapter ---------------------------------------------------------
+// --- drawing errors are not file errors (the dashboard's Activity log, Dec 9) ---
+await test('a drawing error is reported as one, with its message, not as an unreadable file', () => {
+  const t = textOf(buildFailure({ kind: 'render', url: DEFAULT_DATA_URL, detail: 'TypeError: x is undefined' }));
+  ok(t.includes('TypeError: x is undefined'), 'names the error');
+  ok(!t.includes(STRINGS.failParse), 'does not blame the file');
+  ok(!t.includes(STRINGS.failFile(DEFAULT_DATA_URL)), 'does not point at the file');
+});
+await test('the app reports a thrown view as a drawing error, never as kind parse', () => {
+  const src = fs.readFileSync(path.join(EXPLORER, 'src', 'app.js'), 'utf8');
+  ok(src.includes("buildFailure({ kind: 'render'"), 'the drawing catch reports kind render');
+  ok(!src.includes("buildFailure({ kind: 'parse'"), 'the app itself never claims the file is unreadable; only the loader can');
+});
+await test('one throwing Activity log panel stays in its panel; the rest still draw', () => {
+  const boom = () => { throw new TypeError('rows.map is not a function'); };
+  const ext = { covers: () => false, opsTop: boom, opsBottom: boom };
+  const quiet = console.error; console.error = () => {};
+  let t;
+  try { t = textOf(renderRoute(doc(), { name: 'activity', id: null }, { ext })); } finally { console.error = quiet; }
+  ok(t.includes(STRINGS.panelFail('TypeError: rows.map is not a function')), 'the failing panel says why');
+  ok(t.includes(STRINGS.opsRuns) || t.includes(STRINGS.opsPrs) || t.includes(STRINGS.groups.activity), 'the view still draws');
+});
 await test('readDashboard returns the document from the explorer dataset', () => {
   const d = doc({ newest_run: '2026-10-30T00:00:00Z' });
   const dash = fakeDash({ explorer: { status: 'ok', data: d } });
