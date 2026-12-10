@@ -380,7 +380,8 @@ A fire the allowance guard or the eval pause refused (the run ends `cancelled`
 through the `end-refused` job, which the evidence reads as the positive
 signal) is neutral: it neither counts as a failure, ends a streak nor starts
 the cooldown. A run cancelled any other way, a `timeout-minutes` wall
-included, is a failure. After a merged
+included, is a failure. A lost attempt (the routine's cost record says
+accepted, no branch was pushed) counts as a failure. After a merged
 improvement nothing is attempted until a with-arm run of the new content
 lands (the gates pool only runs of the content on main).
 
@@ -517,9 +518,15 @@ without this check such a fire spends its whole run before rejecting
 
 EVIDENCE. `--evidence FILE` reads the GitHub evidence from a recorded JSON
 file ({fire_runs, improve_branches, registry_prs, on_hold}, and optionally
-guidance_branches, guidance_prs and guidance_on_hold, empty when absent);
+guidance_branches, guidance_prs, guidance_on_hold, improve_costs and
+guidance_costs, empty when absent);
 without it the evidence is fetched with GH_TOKEN (scripts/improve_outcomes.py's
-reader), _agent-guidance's pull requests and on-hold issues included.
+reader), _agent-guidance's pull requests and on-hold issues included. The
+cost records (`improve_costs`, `guidance_costs`: {run_id, target, outcome} of
+`improve-costs/` on the results branch, listed once and read only inside the
+window) turn an accepted attempt whose branch never came into `lost`, which
+counts with the failed fires in the infrastructure streak below, not as a
+rejection.
 Every read failure stops the plan (fail closed); the message is fixed text
 and a status code.
 """
@@ -885,14 +892,15 @@ def pause(skill: str, records: list, prs: list, on_hold: list, now: datetime,
     for record in reversed(mine):
         if record["outcome"] == "refused":
             continue  # an allowance-guard refusal started nothing: neutral
-        if record["outcome"] != "fire-failed":
+        if record["outcome"] not in ("fire-failed", "lost"):
             break
         failed += 1
         last = last or outcomes_mod.parse_time(record["at"])
     if failed > INFRA_RETRIES:
         # The cooldown runs from the newest failure, not from a later refusal.
         if now - last < COOLDOWN:
-            return f"its fire failed {failed} times in a row; retrying after a cooldown"
+            return (f"its fire failed {failed} times in a row (a lost attempt counts); "
+                    "retrying after a cooldown")
     # Measured outcomes, in order: a rejection, or an acceptance and what its
     # pull request became.
     measured = []
@@ -4245,6 +4253,7 @@ def fetch_evidence(token: str, now: datetime) -> dict:
     branches = outcomes_mod.fetch_improve_branches(SELF_REPO, token)
     guidance_branches = outcomes_mod.fetch_improve_branches(SELF_REPO, token,
                                                             mode="guidance-improve")
+    costs = outcomes_mod.fetch_improve_costs(SELF_REPO, token, since=since)
 
     def pulls_of(repo: str) -> list:
         pulls = []
@@ -4268,6 +4277,8 @@ def fetch_evidence(token: str, now: datetime) -> dict:
             "registry_prs": pulls_of(REGISTRY_REPO),
             "on_hold": own + on_hold_of(REGISTRY_REPO),
             "guidance_branches": guidance_branches,
+            "improve_costs": costs["improve"],
+            "guidance_costs": costs["guidance-improve"],
             "guidance_prs": pulls_of(GUIDANCE_REPO),
             "guidance_on_hold": own + on_hold_of(GUIDANCE_REPO)}
 
@@ -4547,11 +4558,13 @@ def gather(args, now: datetime) -> dict:
         evidence = fetch_evidence(os.environ.get("GH_TOKEN", ""), now)
     refused = frozenset(evidence.get("refused_runs", []))
     records = outcomes_mod.outcomes(evidence["fire_runs"], evidence["improve_branches"], now,
-                                    refused_runs=refused)
+                                    refused_runs=refused,
+                                    costs=evidence.get("improve_costs", []))
     prs, removal = registry_prs(evidence["registry_prs"])
     grecords = outcomes_mod.outcomes(evidence["fire_runs"],
                                      evidence.get("guidance_branches", []), now,
-                                     mode="guidance-improve", refused_runs=refused)
+                                     mode="guidance-improve", refused_runs=refused,
+                                     costs=evidence.get("guidance_costs", []))
     gprs, gremoval = guidance_prs(evidence.get("guidance_prs", []))
     since = guard.window_start(now)
     # No own run: every not-completed improve fire counts (#572).

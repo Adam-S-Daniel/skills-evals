@@ -687,7 +687,10 @@ after three rejections in a row until the skill, a fixture or the roster
 changes (or 90 days). A failed fire is retried at most twice, then the skill
 waits 14 days from the newest failure; a fire the allowance guard or eval
 pause refused (its `end-refused` job ran) is neutral, but a run cancelled by
-the fire job's timeout is a failure. After a merged
+the fire job's timeout is a failure. A lost attempt
+(the routine's `improve-costs/` record says accepted, yet no candidate branch
+exists twelve hours later) is no rejection and starts no rejection cooldown, but it
+counts in that same streak, so three in a row wait 14 days. After a merged
 improvement nothing is attempted until the with arm is measured again. The
 routine does not record rejections, so `scripts/improve_outcomes.py` reads
 them from GitHub: an improve fire with no `claude/eval-improve-<run id>`
