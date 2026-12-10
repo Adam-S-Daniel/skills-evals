@@ -75,7 +75,11 @@ September pause, and is not updated any more.
   [#372](https://github.com/Adam-S-Daniel/skills-evals/issues/372) (closed
   2026-10-29 as completed).
 - **Improvement loop:** a writing-adrs pass with 1 trial on 2026-10-25
-  proposed no edit. A pass with 3 trials is running.
+  proposed no edit. The 3-trial pass noted here on 2026-10-26 is no longer tracked here;
+  as of 2026-12-09 this line is not a live status. Current improvement-loop
+  work is in the open pull requests and issues (checked 2026-12-09: #1224 and
+  #1225 open; #1239 and #1257, re-testing a just-improved subject, merged
+  2026-12-08).
 - **Closed loop (2026-10-26, [#423](https://github.com/Adam-S-Daniel/skills-evals/pull/423)):**
   Adam decided at 14:14 UTC that loop changes passing their evals merge with
   no human, except plugins that run code. The lanes on `main`:

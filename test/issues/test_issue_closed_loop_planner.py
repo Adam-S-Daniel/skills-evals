@@ -228,6 +228,55 @@ class TitleAndOutcomeTests(unittest.TestCase):
         got = io_mod.outcomes(runs, [], NOW, mode="guidance-improve", costs=[cost])
         self.assertEqual([r["outcome"] for r in got], ["lost"])
 
+    def test_a_cancelled_fire_with_the_refusal_signal_is_refused(self):
+        # The allowance guard's refusal ends the run `cancelled` through the
+        # `end-refused` job (#524); only that signal makes it a refusal.
+        t = NOW - timedelta(days=3)
+        runs = [fire(1, "Fire eval routine: improve writing-adrs ", t, conclusion="cancelled"),
+                fire(2, "Fire eval routine: improve writing-adrs ", t + timedelta(hours=1),
+                     conclusion="failure")]
+        got = [(r["fire_run"], r["outcome"])
+               for r in io_mod.outcomes(runs, [], NOW, refused_runs={1})]
+        self.assertEqual(got, [(1, "refused"), (2, "fire-failed")])
+
+    def test_a_timed_out_fire_is_a_failure_not_a_refusal(self):
+        # The fire job's `timeout-minutes` wall also ends a run `cancelled`,
+        # but `end-refused` never ran, so it must count toward the retry cap.
+        t = NOW - timedelta(days=3)
+        runs = [fire(1, "Fire eval routine: improve writing-adrs ", t, conclusion="cancelled")]
+        self.assertEqual([r["outcome"] for r in io_mod.outcomes(runs, [], NOW)], ["fire-failed"])
+        self.assertEqual([r["outcome"] for r in io_mod.outcomes(runs, [], NOW, refused_runs=set())],
+                         ["fire-failed"])
+
+    def test_the_refusal_signal_is_the_end_refused_job_having_run(self):
+        t = NOW - timedelta(days=3)
+        title = "Fire eval routine: improve writing-adrs "
+        runs = [fire(1, title, t, conclusion="cancelled"),
+                fire(2, title, t + timedelta(hours=1), conclusion="cancelled"),
+                fire(3, title, t + timedelta(hours=2), conclusion="cancelled"),
+                fire(4, title, t + timedelta(hours=3), conclusion="failure"),
+                fire(5, "Fire eval routine: guidance-improve sec ", t, conclusion="cancelled")]
+        started = "2026-11-02T10:00:00Z"
+        jobs = {1: [{"name": "fire", "conclusion": "success", "started_at": started},
+                    {"name": "end-refused", "conclusion": "cancelled", "started_at": started}],
+                # The fire job timed out: end-refused was skipped.
+                2: [{"name": "fire", "conclusion": "cancelled", "started_at": started},
+                    {"name": "end-refused", "conclusion": "skipped", "started_at": None}],
+                3: [{"name": "fire", "conclusion": "cancelled", "started_at": started}],
+                5: [{"name": "end-refused", "conclusion": "cancelled", "started_at": started}]}
+        asked = []
+
+        def get(path, token, **kw):
+            asked.append(path)
+            return {"jobs": jobs[int(path.split("/runs/")[1].split("/")[0])]}
+        self.assertEqual(io_mod.fetch_refused_runs("Adam-S-Daniel/skills-evals", "t", runs, get),
+                         [1, 5])
+        # Only cancelled fires are looked up.
+        self.assertEqual(len(asked), 4)
+        with self.assertRaises(io_mod.EvidenceError):
+            io_mod.fetch_refused_runs("Adam-S-Daniel/skills-evals", "t", runs[:1],
+                                      lambda path, token, **kw: None)
+
     def test_an_unreadable_branch_skill_matches_only_a_unique_span(self):
         t = NOW - timedelta(days=1)
         runs = [fire(1, "Fire eval routine: improve a ", t, seconds=120),
@@ -469,6 +518,31 @@ class PauseTests(unittest.TestCase):
         # A measured outcome ends the streak.
         broken = three[:2] + [rec("writing-adrs", "accepted", NOW - timedelta(days=1))]
         self.assertNotIn("3 times", str(self.pause(broken)))
+
+    def test_refusals_neither_count_nor_break_the_failure_streak(self):
+        failed = [rec("writing-adrs", "fire-failed", NOW - timedelta(hours=h)) for h in (5, 4)]
+        refused = [rec("writing-adrs", "refused", NOW - timedelta(hours=h)) for h in (3, 2, 1)]
+        # Three refusals after two failures: still only two failures, so no pause.
+        self.assertIsNone(self.pause(failed + refused))
+        # Refusals alone never pause.
+        self.assertIsNone(self.pause(refused))
+        # A refusal between failures does not hide the third failure.
+        mixed = [rec("writing-adrs", "fire-failed", NOW - timedelta(hours=6)),
+                 rec("writing-adrs", "refused", NOW - timedelta(hours=5)),
+                 rec("writing-adrs", "fire-failed", NOW - timedelta(hours=4)),
+                 rec("writing-adrs", "fire-failed", NOW - timedelta(hours=1))]
+        self.assertIn("failed 3 times", self.pause(mixed))
+
+    def test_a_refusal_does_not_restart_the_failure_cooldown(self):
+        # Three failures, the newest older than the cooldown, then a refusal
+        # an hour ago: the cooldown ran from the last failure, so it is over.
+        failures = [rec("writing-adrs", "fire-failed", NOW - plan_week.COOLDOWN - timedelta(days=d))
+                    for d in (3, 2, 1)]
+        refusal = rec("writing-adrs", "refused", NOW - timedelta(hours=1))
+        self.assertIsNone(self.pause(failures + [refusal]))
+        # And a failure inside the cooldown still pauses, refusal after it or not.
+        recent = failures[:2] + [rec("writing-adrs", "fire-failed", NOW - timedelta(days=2))]
+        self.assertIn("failed 3 times", self.pause(recent + [refusal]))
 
     def test_after_a_merge_wait_for_the_with_arm(self):
         accepted = [rec("writing-adrs", "accepted", NOW - timedelta(days=5))]
@@ -757,10 +831,10 @@ class BandTests(unittest.TestCase):
                   "private": skill(registry_ok=False)}
         plan = plan_week.build_plan(ctx(skills=skills, room=1.0), NOW)
         self.assertEqual([f["skill"] for f in plan["fires"]], ["ok"])
+        # Every skill here is kept (`skill`'s default): "few" still gets its
+        # fixture request, and "few-flat" and "flat" get no harder-fixture one.
         self.assertEqual(sorted((w["kind"], w["skill"], w["change_type"]) for w in plan["work"]),
-                         [("needs-fixtures", "few", "fixture"),
-                          ("needs-harder-fixtures", "few-flat", "fixture"),
-                          ("needs-harder-fixtures", "flat", "fixture")])
+                         [("needs-fixtures", "few", "fixture")])
         status = plan["skills"]
         self.assertEqual(status["paused"]["reasons"], ["cooling down after a rejection"])
         self.assertIn("owned by retirement (retire-pending)", status["retiring"]["reasons"])
@@ -768,14 +842,51 @@ class BandTests(unittest.TestCase):
         self.assertIn("no train headroom", status["flat"]["reasons"])
 
     def test_a_skill_above_ninety_percent_wants_harder_fixtures_not_an_edit(self):
-        skills = {"high": skill(headroom=0.05), "eligible": skill(headroom=0.3),
+        skills = {"high": skill(headroom=0.05, verdict="insufficient"),
+                  "eligible": skill(headroom=0.3),
                   "retiring": skill(headroom=0.05, verdict="retire"),
                   "private": skill(headroom=0.05, registry_ok=False)}
-        plan = plan_week.build_plan(ctx(skills=skills, room=1.0), NOW)
-        self.assertEqual([f["skill"] for f in plan["fires"]], ["eligible"])
-        self.assertEqual(plan["work"], [{
+        fires, work, *_ = plan_week.improve_items(ctx(skills=skills, room=1.0), NOW)
+        self.assertEqual([f["skill"] for f in fires], ["eligible"])
+        self.assertEqual(work, [{
             "kind": "needs-harder-fixtures", "change_type": "fixture", "skill": "high",
             "fixtures": 4, "headroom": 0.05, "route": "issue"}])
+
+    def test_an_undecided_skill_at_the_ceiling_gets_its_harder_fixture_request(self):
+        # End to end through the throttle: rule 2 files it, since no cell can
+        # still move the verdict.
+        skills = {"high": skill(headroom=0.05, verdict="insufficient")}
+        cells = [{**cell("evals/high/a", "heavy", "ceiling"), "verdict": "insufficient"}]
+        plan = plan_week.build_plan(ctx(skills=skills, cells=cells, room=1.0), NOW)
+        self.assertEqual([(w["kind"], w["skill"]) for w in plan["work"]
+                          if w["kind"] in plan_week.FIXTURE_REQUESTS],
+                         [("needs-harder-fixtures", "high")])
+        self.assertEqual(plan["fixture_throttle"], [])
+        # While the fixture built for it waits for the schedule, it is withheld.
+        skills["high"]["awaiting_schedule"] = ["evals/high/new"]
+        plan = plan_week.build_plan(ctx(skills=skills, cells=cells, room=1.0), NOW)
+        self.assertEqual([w for w in plan["work"] if w["kind"] in plan_week.FIXTURE_REQUESTS], [])
+        self.assertEqual([(w["kind"], w["skill"]) for w in plan["fixture_throttle"]],
+                         [("needs-harder-fixtures", "high")])
+
+    def test_a_kept_skill_gets_no_harder_fixture_request(self):
+        # No band fires a new fixture's cell once its subject is kept, so the
+        # fixture would never be scored and the request could never be met.
+        # `needs-fixtures` stays: the fixture count alone meets it.
+        skills = {"high": skill(headroom=0.05), "few-flat": skill(fixtures=1, headroom=0.05),
+                  "few": skill(fixtures=2, headroom=0.5),
+                  "undecided": skill(headroom=0.05, verdict="insufficient")}
+        _, work, status, *_ = plan_week.improve_items(ctx(skills=skills, room=1.0), NOW)
+        self.assertEqual(sorted((w["kind"], w["skill"]) for w in work),
+                         [("needs-fixtures", "few"), ("needs-harder-fixtures", "undecided")])
+        self.assertIn("no train headroom", status["high"]["reasons"])
+        # The gate document's verdict is the one the cells carry: it decides.
+        gated = ctx(skills=skills, room=1.0,
+                    gate_verdicts={"high": "insufficient", "undecided": "keep"})
+        _, work, *_ = plan_week.improve_items(gated, NOW)
+        self.assertEqual(sorted((w["kind"], w["skill"]) for w in work),
+                         [("needs-fixtures", "few"), ("needs-harder-fixtures", "few-flat"),
+                          ("needs-harder-fixtures", "high")])
 
     def test_skill_usage_weight_orders_improvements_unknown_is_neutral(self):
         skills = {"a": skill(headroom=0.5), "b": skill(headroom=0.3), "c": skill(headroom=0.2),
@@ -1638,14 +1749,14 @@ class ImproveValueTests(unittest.TestCase):
                       "pending": gsection(verdict="retire-pending", headroom=0.01),
                       "blank": gsection(headroom=None)},
             guidance_use=10.0, room=1.0), NOW)
+        # "flat" is kept (`gsection`'s default): no harder-fixture request.
         by_section = {w["section"]: w for w in plan["work"]}
-        self.assertEqual(sorted(by_section), ["few", "flat"])
+        self.assertEqual(sorted(by_section), ["few"])
         self.assertEqual((by_section["few"]["kind"], by_section["few"]["skill"],
                           by_section["few"]["fixtures"], by_section["few"]["headroom"]),
                          ("needs-fixtures", "", 2, 0.5))
-        self.assertEqual((by_section["flat"]["kind"], by_section["flat"]["skill"]),
-                         ("needs-harder-fixtures", ""))
         status = plan["guidance"]
+        self.assertIn("no train headroom", status["flat"]["reasons"])
         self.assertEqual(status["few"]["reasons"], ["2 fixture(s), under 4"])
         self.assertIn("owned by retirement (retire)", status["retiring"]["reasons"])
         self.assertIn("no train headroom", status["blank"]["reasons"])
@@ -1655,16 +1766,31 @@ class ImproveValueTests(unittest.TestCase):
     def test_an_out_of_scope_section_gets_no_fixture_work(self):
         # Its cells are held (`scope_holds`), so a new fixture would never
         # run; a paused section still gets one (skills-evals#862).
-        sections = {"lang": gsection(headroom=0.05), "few": gsection(fixtures=2, headroom=0.5),
-                    "paused": {**gsection(headroom=0.05), "pause": "an attempt is in flight"}}
-        plan = plan_week.build_plan(ctx(
+        sections = {"lang": gsection(headroom=0.05, verdict="insufficient"),
+                    "few": gsection(fixtures=2, headroom=0.5),
+                    "paused": {**gsection(headroom=0.05, verdict="insufficient"),
+                               "pause": "an attempt is in flight"}}
+        _, work, _, gstatus, _ = plan_week.improve_items(ctx(
             guidance=sections, guidance_skipped=frozenset({"lang", "few"}),
             guidance_use=10.0, room=1.0), NOW)
-        self.assertEqual([(w["kind"], w["section"]) for w in plan["work"]],
+        self.assertEqual([(w["kind"], w["section"]) for w in work],
                          [("needs-harder-fixtures", "paused")])
-        self.assertEqual(sorted(plan["guidance"]), ["few", "lang", "paused"])
-        plan = plan_week.build_plan(ctx(guidance=sections, guidance_use=10.0, room=1.0), NOW)
-        self.assertEqual(sorted(w["section"] for w in plan["work"]), ["few", "lang", "paused"])
+        self.assertEqual(sorted(gstatus), ["few", "lang", "paused"])
+        _, work, *_ = plan_week.improve_items(
+            ctx(guidance=sections, guidance_use=10.0, room=1.0), NOW)
+        self.assertEqual(sorted(w["section"] for w in work), ["few", "lang", "paused"])
+
+    def test_a_kept_section_gets_no_harder_fixture_request(self):
+        # As for a kept skill: its new fixture's cell would never be fired.
+        sections = {"flat": gsection(headroom=0.05),
+                    "few-flat": gsection(fixtures=2, headroom=0.05),
+                    "few": gsection(fixtures=2, headroom=0.5),
+                    "undecided": gsection(headroom=0.05, verdict="insufficient")}
+        _, work, _, gstatus, _ = plan_week.improve_items(
+            ctx(guidance=sections, guidance_use=10.0, room=1.0), NOW)
+        self.assertEqual(sorted((w["kind"], w["section"]) for w in work),
+                         [("needs-fixtures", "few"), ("needs-harder-fixtures", "undecided")])
+        self.assertIn("no train headroom", gstatus["flat"]["reasons"])
 
     def test_a_tracked_section_with_no_fixtures_asks_for_its_first(self):
         plan = plan_week.build_plan(ctx(

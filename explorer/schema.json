@@ -227,6 +227,63 @@
    "type": "integer",
    "minimum": 0
   },
+  "guidance_versions": {
+   "anyOf": [
+    {
+     "type": "object",
+     "description": "Whether the current base.md has reached each surface (skills-evals#1223): when it became current, and each surface and entrypoint's newest full session of the last 7 days, read against it. Null when unknown.",
+     "properties": {
+      "changed_at": {
+       "type": "string",
+       "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+      },
+      "alert_after_days": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "surfaces": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "surface": {
+          "enum": [
+           "local",
+           "cloud"
+          ]
+         },
+         "name": {
+          "type": "string",
+          "pattern": "^[a-z0-9_-]{1,64}$"
+         },
+         "newest": {
+          "enum": [
+           "current",
+           "older"
+          ]
+         }
+        },
+        "required": [
+         "surface",
+         "name",
+         "newest"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "changed_at",
+      "alert_after_days",
+      "surfaces"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
   "fires_without_results": {
    "anyOf": [
     {
@@ -432,6 +489,19 @@
     }
    ]
   },
+  "calendar": {
+   "$ref": "#/$defs/calendar"
+  },
+  "account": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/account"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
   "agent_made": {
    "anyOf": [
     {
@@ -449,9 +519,14 @@
    "required": [
     "all",
     "skills",
-    "guidance"
+    "guidance",
+    "removed"
    ],
    "properties": {
+    "removed": {
+     "description": "Every arm run of the skills removed from their registries (reason subject_removed), also part of all.",
+     "$ref": "#/$defs/discarded_runs"
+    },
     "all": {
      "$ref": "#/$defs/discarded_runs"
     },
@@ -465,8 +540,10 @@
   }
  },
  "required": [
+  "account",
   "activity",
   "alerts",
+  "calendar",
   "context_drift_unknown",
   "context_drift_held",
   "coverage",
@@ -476,6 +553,7 @@
   "fixture_queue",
   "generated_at",
   "guidance",
+  "guidance_versions",
   "hooks",
   "lesson_funnel",
   "lessons",
@@ -807,7 +885,9 @@
       "regression",
       "not-schedulable",
       "context-drift",
-      "loaded-copy"
+      "loaded-copy",
+      "guidance-version",
+      "dead-check"
      ]
     },
     "subject": {
@@ -874,6 +954,14 @@
     "surface": {
      "type": "string"
     },
+    "entrypoint": {
+     "type": "string",
+     "pattern": "^[a-z0-9_-]{1,64}$"
+    },
+    "changed_at": {
+     "type": "string",
+     "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    },
     "loaded": {
      "type": "string"
     },
@@ -884,6 +972,13 @@
      "type": "string",
      "pattern": "^skills-evals/[A-Za-z0-9._-]{1,250}$",
      "description": "The Finding-ID of the half-built-or-broken issue scripts/copy_alert_issues.py files for this alert, so the dashboard lists the two once."
+    },
+    "pair": {
+     "enum": [
+      "in_situ",
+      "alone"
+     ],
+     "description": "A guidance regression's pair (harness/gates.py GUIDANCE_PAIRS): the section beside the rest of the guidance, or the section alone"
     },
     "verdict": {
      "enum": [
@@ -1934,6 +2029,13 @@
       }
      ]
     },
+    "description": {
+     "anyOf": [
+      { "type": "string", "minLength": 1 },
+      { "type": "null" }
+     ],
+     "description": "One plain sentence on what the check enforces, from _agent-guidance templates/agent-checks/descriptions.yml; null when the file or the check's entry is missing."
+    },
     "source_url": {
      "anyOf": [
       {
@@ -2049,6 +2151,7 @@
     }
    },
    "required": [
+    "description",
     "name",
     "overrides_measured",
     "repo",
@@ -2775,14 +2878,24 @@
     "reverse_url": {
      "type": "string",
      "pattern": "^https://github\\.com/"
+    },
+    "verdict": {
+     "description": "The skill's final gates verdict; null when no run of it is recorded.",
+     "type": ["string", "null"]
+    },
+    "discarded_runs": {
+     "description": "Every recorded arm run of the removed skill, as subject_removed; null when none is recorded.",
+     "anyOf": [{ "$ref": "#/$defs/discarded_runs" }, { "type": "null" }]
     }
    },
    "required": [
     "date",
+    "discarded_runs",
     "name",
     "plugin",
     "registry",
-    "reverse_url"
+    "reverse_url",
+    "verdict"
    ],
    "additionalProperties": false
   },
@@ -2794,6 +2907,16 @@
     },
     "heading": {
      "type": "string"
+    },
+    "description": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
     },
     "bytes": {
      "anyOf": [
@@ -3250,6 +3373,51 @@
    ],
    "additionalProperties": false
   },
+  "account": {
+   "description": "The account checks (scripts/account_checks.py, checks/account.json on the results branch), numbers only and published with spend: the meter's rise over the points the logs hold on a rolling window, for the whole account (7 days) and for the loop's own hours (28 days), and the count of pressed resets the calendar does not list. Information only: nothing applies a ratio to a figure. A ratio's low and high are null when its window holds too little rise.",
+   "type": "object",
+   "properties": {
+    "generated_at": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$" },
+    "account_ratio": {
+     "type": "object",
+     "properties": {
+      "days": { "type": "integer", "minimum": 1 },
+      "low": { "type": ["number", "null"], "minimum": 0 },
+      "high": { "type": ["number", "null"], "minimum": 0 }
+     },
+     "required": ["days", "low", "high"],
+     "additionalProperties": false
+    },
+    "loop_ratio": {
+     "type": "object",
+     "properties": {
+      "days": { "type": "integer", "minimum": 1 },
+      "points": { "type": ["number", "null"], "minimum": 0 },
+      "low": { "type": ["number", "null"], "minimum": 0 },
+      "high": { "type": ["number", "null"], "minimum": 0 }
+     },
+     "required": ["days", "points", "low", "high"],
+     "additionalProperties": false
+    },
+    "unlisted_resets": { "type": ["integer", "null"], "minimum": 0 }
+   },
+   "required": ["generated_at", "account_ratio", "loop_ratio", "unlisted_resets"],
+   "additionalProperties": false
+  },
+  "calendar": {
+   "description": "The account's allowance week (evals/account-week.yml through harness/account_week.py): the page labels spend weeks from it.",
+   "type": "object",
+   "properties": {
+    "anchor": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$" },
+    "manual_resets": {
+     "type": "array",
+     "items": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$" }
+    },
+    "cost_start": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$" }
+   },
+   "required": ["anchor", "manual_resets", "cost_start"],
+   "additionalProperties": false
+  },
   "spend": {
    "type": "object",
    "properties": {
@@ -3281,6 +3449,15 @@
       }
      ]
     },
+    "scheduled_basis": {
+     "description": "How every week's scheduled_usd and scheduled_points are made: estimate, a modeled flat weekly rate, not a measurement of that week (#1306).",
+     "enum": ["estimate"]
+    },
+    "scheduled_model": {
+     "description": "The model behind scheduled_basis, in words; null when the spend file predates it.",
+     "type": ["string", "null"],
+     "maxLength": 300
+    },
     "rates": {
      "description": "Measured dollars per point of the weekly Max allowance that the pages convert a single run's dollars with: eval and scheduled-task dollars over their points estimated from token counts by type, derived from the account meter for project threads (null when the refresh could not derive it). Weekly and total figures use the estimated points themselves. API-credit spend is never converted. Null when the spend file predates it.",
      "anyOf": [
@@ -3300,6 +3477,8 @@
    },
    "required": [
     "generated_at",
+    "scheduled_basis",
+    "scheduled_model",
     "weeks"
    ],
    "additionalProperties": false
@@ -3309,6 +3488,7 @@
    "properties": {
     "since": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
     "verdicts": { "type": "integer", "minimum": 0 },
+    "verdicts_including_removed": {"description": "verdicts plus the removed skills with recorded eval runs: their runs' dollars are in usd, their removal was a decision (#1306); null when the spend file predates it", "anyOf":[{"type":"integer","minimum":0},{"type":"null"}]},
     "usd": {"anyOf":[{"type":"number","minimum":0},{"type":"null"}]},
     "run_usd": {"anyOf":[{"type":"number","minimum":0},{"type":"null"}]},
     "scheduled_usd": {"description": "scheduled-task runs (estimated), part of the system's use", "anyOf":[{"type":"number","minimum":0},{"type":"null"}]},
@@ -3340,6 +3520,8 @@
     "plan": {
      "type": "string"
     },
+    "scheduled_basis": { "description": "estimate: the scheduled columns of every week are a modeled flat rate, not a measurement (#1306).", "enum": ["estimate"] },
+    "scheduled_model": { "description": "The model behind scheduled_basis, in words.", "type": "string", "maxLength": 300 },
     "rates": {
      "description": "Measured dollars per point the pages convert a single run's dollars with (dashboard/build.py cost_benefit; the ingest refuses any other key here).",
      "type": "object",
@@ -3378,6 +3560,7 @@
      "properties": {
       "since": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
       "verdicts": { "type": "integer", "minimum": 0 },
+      "verdicts_including_removed": { "anyOf": [{ "type": "integer", "minimum": 0 }, { "type": "null" }] },
       "usd": { "anyOf": [{ "type": "number", "minimum": 0 }, { "type": "null" }] },
       "run_usd": { "anyOf": [{ "type": "number", "minimum": 0 }, { "type": "null" }] },
       "scheduled_usd": { "anyOf": [{ "type": "number", "minimum": 0 }, { "type": "null" }] },
@@ -3394,7 +3577,8 @@
      "items": {
       "type": "object",
       "required": [
-       "week"
+       "week",
+       "table"
       ],
       "properties": {
        "week": {
@@ -3402,13 +3586,24 @@
         "type": "string",
         "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
        },
+       "table": {
+        "description": "the id of the weight table every points figure of the row is priced with (evals/usage-weights.lock; skills-evals#1274, W2)",
+        "type": "string",
+        "pattern": "^[0-9A-Za-z][0-9A-Za-z._-]{0,63}$"
+       },
+       "locked_at": {
+        "description": "when the refresh locked the week (skills-evals#1274, W4): a week that ended at least 7 days ago with no eval fire of it waiting for ingest, or 14 days regardless. A row that carries it is written once: the refresh copies it from the results branch unchanged and the ingest refuses a file that changes or drops it. Not published in the explorer document",
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+       },
        "eval_runs": {
         "type": "integer",
         "minimum": 0
        },
        "plan_meter_points": {
         "type": "number",
-        "minimum": 0
+        "minimum": 0,
+        "description": "Reference only, in no total and on no page: the weekly meter's movement during the week's skill eval runs. Guidance runs carry no meter reading, so it undercounts the week; run_points is the system's use"
        },
        "api_usd": {
         "type": "number",
@@ -3467,6 +3662,11 @@
      "type": "string",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
     },
+    "table": {
+     "description": "the id of the weight table the week's points figures are priced with (evals/usage-weights.lock)",
+     "type": "string",
+     "pattern": "^[0-9A-Za-z][0-9A-Za-z._-]{0,63}$"
+    },
     "eval_runs": {
      "anyOf": [
       {
@@ -3479,6 +3679,7 @@
      ]
     },
     "plan_meter_points": {
+     "description": "Reference only, in no total and on no page: the weekly meter's movement during the week's skill eval runs. Guidance runs carry no meter reading, so it undercounts the week; run_points is the system's use",
      "anyOf": [
       {
        "type": "number",
@@ -3541,6 +3742,7 @@
     "eval_runs",
     "plan",
     "plan_meter_points",
+    "table",
     "thread_spend_usd",
     "week"
    ],
@@ -3667,6 +3869,13 @@
          "session",
          "memory",
          null
+        ]
+       },
+       "what": {
+        "description": "What the target enforces: a check's or section's plain description, or the first sentence of a skill's.",
+        "type": [
+         "string",
+         "null"
         ]
        },
        "loop_edits": {
@@ -4127,7 +4336,8 @@
        "unpaired",
        "over_cap",
        "no_objective_score",
-       "cannot_discriminate"
+       "cannot_discriminate",
+       "subject_removed"
       ]
      },
      "additionalProperties": {
@@ -4145,11 +4355,20 @@
     "model",
     "class",
     "reason",
+    "context",
+    "fixture_digest",
     "runs",
     "cost_usd",
     "cost_unknown"
    ],
    "properties": {
+    "context": {
+     "description": "The run's arm context digest (a guidance run's pair key without one), so a context_unmatched run traces to the change that stranded it (#1306).",
+     "anyOf": [{ "type": "string", "pattern": "^[0-9a-z]{1,12}(:[0-9a-z]{1,12}){0,3}$" }, { "type": "null" }]
+    },
+    "fixture_digest": {
+     "anyOf": [{ "type": "string", "pattern": "^[0-9a-z]{1,12}(:[0-9a-z]{1,12}){0,3}$" }, { "type": "null" }]
+    },
     "date": {
      "anyOf": [
       {
@@ -4205,7 +4424,8 @@
         "unpaired",
         "over_cap",
         "no_objective_score",
-        "cannot_discriminate"
+        "cannot_discriminate",
+        "subject_removed"
        ]
       },
       {

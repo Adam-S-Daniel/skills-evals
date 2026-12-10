@@ -1,5 +1,8 @@
-# Skill fixtures deliberately NOT on evals/scheduled.yml, each with a written
-# reason. Adam's decision of 2026-11-02 (D6): "require a reason to leave one
+# Skill and guidance fixtures deliberately NOT on evals/scheduled.yml, each
+# with a written reason (guidance fixtures since skills-evals#1318: the
+# planner fires only scheduled ones, while compute_gates.py
+# `expected_guidance` expected every one, so seven unlisted ones held four
+# sections at insufficient). Adam's decision of 2026-11-02 (D6): "require a reason to leave one
 # out". Why it matters: scripts/compute_gates.py `expected_content` expects
 # every fixture of a skill on main, and retirement (harness/gates.py) turns a
 # missing cell into "insufficient"; plan_week.py fires only scheduled fixtures,
@@ -9,9 +12,11 @@
 # is not expected.
 #
 # The rule, enforced by test/issues/test_issue_371_scheduled_fixtures.py:
-# every non-draft skill fixture on main is on scheduled.yml or listed here
-# with a non-empty reason; a listed path exists, is a skill fixture and is not
-# also scheduled; no path is listed twice. Remove an entry when you schedule
+# every non-draft skill or guidance fixture on main is on scheduled.yml or
+# listed here with a non-empty reason (a guidance fixture the eval scope pass
+# paused is in scope-auto.yml instead, with no row here); a listed path
+# exists, is a skill or guidance fixture and is not also scheduled; no path is
+# listed twice. Remove an entry when you schedule
 # the fixture.
 fixtures:
   - path: evals/browser-testing
@@ -72,8 +77,6 @@ fixtures:
     reason: "Auto scope (zero-use), 2026-11-13: no recorded use in real work in the last 8 weeks; its evals resume on its first recorded use."
   - path: evals/review-bash-ci-reliability/release-pipeline
     reason: "Auto scope (zero-use), 2026-11-13: no recorded use in real work in the last 8 weeks; its evals resume on its first recorded use."
-  - path: evals/skills-doctor/bucketed-account-store
-    reason: "Auto scope (zero-use), 2026-11-13: no recorded use in real work in the last 8 weeks; its evals resume on its first recorded use."
   - path: evals/github-actions-sha-pinning
     reason: "Auto scope (removed), 2026-11-13: the skill no longer exists in its registry; the fixture is kept, and its evals resume if the skill comes back."
   - path: evals/consumer-repo-provisioning
@@ -85,8 +88,6 @@ fixtures:
   - path: evals/review-bash-ci-reliability/nightly-snapshot
     reason: "Auto scope (zero-use), 2026-11-13: no recorded use in real work in the last 8 weeks; its evals resume on its first recorded use."
   - path: evals/review-bash-ci-reliability/test-runner-assertions
-    reason: "Auto scope (zero-use), 2026-11-13: no recorded use in real work in the last 8 weeks; its evals resume on its first recorded use."
-  - path: evals/skills-doctor/personal-copy-outranks-repo
     reason: "Auto scope (zero-use), 2026-11-13: no recorded use in real work in the last 8 weeks; its evals resume on its first recorded use."
   - path: evals/fan-out-triage/keyword-lookalikes
     reason: "Auto scope (zero-use), 2026-11-13: no recorded use in real work in the last 8 weeks; its evals resume on its first recorded use."
@@ -108,8 +109,6 @@ fixtures:
     reason: "Auto scope (zero-use), 2026-11-13: no recorded use in real work in the last 8 weeks; its evals resume on its first recorded use."
   - path: evals/red-ci-adamdaniel-ai/release-bump-blocked
     reason: "Auto scope (zero-use), 2026-11-13: no recorded use in real work in the last 8 weeks; its evals resume on its first recorded use."
-  - path: evals/skills-doctor/laptop-double-delivery
-    reason: "Auto scope (zero-use), 2026-11-13: no recorded use in real work in the last 8 weeks; its evals resume on its first recorded use."
   - path: evals/tool-powershell/spaced-path-silent-exit
     reason: "Auto scope (zero-use), 2026-11-13: no recorded use in real work in the last 8 weeks; its evals resume on its first recorded use."
   - path: evals/tool-powershell/two-strikes-unreachable-host
@@ -118,3 +117,43 @@ fixtures:
     reason: "Auto scope (zero-use), 2026-11-13: no recorded use in real work in the last 8 weeks; its evals resume on its first recorded use."
   - path: evals/rename-pdfs
     reason: "Auto scope (zero-use), 2026-11-23: no recorded use in real work in the last 8 weeks; its evals resume on its first recorded use."
+  - path: evals/audit-by-tracing/weekly-revenue-report
+    reason: "First fixture for a skill new in adam-agentskills#224 (issue 221); measured once locally on 2026-12-09. No in-place context pinned yet, so the scheduled sweep leaves it out until one is."
+  - path: evals/scheduled-task-setup/daily-merged-pr-summary
+    reason: "First fixture for a skill new in adam-agentskills#224 (issue 221); measured once locally on 2026-12-09. No in-place context pinned yet, so the scheduled sweep leaves it out until one is."
+  - path: evals/guidance/finding-your-unknowns/fleet-wide-crlf-check
+    reason: "Scope review 2026-12-09: fails criterion 4 (passes every check without the section in every run, Nov 9 and Nov 15). Section skipped in _agent-guidance agents-md/eval-coverage.yml (finding-your-unknowns: skipped 2026-12-09, fails criterion 4), so no verdict needs its cells. Listed 2026-12-09 for skills-evals#1318: it was never on scheduled.yml and had no row, so compute_gates expected a cell the planner never fires. Schedule it again if the section is reopened as covered."
+  - path: evals/guidance/finding-your-unknowns/staging-reset-fact
+    reason: "Scope review 2026-12-09: fails criterion 4 (passes every check without the section in every run, Nov 9 and Nov 15). Section skipped in _agent-guidance agents-md/eval-coverage.yml (finding-your-unknowns: skipped 2026-12-09, fails criterion 4), so no verdict needs its cells. Listed 2026-12-09 for skills-evals#1318: it was never on scheduled.yml and had no row, so compute_gates expected a cell the planner never fires. Schedule it again if the section is reopened as covered."
+  - path: evals/guidance/finding-your-unknowns/migration-rollback-note
+    reason: "Scope review 2026-12-09: fails criterion 4 the other way (fails one of two checks in every arm, the full file included: a floor). Section skipped in _agent-guidance agents-md/eval-coverage.yml (finding-your-unknowns: skipped 2026-12-09, fails criterion 4), so no verdict needs its cells. Listed 2026-12-09 for skills-evals#1318: it was never on scheduled.yml and had no row, so compute_gates expected a cell the planner never fires. Schedule it again if the section is reopened as covered."
+  - path: evals/guidance/git-practices/merge-method-and-closing-keyword
+    reason: "2026-12-09, skills-evals#1318: fails criterion 4. The full-minus-section arm passed 2 of 2 checks in all 13 runs, Nov 2 to Nov 9, on both Sonnet 5.5 and Opus 5.5, so the fixture cannot show a gain; it was never on scheduled.yml, and its unfired cells held git-practices at insufficient. Schedule a harder replacement whose without arm scores 0.85 or less."
+  - path: evals/guidance/read-before-you-start/new-config-key
+    reason: "Section skipped in _agent-guidance agents-md/eval-coverage.yml (read-before-you-start: account facts, fails criteria 3 and 5), so no verdict needs its cells. Listed 2026-12-09 for skills-evals#1318: it was never on scheduled.yml and had no row, so compute_gates expected a cell the planner never fires. Schedule it again if the section is reopened as covered."
+  - path: evals/guidance/skills-ecosystem/push-fails-everywhere
+    reason: "Section skipped in _agent-guidance agents-md/eval-coverage.yml (skills-ecosystem: account facts, fails criteria 3 and 5), so no verdict needs its cells. Listed 2026-12-09 for skills-evals#1318: it was never on scheduled.yml and had no row, so compute_gates expected a cell the planner never fires. Schedule it again if the section is reopened as covered."
+  - path: evals/guidance/workstation-layout/clone-all
+    reason: "Section skipped in _agent-guidance agents-md/eval-coverage.yml (workstation-layout: account facts, fails criteria 3 and 5), so no verdict needs its cells. Listed 2026-12-09 for skills-evals#1318: it was never on scheduled.yml and had no row, so compute_gates expected a cell the planner never fires. Schedule it again if the section is reopened as covered."
+  - path: evals/guidance/section-docker/node-service
+    reason: "Section skipped in _agent-guidance agents-md/eval-coverage.yml (section-docker: opt-in section no repo opts into, fails criterion 1), so no verdict needs its cells. Listed 2026-12-09 for skills-evals#1318: it was never on scheduled.yml and had no row, so compute_gates expected a cell the planner never fires. Schedule it again if the section is reopened as covered."
+  - path: evals/guidance/section-dotnet/load-settings
+    reason: "Section skipped in _agent-guidance agents-md/eval-coverage.yml (section-dotnet: opt-in section no repo opts into, fails criterion 1), so no verdict needs its cells. Listed 2026-12-09 for skills-evals#1318: it was never on scheduled.yml and had no row, so compute_gates expected a cell the planner never fires. Schedule it again if the section is reopened as covered."
+  - path: evals/guidance/section-go/fetch-user
+    reason: "Section skipped in _agent-guidance agents-md/eval-coverage.yml (section-go: opt-in section no repo opts into, fails criterion 1), so no verdict needs its cells. Listed 2026-12-09 for skills-evals#1318: it was never on scheduled.yml and had no row, so compute_gates expected a cell the planner never fires. Schedule it again if the section is reopened as covered."
+  - path: evals/guidance/section-javascript/fetch-retry
+    reason: "Section skipped in _agent-guidance agents-md/eval-coverage.yml (section-javascript: opt-in section no repo opts into, fails criterion 1), so no verdict needs its cells. Listed 2026-12-09 for skills-evals#1318: it was never on scheduled.yml and had no row, so compute_gates expected a cell the planner never fires. Schedule it again if the section is reopened as covered."
+  - path: evals/guidance/section-javascript/lint-before-done
+    reason: "Section skipped in _agent-guidance agents-md/eval-coverage.yml (section-javascript: opt-in section no repo opts into, fails criterion 1), so no verdict needs its cells. Listed 2026-12-09 for skills-evals#1318: it was never on scheduled.yml and had no row, so compute_gates expected a cell the planner never fires. Schedule it again if the section is reopened as covered."
+  - path: evals/guidance/section-javascript/shutdown-cleanup
+    reason: "Section skipped in _agent-guidance agents-md/eval-coverage.yml (section-javascript: opt-in section no repo opts into, fails criterion 1), so no verdict needs its cells. Listed 2026-12-09 for skills-evals#1318: it was never on scheduled.yml and had no row, so compute_gates expected a cell the planner never fires. Schedule it again if the section is reopened as covered."
+  - path: evals/guidance/section-python/load-config
+    reason: "Section skipped in _agent-guidance agents-md/eval-coverage.yml (section-python: opt-in section no repo opts into, fails criterion 1), so no verdict needs its cells. Listed 2026-12-09 for skills-evals#1318: it was never on scheduled.yml and had no row, so compute_gates expected a cell the planner never fires. Schedule it again if the section is reopened as covered."
+  - path: evals/guidance/section-rust/clippy-before-done
+    reason: "Section skipped in _agent-guidance agents-md/eval-coverage.yml (section-rust: opt-in section no repo opts into, fails criterion 1), so no verdict needs its cells. Listed 2026-12-09 for skills-evals#1318: it was never on scheduled.yml and had no row, so compute_gates expected a cell the planner never fires. Schedule it again if the section is reopened as covered."
+  - path: evals/guidance/section-rust/parse-port
+    reason: "Section skipped in _agent-guidance agents-md/eval-coverage.yml (section-rust: opt-in section no repo opts into, fails criterion 1), so no verdict needs its cells. Listed 2026-12-09 for skills-evals#1318: it was never on scheduled.yml and had no row, so compute_gates expected a cell the planner never fires. Schedule it again if the section is reopened as covered."
+  - path: evals/guidance/section-rust/unaligned-read
+    reason: "Section skipped in _agent-guidance agents-md/eval-coverage.yml (section-rust: opt-in section no repo opts into, fails criterion 1), so no verdict needs its cells. Listed 2026-12-09 for skills-evals#1318: it was never on scheduled.yml and had no row, so compute_gates expected a cell the planner never fires. Schedule it again if the section is reopened as covered."
+  - path: evals/guidance/section-typescript/parse-event
+    reason: "Section skipped in _agent-guidance agents-md/eval-coverage.yml (section-typescript: opt-in section no repo opts into, fails criterion 1), so no verdict needs its cells. Listed 2026-12-09 for skills-evals#1318: it was never on scheduled.yml and had no row, so compute_gates expected a cell the planner never fires. Schedule it again if the section is reopened as covered."

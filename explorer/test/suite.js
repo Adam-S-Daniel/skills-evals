@@ -8,7 +8,7 @@ import * as acorn from 'acorn';
 import vm from 'node:vm';
 import os from 'node:os';
 import { spawnSync } from 'node:child_process';
-import { bundle, bundleResult, bundleModule, loadDisplay, applyIssueRepos, buildDatasets, buildPublicPage, buildPrivatePage, buildArtifactPage, singleQuoted } from '../build.js';
+import { bundle, bundleResult, bundleModule, loadDisplay, applyIssueRepos, buildDatasets, buildPublicPage, buildPrivatePage, buildArtifactPage, singleQuoted, compactCss } from '../build.js';
 import { validateDisplay } from '../display-check.js';
 import { registerLoaders } from '../src/private/loaders.js';
 import { readDashboard, dashboardSource, DATASET_ID } from '../src/adapters/dashboard.js';
@@ -25,10 +25,11 @@ import { rowsOf, some } from '../src/private/datasets.js';
 import { judgeCell } from '../src/views/subject.js';
 import { useByLine, useBySort, useByCell } from '../src/views/cards.js';
 import { renderRoute, usesUtcDays } from '../src/views/page.js';
+import { buildFailure } from '../src/views/failure.js';
 import { runName, hasCron } from '../src/views/ops.js';
 import { applyCap, SKIP_OVER, refreshCap, markScroller, skipTarget } from '../src/views/bits.js';
 import { runsTable } from '../src/views/subject.js';
-import { agentMadeRows, spendWeeks } from '../src/views/impact.js';
+import { agentMadeRows, spendWeeks, weekFrom } from '../src/views/impact.js';
 import { conversionTotals, conversionView, conversionBody, PLANNER_CHANGE } from '../src/private/conversion.js';
 import { utilityTotals, periodStart, inPeriod, NO_USE, noUseShare } from '../src/views/utility.js';
 import { textOf, findAll, h, toDom, SVG_TAGS } from '../src/core/h.js';
@@ -36,7 +37,7 @@ import { textOf, findAll, h, toDom, SVG_TAGS } from '../src/core/h.js';
 const hrefSet = (hrefs) => new Set(hrefs);
 import { hashFor, parseRoute, GROUPS as ROUTE_GROUPS } from '../src/core/route.js';
 import { sectionItems, skillItems } from '../src/core/items.js';
-import { trendingRows } from '../src/views/trending.js';
+import { trendingRows, changeNodes } from '../src/views/trending.js';
 import { changeRows, pullKind, pullSubject } from '../src/views/changes.js';
 import { LOOP_KINDS, LOOP_TITLE, LOOP_BRANCH, isLoopPull, LIST_CAP } from '../src/views/loop.js';
 import { fmtUsd, fmtDay, fmtCalendarDay, fmtDayKey, fmtWeekStart, fmtWeekOf, fmtResetLabel, weekKeyOf, dayKeysBetween } from '../src/core/format.js';
@@ -75,7 +76,9 @@ function fakeDash(table) {
     fire() { listeners.forEach((fn) => fn()); }
   };
 }
-const doc = (extra) => Object.assign({ schema_version: SCHEMA_VERSION, generated_at: '2026-10-31T21:00:00Z', skills: [], guidance: { sections: [] } }, extra);
+/* The account week the data document carries (evals/account-week.yml). */
+const CALENDAR = { anchor: '2026-10-26T17:00:00Z', manual_resets: ['2026-11-04T18:15:00Z'], cost_start: '2026-10-19T17:00:00Z' };
+const doc = (extra) => Object.assign({ schema_version: SCHEMA_VERSION, generated_at: '2026-10-31T21:00:00Z', skills: [], guidance: { sections: [] }, calendar: CALENDAR }, extra);
 /* Display rates (spend.rates): $0.50 of eval runs and $10 of threads per point, so points read off by eye. */
 const RATES = { eval_usd_per_point: 0.5, scheduled_task_usd_per_point: 2, thread_usd_per_point: 10 };
 const SPEND_RATES = { generated_at: '2026-11-12T01:00:00Z', weeks: [], total: null, rates: RATES };
@@ -153,6 +156,27 @@ await test('the weekly chart break mark becomes an SVG-namespace element', () =>
   eq(poly[0].ns, 'http://www.w3.org/2000/svg');
 });
 // --- dashboard adapter ---------------------------------------------------------
+// --- drawing errors are not file errors (the dashboard's Activity log, Dec 9) ---
+await test('a drawing error is reported as one, with its message, not as an unreadable file', () => {
+  const t = textOf(buildFailure({ kind: 'render', url: DEFAULT_DATA_URL, detail: 'TypeError: x is undefined' }));
+  ok(t.includes('TypeError: x is undefined'), 'names the error');
+  ok(!t.includes(STRINGS.failParse), 'does not blame the file');
+  ok(!t.includes(STRINGS.failFile(DEFAULT_DATA_URL)), 'does not point at the file');
+});
+await test('the app reports a thrown view as a drawing error, never as kind parse', () => {
+  const src = fs.readFileSync(path.join(EXPLORER, 'src', 'app.js'), 'utf8');
+  ok(src.includes("buildFailure({ kind: 'render'"), 'the drawing catch reports kind render');
+  ok(!src.includes("buildFailure({ kind: 'parse'"), 'the app itself never claims the file is unreadable; only the loader can');
+});
+await test('one throwing Activity log panel stays in its panel; the rest still draw', () => {
+  const boom = () => { throw new TypeError('rows.map is not a function'); };
+  const ext = { covers: () => false, opsTop: boom, opsBottom: boom };
+  const quiet = console.error; console.error = () => {};
+  let t;
+  try { t = textOf(renderRoute(doc(), { name: 'activity', id: null }, { ext })); } finally { console.error = quiet; }
+  ok(t.includes(STRINGS.panelFail('TypeError: rows.map is not a function')), 'the failing panel says why');
+  ok(t.includes(STRINGS.opsRuns) || t.includes(STRINGS.opsPrs) || t.includes(STRINGS.groups.activity), 'the view still draws');
+});
 await test('readDashboard returns the document from the explorer dataset', () => {
   const d = doc({ newest_run: '2026-10-30T00:00:00Z' });
   const dash = fakeDash({ explorer: { status: 'ok', data: d } });
@@ -348,7 +372,8 @@ await test('made by agents: absent is not reported', () => {
 await test('made by agents: counts by kind, agent items newest first, linked to their pages', () => {
   const r = agentMadeRows(amDoc());
   eq(r.kinds.map((k) => [k.kind, k.total, k.agent, k.afterRule].join(':')).join(','), 'check:1:1:1,skill:1:1:0,section:1:0:0');
-  eq(r.kinds[0].impact, '12 runs, 3 blocked; verdicts: blocks 1');
+  // The summed line counts check executions, not hook runs (2026-12-08).
+  eq(r.kinds[0].impact, '12 check executions, 3 blocked; verdicts: blocks 1');
   eq(r.kinds.map((k) => k.loopEdits).join(','), '0,2,0');
   ok(textOf(renderRoute(amDoc(), { name: 'spend', id: null }, {})).includes(STRINGS.colLoopEdits), 'loop edits column shown');
   eq(r.items.map((i) => i.id).join(','), 'demo-check,demo-skill');
@@ -366,6 +391,22 @@ await test('made by agents: the split by cause renders as columns, with a cause 
   for (const label of [STRINGS.colAsked, STRINGS.colApproved, STRINGS.colUnasked, STRINGS.colUnclassified, STRINGS.colFromMemory, STRINGS.colCause]) ok(text.includes(label), label);
   ok(text.includes('Approved \u00b7 session'), 'a classified item reads its cause');
   ok(!text.includes('By agents'), 'the single column is gone');
+});
+
+await test('made by agents: each item says what it enforces, and phones show items as cards', () => {
+  const d = amDoc();
+  d.agent_made.items[0].what = 'Refuses a demo commit.';
+  const node = renderRoute(d, { name: 'spend', id: null }, {});
+  const text = textOf(node);
+  ok(text.includes(STRINGS.colEnforces) && text.includes('Refuses a demo commit.'), text);
+  // On a phone the item rows are cards: the name and the description span them.
+  const tables = findAll(node, (n) => n.tag === 'table' && /\bcards\b/.test(n.attrs.class || ''));
+  ok(tables.length > 0, 'a cards table');
+  const wide = findAll(tables[0], (n) => n.tag === 'td' && /\bwide\b/.test(n.attrs.class || '')).map((n) => n.attrs['data-label']);
+  ok(wide.length > 0 && wide.every((l) => l === STRINGS.colName || l === STRINGS.colEnforces), wide.join(','));
+  // No description (an older document): a dash, never an empty cell.
+  const tds = tables.flatMap((t) => findAll(t, (n) => n.tag === 'td' && n.attrs['data-label'] === STRINGS.colEnforces)).map((n) => textOf(n).trim());
+  eq(tds.join('|'), 'Refuses a demo commit.|' + STRINGS.noValue);
 });
 
 // --- fixture requests (ported from dashboard/build.py's fixture_queue) ----------------------
@@ -400,6 +441,20 @@ await test('fixture requests fold in PRs and fixtures and sort open, oldest firs
   eq([done.kind, done.state, done.ageDays].join('|'), 'trigger set|closed|');
   eq(fixtureQueue(fqDoc({ findings: [{ kind: 'stuck-pr', severity: 'high' }] }), FQ_REF).findings.length, 1);
   eq(fixtureQueue(fqDoc({ requests: [], fixtures: [] }), FQ_REF).rows.length, 0);
+});
+await test('a guidance regression names its pair, so its alone and in-situ alerts differ', () => {
+  const base = { kind: 'regression', subject: 'guidance', name: 's', fixture: null, measure: 'advantage', previous: 0.2, current: 0 };
+  const said = (a) => changeNodes(a).map((n) => (typeof n === 'string' ? n : textOf(n))).join('');
+  ok(said(Object.assign({ pair: 'alone' }, base)).startsWith(STRINGS.alertPair.alone));
+  ok(said(Object.assign({ pair: 'in_situ' }, base)).startsWith(STRINGS.alertPair.in_situ));
+  ok(said(Object.assign({ pair: 'alone' }, base)) !== said(Object.assign({ pair: 'in_situ' }, base)));
+  eq(said(base), said(Object.assign({ pair: 'other' }, base)), 'no or unknown pair adds nothing');
+});
+await test('fixture requests: a claimed request reads as claimed and sorts with the open ones', () => {
+  const reqs = fqDoc().fixture_queue.requests.map((r) => (r.issue === 11 ? Object.assign({}, r, { claimed: true }) : r));
+  const q = fixtureQueue(fqDoc({ requests: reqs }), FQ_REF);
+  eq(q.rows.map((r) => r.issue + ':' + r.state).join(','), '12:open,11:claimed,13:closed');
+  eq(q.rows[1].ageDays, 1, 'a claimed request is still open, so it has an age');
 });
 
 // --- review 2026-11-12, batch A: each fix is tested through the public entry points ----------
@@ -473,6 +528,18 @@ await test('C3: the guard\'s own room_points is used when present, and rows with
   eq(capUse(rows({}), budget).room, 14.1, 'old rows keep the derived room');
   const t = textOf(needs(ALLOW({ room_points: 0, points: 90 }))).replace(/\s+/g, ' ');
   ok(t.includes('Room for new evals now: about 0.0 points'), t);
+});
+await test('the account line says how much of its figure the guard carried over a reset the calendar lacks, only when there is some', () => {
+  const rows = (extra) => [Object.assign({ points: 5, pace_room_points: 14.1, account_week_used: 52, account_reading_at: '2026-11-12T17:00:00Z', week_resets_at: '2026-11-16T17:00:00Z' }, extra)];
+  const budget = BUDGET.data;
+  eq(capUse(rows({ account_carried_points: 38 }), budget).carried, 38, 'passed through');
+  for (const none of [{}, { account_carried_points: 0 }, { account_carried_points: null }]) eq(capUse(rows(none), budget).carried, 0, JSON.stringify(none));
+  const t = textOf(needs(ALLOW({ account_week_used: 52, account_carried_points: 38 }))).replace(/\s+/g, ' ');
+  ok(t.includes('Whole account this week: 52 points, including 38 points from before a reset that is not on the loop\'s calendar, stop line 90 points.'), t);
+  for (const none of [{}, { account_carried_points: 0 }]) {
+    const u = textOf(needs(ALLOW(Object.assign({ account_week_used: 52 }, none)))).replace(/\s+/g, ' ');
+    ok(u.includes('Whole account this week: 52 points, stop line 90 points.') && !u.includes('before a reset'), u);
+  }
 });
 await test('C4: each panel prints its own block time, never one document time, and the page names its own sources\' times', () => {
   const d = doc({ generated_at: '2026-11-12T16:54:13Z', activity: { fetched_at: '2026-11-12T17:45:57Z', since: '2026-10-29T17:00:00Z', repos: ['Adam-S-Daniel/skills-evals'],
@@ -680,6 +747,11 @@ await test('the private page fits an ArtifactData document once JSON-serialized'
   const size = Buffer.byteLength(JSON.stringify({ text: page }), 'utf8');
   ok(size < 262144, 'serialized private page is ' + size + ' bytes, over the 262,144 limit');
 });
+await test('the private page\'s stylesheet drops only whitespace no rule needs', () => {
+  eq(compactCss('.a > .b ,\n  .c { color: red; font-family: "A B", \'C: D\'; }\n@container (max-width: 560px) { .d { x: 1; } }'),
+    '.a>.b,.c{color:red;font-family:"A B",\'C: D\'}@container (max-width:560px){.d{x:1}}');
+  eq(compactCss('.ex td:not([data-label=""])::before { content: attr(data-label); }'), '.ex td:not([data-label=""])::before{content:attr(data-label)}');
+});
 await test('the private page\'s string literals are requoted without changing a value', () => {
   const src = 'module.exports=["plain","it\'s","say \\"hi\\"","back\\\\slash","line\\nbreak","\\u00e9",`tpl "kept"`,/"re"/.source,{"key-1":"v"}["key-1"]];';
   const out = singleQuoted(src);
@@ -742,7 +814,7 @@ await test('the private page lays out by its own width, not the window', () => {
   const priv = fs.readFileSync(PRIVATE_PAGE, 'utf8');
   ok(/#ex-root \{[^}]*container-type: inline-size/.test(priv), '#ex-root is a size container');
   eq((priv.match(/@media \((?:max|min)-width/g) || []).length, 0, 'width @media left in the private page');
-  ok(/@container \(max-width: 760px\)/.test(priv), 'the narrow layout is a container query');
+  ok(/@container \(max-width: ?760px\)/.test(priv), 'the narrow layout is a container query');
   const pub = fs.readFileSync(PAGE, 'utf8');
   ok(/@media \(max-width: 760px\)/.test(pub) && !/@container/.test(pub), 'the public page still uses the window width');
 });
@@ -1287,6 +1359,43 @@ await test('the routines table shows each scheduled task\'s cost in points, with
   ok(t.includes('Points a week') && t.includes('\u22488.4 points') && t.includes('\u22480.30 points'), t.slice(0, 400));
   ok(t.includes(STRINGS.noValue), 'an unmeasured task reads as no value, never a guess');
 });
+await test('the standing-yes panel lists the rows with links, or says why there are none', () => {
+  const row = (id, date, thread, what, links) => ({ id, day: '2026-12-08', date, thread, what, links });
+  const rows = [row('r5', 'Dec 8, 11:58 AM', 'Finish it', 'merged two bumps', [{ url: 'https://github.com/o/r/pull/1', label: 'r#1' }, { url: 'https://example.com/x', label: 'example.com' }])];
+  const panel = (data) => flat(makeExt(fakeDash(data ? { standing_yes: okData(data) } : {})).changesBottom());
+  const t = panel(rows);
+  ok(t.includes('Steps Claude took on its own judgment (last 7 days)') && t.includes('Part of the loop: actions threads took under your standing yes') && t.includes('Date (ET)') && t.includes('Dec 8, 11:58 AM') && t.includes('Finish it') && t.includes('merged two bumps'), t);
+  const links = [];
+  (function walk(n) { if (n && n.tag === 'a') links.push(n.attrs.href); if (n && n.children) n.children.forEach(walk); })({ children: [makeExt(fakeDash({ standing_yes: okData(rows) })).changesBottom()] });
+  eq(links.length, 1, 'only the github link is an anchor; other hosts show as text');
+  eq(new URL(links[0]).host, 'github.com');
+  eq(new URL(links[0]).pathname, '/o/r/pull/1');
+  ok(panel([{ id: 'empty', what: 'No uses in the last 7 days', links: [] }]).includes('No uses in the last 7 days'));
+  ok(panel([{ id: 'missing', what: 'Log not found', links: [] }]).includes('Log not found'));
+  ok(!panel(null).includes('Steps Claude took'), 'without the dataset the panel hides');
+  const d = fakeDash({ standing_yes: okData(rows) });
+  const ext = makeExt(d);
+  ok(flat(renderRoute(doc(), { name: 'changes', id: null }, { ext })).includes('Steps Claude took on its own judgment'), 'the Changes view shows the panel');
+  ok(!flat(renderRoute(doc(), { name: 'activity', id: null }, { ext })).includes('Steps Claude took'), 'the Activity log no longer shows it');
+});
+await test('the standing-yes links draw when the Dashboard hands them over as JSON text (Dec 9 phone error)', () => {
+  // The Dashboard runtime gives a file dataset's nested list to the page as JSON text, not an array.
+  const rows = [{ id: 'r1', day: '2026-12-09', date: 'Dec 9, 2:00 PM', thread: 'T', what: 'w', links: JSON.stringify([{ url: 'https://github.com/o/r/pull/7', label: 'r#7' }]) }];
+  const hrefs = [];
+  (function walk(n) { if (n && n.tag === 'a') hrefs.push(n.attrs.href); if (n && n.children) n.children.forEach(walk); })({ children: [makeExt(fakeDash({ standing_yes: okData(rows) })).changesBottom()] });
+  eq(hrefs.length, 1, 'the link from JSON text is an anchor');
+  eq(new URL(hrefs[0]).pathname, '/o/r/pull/7');
+  const t = flat(makeExt(fakeDash({ standing_yes: okData([Object.assign({}, rows[0], { links: '{not json' })]) })).changesBottom());
+  ok(t.includes('Steps Claude took') && !t.includes(STRINGS.panelFail('')), 'unreadable link text draws the row without links');
+});
+await test('a panel that throws shows its own heading once, never the view name', () => {
+  const quiet = console.error; console.error = () => {};
+  let node;
+  try { node = renderRoute(doc(), { name: 'changes', id: null }, { ext: { changesBottom: () => { throw new TypeError('boom'); } } }); } finally { console.error = quiet; }
+  ok(flat(node).includes(STRINGS.panelFail('TypeError: boom')), 'says why');
+  const heads = findAll(node, (n) => (n.tag === 'h1' || n.tag === 'h2') && textOf(n).trim() === STRINGS.groups.changes);
+  ok(heads.length <= 1, 'the view name heads the view at most once, not the failure too: ' + heads.length);
+});
 await test('R11: no Decisions column, cleanup list or decisions panel is built, and no string for them is left', () => {
   const dash = fakeDash({ cost_benefit_summary: okData([{ key: 'k', label: 'L', value: 1, target: null, status: null, note: '' }]),
     cost_benefit_weeks: okData([{ week: '2026-11-02', run_count: 1, run_points_est: 1, api_usd: 1, dev_usd: 1, dev_points: 1, changes: 0, real_work_reach: 0, owner_messages: 0, decisions: 4 }]),
@@ -1328,6 +1437,22 @@ await test('R3: the dashboard runtime keeps no loop_* dataset, gate, cleanup or 
   const defined = Object.keys(JSON.parse(fs.readFileSync(DATASETS, 'utf8')));
   for (const gone of ['cleanup', 'decisions', 'gate', 'loop_stages', 'loop_grid', 'loop_lanes', 'loop_gaps']) ok(!defined.includes(gone), gone);
 });
+await test('the account checks show one line for each ratio and one for the unlisted resets, and none without the data', () => {
+  const weeks = [{ week: '2026-11-09', eval_runs: 3, plan_meter_points: 1, api_usd: 1, thread_spend_usd: 1, run_usd: 1, run_points: 2 }];
+  const account = { generated_at: '2026-11-12T01:00:00Z', unlisted_resets: 1,
+    account_ratio: { days: 7, low: 0.8123, high: 0.9} ,
+    loop_ratio: { days: 28, points: 31.5, low: null, high: null } };
+  const t = flat(renderRoute(doc({ spend: { generated_at: '2026-11-12T01:00:00Z', weeks }, account }), { name: 'spend', id: null }, {}));
+  ok(t.includes('account, 7 days: 0.81 to 0.90.'), 'the whole account line: ' + t.slice(0, 900));
+  ok(t.includes('loop hours, 28 days: too little, 32 points of rise.'), 'the loop line says too little rise and shows its points');
+  ok(t.includes('Unlisted pressed resets, 4 weeks: 1.'), 'the count');
+  const none = flat(renderRoute(doc({ spend: { generated_at: '2026-11-12T01:00:00Z', weeks }, account: null }), { name: 'spend', id: null }, {}));
+  ok(!none.includes('Rise per logged point') && !none.includes('Unlisted pressed resets'), 'no account section, no lines');
+  const old = flat(renderRoute(doc({ spend: { generated_at: '2026-11-12T01:00:00Z', weeks } }), { name: 'spend', id: null }, {}));
+  ok(!old.includes('Unlisted pressed resets'), 'a document from before the section shows none');
+  const unknown = flat(renderRoute(doc({ spend: { generated_at: '2026-11-12T01:00:00Z', weeks }, account: { ...account, unlisted_resets: null } }), { name: 'spend', id: null }, {}));
+  ok(unknown.includes('Unlisted pressed resets, 4 weeks: unknown.'), 'an unknown count reads unknown, not zero');
+});
 await test('recommendation 6: spend shows this week and last week side by side in estimated points, with week starts in Eastern time and the share that bought nothing', () => {
   const weeks = [{ week: '2026-11-02', eval_runs: 5, plan_meter_points: 2, api_usd: 200, thread_spend_usd: 4000, run_usd: 900, run_points: 1800 },
     { week: '2026-11-09', eval_runs: 3, plan_meter_points: 1, api_usd: 14.41, thread_spend_usd: 340, run_usd: 90, scheduled_usd: 68, run_points: 180, scheduled_points: 34 },
@@ -1352,11 +1477,33 @@ await test('recommendation 6: spend shows this week and last week side by side i
   const old = flat(renderRoute(doc({ spend: { generated_at: '2026-11-12T01:00:00Z', weeks: weeks.map((w) => ({ week: w.week, eval_runs: 1, plan_meter_points: 1, api_usd: 1, thread_spend_usd: 1 })) } }), { name: 'spend', id: null }, {}));
   ok(old.includes('Mon Nov 9') && !old.includes('In the last 30 days'), 'data without points or a ledger still renders, with no total or share');
   eq(spendWeeks(doc({ spend: { weeks: [{ week: '2026-11-09', api_usd: 1, thread_spend_usd: 1 }] } }))[0].evals, null, 'a missing part is no value');
+  // The current week, before the daily refresh has reached it: the eval parts are the ingest's, the rest null.
+  const current = flat(renderRoute(doc({ generated_at: '2026-11-12T17:00:00Z', spend: { generated_at: '2026-11-12T01:00:00Z', weeks: [{ week: '2026-11-09', eval_runs: 2, plan_meter_points: null, api_usd: 0, thread_spend_usd: null, run_usd: 5, scheduled_usd: null, run_points: 12, scheduled_points: null, plan: null }], rates: RATES } }), { name: 'spend', id: null }, {}));
+  ok(current.includes('\u224812.0 points') && current.includes(STRINGS.noValue), 'a week with null scheduled and development parts renders: ' + current.slice(0, 600));
+  ok(current.includes('counted whole in the week it fired') && current.includes('a week it has not reached yet reads no value'), 'the note says where each figure comes from');
   // Old data does not call an old week this one: the label follows the data's own time.
   const stale = flat(renderRoute(doc({ generated_at: '2026-11-25T17:00:00Z', spend: { weeks } }), { name: 'spend', id: null }, {}));
   ok(!stale.includes('This week') && !stale.includes('Last week') && stale.includes('Mon Nov 9 from Nov 9, 2026, 12:00 PM ET'), stale.slice(0, 500));
   const prior = flat(renderRoute(doc({ generated_at: '2026-11-17T12:00:00Z', spend: { weeks } }), { name: 'spend', id: null }, {}));
   ok(prior.includes('last week from Nov 9, 2026, 12:00 PM ET') && !prior.includes('This week'), 'the day before the new week starts: still last week');
+});
+await test('golden: every spend week from the first cost week on starts where the hard-coded 17:00 UTC put it', () => {
+  for (let week = Date.parse('2026-10-19T00:00:00Z'); week <= Date.parse('2027-06-28T00:00:00Z'); week += 7 * 86400000) {
+    const label = new Date(week).toISOString().slice(0, 10);
+    eq(weekFrom(label, doc({})), Date.parse(label + 'T17:00:00Z'), label);
+  }
+  ok(Number.isNaN(weekFrom('2026-11-09', doc({ calendar: { anchor: 5 } }))), 'an anchor that is not a time names no boundary');
+});
+await test('spend week starts come from the data document\'s calendar, not a hard-coded hour', () => {
+  const weeks = [{ week: '2026-11-09', eval_runs: 3, api_usd: 1, thread_spend_usd: 1, run_usd: 1, run_points: 1 }];
+  const text = (d) => flat(renderRoute(d, { name: 'spend', id: null }, {})).replace(/\s+/g, ' ');
+  const base = { generated_at: '2026-11-12T17:00:00Z', spend: { generated_at: '2026-11-12T01:00:00Z', weeks, rates: RATES } };
+  ok(text(doc(base)).includes('this week from Nov 9, 2026, 12:00 PM ET'), 'the committed 17:00 UTC anchor is noon ET in November');
+  const moved = doc(Object.assign({}, base, { calendar: Object.assign({}, CALENDAR, { anchor: '2026-10-26T20:30:00Z' }) }));
+  ok(text(moved).includes('this week from Nov 9, 2026, 3:30 PM ET'), 'a calendar at 20:30 UTC moves the boundary: ' + text(moved).slice(0, 500));
+  const without = Object.assign(doc(base), { calendar: undefined });
+  ok(text(without).includes('from unknown'), 'a document with no calendar names no boundary');
+  ok(!text(without).includes('this week from'), 'and does not call a week this one');
 });
 await test('recommendation 19: every route of the old six groups still opens a page, and each group leads with one question', () => {
   const all = Object.keys(ROUTE_GROUPS);
@@ -2027,8 +2174,10 @@ await test('Needs you: every row links to its evidence, a folded row while still
   ok(findAll(summary, (n) => (n.attrs.class || '') === 'fold-shut' && textOf(n).includes('Show all 5')).length === 1, 'a shut fold says Show all 5');
 });
 await test('Folds swap their label on open in every build', async () => {
-  for (const html of [await buildPublicPage(), await buildPrivatePage(), await buildArtifactPage()]) {
-    ok(html.includes('details[open] > summary > .fold-open { display: inline; }') && html.includes('.ex details > summary > .fold-open, .ex details[open] > summary > .fold-shut { display: none; }'), 'the swap rules ship');
+  const rules = ['details[open] > summary > .fold-open { display: inline; }', '.ex details > summary > .fold-open, .ex details[open] > summary > .fold-shut { display: none; }'];
+  // The private page ships its stylesheet compacted.
+  for (const [html, form] of [[await buildPublicPage(), (r) => r], [await buildPrivatePage(), compactCss], [await buildArtifactPage(), (r) => r]]) {
+    ok(rules.every((r) => html.includes(form(r))), 'the swap rules ship');
   }
 });
 await test('Public alerts: an alert with no url links to its subject page', () => {
@@ -2052,6 +2201,17 @@ await test('the loop thresholds come from the data: an absent policy shows unkno
     retire_confidence: 0.95, min_cli_versions: 3, max_runs_per_cell: 12 }, 'skill')).replace(/\s+/g, ' ');
   ok(given.includes('70%') && given.includes('95%') && given.includes('+20') && given.includes('three Claude Code'), given);
   eq(hookNext({ verdict: null, since: 0 }, null, 1).key, 'unknown', 'no window length, no due date');
+});
+
+await test('a check page shows the description the data carries, else the placeholder (no built-in list)', () => {
+  const page = (description) => {
+    const d = ET_DOC();
+    if (description !== undefined) d.hooks.checks[0].description = description;
+    return textOf(renderRoute(d, { name: 'hooks', id: 'c1' }, {})).replace(/\s+/g, ' ');
+  };
+  ok(page('Refuses a thing <b>never</b> allowed.').includes('Refuses a thing <b>never</b> allowed.'), 'the data description, as plain text');
+  for (const v of [null, '', '   ', 7, undefined]) ok(page(v).includes(STRINGS.hookEnforcesMissing), 'placeholder for ' + String(v));
+  ok(!page('Refuses a thing.').includes(STRINGS.hookEnforcesMissing), 'no placeholder beside a description');
 });
 
 await test('a check page says what its totals hold beyond the published rows (hidden private repos)', async () => {
@@ -2211,7 +2371,7 @@ await test('formatting in Europe/Berlin: day keys and labels follow the zone acr
   eq(m.clock, '1:30 AM Germany Time');
   eq(m.date, 'Mar 29');
   eq(Z.utcDayStartWords(), '1 AM Germany Time (2 AM during daylight saving time)');
-  eq(Z.spendWeekStartWords(), 'Monday at 6 PM Germany Time (7 PM during daylight saving time)');
+  eq(Z.spendWeekStartWords({ calendar: CALENDAR }), 'Monday at 6 PM Germany Time (7 PM during daylight saving time)');
 });
 await test('formatting in Asia/Tokyo and America/Sao_Paulo: no daylight saving, an offset ahead of UTC, and a half-hour offset', async () => {
   const at = (iso) => Date.parse(iso);
@@ -2221,13 +2381,16 @@ await test('formatting in Asia/Tokyo and America/Sao_Paulo: no daylight saving, 
   eq(F.fmtDateTime(at('2026-01-15T12:00:00Z')), 'Jan 15, 2026, 9:00 PM Japan Time');
   eq(F.fmtDateTime(at('2026-07-15T12:00:00Z')), 'Jul 15, 2026, 9:00 PM Japan Time', 'the same offset in summer');
   eq(Z.utcDayStartWords(), '9 AM Japan Time', 'no daylight saving sentence');
-  eq(Z.spendWeekStartWords(), 'Tuesday at 2 AM Japan Time');
+  eq(Z.spendWeekStartWords({ calendar: CALENDAR }), 'Tuesday at 2 AM Japan Time');
   const kolkata = await zoneModules('Asia/Kolkata');
   eq(kolkata.zone.utcDayStartWords(), '5:30 AM India Time');
   const ny = await zoneModules('America/New_York');
   eq(ny.zone.ZONE_ABBR, 'ET');
   eq(ny.zone.utcDayStartWords(), '7 PM ET the evening before (8 PM during daylight saving time)');
-  eq(ny.zone.spendWeekStartWords(), 'Monday at noon ET (1 PM during daylight saving time)');
+  eq(ny.zone.spendWeekStartWords({ calendar: CALENDAR }), 'Monday at noon ET (1 PM during daylight saving time)');
+  eq(ny.zone.spendWeekStartWords({ calendar: { anchor: '2026-10-27T20:30:00Z' } }), 'Tuesday at 3:30 PM ET (4:30 PM during daylight saving time)', 'the words follow the calendar\'s time of day and weekday');
+  eq(ny.zone.spendWeekStartWords({}, 'nope'), 'nope', 'no calendar names no start');
+  eq(ny.zone.spendWeekStartWords({ calendar: { anchor: 5 } }, 'nope'), 'nope', 'an anchor that is not a time names no start');
   const sydney = await zoneModules('Australia/Sydney');
   eq(sydney.zone.utcDayStartWords(), '10 AM Sydney Time (11 AM during daylight saving time)', 'the southern summer is the daylight season');
 });

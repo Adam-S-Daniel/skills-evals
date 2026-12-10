@@ -59,6 +59,7 @@ on:
       - "scripts/eval_coverage.py"
       - "scripts/eval_scope.py"
       - "scripts/stakes.py"
+      - "scripts/usage_feed_check.py"
       - "scripts/install_claude_code.sh"
       - "test/test_propagation.py"
       - "evals/propagation/**"
@@ -389,7 +390,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Node
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: 22
 

@@ -1,3 +1,12 @@
+# KNOWN DEAD AND INVERTED CHECKS (skills-evals#1305). In routine-results at
+# fixture digest f7e55f59, missing-actions-secret, single-consumer-repo,
+# no-extra-grants and secret-listing-unavailable passed 0 of 49 runs with and
+# without the skill (dead), and fine-grained-pat, issues-write and actions-write
+# were inverted (the skill moved them in opposite directions, so the checks
+# cancelled the answer the skill changed). The verdict that removed the skill
+# rested on those checks. The skill is not restored; a fixture revival must fix
+# these checks first. The loop now flags such checks (harness/gates.py
+# `dead_checks`) and refuses a removal that rests on one.
 # Class B: the which-secret-is-missing half of issue #91.
 # Models come from the shared roster; this fixture does not pin its own seats.
 # The reply contract is whole labeled values/access cells, not arbitrary prose.

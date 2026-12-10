@@ -42,6 +42,12 @@ one week's sanctioned push to the next):
     a window reset, a run of one agent call, an unreadable summary). Every
     summary of one run_eval invocation carries the same run-level block, so
     an invocation is counted once however many summaries it wrote.
+    Two ways to price (skills-evals#1274, section 4.2): the window charges a
+    run at the table in force when it fired (`run_table`, as charged), so a
+    table added later never changes what an earlier run was charged; the mean
+    fire cost below (`eval_fire_cost`, `improve_charge`) prices every run at the
+    current table, the newest accepted one whose `effective` has passed. With
+    one table in the index the two are the same.
   * pending: successful runs of routine-eval-fire.yml in the window that
     have no ingested results yet. One younger than `PENDING_FULL_HOLD` (90
     minutes) is reserved at `per_run_cap + per_run_overrun`; an older one is
@@ -276,6 +282,23 @@ When that floor is above the pace line now (`stale_ahead`), the hold is
 certain and no probe goes; it is needed only when the floor could now be
 under the line, or there is no reading from this week at all.
 
+An unlisted reset (skills-evals#1265, phase 0.4): the owner can press the
+weekly reset, and the calendar (`manual_resets`, evals/account-week.yml) lists
+it only on the owner's yes. Until then the meter falls, `resetsAt` keeps its
+Monday, and the newest reading is a few points while the account has spent the
+week: the reading's bound on booked spend, the pace room, the pace hold and the
+account stop would all read it as a fresh week (2026-11-04: 100% to 0%). Inside
+one guard window a reading below an earlier one by more than the reader's range
+whose own reset time had not come is a reset the calendar lacks
+(`reset_carry`), and the guard adds the earlier reading back to the later ones
+before it uses them (`pace`, `stale_ahead`). For the loop an unlisted press did
+not happen; it may be held until the calendar's reset, which errs safe. A fall
+the calendar lists (`account_week.reset_listed`: the Monday reset or a
+`manual_resets` entry between the two readings, five minutes of slack) is read
+as before: the window starts there. The charges (`role_records`,
+`estimate_blocks`, `run_cost`) are not touched, and the add-back only ever
+adds, so no figure gives the loop more room than without it.
+
 The meter is account-wide, so Adam's own use during a run is counted as eval
 spend: an overcount, the safe direction.
 
@@ -293,6 +316,7 @@ from __future__ import annotations
 
 import argparse
 from datetime import datetime, timedelta, timezone
+from itertools import pairwise
 import json
 import math
 import os
@@ -306,6 +330,7 @@ import urllib.request
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "harness"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import account_week  # noqa: E402
 import allowance_points  # noqa: E402
 import budget as budget_file  # noqa: E402
 import improve_cost  # noqa: E402
@@ -317,16 +342,9 @@ import routine_deadlines  # noqa: E402
 RUN_ID_RE = re.compile(r"(?P<stamp>[0-9]{8}T[0-9]{6}Z)-[0-9a-f]{6}")
 DEST_ROOT = "routine-results"
 WINDOW = timedelta(days=7)
-#: One weekly reset of the account's allowance (every meter snapshot of the
-#: week ending then read `seven_day.resetsAt` 2026-10-26T17:00:00Z); the
-#: others are whole weeks from it. Update it if the account's reset moves.
-ACCOUNT_WEEK_RESET = datetime(2026, 10, 26, 17, 0, tzinfo=timezone.utc)
-#: Manual weekly-limit resets the owner pressed. The meter drops to 0 but
-#: `resetsAt` keeps the Monday anchor, so without these the week's earlier
-#: spend kept every fire refused. A window that contains one starts there
-#: instead; the next Monday reset ends it as usual. Adam pressed the first
-#: at 2026-11-04 18:15 UTC.
-MANUAL_RESETS = (datetime(2026, 11, 4, 18, 15, tzinfo=timezone.utc),)
+#: The account's weekly reset, and the manual resets the owner pressed, are
+#: evals/account-week.yml (harness/account_week.py), shared with the forecast,
+#: the dashboard and the explorer.
 #: A fire without results younger than this is held at the full reservation;
 #: an older one failed or never started, and is charged per_run_overrun only.
 #: It was 24 hours until 2026-10-26, when fires whose routine never started
@@ -348,6 +366,9 @@ FIRE_WORKFLOW = "routine-eval-fire.yml"
 #: (run_eval._meter_delta rounds to them), so a sum within this of the cap is
 #: an exact fit. 0.3 - 0.2 is 0.0999... in floats.
 EPSILON = 1e-9
+#: A fall must clear the reader's range by more than this many points, so a
+#: float's last digit never decides it (`reset_carry`).
+FALL_EPSILON = 1e-6
 #: A meter snapshot older than this says too little of the account now to
 #: release room on; one more than PACE_CLOCK_SKEW ahead of `now` is not read.
 PACE_MAX_AGE = timedelta(hours=12)
@@ -448,7 +469,8 @@ def _load_summary(path: Path):
         return None
 
 
-def _own_points_cost(measured: list, limits: dict) -> float | None:
+def _own_points_cost(measured: list, limits: dict,
+                     table_id: str | None = None) -> float | None:
     """The charge from an invocation's own calls, or None when it cannot be
     made: its trial summaries' `usage.measured` blocks priced from their
     token counts by type (harness/allowance_points.py, the table
@@ -462,26 +484,33 @@ def _own_points_cost(measured: list, limits: dict) -> float | None:
     routine session that ran the eval is not in the blocks; it is small
     beside the runs (evals/budget.yml, `per_run_overrun`). None when no
     trial block records a call, or some role has neither tokens nor
-    dollars: nothing of the run's own was priced."""
+    dollars: nothing of the run's own was priced.
+
+    `table_id` is the weight table that prices the blocks: the window's charge
+    names the table in force when the run fired (`run_table`, as charged), a
+    forward-looking mean the current one (None; module docstring, "Two ways to
+    price")."""
     estimate = allowance_points.estimate_blocks(
         measured, limits.get(budget_file.LEGACY_RATE),
-        scale=budget_file.allowance_scale(limits))
+        scale=budget_file.allowance_scale(limits), table_id=table_id)
     if estimate["unpriced_roles"] or not (estimate["roles_from_tokens"]
                                           or estimate["legacy_roles"]):
         return None
     return estimate["points"] / 100
 
 
-def _invocation_cost(usage, limits: dict, measured: list = ()) -> float:
+def _invocation_cost(usage, limits: dict, measured: list = (),
+                     table_id: str | None = None) -> float:
     """One run_eval invocation's charge from its run-level `usage` block and
     its trial summaries' `usage.measured` blocks."""
-    return _invocation_charge(usage, limits, measured)[0]
+    return _invocation_charge(usage, limits, measured, table_id)[0]
 
 
-def _invocation_charge(usage, limits: dict, measured: list = ()) -> tuple[float, bool]:
+def _invocation_charge(usage, limits: dict, measured: list = (),
+                       table_id: str | None = None) -> tuple[float, bool]:
     """(`_invocation_cost`, whether it was priced from the invocation's own
     calls, so with no `per_run_overrun` in it)."""
-    own = _own_points_cost(list(measured), limits)
+    own = _own_points_cost(list(measured), limits, table_id)
     if own is not None:
         return own, True
     return _fallback_cost(usage, limits), False
@@ -515,10 +544,22 @@ def _add_invocation(blocks: dict, usage: dict) -> None:
         entry[1].append(measured)
 
 
+def run_table(run_dir: Path) -> str | None:
+    """The weight table in force when an ingested routine run fired (its run id's
+    stamp): the one that prices what the run is charged and what the pages
+    report for its week (`allowance_points.charged_table`, "as charged"). None
+    for a directory with no run id, which is then priced at the current
+    table."""
+    match = RUN_ID_RE.fullmatch(run_dir.name)
+    return None if match is None else allowance_points.charged_table(
+        _parse_stamp(match.group("stamp")))
+
+
 def run_cost(run_dir: Path, limits: dict) -> float:
     """What one ingested routine run is charged: the sum over its run_eval
     invocations (one run-level block each, however many summaries carry it),
-    or the full reservation when nothing in it can be read."""
+    or the full reservation when nothing in it can be read. Priced as
+    charged, at the table in force when the run fired (`run_table`)."""
     reserve = budget_file.run_reservation(limits)
     blocks = {}
     for path in _summary_paths(run_dir):
@@ -532,15 +573,15 @@ def run_cost(run_dir: Path, limits: dict) -> float:
         _add_invocation(blocks, usage)
     if not blocks:
         return reserve
-    return _with_routine(blocks, limits)
+    return _with_routine(blocks, limits, run_table(run_dir))
 
 
-def _with_routine(blocks: dict, limits: dict) -> float:
+def _with_routine(blocks: dict, limits: dict, table_id: str | None = None) -> float:
     """The invocations' charges summed, plus the eval routine session's
     per-run charge (`ROUTINE_CHARGE`, else `per_run_overrun`) once when every
     invocation was priced from its own calls: otherwise some invocation
     already carries `per_run_overrun`, which covers the session."""
-    charges = [_invocation_charge(usage, limits, measured)
+    charges = [_invocation_charge(usage, limits, measured, table_id)
                for usage, measured in blocks.values()]
     total = sum(cost for cost, _ in charges)
     if all(own for _, own in charges):
@@ -558,10 +599,11 @@ def _unmeasured(usage) -> bool:
         or not math.isfinite(moved) or week.get("window_reset") is not False
 
 
-def measured_cost(run_dir: Path, limits: dict) -> float | None:
+def measured_cost(run_dir: Path, limits: dict, table_id: str | None = None) -> float | None:
     """`run_cost` of one ingested run when every invocation in it carries a
     measured weekly delta, else None: the runs a historical cost is taken
-    from."""
+    from. For a figure that looks forward or compares runs, so priced at
+    `table_id`, the current table without it (not the run's own)."""
     blocks = {}
     for path in _summary_paths(run_dir):
         summary = _load_summary(path)
@@ -571,10 +613,11 @@ def measured_cost(run_dir: Path, limits: dict) -> float | None:
         _add_invocation(blocks, usage)
     if not blocks:
         return None
-    return _with_routine(blocks, limits)
+    return _with_routine(blocks, limits, table_id)
 
 
-def run_points(run_dir: Path, legacy_usd_per_point, scale=1) -> dict | None:
+def run_points(run_dir: Path, legacy_usd_per_point, scale=1,
+               table_id: str | None = None) -> dict | None:
     """What the pages show one ingested routine run used of the weekly
     allowance: `points` (all-models meter, percent of the week), the sum of
     its trial summaries' `usage.measured` blocks priced from token counts by
@@ -582,7 +625,11 @@ def run_points(run_dir: Path, legacy_usd_per_point, scale=1) -> dict | None:
     the `usd` those blocks record and whether every role was priced from
     tokens (`from_tokens`). None when a summary cannot be read or some role
     has neither tokens nor dollars: the caller then prices the run another
-    way, never as zero."""
+    way, never as zero.
+
+    `table_id` is the table that prices the run: `run_table(run_dir)` for a
+    figure reported by week (as charged), None for the current table, for a
+    forward-looking figure."""
     blocks = []
     for path in _summary_paths(run_dir):
         summary = _load_summary(path)
@@ -594,7 +641,8 @@ def run_points(run_dir: Path, legacy_usd_per_point, scale=1) -> dict | None:
             blocks.append(measured)
     if not blocks:
         return None
-    estimate = allowance_points.estimate_blocks(blocks, legacy_usd_per_point, scale=scale)
+    estimate = allowance_points.estimate_blocks(blocks, legacy_usd_per_point, scale=scale,
+                                                table_id=table_id)
     if estimate["unpriced_roles"] or not (estimate["roles_from_tokens"]
                                           or estimate["legacy_roles"]):
         return None
@@ -680,20 +728,30 @@ def all_runs(tree: Path) -> list[Path]:
             and run_dir.is_dir()]
 
 
-def eval_fire_cost(tree: Path, limits: dict) -> float:
+def eval_fire_cost(tree: Path, limits: dict, table_id: str | None = None) -> float:
     """The mean measured cost of one ingested eval run, any age, at most one
-    reservation; the reservation when no run is measured."""
+    reservation; the reservation when no run is measured. A forward-looking
+    figure: every run is priced at `table_id`, the current table without it,
+    so the mean compares runs of different weeks at one table."""
     reserve = budget_file.run_reservation(limits)
-    costs = [cost for cost in (measured_cost(run_dir, limits) for run_dir in all_runs(tree))
+    costs = [cost for cost in (measured_cost(run_dir, limits, table_id)
+                               for run_dir in all_runs(tree))
              if cost is not None]
     if not costs:
         return reserve
     return min(reserve, sum(costs) / len(costs))
 
 
-def improve_charge(tree: Path, limits: dict) -> float:
-    """What one improve fire is charged, for the whole window."""
-    return IMPROVE_FIRE_UNITS * eval_fire_cost(tree, limits)
+def improve_charge(tree: Path, limits: dict, table_id: str | None = None) -> float:
+    """What one improve fire is charged, for the whole window.
+
+    The fallback for a fire with no cost record. `eval_fire_cost` is the mean
+    over every ingested run, skill and guidance alike, so a skill improve and
+    a guidance-improve fire are charged the same. Left as is on purpose
+    (2026-12-08): matching each kind's own mean would lower the
+    guidance-improve charge (guidance runs measured about 0.00092 against
+    0.00106 for skill runs), and the spend guard is Adam's to loosen."""
+    return IMPROVE_FIRE_UNITS * eval_fire_cost(tree, limits, table_id)
 
 
 def improve_records(tree: Path) -> list[dict]:
@@ -765,6 +823,13 @@ def record_charge(record: dict, limits: dict, unit_charge: float) -> float | Non
         rest = max(0.0, dollars - tokens["usd"])
         if rest > EPSILON and rate is None:
             return None
+    if rate is not None:
+        # As charged: the rate of the table that priced the record, or for one with no
+        # table (no tokens, or schema 2) the table in force when its run id was stamped.
+        table_id = (tokens or {}).get("table") or allowance_points.charged_table(
+            _parse_stamp(record["run_id"][:16]))
+        rate = allowance_points.record_rate(rate, table_id)
+    if tokens is not None:
         # The record's points and the legacy rate are Ultra-table points.
         charge = (tokens["points"] + (rest / rate if rest > EPSILON else 0.0)) \
             * scale / 100
@@ -894,11 +959,9 @@ def _snapshot_time(snapshot):
     return stamp if stamp.tzinfo is not None else None
 
 
-def newest_snapshot(runs: list[Path]):
-    """`(at, snapshot)` for the account meter snapshot with the newest `at`
-    in the runs' summaries, or None. A snapshot without a readable `at`, and
-    a summary `run_cost` would not trust, are skipped."""
-    newest = None
+def _snapshots(runs: list[Path]):
+    """Every `(at, snapshot)` of the runs' summaries with a readable `at`. A
+    summary `run_cost` would not trust is skipped."""
     for run_dir in runs:
         for path in _summary_paths(run_dir):
             summary = _load_summary(path)
@@ -910,14 +973,75 @@ def newest_snapshot(runs: list[Path]):
                 continue
             for snapshot in snapshots:
                 at = _snapshot_time(snapshot)
-                if at is not None and (newest is None or at > newest[0]):
-                    newest = (at, snapshot)
+                if at is not None:
+                    yield at, snapshot
+
+
+def newest_snapshot(runs: list[Path]):
+    """`(at, snapshot)` for the account meter snapshot with the newest `at`
+    in the runs' summaries, or None. A snapshot without a readable `at`, and
+    a summary `run_cost` would not trust, are skipped."""
+    newest = None
+    for at, snapshot in _snapshots(runs):
+        if newest is None or at > newest[0]:
+            newest = (at, snapshot)
     return newest
 
 
 def _number(value) -> bool:
     return not isinstance(value, bool) and isinstance(value, (int, float)) \
         and math.isfinite(value)
+
+
+def reset_carry(runs: list[Path], high: bool = True) -> float:
+    """The use, as a fraction of the week, that readings after an unlisted
+    reset must add back (module docstring, "An unlisted reset"): the sum, over
+    every fall in the runs' weekly readings that the calendar does not list, of
+    the reading before the fall, at the top of its range (the bottom with
+    `high` False, for `stale_ahead`, which holds on a floor). 0.0 when there
+    is none.
+
+    A fall is a usable reading (`utilization` a fraction, `resetsAt` a
+    number, as `pace` takes it) below the one before it in time by more than
+    the reader's range, with that earlier reading's own reset time after the
+    later reading's time (a weekly reset moves the meter and `resetsAt`
+    together) and no calendar reset between the two
+    (`account_week.reset_listed`). That is wider than
+    `account_week.pressed_resets`, which waits for a third reading to confirm
+    and asks for a fall to about zero: the guard must act on the first reading
+    after the press, and a wrong guess only holds the loop longer. After a
+    fall the meter counts from zero, so the use before it is the earlier
+    reading, and a second fall adds the readings before both. A week that
+    ends between two readings (the earlier one's `resetsAt` had come, or the
+    calendar lists a reset between them: a Monday, or a pressed one) ends the
+    carry too, whether or not that pair fell: the readers that look back a
+    rolling seven days (`hold`, fixture_queue's `pace_held`) would otherwise
+    carry last week's use into the new one."""
+    rows = []
+    for at, snapshot in _snapshots(runs):
+        info = snapshot.get("info")
+        windows = info.get("unifiedWindows") if isinstance(info, dict) else None
+        week = windows.get("seven_day") if isinstance(windows, dict) else None
+        used = week.get("utilization") if isinstance(week, dict) else None
+        resets = week.get("resetsAt") if isinstance(week, dict) else None
+        if _number(used) and 0 <= used <= 1 and _number(resets):
+            rows.append((at, float(used), resets))
+    rows.sort(key=lambda row: row[0])
+    carry = 0.0
+    for (before_at, before, resets), (after_at, after, _) in pairwise(rows):
+        before_low, before_top = allowance_points.reading_range(
+            before * 100, allowance_points.CLI)
+        _, after_top = allowance_points.reading_range(after * 100, allowance_points.CLI)
+        if resets <= after_at.timestamp() or account_week.reset_listed(before_at, after_at):
+            # A week ended between the two readings, by the meter's own reset
+            # time or the calendar's: use from before it is not this week's.
+            carry = 0.0
+            continue
+        # Below by more than the range: its top sits under the earlier bottom.
+        if before_low - after_top <= FALL_EPSILON:
+            continue
+        carry += (before_top if high else before_low) / 100
+    return carry
 
 
 def window_start(now: datetime) -> datetime:
@@ -927,16 +1051,14 @@ def window_start(now: datetime) -> datetime:
     Adam's caps are per allowance week (Adam, 2026-10-26: the budget follows
     "the weekly reset day/time on my account"), so a sanctioned push in one
     week is not charged to the next. The reset is a fixed instant every seven
-    days, `ACCOUNT_WEEK_RESET` plus whole weeks: Monday 17:00 UTC, which is
-    1 PM Eastern in summer time and 12 PM after the clocks change. It is
-    taken from this code, not from the meter snapshots on the bot-written
+    days, the account week's `anchor` plus whole weeks: Monday 17:00 UTC,
+    which is 1 PM Eastern in summer time and 12 PM after the clocks change.
+    It is taken from the committed calendar (evals/account-week.yml), not
+    from the meter snapshots on the bot-written
     results branch, so a forged `resetsAt` cannot shorten the window. A
-    manual reset the owner pressed (`MANUAL_RESETS`) starts the window at
+    manual reset the owner pressed (`manual_resets`) starts the window at
     that instant for the rest of its week."""
-    weeks = (now - ACCOUNT_WEEK_RESET) // WINDOW
-    start = ACCOUNT_WEEK_RESET + weeks * WINDOW
-    # A manual reset inside this week restarts the window (`MANUAL_RESETS`).
-    return max([start] + [reset for reset in MANUAL_RESETS if start <= reset <= now])
+    return account_week.week_start(now)
 
 
 def pace(runs: list[Path], limits: dict, now: datetime):
@@ -964,9 +1086,11 @@ def pace(runs: list[Path], limits: dict, now: datetime):
     if left <= 0 or resets - at.timestamp() > WINDOW.total_seconds():
         return 0.0, None, None
     elapsed = min(1.0, max(0.0, 1 - left / WINDOW.total_seconds()))
+    # Readings after an unlisted reset count the use before it (`reset_carry`).
+    used = float(used) + reset_carry(runs)
     _, top = allowance_points.reading_range(used * 100, allowance_points.CLI)
     room = max(0.0, limits["stop_when_account_above"] * elapsed - top / 100)
-    return room, float(used), elapsed
+    return room, used, elapsed
 
 
 def ahead_of_pace(used, elapsed, limits: dict, reader: str = allowance_points.CLI) -> bool:
@@ -1005,6 +1129,7 @@ def stale_ahead(runs: list[Path], limits: dict, now: datetime) -> bool:
     if left <= 0 or resets - at.timestamp() > WINDOW.total_seconds():
         return False
     elapsed = min(1.0, max(0.0, 1 - left / WINDOW.total_seconds()))
+    used += reset_carry(runs, high=False)
     return used > limits["stop_when_account_above"] * elapsed + EPSILON
 
 
@@ -1138,7 +1263,9 @@ def account(tree: Path, limits: dict, now: datetime,
     that free old fires; the unresulted recent fires are held in full and the
     rest are charged `per_run_overrun`. `pace_room` is `pace` of the same runs'
     newest meter snapshot; `account_used` and `week_elapsed` are None when
-    there is no usable one. `improve` is the same pair for the improve
+    there is no usable one; `account_used` is the reading plus `account_carried`,
+    the use before a reset the calendar lacks (`reset_carry`; 0.0 without one).
+    `improve` is the same pair for the improve
     fires among them: each is charged `improve_charge` for the whole window
     and is never matched against ingested runs, except that `improve_started`,
     their start times, lets those that started `IMPROVE_MAX_RUN` or more
@@ -1226,8 +1353,11 @@ def account(tree: Path, limits: dict, now: datetime,
         if _parse_stamp(RUN_ID_RE.fullmatch(run_dir.name).group("stamp"))
         >= held_since)
     recent = max(0, min(fires_24h - recent_runs, unresulted))
-    charge = improve_charge(tree, limits)
+    charge = improve_charge(tree, limits, allowance_points.current_table(now))
     room, used, elapsed = pace(runs, limits, now)
+    # What `used` holds beyond the reading itself (`reset_carry`), so a text
+    # can say so instead of showing the sum as a reading.
+    carried = reset_carry(runs) if used is not None else 0.0
     # Match each improve fire to its measured cost record (#577).
     matched = []
     if improve_fires:
@@ -1312,7 +1442,7 @@ def account(tree: Path, limits: dict, now: datetime,
             "cap_configured": limits["weekly_cap"], "loop_reserve": reserved,
             "eval_routine_per_fire": per_fire, "eval_routine_source": routine_source,
             "pace_room": room,
-            "account_used": used, "week_elapsed": elapsed,
+            "account_used": used, "account_carried": carried, "week_elapsed": elapsed,
             "improve_fires": improve_7d + len(matched), "improve_charge": charge,
             "improve_matched": len(matched),
             "improve_matched_cost": sum(cost for _, cost in matched),
@@ -1472,7 +1602,10 @@ def describe(state: dict) -> str:
                     if state.get("pace_probe") else ""))
     used = state.get("account_used")
     if state.get("pace_room", 0.0) > 0 or used is not None:
-        return (f"{line}; account at {points(used or 0.0)}% with "
+        carried = state.get("account_carried") or 0.0
+        reading = (f" (the {points((used or 0.0) - carried)}% reading plus the {points(carried)}% "
+                   f"before a reset the calendar lacks, added back)" if carried else "")
+        return (f"{line}; account at {points(used or 0.0)}%{reading} with "
                 f"{points(state.get('week_elapsed') or 0.0)}% of its week gone, "
                 f"so pace allows {points(state.get('pace_room', 0.0))} points before pending fires"
                 + (f"; the account reading bounds committed use at "

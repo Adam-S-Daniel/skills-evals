@@ -151,10 +151,19 @@ role's per-model counts (`usage.measured.<role>.models`: input, output, cache
 read and cache write tokens) with the dated weight table that
 [`evals/usage-weights.lock`](../evals/usage-weights.lock) pins. The table and
 its estimate function are the usage-weights package, vendored under
-`vendor/usage_weights/`; the lock names its release, the table id and a
-sha256 for every vendored file, and every reader stops with a message naming
-the problem when the lock is missing or a file does not match it. Nothing
-names a table anywhere else, and nothing follows "latest".
+`vendor/usage_weights/`; the lock names its release, the table ids this
+checkout accepts and a sha256 for every vendored file, and every reader stops
+with a message naming the problem when the lock is missing or a file does not
+match it. Nothing names a table anywhere else, and nothing follows "latest".
+The vendored index (`data/index.json`) chooses the table by time, and there are
+two ways to price ([#1274](https://github.com/Adam-S-Daniel/skills-evals/issues/1274),
+section 4.2). *As charged* is the table in force when a run fired: the weekly
+spend figures and the guard's window use it, so a table added later never
+changes an earlier week. *Current* is the newest accepted table whose
+`effective` has passed: the guard's mean fire cost, the planner, the forecast,
+the scheduled tasks' cost per fire and allowance per verdict use it, so
+figures that look forward or compare weeks share one table. With one table in
+the index the two are the same.
 
 The table was measured on this account on two controlled quiet nights
 (2026-11-19 and 2026-11-20). Each weight carries a low and high, so every
@@ -290,8 +299,8 @@ Three layers enforce it:
 2. **The pre-fire check** (`scripts/allowance_guard.py check`, a step of
    `routine-eval-fire.yml` before the fire, in every mode). It adds up the
    account's current allowance week, from its last weekly reset
-   (`ACCOUNT_WEEK_RESET` plus whole weeks: Monday 17:00 UTC, so daylight
-   saving does not move it; a rolling seven days until 2026-10-26; a manual reset the owner pressed, listed in `MANUAL_RESETS`, starts it at that instant for the rest of its week): each ingested run on `persistent/eval-results` at its
+   (the `anchor` in `evals/account-week.yml` plus whole weeks: Monday 17:00 UTC, so daylight
+   saving does not move it; a rolling seven days until 2026-10-26; a manual reset the owner pressed, listed in its `manual_resets`, starts it at that instant for the rest of its week; `harness/account_week.py` reads the file for the guard, the forecast, the dashboard and the explorer): each ingested run on `persistent/eval-results` at its
    estimated points (its trial summaries' token counts by type, priced as
    below), with no overrun since 2026-11-25 (Adam: "Count runs at their
    measured cost") but plus its routine session's measured cost, once per
@@ -426,7 +435,11 @@ model) and improve fires (one skill, with a fixed holdout) in eight bands:
    fewer fixtures becomes a "needs fixtures" work item. A skill that already
    passes at least 90% of its checks has no headroom for an edit to gain, so
    it becomes a "needs harder fixtures" work item: write a fixture it fails.
-   A skill or guidance section owned by retirement gets neither item.
+   A skill or guidance section owned by retirement gets neither item. One
+   whose verdict is `keep` gets no "needs harder fixtures" item (2026-12-08):
+   no band fires a new fixture's cell once its subject is kept, so the
+   fixture would never be scored and the request could never be met. It
+   still gets "needs fixtures", which the fixture count alone meets.
 6. **Re-checks**: decided cells not measured since their re-check age (current
    values: [docs/rules.md](rules.md)). A re-check is skipped only while the
    subject's removal is `pr-open`, `worker`, `waiting-turn`, `queued`,
@@ -671,7 +684,10 @@ invocations.
 A skill is paused while an improve pull request is open, an attempt is in
 flight, an open `on-hold` issue names it, for 14 days after a rejection, and
 after three rejections in a row until the skill, a fixture or the roster
-changes (or 90 days). A failed fire is retried at most twice. A lost attempt
+changes (or 90 days). A failed fire is retried at most twice, then the skill
+waits 14 days from the newest failure; a fire the allowance guard or eval
+pause refused (its `end-refused` job ran) is neutral, but a run cancelled by
+the fire job's timeout is a failure. A lost attempt
 (the routine's `improve-costs/` record says accepted, yet no candidate branch
 exists twelve hours later) is no rejection and starts no rejection cooldown, but it
 counts in that same streak, so three in a row wait 14 days. After a merged
@@ -707,7 +723,10 @@ withholds `needs-harder-fixtures` unless every counted cell is parked at the
 ceiling, and files what remains only while its priced total fits a weekly
 allowance, `undecided_fixture_share` of the weekly cap in
 [`evals/batch-policy.yml`](../evals/batch-policy.yml). The plan JSON lists
-what it withheld under `fixture_throttle`. A skill run
+what it withheld under `fixture_throttle`. It also withholds any skill's
+request, kept or not, while a fixture built for an earlier request is still
+in `evals/unscheduled.yml`: the plan does not count that fixture yet, so it
+would ask for the same one again. A skill run
 tests main's copy of its subject and refuses, with nothing spent, when the
 registry checkout is not clean at its main (ADR 0012, addendum "main's
 copy"); the routine's fire still reads as a success. So a cell with two such
@@ -1349,7 +1368,16 @@ three lines after its marker: `Kind:`, `Subject:` (the skill, or
 `guidance/<section>`) and `Reason:` (fixed text from the plan's numbers,
 such as `train headroom 0.03, 5 fixture(s)` or `usage weight 0, no trigger
 set`). Missing labels are created, never edited, and an open issue missing
-its kind label gets it on the next run.
+its kind label gets it on the next run. The fleet worker's `stale-claims.js`
+(_agent-guidance) releases a request whose pull request merged by removing
+`agent-working` without adding `agent-ready`; the sweep then closes the
+issue when the plan no longer lists the need, and puts `agent-ready` back
+when it still does, unless the issue carries `agent-blocked`, `needs-thread`
+or `on-hold`. A request the throttle withholds is not listed, so its issue
+waits without `agent-ready`: a skill's while a fixture built for it is still
+in `evals/unscheduled.yml` waiting for `routine-fixture-supply.yml` to
+schedule it (the plan does not count it yet), and an undecided subject's
+until the scheduled fixture's cell has been measured.
 
 A fixture request asks the fleet worker to build from **real fleet work**
 first (Adam, 2026-11-03, skills-evals#656): a merged pull request in a fleet
@@ -1426,15 +1454,24 @@ and the same job still contextualizes drafted fixtures.
    automatically only when the evidence would restart anyway.
    `explorer_data.drift_evidence` calls a drifted fixture *held* when it has
    runs at its current pin newer than the re-check age (`recheck_weeks`, or
-   `recheck_weeks_high` for a high-stakes skill), its skill is in the open batch, or its digest cannot
-   be measured; a held fixture raises no alert and is counted in the
+   `recheck_weeks_high` for a high-stakes skill), its skill is in the open batch, its digest cannot
+   be measured, or a current keep rests on it at its current pin, whatever
+   the age of its runs. The last is Adam's 2026-12-09 call (#1249): the
+   re-check rule ([`docs/rules.md`](rules.md), "The re-check window") beats
+   the re-pin rule, since a keep due a re-check is re-tested on pairs made at
+   its own pin, and a re-pin would withdraw it before any exist (it did to
+   `disarm-inherited-reach` on 2026-12-02). A kept fixture's pin therefore
+   holds until its keep is withdrawn. A held fixture raises no alert and is counted in the
    document's `context_drift_held`. Otherwise it is *free*: it alerts, and
    the same daily job's `scripts/repin_drifted_fixtures.py` points its
    `context.revision` and `guidance_revision` at the context repository's
    HEAD, in the same pull request. The committed budget stays; a fixture the
    re-measured context no longer fits is left alone, and the job opens one
    `Re-pin needs a budget raise` issue for it. `explorer_data.py
-   context-drift-report` shows each fixture's `evidence`.
+   context-drift-report` shows each fixture's `evidence` (pass it the
+   `--registry` checkouts, or no keep is found). A cell that a re-pin or an
+   edit emptied reads "pooling key incomplete" with the cause named: its
+   runs are all at an earlier fixture digest.
 
 Known gaps: no workflow runs a draft's agent arms (`--allow-draft`), and a
 real-work fixture needs a subject (`--skill`) that the fire's eval mode does

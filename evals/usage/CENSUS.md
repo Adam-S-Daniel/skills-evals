@@ -94,6 +94,21 @@ trigger a commit.
   one-turn arm without session persistence and moves a multi-turn arm's
   transcripts out of `~/.claude/projects` when it ends.
 
+## Surface rows
+
+Each weekly `skill-surface` row counts the local sessions that began that week
+on one surface (`harness/session_surface.py`: `desktop-code`,
+`desktop-scheduled`, `remote-control`, `cli`, `claude-p`, `harness`, `cowork`,
+`other`, plus `scheduled-other` for a scheduled-task session on any other
+surface): `sessions` is the sessions, `invocations` the sessions that called a
+skill other than the orchestration skills (`launch-top-level-claude-session`,
+`schedule`, `loop`). A subagent transcript joins its parent session. The
+`skill-surface-raw` kind has the same shape but counts every Skill call; it is
+a second view of the same sessions. Read rates only through
+`skill_usage.surface_rates`: it leaves out `desktop-scheduled`, `harness` and
+`scheduled-other` unless asked, and sums sessions and uses over the weeks
+before dividing.
+
 ## Listing rows
 
 Each weekly row with `kind: "listing"` counts the local sessions whose first
@@ -549,11 +564,35 @@ private repository: branch `persistent/usage-events` of
 - **Regenerable for the last 8 weeks only.** If the branch is deleted, the
   next run recreates it as an orphan with a README, from what the machine
   still holds: the census window. Anything older exists only on the branch.
+- **A guard against that loss (optional).** With both `USAGE_EVENTS_URL` and
+  `USAGE_EVENTS_MIRROR` in the script's environment, a remote that lacks the
+  branch while the bare mirror at `USAGE_EVENTS_MIRROR` holds it is a deleted
+  branch, not a first run: the private step fails by name
+  (`branch vanished from the remote; the mirror still holds it, not
+  re-creating`), creates no orphan, and the public census is carried as for any
+  failed fetch. The caller keeps the mirror (a `git fetch` of `persistent/*`
+  into a bare repository, never pruned); wsl-automation's census wrapper does.
+  With either unset, nothing changes.
 - **No ruleset.** Rulesets cannot protect a branch of that private repository
   on this plan, so nothing guards it against deletion or a force push.
 - **Failure is isolated.** A private publish that fails prints one line
   naming the step and nothing else, and the script exits 1 after the public
   census has been published.
+
+## Account checks (`checks/account.json`)
+
+Optional, owner machine only (skills-evals#1265 phase 4, #1274 W5). With both `ACCOUNT_EXPORT_DIR` (the folder AI Usage
+writes `usage-hourly.json` to) and `ACCOUNT_FEED_NAME` (the name of the export's feed that holds this loop's eval runs)
+set, the script runs `scripts/account_checks.py` and publishes `checks/account.json` in the same commit as the census.
+Either unset (every kit adopter): the summary line says `account checks: skipped (<name> not set)`, nothing runs and the
+file is never written. Numbers and one week label only: the newest complete cost week's eval points from the loop's own
+`usage.measured` against AI Usage's figure for the same hours (`eval_points`), the count of pressed resets the calendar
+does not list (`calendar.unlisted_resets`, last 28 days of the meter history on the private branch), and two ratios of
+the meter's rise to the logged points on a rolling window, for the account (7 days) and for the hours in which eval runs
+are at least 80% of the logged points (28 days). The ratios are information only: nothing applies one. The file is
+published when a figure changes (`generated_at` ignored) or when the published copy is 6 days old. A failure of the step
+prints one line to stderr, never blocks the census, and makes the exit code 1. `evals/cross-checks.yml`'s
+`eval-points-two-dashboards` compares the two eval figures daily and reads `unknown` when the file is over 8 days old.
 
 ## Weekly review of blocked hook runs
 

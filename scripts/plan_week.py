@@ -269,7 +269,10 @@ and only from the policy's `start`. `batch_state` decides it each plan:
   effect: bands 2, 3, 4 and 8 (BATCH_BANDS) take only member cells; the
     guidance focus is every guidance member, not the top
     GUIDANCE_FOCUS_SECTIONS. Safety, re-checks, improvements and bare
-    baselines are unchanged.
+    baselines are unchanged. A non-member whose improvement merged and is
+    not yet re-measured (`awaiting_retest`: rule C's REMEASURE_PAUSE) also
+    passes, until its first with-arm run lands: otherwise its re-test, and
+    with it the subject's next improvement, waited for the next batch.
   record: BATCH_RECORD (batches/current.json) on the results branch, read
     with the results tree. A plan that starts a batch writes it to
     `--batch-out` and sets `batch_started=true`; the weekly workflow's
@@ -307,8 +310,12 @@ IMPROVE ELIGIBILITY (rule A), per skill with fixtures under evals/<skill>/:
      fixtures is at least `MIN_GAIN` (propose_skill_edit's default gain). A
      skill below it (one that already passes at least 90% of its checks) can
      not be improved by an edit, so it becomes a `needs-harder-fixtures` work
-     item instead: the next step is a fixture it fails. Retiring skills and
-     skills outside adam-agentskills get none.
+     item instead: the next step is a fixture it fails. Retiring skills,
+     skills outside adam-agentskills and kept skills get none: no band fires
+     a new fixture's cell once its subject's verdict is `keep` (`eval_items`),
+     so the fixture would never be scored and the request never met
+     (2026-12-08). A kept skill still gets `needs-fixtures`, which is met by
+     the count alone.
   3. a target: some train check fails in at least 25% of at least 6 scored
      with-arm trials, at least twice, and has passed at least once in some
      arm. Infrastructure trials are not evidence (gates.trial_record).
@@ -356,8 +363,8 @@ IMPROVE ELIGIBILITY (rule A), per skill with fixtures under evals/<skill>/:
   `guidance-edit`, routed to a local run of the proposer) remains only for
   an eligible section whose id the fire workflow's `section` pattern
   (^[a-z0-9][a-z0-9-]{0,63}$) refuses. One with fewer fixtures and headroom
-  gets `needs-fixtures`, one without headroom `needs-harder-fixtures`, each
-  carrying its `section`. A section whose eval-coverage.yml row is `gap`
+  gets `needs-fixtures`, one without headroom `needs-harder-fixtures` (none
+  for a kept section, as for a kept skill), each carrying its `section`. A section whose eval-coverage.yml row is `gap`
   (tracked, no fixture yet; `guidance_gaps`) and that retirement does not
   own gets `needs-fixtures` with zero fixtures and unknown headroom, so its
   first fixture is asked for too.
@@ -368,8 +375,13 @@ cooldown; three in a row stop the skill until its content (the registry
 checkout's git history for its directory), a fixture (this repository's
 history under evals/<skill>/) or the roster (evals/roster.yml) changes after
 the third, or 90 days pass. A failed fire job is infrastructure: it is
-retried at most twice, then the skill waits 14 days; a lost attempt (the
-routine's cost record says accepted, no branch was pushed) counts as one. After a merged
+retried at most twice, then the skill waits 14 days from the newest failure.
+A fire the allowance guard or the eval pause refused (the run ends `cancelled`
+through the `end-refused` job, which the evidence reads as the positive
+signal) is neutral: it neither counts as a failure, ends a streak nor starts
+the cooldown. A run cancelled any other way, a `timeout-minutes` wall
+included, is a failure. A lost attempt (the routine's cost record says
+accepted, no branch was pushed) counts as a failure. After a merged
 improvement nothing is attempted until a with-arm run of the new content
 lands (the gates pool only runs of the content on main).
 
@@ -842,6 +854,19 @@ def pending_window(title: dict | None) -> timedelta:
 # ---------------------------------------------------------------------------
 # Rule C: is a skill paused?
 
+#: `pause`'s reason while a merged improvement waits for its first with-arm
+#: run; such a subject's cells pass THE BATCH's member filter (`awaiting_retest`).
+REMEASURE_PAUSE = "an improvement merged; waiting for the with arm to be re-measured"
+
+
+def awaiting_retest(ctx: dict, subject: tuple) -> bool:
+    """Whether `subject` ((kind, name)) has a merged improvement whose text
+    no with-arm run has measured yet (`pause` says REMEASURE_PAUSE)."""
+    kind, name = subject
+    info = (ctx.get("guidance") if kind == "guidance" else ctx.get("skills")) or {}
+    return (info.get(name) or {}).get("pause") == REMEASURE_PAUSE
+
+
 def pause(skill: str, records: list, prs: list, on_hold: list, now: datetime,
           changed_at: datetime | None, remeasured_after, key: str = "skill") -> str | None:
     """Why `skill` may not be attempted now, or None. `records` are
@@ -863,12 +888,16 @@ def pause(skill: str, records: list, prs: list, on_hold: list, now: datetime,
     if any(r["outcome"] == "pending" for r in mine):
         return "an attempt is in flight"
     failed = 0
+    last = None
     for record in reversed(mine):
+        if record["outcome"] == "refused":
+            continue  # an allowance-guard refusal started nothing: neutral
         if record["outcome"] not in ("fire-failed", "lost"):
             break
         failed += 1
+        last = last or outcomes_mod.parse_time(record["at"])
     if failed > INFRA_RETRIES:
-        last = outcomes_mod.parse_time(mine[-1]["at"])
+        # The cooldown runs from the newest failure, not from a later refusal.
         if now - last < COOLDOWN:
             return (f"its fire failed {failed} times in a row (a lost attempt counts); "
                     "retrying after a cooldown")
@@ -895,7 +924,7 @@ def pause(skill: str, records: list, prs: list, on_hold: list, now: datetime,
         return "an accepted candidate has no registry pull request yet"
     if kind == "merged":
         if not remeasured_after(at):
-            return "an improvement merged; waiting for the with arm to be re-measured"
+            return REMEASURE_PAUSE
         return None
     streak = 0
     for kind, _ in reversed(measured):
@@ -1128,9 +1157,12 @@ def keep_progress(cell: dict, level: float) -> float:
     (`keep_tests`, each p doubled, the pooled route's 1 until the current
     rest's pair floor), as the explorer reads it; a provisional keep's
     pooled route is left out, since that keep is not final (the pooled
-    adversarial round 4's m(c))."""
+    adversarial round 4's m(c)). A one-rest cell under THE STANDING KEEP
+    (its `single_rest_keep` key) reads its keep route the same way: it keeps
+    at half the keep alpha, and its route's p is doubled (#1248)."""
     tests = cell.get("keep_tests")
-    if isinstance(cell.get("rest_guard"), dict) and isinstance(tests, list):
+    if (isinstance(cell.get("rest_guard"), dict) or "single_rest_keep" in cell) \
+            and isinstance(tests, list):
         ps = [t["p"] for t in tests if isinstance(t, dict)
               and isinstance(t.get("p"), (int, float))
               and not (cell.get("provisional_keep") and t.get("route") == "objective")]
@@ -1914,8 +1946,13 @@ def eval_items(ctx: dict, now: datetime) -> tuple:
         stakes = cell.get("stakes", "normal")
         if stakes == "none":
             continue  # a check enforces it; evals/stakes.yml names the check
-        # High stakes go first in every band but safety.
-        rank = 0 if stakes == "high" else 1
+        subject = ("guidance", cell["section"]) if cell.get("section") \
+            else ("skill", cell["skill"])
+        # High stakes go first in every band but safety, after a merged
+        # improvement's re-test (2026-12-08, skills-evals#1255: a re-test of
+        # launch-top-level-claude-session waited past a week behind other
+        # cells; cross-check improvement-retest-wait allows 7 days).
+        rank = -1 if awaiting_retest(ctx, subject) else 0 if stakes == "high" else 1
         item = eval_item(cell, ctx)
         price = costs.get(cell["model"], math.inf)
         least = min(cell["with_runs"], cell["without_runs"])
@@ -2007,8 +2044,6 @@ def eval_items(ctx: dict, now: datetime) -> tuple:
             band, order = None, None
         if band is None:
             continue
-        subject = ("guidance", cell["section"]) if cell.get("section") \
-            else ("skill", cell["skill"])
         block = (ctx.get("guidance_policy") if cell.get("section")
                  else ctx.get("policy")) or {}
         if (band == "recheck" or rechecking) and block.get("recheck_window_fire") is False:
@@ -2016,13 +2051,16 @@ def eval_items(ctx: dict, now: datetime) -> tuple:
         if (band == "recheck" or rechecking) and _retiring(ctx, subject):
             continue  # a removal is pending: a re-check run would be wasted
         if members is not None and band in BATCH_BANDS and subject not in members \
-                and not provisional:
+                and not provisional and not awaiting_retest(ctx, subject):
             # THE BATCH: measured once its subject joins one. A provisional
             # pooled keep is exempt (round 4 review): it is a verdict already
             # reached that only the current rest's own runs can confirm or
             # undo, as the recheck band fired it before round 4, and a
             # section a blocking sibling keeps out of the batch must not
-            # strand it.
+            # strand it. A subject whose merged improvement is not yet
+            # re-measured is exempt too (2026-12-08: adam-agentskills PR 141
+            # merged Nov 10 and its first current-text run came Nov 24, the
+            # improve lane paused meanwhile); only until a with-arm run lands.
             continue
         if band in CHEAPER_FIRST_BANDS and id(cell) in held:
             continue  # its cheaper model's cell of the same fixture goes first
@@ -2541,6 +2579,18 @@ def retirement_owner(ctx: dict, name: str, skill: dict | None = None,
     return None
 
 
+def subject_verdict(ctx: dict, name: str, guidance: bool = False) -> str | None:
+    """The gate verdict of a skill, or with `guidance` of a guidance section:
+    the one every cell of the subject carries (`gather`). A skill's is read
+    from ctx["gate_verdicts"] when gather supplied it, as `retirement_owner`
+    reads it."""
+    if guidance:
+        return ((ctx.get("guidance") or {}).get(name) or {}).get("verdict")
+    verdicts = ctx.get("gate_verdicts")
+    return (verdicts.get(name) if verdicts is not None
+            else ((ctx.get("skills") or {}).get(name) or {}).get("verdict"))
+
+
 def improve_items(ctx: dict, now: datetime) -> tuple:
     """(improve fires, work items, per-skill status, per-section guidance
     status, improve ranking). Candidates, skills and guidance sections, are
@@ -2566,7 +2616,12 @@ def improve_items(ctx: dict, now: datetime) -> tuple:
             reasons.append("its fixtures do not all name adam-agentskills")
         if headroom is None or headroom < MIN_GAIN:
             reasons.append("no train headroom")
-            if headroom is not None and skill["registry_ok"] and owner is None:
+            # A kept subject gets no harder-fixture request (2026-12-08): no
+            # band fires a new fixture's cell once its subject is kept
+            # (`eval_items`: more runs cannot change a keep), so the fixture
+            # would never be scored and the request could never be met.
+            if headroom is not None and skill["registry_ok"] and owner is None \
+                    and subject_verdict(ctx, name) != "keep":
                 work.append({"kind": "needs-harder-fixtures", "change_type": "fixture",
                              "skill": name, "fixtures": skill["fixtures"],
                              "headroom": headroom, "route": "issue"})
@@ -2681,8 +2736,13 @@ def improve_items(ctx: dict, now: datetime) -> tuple:
             # sections, which reach no session, merged unrun; skills-evals#862).
             # A paused section still gets fixture work when it lacks fixtures
             # or headroom (as on the skill side): a pause ends, and a harder
-            # fixture is what ends a ceiling pause.
+            # fixture is what ends a ceiling pause. A kept section gets no
+            # harder-fixture request, as on the skill side: its new fixture
+            # would never be fired.
             kind = "needs-harder-fixtures" if headroom < MIN_GAIN else "needs-fixtures"
+            if kind == "needs-harder-fixtures" \
+                    and subject_verdict(ctx, section, guidance=True) == "keep":
+                continue
             guidance_work.append({
                 "kind": kind, "change_type": "fixture", "skill": "", "section": section,
                 "fixtures": info["fixtures"], "headroom": headroom, "value": v,
@@ -2739,7 +2799,15 @@ def throttle_fixture_work(ctx: dict, work: list) -> tuple:
     subjects that have no verdict yet (skills-evals#1046). A new fixture adds
     a cell per roster model, so one on an undecided subject makes its
     verdict later and dearer. Of `work`'s `needs-fixtures` and
-    `needs-harder-fixtures` items, for a subject whose verdict is not `keep`:
+    `needs-harder-fixtures` items:
+
+      0. a skill's request, `keep` verdict or not, is withheld while a
+         fixture built for an earlier request is not on the schedule yet
+         (`awaiting_schedule`, the skill's `awaiting_schedule`): the plan
+         does not count that fixture or see a cell for it, so it would list
+         the same need again and the worker would build a duplicate;
+
+    and for a subject whose verdict is not `keep`:
 
       1. `needs-fixtures` is withheld, unless the subject has no fixture at
          all (nothing yet can decide it);
@@ -2753,7 +2821,15 @@ def throttle_fixture_work(ctx: dict, work: list) -> tuple:
          not apply.
 
     The share behind the allowance is `undecided_fixture_share` in
-    evals/batch-policy.yml. A subject whose verdict is `keep` is untouched.
+    evals/batch-policy.yml. Rules 1 to 3 leave a subject whose verdict is
+    `keep` untouched: the one request it can get is `needs-fixtures`
+    (`improve_items` lists no `needs-harder-fixtures` for it), which the
+    count of scheduled fixtures alone meets. Together the rules keep a
+    request from outrunning the last fixture built for it, which matters
+    because work_item_issues.py puts `agent-ready` back on a listed need:
+    rule 0 covers that fixture until it is scheduled, and from then on its
+    cell is one that can still move an undecided subject's verdict, so
+    rules 1 and 2 withhold the request until the cell is measured.
     Withheld items are {kind, skill, section, reason}."""
     allowance, price = ctx.get("fixture_allowance"), fixture_request_price(ctx)
     cells: dict = {}
@@ -2767,13 +2843,12 @@ def throttle_fixture_work(ctx: dict, work: list) -> tuple:
             continue
         section = item.get("section") or ""
         name = section or item["skill"]
-        if section:
-            verdict = ((ctx.get("guidance") or {}).get(section) or {}).get("verdict")
-        else:
-            verdicts = ctx.get("gate_verdicts")
-            verdict = (verdicts.get(name) if verdicts is not None
-                       else (ctx["skills"].get(name) or {}).get("verdict"))
-        if verdict == "keep":
+        if not section and ((ctx.get("skills") or {}).get(name) or {}).get("awaiting_schedule"):
+            withheld.append({"kind": item["kind"], "skill": item["skill"], "section": section,
+                             "reason": "a fixture built for this skill is not on the "
+                                       "schedule yet: wait for it before asking for another"})
+            continue
+        if subject_verdict(ctx, name, guidance=bool(section)) == "keep":
             kept.append(item)
             continue
         reason = None
@@ -3399,9 +3474,13 @@ def model_weights(tree: Path, models: list) -> dict:
     return {model: count / total for model, count in counts.items()}
 
 
-def points_per_usd(tree: Path, gates_doc: dict, limits: dict) -> float | None:
+def points_per_usd(tree: Path, gates_doc: dict, limits: dict,
+                   table_id: str | None = None) -> float | None:
     """Measured allowance points per agent dollar over the ingested routine
-    runs that have both a measured delta and a known cost."""
+    runs that have both a measured delta and a known cost. It prices every
+    fire the plan weighs (`fire_cost`), so it looks forward: each run is priced
+    at `table_id`, the current table without it, not at the table in force
+    when it fired."""
     usd: dict = {}
     for verdict in gates_doc["skills"].values():
         for cell in verdict.get("cells", []):
@@ -3413,7 +3492,7 @@ def points_per_usd(tree: Path, gates_doc: dict, limits: dict) -> float | None:
                         usd[parts[1]] = usd.get(parts[1], 0.0) + run["cost_usd"]
     points = spent = 0.0
     for run_id, dollars in sorted(usd.items()):
-        cost = guard.measured_cost(tree / guard.DEST_ROOT / run_id, limits)
+        cost = guard.measured_cost(tree / guard.DEST_ROOT / run_id, limits, table_id)
         if cost is not None and dollars > 0:
             points += cost
             spent += dollars
@@ -3988,6 +4067,42 @@ def bare_cells(evals_dir: Path, gates_doc: dict, fire_runs: list) -> list:
     return out
 
 
+def awaiting_schedule(evals_dir: Path) -> dict:
+    """{skill directory: [fixture paths]} of the fixtures a request's pull
+    request added that are not on the schedule yet: listed in
+    evals/unscheduled.yml with `draft_new_skill.ISOLATION_REASON` (a skill
+    fixture arrives there, and routine-fixture-supply.yml gives it a context
+    and moves it to scheduled.yml), present on main, and carrying a valid
+    `origin:` (`fixture_pr_gate.origin_problem`). Until then it has no
+    planner cell and is not counted among its skill's fixtures, so the plan
+    still shows the need it was built for (`throttle_fixture_work`, rule 0).
+    Only a fixture with an origin is waited for: scripts/fixture_queue.py
+    reports that one when it stays off the schedule, so the wait cannot go
+    unseen. A missing file lists nothing; a malformed one raises ValueError
+    (`compute_gates.unscheduled_paths`)."""
+    import compute_gates  # noqa: PLC0415
+    import draft_new_skill  # noqa: PLC0415
+    import fixture_pr_gate  # noqa: PLC0415
+    import yaml  # noqa: PLC0415
+    if not compute_gates.unscheduled_paths(evals_dir):
+        return {}
+    rows = yaml.safe_load((evals_dir / "unscheduled.yml").read_text(encoding="utf-8"))["fixtures"]
+    out: dict = {}
+    for row in rows:
+        parts = row["path"].split("/")
+        if row.get("reason") != draft_new_skill.ISOLATION_REASON \
+                or len(parts) not in (2, 3) or parts[0] != "evals":
+            continue
+        try:
+            doc = yaml.safe_load((evals_dir.parent / row["path"] / "fixture.yaml")
+                                 .read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError, yaml.YAMLError):
+            continue
+        if isinstance(doc, dict) and fixture_pr_gate.origin_problem(doc.get("origin")) is None:
+            out.setdefault(parts[1], []).append(row["path"])
+    return out
+
+
 def skill_contexts(evals_dir: Path, tree: Path, as_of: str, registries: dict,
                    gates_doc: dict, records: list, prs: list, on_hold: list,
                    now: datetime) -> dict:
@@ -3996,6 +4111,10 @@ def skill_contexts(evals_dir: Path, tree: Path, as_of: str, registries: dict,
     import gates
     import yaml
     index = compute_gates.build_index(tree, evals_dir, as_of)
+    try:
+        waiting = awaiting_schedule(evals_dir)
+    except ValueError:
+        raise PlanError(SCHEDULE_FILES_MALFORMED) from None
     models = gates_doc["roster_models"]
     roster_changed = _git_time(evals_dir.parent, "evals/roster.yml")
     out = {}
@@ -4029,6 +4148,7 @@ def skill_contexts(evals_dir: Path, tree: Path, as_of: str, registries: dict,
                                _registry_time(registries, skill)) if t]
         out[skill] = {
             "fixtures": len(names), "holdout": holdout,
+            "awaiting_schedule": waiting.get(skill, []),
             "registry_ok": urls == {REGISTRY_URL},
             "verdict": gates_doc["skills"].get(skill, {}).get("verdict", "insufficient"),
             "evidence": train_evidence(cells, train),
@@ -4129,6 +4249,7 @@ def fetch_evidence(token: str, now: datetime) -> dict:
     get = outcomes_mod.github_get
     since = now - STOP_FOR - timedelta(days=30)
     fire_runs = outcomes_mod.fetch_fire_runs(SELF_REPO, token, since)
+    refused_runs = outcomes_mod.fetch_refused_runs(SELF_REPO, token, fire_runs)
     branches = outcomes_mod.fetch_improve_branches(SELF_REPO, token)
     guidance_branches = outcomes_mod.fetch_improve_branches(SELF_REPO, token,
                                                             mode="guidance-improve")
@@ -4151,7 +4272,8 @@ def fetch_evidence(token: str, now: datetime) -> dict:
             raise outcomes_mod.EvidenceError("the issues API answered without a list")
         return [r.get("title") for r in rows if isinstance(r, dict)]
     own = on_hold_of(SELF_REPO)
-    return {"fire_runs": fire_runs, "improve_branches": branches,
+    return {"fire_runs": fire_runs, "refused_runs": refused_runs,
+            "improve_branches": branches,
             "registry_prs": pulls_of(REGISTRY_REPO),
             "on_hold": own + on_hold_of(REGISTRY_REPO),
             "guidance_branches": guidance_branches,
@@ -4434,12 +4556,14 @@ def gather(args, now: datetime) -> dict:
         evidence = json.loads(args.evidence.read_text(encoding="utf-8"))
     else:
         evidence = fetch_evidence(os.environ.get("GH_TOKEN", ""), now)
+    refused = frozenset(evidence.get("refused_runs", []))
     records = outcomes_mod.outcomes(evidence["fire_runs"], evidence["improve_branches"], now,
+                                    refused_runs=refused,
                                     costs=evidence.get("improve_costs", []))
     prs, removal = registry_prs(evidence["registry_prs"])
     grecords = outcomes_mod.outcomes(evidence["fire_runs"],
                                      evidence.get("guidance_branches", []), now,
-                                     mode="guidance-improve",
+                                     mode="guidance-improve", refused_runs=refused,
                                      costs=evidence.get("guidance_costs", []))
     gprs, gremoval = guidance_prs(evidence.get("guidance_prs", []))
     since = guard.window_start(now)
@@ -4471,7 +4595,8 @@ def gather(args, now: datetime) -> dict:
                 "cap", "improve_charge", "improve_by_kind", "improve_in_flight")},
             # One eval fire may go only to bring a newer reading.
             "refresh": guard.fits(state) < 1 and guard.refresh(state),
-            "points_per_usd": points_per_usd(args.results_tree, gates_doc, limits),
+            "points_per_usd": points_per_usd(args.results_tree, gates_doc, limits,
+                                             guard.allowance_points.current_table(now)),
             "model_weights": model_weights(args.results_tree, gates_doc["roster_models"]),
             # PAIR FIRES: a pair's models, in this order.
             "roster_models": list(gates_doc["roster_models"]),

@@ -22,25 +22,11 @@
 # Rows below carry forward every DESIGN.md table row whose skill exists in a
 # registry today. `wj-next-break` and `sync-skills` are in that table but in no
 # registry now, so they have no row (a row would be a stale skip).
-# `test-canary`'s reason is corrected, not carried: no propagation arm
-# references it. Closed issue #17 built the propagation arms against
-# adam-agentskills' bundle only, so a cms-platform-bundle probe that asserts
-# test-canary is not built, and no open issue tracks it.
 # `add-from-address` and `add-received-from-addresses` are not in DESIGN.md's
 # table: the owner decided to skip them (relayed in the skills-evals#225 fix
 # round), and each SKILL.md says it only dispatches a fastmail-actions workflow
 # that acts on a real Fastmail account with a real API token.
 skips:
-  - registry: cms-platform
-    skill: test-canary
-    decision: no A/B
-    reason: >-
-      rechecked 2026-12-02, holds (SKILL.md unchanged since 2026-10-28;
-      proposed for removal in issue #1210): fails criterion 3 (the skill is a
-      no-op marker, so a with arm has nothing to score) and criterion 5 (a
-      verdict would change nothing); internal canary; carries no guidance; no
-      probe asserts its delivery (not built, untracked; closed issue #17
-      built other propagation arms)
   - registry: adam-agentskills
     skill: sync-cc-settings-between-wsl-and-windows
     decision: defer
@@ -49,6 +35,16 @@ skips:
       since 2026-09-14; the 2026-11-18 local census, from 2026-09-28, still
       counts none) and criterion 3 (needs Windows PowerShell 7 and the WSL
       UNC share, which a fixture cannot fake cheaply)
+  - registry: adam-agentskills
+    skill: budgeting-experiment-and-eval-runs
+    decision: defer
+    reason: >-
+      new on 2026-12-08, so no use is recorded yet, and it is in the
+      local-only adam-coding-local plugin, so no cloud session loads it. Its
+      surface is a folder holding usage.json and config.json plus a `claude`
+      binary on PATH, which a fixture can fake cheaply, so reopen it once the
+      census shows use; the tool's own unit tests cover its meter and
+      registration logic meanwhile
   - registry: adam-agentskills
     skill: migrate-claude-memory
     decision: defer
@@ -118,7 +114,12 @@ skips:
       and criterion 2 (its failure mode, staleness, is now checked by
       cms-platform's e2e/skill-references-fresh.test.js and adam-agentskills'
       scheduled scripts/check_skill_freshness.py); no recorded use, local
-      since 2026-09-14 or cloud since 2026-11-02
+      since 2026-09-14 or cloud since 2026-11-02. Rechecked 2026-12-09,
+      holds: SKILL.md still requires the AWS CLI with live credentials, both
+      freshness checks are still present (cms-platform 6bcb28c,
+      adam-agentskills 30bd7f5), and the 2026-12-09 local census (1530
+      sessions from 2026-10-19) tracks it by name and counts no use; it is in
+      usage-unknown.yml, so cloud use is not counted
   - registry: cms-platform
     skill: preview-environments
     decision: freshness lint
@@ -128,4 +129,9 @@ skips:
       and criterion 2 (its failure mode, staleness, is now checked by
       cms-platform's e2e/skill-references-fresh.test.js and adam-agentskills'
       scheduled scripts/check_skill_freshness.py); no recorded use, local
-      since 2026-09-14 or cloud since 2026-11-02
+      since 2026-09-14 or cloud since 2026-11-02. Rechecked 2026-12-09,
+      holds: SKILL.md still requires the AWS CLI with live credentials, both
+      freshness checks are still present (cms-platform 6bcb28c,
+      adam-agentskills 30bd7f5), and the 2026-12-09 local census (1530
+      sessions from 2026-10-19) tracks it by name and counts no use; it is in
+      usage-unknown.yml, so cloud use is not counted

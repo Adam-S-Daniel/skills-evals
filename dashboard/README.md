@@ -164,6 +164,12 @@ Steps 0, 4 and 6 to 12 run after them in one Sonnet subagent, which reads those 
    - A line starting `MISSED:` means an earlier scheduled run never happened. Put that in this
      run's log line.
 
+   `refresh.sh` also runs `refresh/copy_standing_yes.py`, which copies the standing-yes log
+   (the file at `site.json` `standing_yes_log`, read only) to `inputs/standing_yes.md`. A missing
+   key or an unreadable log prints a `SKIP:` line, removes the old copy and does not stop the run;
+   the page's "Steps Claude took on its own judgment (last 7 days)" panel (Changes tab) then reads "Log not found". Put that line in the
+   run's log when it prints.
+
    Build details: `build.py` needs PyYAML and imports `scripts/allowance_guard.py` and
    `scripts/eval_facts.py`. When `page/datasets.json` defines `explorer_private`, `refresh.sh`
    copies `explorer/private.json` from adam-agentskills-private's `persistent/eval-results`
@@ -237,6 +243,7 @@ Each dump lives in `$DASHBOARD_HOME/inputs/` (shapes in `inputs.example/`):
 | `session_costs.jsonl` | One line appended per thread session on every refresh, from `get_session` on every thread session active since the last refresh: `v`, `at` (when sampled), `source` (`backfill` or `refresh`), `thread_id`, `session_id`, `created_at`, `updated_at`, `cost_usd` (the session's cumulative API-equivalent dollars, `ccr.external_metadata.usage.cost_usd`), `output_tokens`, `error` (`null` or `not_found`) |
 | `owner_messages.jsonl` | One line per message the owner wrote in the project, from `read_project_chat` and `read_thread` on threads active since the last refresh: `v`, `message_id`, `sent_at`, `thread_id`. The owner's own messages only, ids and times only, never text |
 | `loop_prs.json` | Written by `refresh/loop_prs.sh`: pull requests in `site.json` `loop_pr_repos` whose head branch starts with a loop prefix (`eval-improve/`, `draft-skill/`, `retire-skill/`, `eval-guidance-improve/`, `retire-guidance/`) |
+| `standing_yes.md` | Written by `refresh/copy_standing_yes.py`: a copy of the standing-yes log, the file `site.json` `standing_yes_log` names (a markdown table of `date \| thread \| what was done \| link` rows, the outer pipes optional, dates in US Eastern). The build keeps the last 7 days, newest first. Missing reads as "Log not found" |
 
 `session_costs.jsonl`, `owner_messages.jsonl` and the routine fire ledger are ledgers,
 not dumps: append, never rewrite. A missing optional dump builds as empty. Never paste a
@@ -245,8 +252,8 @@ credential into a dump.
 ## Cost and benefit
 
 `build.py` writes two datasets for the Spend and use group's cost panel. A week runs Monday
-17:00 UTC to the next Monday and is labeled by its start date; the first is set by
-`COST_START`.
+17:00 UTC to the next Monday and is labeled by its start date; the first is
+`cost_start` in `evals/account-week.yml` (read through `harness/account_week.py`).
 
 - `cost_benefit_weeks`: per week, plan eval runs (`run_count`, `run_points_est` from their
   dollars at the eval rate, and `run_meter_points`, the meter's own movement during skill eval
@@ -291,7 +298,12 @@ say so. `scripts/explorer_public.py` never copies it either. No
 session or thread row goes in. At `spend/weekly.json` on the results branch,
 `scripts/explorer_public.py` copies it into the public document's `spend` (when
 `evals/public-export.yml` sets `include_spend`), and the public Spend and use group
-shows it. A document without `spend` hides that panel.
+shows it. A document without `spend` hides that panel. The eval columns of each week
+(`eval_runs`, `run_points`, `run_usd`, `api_usd`) come from `scripts/spend_weeks.py`, which this
+build and the explorer data build both run: the file is the daily snapshot, and the explorer
+recomputes those four columns (and `total` and `rates.eval_usd_per_point` with them) from the
+results tree at each ingest, adding the current week with its scheduled and development columns
+null until the next refresh.
 
 The Changes group's fixture requests come from `fixture_queue` in the `explorer`
 dataset (all issue and PR numbers are in skills-evals); no separate dataset
@@ -343,6 +355,42 @@ points (measured, for reference) and the development rate. `explorer/src/core/po
 shows a week or total's own points and converts a single run's dollars with the measured
 rate, the only figure the explorer document holds in dollars.
 
+Each week row also carries `table`, the id of the weight table its points are priced with
+(`evals/usage-weights.lock`; [ADR 0019](../docs/decisions/0019-allowance-weights-are-dated-data-and-every-stored-figure-names-its-table.md)).
+
+### Locked weeks
+
+A past week is locked once (skills-evals#1274, W4): its row in `spend/weekly.json` gets a
+`locked_at` stamp, and from then on nothing moves it, whether a later table, a pooled rate, a code
+change or a late result. `scripts/spend_weeks.py` holds the rule. A week is locked at the first
+refresh after it ended 7 days ago, when no eval fire of it still waits for ingest, and after 14 days
+regardless. The refresh learns what waits from the `explorer` document's `fires_without_results`
+(the successful eval fires of its last 14 days that no results came back for, as sweeps): a week
+with no sweep in it, in a window that reaches the week's first day, has nothing waiting; a missing
+block, a window that misses the week or a sweep in the week means a fire may wait, so the week
+locks at 14 days. No older record of fires exists.
+
+`build.py` reads the locked rows of `--results`' `spend/weekly.json` (the results branch's file),
+writes each back unchanged (its own `table` and stamp included), and takes the week's columns for
+the dashboard's week rows, the totals and the thread rate from the row, so a refresh recomputes none of them for a
+locked week. Only the display rates (`rates`) still pool every run, and the development points of a
+locked week follow the current thread rate, since no column of the row holds them. The explorer data
+build (`spend_weeks.eval_weeks`) takes a locked week's four eval columns from its row too. The ingest
+rejects a spend file that changes or drops a locked row of the file on the results branch
+(`validate --results-ref`, and again in `place`); `locked_at` is not published in the explorer
+document.
+
+A degraded refresh locks nothing: with no session cost samples, no fire ledger or no
+`routine-results/` in `--results`, no new week is stamped, and it locks at the next healthy refresh
+(a week already locked stays so). The gate and the refresh share one test of a locked row
+(`ingest_routine_results.is_locked_row`: a UTC stamp and a number in each figure column), and the
+gate refuses a row that has a stamp without them.
+
+**Recovery.** If a wrong figure was ever locked, the gate will not let a refresh correct it. Edit
+that week's row in `spend/weekly.json` directly on `persistent/eval-results` (the owner's own commit
+to that branch, which the spend gate does not judge; keep `locked_at`), and the next refresh copies
+the corrected row. To unlock a week, delete its `locked_at` the same way.
+
 ## What stays hand-maintained, and why
 
 Everything else comes from a read. These lists are in `config/` because no
@@ -354,7 +402,7 @@ source holds them:
 | `snapshots.json` `waiting_manual` | Asks that exist only in a conversation. Each drops automatically once its link reads closed or merged in `link_states.json` |
 | `routines.json` | Each routine's plain-English `what`, `schedule` and `note`, and its `added` date (`YYYY-MM-DD`): a routine with `expect_every_hours` that has never run reads Late once twice that interval has passed since it. Last run, next run, result and health are read |
 | `roster.json` | Plain-English `why` per model and the models just dropped. The list itself is read from `evals/roster.yml` |
-| `site.json` | Owner names, the project's thread link prefix, its channel id, title overrides, and the repos the refresh reads: `run_console_repos`, `loop_pr_repos`, `environment_review_repos`, `extra_workflows` |
+| `site.json` | Owner names, the project's thread link prefix, its channel id, title overrides, and the repos the refresh reads: `run_console_repos`, `loop_pr_repos`, `environment_review_repos`, `extra_workflows`, and `standing_yes_log` (the path of the standing-yes log, read by `refresh/copy_standing_yes.py`) |
 
 ## What waits on you
 

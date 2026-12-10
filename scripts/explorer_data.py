@@ -216,8 +216,10 @@ check catalog, its weekly use with non-public repositories folded into one
 bucket, and a verdict from evals/hook-policy.yml), `lesson_funnel` (lessons
 by outcome), `activity` (pull requests, open issues and workflow runs in the
 fleet owners' public repositories, `--activity`, named only when
-`--public-repos` reads them `private: false`) and `spend` (weekly totals,
-only with evals/public-export.yml `include_spend: true`). `finish` also
+`--public-repos` reads them `private: false`), `spend` (weekly totals,
+only with evals/public-export.yml `include_spend: true`) and `account` (the
+two ratios of meter rise to logged points and the unlisted pressed reset
+count of `checks/account.json`, under the same flag). `finish` also
 refuses any session, thread, message or trigger id anywhere, a repository in
 `activity` or `hooks` that is not on the visibility list, and any row of a
 new section with a field outside its key set.
@@ -279,6 +281,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import agent_made  # noqa: E402
 import compute_gates  # noqa: E402
+import account_week  # noqa: E402  (harness/, via compute_gates)
 import copy_alert_issues  # noqa: E402
 import draft_new_skill  # noqa: E402
 import eval_scope  # noqa: E402
@@ -316,6 +319,8 @@ MODE_NAMES = {("in_situ", "with"): "full", ("in_situ", "without"): "full_minus_s
 #: The section-alone pair's own arm, published only when `alone_decides`. Its
 #: control, `none`, is kept for the whole-guidance headline (full vs none).
 ALONE_MODES = frozenset({MODE_NAMES[("alone", "with")]})
+#: A guidance regression alert's pair, as its text words it.
+PAIR_WORDS = {"in_situ": "with the rest of the guidance", "alone": "section alone"}
 REGRESSION_MARKER = "skills-evals:regression:"
 _URL_RE = re.compile(r"https?://\S+")
 _DIGEST_RE = re.compile(r"(?<![0-9a-fA-F])[0-9a-fA-F]{64}(?![0-9a-fA-F])")
@@ -323,6 +328,8 @@ _DIGEST_RE = re.compile(r"(?<![0-9a-fA-F])[0-9a-fA-F]{64}(?![0-9a-fA-F])")
 COPY_WEEKS = 2
 #: A `skill-records` source read longer ago than this decides no alert.
 COPY_SOURCE_DAYS = 14
+#: Days a surface may keep loading an older base.md before it alerts (#1223).
+GUIDANCE_VERSION_ALERT_DAYS = 2
 #: Auto-heal (Adam, 2026-11-29: show the alert only when healing fails):
 #: the newest completed _agent-guidance skills-lock-bump run must have
 #: succeeded and started this recently for cloud delivery to count as
@@ -409,14 +416,22 @@ def _removal_pr_url(text: str, heading_end: int, repo: str) -> str | None:
     """The first pull request of `repo` that the entry body (the text after
     its heading up to the next `## ` line) names, as a full URL, or None: a
     pull request URL (so also a `[#N](URL)` link) or a bare `PR #N`; issue
-    links never count."""
+    links never count. A bare `PR #N` right after another repository's name
+    (`old-registry PR #172`, `cms-platform PR #9`: a word with a hyphen, a
+    dot, a slash or an underscore) is that repository's, not `repo`'s
+    (2026-12-08: bell-schedule's undo link opened an unrelated PR #172)."""
     nxt = _NEXT_ENTRY_RE.search(text, heading_end)
     body = text[heading_end:nxt.start() if nxt else len(text)]
     base = f"https://github.com/Adam-S-Daniel/{repo}"
-    found = re.search(rf"{re.escape(base)}/pull/(\d+)(?!\d)|\bPR #(\d+)(?!\d)(?!\]\()", body)
-    if found is None:
-        return None
-    return f"{base}/pull/{found.group(1) or found.group(2)}"
+    pattern = rf"{re.escape(base)}/pull/(\d+)(?!\d)|(?:\b([A-Za-z0-9][\w./-]*) )?\bPR #(\d+)(?!\d)(?!\]\()"
+    for found in re.finditer(pattern, body):
+        if found.group(1):
+            return f"{base}/pull/{found.group(1)}"
+        owner = found.group(2)
+        if owner and owner != repo and re.search(r"[-./_]", owner):
+            continue  # another repository's pull request
+        return f"{base}/pull/{found.group(3)}"
+    return None
 
 
 def removed_sections(guidance_dir: Path | None) -> list:
@@ -592,13 +607,37 @@ def private_census(registry_flags: list[str], evals_dir: Path) -> tuple[dict, di
     return rows, {"as_of": None, **totals}
 
 
+#: _agent-guidance's plain sentence per section, beside the manifest
+#: (agents-md/descriptions.yml, `sections:` id -> text).
+SECTION_DESCRIPTIONS = "descriptions.yml"
+
+
+def section_descriptions(manifest: Path) -> dict:
+    """`sections:` of descriptions.yml beside the manifest, non-empty strings
+    under string ids only; {} when the file is missing or malformed, so an
+    _agent-guidance checkout from before the file existed still builds."""
+    try:
+        doc = yaml.safe_load((manifest.parent / SECTION_DESCRIPTIONS).read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, yaml.YAMLError):
+        return {}
+    sections = doc.get("sections") if isinstance(doc, dict) else None
+    if not isinstance(sections, dict):
+        return {}
+    return {k: v.strip() for k, v in sections.items()
+            if isinstance(k, str) and isinstance(v, str) and v.strip()}
+
+
 def load_manifest(path: Path | None) -> list:
+    """The manifest's rows with an id, each given `description` from
+    descriptions.yml beside it (None without an entry)."""
     if path is None:
         return []
     rows = yaml.safe_load(path.read_text(encoding="utf-8"))
     if not isinstance(rows, list):
         raise ValueError("the guidance manifest is not a list")
-    return [r for r in rows if isinstance(r, dict) and isinstance(r.get("id"), str)]
+    described = section_descriptions(path)
+    return [{**r, "description": described.get(r["id"])}
+            for r in rows if isinstance(r, dict) and isinstance(r.get("id"), str)]
 
 
 def load_causes(path: Path) -> list | None:
@@ -633,6 +672,30 @@ def regression_url(issues: dict, subject: str, name: str):
     return url if isinstance(url, str) and url.startswith("https://github.com/") else None
 
 
+RULES_LINK = "Classes: https://github.com/Adam-S-Daniel/skills-evals/blob/main/docs/rules.md"
+
+
+def _cell_classes(verdict: dict) -> str:
+    """`2 no-benefit, 1 no-clear-effect`: each cell class of a verdict, so an
+    alert never claims a zero effect a no-clear-effect cell did not show."""
+    counts: dict = {}
+    for c in verdict.get("cells") or []:
+        if isinstance(c, dict) and isinstance(c.get("class"), str):
+            counts[c["class"]] = counts.get(c["class"], 0) + 1
+    return ", ".join(f"{n} {k}" for k, n in sorted(counts.items())) or "cell classes not listed"
+
+
+def _dead_check_alerts(kind_subject: str, name: str, verdict: dict) -> list:
+    dead = sorted({k for c in verdict.get("cells") or [] if isinstance(c, dict)
+                   for k in c.get("dead_checks") or [] if isinstance(k, str)})
+    if not dead:
+        return []
+    return [{"kind": "dead-check", "subject": kind_subject, "name": name,
+             "text": f"{name}'s fixture has check(s) that passed 0% in both arms: "
+                     f"{', '.join(dead)}. No verdict should rest on them (skills-evals#1305).",
+             "url": None}]
+
+
 def build_alerts(gates_doc: dict, regressions: dict | None, issues: dict,
                  skill_names: set, section_ids: set, cells: list = ()) -> list:
     """Retire verdicts, regression rows and held scheduled cells, about listed
@@ -642,13 +705,16 @@ def build_alerts(gates_doc: dict, regressions: dict | None, issues: dict,
     for name, verdict in sorted(gates_doc["skills"].items()):
         if verdict["verdict"] == "retire" and name in skill_names:
             alerts.append({"kind": "retire", "subject": "skill", "name": name,
-                           "text": f"{name} shows no measurable benefit and is due for "
-                                   f"retirement: {verdict['reason']}.", "url": None})
+                           "text": f"{name} has a retire verdict ({_cell_classes(verdict)}) "
+                                   f"and is due for retirement: {verdict['reason']}. "
+                                   f"{RULES_LINK}", "url": None})
+            alerts.extend(_dead_check_alerts("skill", name, verdict))
     for name, verdict in sorted((gates_doc.get("guidance") or {}).items()):
         if verdict["verdict"] == "retire" and name in section_ids:
             alerts.append({"kind": "retire", "subject": "guidance", "name": name,
-                           "text": f"The guidance section {name} shows no measurable benefit and "
-                                   f"is due for retirement: {verdict['reason']}.", "url": None})
+                           "text": f"The guidance section {name} has a retire verdict "
+                                   f"({_cell_classes(verdict)}) and is due for "
+                                   f"retirement: {verdict['reason']}. {RULES_LINK}", "url": None})
     for row in (regressions or {}).get("rows") or []:
         if not isinstance(row, dict) or row.get("verdict") not in ("regressed", "lost-delta"):
             continue
@@ -658,11 +724,16 @@ def build_alerts(gates_doc: dict, regressions: dict | None, issues: dict,
             continue
         policy = ((regressions or {}).get("policy") or {}).get("skills" if subject == "skill" else "guidance")
         detail = regression.bad_detail(row, policy) if isinstance(policy, dict) else None
+        # A guidance section has two pairs per cell (harness/gates.py
+        # GUIDANCE_PAIRS): without `pair` its alone and in-situ alerts read alike.
+        pair = row.get("pair") if subject == "guidance" and row.get("pair") in PAIR_WORDS else None
         alert = {"kind": "regression", "subject": subject, "name": name,
                  "model": row.get("model"), "fixture": row.get("fixture"),
                  "verdict": row["verdict"], **(detail or {}),
+                 **({"pair": pair} if pair else {}),
                  "text": f"{name} {row['verdict']}"
                          + (f" on {row['fixture']}" if row.get("fixture") else "")
+                         + (f" ({PAIR_WORDS[pair]})" if pair else "")
                          + (f": {row['reason']}" if row.get("reason") else "") + ".",
                  "url": regression_url(issues, subject, name)}
         alerts.append(alert)
@@ -898,8 +969,36 @@ def _drift_since(git, pin: str, in_scope, base: dict, path: Path, cache: dict) -
     return {"at": plan_week._iso(moment), "head": head_scope}
 
 
+def kept_fixtures(gates_doc: dict | None) -> frozenset:
+    """{(skill, fixture name, fixture digest)} of every skill cell in a
+    gates document that holds a keep (`benefit`, or a `benefit` the scope
+    pass paused, whose decided class still counts): the fixtures a current
+    keep rests on, which `drift_evidence` holds (#1249)."""
+    out = set()
+    for skill, verdict in ((gates_doc or {}).get("skills") or {}).items():
+        for cell in (verdict or {}).get("cells") or []:
+            if not isinstance(cell, dict):
+                continue
+            cls = cell.get("class_before_pause") if cell.get("class") == "paused" \
+                else cell.get("class")
+            digest = (cell.get("key") or {}).get("fixture_digest")
+            if cls == "benefit" and isinstance(digest, str):
+                out.add((skill, cell.get("fixture") or "", digest))
+    return frozenset(out)
+
+
+def kept_fixtures_from_tree(tree: Path, evals_dir: Path, as_of: str,
+                            registries: dict | None) -> frozenset:
+    """`kept_fixtures` of the gates computed as the explorer computes them,
+    under this checkout's committed roster and gate policy (`evals/`).
+    ValueError (as `compute_gates.compute`) for a malformed roster."""
+    return kept_fixtures(compute_gates.compute(
+        tree, REPO_ROOT / "evals" / "roster.yml", REPO_ROOT / "evals" / "gate-policy.yml",
+        evals_dir, as_of, registries))
+
+
 def drift_evidence(entry: dict, runs: list, batch_skills, stakes_level: str,
-                   now: datetime, digest: str | None) -> str:
+                   now: datetime, digest: str | None, kept=frozenset()) -> str:
     """"held" or "free": whether a drifted fixture's pin still has evidence in
     use. Owner policy (2026-11-13): a pin holds while its evidence is in use,
     and is re-pinned automatically only when the evidence would restart
@@ -910,9 +1009,18 @@ def drift_evidence(entry: dict, runs: list, batch_skills, stakes_level: str,
     held   the digest is None (dirty or not in Git: never re-pin what cannot
            be measured), or the skill is a `kind: skill` member of the open
            batch (`batch_skills`), or the newest run at the current pin is
-           younger than the re-check age (`plan_week.recheck_age`).
+           younger than the re-check age (`plan_week.recheck_age`), or a
+           current keep rests on the fixture at this pin (`kept`, from
+           `kept_fixtures`), whatever its age.
     free   no run at the current pin, or the newest is older than that age
-           (its evidence is due a re-check anyway)."""
+           (its evidence is due a re-check anyway) and no keep rests on it.
+
+    The re-check rule beats the re-pin rule (Adam, 2026-12-09, #1249): a
+    keep due a re-check is re-tested on pairs made at its own pin and stands
+    until they decide (docs/rules.md, "The re-check window"), so a re-pin
+    would withdraw it before any re-check pair exists. A kept fixture's pin
+    therefore holds until the keep is withdrawn (ADR 0014's 2026-12-09
+    addendum)."""
     if digest is None or entry["skill"] in batch_skills:
         return "held"
     # The pooling's own naming: run_eval's positional rule, plus each old
@@ -921,6 +1029,8 @@ def drift_evidence(entry: dict, runs: list, batch_skills, stakes_level: str,
     name = run_eval.nested_fixture_name(Path(entry["fixture"]), entry["skill"]) or ""
     names = {name} | {old for (skill, old), target in gates.FIXTURE_ALIASES.items()
                       if skill == entry["skill"] and target == name}
+    if any((entry["skill"], n, digest) in kept for n in names):
+        return "held"
     stamps = [plan_week._stamp_time(r["timestamp"]) for r in runs
               if r["skill"] == entry["skill"] and (r["fixture"] or "") in names
               and r["fixture_digest"] == digest]
@@ -942,12 +1052,13 @@ def open_batch_skills(tree: Path) -> frozenset:
 
 def health_alerts(evals_dir: Path, skill_names: set, repositories: dict | None,
                   now: datetime, runs: list | None = None, batch_skills=frozenset(),
-                  stakes_level=lambda skill: "normal") -> tuple:
+                  stakes_level=lambda skill: "normal", kept=frozenset()) -> tuple:
     """(alerts, context_drift_unknown, report rows, context_drift_held) over
     the HEALTH FILTER's fixtures only, so a private fixture moves no count.
     A fixture in `alert` state whose evidence is held (`drift_evidence`)
     emits no alert and is counted in the last element; `runs` None means no
-    run is known, so every alerting fixture is free. Each row's `evidence` is
+    run is known, so every alerting fixture is free. `kept` is
+    `kept_fixtures`' set (`drift_evidence`). Each row's `evidence` is
     held or free for an alerting fixture, else None."""
     alerts, rows, cache = [], [], {}
     drift_unknown = held_count = 0
@@ -958,7 +1069,7 @@ def health_alerts(evals_dir: Path, skill_names: set, repositories: dict | None,
         if state["drift"] == "alert":
             evidence = "free" if runs is None else drift_evidence(
                 entry, runs, batch_skills, stakes_level(entry["skill"]), now,
-                run_eval.fixture_digest(evals_dir.parent / entry["fixture"]))
+                run_eval.fixture_digest(evals_dir.parent / entry["fixture"]), kept)
         rows.append({"fixture": entry["fixture"], "drift": state["drift"],
                      "evidence": evidence, **state["detail"]})
         if evidence == "held":
@@ -1576,9 +1687,10 @@ def current_text_runs(verdict: dict, alone: bool = True) -> int:
 
 #: The objective keep routes `subject_confidence` reads: the cell's keep
 #: test, and a pooled in-situ cell's keep test over the current rest alone
-#: (harness/gates.py, THE POOLED KEEP; each pooled route's p is already
-#: doubled, so `1 - m x min p` reads the cell's level either way).
-KEEP_ROUTES = ("objective", "objective-current-rest")
+#: (harness/gates.py, THE POOLED KEEP), and a standing keep made beside a
+#: single rest (THE SINGLE-REST KEEP); each half-alpha route's p is already
+#: doubled, so `1 - m x min p` reads the cell's level either way.
+KEEP_ROUTES = ("objective", "objective-current-rest", "objective-single-rest")
 
 
 def no_help_level(cell: dict) -> float:
@@ -1994,6 +2106,47 @@ def usage_counts(tree: Path) -> tuple:
     return counts, window
 
 
+def guidance_versions(tree: Path, now: datetime) -> tuple:
+    """(`guidance_versions` for the document, its alerts) from the
+    `guidance-versions` source of `usage/weekly-local.json` (skills-evals#1223).
+
+    One `guidance-version` alert per surface and entrypoint whose newest full
+    session of the last week loaded an older base.md than the current one, once
+    base.md has been current for `GUIDANCE_VERSION_ALERT_DAYS` days. The
+    summary is {"changed_at", "alert_after_days", "surfaces": [{surface, name,
+    newest}]}, or None when the source is missing, stale, or could not tell the
+    current version: unknown, never clean."""
+    doc = skill_usage.load(tree / "usage" / "weekly-local.json")
+    source = None if doc is None else next(
+        (s for s in doc["sources"] if s.get("scope") == skill_usage.VERSION_SCOPE), None)
+    read = skill_usage.parse_ts(source.get("to")) if source else None
+    changed = skill_usage.parse_ts(source.get("changed_at")) if source else None
+    surfaces = source.get("surfaces") if source else None
+    if (read is None or changed is None or read > now or not isinstance(surfaces, list)
+            or now - read > timedelta(days=COPY_SOURCE_DAYS)):
+        return None, []
+    kept = [{"surface": e["surface"], "name": e["name"], "newest": e["newest"]}
+            for e in surfaces if isinstance(e, dict)
+            and e.get("surface") in (skill_usage.SURFACE_LOCAL, skill_usage.SURFACE_CLOUD)
+            and e.get("name") in (*model_usage_census.ENTRYPOINTS, model_usage_census.ENTRYPOINT_OTHER,
+                                model_usage_census.ENTRYPOINT_UNKNOWN)
+            and e.get("newest") in skill_usage.VERSION_OUTCOMES]
+    alerts = []
+    if now - changed >= timedelta(days=GUIDANCE_VERSION_ALERT_DAYS):
+        for entry in kept:
+            if entry["newest"] == "older":
+                found = {"kind": "guidance-version", "subject": "guidance",
+                         "surface": entry["surface"], "entrypoint": entry["name"],
+                         "changed_at": changed.strftime(skill_usage.STAMP),
+                         "text": (f"The newest {entry['surface']} session started from "
+                                  f"{entry['name']} still loaded an older version of the fleet "
+                                  f"guidance, although the current one has stood since "
+                                  f"{changed.date().isoformat()}.")}
+                alerts.append({**found, "finding_id": copy_alert_issues.finding_id(found)})
+    return {"changed_at": changed.strftime(skill_usage.STAMP),
+            "alert_after_days": GUIDANCE_VERSION_ALERT_DAYS, "surfaces": kept}, alerts
+
+
 def usage_digests(tree: Path) -> dict | None:
     """{"rows": skill-digest rows, "sources": {surface: skill-records source}}
     from `usage/weekly-local.json`; None without a readable file or without
@@ -2181,16 +2334,33 @@ def _model(value):
     return value if isinstance(value, str) and _MODEL.fullmatch(value) else None
 
 
+#: A context or fixture digest as the ledger records it: lowercase words joined
+#: by colons (hex digests, a hook set's digest, `none`, `alone`).
+_DIGEST_KEY = re.compile(r"[0-9a-z]+(?::[0-9a-z]+){0,3}")
+
+
+def _digest_key(value):
+    """`value`, a ledger digest key, with each part cut to 12 characters (the
+    document never carries a longer hex run: `finish`); still enough to tell
+    two contexts apart. None when it is not a digest key."""
+    if not (isinstance(value, str) and len(value) <= 400 and _DIGEST_KEY.fullmatch(value)):
+        return None
+    return ":".join(part[:12] for part in value.split(":"))
+
+
 def run_utility(verdict: dict) -> list | None:
     """A subject's `run_utility` (harness/gates.py, RUN UTILITY): its arm
-    runs per (UTC day, arm model, class, reason) with their agent cost. Only
-    days, model ids, the fixed classes and reason slugs, counts and dollars;
+    runs per (UTC day, arm model, class, reason, context digest, fixture
+    digest) with their agent cost. Only days, model ids, the fixed classes
+    and reason slugs, digests, counts and dollars;
     None without a verdict (unknown, not zero)."""
     found = verdict.get("run_utility") if isinstance(verdict, dict) else None
     if not isinstance(found, list):
         return None
     rows = [{"date": _day(r.get("date")), "model": _model(r.get("model")),
              "class": r["class"], "reason": r.get("reason"),
+             "context": _digest_key(r.get("context")),
+             "fixture_digest": _digest_key(r.get("fixture_digest")),
              "runs": r["runs"], "cost_usd": r["cost_usd"], "cost_unknown": r["cost_unknown"]}
             for r in found
             if isinstance(r, dict) and r.get("class") in gates.UTILITY_CLASSES
@@ -2220,14 +2390,32 @@ def decisions(verdict: dict) -> list | None:
     return out
 
 
-def fleet_discards(skills: list, sections: list) -> dict:
+def removed_discards(removed: list, listed: set, gates_skills: dict) -> None:
+    """Attach, in place, to each `removed_skills` entry the skill's recorded
+    runs and its final verdict (#1306): `discarded_runs` counts every arm run
+    of the skill as `subject_removed` (it has no verdict to count one, though
+    the runs were paid for), summed from its gates `run_utility`; `verdict` is
+    its gates verdict. Both are null for a skill the gates document does not
+    know, and for one still listed (its own runs are already counted there)."""
+    for entry in removed:
+        found = None if entry["name"] in listed else (gates_skills or {}).get(entry["name"])
+        rows = run_utility(found) if isinstance(found, dict) else None
+        entry["verdict"] = found.get("verdict") if rows is not None else None
+        entry["discarded_runs"] = None if not rows else gates.merge_discards({"by_reason": {
+            "subject_removed": {"runs": sum(r["runs"] for r in rows),
+                                "cost_usd": gates._finite_sum([r["cost_usd"] for r in rows]),
+                                "cost_unknown": sum(r["cost_unknown"] for r in rows)}}})
+
+
+def fleet_discards(skills: list, sections: list, removed: list = ()) -> dict:
     """The document's `discarded_runs`: `discarded_runs` summed over the
-    listed skills, the listed sections, and both (`all`). A subject with
-    none (null) adds nothing."""
+    listed skills, the listed sections, the removed skills (#1306) and all
+    (`all`). A subject with none (null) adds nothing."""
     of_skills = gates.merge_discards(*(s["discarded_runs"] for s in skills))
     of_sections = gates.merge_discards(*(s["discarded_runs"] for s in sections))
-    return {"all": gates.merge_discards(of_skills, of_sections),
-            "skills": of_skills, "guidance": of_sections}
+    of_removed = gates.merge_discards(*(r.get("discarded_runs") for r in removed))
+    return {"all": gates.merge_discards(of_skills, of_sections, of_removed),
+            "skills": of_skills, "guidance": of_sections, "removed": of_removed}
 
 
 def use_by_inputs(registries: dict | None, tree: Path) -> dict | None:
@@ -2393,6 +2581,7 @@ def build(tree: Path, roster_path: Path, policy_path: Path, evals_dir: Path, as_
             subject["removal"] = removal
     removed_list = removed_skills(registries)
     mark_removed(skills, removed_list, registries)
+    removed_discards(removed_list, {s["name"] for s in skills}, gates_doc.get("skills"))
     without_test(skills)
     renumber(skills)
 
@@ -2406,6 +2595,7 @@ def build(tree: Path, roster_path: Path, policy_path: Path, evals_dir: Path, as_
         runs = by_section.get(row["id"], [])
         sections.append({
             "id": row["id"], "heading": row.get("heading", row["id"]),
+            "description": row.get("description"),
             "bytes": row.get("bytes"), "status": row.get("status"),
             "skip_reason": row.get("reason"), "verdict": verdict.get("verdict"),
             "verdict_reason": verdict.get("reason"),
@@ -2433,6 +2623,8 @@ def build(tree: Path, roster_path: Path, policy_path: Path, evals_dir: Path, as_
     alerts = build_alerts(gates_doc, regressions if isinstance(regressions, dict) else None,
                           issues or {}, {s["name"] for s in skills}, {s["id"] for s in sections}, cells)
     alerts += copy_alerts
+    version_summary, version_alerts = guidance_versions(tree, now)
+    alerts += version_alerts
     drift_unknown = drift_held = 0
     if (evals_dir / "scheduled.yml").is_file():
         try:
@@ -2441,7 +2633,8 @@ def build(tree: Path, roster_path: Path, policy_path: Path, evals_dir: Path, as_
             batch_skills = frozenset()  # as the queue above: the unbatched view
         health, drift_unknown, _rows, drift_held = health_alerts(
             evals_dir, {s["name"] for s in skills}, context_repos, now, index["runs"],
-            batch_skills, lambda skill: stakes_mod.level_of(table, "skill", skill))
+            batch_skills, lambda skill: stakes_mod.level_of(table, "skill", skill),
+            kept_fixtures(gates_doc))
         alerts += health
     fires = None
     if (evals_dir / "scheduled.yml").is_file():
@@ -2496,13 +2689,16 @@ def build(tree: Path, roster_path: Path, policy_path: Path, evals_dir: Path, as_
         "removal_policy": removal_policy_figures(use_by),
         "skills": skills, "removed_skills": removed_list,
         "guidance": {"sections": sections, "removed": removed_sections(guidance_dir)},
-        "discarded_runs": fleet_discards(skills, sections),
-        "coverage": coverage, "alerts": alerts,
+        "discarded_runs": fleet_discards(skills, sections, removed_list),
+        "coverage": coverage, "alerts": alerts, "guidance_versions": version_summary,
         "context_drift_unknown": drift_unknown,
         "context_drift_held": drift_held, "fires_without_results": fires,
         "fixture_queue": fixture_queue, "lessons": lesson_doc, "usage": usage_window,
         "evals": evals_doc, "hooks": hooks, "lesson_funnel": funnel, "activity": activity_doc,
-        "spend": explorer_public.build_spend(tree, spend)}
+        "spend": explorer_public.build_spend(tree, spend, now),
+        "account": explorer_public.build_account(tree, spend),
+        # The account week (evals/account-week.yml): the page labels spend weeks from it.
+        "calendar": account_week.document()}
 
 
 def finish(doc: dict, public_repos: frozenset | None = None) -> str:
@@ -2611,7 +2807,7 @@ def _finish_contract(doc: dict, public: frozenset) -> None:
     hooks = doc.get("hooks")
     if hooks is not None:
         rows = [c for c in hooks.get("checks") or []]
-        _exact(rows, ("name", "where", "repo", "source_url", "use", "window_totals", "verdict",
+        _exact(rows, ("name", "where", "repo", "source_url", "description", "use", "window_totals", "verdict",
                       "verdict_reason", "overrides_measured"), "a hook check")
         cells = [u for c in rows for u in c["use"] or []]
         cells += [u for surface in (hooks.get("totals") or {}).values() for u in surface]
@@ -2645,13 +2841,16 @@ def _finish_contract(doc: dict, public: frozenset) -> None:
                 raise Refused("agent_made names a repository that is not public")
     spend = doc.get("spend")
     if spend is not None:
-        if set(spend) != {"generated_at", "weeks", "total", "rates"}:
+        if set(spend) != {"generated_at", "weeks", "total", "rates", "scheduled_basis", "scheduled_model"}:
             raise Refused("spend carries a field it may not publish")
         _exact(spend["weeks"], pub.SPEND_WEEK_KEYS, "a spend week")
         if spend["total"] is not None:
             _exact([spend["total"]], pub.SPEND_TOTAL_KEYS, "the spend total")
         if spend["rates"] is not None:
             _exact([spend["rates"]], pub.SPEND_RATES_KEYS, "the spend rates")
+    account = doc.get("account")
+    if account is not None and set(account) != set(pub.ACCOUNT_KEYS):
+        raise Refused("account carries a field it may not publish")
     funnel = doc.get("lesson_funnel")
     if funnel is not None:
         counts = [v for k, v in funnel.items() if k in pub.OUTCOMES] + [
@@ -2687,6 +2886,10 @@ def context_drift_report(argv: list[str]) -> int:
     parser.add_argument("--as-of", required=True)
     parser.add_argument("--evals-dir", type=Path, default=REPO_ROOT / "evals")
     parser.add_argument("--context-repo", action="append", metavar="OWNER/REPO=PATH")
+    # The registries the gates read, so a fixture a keep rests on reads
+    # held (`drift_evidence`); without them no skill's tested digest is
+    # known and no keep is found.
+    parser.add_argument("--registry", action="append", metavar="NAME=PATH")
     args = parser.parse_args(argv)
     try:
         now = plan_week._stamp_time(compute_gates.parse_as_of(args.as_of))
@@ -2697,7 +2900,9 @@ def context_drift_report(argv: list[str]) -> int:
         _alerts, _du, rows, _held = health_alerts(
             args.evals_dir, names, context_mod.parse_context_repos(args.context_repo), now,
             index["runs"], open_batch_skills(args.results_tree),
-            lambda skill: stakes_mod.level_of(table, "skill", skill))
+            lambda skill: stakes_mod.level_of(table, "skill", skill),
+            kept_fixtures_from_tree(args.results_tree, args.evals_dir, compact,
+                                    compute_gates.flag_registries(args.registry)))
     except (ValueError, OSError, plan_week.PlanError, context_mod.ContextError) as exc:
         print(f"explorer_data: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 2
@@ -2768,7 +2973,7 @@ def main(argv: list[str] | None = None) -> int:
                         help="include_spend: whether `spend` is published")
     parser.add_argument("--lesson-funnel", type=Path, metavar="FILE",
                         help="{hook_proposals: [issue rows], lesson_check_prs: [{head, number, "
-                             "state, merged}]}; absent is unknown")
+                             "state, merged, adds_check?}]}; absent is unknown")
     parser.add_argument("--removal-state", type=Path, metavar="FILE",
                         help="{prs: [...], issues: [...]}: removal pull requests and issues "
                              "(load_removal_state); absent is unknown")
