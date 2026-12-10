@@ -485,6 +485,21 @@ class DraftDecisionTests(unittest.TestCase):
         self.assertIsNone(explorer_data.load_draft_decisions(None))
         self.assertIsNone(explorer_data.load_draft_decisions(self.lt.t.root / "absent.txt"))
 
+    def test_finish_publishes_a_decision_and_refuses_anything_else(self):
+        # finish(), not validate(), is the gate the publish step runs (review
+        # of #1284): it must take the two decision-only drafts it builds.
+        _, doc = self.build(["tool-edit rejected", "tool-bash-gh rejected",
+                             "tool-bash-sleep rejected"])
+        text = explorer_data.finish(doc)
+        self.assertIn('"family-closed"', text)
+        for bad in ({"state": "accepted"}, {"state": "rejected", "url": "https://github.com/x/y"},
+                    {"state": "rejected", "number": 3}, {}):
+            with self.subTest(draft=bad):
+                items = [dict(i, draft=bad) if i["subject"] == "tool-edit" else i
+                         for i in doc["lessons"]["items"]]
+                with self.assertRaises(explorer_data.Refused):
+                    explorer_data.finish({**doc, "lessons": {**doc["lessons"], "items": items}})
+
     def test_the_funnel_counts_a_rejected_draft_as_nothing_once(self):
         import explorer_public
         pr = {"number": 12, "state": "merged", "url": "https://github.com/x/y/pull/12"}

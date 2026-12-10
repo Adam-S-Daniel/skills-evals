@@ -309,8 +309,8 @@ SCHEMA_VERSION = 1
 DEFAULT_SOURCE_REPOSITORY = "Adam-S-Daniel/skills-evals"
 #: Inputs only the public document reads; private mode refuses each.
 PUBLIC_ONLY_FLAGS = ("context_repo", "fire_runs", "fixture_queue", "lessons", "lesson_records",
-                     "lesson_issues", "draft_prs", "draft_decisions", "public_repos", "activity", "agent_checks",
-                     "lesson_funnel", "removal_state", "bump_runs")
+                     "lesson_issues", "draft_prs", "draft_decisions", "public_repos", "activity",
+                     "agent_checks", "lesson_funnel", "removal_state", "bump_runs")
 SCHEMA_PATH = REPO_ROOT / "explorer" / "schema.json"
 SHA_RE = re.compile(r"[0-9a-f]{40}")
 #: A guidance pair's role in the gate -> the mode the page names it by.
@@ -1194,6 +1194,10 @@ def load_draft_decisions(path: Path | None) -> dict | None:
         return draft_new_skill.parse_drafted(path)
     except (OSError, UnicodeDecodeError):
         return None
+
+
+#: A new-skill lesson's `draft` when no pull request records the decision.
+DRAFT_DECISION_STATES = ("rejected", "family-closed")
 
 
 def draft_status(subject: str, drafts: dict | None, decisions: dict | None) -> dict | None:
@@ -2800,8 +2804,13 @@ def finish(doc: dict, public_repos: frozenset | None = None) -> str:
                         for k, v in signals.items()))):
                 raise Refused("a lesson's sources or signals are off their allowlists")
             draft = item.get("draft")
-            if draft is not None and (not isinstance(draft, dict)
-                                      or set(draft) != {"number", "state", "url"}):
+            # A pull request's draft, or `draft_status`' decision with no pull
+            # request ({"state": "rejected" | "family-closed"}).
+            if draft is not None and not (
+                    isinstance(draft, dict)
+                    and (set(draft) == {"number", "state", "url"}
+                         or (set(draft) == {"state"}
+                             and draft["state"] in DRAFT_DECISION_STATES))):
                 raise Refused("a lesson's draft carries a field it may not publish")
     _finish_contract(doc, public_repos or frozenset())
     return text
