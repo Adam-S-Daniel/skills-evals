@@ -44,7 +44,7 @@
 | Bundle | Skill | Status | Fixtures | Reason |
 |---|---|---|---:|---|
 |  | admin-config-render | covered | 1 |  |
-|  | aws-bootstrap | skipped | 0 | rechecked 2026-11-07, holds: fails criterion 3 (the procedure acts on live AWS with real credentials, which a hermetic fixture cannot score) and criterion 2 (its failure mode, staleness, is now checked by cms-platform&#x27;s e2e/skill-references-fresh.test.js and adam-agentskills&#x27; scheduled scripts/check\_skill\_freshness.py); no recorded use, local since 2026-09-14 or cloud since 2026-11-02 |
+|  | aws-bootstrap | skipped | 0 | rechecked 2026-11-07, holds: fails criterion 3 (the procedure acts on live AWS with real credentials, which a hermetic fixture cannot score) and criterion 2 (its failure mode, staleness, is now checked by cms-platform&#x27;s e2e/skill-references-fresh.test.js and adam-agentskills&#x27; scheduled scripts/check\_skill\_freshness.py); no recorded use, local since 2026-09-14 or cloud since 2026-11-02. Rechecked 2026-12-09, holds: SKILL.md still requires the AWS CLI with live credentials, both freshness checks are still present (cms-platform 6bcb28c, adam-agentskills 30bd7f5), and the 2026-12-09 local census (1530 sessions from 2026-10-19) tracks it by name and counts no use; it is in usage-unknown.yml, so cloud use is not counted |
 |  | browser-testing | covered | 1 |  |
 |  | ci-watcher-loops | covered | 1 |  |
 |  | cms-stuck-pr-triage | covered | 1 |  |
@@ -52,7 +52,7 @@
 |  | editorial-label-audit | covered | 1 |  |
 |  | platform-release-and-bump | covered | 1 |  |
 |  | post-failure-comment | covered | 1 |  |
-|  | preview-environments | skipped | 0 | rechecked 2026-11-07, holds: fails criterion 3 (the procedure acts on live AWS with real credentials, which a hermetic fixture cannot score) and criterion 2 (its failure mode, staleness, is now checked by cms-platform&#x27;s e2e/skill-references-fresh.test.js and adam-agentskills&#x27; scheduled scripts/check\_skill\_freshness.py); no recorded use, local since 2026-09-14 or cloud since 2026-11-02 |
+|  | preview-environments | skipped | 0 | rechecked 2026-11-07, holds: fails criterion 3 (the procedure acts on live AWS with real credentials, which a hermetic fixture cannot score) and criterion 2 (its failure mode, staleness, is now checked by cms-platform&#x27;s e2e/skill-references-fresh.test.js and adam-agentskills&#x27; scheduled scripts/check\_skill\_freshness.py); no recorded use, local since 2026-09-14 or cloud since 2026-11-02. Rechecked 2026-12-09, holds: SKILL.md still requires the AWS CLI with live credentials, both freshness checks are still present (cms-platform 6bcb28c, adam-agentskills 30bd7f5), and the 2026-12-09 local census (1530 sessions from 2026-10-19) tracks it by name and counts no use; it is in usage-unknown.yml, so cloud use is not counted |
 
 ## adamdaniel.ai
 
