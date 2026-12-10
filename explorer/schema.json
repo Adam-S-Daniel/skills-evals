@@ -2655,6 +2655,21 @@
        "additionalProperties": false
       },
       {
+       "type": "object",
+       "properties": {
+        "state": {
+         "enum": [
+          "rejected",
+          "family-closed"
+         ]
+        }
+       },
+       "required": [
+        "state"
+       ],
+       "additionalProperties": false
+      },
+      {
        "type": "null"
       }
      ]
