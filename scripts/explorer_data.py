@@ -607,13 +607,37 @@ def private_census(registry_flags: list[str], evals_dir: Path) -> tuple[dict, di
     return rows, {"as_of": None, **totals}
 
 
+#: _agent-guidance's plain sentence per section, beside the manifest
+#: (agents-md/descriptions.yml, `sections:` id -> text).
+SECTION_DESCRIPTIONS = "descriptions.yml"
+
+
+def section_descriptions(manifest: Path) -> dict:
+    """`sections:` of descriptions.yml beside the manifest, non-empty strings
+    under string ids only; {} when the file is missing or malformed, so an
+    _agent-guidance checkout from before the file existed still builds."""
+    try:
+        doc = yaml.safe_load((manifest.parent / SECTION_DESCRIPTIONS).read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, yaml.YAMLError):
+        return {}
+    sections = doc.get("sections") if isinstance(doc, dict) else None
+    if not isinstance(sections, dict):
+        return {}
+    return {k: v.strip() for k, v in sections.items()
+            if isinstance(k, str) and isinstance(v, str) and v.strip()}
+
+
 def load_manifest(path: Path | None) -> list:
+    """The manifest's rows with an id, each given `description` from
+    descriptions.yml beside it (None without an entry)."""
     if path is None:
         return []
     rows = yaml.safe_load(path.read_text(encoding="utf-8"))
     if not isinstance(rows, list):
         raise ValueError("the guidance manifest is not a list")
-    return [r for r in rows if isinstance(r, dict) and isinstance(r.get("id"), str)]
+    described = section_descriptions(path)
+    return [{**r, "description": described.get(r["id"])}
+            for r in rows if isinstance(r, dict) and isinstance(r.get("id"), str)]
 
 
 def load_causes(path: Path) -> list | None:
@@ -648,6 +672,30 @@ def regression_url(issues: dict, subject: str, name: str):
     return url if isinstance(url, str) and url.startswith("https://github.com/") else None
 
 
+RULES_LINK = "Classes: https://github.com/Adam-S-Daniel/skills-evals/blob/main/docs/rules.md"
+
+
+def _cell_classes(verdict: dict) -> str:
+    """`2 no-benefit, 1 no-clear-effect`: each cell class of a verdict, so an
+    alert never claims a zero effect a no-clear-effect cell did not show."""
+    counts: dict = {}
+    for c in verdict.get("cells") or []:
+        if isinstance(c, dict) and isinstance(c.get("class"), str):
+            counts[c["class"]] = counts.get(c["class"], 0) + 1
+    return ", ".join(f"{n} {k}" for k, n in sorted(counts.items())) or "cell classes not listed"
+
+
+def _dead_check_alerts(kind_subject: str, name: str, verdict: dict) -> list:
+    dead = sorted({k for c in verdict.get("cells") or [] if isinstance(c, dict)
+                   for k in c.get("dead_checks") or [] if isinstance(k, str)})
+    if not dead:
+        return []
+    return [{"kind": "dead-check", "subject": kind_subject, "name": name,
+             "text": f"{name}'s fixture has check(s) that passed 0% in both arms: "
+                     f"{', '.join(dead)}. No verdict should rest on them (skills-evals#1305).",
+             "url": None}]
+
+
 def build_alerts(gates_doc: dict, regressions: dict | None, issues: dict,
                  skill_names: set, section_ids: set, cells: list = ()) -> list:
     """Retire verdicts, regression rows and held scheduled cells, about listed
@@ -657,13 +705,16 @@ def build_alerts(gates_doc: dict, regressions: dict | None, issues: dict,
     for name, verdict in sorted(gates_doc["skills"].items()):
         if verdict["verdict"] == "retire" and name in skill_names:
             alerts.append({"kind": "retire", "subject": "skill", "name": name,
-                           "text": f"{name} shows no measurable benefit and is due for "
-                                   f"retirement: {verdict['reason']}.", "url": None})
+                           "text": f"{name} has a retire verdict ({_cell_classes(verdict)}) "
+                                   f"and is due for retirement: {verdict['reason']}. "
+                                   f"{RULES_LINK}", "url": None})
+            alerts.extend(_dead_check_alerts("skill", name, verdict))
     for name, verdict in sorted((gates_doc.get("guidance") or {}).items()):
         if verdict["verdict"] == "retire" and name in section_ids:
             alerts.append({"kind": "retire", "subject": "guidance", "name": name,
-                           "text": f"The guidance section {name} shows no measurable benefit and "
-                                   f"is due for retirement: {verdict['reason']}.", "url": None})
+                           "text": f"The guidance section {name} has a retire verdict "
+                                   f"({_cell_classes(verdict)}) and is due for "
+                                   f"retirement: {verdict['reason']}. {RULES_LINK}", "url": None})
     for row in (regressions or {}).get("rows") or []:
         if not isinstance(row, dict) or row.get("verdict") not in ("regressed", "lost-delta"):
             continue
@@ -918,8 +969,36 @@ def _drift_since(git, pin: str, in_scope, base: dict, path: Path, cache: dict) -
     return {"at": plan_week._iso(moment), "head": head_scope}
 
 
+def kept_fixtures(gates_doc: dict | None) -> frozenset:
+    """{(skill, fixture name, fixture digest)} of every skill cell in a
+    gates document that holds a keep (`benefit`, or a `benefit` the scope
+    pass paused, whose decided class still counts): the fixtures a current
+    keep rests on, which `drift_evidence` holds (#1249)."""
+    out = set()
+    for skill, verdict in ((gates_doc or {}).get("skills") or {}).items():
+        for cell in (verdict or {}).get("cells") or []:
+            if not isinstance(cell, dict):
+                continue
+            cls = cell.get("class_before_pause") if cell.get("class") == "paused" \
+                else cell.get("class")
+            digest = (cell.get("key") or {}).get("fixture_digest")
+            if cls == "benefit" and isinstance(digest, str):
+                out.add((skill, cell.get("fixture") or "", digest))
+    return frozenset(out)
+
+
+def kept_fixtures_from_tree(tree: Path, evals_dir: Path, as_of: str,
+                            registries: dict | None) -> frozenset:
+    """`kept_fixtures` of the gates computed as the explorer computes them,
+    under this checkout's committed roster and gate policy (`evals/`).
+    ValueError (as `compute_gates.compute`) for a malformed roster."""
+    return kept_fixtures(compute_gates.compute(
+        tree, REPO_ROOT / "evals" / "roster.yml", REPO_ROOT / "evals" / "gate-policy.yml",
+        evals_dir, as_of, registries))
+
+
 def drift_evidence(entry: dict, runs: list, batch_skills, stakes_level: str,
-                   now: datetime, digest: str | None) -> str:
+                   now: datetime, digest: str | None, kept=frozenset()) -> str:
     """"held" or "free": whether a drifted fixture's pin still has evidence in
     use. Owner policy (2026-11-13): a pin holds while its evidence is in use,
     and is re-pinned automatically only when the evidence would restart
@@ -930,9 +1009,18 @@ def drift_evidence(entry: dict, runs: list, batch_skills, stakes_level: str,
     held   the digest is None (dirty or not in Git: never re-pin what cannot
            be measured), or the skill is a `kind: skill` member of the open
            batch (`batch_skills`), or the newest run at the current pin is
-           younger than the re-check age (`plan_week.recheck_age`).
+           younger than the re-check age (`plan_week.recheck_age`), or a
+           current keep rests on the fixture at this pin (`kept`, from
+           `kept_fixtures`), whatever its age.
     free   no run at the current pin, or the newest is older than that age
-           (its evidence is due a re-check anyway)."""
+           (its evidence is due a re-check anyway) and no keep rests on it.
+
+    The re-check rule beats the re-pin rule (Adam, 2026-12-09, #1249): a
+    keep due a re-check is re-tested on pairs made at its own pin and stands
+    until they decide (docs/rules.md, "The re-check window"), so a re-pin
+    would withdraw it before any re-check pair exists. A kept fixture's pin
+    therefore holds until the keep is withdrawn (ADR 0014's 2026-12-09
+    addendum)."""
     if digest is None or entry["skill"] in batch_skills:
         return "held"
     # The pooling's own naming: run_eval's positional rule, plus each old
@@ -941,6 +1029,8 @@ def drift_evidence(entry: dict, runs: list, batch_skills, stakes_level: str,
     name = run_eval.nested_fixture_name(Path(entry["fixture"]), entry["skill"]) or ""
     names = {name} | {old for (skill, old), target in gates.FIXTURE_ALIASES.items()
                       if skill == entry["skill"] and target == name}
+    if any((entry["skill"], n, digest) in kept for n in names):
+        return "held"
     stamps = [plan_week._stamp_time(r["timestamp"]) for r in runs
               if r["skill"] == entry["skill"] and (r["fixture"] or "") in names
               and r["fixture_digest"] == digest]
@@ -962,12 +1052,13 @@ def open_batch_skills(tree: Path) -> frozenset:
 
 def health_alerts(evals_dir: Path, skill_names: set, repositories: dict | None,
                   now: datetime, runs: list | None = None, batch_skills=frozenset(),
-                  stakes_level=lambda skill: "normal") -> tuple:
+                  stakes_level=lambda skill: "normal", kept=frozenset()) -> tuple:
     """(alerts, context_drift_unknown, report rows, context_drift_held) over
     the HEALTH FILTER's fixtures only, so a private fixture moves no count.
     A fixture in `alert` state whose evidence is held (`drift_evidence`)
     emits no alert and is counted in the last element; `runs` None means no
-    run is known, so every alerting fixture is free. Each row's `evidence` is
+    run is known, so every alerting fixture is free. `kept` is
+    `kept_fixtures`' set (`drift_evidence`). Each row's `evidence` is
     held or free for an alerting fixture, else None."""
     alerts, rows, cache = [], [], {}
     drift_unknown = held_count = 0
@@ -978,7 +1069,7 @@ def health_alerts(evals_dir: Path, skill_names: set, repositories: dict | None,
         if state["drift"] == "alert":
             evidence = "free" if runs is None else drift_evidence(
                 entry, runs, batch_skills, stakes_level(entry["skill"]), now,
-                run_eval.fixture_digest(evals_dir.parent / entry["fixture"]))
+                run_eval.fixture_digest(evals_dir.parent / entry["fixture"]), kept)
         rows.append({"fixture": entry["fixture"], "drift": state["drift"],
                      "evidence": evidence, **state["detail"]})
         if evidence == "held":
@@ -1627,9 +1718,10 @@ def current_text_runs(verdict: dict, alone: bool = True) -> int:
 
 #: The objective keep routes `subject_confidence` reads: the cell's keep
 #: test, and a pooled in-situ cell's keep test over the current rest alone
-#: (harness/gates.py, THE POOLED KEEP; each pooled route's p is already
-#: doubled, so `1 - m x min p` reads the cell's level either way).
-KEEP_ROUTES = ("objective", "objective-current-rest")
+#: (harness/gates.py, THE POOLED KEEP), and a standing keep made beside a
+#: single rest (THE SINGLE-REST KEEP); each half-alpha route's p is already
+#: doubled, so `1 - m x min p` reads the cell's level either way.
+KEEP_ROUTES = ("objective", "objective-current-rest", "objective-single-rest")
 
 
 def no_help_level(cell: dict) -> float:
@@ -2273,16 +2365,33 @@ def _model(value):
     return value if isinstance(value, str) and _MODEL.fullmatch(value) else None
 
 
+#: A context or fixture digest as the ledger records it: lowercase words joined
+#: by colons (hex digests, a hook set's digest, `none`, `alone`).
+_DIGEST_KEY = re.compile(r"[0-9a-z]+(?::[0-9a-z]+){0,3}")
+
+
+def _digest_key(value):
+    """`value`, a ledger digest key, with each part cut to 12 characters (the
+    document never carries a longer hex run: `finish`); still enough to tell
+    two contexts apart. None when it is not a digest key."""
+    if not (isinstance(value, str) and len(value) <= 400 and _DIGEST_KEY.fullmatch(value)):
+        return None
+    return ":".join(part[:12] for part in value.split(":"))
+
+
 def run_utility(verdict: dict) -> list | None:
     """A subject's `run_utility` (harness/gates.py, RUN UTILITY): its arm
-    runs per (UTC day, arm model, class, reason) with their agent cost. Only
-    days, model ids, the fixed classes and reason slugs, counts and dollars;
+    runs per (UTC day, arm model, class, reason, context digest, fixture
+    digest) with their agent cost. Only days, model ids, the fixed classes
+    and reason slugs, digests, counts and dollars;
     None without a verdict (unknown, not zero)."""
     found = verdict.get("run_utility") if isinstance(verdict, dict) else None
     if not isinstance(found, list):
         return None
     rows = [{"date": _day(r.get("date")), "model": _model(r.get("model")),
              "class": r["class"], "reason": r.get("reason"),
+             "context": _digest_key(r.get("context")),
+             "fixture_digest": _digest_key(r.get("fixture_digest")),
              "runs": r["runs"], "cost_usd": r["cost_usd"], "cost_unknown": r["cost_unknown"]}
             for r in found
             if isinstance(r, dict) and r.get("class") in gates.UTILITY_CLASSES
@@ -2312,14 +2421,32 @@ def decisions(verdict: dict) -> list | None:
     return out
 
 
-def fleet_discards(skills: list, sections: list) -> dict:
+def removed_discards(removed: list, listed: set, gates_skills: dict) -> None:
+    """Attach, in place, to each `removed_skills` entry the skill's recorded
+    runs and its final verdict (#1306): `discarded_runs` counts every arm run
+    of the skill as `subject_removed` (it has no verdict to count one, though
+    the runs were paid for), summed from its gates `run_utility`; `verdict` is
+    its gates verdict. Both are null for a skill the gates document does not
+    know, and for one still listed (its own runs are already counted there)."""
+    for entry in removed:
+        found = None if entry["name"] in listed else (gates_skills or {}).get(entry["name"])
+        rows = run_utility(found) if isinstance(found, dict) else None
+        entry["verdict"] = found.get("verdict") if rows is not None else None
+        entry["discarded_runs"] = None if not rows else gates.merge_discards({"by_reason": {
+            "subject_removed": {"runs": sum(r["runs"] for r in rows),
+                                "cost_usd": gates._finite_sum([r["cost_usd"] for r in rows]),
+                                "cost_unknown": sum(r["cost_unknown"] for r in rows)}}})
+
+
+def fleet_discards(skills: list, sections: list, removed: list = ()) -> dict:
     """The document's `discarded_runs`: `discarded_runs` summed over the
-    listed skills, the listed sections, and both (`all`). A subject with
-    none (null) adds nothing."""
+    listed skills, the listed sections, the removed skills (#1306) and all
+    (`all`). A subject with none (null) adds nothing."""
     of_skills = gates.merge_discards(*(s["discarded_runs"] for s in skills))
     of_sections = gates.merge_discards(*(s["discarded_runs"] for s in sections))
-    return {"all": gates.merge_discards(of_skills, of_sections),
-            "skills": of_skills, "guidance": of_sections}
+    of_removed = gates.merge_discards(*(r.get("discarded_runs") for r in removed))
+    return {"all": gates.merge_discards(of_skills, of_sections, of_removed),
+            "skills": of_skills, "guidance": of_sections, "removed": of_removed}
 
 
 def use_by_inputs(registries: dict | None, tree: Path) -> dict | None:
@@ -2486,6 +2613,7 @@ def build(tree: Path, roster_path: Path, policy_path: Path, evals_dir: Path, as_
             subject["removal"] = removal
     removed_list = removed_skills(registries)
     mark_removed(skills, removed_list, registries)
+    removed_discards(removed_list, {s["name"] for s in skills}, gates_doc.get("skills"))
     without_test(skills)
     renumber(skills)
 
@@ -2499,6 +2627,7 @@ def build(tree: Path, roster_path: Path, policy_path: Path, evals_dir: Path, as_
         runs = by_section.get(row["id"], [])
         sections.append({
             "id": row["id"], "heading": row.get("heading", row["id"]),
+            "description": row.get("description"),
             "bytes": row.get("bytes"), "status": row.get("status"),
             "skip_reason": row.get("reason"), "verdict": verdict.get("verdict"),
             "verdict_reason": verdict.get("reason"),
@@ -2536,7 +2665,8 @@ def build(tree: Path, roster_path: Path, policy_path: Path, evals_dir: Path, as_
             batch_skills = frozenset()  # as the queue above: the unbatched view
         health, drift_unknown, _rows, drift_held = health_alerts(
             evals_dir, {s["name"] for s in skills}, context_repos, now, index["runs"],
-            batch_skills, lambda skill: stakes_mod.level_of(table, "skill", skill))
+            batch_skills, lambda skill: stakes_mod.level_of(table, "skill", skill),
+            kept_fixtures(gates_doc))
         alerts += health
     fires = None
     if (evals_dir / "scheduled.yml").is_file():
@@ -2592,7 +2722,7 @@ def build(tree: Path, roster_path: Path, policy_path: Path, evals_dir: Path, as_
         "removal_policy": removal_policy_figures(use_by),
         "skills": skills, "removed_skills": removed_list,
         "guidance": {"sections": sections, "removed": removed_sections(guidance_dir)},
-        "discarded_runs": fleet_discards(skills, sections),
+        "discarded_runs": fleet_discards(skills, sections, removed_list),
         "coverage": coverage, "alerts": alerts, "guidance_versions": version_summary,
         "context_drift_unknown": drift_unknown,
         "context_drift_held": drift_held, "fires_without_results": fires,
@@ -2744,7 +2874,7 @@ def _finish_contract(doc: dict, public: frozenset) -> None:
                 raise Refused("agent_made names a repository that is not public")
     spend = doc.get("spend")
     if spend is not None:
-        if set(spend) != {"generated_at", "weeks", "total", "rates"}:
+        if set(spend) != {"generated_at", "weeks", "total", "rates", "scheduled_basis", "scheduled_model"}:
             raise Refused("spend carries a field it may not publish")
         _exact(spend["weeks"], pub.SPEND_WEEK_KEYS, "a spend week")
         if spend["total"] is not None:
@@ -2789,6 +2919,10 @@ def context_drift_report(argv: list[str]) -> int:
     parser.add_argument("--as-of", required=True)
     parser.add_argument("--evals-dir", type=Path, default=REPO_ROOT / "evals")
     parser.add_argument("--context-repo", action="append", metavar="OWNER/REPO=PATH")
+    # The registries the gates read, so a fixture a keep rests on reads
+    # held (`drift_evidence`); without them no skill's tested digest is
+    # known and no keep is found.
+    parser.add_argument("--registry", action="append", metavar="NAME=PATH")
     args = parser.parse_args(argv)
     try:
         now = plan_week._stamp_time(compute_gates.parse_as_of(args.as_of))
@@ -2799,7 +2933,9 @@ def context_drift_report(argv: list[str]) -> int:
         _alerts, _du, rows, _held = health_alerts(
             args.evals_dir, names, context_mod.parse_context_repos(args.context_repo), now,
             index["runs"], open_batch_skills(args.results_tree),
-            lambda skill: stakes_mod.level_of(table, "skill", skill))
+            lambda skill: stakes_mod.level_of(table, "skill", skill),
+            kept_fixtures_from_tree(args.results_tree, args.evals_dir, compact,
+                                    compute_gates.flag_registries(args.registry)))
     except (ValueError, OSError, plan_week.PlanError, context_mod.ContextError) as exc:
         print(f"explorer_data: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 2

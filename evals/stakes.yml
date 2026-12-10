@@ -30,15 +30,9 @@
 # but no session settings file wires it outside that repo, so it does not
 # enforce the rule everywhere the rule applies.
 skills:
-  - skill: github-actions-sha-pinning
-    stakes: high
-    reason: a wrong pin runs a third party's code with the repo's tokens
   - skill: disarm-inherited-reach
     stakes: high
     reason: a scratch copy that keeps its remote can push to or delete production
-  - skill: consumer-repo-provisioning
-    stakes: high
-    reason: it sets token scopes and secrets; an over-broad token is a standing leak
 sections:
   - section: security
     stakes: high

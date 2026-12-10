@@ -703,6 +703,17 @@ class TestLocalEval(unittest.TestCase):
         self.assertIs(manifest["invocation"]["no_judge"], True)
         self.assertIsNone(manifest["fixtures"][0]["models"]["selected"]["judge"])
 
+    def test_budget_passes_through(self):
+        # A budget file other than evals/budget.yml reaches run_eval.py: one
+        # it cannot read fails the trial there, where the default would run.
+        bad = self.root / "bad-budget.yml"
+        bad.write_text("weekly_cap: [not a number]\n", encoding="utf-8")
+        proc = self._run(str(EVAL_DIR), "--trials", "1", "--arm", "without_skill",
+                         "--no-judge", "--budget", str(bad))
+        log = (self.out / "t1" / "run_eval.log").read_text(encoding="utf-8")
+        self.assertIn("budget", log.lower(), proc.stdout + proc.stderr)
+        self.assertEqual([c for c in self._calls() if c["role"] == "agent"], [])
+
     # -- 3, 5: never publishes; argv lists; no shell ---------------------
 
     def _shim_dir(self) -> tuple[Path, Path]:
@@ -833,6 +844,8 @@ class TestLocalEval(unittest.TestCase):
                    # off, so no child writes into the real HOME; and the
                    # lane-aware prompt cache TTL (cache_ttl.ttl_env).
                    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+                   # no bytecode under a plugin in the profile (#1323)
+                   "PYTHONDONTWRITEBYTECODE",
                    "CLAUDE_CODE_PROMPT_CACHE_TTL",
                    "CLAUDE_CODE_SUBAGENT_PROMPT_CACHE_TTL",
                    "FORCE_PROMPT_CACHING_5M"}
