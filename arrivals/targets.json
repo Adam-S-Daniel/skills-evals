@@ -1,6 +1,6 @@
 {
-  "as_of": "2026-12-08T21:58:29Z",
-  "generated_at": "2026-12-08T21:58:39Z",
+  "as_of": "2026-12-10T00:58:27Z",
+  "generated_at": "2026-12-10T00:58:38Z",
   "items": [
     {
       "at": "2026-06-04T12:43:58Z",
@@ -766,6 +766,33 @@
       "name": "claude-experiments",
       "repo": "Adam-S-Daniel/adam-agentskills",
       "week": "2026-12-07"
+    },
+    {
+      "at": "2026-12-09T16:23:44Z",
+      "eligible": false,
+      "event": "added",
+      "kind": "skill",
+      "name": "audit-by-tracing",
+      "repo": "Adam-S-Daniel/adam-agentskills",
+      "week": "2026-12-07"
+    },
+    {
+      "at": "2026-12-09T16:23:44Z",
+      "eligible": false,
+      "event": "added",
+      "kind": "skill",
+      "name": "scheduled-task-setup",
+      "repo": "Adam-S-Daniel/adam-agentskills",
+      "week": "2026-12-07"
+    },
+    {
+      "at": "2026-12-09T17:12:24Z",
+      "eligible": null,
+      "event": "added",
+      "kind": "git-hook",
+      "name": "action-release-age",
+      "repo": "Adam-S-Daniel/_agent-guidance",
+      "week": "2026-12-07"
     }
   ],
   "kinds": [
@@ -776,14 +803,14 @@
   "rate_weeks": 4,
   "rates": {
     "git-hook": {
-      "added": 5,
-      "added_per_week": 1.25,
+      "added": 6,
+      "added_per_week": 1.5,
       "complete": true,
       "eligible_share": null,
-      "from": "2026-11-10T21:58:29Z",
+      "from": "2026-11-12T00:58:27Z",
       "removed": 0,
       "removed_per_week": 0.0,
-      "to": "2026-12-08T21:58:29Z",
+      "to": "2026-12-10T00:58:27Z",
       "weeks": 4.0
     },
     "guidance-section": {
@@ -791,28 +818,28 @@
       "added_per_week": 0.5,
       "complete": true,
       "eligible_share": 0.0,
-      "from": "2026-11-10T21:58:29Z",
+      "from": "2026-11-12T00:58:27Z",
       "removed": 0,
       "removed_per_week": 0.0,
-      "to": "2026-12-08T21:58:29Z",
+      "to": "2026-12-10T00:58:27Z",
       "weeks": 4.0
     },
     "skill": {
-      "added": 2,
-      "added_per_week": 0.5,
+      "added": 4,
+      "added_per_week": 1.0,
       "complete": true,
       "eligible_share": 0.0,
-      "from": "2026-11-10T21:58:29Z",
+      "from": "2026-11-12T00:58:27Z",
       "removed": 5,
       "removed_per_week": 1.25,
-      "to": "2026-12-08T21:58:29Z",
+      "to": "2026-12-10T00:58:27Z",
       "weeks": 4.0
     }
   },
   "schema": 1,
   "sources": [
     {
-      "current": 15,
+      "current": 16,
       "kind": "git-hook",
       "parser": "agent-checks",
       "private": false,
@@ -893,7 +920,7 @@
       "status": "ok"
     },
     {
-      "current": 24,
+      "current": 26,
       "kind": "skill",
       "parser": "skill-dirs",
       "private": false,
@@ -1115,7 +1142,15 @@
       "week": "2026-11-30"
     },
     {
-      "added": 2,
+      "added": 1,
+      "added_eligibility_unknown": 1,
+      "added_eligible": 0,
+      "kind": "git-hook",
+      "removed": 0,
+      "week": "2026-12-07"
+    },
+    {
+      "added": 4,
       "added_eligibility_unknown": 0,
       "added_eligible": 0,
       "kind": "skill",
