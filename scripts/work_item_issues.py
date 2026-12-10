@@ -130,7 +130,11 @@ FIXTURE_NEEDS = ("needs-fixtures", "needs-harder-fixtures")
 TRIGGER_NEED = "needs-trigger-set"
 #: The kinds filed for the fleet worker, labeled READY_LABEL.
 READY_KINDS = (*FIXTURE_NEEDS, TRIGGER_NEED)
-KINDS = ("fixture-broken", "routine-outage", *READY_KINDS)
+#: An alert, not a request: labeled `half-built-or-broken` only, so a person
+#: or a project thread decides what to do (the fleet worker's issue pass does
+#: not take it unless the owner adds `agent-ready`).
+LOST_ATTEMPT = "lost-attempt"
+KINDS = ("fixture-broken", "routine-outage", LOST_ATTEMPT, *READY_KINDS)
 _MARKER = re.compile(r"<!-- skills-evals:(" + "|".join(KINDS) + r"):(\S+) -->")
 #: The label the fleet worker's issue pass works (agent-issue-worker.md).
 READY_LABEL = "agent-ready"
@@ -146,6 +150,7 @@ LABELS = {
     "needs-fixtures": ("1d76db", "Fixture request: a subject needs more fixtures"),
     "needs-harder-fixtures": ("5319e7", "Fixture request: a subject needs a fixture it fails"),
     TRIGGER_NEED: ("fbca04", "Fixture request: a skill needs a trigger eval set"),
+    "half-built-or-broken": ("d93f0b", "Something the loop built is half-done or broken"),
 }
 _SKILL = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}")
 _SECTION = re.compile(r"[a-z0-9][a-z0-9-]{0,63}")
@@ -175,6 +180,15 @@ def key_of(item: dict) -> str:
         if not isinstance(skill, str) or not _SKILL.fullmatch(skill):
             raise ValueError(f"a {item['kind']} item has no valid skill")
         return skill
+    if item.get("kind") == LOST_ATTEMPT:
+        run = item.get("fire_run")
+        subject = item.get("subject")
+        if type(run) is not int or run <= 0 or item.get("mode") not in ("improve", "guidance-improve") \
+                or not isinstance(subject, str) or not (_SKILL.fullmatch(subject)
+                                                       or _SECTION.fullmatch(subject)) \
+                or not (isinstance(item.get("at"), str) and _START.fullmatch(item["at"])):
+            raise ValueError("a lost-attempt item has no valid mode, subject, fire_run and at")
+        return str(run)
     if item.get("kind") == "fixture-broken":
         fixture, model = item.get("fixture"), item.get("model")
         if not (isinstance(fixture, str) and _FIXTURE.fullmatch(fixture)
@@ -335,6 +349,26 @@ def body_of(item: dict, key: str, run_url: str | None) -> tuple:
         title, lines = trigger_need_body(key, item)
     elif item["kind"] in FIXTURE_NEEDS:
         title, lines = fixture_need_body(item, key)
+    elif item["kind"] == LOST_ATTEMPT:
+        what = "guidance section" if item["mode"] == "guidance-improve" else "skill"
+        title = f"Lost improve attempt: {item['subject']} (fire run {key})"
+        lines = [marker(LOST_ATTEMPT, key), "",
+                 f"The {what} `{item['subject']}` improve fire {item['at']} (fire run "
+                 f"{key}) ended with an accepted candidate in its cost record "
+                 "(`improve-costs/<run id>.json` on `persistent/eval-results`) and the "
+                 "routine never pushed a candidate branch. The planner counts it as "
+                 "lost, not rejected: no rejection cooldown starts, and it counts "
+                 "toward the infrastructure retry streak.",
+                 "", "What to check, in order:",
+                 f"- fire run https://github.com/{EVALS_REPO}/actions/runs/{key} and the "
+                 "routine session it started: why did the push step (the mode's step 3 "
+                 "or 4) not run;",
+                 "- whether `routine-improve-pushed.yml` or "
+                 "`routine-guidance-improve-pushed.yml` ever ran for that fire;",
+                 "- the section or skill's later attempts: a streak of lost fires is "
+                 "the routine's, not the subject's.",
+                 "", "The sweep closes this issue once the attempt is a week old.",
+                 "", f"The rule: `scripts/improve_outcomes.py`, LOST (skills-evals#1221)."]
     elif item["kind"] == "fixture-broken":
         title = f"Fixture broken: {item['fixture']} on {item['model']}"
         lines = [marker("fixture-broken", key), "",
@@ -414,6 +448,8 @@ def labels_of(action: dict) -> list:
     """The labels an action's commands put on an issue."""
     if action["action"] == "create-issue" and action["kind"] in READY_KINDS:
         return [READY_LABEL, action["kind"]]
+    if action["action"] == "create-issue" and action["kind"] == LOST_ATTEMPT:
+        return ["half-built-or-broken"]
     if action["action"] == "add-label":
         return [action["kind"]]
     if action["action"] == "add-ready-label":
@@ -544,6 +580,8 @@ def plan(items: dict, issues: list, run_url: str | None) -> list:
                    "paused or out of scope")
         elif kind == "routine-outage":
             why = "the routine is delivering again"
+        elif kind == LOST_ATTEMPT:
+            why = "the attempt is older than the report window"
         else:
             why = ("the cell is no longer fixture-broken: it delivered, or its empty fires "
                    "aged out and it is being retried")

@@ -977,8 +977,10 @@ pending, and `harness/gates.py`'s docstring is the full statement):
   `paused-unmeasured` and `paused-ceiling` items are counted in the weekly sweep's step summary
   and listed in its plan JSON; no issue is filed for them
   (`scripts/work_item_issues.py` files only `fixture-broken`,
-  `routine-outage`, `needs-fixtures`, `needs-harder-fixtures` and
-  `needs-trigger-set`).
+  `routine-outage`, `lost-attempt`, `needs-fixtures`, `needs-harder-fixtures` and
+  `needs-trigger-set`). A `lost-attempt` is an improve fire whose cost record says
+  `accepted` and whose branch never arrived (skills-evals#1221): one
+  `half-built-or-broken` issue per fire run, closed once the attempt is a week old.
 - *Removal.* `retire` needs every cell with headroom to be no-benefit or
   no-clear-effect, none undecided. Every `retire` removal is automatic
   (`removal: auto`; Adam, 2026-11-13: "I want removals to occur without

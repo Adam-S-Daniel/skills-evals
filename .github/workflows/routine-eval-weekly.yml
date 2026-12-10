@@ -295,6 +295,7 @@ jobs:
                           guidance: [(.guidance // {}) | to_entries[] | select(.value.headroom != null) | .key],
                           triggers: [(.triggers // {}) | keys[]]},
                work: [.work[] | select(.kind == "fixture-broken" or .kind == "routine-outage"
+                                       or .kind == "lost-attempt"
                                        or .kind == "needs-fixtures" or .kind == "needs-harder-fixtures"
                                        or .kind == "needs-trigger-set")]}' \
             "$RUNNER_TEMP/plan.json" > "$RUNNER_TEMP/work-items.json"
