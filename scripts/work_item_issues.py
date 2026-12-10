@@ -368,7 +368,7 @@ def body_of(item: dict, key: str, run_url: str | None) -> tuple:
                  "- the section or skill's later attempts: a streak of lost fires is "
                  "the routine's, not the subject's.",
                  "", "The sweep closes this issue once the attempt is a week old.",
-                 "", f"The rule: `scripts/improve_outcomes.py`, LOST (skills-evals#1221)."]
+                 "", "The rule: `scripts/improve_outcomes.py`, LOST (skills-evals#1221)."]
     elif item["kind"] == "fixture-broken":
         title = f"Fixture broken: {item['fixture']} on {item['model']}"
         lines = [marker("fixture-broken", key), "",
