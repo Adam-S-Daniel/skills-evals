@@ -684,7 +684,10 @@ invocations.
 A skill is paused while an improve pull request is open, an attempt is in
 flight, an open `on-hold` issue names it, for 14 days after a rejection, and
 after three rejections in a row until the skill, a fixture or the roster
-changes (or 90 days). A failed fire is retried at most twice. After a merged
+changes (or 90 days). A failed fire is retried at most twice, then the skill
+waits 14 days from the newest failure; a fire the allowance guard or eval
+pause refused (its `end-refused` job ran) is neutral, but a run cancelled by
+the fire job's timeout is a failure. After a merged
 improvement nothing is attempted until the with arm is measured again. The
 routine does not record rejections, so `scripts/improve_outcomes.py` reads
 them from GitHub: an improve fire with no `claude/eval-improve-<run id>`

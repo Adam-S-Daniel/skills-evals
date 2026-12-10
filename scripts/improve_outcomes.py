@@ -17,7 +17,14 @@ what GitHub already holds:
     fire run that concluded `success` started a routine session; any other
     conclusion is `fire-failed`: refused before any spend (the allowance
     guard, the fixture check) or broken, so infrastructure, never a measured
-    rejection.
+    rejection. The one exception is `refused`: the allowance guard's (or the
+    eval pause's) refusal ends the run `cancelled` through the `end-refused`
+    job (#524) before any session starts, so it is neither a failure nor a
+    measured rejection and counts toward no cooldown or stop rule. A run is
+    `refused` only on that positive signal (its `end-refused` job ran, see
+    `fetch_refused_runs`), never on `cancelled` alone: the fire job's
+    `timeout-minutes` wall also ends a run `cancelled`, and a fire that hangs
+    every time must stay `fire-failed` so the retry cap and cooldown trip.
   * ACCEPTED: a `claude/eval-improve-<run id>` branch in skills-evals whose
     run id's timestamp falls inside that fire run's span (the fire workflow
     stamps the run id in its validate step, between the run's start and its
@@ -90,7 +97,10 @@ OUTCOME_WINDOW = timedelta(hours=12)
 STAMP_SLACK = timedelta(minutes=2)
 MAX_PAGES = 10
 SUMMARY_MAX_BYTES = 256 * 1024
-OUTCOMES = ("accepted", "rejected", "pending", "fire-failed")
+#: The job routine-eval-fire.yml runs only for a refused fire (#524): it
+#: cancels the run, so its having started is the refusal's positive signal.
+REFUSAL_JOB = "end-refused"
+OUTCOMES = ("accepted", "rejected", "pending", "fire-failed", "refused")
 
 
 class EvidenceError(Exception):
@@ -200,7 +210,8 @@ def charged_fires(runs: list) -> list:
     return sorted(fires, key=lambda f: (f["started"], f["id"]))
 
 
-def outcomes(runs: list, branches: list, now: datetime, mode: str = "improve") -> list:
+def outcomes(runs: list, branches: list, now: datetime, mode: str = "improve",
+             refused_runs=frozenset()) -> list:
     """One record per `mode` fire, oldest first:
     {<key>, fire_run, at, outcome, run_id}, <key> `skill` (or `section` for
     guidance-improve). `branches` are {run_id, <key>} for each of that
@@ -208,7 +219,10 @@ def outcomes(runs: list, branches: list, now: datetime, mode: str = "improve") -
     `claude/eval-guidance-improve-<run id>`), <key> None when its summary
     could not be read. A branch is matched to at most one fire: the fire
     whose span holds its stamp and whose subject agrees (an unreadable one
-    matches only when one fire's span holds it)."""
+    matches only when one fire's span holds it). `refused_runs` holds the
+    ids of runs whose `end-refused` job ran (`fetch_refused_runs`): only a
+    `cancelled` run in it is `refused`; any other `cancelled` run (a timeout,
+    a manual cancel) is `fire-failed`."""
     key = KINDS[mode]["key"]
     fires = improve_fires(runs, mode)
     claimed: dict = {}
@@ -228,6 +242,8 @@ def outcomes(runs: list, branches: list, now: datetime, mode: str = "improve") -
         run_id = claimed.get(fire["id"])
         if fire["status"] not in (None, "completed"):
             outcome = "pending"
+        elif fire["conclusion"] == "cancelled" and fire["id"] in refused_runs:
+            outcome = "refused"
         elif fire["conclusion"] != "success":
             outcome = "fire-failed"
         elif run_id is not None:
@@ -342,6 +358,28 @@ def fetch_fire_runs(repo: str, token: str, since: datetime, get=github_get,
                 seen.add(key)
             rows.append(row)
     return rows
+
+
+def fetch_refused_runs(repo: str, token: str, runs: list, get=github_get) -> list:
+    """The ids of the improve and guidance-improve fire runs among `runs`
+    that concluded `cancelled` and whose `end-refused` job ran: the guard's
+    own refusal (routine-eval-fire.yml cancels the run from that job). A
+    run cancelled by the fire job's timeout, or by hand, leaves `end-refused`
+    skipped or absent, so it is not listed. One jobs request per cancelled
+    fire; fail closed on any unreadable answer."""
+    refused = []
+    for fire in charged_fires(runs):
+        if fire["conclusion"] != "cancelled" or fire["status"] not in (None, "completed"):
+            continue
+        doc = get(f"/repos/{_repo(repo)}/actions/runs/{fire['id']}/jobs?per_page=100", token)
+        jobs = doc.get("jobs") if isinstance(doc, dict) else None
+        if not isinstance(jobs, list):
+            raise EvidenceError("the run jobs API answered without a job list")
+        if any(isinstance(job, dict) and job.get("name") == REFUSAL_JOB
+               and job.get("started_at") and job.get("conclusion") != "skipped"
+               for job in jobs):
+            refused.append(fire["id"])
+    return refused
 
 
 def fetch_improve_branches(repo: str, token: str, get=github_get,
