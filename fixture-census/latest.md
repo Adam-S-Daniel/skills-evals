@@ -66,16 +66,17 @@ Skill names withheld for this private registry; counts above. `--include-private
 
 ## Problems
 
-- orphan_fixture: cms-platform `consumer-repo-provisioning`
+None.
 
 ## Paused as removed
 
 Fixtures whose skill is gone from its registry, kept by the eval scope pass. Not a failure; a renamed skill shows here too.
 
+- cms-platform `consumer-repo-provisioning`: 1 fixture(s)
 - cms-platform `github-actions-sha-pinning`: 1 fixture(s)
 
 ## Fixture metadata readiness
 
-- Fixtures: 189; draft: 11.
-- Context declared: 77; missing: 112; guidance unproven: 0.
+- Fixtures: 190; draft: 11.
+- Context declared: 77; missing: 113; guidance unproven: 0.
 - Paired context delivery verified: no. These counts validate metadata only; ADR 0012 currently resolves context without delivering it to either arm.
