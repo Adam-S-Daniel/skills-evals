@@ -1373,7 +1373,14 @@ its kind label gets it on the next run. The fleet worker's `stale-claims.js`
 `agent-working` without adding `agent-ready`; the sweep then closes the
 issue when the plan no longer lists the need, and puts `agent-ready` back
 when it still does, unless the issue carries `agent-blocked`, `needs-thread`
-or `on-hold`. A request the throttle withholds is not listed, so its issue
+or `on-hold` (an `on-hold` issue is never closed either). A fixture request
+closes whether or not the plan could measure its subject: one the plan saw
+but could not measure (its fixtures are paused, unscheduled or have no scored
+runs at their current content) or no longer has (removed, renamed, out of
+scope) closes too, provided the plan measured some other subject of the same
+kind (a skill, or a guidance section); a plan that measured none of that kind
+may have lacked its results, so it closes nothing. The sweep files the
+request again if a later plan lists the need. A request the throttle withholds is not listed, so its issue
 waits without `agent-ready`: a skill's while a fixture built for it is still
 in `evals/unscheduled.yml` waiting for `routine-fixture-supply.yml` to
 schedule it (the plan does not count it yet), and an undecided subject's

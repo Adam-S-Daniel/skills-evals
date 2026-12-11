@@ -7,8 +7,9 @@
 `"subjects": {"skills": [...], "guidance": [...], "triggers": [...]}`: the
 weekly plan's work items routed to an issue (scripts/plan_week.py), the
 skills and guidance sections whose headroom that plan measured, and the
-skills its trigger lane judged. Until now they reached only the sweep's step
-summary.
+skills its trigger lane judged, and `"seen": {"skills": [...], "guidance": [...]}`,
+every skill and section the plan has at all, measured or not. Until now they
+reached only the sweep's step summary.
 
 * `fixture-broken` and `routine-outage` (EMPTY FIRES): a cell is
   fixture-broken after two fires that delivered nothing; the planner already
@@ -59,13 +60,25 @@ need and `<!-- skills-evals:needs-trigger-set:<skill> -->` for a trigger set. On
   outage no longer listed, open       close-issue, unless the routine is
   issue                               still down
   fixture need no longer listed,      close-issue when the plan judged that
-  open issue                          subject (`subjects`); a subject the plan
-                                      did not see (an input it lacked) keeps
-                                      its issue, so a partial plan never
-                                      closes and refiles the queue
+  open issue                          subject (`subjects`); or, when it judged
+                                      some other subject of the same kind (a
+                                      skill, or a guidance section), when it
+                                      saw the subject (`seen`) but could not
+                                      measure its headroom (its fixtures are
+                                      paused, unscheduled or have no scored
+                                      runs at their current content), or no
+                                      longer has it (removed, renamed, out of
+                                      scope): either way the sweep files the
+                                      request again if a later plan lists it.
+                                      A plan that judged no subject of that
+                                      kind (an input it lacked), or an items
+                                      file without `seen`, keeps the issue, so
+                                      a partial plan never closes and refiles
+                                      the queue
   fixture need the throttle           none: `withheld` keeps the issue open,
   withheld (`withheld`)               however the plan order shifts the allowance
   any issue labeled agent-working     never closed
+  any issue labeled on-hold           never closed (the owner paused it)
   fixture or trigger-set need still   add-ready-label: `agent-ready` goes back
   listed, open issue carrying         on. The fleet worker's stale-claims.js
   neither agent-ready nor             (_agent-guidance) releases a claim whose
@@ -451,6 +464,22 @@ def judged_subjects(items: dict) -> tuple:
             set(subjects.get("triggers", [])))
 
 
+def seen_subjects(items: dict) -> tuple | None:
+    """(the skills, the marker keys of the guidance sections) the plan has at
+    all, measured or not; None when the items file carries no `seen` (the
+    shape from before the sweep sent it)."""
+    seen = items.get("seen")
+    if seen is None:
+        return None
+    if not isinstance(seen, dict) or any(
+            not isinstance(seen.get(k, []), list)
+            or not all(isinstance(v, str) for v in seen.get(k, []))
+            for k in ("skills", "guidance")):
+        raise ValueError("--items `seen` is not {skills: [...], guidance: [...]}")
+    return (set(seen.get("skills", [])),
+            {f"guidance/{s}" for s in seen.get("guidance", [])})
+
+
 def withheld_keys(items: dict) -> set:
     """{(kind, marker key)} of the fixture requests the plan's fixture throttle
     withheld (`withheld`, from the plan's `fixture_throttle`). The subject is
@@ -480,6 +509,7 @@ def plan(items: dict, issues: list, run_url: str | None) -> list:
             or not isinstance(items.get("routine_down"), bool):
         raise ValueError("--items is not {routine_down, work}")
     judged, judged_triggers = judged_subjects(items)
+    seen = seen_subjects(items)
     withheld = withheld_keys(items)
     listed = {}
     for item in items["work"]:
@@ -529,12 +559,39 @@ def plan(items: dict, issues: list, run_url: str | None) -> list:
             actions.append({"kind": kind, "key": key, "issue": found["number"],
                             "action": "none", "reason": "a worker is on it"})
             continue
-        if (kind in FIXTURE_NEEDS and key not in judged) \
-                or (kind == TRIGGER_NEED and key not in judged_triggers):
+        if "on-hold" in (found.get("labels") or []):
+            actions.append({"kind": kind, "key": key, "issue": found["number"],
+                            "action": "none", "reason": "on hold"})
+            continue
+        limbo = None
+        if kind in FIXTURE_NEEDS and key not in judged:
+            # An unmeasured or vanished subject is never judged, so without
+            # this its issue would stay open with no actor (2026-12-11).
+            is_section = key.startswith("guidance/")
+            keep = None
+            if seen is None:
+                keep = "the plan did not judge this subject"
+            elif not any(j.startswith("guidance/") == is_section for j in judged):
+                keep = ("the plan measured no subject of this kind, so it may have "
+                        "lacked its results")
+            if keep:
+                actions.append({"kind": kind, "key": key, "issue": found["number"],
+                                "action": "none", "reason": keep})
+                continue
+            if key in seen[1 if is_section else 0]:
+                limbo = ("the plan saw this subject but could not measure its headroom "
+                         "(its fixtures are paused, unscheduled or have no scored runs "
+                         "at their current content) and lists no fixture need for it")
+            else:
+                limbo = ("the plan no longer has this subject (removed, renamed or out "
+                         "of scope)")
+        elif kind == TRIGGER_NEED and key not in judged_triggers:
             actions.append({"kind": kind, "key": key, "issue": found["number"],
                             "action": "none", "reason": "the plan did not judge this subject"})
             continue
-        if kind == TRIGGER_NEED:
+        if limbo:
+            why = limbo + "; the sweep files the request again if a later plan lists the need"
+        elif kind == TRIGGER_NEED:
             why = ("the plan no longer lists this need: the skill has a trigger set, "
                    "or it is used more often, retiring or out of scope")
         elif kind in FIXTURE_NEEDS:
