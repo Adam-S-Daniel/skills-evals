@@ -22,7 +22,9 @@ checks:
       The explorer's open fixture requests must equal the open skills-evals
       issues that carry a needs-fixtures, needs-harder-fixtures or needs-trigger-set marker,
       whichever of agent-ready or agent-working they hold (a trigger-set request
-      is one too).
+      is one too). A request holding neither (one the weekly sweep's fixture
+      throttle withholds, or a released claim the sweep has not judged yet)
+      is in neither count.
     caught:
       case: >-
         The queue listed only agent-ready issues, so a request the fleet worker
@@ -36,6 +38,7 @@ checks:
       issues:
         repo: Adam-S-Daniel/skills-evals
         state: open
+        labels_any: [agent-ready, agent-working]
         body_regex: '<!-- skills-evals:needs-(?:harder-)?(?:fixtures|trigger-set):'
     right_as: count
 

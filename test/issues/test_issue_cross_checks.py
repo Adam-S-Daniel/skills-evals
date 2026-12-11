@@ -314,6 +314,17 @@ class ReplayTests(unittest.TestCase):
                 result = evaluate({**BY_ID[cid], **change}, REPLAYS[cid], fixed=False)
                 self.assertEqual(result.status, "pass", result.detail)
 
+    def test_fixture_queue_ignores_a_request_holding_neither_label(self):
+        # skills-evals#1310 (2026-12-11): a request the sweep's fixture throttle
+        # withholds, or a released claim the sweep has not judged yet, carries
+        # neither agent-ready nor agent-working. The explorer's queue lists only
+        # those two labels, so the right side must not count it either.
+        doc, gh, _ = replay_fixture_queue(True)
+        gh.issues[EX].append(issue(30, "<!-- skills-evals:needs-harder-fixtures:guidance/sec-a -->",
+                                   ["needs-harder-fixtures"]))
+        self.assertEqual(cc.evaluate(BY_ID["fixture-queue-open-count"],
+                                     cc.Env(doc, None, gh, NOW)).status, "pass")
+
     def test_a_source_that_cannot_be_read_reads_unknown_never_pass(self):
         doc, _, _ = replay_fixture_queue(False)
         gh = FakeGh(fail=[EX])
