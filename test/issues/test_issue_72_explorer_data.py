@@ -861,6 +861,28 @@ class RemovalStateTests(unittest.TestCase):
         return explorer_data.removal_of(kind, name, verdict,
                                         self.load({"prs": list(prs), "issues": list(issues)}))
 
+    def test_a_worker_removal_waits_on_the_pace_hold_only_while_it_holds(self):
+        # #1250: the loop worker is skipped while the pace hold holds, so the
+        # fleet worker is not "making" the removal pull request.
+        state = self.load({"prs": [], "issues": [self.issue("a", 23, kind="agent",
+                                                            labels=["agent-ready"])]})
+        run = lambda paced: explorer_data.removal_of("skill", "a", "retire", state, paced)
+        self.assertEqual(run(True)["waiting"], "pace-hold")
+        self.assertEqual(run(True)["state"], "worker")
+        self.assertNotIn("waiting", run(False))
+        # Only the worker state waits: a proposal the owner has not taken does not.
+        owner = self.load({"prs": [], "issues": [self.issue("a", 24)]})
+        self.assertNotIn("waiting", explorer_data.removal_of("skill", "a", "retire", owner, True))
+        self.assertNotIn("waiting", explorer_data.removal_of("skill", "a", "retire-pending", None, True))
+
+    def test_the_explorer_reads_the_pace_hold_the_guard_computes(self):
+        budget = ROOT / "evals" / "budget.yml"
+        t = Tree(self)
+        # No account reading in the tree: the guard holds (fail safe), as fixture_queue sees it.
+        self.assertTrue(explorer_data.pace_held(t.tree, budget, datetime(2026, 12, 8, tzinfo=timezone.utc)))
+        self.assertFalse(explorer_data.pace_held(t.tree, t.root / "missing.yml",
+                                                 datetime(2026, 12, 8, tzinfo=timezone.utc)))
+
     def test_a_skill_removed_in_its_registry_reads_removed_with_no_next_test(self):
         queued = {"position": 2, "band": "near", "due": "2026-12-06T00:00:00Z", "scheduled": True}
         root = Path(tempfile.mkdtemp(prefix="reg-"))
