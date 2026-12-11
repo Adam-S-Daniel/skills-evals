@@ -693,3 +693,35 @@ class WorkflowTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CrossChecksJobChecksOutEveryResultsFile(unittest.TestCase):
+    """The cross-checks job reads the results branch through a sparse checkout.
+    A check reading a results file outside it reads unknown for ever and files
+    nothing: eval-points-two-dashboards did so from Dec 9 to Dec 11 2026,
+    because `checks/` was missing from the list."""
+
+    def test_sparse_checkout_covers_every_results_file(self):
+        root = Path(__file__).resolve().parents[2]
+        workflow = yaml.safe_load((root / ".github/workflows/explorer-data.yml").read_text())
+        steps = workflow["jobs"]["cross-checks"]["steps"]
+        results = [s for s in steps if (s.get("with") or {}).get("ref") == "persistent/eval-results"]
+        self.assertEqual(len(results), 1, "one checkout of the results branch")
+        folders = set(str(results[0]["with"]["sparse-checkout"]).split())
+        checks = yaml.safe_load((root / "evals/cross-checks.yml").read_text())["checks"]
+        needed = set()
+
+        def walk(node: object) -> None:
+            if isinstance(node, dict):
+                spec = node.get("results")
+                if isinstance(spec, dict) and isinstance(spec.get("file"), str):
+                    needed.add(spec["file"].split("/", 1)[0])
+                for value in node.values():
+                    walk(value)
+            elif isinstance(node, list):
+                for value in node:
+                    walk(value)
+
+        walk(checks)
+        self.assertTrue(needed, "no results file found; the walk no longer matches the spec shape")
+        self.assertLessEqual(needed, folders, f"not checked out: {sorted(needed - folders)}")
