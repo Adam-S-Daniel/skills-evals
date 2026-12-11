@@ -15,6 +15,8 @@ reached only the sweep's step summary.
   fixture-broken after two fires that delivered nothing; the planner already
   re-fires a lost fire once (PENDING_WINDOW), so an issue means the re-fire
   was lost too and the fixture, the routine or the harness needs a fix.
+  Each is filed `agent-ready` and `half-built-or-broken` (FAILURE_KINDS),
+  so the fleet worker's issue pass diagnoses and fixes it unprompted.
 * `needs-fixtures` and `needs-harder-fixtures` (IMPROVE ELIGIBILITY,
   skills-evals#659): a skill or guidance section the improve lane cannot
   work on until it has more fixtures, or a fixture it fails. These are the
@@ -147,7 +149,12 @@ READY_KINDS = (*FIXTURE_NEEDS, TRIGGER_NEED)
 #: or a project thread decides what to do (the fleet worker's issue pass does
 #: not take it unless the owner adds `agent-ready`).
 LOST_ATTEMPT = "lost-attempt"
-KINDS = ("fixture-broken", "routine-outage", LOST_ATTEMPT, *READY_KINDS)
+#: Failures the fleet worker diagnoses and fixes on its own (Adam,
+#: 2026-12-11: "promptly fix other cases that emerge"): filed `agent-ready`
+#: and `half-built-or-broken`. Until then they carried no label, so nothing
+#: picked them up (36 empty routine runs on 2026-12-11 had no actor).
+FAILURE_KINDS = ("fixture-broken", "routine-outage")
+KINDS = (*FAILURE_KINDS, LOST_ATTEMPT, *READY_KINDS)
 _MARKER = re.compile(r"<!-- skills-evals:(" + "|".join(KINDS) + r"):(\S+) -->")
 #: The label the fleet worker's issue pass works (agent-issue-worker.md).
 READY_LABEL = "agent-ready"
@@ -401,7 +408,13 @@ def body_of(item: dict, key: str, run_url: str | None) -> tuple:
                  "and the routine session id each one logs;",
                  "- whether a `claude/eval-<run id>` branch was pushed and rejected by "
                  "`routine-eval-ingest.yml`;",
+                 "- the `error` in that branch's arm `summary.json` files: an "
+                 "infrastructure error (`sandbox_unavailable`, `scorer_unavailable`, a "
+                 "`guard_*` type) is the harness or the routine's host, not the fixture;",
                  "- a harness refusal for this fixture, run locally.",
+                 "", "Fix the cause in this repository (a harness change with its "
+                 "regression test) and open a pull request; the sweep closes this issue "
+                 "once the cell delivers.",
                  "", f"The rule: `{DOCS}` and `scripts/plan_week.py`, EMPTY FIRES."]
     else:
         title = f"Routine outage: {item['fires']} fire(s) from {item['sweep_start']}"
@@ -411,6 +424,20 @@ def body_of(item: dict, key: str, run_url: str | None) -> tuple:
                  "either: the routine, not the fixtures. The planner fires one probe at "
                  "a time until one delivers; the sweep closes this once the routine is "
                  "no longer down.",
+                 "", "What to check, in order:",
+                 "- the newest `claude/eval-<run id>` branches: the `error` type and "
+                 "detail in their arm `summary.json` files, and the `harness.version` "
+                 "(the routine installs the newest Claude Code, so compare it with the "
+                 "last run that delivered);",
+                 "- for `sandbox_unavailable`, run the harness's own probe on a host "
+                 "with `bwrap` and that CLI version: `python3 -c \"import sys; "
+                 "sys.path[:0] = ['harness', 'scripts']; import run_eval; "
+                 "print(repr(run_eval.probe_arm_sandbox()))\"` prints `''` when the "
+                 "fence is proven;",
+                 "- the eval runner routine session's final message.",
+                 "", "Fix the cause in this repository (a harness change with its "
+                 "regression test) and open a pull request; the sweep closes this issue "
+                 "once the routine delivers again.",
                  "", f"The rule: `{DOCS}` and `scripts/plan_week.py`, OUTAGES and THE "
                  "CIRCUIT BREAKER."]
     if run_url:
@@ -468,6 +495,8 @@ def labels_of(action: dict) -> list:
     """The labels an action's commands put on an issue."""
     if action["action"] == "create-issue" and action["kind"] in READY_KINDS:
         return [READY_LABEL, action["kind"]]
+    if action["action"] == "create-issue" and action["kind"] in FAILURE_KINDS:
+        return [READY_LABEL, "half-built-or-broken"]
     if action["action"] == "create-issue" and action["kind"] == LOST_ATTEMPT:
         return ["half-built-or-broken"]
     if action["action"] == "add-label":

@@ -227,9 +227,13 @@ class WorkItemIssueTests(unittest.TestCase):
         self.assertIn("<!-- skills-evals:needs-fixtures:guidance/example-section -->", bodies)
         self.assertIn("0.04", bodies["<!-- skills-evals:needs-harder-fixtures:writing-adrs -->"])
         self.assertIn("`Refs`", bodies["<!-- skills-evals:needs-fixtures:guidance/example-section -->"])
-        # Lost-fire issues stay unlabeled.
-        code, calls, _ = self.run_main({"routine_down": False, "work": [BROKEN]}, [])
-        self.assertNotIn("--label", next(a for a, _ in calls if a[:2] == ["issue", "create"]))
+        # Fixture-broken and outage issues go to the fleet worker too
+        # (2026-12-11: 36 empty routine runs had no actor).
+        for item in (BROKEN, OUTAGE):
+            code, calls, _ = self.run_main({"routine_down": False, "work": [item]}, [])
+            args = next(a for a, _ in calls if a[:2] == ["issue", "create"])
+            labels = [args[i + 1] for i, a in enumerate(args) if a == "--label"]
+            self.assertEqual(labels, ["agent-ready", "half-built-or-broken"])
 
     def test_a_fixture_need_closes_only_when_the_plan_judged_its_subject(self):
         body = "<!-- skills-evals:needs-harder-fixtures:writing-adrs -->\n"
@@ -425,10 +429,11 @@ class WorkItemIssueTests(unittest.TestCase):
         # Present already: nothing is created.
         code, calls, _ = self.run_main({"routine_down": False, "work": [self.HARDER]}, [])
         self.assertFalse([a for a, _ in calls if a[:2] == ["label", "create"]])
-        # Lost-fire items use no label, so no label is listed or created.
+        # A lost-fire item's labels are created when missing, like any other.
         code, calls, _ = self.run_main({"routine_down": False, "work": [BROKEN]}, [],
                                        gh=FakeGh([], labels=set()))
-        self.assertFalse([a for a, _ in calls if a[0] == "label" or "/labels" in a[-3]])
+        self.assertEqual([a[2] for a, _ in calls if a[:2] == ["label", "create"]],
+                         ["agent-ready", "half-built-or-broken"])
 
     def test_a_label_another_run_created_is_fine_and_a_missing_one_stops_the_run(self):
         gh = FakeGh([], labels={"agent-ready"}, fail_create=True, race=True)
