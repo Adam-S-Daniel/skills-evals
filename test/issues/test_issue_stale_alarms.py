@@ -51,8 +51,10 @@ class StaleAlarms(unittest.TestCase):
         if home:
             env["DASHBOARD_HOME"] = str(self.home)
         env["REFRESH_WORK"] = str(self.work)
-        return subprocess.run(["python3", "-I", str(HELPER), *args], env=env, check=False,
-                              capture_output=True, text=True, timeout=60)
+        # Through bash, as test_issue_dashboard_refresh_helpers.py does: bash execs python3 on
+        # this one file, so no argv here can name the suite.
+        return subprocess.run(["bash", "-c", 'exec python3 -I "$0" "$@"', str(HELPER), *args], env=env,
+                              check=False, capture_output=True, text=True, timeout=60)
 
     def count(self, *args):
         r = self.run_helper(*args)
