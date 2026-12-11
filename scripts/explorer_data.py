@@ -2690,7 +2690,8 @@ def build(tree: Path, roster_path: Path, policy_path: Path, evals_dir: Path, as_
     if not private:
         listed_skills -= plan_week.private_skills(evals_dir)
     evals_doc = explorer_public.build_evals(tree, gates.RESULTS_BLOB, listed_skills,
-                                            {s["id"] for s in sections}, spend and not private)
+                                            {s["id"] for s in sections}, spend and not private,
+                                            evals_dir, {a["id"] for a in roster["arms"]})
     if private:
         # The public-only sections: unknown here, never read.
         lesson_doc = hooks = funnel = activity_doc = fixture_queue = fires = None
