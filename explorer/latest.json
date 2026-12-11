@@ -15,7 +15,7 @@
   "unlisted_resets": 0
  },
  "activity": {
-  "fetched_at": "2026-12-11T22:11:48Z",
+  "fetched_at": "2026-12-11T22:17:29Z",
   "issues": [
    {
     "created_at": "2026-12-01T02:21:52Z",
@@ -633,6 +633,18 @@
   "runs": [
    {
     "conclusion": "success",
+    "created_at": "2026-12-11T21:54:51Z",
+    "event": "workflow_dispatch",
+    "repo": "Adam-S-Daniel/skills-evals",
+    "run_id": 48883920388,
+    "state": "completed",
+    "title": "Routine eval watchdog",
+    "updated_at": "2026-12-11T22:14:32Z",
+    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/48883920388",
+    "workflow": "Routine eval watchdog"
+   },
+   {
+    "conclusion": "success",
     "created_at": "2026-12-11T22:10:48Z",
     "event": "workflow_run",
     "repo": "Adam-S-Daniel/skills-evals",
@@ -1014,18 +1026,6 @@
     "updated_at": "2026-12-11T22:01:34Z",
     "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/48882143249",
     "workflow": "Weekly routine evals"
-   },
-   {
-    "conclusion": null,
-    "created_at": "2026-12-11T21:54:51Z",
-    "event": "workflow_dispatch",
-    "repo": "Adam-S-Daniel/skills-evals",
-    "run_id": 48883920388,
-    "state": "in_progress",
-    "title": "Routine eval watchdog",
-    "updated_at": "2026-12-11T21:54:56Z",
-    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/48883920388",
-    "workflow": "Routine eval watchdog"
    },
    {
     "conclusion": "success",
@@ -4112,7 +4112,7 @@
     "workflow": "Scheduled-run health audit"
    }
   ],
-  "since": "2026-11-27T22:11:48Z"
+  "since": "2026-11-27T22:17:29Z"
  },
  "agent_made": {
   "items": [
@@ -5541,7 +5541,7 @@
     "created": "2026-08-25T17:42:00Z",
     "id": "two-setup-gaps",
     "impact": {
-     "current_text_runs": 27,
+     "current_text_runs": 28,
      "verdict": "insufficient"
     },
     "kind": "section",
@@ -6647,9 +6647,9 @@
      "runs": 10
     },
     "no_scored_trials": {
-     "cost_unknown": 67,
+     "cost_unknown": 69,
      "cost_usd": 0.0,
-     "runs": 67
+     "runs": 69
     },
     "over_cap": {
      "cost_unknown": 0,
@@ -6672,9 +6672,9 @@
      "runs": 277
     }
    },
-   "cost_unknown": 77,
+   "cost_unknown": 79,
    "cost_usd": 1089.54556546,
-   "total": 4044
+   "total": 4046
   },
   "guidance": {
    "by_reason": {
@@ -6704,9 +6704,9 @@
      "runs": 27
     },
     "no_scored_trials": {
-     "cost_unknown": 42,
+     "cost_unknown": 44,
      "cost_usd": 0.0,
-     "runs": 42
+     "runs": 44
     },
     "over_cap": {
      "cost_unknown": 0,
@@ -6724,9 +6724,9 @@
      "runs": 174
     }
    },
-   "cost_unknown": 42,
+   "cost_unknown": 44,
    "cost_usd": 132.629690315,
-   "total": 1257
+   "total": 1259
   },
   "removed": {
    "by_reason": {
@@ -65647,7 +65647,7 @@
     "origin_kind": "invented",
     "path": "evals/guidance/two-setup-gaps/durable-machine-marketplace",
     "request": "https://github.com/Adam-S-Daniel/skills-evals/issues/873",
-    "runs": 4,
+    "runs": 5,
     "source": null,
     "subject": "guidance/two-setup-gaps",
     "waiting": null,
@@ -65865,7 +65865,7 @@
     "without_pass_rate": 0.9409722222222222
    }
   ],
-  "generated_at": "2026-12-11T22:10:47Z",
+  "generated_at": "2026-12-11T22:16:31Z",
   "requests": [
    {
     "claimed": true,
@@ -66932,7 +66932,7 @@
   "totals": {
    "cost_points": null,
    "cost_usd": null,
-   "fixture_runs": 464,
+   "fixture_runs": 465,
    "fixtures_invented": 53,
    "fixtures_real_work": 9,
    "prs_merged": 61,
@@ -66941,7 +66941,7 @@
    "requests_open": 3
   }
  },
- "generated_at": "2026-12-11T22:09:38Z",
+ "generated_at": "2026-12-11T22:15:01Z",
  "guidance": {
   "removed": [
    {
@@ -109722,7 +109722,7 @@
      "no_help": 0.0,
      "no_help_pairs": null
     },
-    "current_text_runs": 27,
+    "current_text_runs": 28,
     "decisions": [
      {
       "class": "insufficient",
@@ -109794,14 +109794,14 @@
        "runs": 24
       },
       "no_scored_trials": {
-       "cost_unknown": 22,
+       "cost_unknown": 24,
        "cost_usd": 0.0,
-       "runs": 22
+       "runs": 24
       }
      },
-     "cost_unknown": 22,
+     "cost_unknown": 24,
      "cost_usd": 1.9075132,
-     "total": 46
+     "total": 48
     },
     "heading": "Two setup gaps you may close, and must not nag about",
     "id": "two-setup-gaps",
@@ -110090,13 +110090,13 @@
      {
       "class": "discarded",
       "context": "2c232c0c617e",
-      "cost_unknown": 6,
+      "cost_unknown": 8,
       "cost_usd": 0.0,
       "date": "2026-12-11",
       "fixture_digest": "b822e436b49e",
       "model": "claude-sonnet-5-5",
       "reason": "no_scored_trials",
-      "runs": 6
+      "runs": 8
      }
     ],
     "runs": [
@@ -162014,12 +162014,12 @@
  "source": {
   "repository": "Adam-S-Daniel/skills-evals",
   "repository_commit": "e86d2de947233f195366eec0e33ad2f7684f1e0c",
-  "results_commit": "845255be762fe7d7d782adafe0637eaeec745375"
+  "results_commit": "e901490833f3287443f592098fd45dcf22a9e929"
  },
  "spend": {
   "generated_at": "2026-12-11T12:37:09Z",
   "rates": {
-   "eval_usd_per_point": 17.170013142181357,
+   "eval_usd_per_point": 17.170256716508895,
    "scheduled_task_usd_per_point": 12.349999999999998,
    "thread_usd_per_point": 19.031793415253553
   },
@@ -162027,15 +162027,15 @@
   "scheduled_model": "each scheduled task's recorded runs a week times its median run cost, repeated for every week from the first recorded run; the current week for its elapsed part",
   "total": {
    "api_usd": 220.08513450499998,
-   "cost_per_verdict": 221.82055658814463,
-   "run_points": 105.45458051593427,
-   "run_usd": 1759.575886120001,
+   "cost_per_verdict": 221.82961843814462,
+   "run_points": 105.4598095455462,
+   "run_usd": 1759.684628320001,
    "scheduled_points": 55.2377051362538,
    "scheduled_since": "2026-10-26",
    "scheduled_usd": 682.1856584327344,
    "since": "2026-10-19",
    "thread_spend_usd": 7368.40330327,
-   "usd": 2661.8466790577354,
+   "usd": 2661.9554212577355,
    "verdicts": 12,
    "verdicts_including_removed": 15
   },
@@ -162045,8 +162045,8 @@
     "eval_runs": 9,
     "plan": null,
     "plan_meter_points": 0,
-    "run_points": 0.4084189622591957,
-    "run_usd": 7.778099800000001,
+    "run_points": 0.41364799187112167,
+    "run_usd": 7.886842000000001,
     "scheduled_points": 4.638498025322622,
     "scheduled_usd": 57.285450612734365,
     "table": "2026-11-20",
