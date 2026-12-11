@@ -615,6 +615,7 @@ function buildStrings(you) {
   impactUseWeeks: 'Git hook runs and blocks by week',
   agentMade: 'Made by agents',
   agentMadeNote: (since) => 'Targets by who made them: an agent, the loop or a person. "After the rule" counts agent-made ones from ' + since + ' on, when the guidance began asking agents for them.',
+  agentMadeUnmatched: (parts) => 'Not counted: ' + parts + ' name nothing this page lists.',
   agentMadeKinds: { check: 'Git hook checks', skill: 'Skills', section: 'Guidance sections' },
   agentMadeKind: { check: 'Check', skill: 'Skill', section: 'Section' },
   colEnforces: 'What it enforces',
