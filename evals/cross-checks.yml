@@ -172,7 +172,8 @@ checks:
     kind: no_repeat
     description: >-
       An agent-ready issue nobody has claimed, blocked or held must not wait
-      more than a week.
+      more than three days (a healthy worker takes up to 3 issues a run, 4
+      runs a day).
     caught:
       case: >-
         The fleet worker's maintenance runs skipped the whole issue pass and
@@ -180,7 +181,7 @@ checks:
       ref: https://github.com/Adam-S-Daniel/_agent-guidance/issues/603
       date: 2026-11-18
     since: 2026-12-08
-    days: 7
+    days: 3
     issues:
       repos:
         - Adam-S-Daniel/skills-evals
