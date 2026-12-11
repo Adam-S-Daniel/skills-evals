@@ -76,8 +76,12 @@ run exactly that old is not yet stale. `--as-of` is the clock; no wall-clock
 time is read. One row that is not stale keeps the whole subject on the
 lifecycle above. `regressions/latest.json` on the results branch still records
 the fall, and a new measurement that still regresses files a new issue. An
-issue labeled `on-hold` is not looked at here (the script reads no labels), so
-this rule, like the two above, can close one.
+issue labeled `on-hold` is never closed or edited, by this rule or any other in
+the lifecycle (ON HOLD).
+
+ON HOLD (2026-12-11). An open issue labeled `on-hold` is the owner's pause: the
+plan answers `none` for its subject whatever the lifecycle says, and opens no
+second issue beside it.
 
 A failed `gh` call for one subject is recorded and the others still run; the
 exit code is then 1. Exit 2 is bad input (policy, roster, `--as-of`). `gh`
@@ -115,6 +119,8 @@ REGISTRY_REPOS = {"adam-agentskills": "Adam-S-Daniel/adam-agentskills",
 MARKERS = {"skill": "<!-- skills-evals:regression:{id} -->",
            "guidance": "<!-- skills-evals:regression:guidance:{id} -->"}
 RUN_PREFIX = "Workflow run: "
+#: The owner's pause: an issue that carries it is never closed or edited (ON HOLD).
+HOLD_LABEL = "on-hold"
 CLOSING = ("This issue is closed by the next measurement that is no longer a regression "
            "(the daily `regression` job in skill-coverage.yml), once the loop decides "
            "the subject, or once no run has measured these cells for the policy's "
@@ -139,20 +145,23 @@ def marker(subject: str, ident: str) -> str:
 
 def fetch_issues(gh) -> list:
     """Every issue github-actions[bot] opened in skills-evals, any state:
-    [{"number", "body", "state"}]."""
+    [{"number", "body", "state", "labels"}]."""
     text = gh(["api", "--paginate", f"repos/{EVALS_REPO}/issues?state=all&per_page=100",
                "--jq", ".[] | select(.pull_request == null) | "
                        "{number: .number, body: (.body // \"\"), "
-                       "author: .user.login, state: .state}"])
+                       "author: .user.login, state: .state, "
+                       "labels: [.labels[].name]}"])
     out = []
     for item in retire_skill._json_lines(text):
         if item.get("author") != retire_skill.ISSUE_AUTHOR:
             continue
         number, state, body = item.get("number"), item.get("state"), item.get("body")
+        labels = item.get("labels")
         if type(number) is not int or number < 1 or state not in ("open", "closed") \
-                or not isinstance(body, str):
+                or not isinstance(body, str) or not isinstance(labels, list) \
+                or not all(isinstance(label, str) for label in labels):
             raise retire_skill.RetireError("an issue record from the API is malformed")
-        out.append({"number": number, "body": body, "state": state})
+        out.append({"number": number, "body": body, "state": state, "labels": labels})
     return out
 
 
@@ -455,6 +464,10 @@ def plan(doc: dict, issues: list, registries: dict, guidance_dir, git, run_url,
                 action["reason"] = ("insufficient evidence either way"
                                     if verdict == "insufficient" and found
                                     else "nothing to do")
+            if action["action"] != "none" and found and HOLD_LABEL in found.get("labels", ()):
+                action = {"subject": subject, "id": ident, "verdict": verdict,
+                          "action": "none", "issue": found["number"],
+                          "reason": "the owner holds the issue (on-hold)"}
             actions.append(action)
     return actions
 

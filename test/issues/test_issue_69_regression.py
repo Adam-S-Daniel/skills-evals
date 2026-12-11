@@ -536,8 +536,9 @@ class FakeGh:
         return ""
 
 
-def record(number, body, author=BOT, state="open"):
-    return {"number": number, "body": body, "author": author, "state": state}
+def record(number, body, author=BOT, state="open", labels=()):
+    return {"number": number, "body": body, "author": author, "state": state,
+            "labels": list(labels)}
 
 
 def fake_git(log=""):

@@ -20,8 +20,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import regression  # noqa: E402
 import regression_issue  # noqa: E402
 import yaml  # noqa: E402
+import retire_skill  # noqa: E402
 from test_issue_69_regression import (  # noqa: E402
-    MODELS, POLICIES, fake_git, index_of, record, series)
+    MODELS, POLICIES, FakeGh, fake_git, index_of, record, series)
 
 # `series("alpha", [4, 4, 4, 2, 2, 2])` regresses and its newest run is
 # 2026-10-06T00:00:00Z, so 14 days later is the boundary.
@@ -133,6 +134,46 @@ class StaleTests(unittest.TestCase):
         self.assertEqual(refreshed["action"], "update-issue")
         again = planned(doc, [record(7, refreshed["body"])])[("skill", "alpha")]
         self.assertEqual(again["action"], "none")
+
+
+class OnHoldTests(unittest.TestCase):
+    """ON HOLD: the owner's pause outranks every rule of the lifecycle."""
+
+    def held(self, doc, body=MARKER, **more):
+        return planned(doc, [record(7, body, labels=["on-hold"])], **more)[("skill", "alpha")]
+
+    def test_a_stale_regression_does_not_close_a_held_issue(self):
+        action = self.held(doc_of(series("alpha", REGRESSING), JUST_PAST))
+        self.assertEqual((action["action"], action["issue"]), ("none", 7))
+        self.assertIn("on-hold", action["reason"])
+        self.assertEqual(regression_issue.commands(action), [])
+
+    def test_a_recovery_a_verdict_or_a_removal_does_not_close_a_held_issue(self):
+        recovered = self.held(doc_of(series("alpha", [4] * 6), BOUNDARY))
+        self.assertEqual(recovered["action"], "none")
+        doc = doc_of(series("alpha", REGRESSING), BOUNDARY)
+        self.assertEqual(self.held(doc, decided={("skill", "alpha"): "keep"})["action"], "none")
+        self.assertEqual(self.held(doc, removed={("skill", "alpha")})["action"], "none")
+
+    def test_a_held_issue_is_not_edited(self):
+        action = self.held(doc_of(series("alpha", REGRESSING), BOUNDARY))
+        self.assertEqual(action["action"], "none")
+        self.assertNotIn("body", action)
+
+    def test_another_label_changes_nothing(self):
+        doc = doc_of(series("alpha", REGRESSING), JUST_PAST)
+        action = planned(doc, [record(7, MARKER, labels=["agent-ready"])])[("skill", "alpha")]
+        self.assertEqual(action["action"], "close-issue")
+
+    def test_the_listing_carries_each_issues_labels(self):
+        issues = regression_issue.fetch_issues(FakeGh([record(7, MARKER, labels=["on-hold"])]))
+        self.assertEqual(issues[0]["labels"], ["on-hold"])
+
+    def test_a_record_without_labels_is_malformed(self):
+        broken = record(7, MARKER)
+        del broken["labels"]
+        with self.assertRaises(retire_skill.RetireError):
+            regression_issue.fetch_issues(FakeGh([broken]))
 
 
 class PolicyKeyTests(unittest.TestCase):
