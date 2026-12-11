@@ -1,0 +1,56 @@
+{
+ "schema_version": 3,
+ "run_id": "20261211T161241Z-1f1cad",
+ "mode": "improve",
+ "target": "ci-job-performance",
+ "exit_code": 1,
+ "outcome": "rejected",
+ "stage_reached": "candidate",
+ "trial_summaries": 30,
+ "agent_calls": 0,
+ "judge_calls": 0,
+ "agent_usd": 0,
+ "judge_usd": 0,
+ "guard_usd": 0,
+ "usd_unpriced_trials": 0,
+ "sides": {
+  "baseline": {
+   "trials": 15,
+   "usd": 0
+  },
+  "candidate": {
+   "trials": 15,
+   "usd": 0
+  }
+ },
+ "proposal": {
+  "calls": 1,
+  "usd": 0.1837218,
+  "input_tokens": 2,
+  "output_tokens": 1577,
+  "cache_read_input_tokens": 649,
+  "cache_creation_input_tokens": 7531
+ },
+ "trigger_calls": null,
+ "models": {
+  "arm": "claude-sonnet-5-5",
+  "proposal": "claude-fable-5-2"
+ },
+ "busy_seconds": 156.0,
+ "span_seconds": null,
+ "snapshots": 0,
+ "omitted": 0,
+ "first": null,
+ "last": null,
+ "delta": null,
+ "delta_reason": "fewer_than_two_snapshots",
+ "ended_at": "2026-12-11T16:16:39.945731Z",
+ "points": {
+  "points": 0.013395716947385922,
+  "low": 0.010323340790990778,
+  "high": 0.01508246318606172,
+  "usd": 0.1837218,
+  "complete": true,
+  "table": "2026-11-20"
+ }
+}
