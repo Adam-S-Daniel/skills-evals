@@ -2113,7 +2113,7 @@ def lost_attempt_items(records: list, grecords: list, now: datetime,
     """One `lost-attempt` item per improve or guidance-improve fire whose
     candidate the cost record says was accepted and the routine never pushed
     (outcome `lost`, scripts/improve_outcomes.py), within LOST_REPORT_WINDOW.
-    {mode, subject, fire_run, at}: the fire run id is the issue's key, so one
+    {mode, subject, fire_run, at, run_id}: the fire run id is the issue's key, so one
     lost attempt is one issue and the same attempt never files twice
     (skills-evals#1221). A private skill's attempt is left out: the issue is
     public."""
@@ -2124,8 +2124,8 @@ def lost_attempt_items(records: list, grecords: list, now: datetime,
             at = outcomes_mod.parse_time(row["at"])
             if row["outcome"] == "lost" and row[key] not in private \
                     and at is not None and now - at <= LOST_REPORT_WINDOW:
-                items.append({"mode": mode, "subject": row[key],
-                              "fire_run": row["fire_run"], "at": row["at"]})
+                items.append({"mode": mode, "subject": row[key], "fire_run": row["fire_run"],
+                              "at": row["at"], "run_id": row["run_id"]})
     return items
 
 

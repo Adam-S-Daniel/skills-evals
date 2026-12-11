@@ -157,6 +157,9 @@ _SECTION = re.compile(r"[a-z0-9][a-z0-9-]{0,63}")
 _FIXTURE = re.compile(r"evals/[A-Za-z0-9._/-]{1,200}")
 _MODEL = re.compile(r"claude-[a-z0-9][a-z0-9.-]{0,62}|[a-z0-9][a-z0-9.-]{0,62}")
 _START = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z")
+#: An eval run id (scripts/improve_outcomes.py RUN_ID_RE): a lost attempt's
+#: cost record names one.
+_RUN_ID = re.compile(r"[0-9]{8}T[0-9]{6}Z-[0-9a-f]{6}")
 RUN_PREFIX = regression_issue.RUN_PREFIX
 DOCS = "docs/how-it-works.md"
 
@@ -186,8 +189,10 @@ def key_of(item: dict) -> str:
         if type(run) is not int or run <= 0 or item.get("mode") not in ("improve", "guidance-improve") \
                 or not isinstance(subject, str) or not (_SKILL.fullmatch(subject)
                                                        or _SECTION.fullmatch(subject)) \
-                or not (isinstance(item.get("at"), str) and _START.fullmatch(item["at"])):
-            raise ValueError("a lost-attempt item has no valid mode, subject, fire_run and at")
+                or not (isinstance(item.get("at"), str) and _START.fullmatch(item["at"])) \
+                or not (isinstance(item.get("run_id"), str) and _RUN_ID.fullmatch(item["run_id"])):
+            raise ValueError("a lost-attempt item has no valid mode, subject, fire_run, at "
+                             "and run_id")
         return str(run)
     if item.get("kind") == "fixture-broken":
         fixture, model = item.get("fixture"), item.get("model")
@@ -354,9 +359,10 @@ def body_of(item: dict, key: str, run_url: str | None) -> tuple:
         title = f"Lost improve attempt: {item['subject']} (fire run {key})"
         lines = [marker(LOST_ATTEMPT, key), "",
                  f"The {what} `{item['subject']}` improve fire {item['at']} (fire run "
-                 f"{key}) ended with an accepted candidate in its cost record "
-                 "(`improve-costs/<run id>.json` on `persistent/eval-results`) and the "
-                 "routine never pushed a candidate branch. The planner counts it as "
+                 f"{key}) ended with an accepted candidate in the cost record of run "
+                 f"`{item['run_id']}` (`improve-costs/{item['run_id']}.json` on "
+                 "`persistent/eval-results`) and "
+                 "the routine never pushed a candidate branch. The planner counts it as "
                  "lost, not rejected: no rejection cooldown starts, and it counts "
                  "toward the infrastructure retry streak.",
                  "", "What to check, in order:",
@@ -367,7 +373,8 @@ def body_of(item: dict, key: str, run_url: str | None) -> tuple:
                  "`routine-guidance-improve-pushed.yml` ever ran for that fire;",
                  "- the section or skill's later attempts: a streak of lost fires is "
                  "the routine's, not the subject's.",
-                 "", "The sweep closes this issue once the attempt is a week old.",
+                 "", "The sweep closes this issue once the attempt is a week old. Closed "
+                 "sooner by a person, it is not filed again.",
                  "", "The rule: `scripts/improve_outcomes.py`, LOST (skills-evals#1221)."]
     elif item["kind"] == "fixture-broken":
         title = f"Fixture broken: {item['fixture']} on {item['model']}"
@@ -470,6 +477,11 @@ def open_issues(issues: list) -> dict:
     return found
 
 
+def closed_markers(issues: list) -> dict:
+    """{(kind, key): lowest-numbered closed issue} over every marker line."""
+    return open_issues([{**i, "state": "open"} for i in issues if i["state"] == "closed"])
+
+
 def judged_subjects(items: dict) -> tuple:
     """(the marker keys of every skill and section whose headroom the plan
     measured, the skills its trigger lane judged)."""
@@ -522,13 +534,19 @@ def plan(items: dict, issues: list, run_url: str | None) -> list:
         if isinstance(item, dict) and item.get("kind") in KINDS:
             listed[(item["kind"], key_of(item))] = item
     existing = open_issues(issues)
+    closed = closed_markers(issues)
     actions = []
     ready = []
     for (kind, key), item in sorted(listed.items()):
         found = existing.get((kind, key))
         action = {"kind": kind, "key": key, "issue": found["number"] if found else None,
                   "action": "none", "reason": "the open issue stands"}
-        if not found:
+        if not found and kind == LOST_ATTEMPT and (kind, key) in closed:
+            # One lost attempt is one issue: a person who closed it inside
+            # the report window has seen it (skills-evals#1221).
+            action.update(issue=closed[(kind, key)]["number"],
+                          reason="its issue was closed; one lost attempt files once")
+        elif not found:
             title, body = body_of(item, key, run_url)
             action.update(action="create-issue", reason="no open issue",
                           title=title, body=body)
