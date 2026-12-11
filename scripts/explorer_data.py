@@ -2510,6 +2510,27 @@ def removal_policy_figures(inputs: dict | None) -> dict | None:
             "floor_weeks": policy["floor_weeks"]}
 
 
+def computed_reasons(tree: Path) -> dict:
+    """{model id: reason, labeled with the computed roster's date} from
+    `roster/latest.json` on the results branch, or {} when it is missing or
+    malformed. Seats come from the committed `evals/roster.yml` (ADR 0001);
+    that file's reason quotes the usage shares of the run that last changed
+    a seat, so the explorer shows the newest computed reason for the same
+    model instead, dated with its `generated_at` (#1288). Untrusted text:
+    only shown, never used to pick a seat."""
+    try:
+        doc = json.loads((tree / "roster" / "latest.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    stamp = doc.get("generated_at") if isinstance(doc, dict) else None
+    if not (isinstance(stamp, str) and len(stamp) >= 10):
+        return {}
+    seats = [*(doc.get("arms") or []), doc.get("judge")]
+    return {e["id"]: f"{e['reason'].strip()} (computed {stamp[:10]})" for e in seats
+            if isinstance(e, dict) and isinstance(e.get("id"), str)
+            and isinstance(e.get("reason"), str) and e["reason"].strip()}
+
+
 def build(tree: Path, roster_path: Path, policy_path: Path, evals_dir: Path, as_of: str,
           repository_commit: str, results_commit: str, registries: dict | None = None,
           guidance_dir: Path | None = None, manifest: list | None = None,
@@ -2555,6 +2576,7 @@ def build(tree: Path, roster_path: Path, policy_path: Path, evals_dir: Path, as_
     census_rows, coverage = (private_subjects if private
                              else public_census(load_census(tree)))
     roster = yaml.safe_load(roster_path.read_text(encoding="utf-8"))
+    fresh = computed_reasons(tree)
     by_skill, by_section = skill_runs(index), guidance_runs(index)
     now = plan_week._stamp_time(compact)
     queue, cells = {}, []
@@ -2715,10 +2737,11 @@ def build(tree: Path, roster_path: Path, policy_path: Path, evals_dir: Path, as_
         "newest_run": max(stamps, default=None),
         "source": {"repository": source_repository,
                    "repository_commit": repository_commit, "results_commit": results_commit},
-        "roster": {"arms": [{"model": a["id"], "reason": a.get("reason")}
+        "roster": {"arms": [{"model": a["id"], "reason": fresh.get(a["id"], a.get("reason"))}
                             for a in roster["arms"]],
                    "judge": {"model": roster["judge"]["id"],
-                             "reason": roster["judge"].get("reason")}},
+                             "reason": fresh.get(roster["judge"]["id"],
+                                                 roster["judge"].get("reason"))}},
         # max_runs_per_cell (2026-11-03) is absent from an older gates file.
         "policy": {**{k: policy[k] for k in ("benefit_confidence", "retire_confidence",
                                              "min_cli_versions", "objective_margin")},

@@ -156,6 +156,21 @@ class ShapeAndMathTests(unittest.TestCase):
     def skill(self, name):
         return next(s for s in self.doc["skills"] if s["name"] == name)
 
+    def test_the_roster_shows_the_computed_reason_dated_not_the_stale_committed_one(self):
+        # #1288: seats stay the committed file's; the reason text for the same
+        # model is the newest computed one, labeled with its generated_at.
+        self.t.write_json("roster/latest.json", {
+            "generated_at": "2026-11-15T10:00:00Z",
+            "arms": [{"id": "model-a", "reason": "carries 81.6% of usage"},
+                     {"id": "model-other", "reason": "not a committed seat"}],
+            "judge": {"id": "model-j", "reason": "   "}})
+        r = self.t.build()["roster"]
+        self.assertEqual(r["arms"], [{"model": "model-a",
+                                      "reason": "carries 81.6% of usage (computed 2026-11-15)"}])
+        self.assertEqual(r["judge"]["reason"], "invented judge reason")  # blank: committed text
+        self.t.write_json("roster/latest.json", {"arms": [{"id": "model-a", "reason": "x"}]})
+        self.assertEqual(self.t.build()["roster"]["arms"][0]["reason"], "invented reason a")
+
     def test_top_level_keys_and_types(self):
         d = self.doc
         # No `broken_unknown`: #544's alert is retired (#559).
