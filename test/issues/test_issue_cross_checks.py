@@ -201,7 +201,7 @@ def fake_digest(directory: Path) -> str:
     return hashlib.sha256((directory / "fixture.yaml").read_bytes()).hexdigest()
 
 
-def write_fixture(root: Path, text: str = "name: fix\n") -> str:
+def write_fixture(root: Path, text: str = "name: fix\nsetup: bash $WORKSPACE/setup.sh\n") -> str:
     folder = root / "evals" / "guidance" / "sec" / "fix"
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "fixture.yaml").write_text(text)
@@ -475,8 +475,24 @@ class MissingEvidenceTests(unittest.TestCase):
     def test_an_edited_fixture_starts_over(self):
         def write(root: Path):
             evidence_tree()(root)
-            write_fixture(root, "name: fix\nsetup_timeout_s: 20\n")
+            write_fixture(root, "name: fix\nsetup: bash $WORKSPACE/setup.sh\nsetup_timeout_s: 20\n")
         self.assertEqual(self.read(write).status, "pass")
+
+    def test_a_fixture_with_no_setup_or_deps_is_not_read(self):
+        # skills-evals#1263: a seed-only fixture's workspace is a plain copy, so
+        # a file missing in every arm is one no agent wrote, not an unbuilt
+        # workspace (writing-adrs/pr-body-outgrows-itself's ADR 0003). The
+        # digest is held fixed so only the setup/deps declaration differs.
+        for text, status in (("name: fix\n", "pass"), ("name: fix\ndeps: [jq]\n", "fail")):
+            with self.subTest(fixture=text), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                evidence_tree()(root)
+                folder = root / "evals" / "guidance" / "sec" / "fix"
+                recorded = fake_digest(folder)
+                (folder / "fixture.yaml").write_text(text)
+                env = cc.Env(doc_base(), root, FakeGh(), NOW, evals=root / "evals",
+                             digest=lambda _d, recorded=recorded: recorded)
+                self.assertEqual(cc.evaluate(self.CHECK, env).status, status)
 
     def test_no_results_checkout_reads_unknown(self):
         self.assertEqual(cc.evaluate(self.CHECK, cc.Env(doc_base(), None, FakeGh(), NOW)).status,
