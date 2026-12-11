@@ -280,6 +280,8 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import agent_made  # noqa: E402
+import allowance_guard  # noqa: E402
+import budget as budget_file  # noqa: E402
 import compute_gates  # noqa: E402
 import account_week  # noqa: E402  (harness/, via compute_gates)
 import copy_alert_issues  # noqa: E402
@@ -1941,7 +1943,21 @@ def load_removal_state(path: Path | None, repository: str = DEFAULT_SOURCE_REPOS
     return {"prs": prs, "issues": issues}
 
 
-def removal_of(kind: str, name: str, verdict, state: dict | None) -> dict | None:
+def pace_held(tree: Path, budget: Path, now: datetime) -> bool:
+    """Whether the allowance guard's pace hold refuses every fire at `now`,
+    read as `allowance_guard.py hold` reads it; False when it cannot be read.
+    The loop worker's runs are skipped while it holds (#1250)."""
+    try:
+        limits = budget_file.load_budget(budget)
+        _, used, elapsed = allowance_guard.pace(
+            allowance_guard.ingested_runs(tree, now), limits, now)
+        return allowance_guard.ahead_of_pace(used, elapsed, limits)
+    except (allowance_guard.GuardError, budget_file.BudgetError, OSError, ValueError):
+        return False
+
+
+def removal_of(kind: str, name: str, verdict, state: dict | None,
+               paced: bool = False) -> dict | None:
     """Where a subject's removal stands: {"state", "url"?, "since"?}, or None
     for a subject that is not being removed. `state` is `load_removal_state`'s
     result (None: unknown). First match: a merged removal pull request
@@ -1950,7 +1966,8 @@ def removal_of(kind: str, name: str, verdict, state: dict | None) -> dict | None
     (blocked), one labeled agent-ready or agent-working (worker), then the
     verdict alone: retire-pending (waiting-turn), a closed issue or
     closed-unmerged pull request (declined), else queued for the bot's next
-    daily run. A closed pull request the loop withdrew is a pause, so it
+    daily run. `paced` (the pace hold holds) marks a `worker` removal
+    `waiting: "pace-hold"`: the loop worker is skipped until it lifts. A closed pull request the loop withdrew is a pause, so it
     reads queued, not declined. An open issue labeled `on-hold` is the
     owner's (`reason: on-hold`). A merged or closed removal only counts while the verdict is
     still a retire one, so a skill that came back is not shown as removed."""
@@ -1987,7 +2004,10 @@ def removal_of(kind: str, name: str, verdict, state: dict | None) -> dict | None
             return found("blocked", row)
     for row in opened:
         if row["labels"] & set(working) or not row["proposal"]:
-            return found("worker", row)
+            out = found("worker", row)
+            if paced:
+                out["waiting"] = "pace-hold"
+            return out
     if not retiring:
         return None
     if verdict == "retire-pending":
@@ -2556,6 +2576,8 @@ def build(tree: Path, roster_path: Path, policy_path: Path, evals_dir: Path, as_
                              else public_census(load_census(tree)))
     roster = yaml.safe_load(roster_path.read_text(encoding="utf-8"))
     by_skill, by_section = skill_runs(index), guidance_runs(index)
+    paced = (evals_dir / "budget.yml").is_file() and pace_held(
+        tree, evals_dir / "budget.yml", plan_week._stamp_time(compact))
     now = plan_week._stamp_time(compact)
     queue, cells = {}, []
     if (evals_dir / "scheduled.yml").is_file():
@@ -2612,7 +2634,7 @@ def build(tree: Path, roster_path: Path, policy_path: Path, evals_dir: Path, as_
                        "runs": by_skill.get(name, [])})
 
     for subject in skills:
-        removal = removal_of("skill", subject["name"], subject["verdict"], removal_state)
+        removal = removal_of("skill", subject["name"], subject["verdict"], removal_state, paced)
         if removal:
             subject["removal"] = removal
     removed_list = removed_skills(registries)
@@ -2646,7 +2668,7 @@ def build(tree: Path, roster_path: Path, policy_path: Path, evals_dir: Path, as_
             "runs": runs if alone else without_alone(runs)})
 
     for subject in sections:
-        removal = removal_of("guidance", subject["id"], subject["verdict"], removal_state)
+        removal = removal_of("guidance", subject["id"], subject["verdict"], removal_state, paced)
         if removal:
             subject["removal"] = removal
     without_test(sections)
