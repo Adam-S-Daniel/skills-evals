@@ -627,8 +627,8 @@ OUTAGE_EXCUSES = 1
 #: A `routine-outage` work item is listed for an outage whose first fire is this recent.
 OUTAGE_REPORT_WINDOW = timedelta(hours=24)
 #: A `lost-attempt` work item is listed for a lost improve attempt this recent
-#: (skills-evals#1221): long enough that a sweep or two sees it, short enough
-#: that the issue closes itself once the attempt has been looked at.
+#: (skills-evals#1221): long enough that a sweep or two sees it. The issue
+#: closes once the attempt leaves this window, whether or not anyone acted on it.
 LOST_REPORT_WINDOW = timedelta(days=7)
 #: While the routine is down (#583), a probe this young with no landed run
 #: holds the next probe, and a fire this old with none counts toward the

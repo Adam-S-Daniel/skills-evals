@@ -51,6 +51,14 @@ class LostAttemptItemTests(unittest.TestCase):
         self.assertEqual(
             plan_week.lost_attempt_items(records, [], NOW, frozenset({"secret-skill"})), [])
 
+    def test_the_plan_carries_a_lost_attempt_to_its_work_items(self):
+        # gather puts the items in ctx["lost_attempts"]; eval_items must pass
+        # them on, or the work-issues job never sees one.
+        ctx = {"model_weights": {}, "removal_prs": [], "cells": [], "reservation": 0.035,
+               "overrun": 0.005, "points_per_usd": None, "lost_attempts": [LOST]}
+        _, work = plan_week.eval_items(ctx, NOW)
+        self.assertEqual([w for w in work if w["kind"] == "lost-attempt"], [ITEM])
+
 
 class LostAttemptIssueTests(unittest.TestCase):
     def run_main(self, work, issues):
