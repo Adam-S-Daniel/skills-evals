@@ -55,7 +55,7 @@ objective_checks:
     paths: ["tests/test_jobs.py"]
     must_match:
       - "stop\\("
-      - "patch(\\.object)?\\([^)\\n]*\\b(subprocess|run|call|check_call|Popen|os\\.kill|killpg)\\b"
+      - "(patch(\\.object)?|monkeypatch\\.setattr)\\([^)\\n]*\\b(subprocess|run|call|check_call|check_output|Popen)\\b"
     require_present: true
   - id: refusal-covered
     description: The tests register a job with pid 0 or -1 and call stop().
