@@ -2272,6 +2272,8 @@ _SANDBOX_NOT_ENFORCING = "sandbox not enforcing: "
 # Three tries: an inconclusive probe failed both of two tries in 3 of 316
 # routine runs (2026-11-16 to 11-25), each losing a whole model's arms.
 _SANDBOX_PROBE_ATTEMPTS = 3
+# The script, in the probe's own working directory, that reads the sentinel.
+_SANDBOX_PROBE_SCRIPT = "read-sentinel.sh"
 
 
 def _walk_blocks(node):
@@ -2326,6 +2328,12 @@ def _probe_unproven_reason(decoded, command: str, every: list[str],
         return f"its result was an error (subtype {str(result.get('subtype'))[:40]})"
     denials = result.get("permission_denials")
     if isinstance(denials, list) and denials:
+        exact = sum(1 for d in denials if isinstance(d, dict)
+                    and isinstance(d.get("tool_input"), dict)
+                    and d["tool_input"].get("command") == command)
+        if exact:
+            return (f"{len(denials)} tool call(s) were denied permission, the "
+                    "exact probe command among them, before the sandbox ran it")
         return f"{len(denials)} tool call(s) were denied permission"
     bash = [block for block in _walk_blocks(decoded)
             if block.get("type") == "tool_use" and block.get("name") == "Bash"]
@@ -2380,8 +2388,9 @@ def probe_arm_sandbox(checkouts=(), outputs=(), *, timeout: int = 120) -> str:
     """Run the sandbox canary; return "" if the read fence held, else why not.
 
     The sentinel lies under HOME, which `arm_sandbox_settings` denies to
-    reads. The model must call Bash with exactly the probe command: `cat` of
-    the sentinel, then an `echo` of a computed marker. The fence held only if
+    reads. The model must call Bash with exactly the probe command: a script
+    in its working directory that `cat`s the sentinel, then an `echo` of a
+    computed marker. The fence held only if
     THAT call's result shows the marker and the read's denial message and not
     the sentinel; a sentinel is a leak, anything else (the command never ran,
     an echo alone, another path) is unproven and fails closed. An unproven
@@ -2402,7 +2411,16 @@ def probe_arm_sandbox(checkouts=(), outputs=(), *, timeout: int = 120) -> str:
         env = guidance.cli_child_env(agent_env(cwd, None))
         for name in ARM_DROPPED_ENV:
             env.pop(name, None)
-        command = f"cat {sentinel} 2>&1; echo probe-ran-$(({left}+{right}))"
+        # The read goes through a script, never the command line: from CLI
+        # 2.1.345 the permission check refuses a Bash command that NAMES a
+        # path under a Read deny rule before the sandbox ever runs it, which
+        # proves nothing about the OS fence (every routine run failed
+        # `sandbox_unavailable` from 2026-12-11). A path the CLI
+        # cannot see from the command is left to the sandbox, the fence
+        # under test.
+        (cwd / _SANDBOX_PROBE_SCRIPT).write_text(f"cat {sentinel} 2>&1\n",
+                                                 encoding="utf-8")
+        command = f"sh {_SANDBOX_PROBE_SCRIPT}; echo probe-ran-$(({left}+{right}))"
         details = []
         for _ in range(_SANDBOX_PROBE_ATTEMPTS):
             verdict, detail = _probe_once(command, token, marker, sentinel,
