@@ -2,9 +2,11 @@
 
 A plain-English guide for someone who knows the fleet but has not worked in
 this repository. The technical method is in [`DESIGN.md`](../DESIGN.md), the
-operating record in [`HANDOFF.md`](../HANDOFF.md), and the live status board is
-[issue #126](https://github.com/Adam-S-Daniel/skills-evals/issues/126).
-Last revised 2026-10-26.
+operating record in [`HANDOFF.md`](../HANDOFF.md); its "Current state" section
+is the status board now that
+[issue #126](https://github.com/Adam-S-Daniel/skills-evals/issues/126) is
+closed and no longer updated. Live progress is in the open pull requests and
+issues. Last revised 2026-12-11.
 
 ## 1. What the system does
 
@@ -1659,11 +1661,11 @@ branch, which carries generated data only and is treated as untrusted input:
 |---|---|
 | `results/<fixture>/<timestamp>/report.md` | one page per run: prompt, per-arm objective score, judge score, cost, turns, duration |
 | `results/<fixture>/<timestamp>/{with_skill,without_skill}/summary.json` | the raw numbers behind the report, including token usage and every check's detail |
-| `badges/<fixture>.json` | the shields.io badge over the last five runs, rendered at the top of the README |
+| `badges/<skill>.json` | the shields.io badge over the last five runs, written only by a manual `eval.yml` dispatch (`scripts/make_badge.py`); the scheduled routine path does not refresh it, and the README links none |
 | `roster/latest.json` | the computed roster and proposal from the latest run (an exhibit, read by no decision) |
 | `usage/latest.json` | the usage census |
-| `coverage/latest.json`, `coverage/<run id>.json`, `badges/coverage.json` | the redacted skill coverage census and its badge, written only by `skill-coverage.yml` (`scripts/scaffold_skill_gaps.py`); the explorer reads `publication.as_of` from it |
-| `fixture-census/latest.json`, `fixture-census/<timestamp>.json`, `fixture-census/latest.md`, `badges/fixture-census.json` | the fixture census and its badge, written only by `propagation.yml`'s `coverage-publish` job (#660) |
+| `coverage/latest.json`, `coverage/<run id>.json`, `badges/coverage.json` | the redacted skill coverage census and its badge, written only by `skill-coverage.yml` (`scripts/scaffold_skill_gaps.py`); the explorer reads `publication.as_of` from it. There is no `coverage/latest.md`: the readable census page is `fixture-census/latest.md`, below |
+| `fixture-census/latest.json`, `fixture-census/<timestamp>.json`, `fixture-census/latest.md`, `badges/fixture-census.json` | the fixture census and its badge, written only by `propagation.yml`'s `coverage-publish` job (#660), including its `latest.md` |
 | `propagation/` | historical: the retired account-store audit's last result (no longer updated) |
 
 The most recent real run at the time of writing is
@@ -1894,6 +1896,8 @@ Two `evals/` directories aren't covered below because they aren't skill or guida
 
 ## 6. What is finished
 
+*This section is a September 2026 snapshot and has not been brought forward; for the current state read HANDOFF.md's "Current state" and the open issues.*
+
 - The harness, scorers, roster, propagation audit and seventeen A/B fixtures (the eighteenth section in the inventory, `guidance/_delivery`, is the delivery canary) are
   merged on `main` with CI green.
 - The roster redesign (PR #153) merged on 2026-09-21, the first real proposal
@@ -1904,6 +1908,8 @@ Two `evals/` directories aren't covered below because they aren't skill or guida
   day.
 
 ## 7. What is left, what blocks it, and what it would cost
+
+*This section is a September 2026 snapshot and has not been brought forward; for the current state read HANDOFF.md's "Current state" and the open issues.*
 
 Costs are ranges. "Points" are percent of the weekly Claude Code allowance,
 calibrated on 2026-09-21 when local sessions delivered the #152 merge (five
