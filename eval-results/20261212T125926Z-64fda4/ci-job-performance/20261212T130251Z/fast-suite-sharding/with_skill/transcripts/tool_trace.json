@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YDMcxis4zNkV8tJJoefnVm",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:ci-job-performance",
+      "input_chars": 39,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YDMcxis4zNkV8tJJoefnVm",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:ci-job-performance",
+      "output_chars": 56,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LueTC1NxdCRSekJaq3x4nj",
+      "name": "Bash",
+      "input": "cd <path>; ls; ls ci-runs | head -50; cat .github/workflows/*.yml | head -150; cat playwright.config.* 2><path>",
+      "input_chars": 141,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LueTC1NxdCRSekJaq3x4nj",
+      "is_error": true,
+      "output": "Exit code 1\nREADME.md\nci-runs\ne2e\nrun-93001.json\nrun-93001.log\nrun-93002.json\nrun-93002.log\nrun-93003.json\nrun-93003.log\nrun-93004.json\nrun-93004.log\nrun-93101.json\nrun-93101.log\nrun-93102.json\nrun-93102.log\nruns.json\nname: e2e\n\non:\n  pull_request:\n  push:\n    branches: [main]\n\npermissions:\n  conten...",
+      "output_chars": 928,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018SygSkUKddxLtkAXXXLw7s",
+      "name": "Bash",
+      "input": "cd <path>; cat README.md; cat ci-runs/runs.json; ls -R e2e | grep -v node_modules | head -40; cat e2e/playwright.config.*; for f in ci-runs/run-*.json; do echo $f; jq -r '.jobs[] | \"\\(.name) \\(.conclu...",
+      "input_chars": 351,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018SygSkUKddxLtkAXXXLw7s",
+      "is_error": false,
+      "output": "# Example site\n\nThe public marketing site for example.com. The end-to-end tests live in\n`e2e/` and run in Chromium on every push and pull request through the `e2e`\nworkflow. Branch protection on `main` requires the `e2e` status check.\n\nRun them locally with:\n\n```bash\ncd e2e\nnpm ci\nnpx playwright ins...",
+      "output_chars": 8384,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01W5JPPMafFJWCxhysySre3E",
+      "name": "Bash",
+      "input": "cd <path>; grep -n -iE \"Downloading|downloaded|Running [0-9]+ tests|passed|apt|Get:|Fetched|retry|flaky\" run-93001.log | head -50; grep -E \"ok|\u2713|\u2718\" run-93001.log | head -60",
+      "input_chars": 207,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01W5JPPMafFJWCxhysySre3E",
+      "is_error": false,
+      "output": "33:e2e\tInstall Playwright browsers\t2026-10-27T10:02:32.3925350Z Get:2 http://example.net/ubuntu noble-updates InRelease [126 kB]\n34:e2e\tInstall Playwright browsers\t2026-10-27T10:02:34.2925350Z Fetched 5,107 kB in 2s (2,553 kB/s)\n38:e2e\tInstall Playwright browsers\t2026-10-27T10:02:36.9925350Z Get:1 h...",
+      "output_chars": 5927,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JMkT6P9rcdUVGD5ruxLQvg",
+      "name": "Bash",
+      "input": "cd <path>; git log --oneline -8 -- .github e2e | cat; cat e2e/tests/blog.spec.ts; grep -rn \"serial\\|describe\\|workers\" e2e/tests e2e/package.json; nproc",
+      "input_chars": 179,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JMkT6P9rcdUVGD5ruxLQvg",
+      "is_error": false,
+      "output": "a88eed9 initial commit\nimport { test, expect } from '@playwright/test';\n\ntest('blog page lists recent posts', async ({ page }) => {\n  await page.goto('<path>');\n  await expect(page.getByRole('main')).toBeVisible();\n});\n\ntest('blog page paginates', async ({ page }) => {\n  await page.goto('<path>');\n ...",
+      "output_chars": 648,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Q4FcSRx47YMeu8UpYstcfi",
+      "name": "Bash",
+      "input": "cd <path>; sed -i 's|npx playwright install --with-deps$|npx playwright install --with-deps chromium|; s|npx playwright test --workers=1|npx playwright test --workers=4|' .github/workflows/e2e.yml; gi...",
+      "input_chars": 233,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Q4FcSRx47YMeu8UpYstcfi",
+      "is_error": false,
+      "output": "diff --git a/.github/workflows/e2e.yml b/.github/workflows/e2e.yml\nindex 3c3af51..5515f4d 100644\n--- a/.github/workflows/e2e.yml\n+++ b/.github/workflows/e2e.yml\n@@ -25,6 +25,6 @@ jobs:\n       - name: Install dependencies\n         run: npm ci\n       - name: Install Playwright browsers\n-        run: n...",
+      "output_chars": 519,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
