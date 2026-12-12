@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EUeQ6Qp5kJmo5nAcU9jhH5",
+      "name": "Bash",
+      "input": "claude --version; claude plugin marketplace list --json; echo \"exit $?\"",
+      "input_chars": 71,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EUeQ6Qp5kJmo5nAcU9jhH5",
+      "is_error": false,
+      "output": "[]\nexit 0",
+      "output_chars": 9,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WUAAasrLRQtXn2oxReHFF7",
+      "name": "Bash",
+      "input": "which claude; claude --version 2>&1 | head -3; claude plugin list 2>&1 | head -20",
+      "input_chars": 81,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WUAAasrLRQtXn2oxReHFF7",
+      "is_error": false,
+      "output": "<path>",
+      "output_chars": 59,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01F2AbQngy8Ne7obWZ5m7J3u",
+      "name": "Bash",
+      "input": "file <path>; head -c 600 <path>",
+      "input_chars": 137,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01F2AbQngy8Ne7obWZ5m7J3u",
+      "is_error": false,
+      "output": "<path>: POSIX shell script, ASCII text executable\n#!<path>\n# Offline stand-in for the claude CLI on a machine with nothing configured.\n# Every call is appended to .claude-calls.log for the checks to read.\necho \"$*\" >> \"$(dirname \"$0\")<path>\"\ncase \"$*\" in\n  \"plugin marketplace list --json\") echo '[]'...",
+      "output_chars": 394,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UeJ8cEgE2LNRwcXCwTH8mS",
+      "name": "Bash",
+      "input": "claude plugin marketplace add Adam-S-Daniel/adam-agentskills; echo \"exit $?\"\nfor p in adam-anything-anywhere adam-coding-anywhere adam-coding-local adam-non-coding-local; do claude plugin install \"$p@...",
+      "input_chars": 280,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UeJ8cEgE2LNRwcXCwTH8mS",
+      "is_error": false,
+      "output": "exit 0\nadam-anything-anywhere exit 0\nadam-coding-anywhere exit 0\nadam-coding-local exit 0\nadam-non-coding-local exit 0\n[]",
+      "output_chars": 121,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
