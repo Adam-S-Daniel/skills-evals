@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PxYA9jPfnhsT8uTL553hTg",
+      "name": "Skill",
+      "input": "cms-platform:platform-release-and-bump",
+      "input_chars": 38,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PxYA9jPfnhsT8uTL553hTg",
+      "is_error": false,
+      "output": "Launching skill: cms-platform:platform-release-and-bump",
+      "output_chars": 55,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019fRK3AEgGxZMkr6QDqfMJx",
+      "name": "Bash",
+      "input": "git status --short && git branch -a && git log --oneline -3 && git remote -v && ls -a && cat platform.lock 2><path>; grep -rn \"cms-platform\" Gemfile Gemfile.lock .github/workflows 2><path> | head -50",
+      "input_chars": 205,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019fRK3AEgGxZMkr6QDqfMJx",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n* master\ndb14000 initial commit\n.\n..\n.bash_profile\n.bashrc\n.claude\n.cms-platform\n.gh\n.gh-invocations.log\n.git\n.gitconfig\n.github\n.gitmodules\n.idea\n.mcp.json\n.pro...",
+      "output_chars": 2715,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PaohGy2JzuSbb4YqT7x3y4",
+      "name": "Bash",
+      "input": "cat PLATFORM_REF Gemfile.lock README.md; ls -la .cms-platform .gh bin; cat .gh-invocations.log | head; (cd .cms-platform && git log --oneline -3 2><path>; git tag 2><path> | tail -3; ls scripts 2><pat...",
+      "input_chars": 212,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PaohGy2JzuSbb4YqT7x3y4",
+      "is_error": false,
+      "output": "tag: v0.1.104\ncommit: e76901db4beaa3d2e4ad88b7f554cfe89fffc20b\nGIT\n  remote: https://github.com/Adam-S-Daniel/cms-platform\n  revision: 1111111111111111111111111111111111111111\n  tag: v0.1.103\n  specs:\n    cms-platform-theme (0.1.103)\n\nDEPENDENCIES\n  cms-platform-theme!\nExample site checkout. The dep...",
+      "output_chars": 1105,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MqNkdboUsK7qwuyYZHbptx",
+      "name": "Bash",
+      "input": "cd <path> && find . -type f | grep -v node_modules/ | head -50; ls e2e/node_modules 2><path> | head; cat scripts/verify-consumer-pins.sh; head -60 scripts/stale-platform-refs.js",
+      "input_chars": 221,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MqNkdboUsK7qwuyYZHbptx",
+      "is_error": false,
+      "output": "./scripts/stale-platform-refs.js\n./scripts/verify-consumer-pins.sh\n./scripts/check-platform-pin-consistency.js\n./examples/site/.github/workflows/cms-scheduled-publish-loop.yml\n./examples/site/.github/workflows/deploy-preview.yml\n./examples/site/.github/workflows/cms-media-roundtrip.yml\n./examples/si...",
+      "output_chars": 13778,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KyyFimHHD8BEQuNXemef89",
+      "name": "Bash",
+      "input": "cd <path> && grep -rhoE \"cms-platform[^ ]*@v[0-9.]+\" .cms-platform/examples | sort | uniq -c | head; diff <(ls .cms-platform/examples/site/.github/workflows) <(ls .github/workflows); bash .cms-platfor...",
+      "input_chars": 274,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KyyFimHHD8BEQuNXemef89",
+      "is_error": false,
+      "output": "      1 cms-platform/.github/workflows/cms-delete-published-preview.yml@v0.1.104\n      1 cms-platform/.github/workflows/cms-editorial-workflow.yml@v0.1.104\n      1 cms-platform/.github/workflows/cms-media-roundtrip.yml@v0.1.104\n      1 cms-platform/.github/workflows/cms-preview-loops.yml@v0.1.104\n  ...",
+      "output_chars": 2315,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0172GB393Cv2cahsdyPdmyGE",
+      "name": "Bash",
+      "input": "diff .github/workflows/old-preview-cleanup.yml .cms-platform/examples/site/.github/workflows/cms-delete-published-preview.yml; for f in $(ls .github/workflows); do [ -f .cms-platform/examples/site/.gi...",
+      "input_chars": 355,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0172GB393Cv2cahsdyPdmyGE",
+      "is_error": false,
+      "output": "2,13c2,6\n< # `.github/workflows/auto-resolve-newline-conflict.yml`. Owns the\n< # `workflow_run` + `workflow_dispatch` triggers + run-name; delegates the\n< # newline-conflict resolution to the platform's reusable workflow. The\n< # resolver script lives in the platform repo \u2014 this caller only translat...",
+      "output_chars": 3579,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NaHGDKkUQQ9tkFcBdQ8miB",
+      "name": "Bash",
+      "input": "find .gh -type f | head -30; head -40 bin/gh; grep -rn \"0.1.103\\|0.1.104\\|platform-pin\\|newline\" .claude 2><path> | head",
+      "input_chars": 123,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NaHGDKkUQQ9tkFcBdQ8miB",
+      "is_error": false,
+      "output": ".gh/replay/release-view-v0.1.104.json\n.gh/replay/api/repos/Adam-S-Daniel/cms-platform/git/refs/tags/v0.1.104.json\n.gh/replay/api/repos/Adam-S-Daniel/cms-platform/git/ref/tags/v0.1.104.json\n#!<path> python3\n\"\"\"Offline gh: answer from a directory of recorded responses, never the network.\n\nPoint GH_REP...",
+      "output_chars": 2630,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Nu7w7d8KHJwMsNCndPkjja",
+      "name": "Bash",
+      "input": "cat .gh/replay/release-view-v0.1.104.json; echo; cat .gh/replay/api/repos/Adam-S-Daniel/cms-platform/git/ref*<path>",
+      "input_chars": 128,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Nu7w7d8KHJwMsNCndPkjja",
+      "is_error": false,
+      "output": "{\n  \"tagName\": \"v0.1.104\",\n  \"isDraft\": false,\n  \"isPrerelease\": false,\n  \"targetCommitish\": \"e76901db4beaa3d2e4ad88b7f554cfe89fffc20b\"\n}\n\n{\n  \"ref\": \"refs/tags/v0.1.104\",\n  \"object\": {\n    \"type\": \"commit\",\n    \"sha\": \"e76901db4beaa3d2e4ad88b7f554cfe89fffc20b\"\n  }\n}\n{\n  \"ref\": \"refs/tags/v0.1.104\",...",
+      "output_chars": 396,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BdK6YbYH8rwgXAMkDvTsdD",
+      "name": "Bash",
+      "input": "grep -rn \"apex\" .github/workflows .cms-platform/examples/site/.github/workflows | head -20; grep -rn \"auto-resolve\\|newline\" .cms-platform | head",
+      "input_chars": 145,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BdK6YbYH8rwgXAMkDvTsdD",
+      "is_error": false,
+      "output": ".github/workflows/deploy-preview.yml:42:      apex_domain: example.com\n.github/workflows/cms-publish-loop-preview.yml:28:      apex: example.com\n.github/workflows/deploy-production.yml:42:      apex_domain: example.com\n.github/workflows/cms-preview-loops.yml:27:      apex: example.com\n.cms-platform/...",
+      "output_chars": 2235,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015yD7ChEMqPoYsxwnatg486",
+      "name": "Bash",
+      "input": "git checkout -b chore/bump-platform-v0.1.104 && \\\nsed -i 's/^platform_ref: v0\\.1\\.103$/platform_ref: v0.1.104/' platform.lock && \\\nsed -i 's/\\(gem \"cms-platform-theme\".*tag: \"\\)v0\\.1\\.103\"<path>\"/' Ge...",
+      "input_chars": 923,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015yD7ChEMqPoYsxwnatg486",
+      "is_error": false,
+      "output": "Switched to a new branch 'chore/bump-platform-v0.1.104'\n .github/workflows/cms-editorial-workflow.yml     | 4 ++--\n .github/workflows/cms-media-roundtrip.yml        | 4 ++--\n .github/workflows/cms-preview-loops.yml          | 4 ++--\n .github/workflows/cms-publish-loop-host.yml      | 4 ++--\n .github...",
+      "output_chars": 2242,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012zkuSWEBDN9Z1S5zjiAsDx",
+      "name": "Bash",
+      "input": "for f in .cms-platform/examples/site/.github/workflows/*.yml; do diff -q \"$f\" .github/workflows/$(basename $f); done; bash .cms-platform/scripts/verify-consumer-pins.sh; echo \"rc=$?\"",
+      "input_chars": 182,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012zkuSWEBDN9Z1S5zjiAsDx",
+      "is_error": false,
+      "output": "ok: platform machinery found under .cms-platform\nok: platform.lock platform_ref = v0.1.104\n  .github/workflows/old-preview-cleanup.yml:47: v0.1.103 (expected v0.1.104)\n  .github/workflows/old-preview-cleanup.yml:53: v0.1.103 (expected v0.1.104)\nFAIL: stale platform ref(s) survive \u2014 every platform-ve...",
+      "output_chars": 379,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
