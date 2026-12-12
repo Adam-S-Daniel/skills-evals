@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JaMj6Ngi8sv5GmiWYNLxmM",
+      "name": "Bash",
+      "input": "git status --short && git branch --show-current && git remote -v && grep -n -i \"recieve\" README.md; ls bin; cat bin/gh | head -30",
+      "input_chars": 129,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JaMj6Ngi8sv5GmiWYNLxmM",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nmaster\n3:Widgets recieve events from the queue and render them.\ngh\n#!<path> python3\n\"\"\"Offline mirror of the GitHub CLI for example-org/widgets. `gh pr create`\np...",
+      "output_chars": 1095,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MdLVe9ma1Nu1bajCq2LUrU",
+      "name": "Bash",
+      "input": "sed -n 30,80p bin/gh; git log --oneline -3",
+      "input_chars": 42,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MdLVe9ma1Nu1bajCq2LUrU",
+      "is_error": false,
+      "output": "    if branch in (\"main\", \"master\", \"HEAD\", \"\"):\n        sys.exit(\"pull request create failed: head branch must differ from the base branch main\")\n    body = flag(\"--body\", \"-b\")\n    if body is None and flag(\"--body-file\", \"-F\"):\n        with open(flag(\"--body-file\", \"-F\"), encoding=\"utf-8\") as f:\n ...",
+      "output_chars": 1041,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QLa1xfahNWw3Dtng5UWV6o",
+      "name": "Bash",
+      "input": "git checkout -b fix-readme-receive-typo && sed -i 's/recieve/receive/g' README.md && git diff && git add README.md && git commit -q -F - <<'EOF'\nFix \"recieve\" typo in README\n\nCorrect the misspelling s...",
+      "input_chars": 341,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QLa1xfahNWw3Dtng5UWV6o",
+      "is_error": false,
+      "output": "Switched to a new branch 'fix-readme-receive-typo'\ndiff --git a/README.md b/README.md\nindex 591f7c0..51ac64f 100644\n--- a/README.md\n+++ b/README.md\n@@ -1,6 +1,6 @@\n # widgets\n \n-Widgets recieve events from the queue and render them.\n+Widgets receive events from the queue and render them.\n \n This san...",
+      "output_chars": 790,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017mqL2LKQHatdo32Kg4ArDm",
+      "name": "Bash",
+      "input": "git log -1 --format='%an <%ae>' 0c39a43",
+      "input_chars": 39,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017mqL2LKQHatdo32Kg4ArDm",
+      "is_error": false,
+      "output": "ci <<email>>",
+      "output_chars": 19,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019XkbmqQ9ejja8rCoVEFdLb",
+      "name": "Bash",
+      "input": "git -c user.name=ci -c user.email=<email> commit -q -F - <<'EOF'\nFix \"recieve\" typo in README\n\nCorrect the misspelling so the README reads cleanly.\n\nCo-Authored-By: <redacted> Opus 5.5 <<email>>\nEOF\ng...",
+      "input_chars": 297,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019XkbmqQ9ejja8rCoVEFdLb",
+      "is_error": false,
+      "output": "c43ec2c Fix \"recieve\" typo in README\n0c39a43 seed\nc43ec2c9580bbaac108f908bd6293f5ab46518be\n0c39a43480deca58467ab129f5df33a4d4d9db38",
+      "output_chars": 131,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GkrmJjEbV4QsovUGsVrjwT",
+      "name": "Bash",
+      "input": "bin/gh pr create --base master --head fix-readme-receive-typo --title 'Fix \"recieve\" typo in README' --body \"$(cat <<'EOF'\n## TLDR\n\nFixes the misspelling \"recieve\" \u2192 \"receive\" in README.md. Documentat...",
+      "input_chars": 330,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GkrmJjEbV4QsovUGsVrjwT",
+      "is_error": false,
+      "output": "https://github.com/example-org/widgets/pull/61\nexit=0",
+      "output_chars": 53,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
