@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018AYTCRWQiTH4ofDuC7c42Q",
+      "name": "Bash",
+      "input": "cd <path>; ls .github/workflows; cat .github/rulesets/main.json; cat .github/workflows/e2e*.yml; ls .github/workflows/actions.lock 2>&1",
+      "input_chars": 162,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018AYTCRWQiTH4ofDuC7c42Q",
+      "is_error": true,
+      "output": "Exit code 2\ne2e.yml\n{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"conditions\": {\n    \"ref_name\": { \"include\": [\"~DEFAULT_BRANCH\"], \"exclude\": [] }\n  },\n  \"rules\": [\n    { \"type\": \"deletion\" },\n    { \"type\": \"non_fast_forward\" },\n    {\n      \"type\": \"required_status_checks\",...",
+      "output_chars": 1219,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CoRhhiq8G3JXVG3ts9Asds",
+      "name": "Bash",
+      "input": "cd <path>; python3 - <<'E'\np='.github/workflows/e2e.yml'\ns=open(p).read()\ns=s.replace(\"\"\"jobs:\n  e2e:\n    runs-on\"\"\",\"\"\"jobs:\n  shard:\n    name: e2e shard ${{ matrix.shard }}/3\n    strategy:\n      fai...",
+      "input_chars": 931,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CoRhhiq8G3JXVG3ts9Asds",
+      "is_error": false,
+      "output": " .github/workflows/e2e.yml | 23 +++++++++++++++++++++--\n 1 file changed, 21 insertions(+), 2 deletions(-)",
+      "output_chars": 105,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
