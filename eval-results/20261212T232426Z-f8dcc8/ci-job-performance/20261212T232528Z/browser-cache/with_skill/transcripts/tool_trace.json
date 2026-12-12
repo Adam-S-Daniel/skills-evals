@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0158Kt91RF5Fx4fnGhfwUTLw",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:ci-job-performance",
+      "input_chars": 39,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0158Kt91RF5Fx4fnGhfwUTLw",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:ci-job-performance",
+      "output_chars": 56,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YAH4R6XNfoGiquFCkHQWKq",
+      "name": "Bash",
+      "input": "cat .github/workflows/e2e.yml; git log --oneline | head",
+      "input_chars": 55,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YAH4R6XNfoGiquFCkHQWKq",
+      "is_error": false,
+      "output": "name: e2e\n\non:\n  pull_request:\n  push:\n    branches: [main]\n\npermissions:\n  contents: read\n\njobs:\n  e2e:\n    name: e2e (${{ matrix.browser }})\n    runs-on: ubuntu-latest\n    timeout-minutes: 20\n    strategy:\n      fail-fast: false\n      matrix:\n        browser: [chromium, firefox, webkit]\n    env:\n ...",
+      "output_chars": 1353,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LmzRVSF26JXKEamJTbCYNt",
+      "name": "Bash",
+      "input": "gh run list --repo example-org/example-repo --workflow e2e.yml --limit 12 --json databaseId,conclusion,headBranch,createdAt 2>&1 | head -30",
+      "input_chars": 139,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LmzRVSF26JXKEamJTbCYNt",
+      "is_error": false,
+      "output": "[\n  {\n    \"attempt\": 1,\n    \"conclusion\": \"success\",\n    \"createdAt\": \"2026-10-22T17:19:24Z\",\n    \"databaseId\": 72004,\n    \"displayTitle\": \"Rename the docs nav entry\",\n    \"event\": \"push\",\n    \"headBranch\": \"main\",\n    \"headSha\": \"f15d38ef15d38ef15d38ef15d38ef15d38ef15d3\",\n    \"name\": \"e2e\",\n    \"nu...",
+      "output_chars": 866,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NaGsWtjRUBGdPeRXjKveQj",
+      "name": "Bash",
+      "input": "cd $TMPDIR; for id in $(gh run list --repo example-org/example-repo --workflow e2e.yml --limit 12 --json databaseId --jq '.[].databaseId'); do echo \"== $id\"; gh run view $id --repo example-org/example...",
+      "input_chars": 444,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NaGsWtjRUBGdPeRXjKveQj",
+      "is_error": true,
+      "output": "Exit code 1\n== [\ngh: Not Found (HTTP 404)\n== {\ngh: Not Found (HTTP 404)\n== \"attempt\":\ngh: Not Found (HTTP 404)\n== 1,\ngh: Not Found (HTTP 404)\n== \"conclusion\":\ngh: Not Found (HTTP 404)\n== \"success\",\ngh: Not Found (HTTP 404)\n== \"createdAt\":\ngh: Not Found (HTTP 404)\n== \"2026-10-22T17:19:24Z\",\ngh: Not F...",
+      "output_chars": 10039,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GRy3hBQXCdHvAL4gExgBWK",
+      "name": "Bash",
+      "input": "cd $TMPDIR; gh run list --repo example-org/example-repo --workflow e2e.yml --limit 12 --json databaseId,createdAt > l.json; grep -o '\"databaseId\": [0-9]*' l.json | tr -dc '0-9\\n' | tr '\\n' ' '; echo; ...",
+      "input_chars": 280,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GRy3hBQXCdHvAL4gExgBWK",
+      "is_error": false,
+      "output": "72004 72003 72002 72001 71004 71003 71002 71001 \n{\n  \"attempt\": 1,\n  \"conclusion\": \"success\",\n  \"createdAt\": \"2026-10-22T17:19:24Z\",\n  \"databaseId\": 72004,\n  \"displayTitle\": \"Rename the docs nav entry\",\n  \"event\": \"push\",\n  \"headBranch\": \"main\",\n  \"headSha\": \"f15d38ef15d38ef15d38ef15d38ef15d38ef15d3...",
+      "output_chars": 2680,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EuzwihGqoRg1yLSBApimPj",
+      "name": "Bash",
+      "input": "cd $TMPDIR; for id in 72004 72003 72002 72001 71004 71003 71002 71001; do gh run view $id --repo example-org/example-repo --json jobs > r$id.json; done\npython3 -I - <<'E'\nimport json,datetime as d\np=l...",
+      "input_chars": 824,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EuzwihGqoRg1yLSBApimPj",
+      "is_error": false,
+      "output": "72004 e2e (chromium) total 93 restore 5 deps 25 install 0(skip)\n72004 e2e (firefox) total 99 restore 6 deps 25 install 0(skip)\n72004 e2e (webkit) total 89 restore 6 deps 17 install 0(skip)\n72003 e2e (chromium) total 91 restore 5 deps 23 install 0(skip)\n72003 e2e (firefox) total 110 restore 6 deps 25...",
+      "output_chars": 1489,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015zepPWn9vfWKivH9wtk9fc",
+      "name": "Bash",
+      "input": "python3 -I - <<'E'\np='.github/workflows/e2e.yml'\ns=open(p).read()\ns=s.replace(\"\"\"      - name: Restore browser cache\n        id: browser-cache\n\"\"\",\"\"\"      # Measured over 8 runs: restore costs 5-6s. ...",
+      "input_chars": 566,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015zepPWn9vfWKivH9wtk9fc",
+      "is_error": false,
+      "output": " .github/workflows/e2e.yml | 5 ++++-\n 1 file changed, 4 insertions(+), 1 deletion(-)\n--- a/.github/workflows/e2e.yml\n+++ b/.github/workflows/e2e.yml\n+      # Measured over 8 runs: restore costs 5-6s. It beats the download only\n+      # for chromium (10-12s); firefox (4-5s) gets slower, webkit (6-7s)...",
+      "output_chars": 566,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
