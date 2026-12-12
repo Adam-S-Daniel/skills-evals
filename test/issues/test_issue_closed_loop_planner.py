@@ -382,6 +382,57 @@ class TitleAndOutcomeTests(unittest.TestCase):
             io_mod.github_get("/x", "t", opener=denied, sleep=lambda s: None)
         self.assertEqual(len(calls), 1)
 
+    def test_github_get_retries_a_connection_failure_then_succeeds(self):
+        calls, pauses = [], []
+
+        class Ok:
+            status = 200
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                return False
+
+            def read(self, n):
+                return b'{"ok": true}'
+
+        def flaky(request, timeout):
+            calls.append(1)
+            if len(calls) == 1:
+                raise urllib.error.URLError("unreachable")
+            if len(calls) == 2:
+                raise OSError("connection reset")
+            return Ok()
+        self.assertEqual(io_mod.github_get("/x", "t", opener=flaky, sleep=pauses.append),
+                         {"ok": True})
+        self.assertEqual(len(calls), 3)
+        self.assertEqual(len(pauses), 2)
+
+    def test_github_get_persistent_5xx_makes_four_calls_then_fails_closed(self):
+        calls, pauses = [], []
+
+        def down(request, timeout):
+            calls.append(1)
+            raise urllib.error.HTTPError(request.full_url, 503, "Down", {}, io.BytesIO(b""))
+        with self.assertRaises(io_mod.EvidenceError) as caught:
+            io_mod.github_get("/x", "t", opener=down, sleep=pauses.append)
+        self.assertEqual(str(caught.exception), "the GitHub API answered 503")
+        self.assertEqual(len(calls), 4)
+        self.assertEqual(len(pauses), 3)
+
+    def test_github_get_does_not_retry_a_value_error(self):
+        calls, pauses = [], []
+
+        def bad(request, timeout):
+            calls.append(1)
+            raise ValueError("unknown url type")
+        with self.assertRaises(io_mod.EvidenceError) as caught:
+            io_mod.github_get("/x", "t", opener=bad, sleep=pauses.append)
+        self.assertEqual(str(caught.exception), "the GitHub API could not be reached")
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(pauses, [])
+
 
 def measured_summary(run_dir: Path, delta: float, name="k/20261019T100000Z/with_skill"):
     path = run_dir / name / "summary.json"

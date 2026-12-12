@@ -322,7 +322,10 @@ def github_get(path: str, token: str, api: str = "https://api.github.com",
                 sleep(GET_BACKOFF_SECONDS * attempt)
                 continue
             raise EvidenceError(f"the GitHub API answered {exc.code}") from None
-        except (urllib.error.URLError, OSError, ValueError):
+        except ValueError:
+            # A bad URL or argument never succeeds on a retry.
+            raise EvidenceError("the GitHub API could not be reached") from None
+        except (urllib.error.URLError, OSError):
             if not last:
                 sleep(GET_BACKOFF_SECONDS * attempt)
                 continue
