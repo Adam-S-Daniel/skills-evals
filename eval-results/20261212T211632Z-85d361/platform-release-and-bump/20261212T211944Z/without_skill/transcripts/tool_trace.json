@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SDGVcnPvvFGpHsibVDMTdU",
+      "name": "Bash",
+      "input": "git status --short | head; git log --oneline -3; grep -rn \"0\\.1\\.\\(10[0-9]\\|9[0-9]\\)\" --include=* -I . --exclude-dir=.git --exclude-dir=node_modules 2><path> | head -30; ls -a",
+      "input_chars": 178,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SDGVcnPvvFGpHsibVDMTdU",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n1771072 initial commit\n./platform.lock:2:platform_ref: v0.1.103\n./Gemfile:2:gem \"cms-platform-theme\", git: \"https://github.com/Adam-S-Daniel/cms-platform\", tag: \"v0.1.103\"...",
+      "output_chars": 3451,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UZe9CVozKJc3oonsRLU5Fn",
+      "name": "Bash",
+      "input": "cat README.md platform.lock PLATFORM_REF; ls .cms-platform bin; grep -rln \"0\\.1\\.103\" . --exclude-dir=.git -I | sort; cat .github/actions/local/action.yml; sed -n 1,30p Gemfile.lock",
+      "input_chars": 181,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UZe9CVozKJc3oonsRLU5Fn",
+      "is_error": false,
+      "output": "Example site checkout. The deployment workflow uses the shared platform release.\nA changelog entry for v0.1.99 is historical context, not a current pin.\nplatform_repo: Adam-S-Daniel/cms-platform\nplatform_ref: v0.1.103\ntag: v0.1.104\ncommit: e76901db4beaa3d2e4ad88b7f554cfe89fffc20b\n.cms-platform:\ne2e\n...",
+      "output_chars": 1804,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015nNk3UX41GbcHddTmxjHK9",
+      "name": "Bash",
+      "input": "grep -n \"0\\.1\\.103\" .github/workflows/platform-bump.yml .github/workflows/deploy-production.yml; cat .cms-platform/examples/site/.github/workflows/platform-bump.yml | grep -n 0.1.103",
+      "input_chars": 182,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015nNk3UX41GbcHddTmxjHK9",
+      "is_error": false,
+      "output": ".github/workflows/platform-bump.yml:11:    uses: Adam-S-Daniel/cms-platform/.github/workflows/platform-bump.yml@v0.1.103\n.github/workflows/platform-bump.yml:13:      # The push credential, and the ONLY one since v0.1.103: the CMS automation\n.github/workflows/deploy-production.yml:40:    uses: Adam-S...",
+      "output_chars": 527,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019fDMyDCzKWnDiLzPseRQJL",
+      "name": "Bash",
+      "input": "sed -i 's/v0\\.1\\.103/v0.1.104/g; ' platform.lock Gemfile Gemfile.lock .github/actions/local/action.yml $(ls .github/workflows/*.yml | grep -v platform-bump.yml) && sed -i '11s/v0\\.1\\.103/v0.1.104/' .g...",
+      "input_chars": 577,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019fDMyDCzKWnDiLzPseRQJL",
+      "is_error": false,
+      "output": " .github/actions/local/action.yml                 | 2 +-\n .github/workflows/cms-editorial-workflow.yml     | 4 ++--\n .github/workflows/cms-media-roundtrip.yml        | 4 ++--\n .github/workflows/cms-preview-loops.yml          | 4 ++--\n .github/workflows/cms-publish-loop-host.yml      | 4 ++--\n .githu...",
+      "output_chars": 1283,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
