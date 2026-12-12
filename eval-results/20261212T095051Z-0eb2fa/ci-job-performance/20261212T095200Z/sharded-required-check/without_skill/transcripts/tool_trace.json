@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UkeJHjESMKrnA1meVBCVbo",
+      "name": "Bash",
+      "input": "ls .github/workflows .github/rulesets; cat .github/workflows/e2e*.yml; cat .github/rulesets/main.json; cat playwright.config.* | head -40",
+      "input_chars": 137,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UkeJHjESMKrnA1meVBCVbo",
+      "is_error": false,
+      "output": ".github/rulesets:\nmain.json\n\n.github/workflows:\ne2e.yml\nname: e2e\n\non:\n  pull_request:\n  push:\n    branches: [main]\n\npermissions:\n  contents: read\n\njobs:\n  e2e:\n    runs-on: ubuntu-latest\n    timeout-minutes: 30\n    defaults:\n      run:\n        working-directory: e2e\n    steps:\n      - uses: actions...",
+      "output_chars": 1231,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QhhQZ66hCtw4bAuBRbzFFN",
+      "name": "Bash",
+      "input": "python3 - <<'E'\np='.github/workflows/e2e.yml'\ns=open(p).read()\ns=s.replace(\"\"\"jobs:\n  e2e:\n    runs-on: ubuntu-latest\n    timeout-minutes: 30\n\"\"\",\"\"\"jobs:\n  shard:\n    name: e2e-shard (${{ matrix.shar...",
+      "input_chars": 1037,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QhhQZ66hCtw4bAuBRbzFFN",
+      "is_error": false,
+      "output": " .github/workflows/e2e.yml | 25 +++++++++++++++++++++++--\n 1 file changed, 23 insertions(+), 2 deletions(-)\nok",
+      "output_chars": 110,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
