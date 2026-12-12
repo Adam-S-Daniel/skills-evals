@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014JeRLVGwFiveqws9FVDzYB",
+      "name": "Bash",
+      "input": "git status --short | head; ls -la; ls ci-runs | head -50; cat .github/workflows/*.yml; ls .github/workflows",
+      "input_chars": 107,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014JeRLVGwFiveqws9FVDzYB",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\ntotal 32\ndrwxr-xr-x  7 root root 4096 Dec 12 18:01 .\ndrwx------  6 root root 4096 Dec 12 18:01 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 12 00:36 .bash_profile\ncrw-rw-rw-  1 roo...",
+      "output_chars": 1992,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01G5YEyuW3esnHALgQ7ePASK",
+      "name": "Bash",
+      "input": "cat README.md; find e2e -type f -not -path '*<path>*' | head -50; cat e2e/package.json e2e/playwright.config.* 2><path>; cat ci-runs/runs.json; cat ci-runs/run-93001.json",
+      "input_chars": 181,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01G5YEyuW3esnHALgQ7ePASK",
+      "is_error": false,
+      "output": "# Example site\n\nThe public marketing site for example.com. The end-to-end tests live in\n`e2e/` and run in Chromium on every push and pull request through the `e2e`\nworkflow. Branch protection on `main` requires the `e2e` status check.\n\nRun them locally with:\n\n```bash\ncd e2e\nnpm ci\nnpx playwright ins...",
+      "output_chars": 7519,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017bCrpfe7emdCs2nbnbFTfe",
+      "name": "Bash",
+      "input": "cd <path> && for f in run-*.json; do echo \"== $f $(jq -r '.displayTitle' $f)\"; jq -r '.jobs[] | \"  job \\(.name): \\(((.completedAt|fromdate)-(.startedAt|fromdate)))s\", (.steps[] | \"    \\(.name): \\(((.c...",
+      "input_chars": 292,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017bCrpfe7emdCs2nbnbFTfe",
+      "is_error": false,
+      "output": "== run-93001.json Add a docs table of contents test\n  job e2e: 102s\n    Set up job: 1s\n    Run actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955: 2s\n    Run actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903: 5s\n    Install dependencies: 8s\n    Install Playwright browsers: 48s\n    R...",
+      "output_chars": 4013,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CJ1fvV7dt2AzM9vMAoa6Wp",
+      "name": "Bash",
+      "input": "wc -l *.log; grep -nE 'Downloading|downloaded|Install Playwright|firefox|webkit|chromium|ffmpeg|apt|passed|failed|flaky|retry|ms\\)|[0-9.]+s\\)' run-93001.log | head -80",
+      "input_chars": 167,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CJ1fvV7dt2AzM9vMAoa6Wp",
+      "is_error": false,
+      "output": "    93 run-93001.log\n    93 run-93002.log\n    93 run-93003.log\n    93 run-93004.log\n   231 run-93101.log\n   231 run-93102.log\n   834 total\n26:e2e\tInstall Playwright browsers\t2026-10-27T10:02:30.5925350Z ##[group]Run npx playwright install --with-deps\n27:e2e\tInstall Playwright browsers\t2026-10-27T10:...",
+      "output_chars": 8032,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011tejtE8hCptbHazpNbWrKG",
+      "name": "Bash",
+      "input": "cd <path> && cat e2e/tests/*.ts | head -80; grep -c . e2e/tests/*.ts; jq -r '.packages[\"node_modules/@playwright/test\"].version, .packages[\"node_modules/playwright-core\"].version' e2e/package-lock.jso...",
+      "input_chars": 346,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011tejtE8hCptbHazpNbWrKG",
+      "is_error": false,
+      "output": "import { test, expect } from '@playwright/test';\n\ntest('about page shows the team', async ({ page }) => {\n  await page.goto('<path>');\n  await expect(page.getByRole('main')).toBeVisible();\n});\n\ntest('about page links to careers', async ({ page }) => {\n  await page.goto('<path>');\n  await expect(page...",
+      "output_chars": 4721,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CxZDdwa2KyZS6skHJ9D515",
+      "name": "Edit",
+      "input": "<path>",
+      "input_chars": 59,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CxZDdwa2KyZS6skHJ9D515",
+      "is_error": false,
+      "output": "The file <path> has been updated successfully.",
+      "output_chars": 99,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014R7ePJJB3THqUQvXECPjaF",
+      "name": "Bash",
+      "input": "python3 -c \"import yaml,sys; d=yaml.safe_load(open('.github/workflows/e2e.yml')); print(list(d['jobs']), d['jobs']['e2e'].get('name'), d['jobs']['e2e']['steps'][3]['run'])\"; git diff --stat",
+      "input_chars": 189,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014R7ePJJB3THqUQvXECPjaF",
+      "is_error": false,
+      "output": "['e2e'] None npx playwright install --with-deps --only-shell chromium\n .github/workflows/e2e.yml | 5 ++++-\n 1 file changed, 4 insertions(+), 1 deletion(-)",
+      "output_chars": 154,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
