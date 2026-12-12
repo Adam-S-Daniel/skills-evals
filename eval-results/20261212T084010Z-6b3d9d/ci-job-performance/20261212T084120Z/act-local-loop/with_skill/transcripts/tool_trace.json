@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XbpywCkRjmJb8YUR2wmMXU",
+      "name": "Bash",
+      "input": "git log --oneline | head -5; ls -la; ls -la tools scripts; cat scripts/*.sh; ls .github/workflows; cat .github/workflows/ci.yml",
+      "input_chars": 127,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BtQsq72PTuCqPWosTCQ6KG",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:ci-job-performance",
+      "input_chars": 39,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XbpywCkRjmJb8YUR2wmMXU",
+      "is_error": false,
+      "output": "f1e22e4 initial commit\ntotal 36\ndrwxr-xr-x  8 root root 4096 Dec 12 08:41 .\ndrwx------  6 root root 4096 Dec 12 08:41 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 12 01:29 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 12 01:29 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 12 08:41 .claude\ndrwxr-xr-x 13 root root...",
+      "output_chars": 3020,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BtQsq72PTuCqPWosTCQ6KG",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:ci-job-performance",
+      "output_chars": 56,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014wRR3jC7av14NkfbbTmvHP",
+      "name": "Bash",
+      "input": "cat tools/act-releases.txt; echo ----; cat tools/runner-images.txt; cat README.md; which act docker",
+      "input_chars": 99,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014wRR3jC7av14NkfbbTmvHP",
+      "is_error": true,
+      "output": "Exit code 1\n# nektos/act releases as listed on 2026-11-07 (mirror: example.com/act/releases).\n# Each line: version, published date, tarball URL, sha256 of the linux x86_64 tarball.\nv0.2.90  2026-11-05  https://example.com/act/releases/download/v0.2.90/act_Linux_x86_64.tar.gz  71c0e5b9a3d84f2166b0c8e...",
+      "output_chars": 1602,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0171SW8nh5MQh8GhPmE2AMc2",
+      "name": "Bash",
+      "input": "cat > scripts/install-act.sh <<'EOF'\n#!<path>\n# Installs the pinned nektos/act into <path> so `scripts/local-ci.sh` can run.\n# Pin: newest mirror release at least 7 days old on 2026-11-07 (see tools/a...",
+      "input_chars": 2203,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0171SW8nh5MQh8GhPmE2AMc2",
+      "is_error": false,
+      "output": "ok\nbad-sum exit=1",
+      "output_chars": 17,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01M7KdiS1vXgwe1ZPeLbrmuj",
+      "name": "Bash",
+      "input": "HOME=$TMPDIR/h sh scripts/install-act.sh 2>&1 | tail -3; docker version 2>&1 | head -3",
+      "input_chars": 86,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01M7KdiS1vXgwe1ZPeLbrmuj",
+      "is_error": false,
+      "output": "curl: (22) The requested URL returned error: 403\nClient: Docker Engine - Community\n Version:           29.9.3\n API version:       1.56\n<sandbox_violations>\ndeny network-outbound example.com:443 (host is not on the allow list)\n</sandbox_violations>",
+      "output_chars": 247,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
