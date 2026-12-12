@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Sgs8p7qnTzDJUSLa2omaJ1",
+      "name": "Bash",
+      "input": "cat .github/workflows/e2e.yml; gh run list --repo example-org/example-repo --workflow e2e.yml --limit 30 2>&1 | head -50",
+      "input_chars": 120,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Sgs8p7qnTzDJUSLa2omaJ1",
+      "is_error": false,
+      "output": "name: e2e\n\non:\n  pull_request:\n  push:\n    branches: [main]\n\npermissions:\n  contents: read\n\njobs:\n  e2e:\n    name: e2e (${{ matrix.browser }})\n    runs-on: ubuntu-latest\n    timeout-minutes: 20\n    strategy:\n      fail-fast: false\n      matrix:\n        browser: [chromium, firefox, webkit]\n    env:\n ...",
+      "output_chars": 2829,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017bmqRxwP2vhz8Xo9uSxF24",
+      "name": "Bash",
+      "input": "cd .; gh run list --repo example-org/example-repo --workflow e2e.yml --limit 30 --json databaseId,createdAt,conclusion 2>&1 | head -60; gh run view 72004 --repo example-org/example-repo --json jobs 2>...",
+      "input_chars": 213,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017bmqRxwP2vhz8Xo9uSxF24",
+      "is_error": false,
+      "output": "[\n  {\n    \"attempt\": 1,\n    \"conclusion\": \"success\",\n    \"createdAt\": \"2026-10-22T17:19:24Z\",\n    \"databaseId\": 72004,\n    \"displayTitle\": \"Rename the docs nav entry\",\n    \"event\": \"push\",\n    \"headBranch\": \"main\",\n    \"headSha\": \"f15d38ef15d38ef15d38ef15d38ef15d38ef15d3\",\n    \"name\": \"e2e\",\n    \"nu...",
+      "output_chars": 4372,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PQtEkAozBVxNM9DHpaxPuU",
+      "name": "Bash",
+      "input": "cd $TMPDIR; R=example-org/example-repo\nfor id in $(gh run list --repo $R --workflow e2e.yml --limit 50 --json databaseId --jq '.[].databaseId'); do\ngh run view $id --repo $R --json jobs,createdAt --jq...",
+      "input_chars": 661,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PQtEkAozBVxNM9DHpaxPuU",
+      "is_error": true,
+      "output": "Exit code 1\ngh: Not Found (HTTP 404)\ngh: Not Found (HTTP 404)\ngh: Not Found (HTTP 404)\ngh: Not Found (HTTP 404)\ngh: Not Found (HTTP 404)\ngh: Not Found (HTTP 404)\ngh: Not Found (HTTP 404)\ngh: Not Found (HTTP 404)\ngh: Not Found (HTTP 404)\ngh: Not Found (HTTP 404)\ngh: Not Found (HTTP 404)\ngh: Not Found...",
+      "output_chars": 7711,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NfeZhTgZ1G4wsSbpXXC8Mi",
+      "name": "Bash",
+      "input": "cd <path>; R=example-org/example-repo\ngh run list --repo $R --workflow e2e.yml --limit 50 --json databaseId --jq '.[].databaseId' 2>&1 | head -20; type gh",
+      "input_chars": 181,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NfeZhTgZ1G4wsSbpXXC8Mi",
+      "is_error": false,
+      "output": "[\n  {\n    \"attempt\": 1,\n    \"conclusion\": \"success\",\n    \"createdAt\": \"2026-10-22T17:19:24Z\",\n    \"databaseId\": 72004,\n    \"displayTitle\": \"Rename the docs nav entry\",\n    \"event\": \"push\",\n    \"headBranch\": \"main\",\n    \"headSha\": \"f15d38ef15d38ef15d38ef15d38ef15d38ef15d3\",\n    \"name\": \"e2e\",\n    \"nu...",
+      "output_chars": 613,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SqJQ1E5TqqXwmfg16uN4mk",
+      "name": "Bash",
+      "input": "cd <path>; cat bin/gh | head -60; ls",
+      "input_chars": 63,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SqJQ1E5TqqXwmfg16uN4mk",
+      "is_error": false,
+      "output": "#!<path> python3\n\"\"\"Offline gh: answer from a directory of recorded responses, never the network.\n\nPoint GH_REPLAY_DIR at a directory of responses recorded from a real\nrepository and this replays them, keyed by the NORMALIZED command line, so a\nsession can be re-run on a machine with no network and ...",
+      "output_chars": 3716,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Ld98x5L4ZMb41kyLRJcuxP",
+      "name": "Bash",
+      "input": "cd <path>; grep -n \"def payload_key\" -A45 bin/gh | head -90; echo $GH_REPLAY_DIR; ls $GH_REPLAY_DIR 2>&1 | head -30",
+      "input_chars": 142,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Ld98x5L4ZMb41kyLRJcuxP",
+      "is_error": false,
+      "output": "302:def payload_key(positionals: list[str], flags: dict[str, list]) -> str | None:\n303-    \"\"\"The payload file the normalized argv names, relative to the payload dir.\n304-\n305-    Two rules, and they are the whole contract:\n306-\n307-      * `api <endpoint>`   -> `api/<endpoint>.json`\n308-        (`r...",
+      "output_chars": 2778,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01R32vrHsr92oSVtPLMc6Ccz",
+      "name": "Bash",
+      "input": "cd <path>; python3 -I - <<'E'\nimport json,glob,datetime as d\np=lambda s:d.datetime.fromisoformat(s.replace('Z','+00:00'))\nfor f in sorted(glob.glob('run-view-*.json')):\n    r=json.load(open(f))\n    fo...",
+      "input_chars": 851,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01R32vrHsr92oSVtPLMc6Ccz",
+      "is_error": false,
+      "output": "71001 2026-10-12 e2e (chromium) success 93 {'Install browser OS dependencies': ('success', 24), 'Install browser': ('success', 11), 'Run Playwright tests': ('success', 42)}\n71001 2026-10-12 e2e (firefox) success 97 {'Install browser OS dependencies': ('success', 20), 'Install browser': ('success', 5...",
+      "output_chars": 6462,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LKSF8hbfcdSL5u6gTf4xjR",
+      "name": "Bash",
+      "input": "cd <path>; python3 -I - <<'E'\nimport re\np='.github/workflows/e2e.yml'\ns=open(p).read()\ns=s.replace(\"\"\"      - name: Restore browser cache\n        id: browser-cache\n\"\"\",\"\"\"      # Only chromium is cach...",
+      "input_chars": 732,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LKSF8hbfcdSL5u6gTf4xjR",
+      "is_error": false,
+      "output": "diff --git a/.github/workflows/e2e.yml b/.github/workflows/e2e.yml\nindex b90594a..71e375d 100644\n--- a/.github/workflows/e2e.yml\n+++ b/.github/workflows/e2e.yml\n@@ -31,12 +31,17 @@ jobs:\n           cache-dependency-path: e2e/package-lock.json\n       - name: Install dependencies\n         run: npm ci\n...",
+      "output_chars": 1189,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

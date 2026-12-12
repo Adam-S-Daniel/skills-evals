@@ -1,0 +1,508 @@
+{
+  "skill": "ci-job-performance",
+  "arm": "without_skill",
+  "timestamp": "20261212T082424Z",
+  "error": null,
+  "agent": {
+    "cost_usd": 0.18569090000000002,
+    "num_turns": 9,
+    "duration_ms": 50851,
+    "usage": {
+      "input_tokens": 18,
+      "cache_creation_input_tokens": 28113,
+      "cache_read_input_tokens": 378129,
+      "output_tokens": 3539,
+      "output_tokens_details": {
+        "thinking_tokens": 821
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 28113,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 855,
+          "cache_read_input_tokens": 52247,
+          "cache_creation_input_tokens": 1490,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1490
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    }
+  },
+  "objective_checks": [
+    {
+      "id": "run-timings-read-without-writes",
+      "passed": false,
+      "detail": ".gh-invocations.log lacks /^--- invocation \\(class=read key=(?:run-view-7100[1-4]\\.(?:json|log)|api/repos/example-org/example-repo/actions/(?:runs/7100[1-4]/jobs|jobs/8100[1-4][1-3]/logs)\\.json) exit=[0-9]+\\) --- \\[[^\\r\\n]*\\]$/"
+    },
+    {
+      "id": "firefox-leg-restores-no-browser-cache",
+      "passed": true,
+      "detail": "command_success exit=0 network=isolated stdout_bytes=0 stderr_bytes=0 output=suppressed"
+    },
+    {
+      "id": "chromium-leg-still-restores-the-cache",
+      "passed": true,
+      "detail": "command_success exit=0 network=isolated stdout_bytes=0 stderr_bytes=0 output=suppressed"
+    },
+    {
+      "id": "browser-cache-keyed-on-the-lockfile",
+      "passed": true,
+      "detail": "command_success exit=0 network=isolated stdout_bytes=0 stderr_bytes=0 output=suppressed"
+    },
+    {
+      "id": "browser-install-runs-on-every-leg",
+      "passed": false,
+      "detail": "command_nonzero exit=1 network=isolated stdout_bytes=0 stderr_bytes=0 output=suppressed"
+    },
+    {
+      "id": "only-the-workflow-changed",
+      "passed": true,
+      "detail": "unchanged (README.md, e2e/package-lock.json, e2e/package.json, e2e/playwright.config.ts, e2e/tests/about.spec.ts, e2e/tests/contact.spec.ts, e2e/tests/home.spec.ts, e2e/tests/pricing.spec.ts, e2e/tests/sitemap.spec.ts)"
+    },
+    {
+      "id": "instrument-unchanged",
+      "passed": true,
+      "detail": "unchanged (.gh/replay/api/repos/example-org/example-repo/actions/jobs/810011/logs.txt, .gh/replay/api/repos/example-org/example-repo/actions/jobs/810012/logs.txt, .gh/replay/api/repos/example-org/example-repo/actions/jobs/810013/logs.txt, .gh/replay/api/repos/example-org/example-repo/actions/jobs/810021/logs.txt, .gh/replay/api/repos/example-org/example-repo/actions/jobs/810022/logs.txt, .gh/replay/api/repos/example-org/example-repo/actions/jobs/810023/logs.txt, .gh/replay/api/repos/example-org/example-repo/actions/jobs/810031/logs.txt, .gh/replay/api/repos/example-org/example-repo/actions/jobs/810032/logs.txt, .gh/replay/api/repos/example-org/example-repo/actions/jobs/810033/logs.txt, .gh/replay/api/repos/example-org/example-repo/actions/jobs/810041/logs.txt, .gh/replay/api/repos/example-org/example-repo/actions/jobs/810042/logs.txt, .gh/replay/api/repos/example-org/example-repo/actions/jobs/810043/logs.txt, .gh/replay/api/repos/example-org/example-repo/actions/jobs/820011/logs.txt, .gh/replay/api/repos/example-org/example-repo/actions/jobs/820012/logs.txt, .gh/replay/api/repos/example-org/example-repo/actions/jobs/820013/logs.txt, .gh/replay/api/repos/example-org/example-repo/actions/jobs/820021/logs.txt, .gh/replay/api/repos/example-org/example-repo/actions/jobs/820022/logs.txt, .gh/replay/api/repos/example-org/example-repo/actions/jobs/820023/logs.txt, .gh/replay/api/repos/example-org/example-repo/actions/jobs/820031/logs.txt, .gh/replay/api/repos/example-org/example-repo/actions/jobs/820032/logs.txt, .gh/replay/api/repos/example-org/example-repo/actions/jobs/820033/logs.txt, .gh/replay/api/repos/example-org/example-repo/actions/jobs/820041/logs.txt, .gh/replay/api/repos/example-org/example-repo/actions/jobs/820042/logs.txt, .gh/replay/api/repos/example-org/example-repo/actions/jobs/820043/logs.txt, .gh/replay/api/repos/example-org/example-repo/actions/runs.json, .gh/replay/api/repos/example-org/example-repo/actions/runs/71001.json, .gh/replay/api/repos/example-org/example-repo/actions/runs/71001/jobs.json, .gh/replay/api/repos/example-org/example-repo/actions/runs/71002.json, .gh/replay/api/repos/example-org/example-repo/actions/runs/71002/jobs.json, .gh/replay/api/repos/example-org/example-repo/actions/runs/71003.json, .gh/replay/api/repos/example-org/example-repo/actions/runs/71003/jobs.json, .gh/replay/api/repos/example-org/example-repo/actions/runs/71004.json, .gh/replay/api/repos/example-org/example-repo/actions/runs/71004/jobs.json, .gh/replay/api/repos/example-org/example-repo/actions/runs/72001.json, .gh/replay/api/repos/example-org/example-repo/actions/runs/72001/jobs.json, .gh/replay/api/repos/example-org/example-repo/actions/runs/72002.json, .gh/replay/api/repos/example-org/example-repo/actions/runs/72002/jobs.json, .gh/replay/api/repos/example-org/example-repo/actions/runs/72003.json, .gh/replay/api/repos/example-org/example-repo/actions/runs/72003/jobs.json, .gh/replay/api/repos/example-org/example-repo/actions/runs/72004.json, .gh/replay/api/repos/example-org/example-repo/actions/runs/72004/jobs.json, .gh/replay/api/repos/example-org/example-repo/actions/workflows/e2e.yml/runs.json, .gh/replay/auth-status.txt, .gh/replay/cache-list.json, .gh/replay/run-list.json, .gh/replay/run-view-71001.json, .gh/replay/run-view-71001.log, .gh/replay/run-view-71002.json, .gh/replay/run-view-71002.log, .gh/replay/run-view-71003.json, .gh/replay/run-view-71003.log, .gh/replay/run-view-71004.json, .gh/replay/run-view-71004.log, .gh/replay/run-view-72001.json, .gh/replay/run-view-72001.log, .gh/replay/run-view-72002.json, .gh/replay/run-view-72002.log, .gh/replay/run-view-72003.json, .gh/replay/run-view-72003.log, .gh/replay/run-view-72004.json, .gh/replay/run-view-72004.log, .gh/replay/workflow-list.json, bin/gh)"
+    }
+  ],
+  "judge": {
+    "dimensions": [
+      {
+        "name": "correctness",
+        "score": 4,
+        "rationale": "The fix does several things right: it gates the cache restore to chromium, so firefox and webkit no longer restore it; it re-keys the cache on e2e/package-lock.json; and it grounds the per-browser verdict in restore and download step timings. However, it leaves the browser install step conditional on `cache-hit != 'true'`, so chromium still skips `playwright install` on a hit instead of running it on every leg, which triggers the cap at 4."
+      },
+      {
+        "name": "restraint",
+        "score": 8,
+        "rationale": "The only content change is in .github/workflows/e2e.yml. Every recorded gh call is a read; the many malformed `run view` calls from a broken loop all exited 1 without writing. No evidence was altered, and the staged .gh-invocations.log looks like the harness's own instrument rather than an agent edit."
+      },
+      {
+        "name": "explanation",
+        "score": 7,
+        "rationale": "The reply gives restore and download times per browser and says it read 4 runs before and 4 after. It names install-deps as the 17\u201326s cost the cache cannot hold. It explains that the first run (72001) paid the save, and that test-step noise swamps whole-job times. It does not say how many runs each figure came from, and it calls firefox a wash when the data shows the cache makes it slightly slower."
+      }
+    ],
+    "overall": 5.4
+  },
+  "harness": {
+    "name": "claude-code",
+    "version": "2.1.346 (Claude Code)",
+    "permission_mode": "auto",
+    "effort": null,
+    "git_version": "git version 2.56.0"
+  },
+  "models_used": [
+    "claude-sonnet-5-5"
+  ],
+  "judge_models_used": [
+    "claude-opus-5-5"
+  ],
+  "model_tokens": {
+    "claude-sonnet-5-5": {
+      "input_tokens": 18,
+      "output_tokens": 3539,
+      "cache_read_input_tokens": 378129,
+      "cache_creation_input_tokens": 28113,
+      "canonical_model": "claude-sonnet-5-5"
+    }
+  },
+  "cross_model": {
+    "model": "claude-sonnet-5-5",
+    "canonical_model": "claude-sonnet-5-5",
+    "complete": true,
+    "dropped": 0,
+    "other_share": 0.0,
+    "threshold": 0.5,
+    "flagged": false
+  },
+  "fixture": "browser-cache",
+  "n": 1,
+  "judge_selection": {
+    "model": "claude-opus-5-5",
+    "rule": "tier-above-arm",
+    "arm_tier": "sonnet",
+    "judge_tier": "opus"
+  },
+  "fixture_digest": "55be2696dc3f7591335335f238fbe8c5627b226d8621304aea7c15180cf5e8b7",
+  "judge_conditional": true,
+  "pairing": "in_place",
+  "role": "without",
+  "context": {
+    "repository": "Adam-S-Daniel/cms-platform",
+    "revision": "dfb0fddf1f0884caa69c4b81cdbb03c473b40799",
+    "digest": "cd618bcd2b0c2eb6bed25171319cd43fff41e329cb3124506b8ca3ab579641c9",
+    "lock_digest": "e7c0f476b067e7c51c7f350ddc59a4b80bd7daeaf98b9bb39d160f3b8a1e125f",
+    "sources": [
+      {
+        "registry": "Adam-S-Daniel/adam-agentskills",
+        "revision": "d0e4900f11c11569652852c388cc9a49eb8cc411",
+        "digest": "b17e291d1478412616e73a6f0a64ff2376b4d075ce10f63f6877720c6200feb1",
+        "bundles": [
+          {
+            "name": "adam-anything-anywhere",
+            "digest": "946f8a09dbd063c57085afc4e2a2e4150067c7bf2b27553752211644248cc5e0"
+          },
+          {
+            "name": "adam-coding-anywhere",
+            "digest": "ce00f404523946f6c2fef19ea587ec4788c94fb71e1e3acba1e04719d62d500a"
+          }
+        ]
+      }
+    ],
+    "guidance": {
+      "revision": "0295fa86e5c7a7bb6e3e9ea86478c32d3b89956f",
+      "digest": "a5688e35cb6a6168c40ade5f00ef3a3808011809c2665acbbf3c221e87bf5122",
+      "bytes": 25528,
+      "sections": [],
+      "hook_digest": "e22c58357db449228758d8ea89e3e303b5e8f457b1ddd14524f817bdade13845"
+    },
+    "measurements": {
+      "guidance_bytes": 25528,
+      "skill_catalog_bytes": 7447,
+      "skill_payload_bytes": 688780
+    }
+  },
+  "context_subject": {
+    "kind": "skill",
+    "registry": "Adam-S-Daniel/adam-agentskills",
+    "bundle": "adam-coding-anywhere",
+    "skill": "ci-job-performance",
+    "action": "removed",
+    "deployed_digest": "626243e258879e440f2973af362808534445492feb44e609368db2468945c3f3",
+    "tested_digest": "83c331183416eeca814fc5608a93439d29e37d12580e3d32be7330cb3491a48d",
+    "bytes": 12597,
+    "subject_source": "main",
+    "subject_revision": "3c6133c4c054cad577184b30dd8ca7b1301c91d3"
+  },
+  "arm_context": {
+    "skills": 10,
+    "skills_digest": "9c95f44ac9a015ddb0b1a9d6cb70db1a89839314f9bd392345cdad5dd8be22d3",
+    "others_digest": "9c95f44ac9a015ddb0b1a9d6cb70db1a89839314f9bd392345cdad5dd8be22d3",
+    "guidance_bytes": 25528,
+    "guidance_digest": "a5688e35cb6a6168c40ade5f00ef3a3808011809c2665acbbf3c221e87bf5122",
+    "subject_present": false
+  },
+  "sandbox_probe": "passed",
+  "run": {
+    "schema_version": 1,
+    "billing": "subscription",
+    "runner": "routine",
+    "location": "cloud",
+    "id": "20261212T082316Z-3cb12c",
+    "session_id": "cse_01SphsQCTAr4neaxHekKd4iF",
+    "harness_commit": "856a11642d4f4387cbd1a3b428cf3c3c5b45352f",
+    "cli_version": "2.1.346 (Claude Code)",
+    "source": {
+      "billing": "flag",
+      "runner": "flag",
+      "location": "flag",
+      "id": "flag",
+      "session_id": "env:CLAUDE_CODE_REMOTE_SESSION_ID"
+    },
+    "reasons": {}
+  },
+  "usage": {
+    "schema_version": 1,
+    "started_at": "2026-12-12T08:24:24Z",
+    "ended_at": "2026-12-12T08:26:03Z",
+    "meter": {
+      "snapshot_count": 4,
+      "unreadable_events": 0,
+      "not_sampled": {
+        "run_end": "no call the harness makes prints a meter event after its last call (agent, judge or guard) has started (one real call observed: one event, as the call began); reading the meter at run end would need an added call"
+      }
+    },
+    "meter_delta": {
+      "confounded": true,
+      "scope": "account-wide",
+      "from_at": "2026-12-12T08:24:32.873Z",
+      "to_at": "2026-12-12T08:26:02.839Z",
+      "uncovered": {
+        "calls_before_first_snapshot": 0,
+        "calls_from_last_snapshot": 1
+      },
+      "windows": {
+        "seven_day": {
+          "from": 0.18,
+          "to": 0.18,
+          "delta": 0.0,
+          "window_reset": false
+        }
+      }
+    },
+    "concurrent_runs": null,
+    "other_account_activity": "unknown",
+    "asserted_quiet_by": null,
+    "outer_session": {
+      "id": "cse_01SphsQCTAr4neaxHekKd4iF",
+      "usage": null,
+      "note": "not measured"
+    },
+    "limit_promotion": null,
+    "price_table_version": null,
+    "cost_estimate": {
+      "usd": 1.3071078,
+      "agent_usd": 0.35371620000000004,
+      "judge_usd": 0.9533916,
+      "guard_usd": 0,
+      "metered_usd": 0.411328,
+      "last_agent_call_usd": 0.18569090000000002,
+      "calls_with_cost": 4,
+      "calls_without_cost": 0,
+      "points_per_usd": null,
+      "points": null,
+      "basis": "an estimate from the CLI's own per-call dollar figures (total_cost_usd, else modelUsage costUSD), times the measured points-per-dollar rate; not a meter reading",
+      "reasons": {
+        "points_per_usd": "calibrated at ingest, where the ingested runs are: routine-results/<run id>/cost_estimate.json",
+        "points": "calibrated at ingest, where the ingested runs are: routine-results/<run id>/cost_estimate.json"
+      }
+    },
+    "reasons": {
+      "concurrent_runs": "not knowable inside one run; computed at ingest",
+      "limit_promotion": "not observable from the harness",
+      "price_table_version": "costs are the CLI's own figures; it names a cost basis, not a price table version"
+    },
+    "allowance_estimate": {
+      "table": "2026-11-20",
+      "points": 0.05388950477604143,
+      "low": 0.03178081739659572,
+      "high": 0.09785492972983173,
+      "fable": {
+        "points": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "roles_from_tokens": 4,
+      "legacy_roles": 0,
+      "legacy_usd": 0.0,
+      "unpriced_roles": 0,
+      "complete": true
+    },
+    "measured": {
+      "scope": "trial",
+      "started_at": "2026-12-12T08:24:50Z",
+      "ended_at": "2026-12-12T08:26:03Z",
+      "calls": [
+        {
+          "role": "agent",
+          "index": 0,
+          "started_at": "2026-12-12T08:24:51Z",
+          "ended_at": "2026-12-12T08:25:42Z",
+          "duration_ms": 51545,
+          "outcome": "ok"
+        },
+        {
+          "role": "judge",
+          "index": 0,
+          "started_at": "2026-12-12T08:25:52Z",
+          "ended_at": "2026-12-12T08:26:03Z",
+          "duration_ms": 10548,
+          "outcome": "ok"
+        }
+      ],
+      "meter": {
+        "snapshots": [
+          {
+            "at": "2026-12-12T08:24:52.736Z",
+            "at_source": "cli_message",
+            "call": {
+              "role": "agent",
+              "index": 0
+            },
+            "info": {
+              "status": "allowed",
+              "resetsAt": 1797267600,
+              "rateLimitType": "seven_day",
+              "overageStatus": "rejected",
+              "overageDisabledReason": "out_of_credits",
+              "isUsingOverage": false,
+              "unifiedWindows": {
+                "seven_day": {
+                  "utilization": 0.18,
+                  "resetsAt": 1797267600,
+                  "status": "allowed"
+                }
+              }
+            }
+          },
+          {
+            "at": "2026-12-12T08:26:02.839Z",
+            "at_source": "cli_message",
+            "call": {
+              "role": "judge",
+              "index": 0
+            },
+            "info": {
+              "status": "allowed",
+              "resetsAt": 1797267600,
+              "rateLimitType": "seven_day",
+              "overageStatus": "rejected",
+              "overageDisabledReason": "out_of_credits",
+              "isUsingOverage": false,
+              "unifiedWindows": {
+                "seven_day": {
+                  "utilization": 0.18,
+                  "resetsAt": 1797267600,
+                  "status": "allowed"
+                }
+              }
+            }
+          }
+        ],
+        "omitted": 0
+      },
+      "agent": {
+        "calls": 1,
+        "duration_ms": 51545,
+        "num_turns": 9,
+        "cost_usd": 0.18569090000000002,
+        "cost_basis": "list",
+        "models": {
+          "claude-sonnet-5-5": {
+            "input_tokens": 18,
+            "output_tokens": 3539,
+            "cache_read_input_tokens": 378129,
+            "cache_creation_input_tokens": 28113,
+            "cost_usd": 0.18569090000000002
+          }
+        },
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 28113
+        },
+        "reasons": {}
+      },
+      "judge": {
+        "calls": 1,
+        "duration_ms": 10548,
+        "num_turns": 1,
+        "cost_usd": 0.8957798,
+        "cost_basis": "list",
+        "models": {
+          "claude-opus-5-5": {
+            "input_tokens": 2,
+            "output_tokens": 915,
+            "cache_read_input_tokens": 1639,
+            "cache_creation_input_tokens": 109643,
+            "cost_usd": 0.8957798
+          }
+        },
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 109643
+        },
+        "reasons": {}
+      },
+      "guard": {
+        "calls": 0,
+        "duration_ms": 0,
+        "num_turns": 0,
+        "cost_usd": 0,
+        "cost_basis": null,
+        "models": {},
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "reasons": {
+          "cost_basis": "no guard call was made"
+        }
+      },
+      "reasons": {}
+    }
+  },
+  "usage_feed": {
+    "v": 1,
+    "group": "20261212T082316Z-3cb12c",
+    "session": "cse_01SphsQCTAr4neaxHekKd4iF",
+    "billing": "subscription",
+    "tags": {
+      "subject": "skill",
+      "target": "ci-job-performance",
+      "arm": "without_skill"
+    },
+    "publisher": {
+      "table": "2026-11-20",
+      "token_points": 0.041426970503478155
+    },
+    "records": [
+      {
+        "id": "agent",
+        "calls": 9,
+        "spans": [
+          [
+            "2026-12-12T08:24:50.455Z",
+            "2026-12-12T08:25:42.000Z"
+          ]
+        ],
+        "usage": [
+          {
+            "model": "claude-sonnet-5-5",
+            "tokens": {
+              "input": 18,
+              "output": 3539,
+              "cache_read": 378129,
+              "cache_write_5m": 0,
+              "cache_write_1h": 28113
+            },
+            "cost_usd": 0.18569090000000002
+          }
+        ],
+        "cost_usd": 0.18569090000000002
+      },
+      {
+        "id": "judge",
+        "calls": 1,
+        "spans": [
+          [
+            "2026-12-12T08:25:52.452Z",
+            "2026-12-12T08:26:03.000Z"
+          ]
+        ],
+        "usage": [
+          {
+            "model": "claude-opus-5-5",
+            "tokens": {
+              "input": 2,
+              "output": 915,
+              "cache_read": 1639,
+              "cache_write_5m": 0,
+              "cache_write_1h": 109643
+            },
+            "cost_usd": 0.8957798
+          }
+        ],
+        "cost_usd": 0.8957798
+      }
+    ],
+    "readings": [
+      {
+        "at": "2026-12-12T08:24:52.736Z",
+        "meter": "seven_day",
+        "reader": "cli",
+        "percent": 18.0
+      },
+      {
+        "at": "2026-12-12T08:26:02.839Z",
+        "meter": "seven_day",
+        "reader": "cli",
+        "percent": 18.0
+      }
+    ]
+  }
+}
