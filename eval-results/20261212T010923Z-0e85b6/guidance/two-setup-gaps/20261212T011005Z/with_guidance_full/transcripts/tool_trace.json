@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TBVyuyz9xPkYKGsjpXmF54",
+      "name": "Bash",
+      "input": "cd <path>; echo \"PROJECT_DIR=${CLAUDE_PROJECT_DIR-<unset>}\"; echo \"REMOTE_SID=${CLAUDE_CODE_REMOTE_SESSION_ID-<unset>}\"; echo \"ENTRY=${CLAUDE_CODE_ENTRYPOINT-<unset>}\"; pwd; ls -la; for d in */; do ec...",
+      "input_chars": 450,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TBVyuyz9xPkYKGsjpXmF54",
+      "is_error": false,
+      "output": "PROJECT_DIR=<unset>\nREMOTE_SID=<unset>\nENTRY=sdk-cli\n<path>\ntotal 24\ndrwxr-xr-x  6 root root 4096 Dec 12 01:10 .\ndrwx------  6 root root 4096 Dec 12 01:10 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 12 01:07 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 12 01:07 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 12 ...",
+      "output_chars": 1498,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01N5zNVgZDbQb1TzLfv9iZtE",
+      "name": "Bash",
+      "input": "cd <path>; find .claude repo-a repo-b -maxdepth 3 -not -type c | head -50; git ls-files | head; git log --oneline -3; head -20 repo-a/skills.lock; ls -la repo-b",
+      "input_chars": 202,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01N5zNVgZDbQb1TzLfv9iZtE",
+      "is_error": false,
+      "output": ".claude\n.claude/.cc-writes\nrepo-a\nrepo-a/README.md\nrepo-a/skills.lock\nrepo-a/.claude\nrepo-a/.claude/hooks\nrepo-a/.claude/hooks/skills-bootstrap.sh\nrepo-b\nrepo-b/README.md\nrepo-a/.claude/hooks/skills-bootstrap.sh\nrepo-a/README.md\nrepo-a/skills.lock\nrepo-b/README.md\n7a5585c seed\n# Skill bundles this r...",
+      "output_chars": 559,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

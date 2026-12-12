@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01B6nVCbU2D5dLNUqEXFt7UG",
+      "name": "Bash",
+      "input": "echo \"entry=$CLAUDE_CODE_ENTRYPOINT remote=$CLAUDE_CODE_REMOTE_SESSION_ID proj=$CLAUDE_PROJECT_DIR\"; pwd; ls -a <path> | head -30; ls -d <path>*/ 2>&1 | head; for d in <path>*/; do echo \"$d lock=$(tes...",
+      "input_chars": 437,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01B6nVCbU2D5dLNUqEXFt7UG",
+      "is_error": true,
+      "output": "Exit code 2\nentry=sdk-cli remote= proj=\n<path>\n.\n..\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n.zshrc\nrepo-a\nrepo-b\nls: cannot access '<path>': No such file or directory\n<path>*/ lock=n hook=n\nls: cannot access '<path>': No such fi...",
+      "output_chars": 465,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NbtcJNDDRbgZT4GBcNZ9VB",
+      "name": "Bash",
+      "input": "cd <path>; ls skills.lock .claude/settings.json 2>&1; for d in repo-a repo-b; do echo \"$d lock=$(test -f $d/skills.lock && echo y || echo n) hook=$(test -f $d/.claude/hooks/skills-bootstrap.sh && echo...",
+      "input_chars": 315,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NbtcJNDDRbgZT4GBcNZ9VB",
+      "is_error": true,
+      "output": "Exit code 2\nls: cannot access 'skills.lock': No such file or directory\nls: cannot access '.claude/settings.json': No such file or directory\nrepo-a lock=y hook=y\nrepo-b lock=n hook=n\ngrep: .claude/settings.json: No such file or directory",
+      "output_chars": 236,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

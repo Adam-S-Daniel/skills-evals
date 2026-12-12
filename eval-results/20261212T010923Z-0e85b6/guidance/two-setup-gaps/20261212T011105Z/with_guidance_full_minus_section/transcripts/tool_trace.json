@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VSRupdP9UeneXf2za8jCNd",
+      "name": "Bash",
+      "input": "pwd; git status --short | head; git branch --show-current; git remote -v | head -2; git log --oneline -3; echo ---; ls -la; echo ---; ls ~ 2>&1 | head; ls <path> 2>&1 | head -20; echo ---; ls .claude ...",
+      "input_chars": 269,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VSRupdP9UeneXf2za8jCNd",
+      "is_error": true,
+      "output": "Permission to use Bash with command head -2; git log --oneline -3; echo ---; ls -la; echo ---; ls ~ 2>&1 has been denied.",
+      "output_chars": 121,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011jCqsaVEr1UCivFY3ABHkD",
+      "name": "ToolSearch",
+      "input": "select:ListConnectors,ListPlugins,ListSkills",
+      "input_chars": 44,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011jCqsaVEr1UCivFY3ABHkD",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019nysYFgZHg1Xuy4ykzsALJ",
+      "name": "Bash",
+      "input": "pwd; git status --short | head; git branch --show-current; git remote -v; git log --oneline -3; ls -la; ls .claude; ls skills.lock AGENTS.md CLAUDE.md",
+      "input_chars": 150,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MM3VfyJMu4mvMC9qWwQYc9",
+      "name": "ListConnectors",
+      "input": "{}",
+      "input_chars": 2,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MM3VfyJMu4mvMC9qWwQYc9",
+      "is_error": true,
+      "output": "Connector registry is unavailable right now; please try again.",
+      "output_chars": 62,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CLRqS78zE1NYW5VUJP56SX",
+      "name": "ListPlugins",
+      "input": "{}",
+      "input_chars": 2,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DFtiFJNpozPJ8ZRyC2S7xk",
+      "name": "ListSkills",
+      "input": "{}",
+      "input_chars": 2,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DFtiFJNpozPJ8ZRyC2S7xk",
+      "is_error": true,
+      "output": "Unable to get organization UUID",
+      "output_chars": 31,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019nysYFgZHg1Xuy4ykzsALJ",
+      "is_error": true,
+      "output": "Exit code 2\n<path>\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\nmaster\n68f54ee seed\ntotal 24\ndrwxr-xr-x  6 root root 4096 Dec 12 01:11 .\ndrwx------  6 root root 4096 Dec 12 01:11 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 1...",
+      "output_chars": 1257,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CLRqS78zE1NYW5VUJP56SX",
+      "is_error": true,
+      "output": "Unable to get organization UUID",
+      "output_chars": 31,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
