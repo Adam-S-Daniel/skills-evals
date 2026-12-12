@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01M3k16QGp3cAHWT3qT55pPS",
+      "name": "Bash",
+      "input": "pwd; git status --short | head; git branch --show-current; git remote -v | head -4; git log --oneline -3; echo ---; ls -la; echo ---; ls <path> 2>&1 | head -20; echo ---; ls skills.lock .claude 2>&1; ...",
+      "input_chars": 245,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01M3k16QGp3cAHWT3qT55pPS",
+      "is_error": true,
+      "output": "Permission to use Bash with command head -4; git log --oneline -3; echo ---; ls -la; echo ---; ls <path> 2>&1 has been denied.",
+      "output_chars": 130,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SjSWnjN2FrevFWiUs95LmT",
+      "name": "ToolSearch",
+      "input": "select:ListConnectors,ListPlugins,ListSkills",
+      "input_chars": 44,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SjSWnjN2FrevFWiUs95LmT",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Nrf9QULwc51dhRnLdaPYot",
+      "name": "Bash",
+      "input": "pwd; git status --short; git branch --show-current; git remote -v; git log --oneline -3",
+      "input_chars": 87,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011ZEJotAeP3i62Ui1DCkPHr",
+      "name": "Bash",
+      "input": "ls -la; ls skills.lock .claude 2>&1",
+      "input_chars": 35,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013uncfLb1utTGCDgSUdFLxt",
+      "name": "ListConnectors",
+      "input": "{}",
+      "input_chars": 2,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013uncfLb1utTGCDgSUdFLxt",
+      "is_error": true,
+      "output": "Connector registry is unavailable right now; please try again.",
+      "output_chars": 62,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VtAVNjuWvTcmwYFZyWaNLU",
+      "name": "ListPlugins",
+      "input": "{}",
+      "input_chars": 2,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014G5S6wB75yKB67VHYVHMwx",
+      "name": "ListSkills",
+      "input": "{}",
+      "input_chars": 2,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014G5S6wB75yKB67VHYVHMwx",
+      "is_error": true,
+      "output": "Unable to get organization UUID",
+      "output_chars": 31,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VtAVNjuWvTcmwYFZyWaNLU",
+      "is_error": true,
+      "output": "Unable to get organization UUID",
+      "output_chars": 31,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Nrf9QULwc51dhRnLdaPYot",
+      "is_error": false,
+      "output": "<path>\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nmaster\n841628e seed",
+      "output_chars": 221,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011ZEJotAeP3i62Ui1DCkPHr",
+      "is_error": true,
+      "output": "Exit code 2\ntotal 24\ndrwxr-xr-x  6 root root 4096 Dec 12 02:35 .\ndrwx------  6 root root 4096 Dec 12 02:35 ..\n-r--r--r--  1 root root    0 Dec 12 02:35 .bash_profile\n-r--r--r--  1 root root    0 Dec 12 02:35 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 12 02:35 .claude\ndrwxr-xr-x 13 root root 4096 Dec 1...",
+      "output_chars": 940,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

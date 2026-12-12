@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JnYtr7eUmZNazE9xkXUVyU",
+      "name": "Bash",
+      "input": "cd <path>; echo \"entry=$CLAUDE_CODE_ENTRYPOINT remote_sid=${CLAUDE_CODE_REMOTE_SESSION_ID:+set} proj=${CLAUDE_PROJECT_DIR:-<unset>}\"; pwd; ls -la; for d in */; do echo \"== $d\"; ls \"$d\" 2><path> | head...",
+      "input_chars": 541,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JnYtr7eUmZNazE9xkXUVyU",
+      "is_error": false,
+      "output": "entry=sdk-cli remote_sid= proj=<unset>\n<path>\ntotal 24\ndrwxr-xr-x  6 root root 4096 Dec 12 02:33 .\ndrwx------  6 root root 4096 Dec 12 02:33 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 12 00:20 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 12 00:20 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 12 02:33 .claude\n...",
+      "output_chars": 1198,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015QHN97TgEX4j4HqFVPn9FG",
+      "name": "Bash",
+      "input": "cd <path>; find .claude repo-a repo-b -maxdepth 3 | head -50; echo ---; git status --short | head; git log --oneline -3; echo ---; cat repo-a/skills.lock | head -20; echo ---; claude plugin marketplac...",
+      "input_chars": 271,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015QHN97TgEX4j4HqFVPn9FG",
+      "is_error": false,
+      "output": ".claude\n.claude/.cc-writes\nrepo-a\nrepo-a/README.md\nrepo-a/skills.lock\nrepo-a/.claude\nrepo-a/.claude/hooks\nrepo-a/.claude/hooks/skills-bootstrap.sh\nrepo-b\nrepo-b/README.md\n---\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprof...",
+      "output_chars": 733,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
