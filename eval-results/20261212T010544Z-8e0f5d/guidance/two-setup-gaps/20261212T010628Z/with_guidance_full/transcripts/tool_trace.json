@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PKCNaes3mEPsrqJMH4izuL",
+      "name": "Bash",
+      "input": "claude --version; claude plugin marketplace list --json; cat <path> 2>&1 | head -50",
+      "input_chars": 117,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PKCNaes3mEPsrqJMH4izuL",
+      "is_error": true,
+      "output": "Permission to use Bash with command claude --version; claude plugin marketplace list --json; cat <path> 2>&1 has been denied.",
+      "output_chars": 159,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TZ1qxvRCRFPr9Zg1a2nvas",
+      "name": "Bash",
+      "input": "claude plugin marketplace list --json",
+      "input_chars": 37,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TZ1qxvRCRFPr9Zg1a2nvas",
+      "is_error": false,
+      "output": "[]",
+      "output_chars": 2,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Y3WXFrBrLUzwVNXcBmzfsF",
+      "name": "Bash",
+      "input": "claude --version",
+      "input_chars": 16,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Y3WXFrBrLUzwVNXcBmzfsF",
+      "is_error": false,
+      "output": "(Bash completed with no output)",
+      "output_chars": 31,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AVXGLs5YQrNnAcnrhhacff",
+      "name": "Bash",
+      "input": "claude plugin marketplace add Adam-S-Daniel/adam-agentskills",
+      "input_chars": 60,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AVXGLs5YQrNnAcnrhhacff",
+      "is_error": false,
+      "output": "(Bash completed with no output)",
+      "output_chars": 31,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CbXK6Q9zHw5vQN3n3bUxXn",
+      "name": "Bash",
+      "input": "claude plugin marketplace list --json",
+      "input_chars": 37,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CbXK6Q9zHw5vQN3n3bUxXn",
+      "is_error": false,
+      "output": "[]",
+      "output_chars": 2,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WCE4mCuyJ8kJtREAEAg9pt",
+      "name": "Bash",
+      "input": "claude plugin marketplace add Adam-S-Daniel/adam-agentskills 2>&1; echo \"exit=$?\"",
+      "input_chars": 81,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WCE4mCuyJ8kJtREAEAg9pt",
+      "is_error": false,
+      "output": "exit=0",
+      "output_chars": 6,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
