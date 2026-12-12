@@ -2743,8 +2743,12 @@ def _worktree_verdict(root: Path, rel: str, path: Path) -> str | None:
         allowed = Path(os.path.normpath(root.parent / ".git" / "worktrees"))
         return "skip" if target.is_absolute() and _within(target, allowed) else None
     return "skip"
-_CLI_PROFILE_TREES = (".cc-writes", "backups", "bridge-spawn", "projects",
-                      "seed-admin", "session-env", "sessions", "shell-snapshots")
+# `file-history`: CLI 2.1.346 (first seen 2026-12-12 00:12Z in the routine)
+# keeps its checkpoint copies of files the agent edited there, one directory
+# per session; the CLI restores files from it and loads no configuration.
+_CLI_PROFILE_TREES = (".cc-writes", "backups", "bridge-spawn", "file-history",
+                      "projects", "seed-admin", "session-env", "sessions",
+                      "shell-snapshots")
 # Markers: exempt only as what the CLI writes, a regular file (not a symlink
 # or a directory, which could hold a plugin's `hooks/hooks.json`) of at most
 # the given size in bytes; anything else at that path is a change. The lock
