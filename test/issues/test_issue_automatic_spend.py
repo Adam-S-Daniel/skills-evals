@@ -308,6 +308,19 @@ class ShippedConfig(unittest.TestCase):
         self.assertEqual(
             [k for k in cfg["fired_by"] if re.search(k, "Memory promotion", re.I)], [])
 
+    def test_the_prompt_audit_sweep_is_maintenance_outside_the_loop(self):
+        # Adam, 2026-12-11 and 2026-12-12: the sweep's issues go to the fleet
+        # worker, and its own runs' spend is outside the loop's share.
+        import yaml
+        cfg = yaml.safe_load((ROOT / "evals" / "automatic-spend.yml").read_text(encoding="utf-8"))
+        for name, extra in (("Prompt-audit sweep", ""), ("prompt audit sweep", ""),
+                            ("Fire the sweep", "_agent-guidance/prompt-audit-fire.yml")):
+            cat = aus.categorize(name, cfg["categories"], extra)
+            self.assertEqual(cat, "fleet_maintenance", name)
+            self.assertIs(aus.loop_membership(name, cat, cfg, extra), False, name)
+        rules = json.loads((ROOT / "evals" / "loop-activity.json").read_text(encoding="utf-8"))
+        self.assertFalse([p for p in rules["issue_title_prefixes"] if "audit" in p.lower()])
+
 
 class WorkstationTasks(unittest.TestCase):
     def test_register_tasks_parameters_and_claude_scripts(self):
