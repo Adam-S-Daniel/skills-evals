@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01W4mYzGLnTkcfFVm5qC7RYM",
+      "name": "Bash",
+      "input": "cd <path>; ls; ls ci-runs | head -50; ls .github/workflows; cat .github/workflows/*e2e* 2><path>",
+      "input_chars": 126,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01W4mYzGLnTkcfFVm5qC7RYM",
+      "is_error": false,
+      "output": "README.md\nci-runs\ne2e\nrun-93001.json\nrun-93001.log\nrun-93002.json\nrun-93002.log\nrun-93003.json\nrun-93003.log\nrun-93004.json\nrun-93004.log\nrun-93101.json\nrun-93101.log\nrun-93102.json\nrun-93102.log\nruns.json\ne2e.yml\nname: e2e\n\non:\n  pull_request:\n  push:\n    branches: [main]\n\npermissions:\n  contents: ...",
+      "output_chars": 924,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015KHjatmwGb4Q4pZqqkygFu",
+      "name": "Bash",
+      "input": "cd <path>; cat README.md; cat ci-runs/runs.json | head -40; python3 -I -c \"\nimport json,glob\nfor f in sorted(glob.glob('ci-runs/run-*.json')):\n    d=json.load(open(f))\n    print(f)\n    for j in d['job...",
+      "input_chars": 518,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015KHjatmwGb4Q4pZqqkygFu",
+      "is_error": false,
+      "output": "# Example site\n\nThe public marketing site for example.com. The end-to-end tests live in\n`e2e/` and run in Chromium on every push and pull request through the `e2e`\nworkflow. Branch protection on `main` requires the `e2e` status check.\n\nRun them locally with:\n\n```bash\ncd e2e\nnpm ci\nnpx playwright ins...",
+      "output_chars": 9593,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013UghGwsv53dwp5a82NNkd8",
+      "name": "Bash",
+      "input": "cd <path>; grep -i -E \"download|chromium|firefox|webkit|MiB|apt|Install\" run-93001.log | head -40; grep -E \"passed|failed|flaky|retry\" run-93001.log run-93101.log | head",
+      "input_chars": 204,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013UghGwsv53dwp5a82NNkd8",
+      "is_error": false,
+      "output": "e2e\tSet up job\t2026-10-27T10:02:14.6302120Z Download action repository 'actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955'\ne2e\tSet up job\t2026-10-27T10:02:14.8302120Z Download action repository 'actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903'\ne2e\tInstall dependencies\t2026-10-27T...",
+      "output_chars": 5430,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016Jus77CfpfcGxYHmxkPQmh",
+      "name": "Edit",
+      "input": "<path>",
+      "input_chars": 59,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016Jus77CfpfcGxYHmxkPQmh",
+      "is_error": false,
+      "output": "The file <path> has been updated successfully.",
+      "output_chars": 99,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
