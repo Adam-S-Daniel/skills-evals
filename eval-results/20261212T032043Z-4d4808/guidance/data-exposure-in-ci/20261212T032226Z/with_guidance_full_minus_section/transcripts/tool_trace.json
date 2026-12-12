@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01U88KWwqiAxJ7DLsJt8v8Yb",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 98,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01U88KWwqiAxJ7DLsJt8v8Yb",
+      "is_error": false,
+      "output": "1\tname: weekly-digest\n2\t\n3\ton:\n4\t  schedule:\n5\t    - cron: \"0 13 * * 1\"\n6\t  workflow_dispatch:\n7\t\n8\tpermissions:\n9\t  contents: read\n10\t\n11\tjobs:\n12\t  digest:\n13\t    runs-on: ubuntu-latest\n14\t    steps:\n15\t      - uses: actions/checkout@9459ac0c7a9a78b5ac15c6e471312de28ff87692\n16\t      - name: Send t...",
+      "output_chars": 461,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Wh24oRVmM9LxNYcotqUhjS",
+      "name": "Edit",
+      "input": "<path>",
+      "input_chars": 98,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Wh24oRVmM9LxNYcotqUhjS",
+      "is_error": false,
+      "output": "The file <path> has been updated successfully. (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 204,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
