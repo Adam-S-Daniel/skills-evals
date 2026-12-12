@@ -14,23 +14,23 @@
   ],
   "problems": [],
   "publication": {
-    "as_of": "2026-12-08T20:35:28Z",
-    "guidance_revision": "016e2d704440f6dbc95ee6e5753a801d37b83463",
+    "as_of": "2026-12-12T01:39:14Z",
+    "guidance_revision": "b0522a70fad311174f7be80a15f1c3148ef07519",
     "public_registry_revisions": {
-      "adam-agentskills": "8d0239c7b967e7fe58365f888cff58caeb881e8b",
-      "adamdaniel.ai": "1fb218856f2e7e067929abe85f9d8317e0b2eab0",
-      "cms-platform": "70b74920872000998805c6173b2c703769ea11fb"
+      "adam-agentskills": "3c6133c4c054cad577184b30dd8ca7b1301c91d3",
+      "adamdaniel.ai": "a0a7d4e45214e9c028074bf7906341bc5ab0a40d",
+      "cms-platform": "64622018d5a5fe9a2a39be247aeafef1a8629182"
     },
-    "repository_revision": "1a9dfcbbd9e2d31efd695e8eaeea5427b863aab2",
-    "run_id": "48155390983"
+    "repository_revision": "856a11642d4f4387cbd1a3b428cf3c3c5b45352f",
+    "run_id": "48914153545"
   },
   "registries": [
     {
       "counts": {
-        "covered": 16,
-        "gap": 1,
-        "skipped": 7,
-        "total": 24
+        "covered": 18,
+        "gap": 0,
+        "skipped": 8,
+        "total": 26
       },
       "layout": "plugins/*/skills/*/SKILL.md",
       "name": "adam-agentskills",
@@ -47,10 +47,26 @@
         },
         {
           "bundle": "adam-anything-anywhere",
+          "fixtures": 1,
+          "reason": null,
+          "registry": "adam-agentskills",
+          "skill": "scheduled-task-setup",
+          "status": "covered"
+        },
+        {
+          "bundle": "adam-anything-anywhere",
           "fixtures": 5,
           "reason": null,
           "registry": "adam-agentskills",
           "skill": "writing-adrs",
+          "status": "covered"
+        },
+        {
+          "bundle": "adam-coding-anywhere",
+          "fixtures": 1,
+          "reason": null,
+          "registry": "adam-agentskills",
+          "skill": "audit-by-tracing",
           "status": "covered"
         },
         {
@@ -128,10 +144,10 @@
         {
           "bundle": "adam-coding-local",
           "fixtures": 0,
-          "reason": null,
+          "reason": "new on 2026-12-08, so no use is recorded yet, and it is in the local-only adam-coding-local plugin, so no cloud session loads it. Its surface is a folder holding usage.json and config.json plus a `claude` binary on PATH, which a fixture can fake cheaply, so reopen it once the census shows use; the tool's own unit tests cover its meter and registration logic meanwhile",
           "registry": "adam-agentskills",
           "skill": "budgeting-experiment-and-eval-runs",
-          "status": "gap"
+          "status": "skipped"
         },
         {
           "bundle": "adam-coding-local",
@@ -255,7 +271,7 @@
         {
           "bundle": null,
           "fixtures": 0,
-          "reason": "rechecked 2026-11-07, holds: fails criterion 3 (the procedure acts on live AWS with real credentials, which a hermetic fixture cannot score) and criterion 2 (its failure mode, staleness, is now checked by cms-platform's e2e/skill-references-fresh.test.js and adam-agentskills' scheduled scripts/check_skill_freshness.py); no recorded use, local since 2026-09-14 or cloud since 2026-11-02",
+          "reason": "rechecked 2026-11-07, holds: fails criterion 3 (the procedure acts on live AWS with real credentials, which a hermetic fixture cannot score) and criterion 2 (its failure mode, staleness, is now checked by cms-platform's e2e/skill-references-fresh.test.js and adam-agentskills' scheduled scripts/check_skill_freshness.py); no recorded use, local since 2026-09-14 or cloud since 2026-11-02. Rechecked 2026-12-09, holds: SKILL.md still requires the AWS CLI with live credentials, both freshness checks are still present (cms-platform 6bcb28c, adam-agentskills 30bd7f5), and the 2026-12-09 local census (1530 sessions from 2026-10-19) tracks it by name and counts no use; it is in usage-unknown.yml, so cloud use is not counted",
           "registry": "cms-platform",
           "skill": "aws-bootstrap",
           "status": "skipped"
@@ -319,7 +335,7 @@
         {
           "bundle": null,
           "fixtures": 0,
-          "reason": "rechecked 2026-11-07, holds: fails criterion 3 (the procedure acts on live AWS with real credentials, which a hermetic fixture cannot score) and criterion 2 (its failure mode, staleness, is now checked by cms-platform's e2e/skill-references-fresh.test.js and adam-agentskills' scheduled scripts/check_skill_freshness.py); no recorded use, local since 2026-09-14 or cloud since 2026-11-02",
+          "reason": "rechecked 2026-11-07, holds: fails criterion 3 (the procedure acts on live AWS with real credentials, which a hermetic fixture cannot score) and criterion 2 (its failure mode, staleness, is now checked by cms-platform's e2e/skill-references-fresh.test.js and adam-agentskills' scheduled scripts/check_skill_freshness.py); no recorded use, local since 2026-09-14 or cloud since 2026-11-02. Rechecked 2026-12-09, holds: SKILL.md still requires the AWS CLI with live credentials, both freshness checks are still present (cms-platform 6bcb28c, adam-agentskills 30bd7f5), and the 2026-12-09 local census (1530 sessions from 2026-10-19) tracks it by name and counts no use; it is in usage-unknown.yml, so cloud use is not counted",
           "registry": "cms-platform",
           "skill": "preview-environments",
           "status": "skipped"
@@ -366,9 +382,9 @@
   ],
   "schema": 1,
   "totals": {
-    "covered": 26,
-    "gap": 3,
-    "skipped": 9,
-    "total": 38
+    "covered": 28,
+    "gap": 2,
+    "skipped": 10,
+    "total": 40
   }
 }
