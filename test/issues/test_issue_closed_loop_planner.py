@@ -340,12 +340,47 @@ class TitleAndOutcomeTests(unittest.TestCase):
             raise urllib.error.HTTPError(request.full_url, 502, "Bad", {},
                                          io.BytesIO(b"private-body-marker"))
         with self.assertRaises(io_mod.EvidenceError) as caught:
-            io_mod.github_get("/x", "t", opener=failing)
+            io_mod.github_get("/x", "t", opener=failing, sleep=lambda s: None)
         self.assertEqual(str(caught.exception), "the GitHub API answered 502")
 
         def missing(request, timeout):
             raise urllib.error.HTTPError(request.full_url, 404, "No", {}, io.BytesIO(b""))
         self.assertIsNone(io_mod.github_get("/x", "t", opener=missing))
+
+    def test_github_get_retries_a_transient_answer_then_succeeds(self):
+        calls, pauses = [], []
+
+        class Ok:
+            status = 200
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                return False
+
+            def read(self, n):
+                return b'{"ok": true}'
+
+        def flaky(request, timeout):
+            calls.append(1)
+            if len(calls) < 3:
+                raise urllib.error.HTTPError(request.full_url, 502, "Bad", {}, io.BytesIO(b""))
+            return Ok()
+        self.assertEqual(io_mod.github_get("/x", "t", opener=flaky, sleep=pauses.append),
+                         {"ok": True})
+        self.assertEqual(len(calls), 3)
+        self.assertEqual(len(pauses), 2)
+
+    def test_github_get_does_not_retry_a_client_error(self):
+        calls = []
+
+        def denied(request, timeout):
+            calls.append(1)
+            raise urllib.error.HTTPError(request.full_url, 403, "No", {}, io.BytesIO(b""))
+        with self.assertRaises(io_mod.EvidenceError):
+            io_mod.github_get("/x", "t", opener=denied, sleep=lambda s: None)
+        self.assertEqual(len(calls), 1)
 
 
 def measured_summary(run_dir: Path, delta: float, name="k/20261019T100000Z/with_skill"):

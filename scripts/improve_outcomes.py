@@ -67,6 +67,7 @@ from __future__ import annotations
 from datetime import datetime, timedelta, timezone
 import json
 import re
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -289,26 +290,44 @@ def outcomes(runs: list, branches: list, now: datetime, mode: str = "improve",
 # ---------------------------------------------------------------------------
 # The evidence, read from GitHub. Nothing above this line touches the network.
 
+#: github_get retries these statuses (a gateway or availability blip, not an
+#: answer about the request) and a failed connection, then fails closed.
+TRANSIENT_STATUSES = (500, 502, 503, 504)
+GET_ATTEMPTS = 4
+GET_BACKOFF_SECONDS = 5
+
+
 def github_get(path: str, token: str, api: str = "https://api.github.com",
                opener=urllib.request.urlopen, raw: bool = False,
-               cap: int = 4 * 1024 * 1024):
+               cap: int = 4 * 1024 * 1024, sleep=time.sleep):
     """GET `api + path`: the parsed JSON (or the bytes, with `raw`), or
     EvidenceError carrying at most the status code. A 404 is None: a ref or
-    file that is not there (or not visible to this token)."""
+    file that is not there (or not visible to this token). A 5xx gateway
+    answer or an unreachable API is tried up to GET_ATTEMPTS times with a
+    growing pause, since one 502 once failed a whole weekly plan."""
     accept = "application/vnd.github.raw" if raw else "application/vnd.github+json"
-    request = urllib.request.Request(api + path, headers={
-        "Authorization": f"Bearer {token}", "Accept": accept,
-        "X-GitHub-Api-Version": "2022-11-28"})
-    try:
-        with opener(request, timeout=30) as response:
-            status = getattr(response, "status", 200)
-            body = response.read(cap + 1)
-    except urllib.error.HTTPError as exc:
-        if exc.code == 404:
-            return None
-        raise EvidenceError(f"the GitHub API answered {exc.code}") from None
-    except (urllib.error.URLError, OSError, ValueError):
-        raise EvidenceError("the GitHub API could not be reached") from None
+    for attempt in range(1, GET_ATTEMPTS + 1):
+        request = urllib.request.Request(api + path, headers={
+            "Authorization": f"Bearer {token}", "Accept": accept,
+            "X-GitHub-Api-Version": "2022-11-28"})
+        last = attempt == GET_ATTEMPTS
+        try:
+            with opener(request, timeout=30) as response:
+                status = getattr(response, "status", 200)
+                body = response.read(cap + 1)
+        except urllib.error.HTTPError as exc:
+            if exc.code == 404:
+                return None
+            if exc.code in TRANSIENT_STATUSES and not last:
+                sleep(GET_BACKOFF_SECONDS * attempt)
+                continue
+            raise EvidenceError(f"the GitHub API answered {exc.code}") from None
+        except (urllib.error.URLError, OSError, ValueError):
+            if not last:
+                sleep(GET_BACKOFF_SECONDS * attempt)
+                continue
+            raise EvidenceError("the GitHub API could not be reached") from None
+        break
     if status != 200:
         raise EvidenceError(f"the GitHub API answered {status}")
     if len(body) > cap:
