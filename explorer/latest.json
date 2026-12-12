@@ -15,7 +15,7 @@
   "unlisted_resets": 0
  },
  "activity": {
-  "fetched_at": "2026-12-12T09:10:43Z",
+  "fetched_at": "2026-12-12T09:15:51Z",
   "issues": [
    {
     "created_at": "2026-12-12T02:07:05Z",
@@ -667,13 +667,37 @@
   "runs": [
    {
     "conclusion": null,
+    "created_at": "2026-12-12T09:11:20Z",
+    "event": "workflow_dispatch",
+    "repo": "Adam-S-Daniel/skills-evals",
+    "run_id": 48956291277,
+    "state": "in_progress",
+    "title": "Routine eval watchdog",
+    "updated_at": "2026-12-12T09:11:25Z",
+    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/48956291277",
+    "workflow": "Routine eval watchdog"
+   },
+   {
+    "conclusion": null,
+    "created_at": "2026-12-12T09:09:20Z",
+    "event": "workflow_run",
+    "repo": "Adam-S-Daniel/skills-evals",
+    "run_id": 48956107226,
+    "state": "in_progress",
+    "title": "Weekly routine evals",
+    "updated_at": "2026-12-12T09:11:25Z",
+    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/48956107226",
+    "workflow": "Weekly routine evals"
+   },
+   {
+    "conclusion": "success",
     "created_at": "2026-12-12T08:26:46Z",
     "event": "workflow_run",
     "repo": "Adam-S-Daniel/skills-evals",
     "run_id": 48952260054,
-    "state": "in_progress",
+    "state": "completed",
     "title": "Weekly routine evals",
-    "updated_at": "2026-12-12T09:11:16Z",
+    "updated_at": "2026-12-12T09:11:22Z",
     "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/48952260054",
     "workflow": "Weekly routine evals"
    },
@@ -748,18 +772,6 @@
     "updated_at": "2026-12-12T09:09:31Z",
     "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/48956107257",
     "workflow": "Dispatch the fleet's skills.lock bump"
-   },
-   {
-    "conclusion": null,
-    "created_at": "2026-12-12T09:09:20Z",
-    "event": "workflow_run",
-    "repo": "Adam-S-Daniel/skills-evals",
-    "run_id": 48956107226,
-    "state": "pending",
-    "title": "Weekly routine evals",
-    "updated_at": "2026-12-12T09:09:22Z",
-    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/48956107226",
-    "workflow": "Weekly routine evals"
    },
    {
     "conclusion": "cancelled",
@@ -1744,18 +1756,6 @@
     "updated_at": "2026-12-12T08:18:47Z",
     "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/48951500734",
     "workflow": "Ingest routine eval results"
-   },
-   {
-    "conclusion": "success",
-    "created_at": "2026-12-12T08:18:04Z",
-    "event": "push",
-    "repo": "Adam-S-Daniel/skills-evals",
-    "run_id": 48951482963,
-    "state": "completed",
-    "title": "Eval results 20261212T081500Z-4c23dc",
-    "updated_at": "2026-12-12T08:18:10Z",
-    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/48951482963",
-    "workflow": "Routine eval results pushed"
    },
    {
     "conclusion": "success",
@@ -4290,7 +4290,7 @@
     "workflow": "Scheduled-run health audit"
    }
   ],
-  "since": "2026-11-28T09:10:43Z"
+  "since": "2026-11-28T09:15:51Z"
  },
  "agent_made": {
   "items": [
@@ -5483,7 +5483,7 @@
     "created": "2026-08-17T22:03:52Z",
     "id": "pinning-github-actions",
     "impact": {
-     "current_text_runs": 37,
+     "current_text_runs": 38,
      "verdict": "keep"
     },
     "kind": "section",
@@ -8643,6 +8643,17 @@
   ],
   "latest": [
    {
+    "checks": 4,
+    "fired_at": "2026-12-12T09:07:23Z",
+    "fixture": "guidance/pinning-github-actions/new-workflow",
+    "model": "claude-sonnet-5-5",
+    "run_id": "20261212T090723Z-0779f0",
+    "with_share": 1.0,
+    "with_skill": 4,
+    "without_share": 0.75,
+    "without_skill": 3
+   },
+   {
     "checks": 3,
     "fired_at": "2026-12-12T09:03:51Z",
     "fixture": "guidance/pinning-github-actions/lockfile-repo",
@@ -9532,17 +9543,6 @@
     "with_skill": 0,
     "without_share": 0.0,
     "without_skill": 0
-   },
-   {
-    "checks": 4,
-    "fired_at": "2026-11-24T06:30:44Z",
-    "fixture": "guidance/pinning-github-actions/new-workflow",
-    "model": "claude-sonnet-5-5",
-    "run_id": "20261124T063044Z-77d37d",
-    "with_share": 1.0,
-    "with_skill": 4,
-    "without_share": 0.75,
-    "without_skill": 3
    },
    {
     "checks": 5,
@@ -11565,6 +11565,28 @@
    "tied": 51
   },
   "runs": [
+   {
+    "account_week_after": null,
+    "checks": 4,
+    "cli": "2.1.346",
+    "cost_usd": 0.22280449999999996,
+    "fired_at": "2026-12-12T09:07:23Z",
+    "fixture": "guidance/pinning-github-actions/new-workflow",
+    "gain": 1,
+    "judge": "skipped: checks decided",
+    "meter_points": null,
+    "model": "claude-sonnet-5-5",
+    "report_url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261212T090723Z-0779f0/guidance/pinning-github-actions/20261212T090803Z/report.md",
+    "run_id": "20261212T090723Z-0779f0",
+    "skill": "guidance/pinning-github-actions",
+    "trials": 1,
+    "with_judge": null,
+    "with_share": 1.0,
+    "with_skill": 4,
+    "without_judge": null,
+    "without_share": 0.75,
+    "without_skill": 3
+   },
    {
     "account_week_after": null,
     "checks": 3,
@@ -66676,7 +66698,7 @@
   ]
  },
  "fires_without_results": {
-  "counted": 379,
+  "counted": 381,
   "rejected": 2,
   "since": "2026-11-28T23:49:47Z",
   "sweeps": [],
@@ -67619,7 +67641,7 @@
     "without_pass_rate": 0.9409722222222222
    }
   ],
-  "generated_at": "2026-12-12T09:09:44Z",
+  "generated_at": "2026-12-12T09:15:05Z",
   "requests": [
    {
     "claimed": true,
@@ -68672,7 +68694,7 @@
    "requests_open": 0
   }
  },
- "generated_at": "2026-12-12T09:08:34Z",
+ "generated_at": "2026-12-12T09:13:52Z",
  "guidance": {
   "removed": [
    {
@@ -106332,7 +106354,7 @@
        "high": 100.0,
        "low": -100.0,
        "model": "claude-sonnet-5-5",
-       "pairs": 2,
+       "pairs": 3,
        "status": "open",
        "task": "new-workflow",
        "votes": true
@@ -106345,7 +106367,7 @@
      "no_help": 0.0,
      "no_help_pairs": 7
     },
-    "current_text_runs": 37,
+    "current_text_runs": 38,
     "decisions": [
      {
       "class": "benefit",
@@ -106475,7 +106497,7 @@
       "from": "2026-11-17",
       "model": "claude-sonnet-5-5",
       "pair": "in_situ",
-      "to": "2026-11-24"
+      "to": "2026-12-12"
      },
      {
       "class": "insufficient",
@@ -106985,6 +107007,17 @@
       "runs": 2
      },
      {
+      "class": "building",
+      "context": "b654537e6e17",
+      "cost_unknown": 0,
+      "cost_usd": 0.22280449999999996,
+      "date": "2026-12-12",
+      "fixture_digest": "26ab85fcd41a",
+      "model": "claude-sonnet-5-5",
+      "reason": null,
+      "runs": 2
+     },
+     {
       "class": "decisive",
       "context": "b654537e6e17",
       "cost_unknown": 0,
@@ -106997,6 +107030,29 @@
      }
     ],
     "runs": [
+     {
+      "at": "2026-12-12T09:08:03Z",
+      "cli_version": "2.1.346",
+      "fixture": "new-workflow",
+      "model": "claude-sonnet-5-5",
+      "modes": {
+       "full": {
+        "checks_passed": 4,
+        "checks_total": 4,
+        "cost_usd": 0.11326099999999999,
+        "judge_mean": null,
+        "trials": 1
+       },
+       "full_minus_section": {
+        "checks_passed": 3,
+        "checks_total": 4,
+        "cost_usd": 0.10954349999999999,
+        "judge_mean": null,
+        "trials": 1
+       }
+      },
+      "report_url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261212T090723Z-0779f0/guidance/pinning-github-actions/20261212T090803Z/report.md"
+     },
      {
       "at": "2026-12-12T09:05:23Z",
       "cli_version": "2.1.346",
@@ -123868,7 +123924,7 @@
    "private": 8
   }
  },
- "newest_run": "2026-12-12T09:05:23Z",
+ "newest_run": "2026-12-12T09:08:03Z",
  "policy": {
   "benefit_confidence": 0.8,
   "max_runs_per_cell": 20,
@@ -166011,12 +166067,12 @@
  "source": {
   "repository": "Adam-S-Daniel/skills-evals",
   "repository_commit": "856a11642d4f4387cbd1a3b428cf3c3c5b45352f",
-  "results_commit": "38b30666fd9527fe6004fd7974a84876c4e537a9"
+  "results_commit": "ba50521ae38f46f996edb4ee6a542f6dacd678c6"
  },
  "spend": {
   "generated_at": "2026-12-11T12:37:09Z",
   "rates": {
-   "eval_usd_per_point": 17.22240392973478,
+   "eval_usd_per_point": 17.22263687009097,
    "scheduled_task_usd_per_point": 12.349999999999998,
    "thread_usd_per_point": 19.031793415253553
   },
@@ -166024,26 +166080,26 @@
   "scheduled_model": "each scheduled task's recorded runs a week times its median run cost, repeated for every week from the first recorded run; the current week for its elapsed part",
   "total": {
    "api_usd": 220.08513450499998,
-   "cost_per_verdict": 224.6838369698113,
-   "run_points": 107.21284656986785,
-   "run_usd": 1793.935250700001,
+   "cost_per_verdict": 224.7115651948113,
+   "run_points": 107.2310899085035,
+   "run_usd": 1794.267989400001,
    "scheduled_points": 55.2377051362538,
    "scheduled_since": "2026-10-26",
    "scheduled_usd": 682.1856584327344,
    "since": "2026-10-19",
    "thread_spend_usd": 7368.40330327,
-   "usd": 2696.2060436377355,
+   "usd": 2696.5387823377355,
    "verdicts": 12,
    "verdicts_including_removed": 15
   },
   "weeks": [
    {
     "api_usd": 0,
-    "eval_runs": 79,
+    "eval_runs": 80,
     "plan": null,
     "plan_meter_points": 0,
-    "run_points": 2.166685016192774,
-    "run_usd": 42.137464380000004,
+    "run_points": 2.1849283548284264,
+    "run_usd": 42.470203080000005,
     "scheduled_points": 4.638498025322622,
     "scheduled_usd": 57.285450612734365,
     "table": "2026-11-20",
