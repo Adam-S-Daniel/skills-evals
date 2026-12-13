@@ -15,7 +15,7 @@
   "unlisted_resets": 0
  },
  "activity": {
-  "fetched_at": "2026-12-13T12:37:12Z",
+  "fetched_at": "2026-12-13T12:43:53Z",
   "issues": [
    {
     "created_at": "2026-12-09T13:44:01Z",
@@ -605,6 +605,30 @@
   "runs": [
    {
     "conclusion": "success",
+    "created_at": "2026-12-13T12:41:31Z",
+    "event": "workflow_dispatch",
+    "repo": "Adam-S-Daniel/skills-evals",
+    "run_id": 49110821449,
+    "state": "completed",
+    "title": "Site freshness",
+    "updated_at": "2026-12-13T12:42:15Z",
+    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/49110821449",
+    "workflow": "Site freshness"
+   },
+   {
+    "conclusion": "success",
+    "created_at": "2026-12-13T12:37:05Z",
+    "event": "workflow_run",
+    "repo": "Adam-S-Daniel/skills-evals",
+    "run_id": 49110390280,
+    "state": "completed",
+    "title": "Refresh loop pull requests",
+    "updated_at": "2026-12-13T12:38:34Z",
+    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/49110390280",
+    "workflow": "Refresh loop pull requests"
+   },
+   {
+    "conclusion": "success",
     "created_at": "2026-12-13T12:37:05Z",
     "event": "workflow_run",
     "repo": "Adam-S-Daniel/skills-evals",
@@ -662,18 +686,6 @@
     "updated_at": "2026-12-13T12:37:16Z",
     "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/49110390192",
     "workflow": "Follow drafted-skill fixtures"
-   },
-   {
-    "conclusion": null,
-    "created_at": "2026-12-13T12:37:05Z",
-    "event": "workflow_run",
-    "repo": "Adam-S-Daniel/skills-evals",
-    "run_id": 49110390280,
-    "state": "in_progress",
-    "title": "Refresh loop pull requests",
-    "updated_at": "2026-12-13T12:37:08Z",
-    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/49110390280",
-    "workflow": "Refresh loop pull requests"
    },
    {
     "conclusion": "cancelled",
@@ -1682,18 +1694,6 @@
     "updated_at": "2026-12-13T11:38:36Z",
     "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/49104865910",
     "workflow": "Dispatch the fleet's skills.lock bump"
-   },
-   {
-    "conclusion": "success",
-    "created_at": "2026-12-13T11:37:54Z",
-    "event": "workflow_run",
-    "repo": "Adam-S-Daniel/skills-evals",
-    "run_id": 49104818238,
-    "state": "completed",
-    "title": "Ingest routine eval results",
-    "updated_at": "2026-12-13T11:38:24Z",
-    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/49104818238",
-    "workflow": "Ingest routine eval results"
    },
    {
     "conclusion": "success",
@@ -4276,7 +4276,7 @@
     "workflow": "Scheduled-run health audit"
    }
   ],
-  "since": "2026-11-29T12:37:12Z"
+  "since": "2026-11-29T12:43:53Z"
  },
  "agent_made": {
   "items": [
@@ -6965,8 +6965,8 @@
     },
     "context_unmatched": {
      "cost_unknown": 0,
-     "cost_usd": 100.19431631,
-     "runs": 581
+     "cost_usd": 93.83434101,
+     "runs": 532
     },
     "fixture_changed": {
      "cost_unknown": 0,
@@ -7010,8 +7010,8 @@
     },
     "unpaired": {
      "cost_unknown": 1,
-     "cost_usd": 119.272251015,
-     "runs": 550
+     "cost_usd": 125.632226315,
+     "runs": 599
     }
    },
    "cost_unknown": 103,
@@ -7096,8 +7096,8 @@
     },
     "context_unmatched": {
      "cost_unknown": 0,
-     "cost_usd": 80.66774351000001,
-     "runs": 315
+     "cost_usd": 74.30776821,
+     "runs": 266
     },
     "fixture_changed": {
      "cost_unknown": 0,
@@ -7136,8 +7136,8 @@
     },
     "unpaired": {
      "cost_unknown": 1,
-     "cost_usd": 102.7086015,
-     "runs": 376
+     "cost_usd": 109.0685768,
+     "runs": 425
     }
    },
    "cost_unknown": 41,
@@ -7859,13 +7859,13 @@
     "fired_at": "2026-11-09T20:10:10Z",
     "fixture": "skills-doctor/laptop-double-delivery",
     "model": "claude-sonnet-5-5",
-    "paired_at": "2026-11-12T02:15:01Z",
+    "paired_at": "2026-12-13T12:32:01Z",
     "report_url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261109T201010Z-710556/skills-doctor/20261109T201153Z/report.md",
     "run_id": "20261109T201010Z-710556",
     "skill": "skills-doctor",
     "trials": 3,
-    "with_share": 0.8333333333333334,
-    "without_share": 0.8333333333333334
+    "with_share": 0.6666666666666666,
+    "without_share": 0.6666666666666666
    },
    {
     "bare": 4.0,
@@ -8735,13 +8735,13 @@
   "bare_summary": [
    {
     "bare": 0.6895877931592214,
-    "bare_won": 14,
+    "bare_won": 15,
     "model": "All",
     "pairs": 91,
-    "setup_lift": -0.010598711422887099,
-    "skill_lift": 0.1672914387200103,
-    "with": 0.8462805204563446,
-    "without": 0.6789890817363343
+    "setup_lift": -0.012430213254388905,
+    "skill_lift": 0.1672914387200102,
+    "with": 0.8444490186248427,
+    "without": 0.6771575799048325
    },
    {
     "bare": 0.7003425730169918,
@@ -8755,16 +8755,27 @@
    },
    {
     "bare": 0.6799533028699697,
-    "bare_won": 8,
+    "bare_won": 9,
     "model": "claude-sonnet-5-5",
     "pairs": 48,
-    "setup_lift": -0.019903745945412554,
-    "skill_lift": 0.20331965488215467,
-    "with": 0.8633692118067118,
-    "without": 0.6600495569245571
+    "setup_lift": -0.023375968167634802,
+    "skill_lift": 0.20331965488215462,
+    "with": 0.8598969895844895,
+    "without": 0.6565773347023348
    }
   ],
   "latest": [
+   {
+    "checks": 6,
+    "fired_at": "2026-12-13T12:32:01Z",
+    "fixture": "skills-doctor/laptop-double-delivery",
+    "model": "claude-sonnet-5-5",
+    "run_id": "20261213T123201Z-699657",
+    "with_share": 0.6666666666666666,
+    "with_skill": 4,
+    "without_share": 0.6666666666666666,
+    "without_skill": 4
+   },
    {
     "checks": 5,
     "fired_at": "2026-12-13T12:28:32Z",
@@ -10112,17 +10123,6 @@
     "fired_at": "2026-11-12T02:15:01Z",
     "fixture": "skills-doctor/laptop-double-delivery",
     "model": "claude-opus-5-5",
-    "run_id": "20261112T021501Z-790140",
-    "with_share": 0.8333333333333334,
-    "with_skill": 5,
-    "without_share": 0.8333333333333334,
-    "without_skill": 5
-   },
-   {
-    "checks": 6,
-    "fired_at": "2026-11-12T02:15:01Z",
-    "fixture": "skills-doctor/laptop-double-delivery",
-    "model": "claude-sonnet-5-5",
     "run_id": "20261112T021501Z-790140",
     "with_share": 0.8333333333333334,
     "with_skill": 5,
@@ -11699,6 +11699,28 @@
    "tied": 56
   },
   "runs": [
+   {
+    "account_week_after": 35.0,
+    "checks": 6,
+    "cli": "2.1.346",
+    "cost_usd": 0.37522209999999995,
+    "fired_at": "2026-12-13T12:32:01Z",
+    "fixture": "skills-doctor/laptop-double-delivery",
+    "gain": 0,
+    "judge": "not run",
+    "meter_points": 0.0,
+    "model": "claude-sonnet-5-5",
+    "report_url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261213T123201Z-699657/skills-doctor/20261213T123314Z/report.md",
+    "run_id": "20261213T123201Z-699657",
+    "skill": "skills-doctor",
+    "trials": 1,
+    "with_judge": null,
+    "with_share": 0.6666666666666666,
+    "with_skill": 4,
+    "without_judge": null,
+    "without_share": 0.6666666666666666,
+    "without_skill": 4
+   },
    {
     "account_week_after": 35.0,
     "checks": 5,
@@ -71786,22 +71808,22 @@
    {
     "helped": 764,
     "hurt": 156,
-    "lift": 0.11935307884021552,
+    "lift": 0.11927232574221809,
     "model": "All",
-    "runs": 1477,
-    "tied": 557,
-    "with_avg": 0.8651482911130856,
-    "without_avg": 0.74579521227287
+    "runs": 1478,
+    "tied": 558,
+    "with_avg": 0.8650140004334871,
+    "without_avg": 0.745741674691269
    },
    {
     "helped": 486,
     "hurt": 109,
-    "lift": 0.12405379215495882,
+    "lift": 0.12392251830082647,
     "model": "claude-sonnet-5-5",
-    "runs": 944,
-    "tied": 349,
-    "with_avg": 0.8585043330806048,
-    "without_avg": 0.734450540925646
+    "runs": 945,
+    "tied": 350,
+    "with_avg": 0.8583013302590028,
+    "without_avg": 0.7343788119581763
    },
    {
     "helped": 271,
@@ -71826,9 +71848,9 @@
   ]
  },
  "fires_without_results": {
-  "counted": 546,
+  "counted": 547,
   "rejected": 2,
-  "since": "2026-11-29T12:40:30Z",
+  "since": "2026-11-29T23:20:47Z",
   "sweeps": [],
   "window_days": 14,
   "without_results": 0
@@ -72776,7 +72798,7 @@
     "without_pass_rate": 0.9494047619047619
    }
   ],
-  "generated_at": "2026-12-13T12:35:53Z",
+  "generated_at": "2026-12-13T12:42:38Z",
   "requests": [
    {
     "claimed": true,
@@ -73829,7 +73851,7 @@
    "requests_open": 0
   }
  },
- "generated_at": "2026-12-13T12:34:24Z",
+ "generated_at": "2026-12-13T12:41:19Z",
  "guidance": {
   "removed": [
    {
@@ -129271,7 +129293,7 @@
    "private": 8
   }
  },
- "newest_run": "2026-12-13T12:29:43Z",
+ "newest_run": "2026-12-13T12:33:14Z",
  "policy": {
   "benefit_confidence": 0.8,
   "max_runs_per_cell": 20,
@@ -158015,6 +158037,16 @@
       "status": "open",
       "task": "bucketed-account-store",
       "votes": true
+     },
+     {
+      "gain": 0.0,
+      "high": 100.0,
+      "low": -100.0,
+      "model": "claude-sonnet-5-5",
+      "pairs": 1,
+      "status": "open",
+      "task": "laptop-double-delivery",
+      "votes": true
      }
     ],
     "helps": 0.0,
@@ -158040,7 +158072,7 @@
      "to": "2026-12-13"
     }
    },
-   "current_text_runs": 3,
+   "current_text_runs": 4,
    "decisions": [
     {
      "class": "insufficient",
@@ -158164,6 +158196,16 @@
     },
     {
      "class": "insufficient",
+     "current": true,
+     "decided": null,
+     "fixture": "laptop-double-delivery",
+     "from": "2026-11-11",
+     "model": "claude-opus-5-5",
+     "pair": null,
+     "to": "2026-11-12"
+    },
+    {
+     "class": "insufficient",
      "current": false,
      "decided": null,
      "fixture": "laptop-double-delivery",
@@ -158181,6 +158223,16 @@
      "model": "claude-sonnet-5-5",
      "pair": null,
      "to": "2026-11-12"
+    },
+    {
+     "class": "insufficient",
+     "current": true,
+     "decided": null,
+     "fixture": "laptop-double-delivery",
+     "from": "2026-12-13",
+     "model": "claude-sonnet-5-5",
+     "pair": null,
+     "to": "2026-12-13"
     },
     {
      "class": "insufficient",
@@ -158273,8 +158325,8 @@
      },
      "context_unmatched": {
       "cost_unknown": 0,
-      "cost_usd": 18.6248505,
-      "runs": 133
+      "cost_usd": 12.2648752,
+      "runs": 84
      },
      "fixture_changed": {
       "cost_unknown": 0,
@@ -158303,8 +158355,8 @@
      },
      "unpaired": {
       "cost_unknown": 0,
-      "cost_usd": 13.1882445,
-      "runs": 67
+      "cost_usd": 19.548219800000002,
+      "runs": 116
      }
     },
     "cost_unknown": 0,
@@ -158773,17 +158825,6 @@
     },
     {
      "class": "stranded",
-     "context": "5adf7f7bd0a4:faa1a9c06f89",
-     "cost_unknown": 0,
-     "cost_usd": 0.11328509999999999,
-     "date": "2026-11-07",
-     "fixture_digest": "255770df05f3",
-     "model": "claude-sonnet-5-5",
-     "reason": "context_unmatched",
-     "runs": 1
-    },
-    {
-     "class": "stranded",
      "context": "08564560a09f:faa1a9c06f89",
      "cost_unknown": 0,
      "cost_usd": 0.15757159999999998,
@@ -158814,6 +158855,17 @@
      "model": "claude-sonnet-5-5",
      "reason": "unpaired",
      "runs": 5
+    },
+    {
+     "class": "stranded",
+     "context": "5adf7f7bd0a4:faa1a9c06f89",
+     "cost_unknown": 0,
+     "cost_usd": 0.11328509999999999,
+     "date": "2026-11-07",
+     "fixture_digest": "255770df05f3",
+     "model": "claude-sonnet-5-5",
+     "reason": "unpaired",
+     "runs": 1
     },
     {
      "class": "stranded",
@@ -158905,17 +158957,6 @@
     },
     {
      "class": "stranded",
-     "context": "5adf7f7bd0a4:faa1a9c06f89",
-     "cost_unknown": 0,
-     "cost_usd": 0.23477730000000002,
-     "date": "2026-11-08",
-     "fixture_digest": "255770df05f3",
-     "model": "claude-sonnet-5-5",
-     "reason": "context_unmatched",
-     "runs": 2
-    },
-    {
-     "class": "stranded",
      "context": "08564560a09f:faa1a9c06f89",
      "cost_unknown": 0,
      "cost_usd": 0.31575280000000006,
@@ -158948,6 +158989,17 @@
      "runs": 1
     },
     {
+     "class": "stranded",
+     "context": "5adf7f7bd0a4:faa1a9c06f89",
+     "cost_unknown": 0,
+     "cost_usd": 0.23477730000000002,
+     "date": "2026-11-08",
+     "fixture_digest": "255770df05f3",
+     "model": "claude-sonnet-5-5",
+     "reason": "unpaired",
+     "runs": 2
+    },
+    {
      "class": "discarded",
      "context": null,
      "cost_unknown": 0,
@@ -158976,17 +159028,6 @@
      "cost_usd": 2.4815214,
      "date": "2026-11-11",
      "fixture_digest": "58872d35160d",
-     "model": "claude-opus-5-5",
-     "reason": "context_unmatched",
-     "runs": 14
-    },
-    {
-     "class": "stranded",
-     "context": "5adf7f7bd0a4:faa1a9c06f89",
-     "cost_unknown": 0,
-     "cost_usd": 2.7374912,
-     "date": "2026-11-11",
-     "fixture_digest": "255770df05f3",
      "model": "claude-opus-5-5",
      "reason": "context_unmatched",
      "runs": 14
@@ -159036,6 +159077,17 @@
      "runs": 16
     },
     {
+     "class": "stranded",
+     "context": "5adf7f7bd0a4:faa1a9c06f89",
+     "cost_unknown": 0,
+     "cost_usd": 2.7374912,
+     "date": "2026-11-11",
+     "fixture_digest": "255770df05f3",
+     "model": "claude-opus-5-5",
+     "reason": "unpaired",
+     "runs": 14
+    },
+    {
      "class": "discarded",
      "context": "112c2eea7ed1:c635c131d537",
      "cost_unknown": 0,
@@ -159067,17 +159119,6 @@
      "model": "claude-sonnet-5-5",
      "reason": "context_unmatched",
      "runs": 20
-    },
-    {
-     "class": "stranded",
-     "context": "5adf7f7bd0a4:faa1a9c06f89",
-     "cost_unknown": 0,
-     "cost_usd": 2.0956359,
-     "date": "2026-11-11",
-     "fixture_digest": "255770df05f3",
-     "model": "claude-sonnet-5-5",
-     "reason": "context_unmatched",
-     "runs": 24
     },
     {
      "class": "stranded",
@@ -159125,22 +159166,22 @@
     },
     {
      "class": "stranded",
+     "context": "5adf7f7bd0a4:faa1a9c06f89",
+     "cost_unknown": 0,
+     "cost_usd": 2.0956359,
+     "date": "2026-11-11",
+     "fixture_digest": "255770df05f3",
+     "model": "claude-sonnet-5-5",
+     "reason": "unpaired",
+     "runs": 24
+    },
+    {
+     "class": "stranded",
      "context": "112c2eea7ed1:c635c131d537",
      "cost_unknown": 0,
      "cost_usd": 0.7494612,
      "date": "2026-11-12",
      "fixture_digest": "58872d35160d",
-     "model": "claude-opus-5-5",
-     "reason": "context_unmatched",
-     "runs": 4
-    },
-    {
-     "class": "stranded",
-     "context": "5adf7f7bd0a4:faa1a9c06f89",
-     "cost_unknown": 0,
-     "cost_usd": 0.8311876,
-     "date": "2026-11-12",
-     "fixture_digest": "255770df05f3",
      "model": "claude-opus-5-5",
      "reason": "context_unmatched",
      "runs": 4
@@ -159190,6 +159231,17 @@
      "runs": 4
     },
     {
+     "class": "stranded",
+     "context": "5adf7f7bd0a4:faa1a9c06f89",
+     "cost_unknown": 0,
+     "cost_usd": 0.8311876,
+     "date": "2026-11-12",
+     "fixture_digest": "255770df05f3",
+     "model": "claude-opus-5-5",
+     "reason": "unpaired",
+     "runs": 4
+    },
+    {
      "class": "discarded",
      "context": "112c2eea7ed1:c635c131d537",
      "cost_unknown": 0,
@@ -159209,17 +159261,6 @@
      "fixture_digest": "58872d35160d",
      "model": "claude-sonnet-5-5",
      "reason": "subject_changed",
-     "runs": 4
-    },
-    {
-     "class": "stranded",
-     "context": "5adf7f7bd0a4:faa1a9c06f89",
-     "cost_unknown": 0,
-     "cost_usd": 0.3475982,
-     "date": "2026-11-12",
-     "fixture_digest": "255770df05f3",
-     "model": "claude-sonnet-5-5",
-     "reason": "context_unmatched",
      "runs": 4
     },
     {
@@ -159256,6 +159297,17 @@
      "runs": 4
     },
     {
+     "class": "stranded",
+     "context": "5adf7f7bd0a4:faa1a9c06f89",
+     "cost_unknown": 0,
+     "cost_usd": 0.3475982,
+     "date": "2026-11-12",
+     "fixture_digest": "255770df05f3",
+     "model": "claude-sonnet-5-5",
+     "reason": "unpaired",
+     "runs": 4
+    },
+    {
      "class": "building",
      "context": "112c2eea7ed1:c635c131d537",
      "cost_unknown": 0,
@@ -159265,6 +159317,28 @@
      "model": "claude-sonnet-5-5",
      "reason": null,
      "runs": 3
+    },
+    {
+     "class": "building",
+     "context": "25a31324a989:faa1a9c06f89",
+     "cost_unknown": 0,
+     "cost_usd": 0.18979909999999997,
+     "date": "2026-12-13",
+     "fixture_digest": "255770df05f3",
+     "model": "claude-sonnet-5-5",
+     "reason": null,
+     "runs": 1
+    },
+    {
+     "class": "building",
+     "context": "5adf7f7bd0a4:faa1a9c06f89",
+     "cost_unknown": 0,
+     "cost_usd": 0.18542299999999998,
+     "date": "2026-12-13",
+     "fixture_digest": "255770df05f3",
+     "model": "claude-sonnet-5-5",
+     "reason": null,
+     "runs": 1
     },
     {
      "class": "building",
@@ -159279,6 +159353,27 @@
     }
    ],
    "runs": [
+    {
+     "at": "2026-12-13T12:33:14Z",
+     "cli_version": "2.1.346",
+     "fixture": "laptop-double-delivery",
+     "model": "claude-sonnet-5-5",
+     "report_url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261213T123201Z-699657/skills-doctor/20261213T123314Z/report.md",
+     "with": {
+      "checks_passed": 4,
+      "checks_total": 6,
+      "cost_usd": 0.18979909999999997,
+      "judge_mean": 7.0,
+      "trials": 1
+     },
+     "without": {
+      "checks_passed": 4,
+      "checks_total": 6,
+      "cost_usd": 0.18542299999999998,
+      "judge_mean": 7.5,
+      "trials": 1
+     }
+    },
     {
      "at": "2026-12-13T12:29:43Z",
      "cli_version": "2.1.346",
@@ -176672,43 +176767,43 @@
  "source": {
   "repository": "Adam-S-Daniel/skills-evals",
   "repository_commit": "fa252fcba3a9bc846788dca6275f0fbf6d2baff0",
-  "results_commit": "c61d3939b5dda445bc64c1dfb9e988f268cf2403"
+  "results_commit": "35e674fa5d4e114506ecf3468e85ead425aebe76"
  },
  "spend": {
-  "generated_at": "2026-12-12T12:37:00Z",
+  "generated_at": "2026-12-13T12:36:08Z",
   "rates": {
-   "eval_usd_per_point": 17.45079621273007,
-   "scheduled_task_usd_per_point": 12.35,
-   "thread_usd_per_point": 19.304265269132422
+   "eval_usd_per_point": 17.45051899776903,
+   "scheduled_task_usd_per_point": 12.349999999999998,
+   "thread_usd_per_point": 19.28897983239991
   },
   "scheduled_basis": "estimate",
   "scheduled_model": "each scheduled task's recorded runs a week times its median run cost, repeated for every week from the first recorded run; the current week for its elapsed part",
   "total": {
    "api_usd": 220.08513450499998,
-   "cost_per_verdict": 197.8561851625081,
-   "run_points": 116.30756035962989,
-   "run_usd": 1970.8235585600012,
-   "scheduled_points": 62.90964245932147,
+   "cost_per_verdict": 198.85920355879628,
+   "run_points": 116.33539443839238,
+   "run_usd": 1971.284692260001,
+   "scheduled_points": 64.09054466533952,
    "scheduled_since": "2026-10-26",
-   "scheduled_usd": 776.9340843726201,
+   "scheduled_usd": 791.5182266169431,
    "since": "2026-10-19",
-   "thread_spend_usd": 7529.502981600001,
-   "usd": 2967.8427774376214,
+   "thread_spend_usd": 7560.488279285,
+   "usd": 2982.8880533819442,
    "verdicts": 15,
    "verdicts_including_removed": 18
   },
   "weeks": [
    {
     "api_usd": 0,
-    "eval_runs": 307,
+    "eval_runs": 308,
     "plan": null,
-    "plan_meter_points": 1.0,
-    "run_points": 11.261398805954807,
-    "run_usd": 219.02577224000012,
-    "scheduled_points": 7.506468137863974,
-    "scheduled_usd": 92.70488150262008,
+    "plan_meter_points": 10.0,
+    "run_points": 11.289232884717308,
+    "run_usd": 219.48690594000013,
+    "scheduled_points": 8.953275461290941,
+    "scheduled_usd": 110.5729519469431,
     "table": "2026-11-20",
-    "thread_spend_usd": 1051.9439501000043,
+    "thread_spend_usd": 1082.9292477850042,
     "week": "2026-12-07"
    },
    {
@@ -176718,8 +176813,8 @@
     "plan_meter_points": 6.0,
     "run_points": 8.451232706285415,
     "run_usd": 170.79895981000013,
-    "scheduled_points": 10.907477529959515,
-    "scheduled_usd": 134.707347495,
+    "scheduled_points": 10.774524971255062,
+    "scheduled_usd": 133.065383395,
     "table": "2026-11-20",
     "thread_spend_usd": 207.2120668349959,
     "week": "2026-11-30"
@@ -176731,8 +176826,8 @@
     "plan_meter_points": 2.0,
     "run_points": 8.340045178544168,
     "run_usd": 166.57990541,
-    "scheduled_points": 10.907477529959515,
-    "scheduled_usd": 134.707347495,
+    "scheduled_points": 10.774524971255062,
+    "scheduled_usd": 133.065383395,
     "table": "2026-11-20",
     "thread_spend_usd": 448.8251118606551,
     "week": "2026-11-23"
