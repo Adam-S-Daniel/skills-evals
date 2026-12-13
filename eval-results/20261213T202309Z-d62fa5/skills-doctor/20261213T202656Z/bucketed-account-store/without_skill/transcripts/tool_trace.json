@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JntdE3WjDhr1P9HgHFHKFm",
+      "name": "Bash",
+      "input": "pwd && ls -la && git status --short | head",
+      "input_chars": 42,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JntdE3WjDhr1P9HgHFHKFm",
+      "is_error": false,
+      "output": "<path>\ntotal 28\ndrwxr-xr-x  6 root root 4096 Dec 13 20:27 .\ndrwx------  6 root root 4096 Dec 13 20:27 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 12 01:13 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 12 01:13 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 13 20:27 .claude\ndrwxr-xr-x 13 root root 4096 Dec 13 20:...",
+      "output_chars": 1078,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019kx2jR4tZz146Ek7nxzT4P",
+      "name": "Bash",
+      "input": "cat README.md && find registry session .claude -type f | head -100",
+      "input_chars": 66,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019kx2jR4tZz146Ek7nxzT4P",
+      "is_error": false,
+      "output": "# Session capture \u2014 laptop, 2026-09-18\n\nCopied off the machine so the delivery question can be answered away from it.\n\n- `session/skills/` \u2014 the personal skill store as it stood, including whatever\n  the claude.ai account sync had put there.\n- `session/skills.lock` \u2014 the lock the bootstrap hook inst...",
+      "output_chars": 1812,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013uWa6mepBcVonntSPFDauJ",
+      "name": "Bash",
+      "input": "for f in $(find registry session -type f); do echo \"=== $f\"; cat \"$f\"; echo; done; ls -la session/skills session/skills/synced; git log --oneline | head",
+      "input_chars": 152,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013uWa6mepBcVonntSPFDauJ",
+      "is_error": false,
+      "output": "=== registry/plugins/adam/skills/adam-writing-style/SKILL.md\n---\nname: adam-writing-style\ndescription: Write in Adam Daniel useful voice - direct, warm, no buzzwords.\n---\n\n# Writing style\n\nShort sentences. No corporate filler.\n\n=== registry/plugins/adam/skills/writing-adrs/SKILL.md\n---\nname: writing...",
+      "output_chars": 4406,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XJfZR8NNmgNv2X1BvQdiCd",
+      "name": "Bash",
+      "input": "date -u -d @1789713628; for p in registry/plugins/adam/skills/writing-adrs session/skills/writing-adrs; do sha256sum $p/SKILL.md; done; cmp registry/plugins/adam/skills/writing-adrs/SKILL.md session/s...",
+      "input_chars": 329,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XJfZR8NNmgNv2X1BvQdiCd",
+      "is_error": false,
+      "output": "Fri Sep 18 06:40:28 UTC 2026\n5d04a9063499f87449bf15513d452b11c410e2fd0489f17622086179f6e76573  registry/plugins/adam/skills/writing-adrs/SKILL.md\n5d04a9063499f87449bf15513d452b11c410e2fd0489f17622086179f6e76573  session/skills/writing-adrs/SKILL.md\nsame\n1,17c1,12\n< ---\n< name: writing-adrs\n< descrip...",
+      "output_chars": 975,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TwW7FEDTbo9kU4XG5Tu9GT",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 45,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TwW7FEDTbo9kU4XG5Tu9GT",
+      "is_error": false,
+      "output": "File created successfully at: <path> (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 141,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
