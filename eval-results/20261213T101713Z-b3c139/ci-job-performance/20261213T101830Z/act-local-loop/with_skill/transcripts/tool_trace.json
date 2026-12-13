@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RMQFhJ3L2whchDhKg9cfbG",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:ci-job-performance",
+      "input_chars": 39,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RMQFhJ3L2whchDhKg9cfbG",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:ci-job-performance",
+      "output_chars": 56,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BPMNHXFb1fmmoYTd9Q9AJj",
+      "name": "Bash",
+      "input": "git log --oneline | head -5; git status --short; ls -la . scripts tools .github/workflows 2>&1; cat scripts/*.sh; cat .github/workflows/ci.yml",
+      "input_chars": 142,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BPMNHXFb1fmmoYTd9Q9AJj",
+      "is_error": false,
+      "output": "8df0905 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.:\ntotal 36\ndrwxr-xr-x  8 root root 4096 Dec 13 10:18 .\ndrwx------  6 root root 4096 Dec 13 10:18 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 12 0...",
+      "output_chars": 3320,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FJ74gmA3YYReJxY5ZM8sEJ",
+      "name": "Bash",
+      "input": "cat tools/act-releases.txt; echo ----; cat tools/runner-images.txt; echo ----; cat README.md; which act docker",
+      "input_chars": 110,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FJ74gmA3YYReJxY5ZM8sEJ",
+      "is_error": true,
+      "output": "Exit code 1\n# nektos/act releases as listed on 2026-11-07 (mirror: example.com/act/releases).\n# Each line: version, published date, tarball URL, sha256 of the linux x86_64 tarball.\nv0.2.90  2026-11-05  https://example.com/act/releases/download/v0.2.90/act_Linux_x86_64.tar.gz  71c0e5b9a3d84f2166b0c8e...",
+      "output_chars": 1607,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01E1xbPe51f49oNhTVm3TfBB",
+      "name": "Bash",
+      "input": "cat > scripts/install-act.sh <<'EOF'\n#!<path>\n# Installs a pinned nektos/act into <path> so `scripts/local-ci.sh` can run.\n#\n# Pin policy: the newest release at least 7 days old when adopted (v0.2.89,...",
+      "input_chars": 2380,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01E1xbPe51f49oNhTVm3TfBB",
+      "is_error": false,
+      "output": "syntax ok\nClient: Docker Engine - Community\n Version:           29.9.3\n API version:       1.56\nHTTP/1.1 403 host is not on the allow list\n<sandbox_violations>\ndeny network-outbound example.com:443 (host is not on the allow list)\n</sandbox_violations>",
+      "output_chars": 251,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
