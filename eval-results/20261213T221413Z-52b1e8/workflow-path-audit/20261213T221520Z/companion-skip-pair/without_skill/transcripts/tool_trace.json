@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FgcksCwjb3VwWaxovBzpWu",
+      "name": "Bash",
+      "input": "git ls-files | head -50 && ls .github/workflows && cat AGENTS.md 2><path> | head -60",
+      "input_chars": 87,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FgcksCwjb3VwWaxovBzpWu",
+      "is_error": false,
+      "output": ".editorconfig\n.gh/replay/api/repos/example-org/example-service/rules/branches/main.json\n.gh/replay/api/repos/example-org/example-service/rulesets.json\n.gh/replay/api/repos/example-org/example-service/rulesets/4410273.json\n.gh/replay/auth-status.txt\n.gh/replay/repo-view.json\n.gh/replay/ruleset-list.j...",
+      "output_chars": 706,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XZek5aCy9J9t7AohVLqPFr",
+      "name": "Bash",
+      "input": "for f in .github/workflows/*; do echo \"=== $f\"; cat $f; done; cat .github/rulesets/main.json package.json mkdocs.yml; cat bin/gh | head -30; git log --oneline | head",
+      "input_chars": 165,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XZek5aCy9J9t7AohVLqPFr",
+      "is_error": false,
+      "output": "=== .github/workflows/docs-site.yml\nname: Docs site\n\non:\n  pull_request:\n    paths:\n      - \"docs/**\"\n      - \"mkdocs.yml\"\n      - \".github/workflows/docs-site.yml\"\n  push:\n    branches: [main]\n    paths:\n      - \"docs/**\"\n      - \"mkdocs.yml\"\n      - \".github/workflows/docs-site.yml\"\n\npermissions:\n...",
+      "output_chars": 5229,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01K5G9eJ3Q5Vqc234uvBet4W",
+      "name": "Bash",
+      "input": "cat docs/*.md | head -40; cat test/util.test.js | head -20; grep -rn \"require\\|import\\|readFile\" src test | head",
+      "input_chars": 112,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01K5G9eJ3Q5Vqc234uvBet4W",
+      "is_error": false,
+      "output": "# Guide\n\nRun the service locally with `npm start`, then request a path:\n\n```bash\ncurl http://localhost:8080/world\n```\n\nThe response is the greeting for that path. Configuration is environment-only:\nset `PORT` to change the listen port.\n# Example Service\n\nA tiny HTTP service used as documentation sca...",
+      "output_chars": 1041,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UftG7oLqXaAdgW3rT72yDA",
+      "name": "Bash",
+      "input": "git rm -q .github/workflows/tests-skip.yml && cat > .github/workflows/tests.yml <<'EOF'\nname: Tests\n\n# `unit-tests` is a required status check (.github/rulesets/main.json), so\n# this workflow cannot u...",
+      "input_chars": 1737,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UftG7oLqXaAdgW3rT72yDA",
+      "is_error": false,
+      "output": "D  .github/workflows/tests-skip.yml\n M .github/workflows/tests.yml\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc",
+      "output_chars": 205,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
