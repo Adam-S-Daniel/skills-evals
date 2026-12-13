@@ -1,7 +1,7 @@
 {
-  "due_at": "2026-12-26T07:41:34Z",
+  "due_at": "2026-12-27T10:21:28Z",
   "fit": {
-    "budget": 0.4166378245020243,
+    "budget": 0.37070822786234814,
     "floor": false,
     "pair_costs": {},
     "pairs_per_cell": 15.0,
@@ -12,57 +12,57 @@
   "members": [
     {
       "cost": null,
-      "joined": 9,
+      "joined": 10,
       "kind": "skill",
-      "subject": "platform-release-and-bump"
+      "subject": "skills-doctor"
     },
     {
       "cost": null,
-      "joined": 9,
+      "joined": 10,
       "kind": "skill",
-      "subject": "ci-job-performance"
+      "subject": "workflow-path-audit"
     },
     {
       "cost": null,
-      "joined": 9,
+      "joined": 10,
       "kind": "guidance",
-      "subject": "pinning-github-actions"
+      "subject": "security"
     }
   ],
   "multiplier": 3.0,
-  "number": 9,
+  "number": 10,
   "previous": {
     "members": [
       {
         "kind": "skill",
-        "status": "decided",
-        "subject": "disarm-inherited-reach"
+        "status": "blocked",
+        "subject": "platform-release-and-bump"
+      },
+      {
+        "kind": "skill",
+        "status": "blocked",
+        "subject": "ci-job-performance"
       },
       {
         "kind": "guidance",
         "status": "decided",
-        "subject": "anything-you-name-gets-its-link"
-      },
-      {
-        "kind": "guidance",
-        "status": "decided",
-        "subject": "two-setup-gaps"
+        "subject": "pinning-github-actions"
       }
     ],
-    "number": 8
+    "number": 9
   },
   "rate_basis": {
     "guidance": {
       "added": 1,
       "rate": 0.25,
-      "since": "2026-11-14T07:41:34Z",
+      "since": "2026-11-15T10:21:28Z",
       "source": "measured",
       "weeks": 4.0
     },
     "skill": {
       "added": 3,
       "rate": 0.75,
-      "since": "2026-11-14T07:41:34Z",
+      "since": "2026-11-15T10:21:28Z",
       "source": "measured",
       "weeks": 4.0
     }
@@ -76,37 +76,13 @@
     "guidance": 1,
     "skill": 2
   },
-  "started_at": "2026-12-12T07:41:34Z",
+  "started_at": "2026-12-13T10:21:28Z",
   "waiting": [
     {
       "cost": null,
       "kind": "guidance",
       "reason": "size",
-      "subject": "security"
-    },
-    {
-      "cost": null,
-      "kind": "skill",
-      "reason": "size",
-      "subject": "skills-doctor"
-    },
-    {
-      "cost": null,
-      "kind": "guidance",
-      "reason": "size",
       "subject": "git-practices"
-    },
-    {
-      "cost": null,
-      "kind": "skill",
-      "reason": "size",
-      "subject": "workflow-path-audit"
-    },
-    {
-      "cost": null,
-      "kind": "guidance",
-      "reason": "size",
-      "subject": "git-push-does-not-mean-commit-exists"
     },
     {
       "cost": null,
@@ -118,13 +94,19 @@
       "cost": null,
       "kind": "guidance",
       "reason": "size",
-      "subject": "watch-finished-is-not-ci-passed"
+      "subject": "git-push-does-not-mean-commit-exists"
     },
     {
       "cost": null,
       "kind": "skill",
       "reason": "size",
       "subject": "cms-stuck-pr-triage"
+    },
+    {
+      "cost": null,
+      "kind": "guidance",
+      "reason": "size",
+      "subject": "watch-finished-is-not-ci-passed"
     },
     {
       "cost": null,
