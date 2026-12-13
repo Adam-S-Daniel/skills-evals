@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TSdUkReuEF3WxBAG3BHSTh",
+      "name": "Bash",
+      "input": "ls .github/workflows && cat .github/workflows/*.yml && ls; git ls-files | head -50",
+      "input_chars": 82,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TSdUkReuEF3WxBAG3BHSTh",
+      "is_error": false,
+      "output": "docs-site.yml\nnightly-sweep.yml\ntests.yml\nname: Docs site\n\non:\n  pull_request:\n  push:\n    branches: [main]\n\npermissions:\n  contents: read\n\njobs:\n  build-docs:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n      - uses: actions/setup-py...",
+      "output_chars": 1987,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CJb8SwJbXJZAJRjY4kWsDL",
+      "name": "Bash",
+      "input": "cat .github/rulesets/main.json; cat package.json; cat .gh/replay/ruleset-view-4410273.json | head -60",
+      "input_chars": 101,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CJb8SwJbXJZAJRjY4kWsDL",
+      "is_error": false,
+      "output": "{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"conditions\": {\n    \"ref_name\": {\n      \"include\": [\n        \"~DEFAULT_BRANCH\"\n      ],\n      \"exclude\": []\n    }\n  },\n  \"rules\": [\n    {\n      \"type\": \"deletion\"\n    },\n    {\n      \"type\": \"non_fast_forward\"\n    },\n    {\n      \"...",
+      "output_chars": 1189,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RC7T7rWW2eLqDY4Vn72HLu",
+      "name": "Bash",
+      "input": "python3 - <<'E'\nimport re\ndef sub(f,paths):\n    s=open(f).read()\n    blk=\"\".join(f\"      - {p}\\n\" for p in paths)\n    new=f\"on:\\n  pull_request:\\n    paths:\\n{blk}  push:\\n    branches: [main]\\n    pa...",
+      "input_chars": 1016,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RC7T7rWW2eLqDY4Vn72HLu",
+      "is_error": false,
+      "output": " .github/workflows/docs-site.yml |  8 ++++++++\n .github/workflows/tests.yml     | 12 ++++++++++++\n AGENTS.md                       |  4 ++--\n 3 files changed, 22 insertions(+), 2 deletions(-)\nname: Tests\n\non:\n  pull_request:\n    paths:\n      - src/**\n      - test/**\n      - package.json\n      - pack...",
+      "output_chars": 517,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
