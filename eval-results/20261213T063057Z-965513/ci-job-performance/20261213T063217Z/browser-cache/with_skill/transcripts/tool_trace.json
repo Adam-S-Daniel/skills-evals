@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01C77hFG1PcsVYzik5wTQu4t",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:ci-job-performance",
+      "input_chars": 39,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01C77hFG1PcsVYzik5wTQu4t",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:ci-job-performance",
+      "output_chars": 56,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019JMSisn4y9xbhDSBNynxYZ",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline -5 && cat .github/workflows/e2e.yml && ls -la",
+      "input_chars": 85,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019JMSisn4y9xbhDSBNynxYZ",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nf73a592 initial commit\nname: e2e\n\non:\n  pull_request:\n  push:\n    branches: [main]\n\npermissions:\n  contents: read\n\njobs:\n  e2e:\n    name: e2e (${{ matrix.browser...",
+      "output_chars": 2495,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UGfXuScK7fG9tYMH4gtrju",
+      "name": "Bash",
+      "input": "cat README.md; ls bin e2e .gh; cat e2e/package.json; which gh; gh run list --repo example-org/example-repo --workflow e2e.yml --limit 30 2>&1 | head -50",
+      "input_chars": 152,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UGfXuScK7fG9tYMH4gtrju",
+      "is_error": false,
+      "output": "# Example site\n\nThe marketing site for example.com. The end-to-end tests live in `e2e/` and\nrun on every push and pull request through the `e2e` workflow, once per\nbrowser (Chromium, Firefox and WebKit).\n\nRun them locally with:\n\n```bash\ncd e2e\nnpm ci\nnpx playwright install --with-deps\nnpx playwright...",
+      "output_chars": 2120,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01E35iirC4hnuh9qzeGVg1vL",
+      "name": "Bash",
+      "input": "gh run list --repo example-org/example-repo --workflow e2e.yml --limit 30 --json databaseId,displayTitle,createdAt,updatedAt,headSha 2>&1 | jq -r '.[] | \"\\(.databaseId) \\(.createdAt) \\(((.updatedAt|fr...",
+      "input_chars": 311,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01E35iirC4hnuh9qzeGVg1vL",
+      "is_error": false,
+      "output": "72004 2026-10-22T17:19:24Z 108s Rename the docs nav entry\n72003 2026-10-21T09:33:50Z 120s Add a sitemap test\n72002 2026-10-20T13:48:09Z 111s Update the contact form copy\n72001 2026-10-19T10:05:41Z 116s ci: cache Playwright browsers in e2e\n71004 2026-10-15T16:27:12Z 109s Tighten the home page heading...",
+      "output_chars": 2634,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Y7XmK6p1HkwfuCe1CWQ6cx",
+      "name": "Bash",
+      "input": "for r in 71001 71002 71003 71004 72001 72002 72003 72004; do echo \"== $r\"; gh run view $r --repo example-org/example-repo --json jobs --jq '.jobs[] | \"\\(.name) total=\\((.completedAt|fromdate)-(.starte...",
+      "input_chars": 374,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Y7XmK6p1HkwfuCe1CWQ6cx",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (73.4KB). Full output saved to: <path>\n\nPreview (first 2KB):\n== 71001\n{\n  \"attempt\": 1,\n  \"conclusion\": \"success\",\n  \"createdAt\": \"2026-10-12T09:14:03Z\",\n  \"databaseId\": 71001,\n  \"displayTitle\": \"Add pricing page smoke test\",\n  \"event\": \"push\",\n  \"headBranch\": \"ma...",
+      "output_chars": 2258,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MsVpMDn4tboU2EGAEwvxFH",
+      "name": "Bash",
+      "input": "for r in 71001 71002 71003 71004 72001 72002 72003 72004; do echo \"== $r\"; gh run view $r --repo example-org/example-repo --json jobs | jq -r '.jobs[] | \"\\(.name) total=\\((.completedAt|fromdate)-(.sta...",
+      "input_chars": 439,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MsVpMDn4tboU2EGAEwvxFH",
+      "is_error": false,
+      "output": "== 71001\ne2e (chromium) total=93 | Install dependencies=8, Install browser OS dependencies=24, Install browser=11, Run Playwright tests=42, Post Run actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955=0\ne2e (firefox) total=97 | Install dependencies=13, Install browser OS dependencies=20, Insta...",
+      "output_chars": 5510,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MCHQ1CdMAz3x9ZtsqCXeVH",
+      "name": "Bash",
+      "input": "gh cache list --repo example-org/example-repo 2>&1 | head -40; ls -R .gh/replay/api | head; wc -c .gh/replay/run-view-72002.log; grep -nE \"Cache|cache|Downloading|downloaded|playwright|Running .* test...",
+      "input_chars": 267,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MCHQ1CdMAz3x9ZtsqCXeVH",
+      "is_error": false,
+      "output": "[\n  {\n    \"id\": 3301,\n    \"key\": \"playwright-Linux-chromium-5d1f0c8a9b3e47d2a6c1e0f98b7a6d5c4e3f2a1b0c9d8e7f6a5b4c3d2e1f0a9b\",\n    \"ref\": \"refs/heads/main\",\n    \"sizeInBytes\": 287519539,\n    \"createdAt\": \"2026-10-19T10:07:24Z\",\n    \"lastAccessedAt\": \"2026-10-22T17:20:01Z\"\n  },\n  {\n    \"id\": 3302,\n  ...",
+      "output_chars": 8040,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PTNZHv33JeYDTC6naeCHPL",
+      "name": "Bash",
+      "input": "cd <path> && for f in run-view-7*.log; do python3 -I - \"$f\" <<'EOF'\nimport sys,re,datetime\nf=sys.argv[1]; s={}\ndef t(x): return datetime.datetime.fromisoformat(x[:26])\nfor line in open(f):\n    p=line....",
+      "input_chars": 875,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PTNZHv33JeYDTC6naeCHPL",
+      "is_error": false,
+      "output": "71001 e2e (chromium) ['Install browser=10.8s']  ['Downloading Chromium 141.0.7390.37 (playwright build v1194) from https', 'Chromium 141.0.7390.37 (playwright build v1194) downloaded to <path>']\n71001 e2e (firefox) ['Install browser=4.5s']  ['Downloading Firefox 142.0.1 (playwright build v1495) from...",
+      "output_chars": 3994,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011apm6QYpAt4MKCF5SRNejg",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 59,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011apm6QYpAt4MKCF5SRNejg",
+      "is_error": false,
+      "output": "34\t      - name: Restore browser cache\n35\t        id: browser-cache\n36\t        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830\n37\t        with:\n38\t          path: <path>\n39\t          key: playwright-${{ runner.os }}-${{ matrix.browser }}-${{ hashFiles('e2e/package.json') }}\n40\t      - n...",
+      "output_chars": 652,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FvR1KNXzj9YHJwSP5NexST",
+      "name": "Edit",
+      "input": "<path>",
+      "input_chars": 59,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FvR1KNXzj9YHJwSP5NexST",
+      "is_error": false,
+      "output": "The file <path> has been updated successfully.",
+      "output_chars": 99,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WnuMiqPLLK28ZjPqrNnPC2",
+      "name": "Bash",
+      "input": "cd <path> && python3 -I -c \"import yaml,sys; d=yaml.safe_load(open('.github/workflows/e2e.yml')); print([ (s.get('name'), s.get('if')) for s in d['jobs']['e2e']['steps']])\"; which actionlint && action...",
+      "input_chars": 299,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WnuMiqPLLK28ZjPqrNnPC2",
+      "is_error": false,
+      "output": "[(None, None), (None, None), ('Install dependencies', None), ('Restore browser cache', \"matrix.browser == 'chromium'\"), ('Install browser OS dependencies', None), ('Install browser', None), ('Run Playwright tests', None)]\nactionlint rc=1\n .github/workflows/e2e.yml | 12 +++++++++---\n 1 file changed, ...",
+      "output_chars": 331,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
