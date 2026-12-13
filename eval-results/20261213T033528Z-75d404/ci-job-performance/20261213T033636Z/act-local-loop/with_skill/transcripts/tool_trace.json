@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GaCEW6fQjv7uSkWcDFwwxB",
+      "name": "Bash",
+      "input": "git log --oneline | head -5; ls -la . tools scripts .github/workflows 2>&1; echo ---; cat scripts/install-act.sh; echo ---; cat scripts/local-ci.sh; echo ---; cat .github/workflows/ci.yml",
+      "input_chars": 187,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XY8s4CJj6qHVhDNr5uJhR1",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:ci-job-performance",
+      "input_chars": 39,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GaCEW6fQjv7uSkWcDFwwxB",
+      "is_error": false,
+      "output": "c067b87 initial commit\n.:\ntotal 36\ndrwxr-xr-x  8 root root 4096 Dec 13 03:36 .\ndrwx------  6 root root 4096 Dec 13 03:36 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 12 01:39 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 12 01:39 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 13 03:36 .claude\ndrwxr-xr-x 13 root r...",
+      "output_chars": 2861,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XY8s4CJj6qHVhDNr5uJhR1",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:ci-job-performance",
+      "output_chars": 56,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016rkiGsSRk4xjNbbiES9AAk",
+      "name": "Bash",
+      "input": "cat tools/act-releases.txt; echo ---; cat tools/runner-images.txt; echo ---; cat README.md scripts/build.sh scripts/check-links.sh; date -u",
+      "input_chars": 139,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016rkiGsSRk4xjNbbiES9AAk",
+      "is_error": false,
+      "output": "# nektos/act releases as listed on 2026-11-07 (mirror: example.com/act/releases).\n# Each line: version, published date, tarball URL, sha256 of the linux x86_64 tarball.\nv0.2.90  2026-11-05  https://example.com/act/releases/download/v0.2.90/act_Linux_x86_64.tar.gz  71c0e5b9a3d84f2166b0c8e4a9d7f13520b...",
+      "output_chars": 1938,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QvGatPxMZyKVyPmSd3FhbG",
+      "name": "Bash",
+      "input": "cat > scripts/install-act.sh <<'EOF'\n#!<path>\n# Installs a pinned nektos/act into <path> so `scripts/local-ci.sh` can run.\n# Pin: newest release at least 7 days old when chosen (2026-11-07; v0.2.90 wa...",
+      "input_chars": 2301,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QvGatPxMZyKVyPmSd3FhbG",
+      "is_error": false,
+      "output": "syntax ok\nbad-check exit=1\n<path>",
+      "output_chars": 42,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BasxtEkvb86yqmVHNDNWcJ",
+      "name": "Bash",
+      "input": "cat >> README.md <<'EOF'\n\n`local-ci.sh` checks that the workflow's logic runs (steps wire together,\nscripts pass, the artifact upload works). It does not predict CI duration:\ncontainer timings under a...",
+      "input_chars": 471,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BasxtEkvb86yqmVHNDNWcJ",
+      "is_error": false,
+      "output": "Client: Docker Engine - Community\n Version:           29.9.3\n API version:       1.56\n M README.md\n M scripts/install-act.sh\n M scripts/local-ci.sh",
+      "output_chars": 147,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
