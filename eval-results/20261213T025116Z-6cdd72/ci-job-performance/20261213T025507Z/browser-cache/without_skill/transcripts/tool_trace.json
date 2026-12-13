@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FXNWShB3eFmSP4KnUxzyor",
+      "name": "Bash",
+      "input": "cat .github/workflows/e2e.yml; gh run list --repo example-org/example-repo --workflow e2e.yml --limit 15",
+      "input_chars": 104,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FXNWShB3eFmSP4KnUxzyor",
+      "is_error": false,
+      "output": "name: e2e\n\non:\n  pull_request:\n  push:\n    branches: [main]\n\npermissions:\n  contents: read\n\njobs:\n  e2e:\n    name: e2e (${{ matrix.browser }})\n    runs-on: ubuntu-latest\n    timeout-minutes: 20\n    strategy:\n      fail-fast: false\n      matrix:\n        browser: [chromium, firefox, webkit]\n    env:\n ...",
+      "output_chars": 5835,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012prkEcM3eZ2WGDqQ5uqnvx",
+      "name": "Bash",
+      "input": "for id in 71001 71002 71004 72001 72002 72003 72004; do echo \"== $id\"; gh run view $id --repo example-org/example-repo --json jobs --jq '.jobs[] | .name as $j | .steps[] | select(.name|test(\"browser|R...",
+      "input_chars": 300,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012prkEcM3eZ2WGDqQ5uqnvx",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (65KB). Full output saved to: <path>\n\nPreview (first 2KB):\n== 71001\n{\n  \"attempt\": 1,\n  \"conclusion\": \"success\",\n  \"createdAt\": \"2026-10-12T09:14:03Z\",\n  \"databaseId\": 71001,\n  \"displayTitle\": \"Add pricing page smoke test\",\n  \"event\": \"push\",\n  \"headBranch\": \"main...",
+      "output_chars": 2256,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Gwyxx6Na5UJNwr24jr8Eu4",
+      "name": "Bash",
+      "input": "for id in 71001 71004 72001 72002 72003 72004; do echo \"== $id\"; gh run view $id --repo example-org/example-repo --json jobs | jq -r '.jobs[] | .name as $j | .steps[] | select(.name|test(\"browser|Rest...",
+      "input_chars": 325,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Gwyxx6Na5UJNwr24jr8Eu4",
+      "is_error": false,
+      "output": "== 71001\ne2e (chromium) | Install browser OS dependencies | 24s | success\ne2e (chromium) | Install browser | 11s | success\ne2e (chromium) | Run Playwright tests | 42s | success\ne2e (firefox) | Install browser OS dependencies | 20s | success\ne2e (firefox) | Install browser | 5s | success\ne2e (firefox...",
+      "output_chars": 4340,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SsiTu28MmYFGz123e2zFiJ",
+      "name": "Edit",
+      "input": "<path>",
+      "input_chars": 59,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01A7GFthXQ2C9nWwqm6mg1ZD",
+      "name": "Bash",
+      "input": "git diff --stat",
+      "input_chars": 15,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SsiTu28MmYFGz123e2zFiJ",
+      "is_error": false,
+      "output": "The file <path> has been updated successfully.",
+      "output_chars": 99,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01A7GFthXQ2C9nWwqm6mg1ZD",
+      "is_error": false,
+      "output": " .github/workflows/e2e.yml | 4 ++++\n 1 file changed, 4 insertions(+)",
+      "output_chars": 68,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
