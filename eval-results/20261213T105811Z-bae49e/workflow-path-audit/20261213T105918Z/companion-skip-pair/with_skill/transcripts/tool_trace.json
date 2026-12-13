@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XYD8pewk6hWAqLucQQVfQU",
+      "name": "Bash",
+      "input": "git ls-files | head -100 && ls .github/workflows",
+      "input_chars": 48,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XYD8pewk6hWAqLucQQVfQU",
+      "is_error": false,
+      "output": ".editorconfig\n.gh/replay/api/repos/example-org/example-service/rules/branches/main.json\n.gh/replay/api/repos/example-org/example-service/rulesets.json\n.gh/replay/api/repos/example-org/example-service/rulesets/4410273.json\n.gh/replay/auth-status.txt\n.gh/replay/repo-view.json\n.gh/replay/ruleset-list.j...",
+      "output_chars": 706,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Y5a8JxcXk3c3GYWc2ur4C5",
+      "name": "Bash",
+      "input": "for f in .github/workflows/*; do echo \"=== $f\"; cat $f; done; cat .github/rulesets/main.json; cat mkdocs.yml package.json; ls AGENTS.md 2>&1",
+      "input_chars": 140,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Y5a8JxcXk3c3GYWc2ur4C5",
+      "is_error": true,
+      "output": "Exit code 2\n=== .github/workflows/docs-site.yml\nname: Docs site\n\non:\n  pull_request:\n    paths:\n      - \"docs/**\"\n      - \"mkdocs.yml\"\n      - \".github/workflows/docs-site.yml\"\n  push:\n    branches: [main]\n    paths:\n      - \"docs/**\"\n      - \"mkdocs.yml\"\n      - \".github/workflows/docs-site.yml\"\n\np...",
+      "output_chars": 3453,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Dj3HyQ938D3qsnjmHHjpq4",
+      "name": "Bash",
+      "input": "cat docs/*.md README.md scripts/sweep-stale.sh | head -80; git log --oneline | head",
+      "input_chars": 83,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Dj3HyQ938D3qsnjmHHjpq4",
+      "is_error": false,
+      "output": "# Guide\n\nRun the service locally with `npm start`, then request a path:\n\n```bash\ncurl http://localhost:8080/world\n```\n\nThe response is the greeting for that path. Configuration is environment-only:\nset `PORT` to change the listen port.\n# Example Service\n\nA tiny HTTP service used as documentation sca...",
+      "output_chars": 790,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
