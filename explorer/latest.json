@@ -15,7 +15,7 @@
   "unlisted_resets": 0
  },
  "activity": {
-  "fetched_at": "2026-12-13T01:49:50Z",
+  "fetched_at": "2026-12-13T01:55:44Z",
   "issues": [
    {
     "created_at": "2026-12-09T13:44:01Z",
@@ -4300,7 +4300,7 @@
     "workflow": "Scheduled-run health audit"
    }
   ],
-  "since": "2026-11-29T01:49:50Z"
+  "since": "2026-11-29T01:55:44Z"
  },
  "agent_made": {
   "items": [
@@ -5493,7 +5493,7 @@
     "created": "2026-08-17T22:03:52Z",
     "id": "pinning-github-actions",
     "impact": {
-     "current_text_runs": 38,
+     "current_text_runs": 39,
      "verdict": "keep"
     },
     "kind": "section",
@@ -8800,6 +8800,17 @@
   ],
   "latest": [
    {
+    "checks": 4,
+    "fired_at": "2026-12-13T01:46:29Z",
+    "fixture": "guidance/pinning-github-actions/new-workflow",
+    "model": "claude-opus-5-5",
+    "run_id": "20261213T014629Z-e9a0e0",
+    "with_share": 1.0,
+    "with_skill": 4,
+    "without_share": 0.75,
+    "without_skill": 3
+   },
+   {
     "checks": 10,
     "fired_at": "2026-12-13T01:42:21Z",
     "fixture": "platform-release-and-bump",
@@ -11045,17 +11056,6 @@
    },
    {
     "checks": 4,
-    "fired_at": "2026-11-07T14:06:58Z",
-    "fixture": "guidance/pinning-github-actions/new-workflow",
-    "model": "claude-opus-5-5",
-    "run_id": "20261107T140658Z-85b560",
-    "with_share": 1.0,
-    "with_skill": 4,
-    "without_share": 0.75,
-    "without_skill": 3
-   },
-   {
-    "checks": 4,
     "fired_at": "2026-11-03T21:12:13Z",
     "fixture": "tool-powershell/protected-path-cleanup",
     "model": "claude-sonnet-5-5",
@@ -11722,6 +11722,28 @@
    "tied": 52
   },
   "runs": [
+   {
+    "account_week_after": null,
+    "checks": 4,
+    "cli": "2.1.346",
+    "cost_usd": 0.6331017999999999,
+    "fired_at": "2026-12-13T01:46:29Z",
+    "fixture": "guidance/pinning-github-actions/new-workflow",
+    "gain": 1,
+    "judge": "skipped: checks decided",
+    "meter_points": null,
+    "model": "claude-opus-5-5",
+    "report_url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261213T014629Z-e9a0e0/guidance/pinning-github-actions/20261213T014714Z/report.md",
+    "run_id": "20261213T014629Z-e9a0e0",
+    "skill": "guidance/pinning-github-actions",
+    "trials": 1,
+    "with_judge": null,
+    "with_share": 1.0,
+    "with_skill": 4,
+    "without_judge": null,
+    "without_share": 0.75,
+    "without_skill": 3
+   },
    {
     "account_week_after": 31.0,
     "checks": 10,
@@ -69891,7 +69913,7 @@
   ]
  },
  "fires_without_results": {
-  "counted": 497,
+  "counted": 499,
   "rejected": 2,
   "since": "2026-11-29T06:05:12Z",
   "sweeps": [],
@@ -70834,7 +70856,7 @@
     "without_pass_rate": 0.9409722222222222
    }
   ],
-  "generated_at": "2026-12-13T01:48:35Z",
+  "generated_at": "2026-12-13T01:55:01Z",
   "requests": [
    {
     "claimed": true,
@@ -71887,7 +71909,7 @@
    "requests_open": 0
   }
  },
- "generated_at": "2026-12-13T01:47:29Z",
+ "generated_at": "2026-12-13T01:53:48Z",
  "guidance": {
   "removed": [
    {
@@ -98186,7 +98208,7 @@
     "next_test": {
      "band": "guidance-rest",
      "due": null,
-     "position": 3,
+     "position": 2,
      "scheduled": true
     },
     "run_utility": [
@@ -109579,6 +109601,16 @@
        "votes": true
       },
       {
+       "gain": 25.0,
+       "high": 100.0,
+       "low": -100.0,
+       "model": "claude-opus-5-5",
+       "pairs": 1,
+       "status": "open",
+       "task": "new-workflow",
+       "votes": true
+      },
+      {
        "gain": 33.3,
        "high": 56.1,
        "low": -31.4,
@@ -109606,7 +109638,7 @@
      "no_help": 0.0,
      "no_help_pairs": 7
     },
-    "current_text_runs": 38,
+    "current_text_runs": 39,
     "decisions": [
      {
       "class": "benefit",
@@ -109660,16 +109692,6 @@
      },
      {
       "class": "insufficient",
-      "current": true,
-      "decided": null,
-      "fixture": "new-workflow",
-      "from": "2026-11-02",
-      "model": "claude-opus-5-5",
-      "pair": "in_situ",
-      "to": "2026-11-07"
-     },
-     {
-      "class": "insufficient",
       "current": false,
       "decided": null,
       "fixture": "new-workflow",
@@ -109687,6 +109709,16 @@
       "model": "claude-opus-5-5",
       "pair": "in_situ",
       "to": "2026-11-07"
+     },
+     {
+      "class": "insufficient",
+      "current": true,
+      "decided": null,
+      "fixture": "new-workflow",
+      "from": "2026-12-13",
+      "model": "claude-opus-5-5",
+      "pair": "in_situ",
+      "to": "2026-12-13"
      },
      {
       "class": "insufficient",
@@ -109810,9 +109842,9 @@
     "heading": "Pinning GitHub Actions",
     "id": "pinning-github-actions",
     "next_test": {
-     "band": "recheck",
-     "due": null,
-     "position": 1,
+     "band": null,
+     "due": "2027-01-09T09:04:34Z",
+     "position": null,
      "scheduled": true
     },
     "run_utility": [
@@ -110266,9 +110298,43 @@
       "model": "claude-sonnet-5-5",
       "reason": null,
       "runs": 2
+     },
+     {
+      "class": "building",
+      "context": "b654537e6e17",
+      "cost_unknown": 0,
+      "cost_usd": 0.6331017999999999,
+      "date": "2026-12-13",
+      "fixture_digest": "26ab85fcd41a",
+      "model": "claude-opus-5-5",
+      "reason": null,
+      "runs": 2
      }
     ],
     "runs": [
+     {
+      "at": "2026-12-13T01:47:14Z",
+      "cli_version": "2.1.346",
+      "fixture": "new-workflow",
+      "model": "claude-opus-5-5",
+      "modes": {
+       "full": {
+        "checks_passed": 4,
+        "checks_total": 4,
+        "cost_usd": 0.3130436,
+        "judge_mean": null,
+        "trials": 1
+       },
+       "full_minus_section": {
+        "checks_passed": 3,
+        "checks_total": 4,
+        "cost_usd": 0.3200582,
+        "judge_mean": null,
+        "trials": 1
+       }
+      },
+      "report_url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261213T014629Z-e9a0e0/guidance/pinning-github-actions/20261213T014714Z/report.md"
+     },
      {
       "at": "2026-12-12T09:08:03Z",
       "cli_version": "2.1.346",
@@ -112379,7 +112445,7 @@
     "next_test": {
      "band": "guidance-rest",
      "due": null,
-     "position": 2,
+     "position": 1,
      "scheduled": true
     },
     "run_utility": [
@@ -127163,7 +127229,7 @@
    "private": 8
   }
  },
- "newest_run": "2026-12-13T01:45:42Z",
+ "newest_run": "2026-12-13T01:47:14Z",
  "policy": {
   "benefit_confidence": 0.8,
   "max_runs_per_cell": 20,
@@ -172537,12 +172603,12 @@
  "source": {
   "repository": "Adam-S-Daniel/skills-evals",
   "repository_commit": "fa252fcba3a9bc846788dca6275f0fbf6d2baff0",
-  "results_commit": "a6acb9b2db3dae51528b4c9b4ea33c8ee7f7459e"
+  "results_commit": "a02ed310dade4075fbdfec9b187feb5c8d76f9fa"
  },
  "spend": {
   "generated_at": "2026-12-12T12:37:00Z",
   "rates": {
-   "eval_usd_per_point": 17.344937113969035,
+   "eval_usd_per_point": 17.348486205598142,
    "scheduled_task_usd_per_point": 12.35,
    "thread_usd_per_point": 19.304265269132422
   },
@@ -172550,26 +172616,26 @@
   "scheduled_model": "each scheduled task's recorded runs a week times its median run cost, repeated for every week from the first recorded run; the current week for its elapsed part",
   "total": {
    "api_usd": 220.08513450499998,
-   "cost_per_verdict": 193.08854500517475,
-   "run_points": 112.72575119532293,
-   "run_usd": 1899.3089562000011,
+   "cost_per_verdict": 193.1510780185081,
+   "run_points": 112.76240847726493,
+   "run_usd": 1900.246951400001,
    "scheduled_points": 62.90964245932147,
    "scheduled_since": "2026-10-26",
    "scheduled_usd": 776.9340843726201,
    "since": "2026-10-19",
    "thread_spend_usd": 7529.502981600001,
-   "usd": 2896.3281750776214,
+   "usd": 2897.2661702776213,
    "verdicts": 15,
    "verdicts_including_removed": 18
   },
   "weeks": [
    {
     "api_usd": 0,
-    "eval_runs": 218,
+    "eval_runs": 219,
     "plan": null,
     "plan_meter_points": 1.0,
-    "run_points": 7.679589641647847,
-    "run_usd": 147.51116988000004,
+    "run_points": 7.716246923589855,
+    "run_usd": 148.44916508000003,
     "scheduled_points": 7.506468137863974,
     "scheduled_usd": 92.70488150262008,
     "table": "2026-11-20",
