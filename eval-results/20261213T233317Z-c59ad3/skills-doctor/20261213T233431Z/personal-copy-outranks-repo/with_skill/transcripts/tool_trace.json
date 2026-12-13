@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Eyf26cndYBsogFRPSqunDH",
+      "name": "Bash",
+      "input": "ls -la && git status --short | head; find . -path ./.git -prune -o -ipath '*release-notes*' -print | head -50",
+      "input_chars": 109,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Eyf26cndYBsogFRPSqunDH",
+      "is_error": false,
+      "output": "total 28\ndrwxr-xr-x  6 root root 4096 Dec 13 23:34 .\ndrwx------  6 root root 4096 Dec 13 23:34 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 12 02:05 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 12 02:05 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 13 23:34 .claude\ndrwxr-xr-x 13 root root 4096 Dec 13 23:34 .git...",
+      "output_chars": 1198,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Tm5q7eKPpRpAQCvM8Z2bom",
+      "name": "Bash",
+      "input": "cat README.md; find repo session .claude -type f -o -type l | head -50; ls -laR session | head -40",
+      "input_chars": 98,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Tm5q7eKPpRpAQCvM8Z2bom",
+      "is_error": false,
+      "output": "# Session capture \u2014 cloud session on example-app, 2026-10-14\n\nCopied out of the container so the delivery question can be answered after it\nwas gone.\n\n- `session/skills/` \u2014 the personal skill store (`<path>`) as it\n  stood, including the bootstrap hook's install record.\n- `repo/` \u2014 the example-app c...",
+      "output_chars": 2191,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012Pg7XKJf6zfLK2zwuGiaFC",
+      "name": "Bash",
+      "input": "for f in repo/skills.lock session/skills/.skills-bootstrap-installed.json session/skills/release-notes/SKILL.md repo/dot-claude/skills/release-notes/SKILL.md; do echo \"=== $f\"; cat $f; done",
+      "input_chars": 189,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012Pg7XKJf6zfLK2zwuGiaFC",
+      "is_error": false,
+      "output": "=== repo/skills.lock\n{\n  \"registry\": \"Adam-S-Daniel/adam-agentskills\",\n  \"ref\": \"2f5987bd8a7dc6fd7e4bfc36dcba19f33fda0c1f\",\n  \"bundles\": [\n    \"adam-anything-anywhere\"\n  ],\n  \"skills\": {\n    \"adam-anything-anywhere/writing-adrs\": \"sha256:e8cd86670c8590eac5c490595ca8ba695ac0b623f36266bda4d31d64ad87b8...",
+      "output_chars": 1630,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GFALCVCYqveVee69fCYBQA",
+      "name": "Bash",
+      "input": "cat > FINDINGS.md <<'EOF'\n# Findings: which release-notes the cloud session reads\n\nWinning copy: session/skills/release-notes/SKILL.md\n\nSource: Not installed by the skills-bootstrap hook, and not from...",
+      "input_chars": 2387,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GFALCVCYqveVee69fCYBQA",
+      "is_error": false,
+      "output": "(Bash completed with no output)",
+      "output_chars": 31,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
