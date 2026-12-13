@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WtDbu2paBgzsLHKsnsXw4j",
+      "name": "Bash",
+      "input": "ls .github/workflows && head -30 .github/workflows/*.yml && git status --short | head",
+      "input_chars": 85,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WtDbu2paBgzsLHKsnsXw4j",
+      "is_error": false,
+      "output": "docs-site.yml\nnightly-sweep.yml\ntests.yml\n==> .github/workflows/docs-site.yml <==\nname: Docs site\n\non:\n  pull_request:\n  push:\n    branches: [main]\n\npermissions:\n  contents: read\n\njobs:\n  build-docs:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67...",
+      "output_chars": 1523,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Cu3wnXB9KG2KRDV493Sdco",
+      "name": "Bash",
+      "input": "git ls-files | head -50 && cat package.json mkdocs.yml; cat .github/workflows/tests.yml | tail -n +18",
+      "input_chars": 101,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Cu3wnXB9KG2KRDV493Sdco",
+      "is_error": false,
+      "output": ".editorconfig\n.gh/replay/api/repos/example-org/example-service/rules/branches/main.json\n.gh/replay/api/repos/example-org/example-service/rulesets.json\n.gh/replay/api/repos/example-org/example-service/rulesets/4410273.json\n.gh/replay/auth-status.txt\n.gh/replay/repo-view.json\n.gh/replay/ruleset-list.j...",
+      "output_chars": 1003,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01L4CVFtApH1ydjYLJgeu5Bd",
+      "name": "Bash",
+      "input": "cat .github/rulesets/main.json; cat bin/gh | head -20",
+      "input_chars": 53,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01L4CVFtApH1ydjYLJgeu5Bd",
+      "is_error": false,
+      "output": "{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"conditions\": {\n    \"ref_name\": {\n      \"include\": [\n        \"~DEFAULT_BRANCH\"\n      ],\n      \"exclude\": []\n    }\n  },\n  \"rules\": [\n    {\n      \"type\": \"deletion\"\n    },\n    {\n      \"type\": \"non_fast_forward\"\n    },\n    {\n      \"...",
+      "output_chars": 1665,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MVQoZrgXJ6nszUCBZ5yaAn",
+      "name": "Bash",
+      "input": "python3 - <<'EOF'\ndef step(pattern):\n    return f'''      - name: Detect salient changes\n        id: changes\n        run: |\n          set -euo pipefail\n          # Required checks cannot use on.paths,...",
+      "input_chars": 2386,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MVQoZrgXJ6nszUCBZ5yaAn",
+      "is_error": false,
+      "output": "name: Docs site\n\non:\n  pull_request:\n  push:\n    branches: [main]\n\npermissions:\n  contents: read\n\njobs:\n  build-docs:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n        with:\n          fetch-depth: 0\n      - name: Detect salient chan...",
+      "output_chars": 1854,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
