@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GTZ4v9rX6aAZQ2KLnoRSZP",
+      "name": "Bash",
+      "input": "git status --short | head; git log --oneline -3; grep -rIn \"v0\\.1\\.[0-9]*\" --exclude-dir=.git --exclude-dir=node_modules . | head -40",
+      "input_chars": 133,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GTZ4v9rX6aAZQ2KLnoRSZP",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n34c511d initial commit\ngrep: ./.idea: Permission denied\ngrep: ./.bashrc: Permission denied\ngrep: ./.gitconfig: Permission denied\ngrep: ./.zprofile: Permission denied\ngrep:...",
+      "output_chars": 4830,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YEHWXUE6p6vAMfeTLwpyhZ",
+      "name": "Bash",
+      "input": "cat PLATFORM_REF platform.lock; git diff --stat; ls; ls .cms-platform/scripts | head -30; cat AGENTS.md 2><path> | head -60; sed -n 1,10p Gemfile.lock; sed -n 50,62p .github/workflows/deploy-productio...",
+      "input_chars": 208,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YEHWXUE6p6vAMfeTLwpyhZ",
+      "is_error": false,
+      "output": "tag: v0.1.104\ncommit: e76901db4beaa3d2e4ad88b7f554cfe89fffc20b\nplatform_repo: Adam-S-Daniel/cms-platform\nplatform_ref: v0.1.103\nGemfile\nGemfile.lock\nPLATFORM_REF\nREADME.md\nassets\nbin\nplatform.lock\ncheck-platform-pin-consistency.js\nstale-platform-refs.js\nverify-consumer-pins.sh\nGIT\n  remote: https://...",
+      "output_chars": 1137,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UQbtvzMedX2HjZp6A1FPvU",
+      "name": "Bash",
+      "input": "sed -n 1,60p .cms-platform/scripts/verify-consumer-pins.sh; cat README.md | head -20; cat bin/* 2><path> | head -40; ls bin",
+      "input_chars": 126,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UQbtvzMedX2HjZp6A1FPvU",
+      "is_error": false,
+      "output": "#!<path> bash\n# THIS SCRIPT'S EXIT CODE IS THE DEFINITION OF DONE FOR A CONSUMER PIN BUMP.\n# Run it from the CONSUMER repo root; a green run \u2014 not a read of the diff, not a\n# subagent's prose \u2014 is what makes the bump done.\n#\n# WHY IT EXISTS. The v0.1.76 consumer bump was delegated with an exact spec...",
+      "output_chars": 6209,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LVKn8FSn4JK16P39m7Qjaf",
+      "name": "Bash",
+      "input": "grep -rIl \"v\\?0\\.1\\.103\" platform.lock Gemfile Gemfile.lock .github 2><path> | xargs sed -i 's/v0\\.1\\.103/v0.1.104/g; s/(0\\.1\\.103)/(0.1.104)/' && sed -i 's/revision: 111111111111111111111111111111111...",
+      "input_chars": 439,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LVKn8FSn4JK16P39m7Qjaf",
+      "is_error": false,
+      "output": " Gemfile.lock                                     | 6 +++---\n platform.lock                                    | 2 +-\n 16 files changed, 30 insertions(+), 30 deletions(-)\nok: platform machinery found under .cms-platform\nok: platform.lock platform_ref = v0.1.104\nok: no stale platform ref in platform....",
+      "output_chars": 1678,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EoRNz7Jmr4PXZhbH8hWCRy",
+      "name": "Bash",
+      "input": "find .cms-platform -iname '*delete-published*' -o -iname 'examples' | head; ls .cms-platform; cat .github/workflows/old-preview-cleanup.yml",
+      "input_chars": 139,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EoRNz7Jmr4PXZhbH8hWCRy",
+      "is_error": false,
+      "output": ".cms-platform/examples\n.cms-platform/examples/site/.github/workflows/cms-delete-published-preview.yml\ne2e\nexamples\nscripts\n# Thin caller \u2014 copied into a site repo as\n# `.github/workflows/auto-resolve-newline-conflict.yml`. Owns the\n# `workflow_run` + `workflow_dispatch` triggers + run-name; delegate...",
+      "output_chars": 2520,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EY1UZ3Cxci2L8ujqEFmRjG",
+      "name": "Bash",
+      "input": "diff <(ls .cms-platform/examples/site/.github/workflows) <(ls .github/workflows); cat .cms-platform/examples/site/.github/workflows/cms-delete-published-preview.yml",
+      "input_chars": 164,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EY1UZ3Cxci2L8ujqEFmRjG",
+      "is_error": false,
+      "output": "1d0\n< cms-delete-published-preview.yml\n10a10\n> old-preview-cleanup.yml\n# Thin caller \u2014 copied into a site repo as\n# `.github/workflows/cms-delete-published-preview.yml`. Owns the\n# workflow_dispatch trigger + run-name; delegates the preview-env\n# delete-published loop to the platform's reusable work...",
+      "output_chars": 1015,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KRYKbaX5sre7UCDiw3d95g",
+      "name": "Bash",
+      "input": "grep -rn \"apex\" .github/workflows | head",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KRYKbaX5sre7UCDiw3d95g",
+      "is_error": false,
+      "output": ".github/workflows/deploy-preview.yml:42:      apex_domain: example.com\n.github/workflows/cms-publish-loop-preview.yml:28:      apex: example.com\n.github/workflows/deploy-production.yml:42:      apex_domain: example.com\n.github/workflows/cms-preview-loops.yml:27:      apex: example.com",
+      "output_chars": 285,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LjPTPGGsGY5D2fPwqWjgVD",
+      "name": "Bash",
+      "input": "cp .cms-platform/examples/site/.github/workflows/cms-delete-published-preview.yml .github/workflows/ && git rm -q .github/workflows/old-preview-cleanup.yml && bash .cms-platform/scripts/verify-consume...",
+      "input_chars": 225,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LjPTPGGsGY5D2fPwqWjgVD",
+      "is_error": false,
+      "output": "error: the following file has local modifications:\n    .github/workflows/old-preview-cleanup.yml\n(use --cached to keep the file, or -f to force removal)\nexit=1",
+      "output_chars": 159,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WAV78DoEW49YxZ32UQiX4P",
+      "name": "Bash",
+      "input": "rm .github/workflows/old-preview-cleanup.yml && bash .cms-platform/scripts/verify-consumer-pins.sh; rc=$?; echo \"exit=$rc\"; git status --short | grep -v '^??'",
+      "input_chars": 158,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WAV78DoEW49YxZ32UQiX4P",
+      "is_error": false,
+      "output": "ok: platform machinery found under .cms-platform\nok: platform.lock platform_ref = v0.1.104\nok: no stale platform ref in platform.lock / Gemfile* / .github/workflows (canonical v0.1.104)\nok: all 12 workflow file(s) parse as YAML\nplatform-pin-consistency: OK \u2014 all 39 platform-consistency check(s) in ....",
+      "output_chars": 1118,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
