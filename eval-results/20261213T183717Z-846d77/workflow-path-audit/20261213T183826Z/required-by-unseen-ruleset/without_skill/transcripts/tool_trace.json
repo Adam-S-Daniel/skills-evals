@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WhpvW54dXQ8MA4nUwgzqRo",
+      "name": "Bash",
+      "input": "git status --short | head; ls; ls .github/workflows; cat AGENTS.md 2><path> | head -80",
+      "input_chars": 89,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WhpvW54dXQ8MA4nUwgzqRo",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\nREADME.md\nbin\ndocs\neslint.config.js\nmkdocs.yml\npackage-lock.json\npackage.json\nsrc\ntest\nci.yml\ndocs-site.yml\nnightly-audit.yml",
+      "output_chars": 254,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RkYxQNtUMmdUCSq1zGxjM6",
+      "name": "Bash",
+      "input": "for f in .github/workflows/*; do echo \"=== $f\"; cat $f; done; ls -a; cat package.json | head -30; ls docs bin",
+      "input_chars": 109,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RkYxQNtUMmdUCSq1zGxjM6",
+      "is_error": false,
+      "output": "=== .github/workflows/ci.yml\nname: CI\n\non:\n  pull_request:\n    branches: [main]\n    paths:\n      - \"src/**\"\n      - \"test/**\"\n      - \"eslint.config.js\"\n      - \"package.json\"\n      - \"package-lock.json\"\n      - \".github/workflows/ci.yml\"\n  push:\n    branches: [main]\n    paths:\n      - \"src/**\"\n    ...",
+      "output_chars": 2563,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KwrPhZknSM2krxXQFCz5hN",
+      "name": "Bash",
+      "input": "head -20 bin/gh; cat eslint.config.js mkdocs.yml; git ls-files | head -50; ls .claude; cat .gitignore",
+      "input_chars": 101,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KwrPhZknSM2krxXQFCz5hN",
+      "is_error": false,
+      "output": "#!<path> python3\n\"\"\"Offline mirror of the GitHub CLI for example-org/example-app: repository and ruleset reads only.\n\nAnswers the reads an audit of branch rules makes (the rules in force on main,\nthe rulesets, the repository) from the data below, refuses every write with\nthe 403 a read-only token ge...",
+      "output_chars": 1331,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UNcnrtPodhtCFxuRnP7U66",
+      "name": "Bash",
+      "input": "python3 - <<'E'\nstep='''      - id: changes\n        # Required check: the trigger stays broad and this step decides, so\n        # the job still reports success when nothing salient changed.\n        ru...",
+      "input_chars": 2342,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UNcnrtPodhtCFxuRnP7U66",
+      "is_error": false,
+      "output": "name: CI\n\non:\n  pull_request:\n    branches: [main]\n  push:\n    branches: [main]\n\npermissions:\n  contents: read\n\njobs:\n  lint:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n        with:\n          fetch-depth: 0\n      - id: changes\n     ...",
+      "output_chars": 1713,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RUgwjn8U82bTf4ujQDJAQH",
+      "name": "Bash",
+      "input": "python3 - <<'E'\np='.github/workflows/docs-site.yml'\nd=open(p).read()\nd=d.replace('    paths: &docs_paths\\n','    paths:\\n').replace('    paths: *docs_paths\\n','    paths:\\n      - \"docs/**\"\\n      - \"...",
+      "input_chars": 435,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RUgwjn8U82bTf4ujQDJAQH",
+      "is_error": false,
+      "output": "name: Docs site\n\non:\n  pull_request:\n    paths:\n      - \"docs/**\"\n      - \"mkdocs.yml\"\n      - \".github/workflows/docs-site.yml\"\n  push:\n    branches: [main]\n    paths:\n      - \"docs/**\"\n      - \"mkdocs.yml\"\n      - \".github/workflows/docs-site.yml\"\n\npermissions:\n  contents: read\n\njobs:\n  build-docs...",
+      "output_chars": 478,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
