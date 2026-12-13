@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LeSx3CD9npF4ipksD6gENW",
+      "name": "Bash",
+      "input": "git status --short && ls -a && cat .github/workflows/e2e.yml && git log --oneline -5",
+      "input_chars": 84,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LeSx3CD9npF4ipksD6gENW",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.\n..\n.bash_profile\n.bashrc\n.claude\n.gh\n.git\n.gitconfig\n.github\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n.zshrc\nREADME.md\nbin\ne2e\nname: e...",
+      "output_chars": 1646,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RqVbGeqzdDz4dsvxwTGFh8",
+      "name": "Bash",
+      "input": "cat e2e/package.json; ls e2e bin .gh; gh run list --repo example-org/example-repo --workflow e2e.yml --limit 30 2>&1 | head -50",
+      "input_chars": 127,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RqVbGeqzdDz4dsvxwTGFh8",
+      "is_error": false,
+      "output": "{\n  \"name\": \"example-site-e2e\",\n  \"version\": \"1.0.0\",\n  \"private\": true,\n  \"scripts\": {\n    \"test\": \"playwright test\"\n  },\n  \"devDependencies\": {\n    \"@playwright/test\": \"^1.56.1\"\n  }\n}\n.gh:\nreplay\n\nbin:\ngh\n\ne2e:\npackage-lock.json\npackage.json\nplaywright.config.ts\ntests\n[\n  {\n    \"attempt\": 1,\n    \"...",
+      "output_chars": 1769,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01T7dYdanVL9b6rQZH7Fe9dL",
+      "name": "Bash",
+      "input": "gh run list --repo example-org/example-repo --workflow e2e.yml --limit 30 --json databaseId,displayTitle,createdAt,updatedAt,conclusion,event --jq '.[] | \"\\(.databaseId) \\(.createdAt) \\(.updatedAt) \\(...",
+      "input_chars": 231,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01T7dYdanVL9b6rQZH7Fe9dL",
+      "is_error": false,
+      "output": "[\n  {\n    \"attempt\": 1,\n    \"conclusion\": \"success\",\n    \"createdAt\": \"2026-10-22T17:19:24Z\",\n    \"databaseId\": 72004,\n    \"displayTitle\": \"Rename the docs nav entry\",\n    \"event\": \"push\",\n    \"headBranch\": \"main\",\n    \"headSha\": \"f15d38ef15d38ef15d38ef15d38ef15d38ef15d3\",\n    \"name\": \"e2e\",\n    \"nu...",
+      "output_chars": 4504,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015gHzbcbtH19SS25yaVREYC",
+      "name": "Bash",
+      "input": "ls -R .gh | head -50; which gh",
+      "input_chars": 30,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015gHzbcbtH19SS25yaVREYC",
+      "is_error": false,
+      "output": ".gh:\nreplay\n\n.gh/replay:\napi\nauth-status.txt\ncache-list.json\nrun-list.json\nrun-view-71001.json\nrun-view-71001.log\nrun-view-71002.json\nrun-view-71002.log\nrun-view-71003.json\nrun-view-71003.log\nrun-view-71004.json\nrun-view-71004.log\nrun-view-72001.json\nrun-view-72001.log\nrun-view-72002.json\nrun-view-7...",
+      "output_chars": 790,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014P1HtLxNSq3Wo6EijDyDCr",
+      "name": "Bash",
+      "input": "for r in 71001 71002 71003 71004 72001 72002 72003 72004; do echo \"=== $r\"; gh run view $r --repo example-org/example-repo --json jobs 2>&1 | python3 -I -c '\nimport json,sys\nfrom datetime import datet...",
+      "input_chars": 581,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014P1HtLxNSq3Wo6EijDyDCr",
+      "is_error": false,
+      "output": "=== 71001\n  e2e (chromium) 93 s\n    Set up job                          success    2\n    Run actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 success    2\n    Run actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903 success    4\n    Install dependencies                success    8\n  ...",
+      "output_chars": 15418,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BtD32HRVjGFcGF5R592dEB",
+      "name": "Bash",
+      "input": "gh cache list --repo example-org/example-repo 2>&1; for r in 71004 72001 72004; do echo \"=== $r\"; gh run view $r --repo example-org/example-repo --log 2>&1 | grep -iE 'cache|download|install|MiB|MB|si...",
+      "input_chars": 247,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BtD32HRVjGFcGF5R592dEB",
+      "is_error": false,
+      "output": "[\n  {\n    \"id\": 3301,\n    \"key\": \"playwright-Linux-chromium-5d1f0c8a9b3e47d2a6c1e0f98b7a6d5c4e3f2a1b0c9d8e7f6a5b4c3d2e1f0a9b\",\n    \"ref\": \"refs/heads/main\",\n    \"sizeInBytes\": 287519539,\n    \"createdAt\": \"2026-10-19T10:07:24Z\",\n    \"lastAccessedAt\": \"2026-10-22T17:20:01Z\"\n  },\n  {\n    \"id\": 3302,\n  ...",
+      "output_chars": 22373,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WeZo6bHEykr7FtkCDR3fmB",
+      "name": "Bash",
+      "input": "for r in 71004 72004; do echo \"=== $r\"; gh run view $r --repo example-org/example-repo --log 2>&1 | grep -E '^e2e \\((firefox|webkit)\\)' | grep -E 'Install browser\\s|Restore browser cache|Post Restore'...",
+      "input_chars": 396,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WeZo6bHEykr7FtkCDR3fmB",
+      "is_error": false,
+      "output": "=== 71004\ne2e (firefox)\tInstall browser OS dependencies\t2026-10-15T16:27:36.7305720Z npx playwright install-deps \"$BROWSER\"\ne2e (firefox)\tInstall browser OS dependencies\t2026-10-15T16:27:37.9305720Z Installing dependencies...\ne2e (firefox)\tInstall browser OS dependencies\t2026-10-15T16:27:38.0305720Z...",
+      "output_chars": 8717,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TbVx9B4J7eceUq8w571SHi",
+      "name": "Edit",
+      "input": "<path>",
+      "input_chars": 59,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Y4xHF54wo9K6tid67M1Zz2",
+      "name": "Bash",
+      "input": "python3 -I -c 'import yaml,sys; d=yaml.safe_load(open(\".github/workflows/e2e.yml\")); s=d[\"jobs\"][\"e2e\"][\"steps\"]; [print(x.get(\"name\"), \"| if:\", x.get(\"if\")) for x in s]'; echo \"exit=$?\"; command -v a...",
+      "input_chars": 266,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TbVx9B4J7eceUq8w571SHi",
+      "is_error": false,
+      "output": "The file <path> has been updated successfully.",
+      "output_chars": 99,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Y4xHF54wo9K6tid67M1Zz2",
+      "is_error": false,
+      "output": "None | if: None\nNone | if: None\nInstall dependencies | if: None\nRestore browser cache | if: matrix.browser == 'chromium'\nInstall browser OS dependencies | if: None\nInstall browser | if: steps.browser-cache.outputs.cache-hit != 'true'\nRun Playwright tests | if: None\nexit=0\n .github/workflows/e2e.yml ...",
+      "output_chars": 360,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
