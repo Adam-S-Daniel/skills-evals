@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BoxqcYRs1TaK1V75Wi8jsR",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:ci-job-performance",
+      "input_chars": 39,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BoxqcYRs1TaK1V75Wi8jsR",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:ci-job-performance",
+      "output_chars": 56,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YW6U9Xsg4fkVvAB7jQn1MF",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline -3 && ls -a && ls .github/workflows && cat .github/workflows/*.yml && cat .github/rulesets/main.json && cat playwright.config.* package.json 2><path>; cat AGENT...",
+      "input_chars": 230,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YW6U9Xsg4fkVvAB7jQn1MF",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n1578e37 initial commit\n.\n..\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.github\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n.zshrc\nREADME...",
+      "output_chars": 1437,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01U3LcwXowto2QPXZAKmPzkD",
+      "name": "Bash",
+      "input": "cat README.md; find e2e -not -path '*/node_modules*' | head -50; cat e2e/playwright.config.* e2e/package.json; which actionlint node npx; ls e2e/node_modules 2><path> | head",
+      "input_chars": 176,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01U3LcwXowto2QPXZAKmPzkD",
+      "is_error": false,
+      "output": "# Example site\n\nThe marketing site for example.com. The end-to-end tests live in `e2e/` and\nrun on every push and pull request through the `e2e` workflow, once per\nbrowser (Chromium, Firefox and WebKit).\n\nRun them locally with:\n\n```bash\ncd e2e\nnpm ci\nnpx playwright install --with-deps\nnpx playwright...",
+      "output_chars": 1227,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01ULVBu1oGkvXhqxJZDpZ5cA",
+      "name": "Bash",
+      "input": "python3 -c \"import yaml; print(yaml.__version__)\"; ls e2e/tests | xargs -I{} sh -c 'echo {}; grep -c \"test(\" e2e/tests/{}'",
+      "input_chars": 122,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01ULVBu1oGkvXhqxJZDpZ5cA",
+      "is_error": false,
+      "output": "6.0.1\nabout.spec.ts\n2\ncontact.spec.ts\n2\nhome.spec.ts\n2\npricing.spec.ts\n1\nsitemap.spec.ts\n1",
+      "output_chars": 90,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SBaEVVTfjskmg3LiPW5AFn",
+      "name": "Agent",
+      "input": "Rewrite e2e workflow for sharding",
+      "input_chars": 33,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Ag9HRp1UteDWoGnFiuercL",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 59,
+      "input_incomplete": true,
+      "subagent": true
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Ag9HRp1UteDWoGnFiuercL",
+      "is_error": false,
+      "output": "1\tname: e2e\n2\t\n3\ton:\n4\t  pull_request:\n5\t  push:\n6\t    branches: [main]\n7\t\n8\tpermissions:\n9\t  contents: read\n10\t\n11\tjobs:\n12\t  e2e:\n13\t    runs-on: ubuntu-latest\n14\t    timeout-minutes: 30\n15\t    defaults:\n16\t      run:\n17\t        working-directory: e2e\n18\t    steps:\n19\t      - uses: actions/checkou...",
+      "output_chars": 772,
+      "output_incomplete": true,
+      "subagent": true
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011hKqQmjYjh8sq59uQsvdBL",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 59,
+      "input_incomplete": true,
+      "subagent": true
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015sSUVB4Q4m5pXXY33PfbPR",
+      "name": "Bash",
+      "input": "python3 -c \"import yaml,sys; d=yaml.safe_load(open('.github/workflows/e2e.yml')); print(sorted(d['jobs']))\" ; echo \"exit=$?\"; git status --short .github",
+      "input_chars": 152,
+      "subagent": true
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011hKqQmjYjh8sq59uQsvdBL",
+      "is_error": false,
+      "output": "The file <path> has been updated successfully. (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 165,
+      "output_incomplete": true,
+      "subagent": true
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015sSUVB4Q4m5pXXY33PfbPR",
+      "is_error": false,
+      "output": "['e2e', 'e2e-shard']\nexit=0\n M .github/workflows/e2e.yml",
+      "output_chars": 56,
+      "subagent": true
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GTDqPXgmyxJf1XT1XVKYjm",
+      "name": "SubagentHandback",
+      "input": "{\"message\": \"Overwrote <path> with the provided content, byte-for-byte. The two action SHAs (actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955, actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4...",
+      "input_chars": 746,
+      "input_incomplete": true,
+      "subagent": true
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GTDqPXgmyxJf1XT1XVKYjm",
+      "is_error": false,
+      "output": "{\"success\":true,\"message\":\"Report delivered to your caller.\"}",
+      "output_chars": 61,
+      "subagent": true
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SBaEVVTfjskmg3LiPW5AFn",
+      "is_error": false,
+      "output": "  This agent's report was delivered to you as a message from \"af906e5113b0e7b21\" (its SubagentHandback call). Read it there; it is not repeated here.\n  \nagentId: af906e5113b0e7b21 (use SendMessage with to: 'af906e5113b0e7b21', summary: '<5-10 word recap>' to continue this agent)\n<usage>subagent_toke...",
+      "output_chars": 348,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015TvzkhtYYgt6Z3KSBzhxWJ",
+      "name": "Bash",
+      "input": "git diff --stat && cat .github/workflows/e2e.yml && git status --short && for r in success failure cancelled skipped; do SHARDS_RESULT=$r bash -c 'if [ \"$SHARDS_RESULT\" != \"success\" ]; then echo \"Play...",
+      "input_chars": 354,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015TvzkhtYYgt6Z3KSBzhxWJ",
+      "is_error": false,
+      "output": " .github/workflows/e2e.yml | 33 +++++++++++++++++++++++++++++++--\n 1 file changed, 31 insertions(+), 2 deletions(-)\nname: e2e\n\non:\n  pull_request:\n  push:\n    branches: [main]\n\npermissions:\n  contents: read\n\njobs:\n  e2e-shard:\n    name: e2e shard ${{ matrix.shard }}/${{ matrix.total }}\n    runs-on: ...",
+      "output_chars": 2046,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
