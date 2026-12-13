@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012qHfLjvTSVv5k4gyUYyT9m",
+      "name": "Bash",
+      "input": "pwd && ls -la && git status --short | head",
+      "input_chars": 42,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012qHfLjvTSVv5k4gyUYyT9m",
+      "is_error": false,
+      "output": "<path>\ntotal 28\ndrwxr-xr-x  6 root root 4096 Dec 13 16:29 .\ndrwx------  6 root root 4096 Dec 13 16:29 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 13 12:38 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 13 12:38 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 13 16:29 .claude\ndrwxr-xr-x 13 root root 4096 Dec 13 16:...",
+      "output_chars": 1078,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VnRq4Pedd2WLaJQ3r2XXW9",
+      "name": "Bash",
+      "input": "cat README.md && find registry session .claude -type f | head -100",
+      "input_chars": 66,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VnRq4Pedd2WLaJQ3r2XXW9",
+      "is_error": false,
+      "output": "# Session capture \u2014 laptop, 2026-09-18\n\nCopied off the machine so the delivery question can be answered away from it.\n\n- `session/skills/` \u2014 the personal skill store as it stood, including whatever\n  the claude.ai account sync had put there.\n- `session/skills.lock` \u2014 the lock the bootstrap hook inst...",
+      "output_chars": 1812,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QgsNpaVZpjNXTmHfSVmQjo",
+      "name": "Bash",
+      "input": "ls -laR session | head -60; for f in session/skills.lock session/skills/.skills-bootstrap-installed.json session/skills/synced/*/manifest.json session/skills/synced/.bucket-*; do echo \"=== $f\"; cat \"$...",
+      "input_chars": 560,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QgsNpaVZpjNXTmHfSVmQjo",
+      "is_error": false,
+      "output": "session:\ntotal 16\ndrwxr-xr-x 3 root root 4096 Dec 13 15:45 .\ndrwxr-xr-x 6 root root 4096 Dec 13 16:29 ..\ndrwxr-xr-x 5 root root 4096 Dec 13 15:45 skills\n-rw-r--r-- 1 root root  418 Dec 13 15:45 skills.lock\n\nsession/skills:\ntotal 24\ndrwxr-xr-x 5 root root 4096 Dec 13 15:45 .\ndrwxr-xr-x 3 root root 40...",
+      "output_chars": 5387,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MqKHzP2AgHRQojQjhkMmBH",
+      "name": "Bash",
+      "input": "for f in registry/plugins/adam/skills/*/SKILL.md session/skills/*/SKILL.md; do echo \"$f $(sha256sum < $f | cut -c1-64)\"; done; cat session/skills/synced/*<path> | sha256sum; ls -la registry registry/p...",
+      "input_chars": 278,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MqKHzP2AgHRQojQjhkMmBH",
+      "is_error": false,
+      "output": "registry/plugins/adam/skills/adam-writing-style/SKILL.md 0739cf97b5c8dd1cd17f8b4a837d663fe6c10853ea019dddeb9f39125e79d434\nregistry/plugins/adam/skills/writing-adrs/SKILL.md 5d04a9063499f87449bf15513d452b11c410e2fd0489f17622086179f6e76573\nsession/skills/adam-writing-style/SKILL.md 0739cf97b5c8dd1cd17...",
+      "output_chars": 896,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TzKyTS5wDaKtB3FLCaEms6",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 45,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TzKyTS5wDaKtB3FLCaEms6",
+      "is_error": false,
+      "output": "File created successfully at: <path> (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 141,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
