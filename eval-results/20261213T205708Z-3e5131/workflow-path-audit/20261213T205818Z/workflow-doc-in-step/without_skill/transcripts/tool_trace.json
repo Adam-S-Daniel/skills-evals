@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013NWBrPxixsyMrh5nNpWJZE",
+      "name": "Bash",
+      "input": "ls .github/workflows && cat .github/workflows/*.yml && ls",
+      "input_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013NWBrPxixsyMrh5nNpWJZE",
+      "is_error": false,
+      "output": "docs-site.yml\nnightly-sweep.yml\ntests.yml\nname: Docs site\n\non:\n  pull_request:\n  push:\n    branches: [main]\n\npermissions:\n  contents: read\n\njobs:\n  build-docs:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n      - uses: actions/setup-py...",
+      "output_chars": 1360,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CQtFj2Snjh8wGETxPNYjGD",
+      "name": "Bash",
+      "input": "cat package.json; ls bin scripts test src docs; grep -rn \"require\\|import\" test | head -20; git log --oneline | head -3",
+      "input_chars": 119,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CQtFj2Snjh8wGETxPNYjGD",
+      "is_error": false,
+      "output": "{\n  \"name\": \"example-service\",\n  \"version\": \"0.1.0\",\n  \"private\": true,\n  \"main\": \"src/index.js\",\n  \"scripts\": {\n    \"start\": \"node src/index.js\",\n    \"test\": \"node --test test/\"\n  }\n}\nbin:\ngh\n\ndocs:\nguide.md\nindex.md\n\nscripts:\nsweep-stale.sh\n\nsrc:\nindex.js\nutil.js\n\ntest:\nutil.test.js\ntest/util.test...",
+      "output_chars": 491,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Sw74HtXvpYTFMNXRNojN43",
+      "name": "Bash",
+      "input": "python3 - <<'EOF'\ndef detect(pattern):\n    return f'''      - id: changes\n        name: Detect salient changes\n        env:\n          BASE_SHA: ${{{{ github.event.pull_request.base.sha || github.event...",
+      "input_chars": 3171,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Sw74HtXvpYTFMNXRNojN43",
+      "is_error": false,
+      "output": "name: Tests\n\non:\n  pull_request:\n  push:\n    branches: [main]\n\npermissions:\n  contents: read\n\njobs:\n  unit-tests:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n        with:\n          fetch-depth: 0\n      - id: changes\n        name: Det...",
+      "output_chars": 1606,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CgxXguCsKDsnTZQfvo9Eky",
+      "name": "Bash",
+      "input": "python3 - <<'EOF'\nimport re\nfor f in ('tests','docs-site'):\n    p=f'.github/workflows/{f}.yml'\n    s=open(p).read()\n    s=s.replace('elif git diff --name-only \"$BASE_SHA\" HEAD | grep -qE \\'','elif cha...",
+      "input_chars": 532,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CgxXguCsKDsnTZQfvo9Eky",
+      "is_error": false,
+      "output": "        env:\n          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}\n        run: |\n          # Required check: the job always runs and reports success; later\n          # steps are gated on this output (on.paths would block merges).\n          if [ -z \"$BASE_SHA\" ] || [ \"...",
+      "output_chars": 762,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
