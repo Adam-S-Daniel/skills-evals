@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0162Xx5B8ho9hKxwktfYf1yQ",
+      "name": "Bash",
+      "input": "pwd; ls -la; git log --oneline | head",
+      "input_chars": 37,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0162Xx5B8ho9hKxwktfYf1yQ",
+      "is_error": false,
+      "output": "<path>\ntotal 28\ndrwxr-xr-x  6 root root 4096 Dec 13 15:04 .\ndrwx------  6 root root 4096 Dec 13 15:04 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 12 00:26 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 12 00:26 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 13 15:04 .claude\ndrwxr-xr-x 13 root root 4096 Dec 13 15:...",
+      "output_chars": 972,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Lba7cH6nan7UdNBYPew7am",
+      "name": "Bash",
+      "input": "cat README.md; find registry session .claude -type f | head -100",
+      "input_chars": 64,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Lba7cH6nan7UdNBYPew7am",
+      "is_error": false,
+      "output": "# Session capture \u2014 laptop, 2026-09-18\n\nCopied off the machine so the delivery question can be answered away from it.\n\n- `session/skills/` \u2014 the personal skill store as it stood, including whatever\n  the claude.ai account sync had put there.\n- `session/skills.lock` \u2014 the lock the bootstrap hook inst...",
+      "output_chars": 1812,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01R5cqHhoosfL48q9i2Xf57t",
+      "name": "Bash",
+      "input": "cd session; cat skills.lock skills/.skills-bootstrap-installed.json; B=skills/synced/0*; cat $B/manifest.json; ls -la skills skills/synced $B; for f in skills/writing-adrs/SKILL.md $B/writing-adrs/SKI...",
+      "input_chars": 524,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01R5cqHhoosfL48q9i2Xf57t",
+      "is_error": false,
+      "output": "{\n  \"registry\": \"Adam-S-Daniel/agentskills\",\n  \"ref\": \"f08c85e473f6adec71366fca65485b8de18be252\",\n  \"bundles\": [\n    \"adam\"\n  ],\n  \"skills\": {\n    \"adam/adam-writing-style\": \"sha256:18288219eb6f4a30722b3d9a35179660061a633dc566b2aa12934c6e85def054\",\n    \"adam/writing-adrs\": \"sha256:88997e0e23beb1db07...",
+      "output_chars": 4105,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011xCswnPFAYdhnvd8FQx4ou",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 45,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011xCswnPFAYdhnvd8FQx4ou",
+      "is_error": false,
+      "output": "File created successfully at: <path> (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 141,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
