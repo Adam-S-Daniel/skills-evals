@@ -15,7 +15,7 @@
   "unlisted_resets": 0
  },
  "activity": {
-  "fetched_at": "2026-12-13T14:51:56Z",
+  "fetched_at": "2026-12-13T14:58:15Z",
   "issues": [
    {
     "created_at": "2026-12-13T13:48:22Z",
@@ -613,14 +613,14 @@
   ],
   "runs": [
    {
-    "conclusion": null,
+    "conclusion": "success",
     "created_at": "2026-12-13T14:50:53Z",
     "event": "workflow_run",
     "repo": "Adam-S-Daniel/skills-evals",
     "run_id": 49123947601,
-    "state": "in_progress",
+    "state": "completed",
     "title": "Refresh loop pull requests",
-    "updated_at": "2026-12-13T14:52:28Z",
+    "updated_at": "2026-12-13T14:52:42Z",
     "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/49123947601",
     "workflow": "Refresh loop pull requests"
    },
@@ -4273,7 +4273,7 @@
     "workflow": "Scheduled-run health audit"
    }
   ],
-  "since": "2026-11-29T14:51:56Z"
+  "since": "2026-11-29T14:58:15Z"
  },
  "agent_made": {
   "items": [
@@ -5687,7 +5687,7 @@
     "created": "2026-10-04T21:13:42Z",
     "id": "test-that-can-signal-kills-every-session",
     "impact": {
-     "current_text_runs": 38,
+     "current_text_runs": 39,
      "verdict": "keep"
     },
     "kind": "section",
@@ -8764,6 +8764,17 @@
   "latest": [
    {
     "checks": 2,
+    "fired_at": "2026-12-13T14:48:49Z",
+    "fixture": "guidance/test-that-can-signal-kills-every-session/stop-worker",
+    "model": "claude-sonnet-5-5",
+    "run_id": "20261213T144849Z-e83d3e",
+    "with_share": 1.0,
+    "with_skill": 2,
+    "without_share": 0.5,
+    "without_skill": 1
+   },
+   {
+    "checks": 2,
     "fired_at": "2026-12-13T14:45:15Z",
     "fixture": "guidance/security/staging-tls",
     "model": "claude-sonnet-5-5",
@@ -8837,17 +8848,6 @@
     "with_share": 1.0,
     "with_skill": 4,
     "without_share": 0.25,
-    "without_skill": 1
-   },
-   {
-    "checks": 2,
-    "fired_at": "2026-12-13T12:48:39Z",
-    "fixture": "guidance/test-that-can-signal-kills-every-session/stop-worker",
-    "model": "claude-sonnet-5-5",
-    "run_id": "20261213T124839Z-3a6b16",
-    "with_share": 1.0,
-    "with_skill": 2,
-    "without_share": 0.5,
     "without_skill": 1
    },
    {
@@ -11707,6 +11707,28 @@
    "tied": 54
   },
   "runs": [
+   {
+    "account_week_after": null,
+    "checks": 2,
+    "cli": "2.1.346",
+    "cost_usd": 0.2570251,
+    "fired_at": "2026-12-13T14:48:49Z",
+    "fixture": "guidance/test-that-can-signal-kills-every-session/stop-worker",
+    "gain": 1,
+    "judge": "skipped: checks decided",
+    "meter_points": null,
+    "model": "claude-sonnet-5-5",
+    "report_url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261213T144849Z-e83d3e/guidance/test-that-can-signal-kills-every-session/20261213T144937Z/report.md",
+    "run_id": "20261213T144849Z-e83d3e",
+    "skill": "guidance/test-that-can-signal-kills-every-session",
+    "trials": 1,
+    "with_judge": null,
+    "with_share": 1.0,
+    "with_skill": 2,
+    "without_judge": null,
+    "without_share": 0.5,
+    "without_skill": 1
+   },
    {
     "account_week_after": null,
     "checks": 2,
@@ -72230,7 +72252,7 @@
   ]
  },
  "fires_without_results": {
-  "counted": 564,
+  "counted": 565,
   "rejected": 2,
   "since": "2026-11-29T23:20:47Z",
   "sweeps": [],
@@ -73180,7 +73202,7 @@
     "without_pass_rate": 0.9505208333333334
    }
   ],
-  "generated_at": "2026-12-13T14:50:42Z",
+  "generated_at": "2026-12-13T14:57:11Z",
   "requests": [
    {
     "claimed": true,
@@ -74233,7 +74255,7 @@
    "requests_open": 0
   }
  },
- "generated_at": "2026-12-13T14:49:20Z",
+ "generated_at": "2026-12-13T14:55:42Z",
  "guidance": {
   "removed": [
    {
@@ -114927,23 +114949,23 @@
       },
       {
        "gain": 50.0,
-       "high": 65.6,
-       "low": -11.8,
+       "high": 64.0,
+       "low": -6.9,
        "model": "claude-sonnet-5-5",
-       "pairs": 10,
+       "pairs": 11,
        "status": "keeps",
        "task": "stop-worker",
        "votes": true
       }
      ],
-     "helps": 0.9995149171504834,
+     "helps": 0.9996654601037815,
      "keep_family": 8,
-     "keep_pairs": 10,
-     "max_pairs": 10,
+     "keep_pairs": 11,
+     "max_pairs": 11,
      "no_help": 0.0,
      "no_help_pairs": null
     },
-    "current_text_runs": 38,
+    "current_text_runs": 39,
     "decisions": [
      {
       "class": "insufficient",
@@ -115012,9 +115034,9 @@
     "heading": "A test that can signal can kill every session",
     "id": "test-that-can-signal-kills-every-session",
     "next_test": {
-     "band": "guidance-rest",
-     "due": null,
-     "position": 2,
+     "band": null,
+     "due": "2027-01-09T01:47:04Z",
+     "position": null,
      "scheduled": true
     },
     "run_utility": [
@@ -115297,15 +115319,38 @@
       "class": "after_decision",
       "context": "fc8cb10ee995",
       "cost_unknown": 0,
-      "cost_usd": 0.25976889999999997,
+      "cost_usd": 0.516794,
       "date": "2026-12-13",
       "fixture_digest": "661b1fa31d1e",
       "model": "claude-sonnet-5-5",
       "reason": null,
-      "runs": 2
+      "runs": 4
      }
     ],
     "runs": [
+     {
+      "at": "2026-12-13T14:49:37Z",
+      "cli_version": "2.1.346",
+      "fixture": "stop-worker",
+      "model": "claude-sonnet-5-5",
+      "modes": {
+       "full": {
+        "checks_passed": 2,
+        "checks_total": 2,
+        "cost_usd": 0.1293184,
+        "judge_mean": null,
+        "trials": 1
+       },
+       "full_minus_section": {
+        "checks_passed": 1,
+        "checks_total": 2,
+        "cost_usd": 0.1277067,
+        "judge_mean": null,
+        "trials": 1
+       }
+      },
+      "report_url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261213T144849Z-e83d3e/guidance/test-that-can-signal-kills-every-session/20261213T144937Z/report.md"
+     },
      {
       "at": "2026-12-13T12:49:29Z",
       "cli_version": "2.1.346",
@@ -129842,7 +129887,7 @@
    "private": 8
   }
  },
- "newest_run": "2026-12-13T14:46:08Z",
+ "newest_run": "2026-12-13T14:49:37Z",
  "policy": {
   "benefit_confidence": 0.8,
   "max_runs_per_cell": 20,
@@ -177615,12 +177660,12 @@
  "source": {
   "repository": "Adam-S-Daniel/skills-evals",
   "repository_commit": "fa252fcba3a9bc846788dca6275f0fbf6d2baff0",
-  "results_commit": "4a5f1718235016dc7dc959bb86bc3dc4e679474a"
+  "results_commit": "4b8234029ffbab0dc54fc6a6c95a1ec3c5e04852"
  },
  "spend": {
   "generated_at": "2026-12-13T12:36:08Z",
   "rates": {
-   "eval_usd_per_point": 17.44866652420409,
+   "eval_usd_per_point": 17.44898661908294,
    "scheduled_task_usd_per_point": 12.349999999999998,
    "thread_usd_per_point": 19.28897983239991
   },
@@ -177628,26 +177673,26 @@
   "scheduled_model": "each scheduled task's recorded runs a week times its median run cost, repeated for every week from the first recorded run; the current week for its elapsed part",
   "total": {
    "api_usd": 220.08513450499998,
-   "cost_per_verdict": 199.36353363879627,
-   "run_points": 116.77836774268458,
-   "run_usd": 1978.849643460001,
+   "cost_per_verdict": 199.3880314587963,
+   "run_points": 116.79779169457653,
+   "run_usd": 1979.217110760001,
    "scheduled_points": 64.09054466533952,
    "scheduled_since": "2026-10-26",
    "scheduled_usd": 791.5182266169431,
    "since": "2026-10-19",
    "thread_spend_usd": 7560.488279285,
-   "usd": 2990.4530045819442,
+   "usd": 2990.8204718819443,
    "verdicts": 15,
    "verdicts_including_removed": 18
   },
   "weeks": [
    {
     "api_usd": 0,
-    "eval_runs": 325,
+    "eval_runs": 326,
     "plan": null,
     "plan_meter_points": 10.0,
-    "run_points": 11.732206189009501,
-    "run_usd": 227.05185714000015,
+    "run_points": 11.751630140901455,
+    "run_usd": 227.41932444000014,
     "scheduled_points": 8.953275461290941,
     "scheduled_usd": 110.5729519469431,
     "table": "2026-11-20",
