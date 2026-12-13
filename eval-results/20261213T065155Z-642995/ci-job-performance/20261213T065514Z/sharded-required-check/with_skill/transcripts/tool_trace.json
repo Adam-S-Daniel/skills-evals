@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018z9uU9Bgg8UKfiyuLxsvEf",
+      "name": "Bash",
+      "input": "cat .github/rulesets/main.json; ls .github/workflows; cat .github/workflows/*e2e*; cat playwright.config.* | head -40",
+      "input_chars": 117,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018z9uU9Bgg8UKfiyuLxsvEf",
+      "is_error": false,
+      "output": "{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"conditions\": {\n    \"ref_name\": { \"include\": [\"~DEFAULT_BRANCH\"], \"exclude\": [] }\n  },\n  \"rules\": [\n    { \"type\": \"deletion\" },\n    { \"type\": \"non_fast_forward\" },\n    {\n      \"type\": \"required_status_checks\",\n      \"parameters\":...",
+      "output_chars": 1183,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XDngLakJ38m94bp9sFokak",
+      "name": "Bash",
+      "input": "cd .github/workflows && python3 - <<'E'\ns=open('e2e.yml').read()\ns=s.replace(\"\"\"jobs:\n  e2e:\n    runs-on: ubuntu-latest\n    timeout-minutes: 30\n\"\"\",\"\"\"jobs:\n  shard:\n    name: e2e shard ${{ matrix.sha...",
+      "input_chars": 966,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XDngLakJ38m94bp9sFokak",
+      "is_error": false,
+      "output": " .github/workflows/e2e.yml | 24 ++++++++++++++++++++++--\n 1 file changed, 22 insertions(+), 2 deletions(-)\n      run:\n        working-directory: e2e\n    steps:\n      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955\n      - uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d45...",
+      "output_chars": 1115,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
