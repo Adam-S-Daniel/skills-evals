@@ -743,11 +743,15 @@ MAX_FIRES_CAP = 60
 EVAL_FLIGHT = timedelta(minutes=20)
 IMPROVE_FLIGHT = timedelta(hours=3)
 POLL_SECONDS = 60
-#: wait-slot: how late each poll may run (its own read of the fire runs took
-#: about a second a poll in sweep 49312600852). A leg gives up early only on
-#: a slot that frees later than its last poll could come with every poll
-#: this late, so it never skips a fire the polling would have reached.
-POLL_DRIFT = 5
+#: wait-slot: how late each poll may run. A leg gives up early only on a
+#: slot that frees later than its last poll could come with every poll this
+#: late, so it never skips a fire the polling would have reached. Measured
+#: over 54 sweeps' skipped legs, 2026-12-01 to 12-14 (step time minus 60
+#: seconds a poll, divided by the polls, so Python's start and the last
+#: read count too): median 0.81 s a poll, p90 1.21, max 1.69 (a one-poll
+#: leg; 1.10 over the 40 legs of five polls or more). 5 seconds left legs
+#: in the 3.5 to 4.5 minute plan band polling for slots they then missed.
+POLL_DRIFT = 2
 #: wait-slot: the whole sweep's dispatch legs share this much waiting, counted
 #: from the plan (--sweep-started). The legs run one at a time, so 25 minutes
 #: of waiting per leg kept the 2026-11-02 22:50 UTC sweep running until 04:30
