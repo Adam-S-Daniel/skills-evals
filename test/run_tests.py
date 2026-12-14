@@ -4978,11 +4978,14 @@ class CiDispatchTests(unittest.TestCase):
     def test_job_test_carries_none_of_the_gating_keys(self):
         # A REQUIRED check must publish exactly one context named `test` with
         # no variation — `name:`, `strategy:` (a matrix multiplies the
-        # context name), `concurrency:` and `timeout-minutes:` (either can
-        # end the job `cancelled`, which no merge mechanism can override —
-        # see AGENTS.md's "A cancelled required check blocks the merge").
+        # context name) and `concurrency:` (a cancelled run can win the
+        # context, which no merge mechanism can override — see AGENTS.md's
+        # "A cancelled required check blocks the merge"). `timeout-minutes:`
+        # is allowed (Adam, 2026-12-14, _agent-guidance#754 row 11): it races
+        # nothing, and a hung run blocks merges until re-run either way.
         job = self._doc()["jobs"]["test"]
-        for key in ("name", "strategy", "concurrency", "timeout-minutes"):
+        self.assertEqual(job.get("timeout-minutes"), 10)
+        for key in ("name", "strategy", "concurrency"):
             self.assertNotIn(key, job,
                              f"job `test` must not declare `{key}:` — it "
                              "publishes a context meant to be REQUIRED on "

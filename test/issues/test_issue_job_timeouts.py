@@ -2,11 +2,10 @@
 
 A job without one runs for GitHub's 6-hour default when a step hangs.
 Adam's decision on _agent-guidance#754 row 11: about 3 times each job's
-measured longest run. The two required checks are left out on purpose: a
-timed-out job ends `cancelled`, which no merge mechanism overrides
-(cms-platform#437; `CiDispatchTests` and test_issue_privacy_scan_ci_step.py
-pin `test`). A job that calls a reusable workflow (`uses:`) takes no
-`timeout-minutes` key.
+measured longest run, the required checks included (10 minutes each,
+Adam, 2026-12-14): a hung required check blocks merges until re-run either
+way, and a timeout races nothing. A job that calls a reusable workflow
+(`uses:`) takes no `timeout-minutes` key.
 """
 
 from __future__ import annotations
@@ -19,11 +18,8 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent.parent
 WORKFLOWS = ROOT / ".github" / "workflows"
 
-#: (workflow, job) -> why it has no timeout.
-EXEMPT = {
-    ("ci.yml", "test"): "the required `test` context (cms-platform#437)",
-    ("agent-checks.yml", "agent-checks"): "the required `agent-checks` context",
-}
+#: The required checks: 10 minutes each (Adam, 2026-12-14).
+REQUIRED = {("ci.yml", "test"), ("agent-checks.yml", "agent-checks")}
 
 
 class JobTimeoutTests(unittest.TestCase):
@@ -35,12 +31,11 @@ class JobTimeoutTests(unittest.TestCase):
                 found.append((path.name, name, job))
         return found
 
-    def test_every_job_but_the_required_checks_has_a_timeout(self) -> None:
+    def test_every_job_has_a_timeout(self) -> None:
         jobs = self.jobs()
         self.assertGreater(len(jobs), 50, "the workflow walk found too few jobs")
         missing = [f"{wf}:{name}" for wf, name, job in jobs
-                   if "uses" not in job and (wf, name) not in EXEMPT
-                   and "timeout-minutes" not in job]
+                   if "uses" not in job and "timeout-minutes" not in job]
         self.assertEqual(missing, [], "add timeout-minutes: about 3 times the job's "
                          "longest measured run")
 
@@ -52,12 +47,11 @@ class JobTimeoutTests(unittest.TestCase):
                     self.assertIsInstance(value, int)
                     self.assertGreater(value, 0)
 
-    def test_the_exemptions_are_still_the_required_checks_and_have_no_timeout(self) -> None:
+    def test_the_required_checks_get_ten_minutes(self) -> None:
         jobs = {(wf, name): job for wf, name, job in self.jobs()}
-        for key, why in EXEMPT.items():
-            with self.subTest(job=key, why=why):
-                self.assertIn(key, jobs)
-                self.assertNotIn("timeout-minutes", jobs[key])
+        for key in REQUIRED:
+            with self.subTest(job=key):
+                self.assertEqual(jobs[key].get("timeout-minutes"), 10)
 
 
 if __name__ == "__main__":
