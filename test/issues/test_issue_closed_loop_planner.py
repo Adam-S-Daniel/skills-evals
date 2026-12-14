@@ -1178,11 +1178,128 @@ class DispatchLegTests(unittest.TestCase):
         return [fire(n, "Fire eval routine: improve a ", NOW - timedelta(minutes=1))
                 for n in (1, 2, 3)]
 
+    def running_cap(self):
+        """Three fires still running, so any of them may yet be refused."""
+        return [fire(n, "t", NOW - timedelta(minutes=1), conclusion=None, status="in_progress")
+                for n in (1, 2, 3)]
+
+    @staticmethod
+    def waiter(runs, at, late=0):
+        """wait_slot's injected fetch, clock and sleep over `runs` from `at`,
+        each poll running `late` seconds late:
+        (fetch, clock, sleep, the fetches made, the sleeps taken)."""
+        clock = [at]
+        fetched, slept = [], []
+
+        def fetch(since):
+            fetched.append(since)
+            return runs
+
+        def sleep(seconds):
+            slept.append(seconds)
+            clock[0] += timedelta(seconds=seconds + late)
+        return fetch, (lambda: clock[0]), sleep, fetched, slept
+
+    def test_a_leg_gives_up_at_once_on_a_slot_the_budget_cannot_reach(self):
+        # Regression: sweep 49312600852 (2026-12-14). Its plan started the
+        # budget 352 seconds before the first fire; legs 0 to 2 fired 215
+        # seconds apart, and leg 3 polled eight times (487 seconds) for a
+        # slot that freed 55 seconds after the budget ended. Every sweep
+        # whose plan took over about 4.5 minutes paid that wait for nothing.
+        runs = [fire(n, "Fire eval routine: eval evals/x m", NOW + timedelta(seconds=at))
+                for n, at in ((1, 0), (2, 215), (3, 430))]
+        started = NOW - timedelta(seconds=352)
+        fetch, clock, sleep, fetched, slept = self.waiter(runs, NOW + timedelta(seconds=640))
+        self.assertFalse(plan_week.wait_slot(fetch, 1500, clock, sleep, sweep_started=started))
+        self.assertEqual((len(fetched), slept), (1, []))
+        # The same holds for a cap of improve fires, held three hours each.
+        fetch, clock, sleep, fetched, slept = self.waiter(self.full_cap(), NOW)
+        self.assertFalse(plan_week.wait_slot(fetch, 1500, clock, sleep, sweep_started=NOW))
+        self.assertEqual((len(fetched), slept), (1, []))
+
+    def test_a_leg_still_polls_for_a_slot_inside_its_budget(self):
+        # The same three fires under a plan that took 240 seconds: the first
+        # slot frees at 20:00 and the budget ends at 21:00, so the leg polls
+        # for it (640 + 9 * 60 = 1180 < 1200 <= 1240) and fires.
+        runs = [fire(n, "Fire eval routine: eval evals/x m", NOW + timedelta(seconds=at))
+                for n, at in ((1, 0), (2, 215), (3, 430))]
+        started = NOW - timedelta(seconds=240)
+        fetch, clock, sleep, fetched, slept = self.waiter(runs, NOW + timedelta(seconds=640))
+        self.assertTrue(plan_week.wait_slot(fetch, 1500, clock, sleep, sweep_started=started))
+        self.assertEqual((len(fetched), slept), (11, [60] * 10))
+
+    def test_a_slot_a_late_poll_would_reach_is_still_polled_for(self):
+        # Each real poll also reads the API, so the loop's last check comes
+        # a little after max_wait. On a clock where every poll runs
+        # POLL_DRIFT seconds late, the slot the last poll reaches is still
+        # waited for and fired on; a slot one second later, which that
+        # polling would have missed too, ends the wait before it starts.
+        eval_title = "Fire eval routine: eval evals/x m"
+        last_poll = 4 * (plan_week.POLL_SECONDS + plan_week.POLL_DRIFT)
+        for frees_after, expected, sleeps in ((last_poll, True, [60] * 4),
+                                              (last_poll + 1, False, [])):
+            frees = NOW + timedelta(seconds=frees_after)
+            runs = [fire(n, eval_title, frees - plan_week.EVAL_FLIGHT) for n in (1, 2, 3)]
+            fetch, clock, sleep, _, slept = self.waiter(runs, NOW, late=plan_week.POLL_DRIFT)
+            with self.subTest(frees_after=frees_after):
+                self.assertIs(plan_week.wait_slot(fetch, 240, clock, sleep), expected)
+                self.assertEqual(slept, sleeps)
+
+    def test_a_running_fire_keeps_the_leg_polling(self):
+        # Two held slots and a fire still running: a refusal ends that run
+        # cancelled and frees its slot, so nothing says the cap stays full.
+        runs = self.full_cap()[:2] + self.running_cap()[:1]
+        self.assertEqual(plan_week.in_flight(runs, NOW), 3)
+        fetch, clock, sleep, fetched, slept = self.waiter(runs, NOW)
+        self.assertFalse(plan_week.wait_slot(fetch, 300, clock, sleep))
+        self.assertEqual(slept, [60] * 5)
+        # A fourth holder: the running fire's slot alone no longer opens the
+        # cap, and the next one out is an improve fire hours away.
+        fetch, clock, sleep, fetched, slept = self.waiter(self.full_cap() + self.running_cap()[:1],
+                                                          NOW)
+        self.assertFalse(plan_week.wait_slot(fetch, 300, clock, sleep))
+        self.assertEqual(slept, [])
+
+    def test_the_early_exit_is_judged_again_at_every_poll(self):
+        # A running fire that finishes with success holds its slot for the
+        # full flight: the poll that sees it stops the wait.
+        held = self.full_cap()[:2]
+        running = fire(3, "Fire eval routine: improve a ", NOW, conclusion=None,
+                       status="in_progress")
+        done = fire(3, "Fire eval routine: improve a ", NOW)
+        _, clock, sleep, _, slept = self.waiter([], NOW)
+        self.assertFalse(plan_week.wait_slot(
+            lambda since: held + [running if len(slept) < 2 else done], 1500, clock, sleep))
+        self.assertEqual(slept, [60] * 2)
+
+    def test_a_spent_budget_is_one_check(self):
+        for runs, expected in ((self.full_cap(), False), (self.running_cap(), False), ([], True)):
+            fetch, clock, sleep, fetched, slept = self.waiter(runs, NOW)
+            with self.subTest(runs=len(runs)):
+                self.assertIs(plan_week.wait_slot(
+                    fetch, 1500, clock, sleep,
+                    sweep_started=NOW - timedelta(seconds=plan_week.SWEEP_MAX_WAIT)), expected)
+                self.assertEqual((len(fetched), slept), (1, []))
+
+    def test_slot_holders_say_when_each_slot_frees(self):
+        eval_started, improve_started = NOW - timedelta(minutes=5), NOW - timedelta(hours=2)
+        runs = [fire(1, "Fire eval routine: eval evals/x m", eval_started),
+                fire(2, "Fire eval routine: improve a ", improve_started),
+                fire(3, "t", NOW - timedelta(minutes=1), conclusion=None, status="queued"),
+                fire(4, "Fire eval routine: eval evals/x m", NOW - timedelta(hours=1)),
+                fire(5, "t", NOW, conclusion="failure"), "not a run"]
+        self.assertEqual(plan_week.slot_holders(runs, NOW),
+                         [eval_started + plan_week.EVAL_FLIGHT,
+                          improve_started + plan_week.IMPROVE_FLIGHT, NOW])
+        self.assertEqual(plan_week.in_flight(runs, NOW), 3)
+
     def test_the_sweep_shares_one_wait_budget(self):
         # Regression: the 2026-11-02 22:50 UTC sweep waited 25 minutes in
         # each of its serial legs and ran until 04:30. Legs share
         # SWEEP_MAX_WAIT from the plan; once it is spent a leg checks once.
-        runs = self.full_cap()
+        # The cap is held by fires still running: the guard can refuse one
+        # within the minute, so the legs keep polling for them.
+        runs = self.running_cap()
         clock = [NOW]
         slept = []
 

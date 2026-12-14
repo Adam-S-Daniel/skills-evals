@@ -39,7 +39,10 @@ name: Weekly routine evals
 #   then waits 200 seconds before the next leg (the routine's fire limit).
 #   All legs share 25 minutes of waiting from the plan; a leg that finds the
 #   cap still full after that skips its fire and ends green, and the next
-#   re-plan (an ingest or the watchdog) plans the cell again.
+#   re-plan (an ingest or the watchdog) plans the cell again. A leg skips
+#   the same way without polling once no fire in flight can free a slot in
+#   what is left of the 25 minutes (plan_week.py `slot_holders`): a
+#   finished fire holds its slot for a fixed time, so that is known.
 #   Improve fires are planned last, so a long improve run never holds up
 #   the evals.
 # * Pair fires (plan_week.py, PAIR FIRES): two planned eval cells of one
@@ -472,7 +475,8 @@ jobs:
         run: python3 scripts/plan_week.py validate-fire
       # A leg whose fixture was unscheduled after the plan exits 0 with
       # fire=false and skips the rest. A cap still full when the sweep's
-      # wait budget is spent skips this leg's fire (exit 0, open=false);
+      # wait budget is spent, or that no fire in flight can free inside
+      # what is left of it, skips this leg's fire (exit 0, open=false);
       # the next re-plan plans it again.
       - name: Wait until a fire slot is free
         id: slot

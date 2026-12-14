@@ -743,13 +743,23 @@ MAX_FIRES_CAP = 60
 EVAL_FLIGHT = timedelta(minutes=20)
 IMPROVE_FLIGHT = timedelta(hours=3)
 POLL_SECONDS = 60
+#: wait-slot: how late each poll may run (its own read of the fire runs took
+#: about a second a poll in sweep 49312600852). A leg gives up early only on
+#: a slot that frees later than its last poll could come with every poll
+#: this late, so it never skips a fire the polling would have reached.
+POLL_DRIFT = 5
 #: wait-slot: the whole sweep's dispatch legs share this much waiting, counted
 #: from the plan (--sweep-started). The legs run one at a time, so 25 minutes
 #: of waiting per leg kept the 2026-11-02 22:50 UTC sweep running until 04:30
 #: and held every ingest's re-plan queued behind it. A leg past the budget
 #: checks once and, while the cap is still full, skips its fire; the next
 #: re-plan (after an ingest or the watchdog) plans that cell again, since an
-#: undispatched cell has no fire run.
+#: undispatched cell has no fire run. A leg inside the budget skips the same
+#: way, without polling, when no slot can free in what is left of it: a
+#: fire's slot frees at a known time (`slot_holders`), and sweep 49312600852
+#: (2026-12-14) polled 487 seconds for a slot that freed 55 seconds after
+#: its budget ended, as did every sweep whose plan took over about 4.5
+#: minutes.
 SWEEP_MAX_WAIT = 1500
 #: watchdog (routine-eval-watchdog.yml): re-plan this long after the last
 #: sweep when nothing else has started one, and this long after a fire's
@@ -4890,18 +4900,22 @@ def validate_fire(env: dict, root: Path = REPO_ROOT) -> None:
         raise PlanError("the leg's mode is not eval, improve or guidance-improve")
 
 
-def in_flight(runs: list, now: datetime) -> int:
-    """Fire runs still running, or started within their mode's flight time.
-    A pair fire (PAIR FIRES) is one run, so it counts once: the cap counts
-    fires, not cells. It runs its models one after the other, so it is in
-    flight for EVAL_FLIGHT per model."""
-    count = 0
+def slot_holders(runs: list, now: datetime) -> list:
+    """When each fire in flight at `now` frees its wait-slot slot, one time
+    per fire, in the runs' order. A fire is in flight while its run is still
+    running, or for its mode's flight time after a successful run started.
+    A pair fire (PAIR FIRES) is one run, so it holds one slot: the cap counts
+    fires, not cells. It runs its models one after the other, so it holds
+    the slot for EVAL_FLIGHT per model. A run still running frees its slot
+    at `now` at the earliest: the guard can refuse it, and a refused fire
+    ends cancelled and holds nothing."""
+    frees = []
     for run in runs:
         if not isinstance(run, dict):
             continue
         started = outcomes_mod.parse_time(run.get("run_started_at") or run.get("created_at"))
         if run.get("status") not in (None, "completed"):
-            count += 1
+            frees.append(now)
             continue
         if started is None or run.get("conclusion") != "success":
             continue
@@ -4909,24 +4923,39 @@ def in_flight(runs: list, now: datetime) -> int:
         flight = (IMPROVE_FLIGHT if title and title["mode"] in IMPROVE_MODES
                   else EVAL_FLIGHT * fire_models(title))
         if now - started < flight:
-            count += 1
-    return count
+            frees.append(started + flight)
+    return frees
+
+
+def in_flight(runs: list, now: datetime) -> int:
+    """Fire runs still running, or started within their mode's flight time
+    (`slot_holders`)."""
+    return len(slot_holders(runs, now))
 
 
 def wait_slot(fetch, max_wait: int, clock=lambda: datetime.now(timezone.utc),
               sleep=time.sleep, sweep_started: datetime | None = None) -> bool:
     """Poll until fewer than MAX_IN_FLIGHT fires are in flight; False after
     `max_wait` seconds, or once SWEEP_MAX_WAIT has passed since
-    `sweep_started` (always one check). `fetch(since)` returns the fire runs."""
+    `sweep_started` (always one check). False without waiting, too, once the
+    fires in flight cannot free a slot before this wait's last poll (judged
+    again at every poll). `fetch(since)` returns the fire runs."""
     if sweep_started is not None:
         left = SWEEP_MAX_WAIT - (clock() - sweep_started).total_seconds()
         max_wait = max(0, min(max_wait, int(left)))
     waited = 0
     while True:
         now = clock()
-        if in_flight(fetch(now - IMPROVE_FLIGHT), now) < MAX_IN_FLIGHT:
+        frees = sorted(slot_holders(fetch(now - IMPROVE_FLIGHT), now))
+        if len(frees) < MAX_IN_FLIGHT:
             return True
-        if waited + POLL_SECONDS > max_wait:
+        polls_left = (max_wait - waited) // POLL_SECONDS
+        if polls_left <= 0:
+            return False
+        # The cap opens when all but MAX_IN_FLIGHT - 1 of the holders have
+        # let go, so no sooner than this one does.
+        opens = frees[len(frees) - MAX_IN_FLIGHT]
+        if opens > now + timedelta(seconds=polls_left * (POLL_SECONDS + POLL_DRIFT)):
             return False
         sleep(POLL_SECONDS)
         waited += POLL_SECONDS
