@@ -215,7 +215,13 @@ Steps 0, 4 and 6 to 12 run after them in one Sonnet subagent, which reads those 
     what step 5 and `inputs/workflow_runs.json` show, and rewrite any sentence that is no longer
     true. A task fired by a workflow on a cadence variable (a repository variable the fire job
     prints): runs whose log says "skipped" did not fire it, and `expect_every_hours` must equal
-    that cadence.
+    that cadence. Read the cadence only from the fire job's log, where a skipped scheduled run
+    prints `skipped: <VARIABLE> is <N> and the cron line ...`; never from the Actions variables
+    API, which answers HTTP 403 to this task (2026-12-14, `FLEET_WORKER_EVERY_HOURS`). Scheduled
+    runs over the last day with no such line fired at every slot, so the cadence is the cron's.
+    If the logs cannot be read either, leave the row as it is and say which row and why in step
+    11's log line and in the run's final message: a row this step could not check is never left
+    silently.
 11. **Log.** Append one line to `$DASHBOARD_HOME/watch/log.md`:
     `- <UTC start> <UTC end> refresh: <counts, what changed>`.
 12. **No backstop wake.** Do not `send_later` to this session. The task starts a fresh thread
