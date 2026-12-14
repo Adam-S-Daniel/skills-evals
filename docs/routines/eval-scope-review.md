@@ -1,11 +1,5 @@
 # Routine: eval scope review
 
-**Status: not live yet.** The scheduled task still follows the procedure in
-its own prompt and does not read this file. It becomes the task's procedure
-when the prompt is replaced by a stub that points here (the handoff is
-[skills-evals#1374](https://github.com/Adam-S-Daniel/skills-evals/issues/1374)).
-Until then, a change here changes nothing the task does.
-
 **Fires:** weekly, Wednesday 3:47 PM US Eastern, from a claude.ai scheduled
 task in Adam's account named `eval scope review`. Each fire starts a fresh
 session.
@@ -67,20 +61,40 @@ by real use (skills-evals `harness/skill_usage.py`).
 
 ### Each run
 
-**A. New subjects.** Find every skill in `plugin_layout.json` and every `##`
-section in `eval-coverage.yml` that has no scheduled fixture, no
-`unscheduled.yml` row, no non-coverage row and no `skipped` coverage row.
-Sort each one by the five criteria. If one should not get a full eval, add
+Both lists below come from one read-only command; do not derive them by
+hand. From the skills-evals checkout at `origin/main`, with `$tmp` a scratch
+directory outside every repository:
+
+```bash
+git -C <adam-agentskills checkout> show origin/main:scripts/plugin_layout.json > "$tmp/plugin_layout.json"
+git -C <_agent-guidance checkout> show origin/main:agents-md/eval-coverage.yml > "$tmp/eval-coverage.yml"
+python3 scripts/eval_scope.py review-inputs \
+  --plugin-layout "$tmp/plugin_layout.json" --coverage "$tmp/eval-coverage.yml"
+```
+
+It prints `new subjects: N` and one `skill <name>` or `section <id>` line
+each, then `oldest calls: N` and one `<date> <kind> <key>` line each (`kind`
+is `unscheduled`, `non-coverage` or `skipped`; `no-date` sorts first). Exit 2
+means an input is missing or malformed: change nothing and end with its
+message.
+
+**A. New subjects.** The subjects the command lists under `new subjects`:
+every skill in `plugin_layout.json` and every `##` section in
+`eval-coverage.yml` that has no scheduled fixture, no `unscheduled.yml` row,
+no non-coverage row and no `skipped` coverage row. Sort each one by the five criteria. If one should not get a full eval, add
 the matching `unscheduled.yml` row or non-coverage row in skills-evals, or
 the `skipped` row (reason and since) in _agent-guidance. A skill's
 non-coverage row goes in both `evals/non-coverage.yml` and `DESIGN.md`'s
 table, in the same PR: the two must agree. Give each a one-line reason that
 names the criterion it fails.
 
-**B. Recheck three earlier calls**, the oldest by their since date or row
-date. Judge whether the reason still holds: the subject is now delivered, now
+**B. Recheck three earlier calls**, the ones the command lists under
+`oldest calls` (the oldest by the latest date in their reason, or their
+`since`). Judge whether the reason still holds: the subject is now delivered, now
 used, or now has a fixture with headroom, or a check now enforces it. If a
-call no longer holds, reverse it with the same kind of edit.
+call no longer holds, reverse it with the same kind of edit. If it holds, add
+`Rechecked <YYYY-MM-DD>, holds:` and the evidence to its reason, in the same
+PR, so the next run's oldest three are other calls.
 
 **C. Judgment classes:** fact or reference lists, writing taste, already
 enforced, not delivered, and obsolete. A subject that looks obsolete or not
