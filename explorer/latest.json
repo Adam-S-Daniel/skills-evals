@@ -15,7 +15,7 @@
   "unlisted_resets": 0
  },
  "activity": {
-  "fetched_at": "2026-12-14T00:01:26Z",
+  "fetched_at": "2026-12-14T00:07:17Z",
   "issues": [
    {
     "created_at": "2026-12-13T13:48:22Z",
@@ -624,6 +624,42 @@
   ],
   "runs": [
    {
+    "conclusion": null,
+    "created_at": "2026-12-14T00:00:11Z",
+    "event": "workflow_run",
+    "repo": "Adam-S-Daniel/skills-evals",
+    "run_id": 49182110645,
+    "state": "in_progress",
+    "title": "Weekly routine evals",
+    "updated_at": "2026-12-14T00:07:37Z",
+    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/49182110645",
+    "workflow": "Weekly routine evals"
+   },
+   {
+    "conclusion": null,
+    "created_at": "2026-12-14T00:07:31Z",
+    "event": "workflow_dispatch",
+    "repo": "Adam-S-Daniel/skills-evals",
+    "run_id": 49182897032,
+    "state": "in_progress",
+    "title": "Routine eval watchdog",
+    "updated_at": "2026-12-14T00:07:36Z",
+    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/49182897032",
+    "workflow": "Routine eval watchdog"
+   },
+   {
+    "conclusion": "success",
+    "created_at": "2026-12-13T23:39:28Z",
+    "event": "workflow_run",
+    "repo": "Adam-S-Daniel/skills-evals",
+    "run_id": 49180039997,
+    "state": "completed",
+    "title": "Weekly routine evals",
+    "updated_at": "2026-12-14T00:07:34Z",
+    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/49180039997",
+    "workflow": "Weekly routine evals"
+   },
+   {
     "conclusion": "success",
     "created_at": "2026-12-14T00:00:11Z",
     "event": "workflow_run",
@@ -694,18 +730,6 @@
     "updated_at": "2026-12-14T00:00:19Z",
     "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/49182110608",
     "workflow": "Follow drafted-skill fixtures"
-   },
-   {
-    "conclusion": null,
-    "created_at": "2026-12-14T00:00:11Z",
-    "event": "workflow_run",
-    "repo": "Adam-S-Daniel/skills-evals",
-    "run_id": 49182110645,
-    "state": "pending",
-    "title": "Weekly routine evals",
-    "updated_at": "2026-12-14T00:00:12Z",
-    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/49182110645",
-    "workflow": "Weekly routine evals"
    },
    {
     "conclusion": "cancelled",
@@ -1030,18 +1054,6 @@
     "updated_at": "2026-12-13T23:48:44Z",
     "url": "https://github.com/Adam-S-Daniel/_agent-guidance/actions/runs/49180978727",
     "workflow": "Vendor changelog merge"
-   },
-   {
-    "conclusion": null,
-    "created_at": "2026-12-13T23:39:28Z",
-    "event": "workflow_run",
-    "repo": "Adam-S-Daniel/skills-evals",
-    "run_id": 49180039997,
-    "state": "queued",
-    "title": "Weekly routine evals",
-    "updated_at": "2026-12-13T23:48:36Z",
-    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/49180039997",
-    "workflow": "Weekly routine evals"
    },
    {
     "conclusion": "skipped",
@@ -1726,18 +1738,6 @@
     "updated_at": "2026-12-13T22:41:30Z",
     "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/49173833862",
     "workflow": "Refresh loop pull requests"
-   },
-   {
-    "conclusion": "success",
-    "created_at": "2026-12-13T22:39:58Z",
-    "event": "workflow_run",
-    "repo": "Adam-S-Daniel/skills-evals",
-    "run_id": 49173833884,
-    "state": "completed",
-    "title": "Scope the evals",
-    "updated_at": "2026-12-13T22:40:42Z",
-    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/49173833884",
-    "workflow": "Scope the evals"
    },
    {
     "conclusion": "success",
@@ -4344,7 +4344,7 @@
     "workflow": "Scheduled-run health audit"
    }
   ],
-  "since": "2026-11-30T00:01:26Z"
+  "since": "2026-11-30T00:07:17Z"
  },
  "agent_made": {
   "items": [
@@ -8051,13 +8051,13 @@
     "fired_at": "2026-11-09T20:10:10Z",
     "fixture": "skills-doctor/laptop-double-delivery",
     "model": "claude-sonnet-5-5",
-    "paired_at": "2026-12-13T22:42:54Z",
+    "paired_at": "2026-12-13T23:57:15Z",
     "report_url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261109T201010Z-710556/skills-doctor/20261109T201153Z/report.md",
     "run_id": "20261109T201010Z-710556",
     "skill": "skills-doctor",
     "trials": 3,
-    "with_share": 0.6666666666666666,
-    "without_share": 0.8333333333333334
+    "with_share": 0.8333333333333334,
+    "without_share": 0.6666666666666666
    },
    {
     "bare": 4.0,
@@ -8927,13 +8927,13 @@
   "bare_summary": [
    {
     "bare": 0.6895877931592214,
-    "bare_won": 14,
+    "bare_won": 13,
     "model": "All",
     "pairs": 91,
-    "setup_lift": -0.005181906006081716,
-    "skill_lift": 0.1624712588998305,
-    "with": 0.8468771460529702,
-    "without": 0.6844058871531397
+    "setup_lift": -0.007013407837583521,
+    "skill_lift": 0.16613426256283417,
+    "with": 0.8487086478844721,
+    "without": 0.6825743853216378
    },
    {
     "bare": 0.7003425730169918,
@@ -8947,16 +8947,27 @@
    },
    {
     "bare": 0.6799533028699697,
-    "bare_won": 9,
+    "bare_won": 8,
     "model": "claude-sonnet-5-5",
     "pairs": 48,
-    "setup_lift": -0.004310311601978256,
-    "skill_lift": 0.18827861952861932,
-    "with": 0.8639216107966107,
-    "without": 0.6756429912679914
+    "setup_lift": -0.007782533824200429,
+    "skill_lift": 0.19522306397306366,
+    "with": 0.8673938330188329,
+    "without": 0.6721707690457692
    }
   ],
   "latest": [
+   {
+    "checks": 6,
+    "fired_at": "2026-12-13T23:57:15Z",
+    "fixture": "skills-doctor/laptop-double-delivery",
+    "model": "claude-sonnet-5-5",
+    "run_id": "20261213T235715Z-4eef68",
+    "with_share": 0.8333333333333334,
+    "with_skill": 5,
+    "without_share": 0.6666666666666666,
+    "without_skill": 4
+   },
    {
     "checks": 6,
     "fired_at": "2026-12-13T23:53:46Z",
@@ -9000,17 +9011,6 @@
     "with_skill": 12,
     "without_share": 0.8333333333333334,
     "without_skill": 10
-   },
-   {
-    "checks": 6,
-    "fired_at": "2026-12-13T22:42:54Z",
-    "fixture": "skills-doctor/laptop-double-delivery",
-    "model": "claude-sonnet-5-5",
-    "run_id": "20261213T224254Z-565822",
-    "with_share": 0.6666666666666666,
-    "with_skill": 4,
-    "without_share": 0.8333333333333334,
-    "without_skill": 5
    },
    {
     "checks": 8,
@@ -11896,12 +11896,34 @@
    }
   ],
   "latest_summary": {
-   "helped": 61,
-   "hurt": 14,
+   "helped": 62,
+   "hurt": 13,
    "tests": 128,
    "tied": 53
   },
   "runs": [
+   {
+    "account_week_after": 53.0,
+    "checks": 6,
+    "cli": "2.1.346",
+    "cost_usd": 0.36041959999999995,
+    "fired_at": "2026-12-13T23:57:15Z",
+    "fixture": "skills-doctor/laptop-double-delivery",
+    "gain": 1,
+    "judge": "not run",
+    "meter_points": 0.0,
+    "model": "claude-sonnet-5-5",
+    "report_url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261213T235715Z-4eef68/skills-doctor/20261213T235828Z/report.md",
+    "run_id": "20261213T235715Z-4eef68",
+    "skill": "skills-doctor",
+    "trials": 1,
+    "with_judge": null,
+    "with_share": 0.8333333333333334,
+    "with_skill": 5,
+    "without_judge": null,
+    "without_share": 0.6666666666666666,
+    "without_skill": 4
+   },
    {
     "account_week_after": 53.0,
     "checks": 6,
@@ -73967,24 +73989,24 @@
   ],
   "summary": [
    {
-    "helped": 788,
+    "helped": 789,
     "hurt": 173,
-    "lift": 0.11454698070786741,
+    "lift": 0.1145804336513582,
     "model": "All",
-    "runs": 1557,
+    "runs": 1558,
     "tied": 596,
-    "with_avg": 0.8647455841097477,
-    "without_avg": 0.7501986034018803
+    "with_avg": 0.8647254222029591,
+    "without_avg": 0.7501449885516009
    },
    {
-    "helped": 499,
+    "helped": 500,
     "hurt": 122,
-    "lift": 0.11782308773049752,
+    "lift": 0.11787193130943364,
     "model": "claude-sonnet-5-5",
-    "runs": 999,
+    "runs": 1000,
     "tied": 378,
-    "with_avg": 0.8579709098227623,
-    "without_avg": 0.7401478220922647
+    "with_avg": 0.8579462722462727,
+    "without_avg": 0.7400743409368391
    },
    {
     "helped": 282,
@@ -74959,7 +74981,7 @@
     "without_pass_rate": 0.9227272727272727
    }
   ],
-  "generated_at": "2026-12-14T00:00:26Z",
+  "generated_at": "2026-12-14T00:06:11Z",
   "requests": [
    {
     "claimed": true,
@@ -76012,7 +76034,7 @@
    "requests_open": 0
   }
  },
- "generated_at": "2026-12-13T23:59:12Z",
+ "generated_at": "2026-12-14T00:04:35Z",
  "guidance": {
   "removed": [
    {
@@ -131301,8 +131323,8 @@
   },
   "unlisted": 133,
   "window": {
-   "from": "2026-10-19",
-   "to": "2026-12-13",
+   "from": "2026-10-26",
+   "to": "2026-12-14",
    "weeks": 8
   }
  },
@@ -131742,7 +131764,7 @@
    "private": 8
   }
  },
- "newest_run": "2026-12-13T23:54:48Z",
+ "newest_run": "2026-12-13T23:58:28Z",
  "policy": {
   "benefit_confidence": 0.8,
   "max_runs_per_cell": 20,
@@ -131902,8 +131924,8 @@
     "loaded": [],
     "main": "04dceca4cc1d",
     "window": {
-     "from": "2026-11-30",
-     "to": "2026-12-13"
+     "from": "2026-12-07",
+     "to": "2026-12-14"
     }
    },
    "current_text_runs": 0,
@@ -131963,8 +131985,8 @@
     "loaded": [],
     "main": "9c535047e8c8",
     "window": {
-     "from": "2026-11-30",
-     "to": "2026-12-13"
+     "from": "2026-12-07",
+     "to": "2026-12-14"
     }
    },
    "current_text_runs": 0,
@@ -132024,8 +132046,8 @@
     "loaded": [],
     "main": "aeaed72e1376",
     "window": {
-     "from": "2026-11-30",
-     "to": "2026-12-13"
+     "from": "2026-12-07",
+     "to": "2026-12-14"
     }
    },
    "current_text_runs": 0,
@@ -132251,8 +132273,8 @@
     "loaded": [],
     "main": "16a708ce5447",
     "window": {
-     "from": "2026-11-30",
-     "to": "2026-12-13"
+     "from": "2026-12-07",
+     "to": "2026-12-14"
     }
    },
    "current_text_runs": 0,
@@ -132312,8 +132334,8 @@
     "loaded": [],
     "main": "5ed26a19396a",
     "window": {
-     "from": "2026-11-30",
-     "to": "2026-12-13"
+     "from": "2026-12-07",
+     "to": "2026-12-14"
     }
    },
    "current_text_runs": 0,
@@ -132366,8 +132388,8 @@
     "loaded": [],
     "main": "b4bd29b37750",
     "window": {
-     "from": "2026-11-30",
-     "to": "2026-12-13"
+     "from": "2026-12-07",
+     "to": "2026-12-14"
     }
    },
    "current_text_runs": 0,
@@ -132472,8 +132494,8 @@
     ],
     "main": "6b0ed6116db4",
     "window": {
-     "from": "2026-11-30",
-     "to": "2026-12-13"
+     "from": "2026-12-07",
+     "to": "2026-12-14"
     }
    },
    "current_text_runs": 0,
@@ -132614,25 +132636,18 @@
    },
    "copies": {
     "alert": {
-     "cloud": false,
+     "cloud": null,
      "local": null
     },
     "healed": {
      "cloud": null,
      "local": null
     },
-    "loaded": [
-     {
-      "digest": "83c331183416",
-      "invocations": 1,
-      "surface": "cloud",
-      "vs_main": "current"
-     }
-    ],
+    "loaded": [],
     "main": "83c331183416",
     "window": {
-     "from": "2026-11-30",
-     "to": "2026-12-13"
+     "from": "2026-12-07",
+     "to": "2026-12-14"
     }
    },
    "current_text_runs": 158,
@@ -137721,8 +137736,8 @@
     "loaded": [],
     "main": "caf67b1c6db2",
     "window": {
-     "from": "2026-11-30",
-     "to": "2026-12-13"
+     "from": "2026-12-07",
+     "to": "2026-12-14"
     }
    },
    "current_text_runs": 0,
@@ -137938,8 +137953,8 @@
     "loaded": [],
     "main": "d769bce8d320",
     "window": {
-     "from": "2026-11-30",
-     "to": "2026-12-13"
+     "from": "2026-12-07",
+     "to": "2026-12-14"
     }
    },
    "current_text_runs": 0,
@@ -139918,8 +139933,8 @@
     "loaded": [],
     "main": "6ea0a23b48dc",
     "window": {
-     "from": "2026-11-30",
-     "to": "2026-12-13"
+     "from": "2026-12-07",
+     "to": "2026-12-14"
     }
    },
    "current_text_runs": 0,
@@ -140135,8 +140150,8 @@
     "loaded": [],
     "main": "6c6c010d2e58",
     "window": {
-     "from": "2026-11-30",
-     "to": "2026-12-13"
+     "from": "2026-12-07",
+     "to": "2026-12-14"
     }
    },
    "current_text_runs": 0,
@@ -140224,8 +140239,8 @@
     ],
     "main": "eef13eb82d91",
     "window": {
-     "from": "2026-11-30",
-     "to": "2026-12-13"
+     "from": "2026-12-07",
+     "to": "2026-12-14"
     }
    },
    "current_text_runs": 41,
@@ -142075,8 +142090,8 @@
     "loaded": [],
     "main": "b97df47d7399",
     "window": {
-     "from": "2026-11-30",
-     "to": "2026-12-13"
+     "from": "2026-12-07",
+     "to": "2026-12-14"
     }
    },
    "current_text_runs": 0,
@@ -142249,8 +142264,8 @@
     "loaded": [],
     "main": "dbd0ca6a536d",
     "window": {
-     "from": "2026-11-30",
-     "to": "2026-12-13"
+     "from": "2026-12-07",
+     "to": "2026-12-14"
     }
    },
    "current_text_runs": 0,
@@ -144199,8 +144214,8 @@
     "loaded": [],
     "main": "fa2be3d54413",
     "window": {
-     "from": "2026-11-30",
-     "to": "2026-12-13"
+     "from": "2026-12-07",
+     "to": "2026-12-14"
     }
    },
    "current_text_runs": 24,
@@ -146178,8 +146193,8 @@
     "loaded": [],
     "main": "84ca5a67efee",
     "window": {
-     "from": "2026-11-30",
-     "to": "2026-12-13"
+     "from": "2026-12-07",
+     "to": "2026-12-14"
     }
    },
    "current_text_runs": 0,
@@ -146239,8 +146254,8 @@
     "loaded": [],
     "main": "de8ba4767b85",
     "window": {
-     "from": "2026-11-30",
-     "to": "2026-12-13"
+     "from": "2026-12-07",
+     "to": "2026-12-14"
     }
    },
    "current_text_runs": 0,
@@ -146790,8 +146805,8 @@
     "loaded": [],
     "main": "b8d280f4811e",
     "window": {
-     "from": "2026-11-30",
-     "to": "2026-12-13"
+     "from": "2026-12-07",
+     "to": "2026-12-14"
     }
    },
    "current_text_runs": 20,
@@ -147893,8 +147908,8 @@
     "loaded": [],
     "main": "3eef932ef930",
     "window": {
-     "from": "2026-11-30",
-     "to": "2026-12-13"
+     "from": "2026-12-07",
+     "to": "2026-12-14"
     }
    },
    "current_text_runs": 8,
@@ -149100,8 +149115,8 @@
     "loaded": [],
     "main": "49c25a0bb24e",
     "window": {
-     "from": "2026-11-30",
-     "to": "2026-12-13"
+     "from": "2026-12-07",
+     "to": "2026-12-14"
     }
    },
    "current_text_runs": 0,
@@ -149161,8 +149176,8 @@
     "loaded": [],
     "main": "782685cbc106",
     "window": {
-     "from": "2026-11-30",
-     "to": "2026-12-13"
+     "from": "2026-12-07",
+     "to": "2026-12-14"
     }
    },
    "current_text_runs": 0,
@@ -149222,8 +149237,8 @@
     "loaded": [],
     "main": "027068426e1e",
     "window": {
-     "from": "2026-11-30",
-     "to": "2026-12-13"
+     "from": "2026-12-07",
+     "to": "2026-12-14"
     }
    },
    "current_text_runs": 0,
@@ -149416,24 +149431,12 @@
       "invocations": 1,
       "surface": "cloud",
       "vs_main": "current"
-     },
-     {
-      "digest": "c2707f5671d6",
-      "invocations": 2,
-      "surface": "cloud",
-      "vs_main": "in-window"
-     },
-     {
-      "digest": "d7a0c2ed2f98",
-      "invocations": 1,
-      "surface": "cloud",
-      "vs_main": "in-window"
      }
     ],
     "main": "32d09079f737",
     "window": {
-     "from": "2026-11-30",
-     "to": "2026-12-13"
+     "from": "2026-12-07",
+     "to": "2026-12-14"
     }
    },
    "current_text_runs": 60,
@@ -153423,8 +153426,8 @@
     "loaded": [],
     "main": "57f5f1839670",
     "window": {
-     "from": "2026-11-30",
-     "to": "2026-12-13"
+     "from": "2026-12-07",
+     "to": "2026-12-14"
     }
    },
    "current_text_runs": 0,
@@ -154876,8 +154879,8 @@
     "loaded": [],
     "main": "91521ccd8308",
     "window": {
-     "from": "2026-11-30",
-     "to": "2026-12-13"
+     "from": "2026-12-07",
+     "to": "2026-12-14"
     }
    },
    "current_text_runs": 0,
@@ -154981,8 +154984,8 @@
     "loaded": [],
     "main": "5ec63e5f61b3",
     "window": {
-     "from": "2026-11-30",
-     "to": "2026-12-13"
+     "from": "2026-12-07",
+     "to": "2026-12-14"
     }
    },
    "current_text_runs": 40,
@@ -156493,8 +156496,8 @@
     "loaded": [],
     "main": "9258581fba8c",
     "window": {
-     "from": "2026-11-30",
-     "to": "2026-12-13"
+     "from": "2026-12-07",
+     "to": "2026-12-14"
     }
    },
    "current_text_runs": 0,
@@ -157255,8 +157258,8 @@
     "loaded": [],
     "main": "fc025b6ccc11",
     "window": {
-     "from": "2026-11-30",
-     "to": "2026-12-13"
+     "from": "2026-12-07",
+     "to": "2026-12-14"
     }
    },
    "current_text_runs": 74,
@@ -160413,8 +160416,8 @@
     "loaded": [],
     "main": "7e842137739f",
     "window": {
-     "from": "2026-11-30",
-     "to": "2026-12-13"
+     "from": "2026-12-07",
+     "to": "2026-12-14"
     }
    },
    "current_text_runs": 0,
@@ -160476,11 +160479,11 @@
       "votes": true
      },
      {
-      "gain": 2.1,
-      "high": 29.1,
-      "low": -36.2,
+      "gain": 3.7,
+      "high": 27.9,
+      "low": -31.9,
       "model": "claude-sonnet-5-5",
-      "pairs": 8,
+      "pairs": 9,
       "status": "open",
       "task": "laptop-double-delivery",
       "votes": true
@@ -160498,7 +160501,7 @@
     ],
     "helps": 0.0,
     "keep_family": 6,
-    "keep_pairs": 8,
+    "keep_pairs": 9,
     "max_pairs": 20,
     "no_help": 0.0,
     "no_help_pairs": null
@@ -160515,11 +160518,11 @@
     "loaded": [],
     "main": "ec87d6bfa642",
     "window": {
-     "from": "2026-11-30",
-     "to": "2026-12-13"
+     "from": "2026-12-07",
+     "to": "2026-12-14"
     }
    },
-   "current_text_runs": 47,
+   "current_text_runs": 48,
    "decisions": [
     {
      "class": "insufficient",
@@ -161817,23 +161820,23 @@
      "class": "building",
      "context": "25a31324a989:faa1a9c06f89",
      "cost_unknown": 0,
-     "cost_usd": 1.5137709,
+     "cost_usd": 1.6994949,
      "date": "2026-12-13",
      "fixture_digest": "255770df05f3",
      "model": "claude-sonnet-5-5",
      "reason": null,
-     "runs": 8
+     "runs": 9
     },
     {
      "class": "building",
      "context": "5adf7f7bd0a4:faa1a9c06f89",
      "cost_unknown": 0,
-     "cost_usd": 1.4855295,
+     "cost_usd": 1.6602251,
      "date": "2026-12-13",
      "fixture_digest": "255770df05f3",
      "model": "claude-sonnet-5-5",
      "reason": null,
-     "runs": 8
+     "runs": 9
     },
     {
      "class": "building",
@@ -161859,6 +161862,27 @@
     }
    ],
    "runs": [
+    {
+     "at": "2026-12-13T23:58:28Z",
+     "cli_version": "2.1.346",
+     "fixture": "laptop-double-delivery",
+     "model": "claude-sonnet-5-5",
+     "report_url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261213T235715Z-4eef68/skills-doctor/20261213T235828Z/report.md",
+     "with": {
+      "checks_passed": 5,
+      "checks_total": 6,
+      "cost_usd": 0.185724,
+      "judge_mean": null,
+      "trials": 1
+     },
+     "without": {
+      "checks_passed": 4,
+      "checks_total": 6,
+      "cost_usd": 0.17469559999999998,
+      "judge_mean": null,
+      "trials": 1
+     }
+    },
     {
      "at": "2026-12-13T23:54:48Z",
      "cli_version": "2.1.346",
@@ -167426,8 +167450,8 @@
     "loaded": [],
     "main": "116c2e22aa27",
     "window": {
-     "from": "2026-11-30",
-     "to": "2026-12-13"
+     "from": "2026-12-07",
+     "to": "2026-12-14"
     }
    },
    "current_text_runs": 0,
@@ -167578,8 +167602,8 @@
     "loaded": [],
     "main": "f15b1fb0529d",
     "window": {
-     "from": "2026-11-30",
-     "to": "2026-12-13"
+     "from": "2026-12-07",
+     "to": "2026-12-14"
     }
    },
    "current_text_runs": 26,
@@ -169216,8 +169240,8 @@
     ],
     "main": "7c29bc5f0dc5",
     "window": {
-     "from": "2026-11-30",
-     "to": "2026-12-13"
+     "from": "2026-12-07",
+     "to": "2026-12-14"
     }
    },
    "current_text_runs": 17,
@@ -172214,8 +172238,8 @@
     "loaded": [],
     "main": "6c3afa3eec04",
     "window": {
-     "from": "2026-11-30",
-     "to": "2026-12-13"
+     "from": "2026-12-07",
+     "to": "2026-12-14"
     }
    },
    "current_text_runs": 0,
@@ -173179,8 +173203,8 @@
     ],
     "main": "5a382854b193",
     "window": {
-     "from": "2026-11-30",
-     "to": "2026-12-13"
+     "from": "2026-12-07",
+     "to": "2026-12-14"
     }
    },
    "current_text_runs": 46,
@@ -178019,8 +178043,8 @@
     "loaded": [],
     "main": "9dd694d2e393",
     "window": {
-     "from": "2026-11-30",
-     "to": "2026-12-13"
+     "from": "2026-12-07",
+     "to": "2026-12-14"
     }
    },
    "current_text_runs": 20,
@@ -181011,12 +181035,12 @@
  "source": {
   "repository": "Adam-S-Daniel/skills-evals",
   "repository_commit": "fa252fcba3a9bc846788dca6275f0fbf6d2baff0",
-  "results_commit": "08ce9ecbd381cf78061f3b163bc47da10495f462"
+  "results_commit": "2c0ca6fe3489d29fb0c77935d27d0bb7d4d3f254"
  },
  "spend": {
   "generated_at": "2026-12-13T12:36:08Z",
   "rates": {
-   "eval_usd_per_point": 17.48399037451837,
+   "eval_usd_per_point": 17.48371793649577,
    "scheduled_task_usd_per_point": 12.349999999999998,
    "thread_usd_per_point": 19.28897983239991
   },
@@ -181024,26 +181048,26 @@
   "scheduled_model": "each scheduled task's recorded runs a week times its median run cost, repeated for every week from the first recorded run; the current week for its elapsed part",
   "total": {
    "api_usd": 220.08513450499998,
-   "cost_per_verdict": 203.05925329346294,
-   "run_points": 119.76889732986267,
-   "run_usd": 2034.285438280001,
+   "cost_per_verdict": 203.0832812667963,
+   "run_points": 119.79094780952092,
+   "run_usd": 2034.6458578800011,
    "scheduled_points": 64.09054466533952,
    "scheduled_since": "2026-10-26",
    "scheduled_usd": 791.5182266169431,
    "since": "2026-10-19",
    "thread_spend_usd": 7560.488279285,
-   "usd": 3045.888799401944,
+   "usd": 3046.2492190019443,
    "verdicts": 15,
    "verdicts_including_removed": 18
   },
   "weeks": [
    {
     "api_usd": 0,
-    "eval_runs": 397,
+    "eval_runs": 398,
     "plan": null,
     "plan_meter_points": 10.0,
-    "run_points": 14.722735776187585,
-    "run_usd": 282.48765196000005,
+    "run_points": 14.744786255845835,
+    "run_usd": 282.84807156000005,
     "scheduled_points": 8.953275461290941,
     "scheduled_usd": 110.5729519469431,
     "table": "2026-11-20",
