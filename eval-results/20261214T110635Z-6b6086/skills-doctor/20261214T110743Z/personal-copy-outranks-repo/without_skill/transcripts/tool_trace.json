@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NBc74bFsSzq4r8Bz9a7edi",
+      "name": "Bash",
+      "input": "git status --short | head; find . -path ./.git -prune -o -print | head -100",
+      "input_chars": 75,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NBc74bFsSzq4r8Bz9a7edi",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n.\n./.idea\n./.bashrc\n./.gitconfig\n./.zprofile\n./README.md\n./.ripgreprc\n./.profile\n./session\n./session/skills\n./session/skills/.skills-bootstrap-installed.json\n./session/ski...",
+      "output_chars": 674,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PevkA7xmy1U22srLimRMcB",
+      "name": "Bash",
+      "input": "for f in README.md session/skills/.skills-bootstrap-installed.json session/skills/release-notes/SKILL.md session/skills/writing-adrs/SKILL.md repo/skills.lock repo/dot-claude/skills/release-notes/SKIL...",
+      "input_chars": 264,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PevkA7xmy1U22srLimRMcB",
+      "is_error": false,
+      "output": "=== README.md\n# Session capture \u2014 cloud session on example-app, 2026-10-14\n\nCopied out of the container so the delivery question can be answered after it\nwas gone.\n\n- `session/skills/` \u2014 the personal skill store (`<path>`) as it\n  stood, including the bootstrap hook's install record.\n- `repo/` \u2014 the...",
+      "output_chars": 3189,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016jPXCpCCgVh1eDJyRMu3Wc",
+      "name": "Bash",
+      "input": "stat -c '%y %n' session/skills/*/SKILL.md repo/dot-claude/skills/*/SKILL.md; ls -la session/skills repo repo/dot-claude; diff session/skills/release-notes/SKILL.md repo/dot-claude/skills/release-notes...",
+      "input_chars": 209,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016jPXCpCCgVh1eDJyRMu3Wc",
+      "is_error": false,
+      "output": "2026-12-13 15:45:16.897192802 +0000 session/skills/release-notes/SKILL.md\n2026-12-13 15:45:16.897192802 +0000 session/skills/writing-adrs/SKILL.md\n2026-12-13 15:45:16.897097454 +0000 repo/dot-claude/skills/release-notes/SKILL.md\nrepo:\ntotal 16\ndrwxr-xr-x 3 root root 4096 Dec 13 15:45 .\ndrwxr-xr-x 6 ...",
+      "output_chars": 1434,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013dkCLVoUZEdFYE2hoErxeq",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 45,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013dkCLVoUZEdFYE2hoErxeq",
+      "is_error": false,
+      "output": "File created successfully at: <path> (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 141,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
