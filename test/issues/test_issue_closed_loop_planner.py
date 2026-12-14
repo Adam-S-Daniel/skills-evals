@@ -1286,17 +1286,39 @@ class DispatchLegTests(unittest.TestCase):
             clock[0] += timedelta(seconds=seconds + late)
         return fetch, (lambda: clock[0]), sleep, fetched, slept
 
-    def test_a_leg_gives_up_at_once_on_a_slot_the_budget_cannot_reach(self):
+    def test_the_budget_counts_from_the_sweeps_first_fire(self):
         # Regression: sweep 49312600852 (2026-12-14). Its plan started the
         # budget 352 seconds before the first fire; legs 0 to 2 fired 215
         # seconds apart, and leg 3 polled eight times (487 seconds) for a
-        # slot that freed 55 seconds after the budget ended. Every sweep
-        # whose plan took over about 4.5 minutes paid that wait for nothing.
+        # slot that freed 55 seconds after the budget ended. Counted from
+        # the first fire (Adam, #1376 owner decision 3), the budget ends at
+        # 1,500 seconds after it, so leg 3 waits for the slot at 1,200 and
+        # fires.
         runs = [fire(n, "Fire eval routine: eval evals/x m", NOW + timedelta(seconds=at))
                 for n, at in ((1, 0), (2, 215), (3, 430))]
         started = NOW - timedelta(seconds=352)
         fetch, clock, sleep, fetched, slept = self.waiter(runs, NOW + timedelta(seconds=640))
-        self.assertFalse(plan_week.wait_slot(fetch, 1500, clock, sleep, sweep_started=started))
+        self.assertTrue(plan_week.wait_slot(fetch, 1500, clock, sleep, sweep_started=started))
+        self.assertEqual(slept, [60] * 10)
+        self.assertEqual(clock(), NOW + timedelta(seconds=1240))
+        # Fires from before the sweep are not its first fire: the budget
+        # counts from the plan, as it does while the sweep has fired nothing.
+        self.assertEqual(plan_week.first_fire(runs, NOW + timedelta(seconds=431)), None)
+        self.assertEqual(plan_week.first_fire(runs, NOW + timedelta(seconds=1)),
+                         NOW + timedelta(seconds=215))
+        self.assertEqual(plan_week.first_fire(runs + ["not a run"], started), NOW)
+
+    def test_a_leg_gives_up_at_once_on_a_slot_the_budget_cannot_reach(self):
+        # The slot frees 1,600 seconds after the first fire: past the budget
+        # and its last poll (640 + 14 polls of up to 62 seconds = 1,508), so
+        # the leg skips without polling.
+        late = NOW + timedelta(seconds=1600) - plan_week.EVAL_FLIGHT
+        runs = [fire(1, "Fire eval routine: eval evals/x m", NOW)] + [
+            fire(n, "Fire eval routine: eval evals/x m", late) for n in (2, 3, 4)]
+        runs[0]["conclusion"] = "cancelled"  # the first fire, refused: holds no slot
+        fetch, clock, sleep, fetched, slept = self.waiter(runs, NOW + timedelta(seconds=640))
+        self.assertFalse(plan_week.wait_slot(fetch, 1500, clock, sleep,
+                                             sweep_started=NOW - timedelta(seconds=352)))
         self.assertEqual((len(fetched), slept), (1, []))
         # The same holds for a cap of improve fires, held three hours each.
         fetch, clock, sleep, fetched, slept = self.waiter(self.full_cap(), NOW)
@@ -1359,12 +1381,20 @@ class DispatchLegTests(unittest.TestCase):
         self.assertEqual(slept, [60] * 2)
 
     def test_a_spent_budget_is_one_check(self):
-        for runs, expected in ((self.full_cap(), False), (self.running_cap(), False), ([], True)):
+        # Spent from the plan (no fire yet in this sweep) or from the
+        # sweep's first fire (its fires are the cap's own holders).
+        spent = NOW - timedelta(seconds=plan_week.SWEEP_MAX_WAIT)
+        before = spent - timedelta(minutes=1)
+        improve = [fire(n, "Fire eval routine: improve a ", before) for n in (1, 2, 3)]
+        running = [fire(n, "t", before, conclusion=None, status="in_progress") for n in (1, 2, 3)]
+        own = [fire(n, "t", spent, conclusion=None, status="in_progress") for n in (1, 2, 3)]
+        for runs, started, expected in ((improve, spent, False), (running, spent, False),
+                                        (own, spent - timedelta(minutes=5), False),
+                                        ([], spent, True)):
             fetch, clock, sleep, fetched, slept = self.waiter(runs, NOW)
             with self.subTest(runs=len(runs)):
                 self.assertIs(plan_week.wait_slot(
-                    fetch, 1500, clock, sleep,
-                    sweep_started=NOW - timedelta(seconds=plan_week.SWEEP_MAX_WAIT)), expected)
+                    fetch, 1500, clock, sleep, sweep_started=started), expected)
                 self.assertEqual((len(fetched), slept), (1, []))
 
     def test_slot_holders_say_when_each_slot_frees(self):

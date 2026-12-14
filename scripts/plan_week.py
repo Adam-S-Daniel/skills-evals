@@ -753,7 +753,11 @@ POLL_SECONDS = 60
 #: in the 3.5 to 4.5 minute plan band polling for slots they then missed.
 POLL_DRIFT = 2
 #: wait-slot: the whole sweep's dispatch legs share this much waiting, counted
-#: from the plan (--sweep-started). The legs run one at a time, so 25 minutes
+#: from the sweep's first fire, or from the plan (--sweep-started) while the
+#: sweep has fired nothing (Adam, 2026-12-14, #1376 owner decision 3: counted
+#: from the plan, a slow plan spent the budget before the first fire, and
+#: leg 3 missed a slot that freed 20 minutes after it). The legs run one at
+#: a time, so 25 minutes
 #: of waiting per leg kept the 2026-11-02 22:50 UTC sweep running until 04:30
 #: and held every ingest's re-plan queued behind it. A leg past the budget
 #: checks once and, while the cap is still full, skips its fire; the next
@@ -4937,23 +4941,41 @@ def in_flight(runs: list, now: datetime) -> int:
     return len(slot_holders(runs, now))
 
 
+def first_fire(runs: list, sweep_started: datetime) -> datetime | None:
+    """When the sweep that started at `sweep_started` dispatched its first
+    fire: the earliest fire run created since then. Sweeps never overlap
+    (the `routine-eval-weekly` concurrency group), so those are its own."""
+    times = [t for t in (outcomes_mod.parse_time(r.get("created_at"))
+                         for r in runs if isinstance(r, dict))
+             if t is not None and t >= sweep_started]
+    return min(times, default=None)
+
+
 def wait_slot(fetch, max_wait: int, clock=lambda: datetime.now(timezone.utc),
               sleep=time.sleep, sweep_started: datetime | None = None) -> bool:
     """Poll until fewer than MAX_IN_FLIGHT fires are in flight; False after
-    `max_wait` seconds, or once SWEEP_MAX_WAIT has passed since
-    `sweep_started` (always one check). False without waiting, too, once the
-    fires in flight cannot free a slot before this wait's last poll (judged
-    again at every poll). `fetch(since)` returns the fire runs."""
-    if sweep_started is not None:
-        left = SWEEP_MAX_WAIT - (clock() - sweep_started).total_seconds()
-        max_wait = max(0, min(max_wait, int(left)))
+    `max_wait` seconds, or once SWEEP_MAX_WAIT has passed since the sweep's
+    first fire, or since `sweep_started` before it has one (always one
+    check). False without waiting, too, once the fires in flight cannot free
+    a slot before this wait's last poll (judged again at every poll).
+    `fetch(since)` returns the fire runs."""
     waited = 0
+    budget = None
     while True:
         now = clock()
-        frees = sorted(slot_holders(fetch(now - IMPROVE_FLIGHT), now))
+        runs = fetch(now - IMPROVE_FLIGHT)
+        if budget is None:
+            # Judged once, at the first poll: this leg fires nothing while
+            # it waits, and no other leg runs meanwhile.
+            budget = max_wait
+            if sweep_started is not None:
+                anchor = first_fire(runs, sweep_started) or sweep_started
+                left = SWEEP_MAX_WAIT - (now - anchor).total_seconds()
+                budget = max(0, min(max_wait, int(left)))
+        frees = sorted(slot_holders(runs, now))
         if len(frees) < MAX_IN_FLIGHT:
             return True
-        polls_left = (max_wait - waited) // POLL_SECONDS
+        polls_left = (budget - waited) // POLL_SECONDS
         if polls_left <= 0:
             return False
         # The cap opens when all but MAX_IN_FLIGHT - 1 of the holders have

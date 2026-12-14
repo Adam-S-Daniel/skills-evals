@@ -37,8 +37,10 @@ name: Weekly routine evals
 # * Dispatch: one leg at a time (`max-parallel: 1`). Each leg waits until
 #   fewer than MAX_IN_FLIGHT fires are in flight (`plan_week.py wait-slot`), fires,
 #   then waits 200 seconds before the next leg (the routine's fire limit).
-#   All legs share 25 minutes of waiting from the plan; a leg that finds the
-#   cap still full after that skips its fire and ends green, and the next
+#   All legs share 25 minutes of waiting, counted from the sweep's first
+#   fire (from the plan until there is one; Adam, 2026-12-14, #1376); a leg
+#   that finds the cap still full after that skips its fire and ends green,
+#   and the next
 #   re-plan (an ingest or the watchdog) plans the cell again. A leg skips
 #   the same way without polling once no fire in flight can free a slot in
 #   what is left of the 25 minutes (plan_week.py `slot_holders`): a
@@ -113,8 +115,9 @@ jobs:
           ref: ${{ github.event.repository.default_branch }}
           fetch-depth: 0
           persist-credentials: false
-      # The dispatch legs share one wait budget counted from here
-      # (plan_week.py SWEEP_MAX_WAIT).
+      # The dispatch legs share one wait budget, counted from here until the
+      # sweep's first fire and from that fire after (plan_week.py
+      # SWEEP_MAX_WAIT).
       - name: Record the sweep start
         id: sweep
         run: echo "started=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
