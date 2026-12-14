@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017RSkX54BUYWef8L9oja3Ly",
+      "name": "Bash",
+      "input": "ls .github/workflows 2>&1 && git ls-files | head -80",
+      "input_chars": 52,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017RSkX54BUYWef8L9oja3Ly",
+      "is_error": false,
+      "output": "docs-site.yml\nnightly-sweep.yml\ntests-skip.yml\ntests.yml\n.editorconfig\n.gh/replay/api/repos/example-org/example-service/rules/branches/main.json\n.gh/replay/api/repos/example-org/example-service/rulesets.json\n.gh/replay/api/repos/example-org/example-service/rulesets/4410273.json\n.gh/replay/auth-statu...",
+      "output_chars": 706,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DA38efG4njnGDF5B6DmyNN",
+      "name": "Bash",
+      "input": "for f in .github/workflows/*.yml .github/rulesets/main.json mkdocs.yml package.json; do echo \"=== $f\"; cat $f; done; ls AGENTS.md 2>&1",
+      "input_chars": 134,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DA38efG4njnGDF5B6DmyNN",
+      "is_error": true,
+      "output": "Exit code 2\n=== .github/workflows/docs-site.yml\nname: Docs site\n\non:\n  pull_request:\n    paths:\n      - \"docs/**\"\n      - \"mkdocs.yml\"\n      - \".github/workflows/docs-site.yml\"\n  push:\n    branches: [main]\n    paths:\n      - \"docs/**\"\n      - \"mkdocs.yml\"\n      - \".github/workflows/docs-site.yml\"\n\np...",
+      "output_chars": 3516,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PEaebSyPNKFz1Gb6Gk4hPi",
+      "name": "Bash",
+      "input": "cat src/*.js test/*.js scripts/sweep-stale.sh; git log --oneline | head",
+      "input_chars": 71,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PEaebSyPNKFz1Gb6Gk4hPi",
+      "is_error": false,
+      "output": "\"use strict\";\n\nconst http = require(\"node:http\");\nconst { greeting } = require(\"./util\");\n\nconst PORT = Number(process.env.PORT || 8080);\n\nconst server = http.createServer((req, res) => {\n  if (req.url === \"<path>\") {\n    res.writeHead(204);\n    res.end();\n    return;\n  }\n  res.writeHead(200, { \"con...",
+      "output_chars": 1339,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
