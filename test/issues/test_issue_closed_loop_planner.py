@@ -309,6 +309,56 @@ class TitleAndOutcomeTests(unittest.TestCase):
                                      get=get, until=NOW)
         self.assertEqual(sorted(r["id"] for r in got), list(range(2500)))
 
+    def test_a_window_past_the_cap_splits_on_its_first_page(self):
+        # #1376 item A: reading all ten pages of a window before splitting it
+        # cost 50 of a 30-day read's 84 calls (2026-12-14). The first page's
+        # total_count says the window is past the cap, so it splits at once,
+        # into slices sized for SPLIT_TARGET runs, read FETCH_WORKERS at once.
+        import threading
+        runs = [fire(i, "t", NOW - timedelta(minutes=i)) for i in range(2500)]
+        since = NOW - timedelta(minutes=2499)
+        asked, live, peak, lock = [], [0], [0], threading.Lock()
+
+        def get(path, token, **kw):
+            with lock:
+                live[0] += 1
+                peak[0] = max(peak[0], live[0])
+                asked.append(path)
+            try:
+                query = urllib.parse.parse_qs(path.split("?", 1)[1])
+                created, page = query["created"][0], int(query["page"][0])
+                if created.startswith(">="):
+                    lo, hi = io_mod.parse_time(created[2:]), None
+                else:
+                    lo, hi = (io_mod.parse_time(x) for x in created.split(".."))
+                hits = [r for r in runs if io_mod.parse_time(r["created_at"]) >= lo
+                        and (hi is None or io_mod.parse_time(r["created_at"]) <= hi)]
+                return {"total_count": len(hits),
+                        "workflow_runs": hits[:1000][(page - 1) * 100:page * 100]}
+            finally:
+                with lock:
+                    live[0] -= 1
+        got = io_mod.fetch_fire_runs("Adam-S-Daniel/skills-evals", "t", since,
+                                     get=get, until=NOW)
+        self.assertEqual(sorted(r["id"] for r in got), list(range(2500)))
+        # Newest first, as one unsplit query returns them.
+        self.assertEqual([r["id"] for r in got], list(range(2500)))
+        # The whole window cost one call; its slices of about 800 runs (4 of
+        # 625) need 7 pages each: 1 + 4 * 7 = 29 calls, against 10 wasted
+        # pages per full window before.
+        self.assertEqual(len(asked), 1 + 4 * 7)
+        self.assertLessEqual(peak[0], io_mod.FETCH_WORKERS)
+
+    def test_slices_are_sized_by_the_run_count_and_never_below_the_floor(self):
+        start = NOW - timedelta(days=10)
+        self.assertEqual(len(io_mod._slices(start, NOW, 2500)) - 1, 4)
+        self.assertEqual(len(io_mod._slices(start, NOW, None)) - 1, 2)
+        self.assertEqual(len(io_mod._slices(start, NOW, 1001)) - 1, 2)
+        short = NOW - io_mod.MIN_SPLIT * 3
+        self.assertEqual(len(io_mod._slices(short, NOW, 10_000)) - 1, 3)
+        bounds = io_mod._slices(start, NOW, 2500)
+        self.assertEqual((bounds[0], bounds[-1]), (start, NOW))
+
     def test_fetchers_page_and_read_branch_summaries_as_data(self):
         pages = {1: [fire(i, "t", NOW) for i in range(100)], 2: [fire(100, "t", NOW)]}
         seen = []
