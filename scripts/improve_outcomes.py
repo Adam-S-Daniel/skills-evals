@@ -64,8 +64,10 @@ response body.
 
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 import json
+import math
 import re
 import time
 import urllib.error
@@ -352,13 +354,22 @@ def _repo(repo: str) -> str:
 #: fetch_fire_runs: a window this short that still fills MAX_PAGES is an
 #: error (fail closed) rather than split again.
 MIN_SPLIT = timedelta(minutes=10)
+#: fetch_fire_runs: a window whose first page reports more runs than the
+#: API returns is split straight into slices of about this many runs, and
+#: up to FETCH_WORKERS windows are read at once. Reading every page of a
+#: full window before splitting it cost 50 of the 84 calls of a 30-day
+#: read on 2026-12-14, about 70 seconds of the sweep's plan step
+#: (#1376 item A).
+SPLIT_TARGET = 800
+FETCH_WORKERS = 4
 
 
 def _fetch_window(repo: str, token: str, start: datetime, end: datetime | None, get):
-    """The fire runs created in [start, end] (end None: no upper bound), or
-    None when the window fills MAX_PAGES pages: the filtered runs API
-    returns at most 1,000 results per query, so a full window may be
-    truncated and must be split, never trusted."""
+    """(the fire runs created in [start, end] (end None: no upper bound), or
+    None when the window holds more than MAX_PAGES pages; its run count when
+    the API said). The filtered runs API returns at most 1,000 results per
+    query, so a full window may be truncated and must be split, never
+    trusted. A first page whose `total_count` is past that stops at once."""
     created = start.strftime("%Y-%m-%dT%H:%M:%SZ")
     created = (created + ".." + end.strftime("%Y-%m-%dT%H:%M:%SZ")) if end else ">=" + created
     rows = []
@@ -370,36 +381,68 @@ def _fetch_window(repo: str, token: str, start: datetime, end: datetime | None, 
         found = doc.get("workflow_runs") if isinstance(doc, dict) else None
         if not isinstance(found, list):
             raise EvidenceError("the workflow runs API answered without a run list")
+        total = doc.get("total_count")
+        total = total if isinstance(total, int) and not isinstance(total, bool) else None
+        if page == 1 and total is not None and total > MAX_PAGES * 100:
+            return None, total
         rows.extend(found)
         if len(found) < 100:
-            return rows
-    return None
+            return rows, total
+    return None, None
+
+
+def _slices(start: datetime, stop: datetime, total: int | None) -> list:
+    """Equal time slices of [start, stop] for a window past the API's cap:
+    enough for about SPLIT_TARGET runs each when its run count is known,
+    else halves; never shorter than MIN_SPLIT."""
+    parts = max(2, math.ceil(total / SPLIT_TARGET)) if total else 2
+    parts = max(2, min(parts, int((stop - start) / MIN_SPLIT)))
+    step = (stop - start) / parts
+    return [start + step * i for i in range(parts)] + [stop]
+
+
+def _newest_key(row) -> tuple:
+    """fetch_fire_runs' sort key: creation time, then the numeric id."""
+    if not isinstance(row, dict):
+        return ("", 0)
+    run_id = row.get("id")
+    return (str(row.get("created_at") or ""),
+            run_id if isinstance(run_id, int) and not isinstance(run_id, bool) else 0)
 
 
 def fetch_fire_runs(repo: str, token: str, since: datetime, get=github_get,
                     until: datetime | None = None) -> list:
     """Every run of routine-eval-fire.yml created at or after `since`, any
-    status. A window that fills MAX_PAGES pages of 100 is split in two by
-    creation time and each half read again, since the API stops at 1,000
+    status. A window past MAX_PAGES pages of 100 is split by creation time
+    (`_slices`) and each slice read again, since the API stops at 1,000
     results per query (2026-11-07: a night of fires passed 1,000 in the
     planner's window and every plan failed); one still full at MIN_SPLIT
-    is an error (fail closed). Runs on a shared boundary are kept once."""
+    is an error (fail closed). Up to FETCH_WORKERS windows are read at
+    once. Runs come newest first, as one unsplit query returns them,
+    whatever the slices; a run on a shared boundary is kept once."""
     end = until or datetime.now(timezone.utc)
-    rows, seen = [], set()
+    done = []
     pending = [(since, end, True)]
     while pending:
-        start, stop, last = pending.pop()
-        found = _fetch_window(repo, token, start, None if last else stop, get)
-        if found is None:
+        with ThreadPoolExecutor(max_workers=min(FETCH_WORKERS, len(pending))) as pool:
+            answers = list(pool.map(
+                lambda w: _fetch_window(repo, token, w[0], None if w[2] else w[1], get),
+                pending))
+        split = []
+        for (start, stop, last), (found, total) in zip(pending, answers):
+            if found is not None:
+                done.append((start, found))
+                continue
             if stop - start <= MIN_SPLIT:
                 raise EvidenceError(
                     f"more than {MAX_PAGES * 100} fire runs in a "
                     f"{int(MIN_SPLIT.total_seconds() // 60)}-minute window")
-            mid = start + (stop - start) / 2
-            # Older half last, so it is read first (a stack).
-            pending.append((mid, stop, last))
-            pending.append((start, mid, False))
-            continue
+            bounds = _slices(start, stop, total)
+            split.extend((bounds[i], bounds[i + 1], last and i == len(bounds) - 2)
+                         for i in range(len(bounds) - 1))
+        pending = split
+    rows, seen = [], set()
+    for _, found in sorted(done, key=lambda d: d[0], reverse=True):
         for row in found:
             key = row.get("id") if isinstance(row, dict) else None
             if key is not None and key in seen:
@@ -407,6 +450,9 @@ def fetch_fire_runs(repo: str, token: str, since: datetime, get=github_get,
             if key is not None:
                 seen.add(key)
             rows.append(row)
+    # Newest first by creation time, then id, so the order never depends on
+    # where the slices fell.
+    rows.sort(key=_newest_key, reverse=True)
     return rows
 
 
