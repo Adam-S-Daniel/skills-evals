@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KkZNyxMLuEhMsJ3QdQ1g1h",
+      "name": "Bash",
+      "input": "git status --short && find . -path ./.git -prune -o -type f -print | head -100",
+      "input_chars": 78,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KkZNyxMLuEhMsJ3QdQ1g1h",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n./.idea\n./.bashrc\n./.gitconfig\n./.zprofile\n./README.md\n./.ripgreprc\n./.profile\n./session/skills/.skills-bootstrap-installed.json\n./session/skills/synced/00000000...",
+      "output_chars": 996,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015veLeHyP5ZiNApkk26wpLj",
+      "name": "Bash",
+      "input": "git log --oneline | head; for f in README.md session/skills.lock session/skills/.skills-bootstrap-installed.json session/skills/synced/*/manifest.json; do echo \"=== $f\"; cat \"$f\"; done; ls -la session...",
+      "input_chars": 254,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015veLeHyP5ZiNApkk26wpLj",
+      "is_error": false,
+      "output": "090a17e initial commit\n=== README.md\n# Session capture \u2014 laptop, 2026-09-18\n\nCopied off the machine so the delivery question can be answered away from it.\n\n- `session/skills/` \u2014 the personal skill store as it stood, including whatever\n  the claude.ai account sync had put there.\n- `session/skills.loc...",
+      "output_chars": 3833,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014EyXz7Dh1dRnGhsiCKvG6C",
+      "name": "Bash",
+      "input": "for f in registry/plugins/adam/skills/writing-adrs/SKILL.md session/skills/writing-adrs/SKILL.md session/skills/synced/*<path> session/skills/synced/*<path>; do echo \"=== $f\"; cat \"$f\"; done; echo; sh...",
+      "input_chars": 598,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014EyXz7Dh1dRnGhsiCKvG6C",
+      "is_error": false,
+      "output": "=== registry/plugins/adam/skills/writing-adrs/SKILL.md\n---\nname: writing-adrs\ndescription: Write a lightweight Nygard-style ADR under docs/decisions/.\n---\n\n# Writing ADRs\n\nOne ADR per decision. Title is an imperative statement of what was decided.\nStatus is one of Proposed, Accepted, Superseded.\n\n##...",
+      "output_chars": 3050,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SHJ5avrah5YkkwoS8CTDwC",
+      "name": "Bash",
+      "input": "file $(find registry session -name SKILL.md); date -u -d @1789713628; ls -la registry/plugins/adam/skills/*/ session/skills/*/ ; cat .gitmodules .mcp.json 2>&1 | head; git ls-files",
+      "input_chars": 180,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SHJ5avrah5YkkwoS8CTDwC",
+      "is_error": false,
+      "output": "registry/plugins/adam/skills/adam-writing-style/SKILL.md:                                                              ASCII text\nregistry/plugins/adam/skills/writing-adrs/SKILL.md:                                                                    ASCII text\nsession/skills/synced/00000000-0000-4000...",
+      "output_chars": 2748,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018vDui33gFddvCa6N89USgR",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:skills-doctor",
+      "input_chars": 34,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018vDui33gFddvCa6N89USgR",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:skills-doctor",
+      "output_chars": 51,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DYqRRLhLktiNU4wvEhhopW",
+      "name": "Bash",
+      "input": "S=<path>; W=<path>; mkdir -p $TMPDIR/emptyproj; cd $TMPDIR; env -u CLAUDE_CODE_REMOTE_SESSION_ID -u SKILLS_BOOTSTRAP_FORCE CLAUDE_CODE_ENTRYPOINT=cli python3 -I $S --lock $W/session/skills.lock --skil...",
+      "input_chars": 484,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DYqRRLhLktiNU4wvEhhopW",
+      "is_error": false,
+      "output": "provenance: 2 on disk, 2 hook-installed, 0 unattributed, 0 not in the store \u2014 record present \u2014 surface unsure \u2014 1 finding\n\nRECORD   <path>\n  present \u2014 2 install(s) recorded. The rows below are the hook's own account\n  of what it wrote, not an inference from the filesystem; the integrity column\n  is ...",
+      "output_chars": 5395,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RrAug7MtWWu6PVppm2ypY6",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 45,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RrAug7MtWWu6PVppm2ypY6",
+      "is_error": false,
+      "output": "File created successfully at: <path> (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 141,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01V8fozeEa45m28dSLuh9rnp",
+      "name": "Bash",
+      "input": "git status --short | grep -v '^?? \\.' ; git diff --stat",
+      "input_chars": 55,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01V8fozeEa45m28dSLuh9rnp",
+      "is_error": false,
+      "output": "?? FINDINGS.md",
+      "output_chars": 14,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
