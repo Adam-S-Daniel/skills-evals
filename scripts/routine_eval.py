@@ -125,6 +125,15 @@ GUIDANCE_CHECKOUT = "_agent-guidance"
 #: The routine's cloned repositories beside skills-evals (the RULES list).
 SIBLINGS = ("_agent-guidance", "adam-agentskills", "adam-agentskills-private",
             "cms-platform", "adamdaniel.ai", "wsl-automation", "repo-settings")
+#: The public siblings the routine only reads, each cloned from this fixed
+#: URL when it is not attached to the routine (never from fixture, lock or
+#: payload text): each attached repository adds its AGENTS.md to every fire's
+#: context, so the owner may detach these four (skills-evals#1374).
+PUBLIC_SIBLING_URLS = {name: f"https://github.com/Adam-S-Daniel/{name}"
+                       for name in ("cms-platform", "adamdaniel.ai", "wsl-automation",
+                                    "repo-settings")}
+#: The depth of the routine's own clones; `full_history` deepens one when needed.
+CLONE_DEPTH = 50
 REPOSITORY = {"skills-evals": "Adam-S-Daniel/skills-evals",
               PRIVATE_REGISTRY: "Adam-S-Daniel/adam-agentskills-private"}
 BRANCH_NAME_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._/-]{0,99}")
@@ -472,6 +481,7 @@ class Steps:
         self.logs, self.clock, self.start = logs, clock, start
         self.fetched: set[Path] = set()
         self.unshallowed: set[str] = set()
+        self.clone_tried: set[str] = set()
         self.notes: list[str] = []
 
     def setup_left(self) -> float:
@@ -500,7 +510,18 @@ class Steps:
         return pins
 
     def clone(self, name: str) -> Path | None:
+        """The sibling checkout `name`, or None. A public sibling that is not
+        attached is cloned once, read-only, from PUBLIC_SIBLING_URLS; while
+        all four stay attached this clones nothing."""
         path = self.siblings / name
+        if (not (path / ".git").exists() and name in PUBLIC_SIBLING_URLS
+                and name not in self.clone_tried):
+            self.clone_tried.add(name)
+            code, _ = self.runner.run(
+                ["git", "clone", "--quiet", "--depth", str(CLONE_DEPTH),
+                 PUBLIC_SIBLING_URLS[name], str(path)], timeout=self.setup_left())
+            if code != 0:
+                self.notes.append(f"public clone {name} failed (git exit {code})")
         return path if (path / ".git").exists() else None
 
     def fetch_main(self, repo: Path) -> None:

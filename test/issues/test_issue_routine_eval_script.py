@@ -152,6 +152,13 @@ class FakeRunner:
             return 0, "Successfully installed\n"
         if self.fail is not None and self.fail(argv):
             return 1, "fatal: refused by the fake remote\n"
+        if argv[1] == "clone":
+            # Never the network: with real Git a clone is refused; otherwise
+            # it leaves an empty checkout where it was asked to.
+            if self.real_git:
+                return 128, "fatal: no network in tests\n"
+            (Path(argv[-1]) / ".git").mkdir(parents=True)
+            return 0, ""
         if self.real_git:
             done = subprocess.run(argv, cwd=cwd, capture_output=True, text=True,
                                   timeout=timeout, check=False)
@@ -615,8 +622,9 @@ class CommandTests(CheckoutCase):
     def test_a_missing_sibling_is_skipped_and_a_missing_registry_noted(self):
         shutil.rmtree(self.tmp / "wsl-automation")
         shutil.rmtree(self.tmp / "cms-platform")
-        self.fire(payload(fixture="evals/skill-b/deployed"), writes=False)
-        touched = {Path(call[1]).name for call in self.git_calls()}
+        self.fire(payload(fixture="evals/skill-b/deployed"), writes=False,
+                  fail=lambda argv: argv[1] == "clone")
+        touched = {Path(call[1]).name for call in self.git_calls() if call[0] == "-C"}
         self.assertNotIn("wsl-automation", touched)
         self.assertNotIn("cms-platform", touched)
         self.assertEqual([self.eval_argv()[i + 1] for i, a in enumerate(self.eval_argv())
@@ -624,6 +632,29 @@ class CommandTests(CheckoutCase):
                          [f"adam-agentskills={self.sibling('adam-agentskills')}",
                           f"adamdaniel.ai={self.sibling('adamdaniel.ai')}"])
         self.assertIn("note: registry clone cms-platform is not checked out", self.report)
+        self.assertIn("note: public clone cms-platform failed (git exit 1)", self.report)
+
+    def test_an_unattached_public_sibling_is_cloned_from_its_fixed_url(self):
+        shutil.rmtree(self.tmp / "cms-platform")
+        shutil.rmtree(self.tmp / "adam-agentskills-private")
+        self.fire(payload(fixture="evals/skill-b/deployed"), writes=False)
+        clones = [call for call in self.git_calls() if call[0] == "clone"]
+        # Once, from the allowlist; a missing private sibling is never cloned.
+        self.assertEqual(clones, [["clone", "--quiet", "--depth", "50",
+                                   "https://github.com/Adam-S-Daniel/cms-platform",
+                                   self.sibling("cms-platform")]])
+        self.assertIn(f"cms-platform={self.sibling('cms-platform')}", self.eval_argv())
+
+    def test_attached_siblings_clone_nothing(self):
+        self.fire(payload(fixture="evals/skill-b/deployed"), writes=False)
+        self.assertFalse([call for call in self.git_calls() if call[0] == "clone"])
+
+    def test_the_clone_allowlist_is_the_four_public_read_only_siblings(self):
+        self.assertEqual(set(routine_eval.PUBLIC_SIBLING_URLS),
+                         {"cms-platform", "adamdaniel.ai", "wsl-automation", "repo-settings"})
+        self.assertLessEqual(set(routine_eval.PUBLIC_SIBLING_URLS), set(routine_eval.SIBLINGS))
+        for name, url in routine_eval.PUBLIC_SIBLING_URLS.items():
+            self.assertEqual(url, f"https://github.com/Adam-S-Daniel/{name}")
 
     def test_bare_is_one_isolation_without_arm_and_no_sibling_fetch(self):
         self.fire(payload(fixture="evals/skill-b/deployed", arms="bare", trials=3),
