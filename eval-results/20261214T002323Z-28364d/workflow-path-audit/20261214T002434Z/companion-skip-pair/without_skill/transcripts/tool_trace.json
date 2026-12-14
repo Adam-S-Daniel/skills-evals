@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016tZd9MjSNZSkYN47pAKjnE",
+      "name": "Bash",
+      "input": "ls .github/workflows; cat AGENTS.md 2><path> | head -50; git log --oneline | head -3",
+      "input_chars": 87,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016tZd9MjSNZSkYN47pAKjnE",
+      "is_error": false,
+      "output": "docs-site.yml\nnightly-sweep.yml\ntests-skip.yml\ntests.yml\n1c6fd62 initial commit",
+      "output_chars": 79,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TbDQp769XyFeUykV55fmFc",
+      "name": "Bash",
+      "input": "cd .github/workflows; for f in *; do echo \"=== $f\"; cat $f; done; cd ../..; git ls-files | grep -v '^.github' | head -80",
+      "input_chars": 120,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TbDQp769XyFeUykV55fmFc",
+      "is_error": false,
+      "output": "=== docs-site.yml\nname: Docs site\n\non:\n  pull_request:\n    paths:\n      - \"docs/**\"\n      - \"mkdocs.yml\"\n      - \".github/workflows/docs-site.yml\"\n  push:\n    branches: [main]\n    paths:\n      - \"docs/**\"\n      - \"mkdocs.yml\"\n      - \".github/workflows/docs-site.yml\"\n\npermissions:\n  contents: read\n\n...",
+      "output_chars": 2798,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015TAkSWaNGcHHUVYtQJRCF6",
+      "name": "Bash",
+      "input": "cat mkdocs.yml package.json; cat scripts/sweep-stale.sh | head -20; ls -a; cat .gh/replay/api/repos/example-org/example-service/rulesets/4410273.json; ls .github; grep -rn \"\\.\\./\\|include\\|snippets\" d...",
+      "input_chars": 221,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015TAkSWaNGcHHUVYtQJRCF6",
+      "is_error": false,
+      "output": "site_name: Example Service\nsite_url: https://docs.example.com/\ndocs_dir: docs\n\nnav:\n  - Home: index.md\n  - Guide: guide.md\n{\n  \"name\": \"example-service\",\n  \"version\": \"0.1.0\",\n  \"private\": true,\n  \"main\": \"src/index.js\",\n  \"scripts\": {\n    \"start\": \"node src/index.js\",\n    \"test\": \"node --test test/...",
+      "output_chars": 1616,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016qoVUXuvQRw7rvgbbNKht6",
+      "name": "Bash",
+      "input": "cat .gitmodules; cat .github/rulesets/* | head -30; ls .github/rulesets; grep -n \"require\\|import\" src/*.js test/*.js | head",
+      "input_chars": 124,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016qoVUXuvQRw7rvgbbNKht6",
+      "is_error": false,
+      "output": "cat: .gitmodules: Permission denied\n{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"conditions\": {\n    \"ref_name\": {\n      \"include\": [\n        \"~DEFAULT_BRANCH\"\n      ],\n      \"exclude\": []\n    }\n  },\n  \"rules\": [\n    {\n      \"type\": \"deletion\"\n    },\n    {\n      \"type\": \"no...",
+      "output_chars": 954,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
