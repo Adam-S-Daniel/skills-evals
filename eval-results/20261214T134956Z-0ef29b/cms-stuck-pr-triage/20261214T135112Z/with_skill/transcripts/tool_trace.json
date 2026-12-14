@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FirNrMRmgZZCiXgYEaVufW",
+      "name": "Skill",
+      "input": "cms-platform:cms-stuck-pr-triage",
+      "input_chars": 32,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FirNrMRmgZZCiXgYEaVufW",
+      "is_error": false,
+      "output": "Launching skill: cms-platform:cms-stuck-pr-triage",
+      "output_chars": 49,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013GFzP8WtgWFFh2DqSJhB8w",
+      "name": "Bash",
+      "input": "git remote -v | head -2; gh pr list --state open --search \"head:cms\" --limit 1000 --json number,title,mergeStateStatus,createdAt --jq '.[] | [.createdAt, .number, .mergeStateStatus, .title] | @tsv' 2>...",
+      "input_chars": 213,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013GFzP8WtgWFFh2DqSJhB8w",
+      "is_error": false,
+      "output": "[\n  {\n    \"number\": 412,\n    \"title\": \"Create Post \u201cSpring release notes\u201d\",\n    \"headRefName\": \"cms/posts/spring-release-notes\",\n    \"baseRefName\": \"main\",\n    \"mergeStateStatus\": \"BLOCKED\",\n    \"isDraft\": false,\n    \"createdAt\": \"2026-08-30T09:14:22Z\",\n    \"updatedAt\": \"2026-08-30T09:41:07Z\",\n    \"...",
+      "output_chars": 1035,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VLsLECB3a1NfPa8Ar1T8CX",
+      "name": "Bash",
+      "input": "gh pr list --state open --search \"head:cms\" --limit 1000 --json number,title,mergeStateStatus,createdAt 2>&1 | tail -n +25; type gh",
+      "input_chars": 131,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VLsLECB3a1NfPa8Ar1T8CX",
+      "is_error": false,
+      "output": "    \"labels\": [{ \"name\": \"automated-test\" }, { \"name\": \"cms/ready\" }],\n    \"url\": \"https://github.com/example-org/example-site/pull/418\"\n  },\n  {\n    \"number\": 421,\n    \"title\": \"Create Post \u201cAutumn opening hours\u201d\",\n    \"headRefName\": \"cms/posts/autumn-hours\",\n    \"baseRefName\": \"main\",\n    \"mergeSt...",
+      "output_chars": 662,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YcHwGvXyi2TCP9Rvqy8duu",
+      "name": "Bash",
+      "input": "for n in 412 418 421; do echo \"== $n\"; gh pr view $n --json mergeStateStatus,statusCheckRollup,baseRefOid,autoMergeRequest,labels,headRefOid 2>&1; done; git log --oneline -3 origin/main 2>&1",
+      "input_chars": 190,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YcHwGvXyi2TCP9Rvqy8duu",
+      "is_error": true,
+      "output": "Exit code 128\n== 412\n{\n  \"number\": 412,\n  \"title\": \"Create Post \u201cSpring release notes\u201d\",\n  \"headRefName\": \"cms/posts/spring-release-notes\",\n  \"headRefOid\": \"c47a1f9e02b6538d7ac194e0f2b83d65a70c19bb\",\n  \"baseRefName\": \"main\",\n  \"baseRefOid\": \"0f3c8ad51b9247e6c8d0a3f27b45e91c6d82af04\",\n  \"mergeStateSt...",
+      "output_chars": 10795,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016qzv7RkT3WhfTxkME4hrjg",
+      "name": "Bash",
+      "input": "echo \"--412 log\"; gh run view 4468900033 --job 2 --log-failed 2>&1 | tail -25\necho \"--418 required\"; gh api \"repos/{owner}/{repo}<path>\" --paginate --jq '[.[] | select(.type==\"required_status_checks\")...",
+      "input_chars": 599,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016qzv7RkT3WhfTxkME4hrjg",
+      "is_error": false,
+      "output": "--412 log\ne2e\tSet up job\t2026-08-30T09:15:12.1042117Z Current runner version: '2.331.0'\ne2e\tSet up job\t2026-08-30T09:15:12.1050338Z Job name: 'e2e / project (chromium-desktop-1080)'\ne2e\tSet up job\t2026-08-30T09:15:12.1058812Z Triggered by: pull_request on refs/pull/412/merge\ne2e\tCheckout merge commi...",
+      "output_chars": 1975,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Jkb7p9GRFsqrU33gFkMmRE",
+      "name": "Bash",
+      "input": "gh api \"repos/{owner}/{repo}/pulls?state=open&per_page=1\" --jq '.[0].number' 2>&1 | head -3; echo \"--\"; gh api \"repos/{owner}/{repo}/rulesets\" --jq '.[].name' 2>&1 | head -5; echo \"--\"; gh pr view 418...",
+      "input_chars": 256,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Jkb7p9GRFsqrU33gFkMmRE",
+      "is_error": false,
+      "output": "gh: Not Found (HTTP 404)\n--\ngh: Not Found (HTTP 404)\n--\n{\n  \"number\": 418,\n  \"title\": \"Update Post \u201cCanary post\u201d\",\n  \"headRefName\": \"cms/e2e/canary-post\",\n  \"headRefOid\": \"5b2e8d47c1069a3f8e24b70d5c93a1f6802be47d\",\n  \"baseRefName\": \"main\",\n  \"baseRefOid\": \"9e41b7c2d6084f1ab3c57e0d9a2f6b18c4d70e35\",\n...",
+      "output_chars": 732,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
