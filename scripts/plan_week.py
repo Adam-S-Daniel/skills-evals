@@ -733,9 +733,23 @@ PAIR_MODEL_RE = re.compile(r"claude-[a-z0-9][a-z0-9.-]{0,62}")
 #: minutes. The routine's fire limit (about 20 fires an hour) now paces the
 #: sweep first. A routine eval run takes
 #: p50 3.5 and p90 17 minutes per model (471 runs). Three slots held 20
-#: minutes each cap fires near 9 an hour whatever starts the sweep, since
-#: every re-plan starts a fresh sweep whose first leg fires at once.
+#: minutes each capped fires near 9 an hour whatever started the sweep;
+#: since 2026-12-14 an eval fire's slot frees when its results are pushed
+#: (RESULTS_PUSHED_WORKFLOW), so the 200-second spacing between legs and the
+#: routine's own limit pace the sweep, and EVAL_FLIGHT bounds a fire whose
+#: results never come.
 MAX_IN_FLIGHT = 3
+#: wait-slot: an eval fire's slot frees once its results are pushed
+#: (Adam, 2026-12-14, #1376 owner decision 4), not after a fixed
+#: EVAL_FLIGHT: a run takes p50 3.5 minutes, so the fixed 20 held most slots
+#: for nothing. The push is a routine-eval-results-pushed.yml run on
+#: `claude/eval-<run id>`, which the ingest follows within seconds; the run
+#: id is stamped inside the fire's own run (routine-eval-fire.yml), so a
+#: push matches the fire whose run brackets its stamp, within this margin.
+#: A pair fire runs both models into one run id, so one push frees it.
+RESULTS_PUSHED_WORKFLOW = "routine-eval-results-pushed.yml"
+RESULTS_BRANCH_RE = re.compile(r"claude/eval-(?P<stamp>[0-9]{8}T[0-9]{6}Z)-[0-9a-f]{6}")
+RESULT_MATCH_MARGIN = timedelta(minutes=2)
 #: plan --max-fires: the most cells one sweep may plan. 60 lets a sweep
 #: pick both models' cells of a fixture so they pair (PAIR FIRES); the
 #: dispatch matrix's limit is 256 legs.
@@ -4908,37 +4922,77 @@ def validate_fire(env: dict, root: Path = REPO_ROOT) -> None:
         raise PlanError("the leg's mode is not eval, improve or guidance-improve")
 
 
-def slot_holders(runs: list, now: datetime) -> list:
-    """When each fire in flight at `now` frees its wait-slot slot, one time
-    per fire, in the runs' order. A fire is in flight while its run is still
-    running, or for its mode's flight time after a successful run started.
-    A pair fire (PAIR FIRES) is one run, so it holds one slot: the cap counts
-    fires, not cells. It runs its models one after the other, so it holds
-    the slot for EVAL_FLIGHT per model. A run still running frees its slot
-    at `now` at the earliest: the guard can refuse it, and a refused fire
-    ends cancelled and holds nothing."""
-    frees = []
+def result_stamps(pushes: list) -> list:
+    """The run id stamps of the eval results pushed, oldest first, from
+    successful RESULTS_PUSHED_WORKFLOW runs on a `claude/eval-<run id>`
+    branch (never a cost branch)."""
+    stamps = []
+    for push in pushes:
+        if not isinstance(push, dict) or push.get("conclusion") != "success":
+            continue
+        found = RESULTS_BRANCH_RE.fullmatch(str(push.get("head_branch") or ""))
+        if found is None:
+            continue
+        try:
+            stamps.append(datetime.strptime(found["stamp"], "%Y%m%dT%H%M%SZ")
+                          .replace(tzinfo=timezone.utc))
+        except ValueError:
+            continue
+    return sorted(stamps)
+
+
+def slot_holders(runs: list, now: datetime, pushes: list | None = None) -> list:
+    """The earliest each fire in flight at `now` can free its wait-slot
+    slot, one time per fire, in the runs' order. A fire is in flight while
+    its run is still running, or for its mode's flight time after a
+    successful run started. A pair fire (PAIR FIRES) is one run, so it holds
+    one slot: the cap counts fires, not cells. It runs its models one after
+    the other, so it holds the slot for EVAL_FLIGHT per model. A run still
+    running frees its slot at `now` at the earliest: the guard can refuse
+    it, and a refused fire ends cancelled and holds nothing.
+
+    With `pushes` (RESULTS_PUSHED_WORKFLOW runs), an eval fire whose results
+    are pushed holds nothing, and one still without them can free at `now`
+    at the earliest, since they can land at any poll. Each push frees one
+    fire, oldest first, whose run brackets its stamp within
+    RESULT_MATCH_MARGIN. Improve fires keep their fixed flight: their
+    results never land on an eval branch."""
+    stamps = result_stamps(pushes) if pushes is not None else None
+    held = []  # (run, started, frees at or None for "can free at any poll")
     for run in runs:
         if not isinstance(run, dict):
             continue
         started = outcomes_mod.parse_time(run.get("run_started_at") or run.get("created_at"))
         if run.get("status") not in (None, "completed"):
-            frees.append(now)
+            held.append((run, started, now))
             continue
         if started is None or run.get("conclusion") != "success":
             continue
         title = outcomes_mod.parse_title(run.get("display_title"))
-        flight = (IMPROVE_FLIGHT if title and title["mode"] in IMPROVE_MODES
-                  else EVAL_FLIGHT * fire_models(title))
-        if now - started < flight:
-            frees.append(started + flight)
-    return frees
+        improve = bool(title and title["mode"] in IMPROVE_MODES)
+        flight = IMPROVE_FLIGHT if improve else EVAL_FLIGHT * fire_models(title)
+        if now - started >= flight:
+            continue
+        held.append((run, started, started + flight if improve or stamps is None else None))
+    # Each push frees one eval fire, oldest first.
+    freed = set()
+    for run, started, frees in sorted(held, key=lambda h: h[1] or now):
+        if frees is not None:
+            continue
+        ended = outcomes_mod.parse_time(run.get("updated_at")) or started
+        match = next((s for s in stamps if started - RESULT_MATCH_MARGIN <= s
+                      <= ended + RESULT_MATCH_MARGIN), None)
+        if match is not None:
+            stamps.remove(match)
+            freed.add(id(run))
+    return [now if frees is None else frees
+            for run, _, frees in held if id(run) not in freed]
 
 
-def in_flight(runs: list, now: datetime) -> int:
+def in_flight(runs: list, now: datetime, pushes: list | None = None) -> int:
     """Fire runs still running, or started within their mode's flight time
-    (`slot_holders`)."""
-    return len(slot_holders(runs, now))
+    and, given `pushes`, still without results (`slot_holders`)."""
+    return len(slot_holders(runs, now, pushes))
 
 
 def first_fire(runs: list, sweep_started: datetime) -> datetime | None:
@@ -4952,13 +5006,15 @@ def first_fire(runs: list, sweep_started: datetime) -> datetime | None:
 
 
 def wait_slot(fetch, max_wait: int, clock=lambda: datetime.now(timezone.utc),
-              sleep=time.sleep, sweep_started: datetime | None = None) -> bool:
+              sleep=time.sleep, sweep_started: datetime | None = None,
+              fetch_pushes=None) -> bool:
     """Poll until fewer than MAX_IN_FLIGHT fires are in flight; False after
     `max_wait` seconds, or once SWEEP_MAX_WAIT has passed since the sweep's
     first fire, or since `sweep_started` before it has one (always one
     check). False without waiting, too, once the fires in flight cannot free
     a slot before this wait's last poll (judged again at every poll).
-    `fetch(since)` returns the fire runs."""
+    `fetch(since)` returns the fire runs; `fetch_pushes(since)`, when given,
+    the results pushes that free eval fires early (`slot_holders`)."""
     waited = 0
     budget = None
     while True:
@@ -4972,7 +5028,8 @@ def wait_slot(fetch, max_wait: int, clock=lambda: datetime.now(timezone.utc),
                 anchor = first_fire(runs, sweep_started) or sweep_started
                 left = SWEEP_MAX_WAIT - (now - anchor).total_seconds()
                 budget = max(0, min(max_wait, int(left)))
-        frees = sorted(slot_holders(runs, now))
+        pushes = fetch_pushes(now - IMPROVE_FLIGHT) if fetch_pushes is not None else None
+        frees = sorted(slot_holders(runs, now, pushes))
         if len(frees) < MAX_IN_FLIGHT:
             return True
         polls_left = (budget - waited) // POLL_SECONDS
@@ -5183,8 +5240,12 @@ def main(argv: list | None = None) -> int:
                 started = outcomes_mod.parse_time(args.sweep_started)
                 if started is None:
                     raise PlanError("--sweep-started is not a time")
+            stamp = lambda moment: ">=" + moment.strftime("%Y-%m-%dT%H:%M:%SZ")  # noqa: E731
             ok = wait_slot(lambda since: outcomes_mod.fetch_fire_runs(SELF_REPO, token, since),
-                           args.max_wait, sweep_started=started)
+                           args.max_wait, sweep_started=started,
+                           fetch_pushes=lambda since: fetch_runs(
+                               RESULTS_PUSHED_WORKFLOW, token,
+                               {"event": "push", "created": stamp(since)}))
             # A full cap is a hold, not a failure: the leg skips its fire and
             # the next re-plan picks the cell up again.
             if not ok:
