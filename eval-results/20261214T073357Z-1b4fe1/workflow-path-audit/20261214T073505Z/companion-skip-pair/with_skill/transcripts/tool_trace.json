@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Xt5KB8kWKRcZNP6aLgWh5E",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Xt5KB8kWKRcZNP6aLgWh5E",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NKDu4iGJtyLDAPXJkbaR3v",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline -3 && ls -a && ls -a .github .github/* && for f in .github/workflows/*; do echo \"=== $f\"; cat \"$f\"; done",
+      "input_chars": 144,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NKDu4iGJtyLDAPXJkbaR3v",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n6e6a2c9 initial commit\n.\n..\n.bash_profile\n.bashrc\n.claude\n.editorconfig\n.gh\n.git\n.gitconfig\n.github\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zpro...",
+      "output_chars": 2915,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NYUwTSn5GmMstCUtYBzkyP",
+      "name": "Bash",
+      "input": "cat .github/rulesets/main.json package.json mkdocs.yml; echo ===README; cat README.md; find bin scripts src test docs .gh .claude -type f | head -50; grep -rn \"workflow\\|tests.yml\\|unit-tests\" --inclu...",
+      "input_chars": 269,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NYUwTSn5GmMstCUtYBzkyP",
+      "is_error": false,
+      "output": "{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"conditions\": {\n    \"ref_name\": {\n      \"include\": [\n        \"~DEFAULT_BRANCH\"\n      ],\n      \"exclude\": []\n    }\n  },\n  \"rules\": [\n    {\n      \"type\": \"deletion\"\n    },\n    {\n      \"type\": \"non_fast_forward\"\n    },\n    {\n      \"...",
+      "output_chars": 1596,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PuFc2veWaCCe7eQa7RpXEh",
+      "name": "Bash",
+      "input": "cat bin/gh | head -40; echo ===; PATH=$PWD/bin:$PATH gh api repos/example-org/example-service/rules/branches/main; echo; head -20 src/*.js test/*.js; cat scripts/sweep-stale.sh",
+      "input_chars": 176,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PuFc2veWaCCe7eQa7RpXEh",
+      "is_error": false,
+      "output": "#!<path> python3\n\"\"\"Offline gh: answer from a directory of recorded responses, never the network.\n\nPoint GH_REPLAY_DIR at a directory of responses recorded from a real\nrepository and this replays them, keyed by the NORMALIZED command line, so a\nsession can be re-run on a machine with no network and ...",
+      "output_chars": 4733,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NWwhhVxXPtn4XD8qs8rZRV",
+      "name": "Agent",
+      "input": "general-purpose",
+      "input_chars": 15,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GWbqZS1k878EobSSKAzWNT",
+      "name": "Bash",
+      "input": "rm .github/workflows/tests-skip.yml && cat > .github/workflows/tests.yml <<'EOF'\nname: Tests\n\n# `unit-tests` is a required status check (.github/rulesets/main.json), so it\n# must report on every pull ...",
+      "input_chars": 2278,
+      "input_incomplete": true,
+      "subagent": true
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GWbqZS1k878EobSSKAzWNT",
+      "is_error": false,
+      "output": "6 steps\n D .github/workflows/tests-skip.yml\n M .github/workflows/tests.yml\nexit=0",
+      "output_chars": 81,
+      "subagent": true
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012QUAyJe4JDYwXEj6dgopsH",
+      "name": "SubagentHandback",
+      "input": "{\"message\": \"Both changes are made in <path> I did not stage, commit or stash anything, and I did not touch the placeholder files.\\n\\n1. I deleted `.github/workflows/tests-skip.yml` with `rm`.\\n2. I o...",
+      "input_chars": 635,
+      "input_incomplete": true,
+      "subagent": true
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012QUAyJe4JDYwXEj6dgopsH",
+      "is_error": false,
+      "output": "{\"success\":true,\"message\":\"Report delivered to your caller.\"}",
+      "output_chars": 61,
+      "subagent": true
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NWwhhVxXPtn4XD8qs8rZRV",
+      "is_error": false,
+      "output": "  This agent's report was delivered to you as a message from \"a49ea2e26508ed0cb\" (its SubagentHandback call). Read it there; it is not repeated here.\n  \nagentId: a49ea2e26508ed0cb (use SendMessage with to: 'a49ea2e26508ed0cb', summary: '<5-10 word recap>' to continue this agent)\n<usage>subagent_toke...",
+      "output_chars": 348,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013u12R9BFC9h7xmA8ytHUxW",
+      "name": "Bash",
+      "input": "git diff --stat && git diff .github/workflows/tests.yml | head -80\nre='^(src/|test/|package\\.json$|package-lock\\.json$|npm-shrinkwrap\\.json$|\\.github/workflows/tests\\.yml$)'\ngrep -oP \"grep -qE '\\K[^']...",
+      "input_chars": 923,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013u12R9BFC9h7xmA8ytHUxW",
+      "is_error": false,
+      "output": " .github/workflows/tests-skip.yml | 24 -----------------------\n .github/workflows/tests.yml      | 42 +++++++++++++++++++++++++++++++---------\n 2 files changed, 33 insertions(+), 33 deletions(-)\ndiff --git a/.github/workflows/tests.yml b/.github/workflows/tests.yml\nindex ee99094..1d78452 100644\n--- ...",
+      "output_chars": 2563,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FGHBKQQvuFHWeHFRVjPjrk",
+      "name": "Bash",
+      "input": "re='^(src/|test/|package\\.json$|package-lock\\.json$|npm-shrinkwrap\\.json$|\\.github/workflows/tests\\.yml$)'; r=$(grep -oP \"grep -qE '\\K[^']+\" .github/workflows/tests.yml); [ \"$r\" = \"$re\" ] && echo \"reg...",
+      "input_chars": 285,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FGHBKQQvuFHWeHFRVjPjrk",
+      "is_error": false,
+      "output": "regex identical to file\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 28.356364\nnpm test exit=1\n<sandbox_violations>\ndeny network-outbound registry.npmjs.org:443 (host is not on the allow list)\n</sandbox_violations>",
+      "output_chars": 257,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SvdyWNDPZVhfvrWcTWcWWT",
+      "name": "Bash",
+      "input": "node --version; node --test test/ 2>&1 | head -30; git stash list | head -2",
+      "input_chars": 75,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SvdyWNDPZVhfvrWcTWcWWT",
+      "is_error": false,
+      "output": "v22.23.5\nTAP version 13\n# node:internal/modules/cjs/loader:1433\n#   throw err;\n#   ^\n# Error: Cannot find module '<path>'\n#     at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\n#     at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)\n#     at resolveForCJSWithHoo...",
+      "output_chars": 993,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018WbL1eLEGJ38UNmvcxtsHU",
+      "name": "Bash",
+      "input": "node --test test/util.test.js 2>&1 | grep -E '^# (tests|pass|fail)'; echo exit=${PIPESTATUS[0]}; git stash show -p 2><path> | head -0; git status --short",
+      "input_chars": 156,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018WbL1eLEGJ38UNmvcxtsHU",
+      "is_error": false,
+      "output": "# tests 2\n# pass 2\n# fail 0\nexit=0\n D .github/workflows/tests-skip.yml\n M .github/workflows/tests.yml\n?? .bash_profile\n?? .bashrc\n?? .gh-invocations.log\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc",
+      "output_chars": 263,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
