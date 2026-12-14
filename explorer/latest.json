@@ -15,7 +15,7 @@
   "unlisted_resets": 0
  },
  "activity": {
-  "fetched_at": "2026-12-14T00:27:50Z",
+  "fetched_at": "2026-12-14T00:34:16Z",
   "issues": [
    {
     "created_at": "2026-12-13T13:48:22Z",
@@ -624,6 +624,18 @@
   ],
   "runs": [
    {
+    "conclusion": null,
+    "created_at": "2026-12-14T00:00:11Z",
+    "event": "workflow_run",
+    "repo": "Adam-S-Daniel/skills-evals",
+    "run_id": 49182110645,
+    "state": "in_progress",
+    "title": "Weekly routine evals",
+    "updated_at": "2026-12-14T00:34:51Z",
+    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/49182110645",
+    "workflow": "Weekly routine evals"
+   },
+   {
     "conclusion": "success",
     "created_at": "2026-12-14T00:26:06Z",
     "event": "workflow_run",
@@ -994,18 +1006,6 @@
     "updated_at": "2026-12-14T00:16:24Z",
     "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/49183833643",
     "workflow": "Fire eval routine"
-   },
-   {
-    "conclusion": null,
-    "created_at": "2026-12-14T00:00:11Z",
-    "event": "workflow_run",
-    "repo": "Adam-S-Daniel/skills-evals",
-    "run_id": 49182110645,
-    "state": "queued",
-    "title": "Weekly routine evals",
-    "updated_at": "2026-12-14T00:15:30Z",
-    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/49182110645",
-    "workflow": "Weekly routine evals"
    },
    {
     "conclusion": "cancelled",
@@ -4488,7 +4488,7 @@
     "workflow": "Scheduled-run health audit"
    }
   ],
-  "since": "2026-11-30T00:27:50Z"
+  "since": "2026-11-30T00:34:16Z"
  },
  "agent_made": {
   "items": [
@@ -8723,7 +8723,7 @@
     "fired_at": "2026-11-07T09:27:58Z",
     "fixture": "workflow-path-audit/companion-skip-pair",
     "model": "claude-sonnet-5-5",
-    "paired_at": "2026-12-13T22:39:22Z",
+    "paired_at": "2026-12-14T00:23:23Z",
     "report_url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261107T092758Z-21b876/workflow-path-audit/20261107T092907Z/report.md",
     "run_id": "20261107T092758Z-21b876",
     "skill": "workflow-path-audit",
@@ -9102,6 +9102,17 @@
   ],
   "latest": [
    {
+    "checks": 8,
+    "fired_at": "2026-12-14T00:23:23Z",
+    "fixture": "workflow-path-audit/companion-skip-pair",
+    "model": "claude-sonnet-5-5",
+    "run_id": "20261214T002323Z-28364d",
+    "with_share": 1.0,
+    "with_skill": 8,
+    "without_share": 0.625,
+    "without_skill": 5
+   },
+   {
     "checks": 6,
     "fired_at": "2026-12-14T00:19:36Z",
     "fixture": "skills-doctor/personal-copy-outranks-repo",
@@ -9155,17 +9166,6 @@
     "with_skill": 12,
     "without_share": 0.8333333333333334,
     "without_skill": 10
-   },
-   {
-    "checks": 8,
-    "fired_at": "2026-12-13T22:39:22Z",
-    "fixture": "workflow-path-audit/companion-skip-pair",
-    "model": "claude-sonnet-5-5",
-    "run_id": "20261213T223922Z-4da451",
-    "with_share": 1.0,
-    "with_skill": 8,
-    "without_share": 0.625,
-    "without_skill": 5
    },
    {
     "checks": 10,
@@ -12046,6 +12046,28 @@
    "tied": 54
   },
   "runs": [
+   {
+    "account_week_after": 53.0,
+    "checks": 8,
+    "cli": "2.1.346",
+    "cost_usd": 0.36485539999999994,
+    "fired_at": "2026-12-14T00:23:23Z",
+    "fixture": "workflow-path-audit/companion-skip-pair",
+    "gain": 3,
+    "judge": "not run",
+    "meter_points": 0.0,
+    "model": "claude-sonnet-5-5",
+    "report_url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261214T002323Z-28364d/workflow-path-audit/20261214T002434Z/report.md",
+    "run_id": "20261214T002323Z-28364d",
+    "skill": "workflow-path-audit",
+    "trials": 1,
+    "with_judge": null,
+    "with_share": 1.0,
+    "with_skill": 8,
+    "without_judge": null,
+    "without_share": 0.625,
+    "without_skill": 5
+   },
    {
     "account_week_after": 53.0,
     "checks": 6,
@@ -74177,24 +74199,24 @@
   ],
   "summary": [
    {
-    "helped": 789,
+    "helped": 790,
     "hurt": 173,
-    "lift": 0.11443353565949733,
+    "lift": 0.11460045844254683,
     "model": "All",
-    "runs": 1560,
+    "runs": 1561,
     "tied": 598,
-    "with_avg": 0.86466380841381,
-    "without_avg": 0.7502302727543126
+    "with_avg": 0.8647505068068825,
+    "without_avg": 0.7501500483643356
    },
    {
-    "helped": 500,
+    "helped": 501,
     "hurt": 122,
-    "lift": 0.11775417713230135,
+    "lift": 0.11801090949045263,
     "model": "claude-sonnet-5-5",
-    "runs": 1001,
+    "runs": 1002,
     "tied": 379,
-    "with_avg": 0.8579216838957104,
-    "without_avg": 0.740167506763409
+    "with_avg": 0.8580634786223613,
+    "without_avg": 0.7400525691319086
    },
    {
     "helped": 282,
@@ -75169,7 +75191,7 @@
     "without_pass_rate": 0.9227272727272727
    }
   ],
-  "generated_at": "2026-12-14T00:26:35Z",
+  "generated_at": "2026-12-14T00:33:12Z",
   "requests": [
    {
     "claimed": true,
@@ -76232,7 +76254,7 @@
    "requests_open": 1
   }
  },
- "generated_at": "2026-12-14T00:25:15Z",
+ "generated_at": "2026-12-14T00:31:43Z",
  "guidance": {
   "removed": [
    {
@@ -131962,7 +131984,7 @@
    "private": 8
   }
  },
- "newest_run": "2026-12-14T00:20:55Z",
+ "newest_run": "2026-12-14T00:24:34Z",
  "policy": {
   "benefit_confidence": 0.8,
   "max_runs_per_cell": 20,
@@ -173421,11 +173443,11 @@
       "votes": true
      },
      {
-      "gain": 18.8,
-      "high": 47.9,
-      "low": -39.6,
+      "gain": 21.4,
+      "high": 46.5,
+      "low": -32.2,
       "model": "claude-sonnet-5-5",
-      "pairs": 6,
+      "pairs": 7,
       "status": "open",
       "task": "companion-skip-pair",
       "votes": true
@@ -173491,7 +173513,7 @@
      "to": "2026-12-14"
     }
    },
-   "current_text_runs": 46,
+   "current_text_runs": 47,
    "decisions": [
     {
      "class": "insufficient",
@@ -173611,7 +173633,7 @@
      "from": "2026-12-13",
      "model": "claude-sonnet-5-5",
      "pair": null,
-     "to": "2026-12-13"
+     "to": "2026-12-14"
     },
     {
      "class": "insufficient",
@@ -175057,9 +175079,52 @@
      "model": "claude-sonnet-5-5",
      "reason": null,
      "runs": 20
+    },
+    {
+     "class": "building",
+     "context": "1abe2ea8f9d7:a5688e35cb6a",
+     "cost_unknown": 0,
+     "cost_usd": 0.163441,
+     "date": "2026-12-14",
+     "fixture_digest": "3cd8dd32516d",
+     "model": "claude-sonnet-5-5",
+     "reason": null,
+     "runs": 1
+    },
+    {
+     "class": "building",
+     "context": "b8e8a4900342:a5688e35cb6a",
+     "cost_unknown": 0,
+     "cost_usd": 0.20141439999999997,
+     "date": "2026-12-14",
+     "fixture_digest": "3cd8dd32516d",
+     "model": "claude-sonnet-5-5",
+     "reason": null,
+     "runs": 1
     }
    ],
    "runs": [
+    {
+     "at": "2026-12-14T00:24:34Z",
+     "cli_version": "2.1.346",
+     "fixture": "companion-skip-pair",
+     "model": "claude-sonnet-5-5",
+     "report_url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261214T002323Z-28364d/workflow-path-audit/20261214T002434Z/report.md",
+     "with": {
+      "checks_passed": 8,
+      "checks_total": 8,
+      "cost_usd": 0.20141439999999997,
+      "judge_mean": null,
+      "trials": 1
+     },
+     "without": {
+      "checks_passed": 5,
+      "checks_total": 8,
+      "cost_usd": 0.163441,
+      "judge_mean": null,
+      "trials": 1
+     }
+    },
     {
      "at": "2026-12-13T23:31:08Z",
      "cli_version": "2.1.346",
@@ -181319,12 +181384,12 @@
  "source": {
   "repository": "Adam-S-Daniel/skills-evals",
   "repository_commit": "fa252fcba3a9bc846788dca6275f0fbf6d2baff0",
-  "results_commit": "bd21b40b0aaa75df0941922a691b66f4eaa99801"
+  "results_commit": "9f426fa850d6b2c4323905ea14a0345639d9943d"
  },
  "spend": {
   "generated_at": "2026-12-13T12:36:08Z",
   "rates": {
-   "eval_usd_per_point": 17.485818408331568,
+   "eval_usd_per_point": 17.485740378095656,
    "scheduled_task_usd_per_point": 12.349999999999998,
    "thread_usd_per_point": 19.28897983239991
   },
@@ -181332,26 +181397,26 @@
   "scheduled_model": "each scheduled task's recorded runs a week times its median run cost, repeated for every week from the first recorded run; the current week for its elapsed part",
   "total": {
    "api_usd": 220.08513450499998,
-   "cost_per_verdict": 203.20381853346296,
-   "run_points": 119.88327733208712,
-   "run_usd": 2036.453916880001,
+   "cost_per_verdict": 203.22814222679628,
+   "run_points": 119.90455493827164,
+   "run_usd": 2036.8187722800012,
    "scheduled_points": 64.09054466533952,
    "scheduled_since": "2026-10-26",
    "scheduled_usd": 791.5182266169431,
    "since": "2026-10-19",
    "thread_spend_usd": 7560.488279285,
-   "usd": 3048.0572780019443,
+   "usd": 3048.4221334019444,
    "verdicts": 15,
    "verdicts_including_removed": 18
   },
   "weeks": [
    {
     "api_usd": 0,
-    "eval_runs": 400,
+    "eval_runs": 401,
     "plan": null,
     "plan_meter_points": 10.0,
-    "run_points": 14.837115778412047,
-    "run_usd": 284.65613056000007,
+    "run_points": 14.858393384596573,
+    "run_usd": 285.0209859600001,
     "scheduled_points": 8.953275461290941,
     "scheduled_usd": 110.5729519469431,
     "table": "2026-11-20",
