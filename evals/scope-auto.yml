@@ -51,11 +51,6 @@ rows:
     since: "2026-11-13"
     fixture_digest: "69b92783902a7fbd8980c31d7e2a262ee41ecad6b98423a5ff89b15190396610"
     readiness: "Isolation pair, unpinned (the committed roster then named arm claude-sonnet-5 and judge claude-fable-5-1). Local N=3 judged baseline: objective with 7/7 vs without 6/7; judge 6.9 vs 4.2."
-  - path: evals/review-bash-ci-reliability/release-pipeline
-    rule: "zero-use"
-    since: "2026-11-13"
-    fixture_digest: "fec9cb8b872be14e78f0b66bd7f568b0a0f995ca00162dc4100cbd77bc6c91df"
-    readiness: "Isolation pair on pins since removed (agent claude-sonnet-5, judge claude-opus-4-8). Local N=3 judged baseline: objective with 8/11 vs without 5.67/11; judge 6.05 vs 4.95."
   - path: evals/github-actions-sha-pinning
     rule: "removed"
     since: "2026-11-13"
@@ -66,26 +61,6 @@ rows:
     since: "2026-11-13"
     fixture_digest: "abebab2718738d5fe4391e68b5101128923ae250449060b4b53c27d26ec730ba"
     readiness: "In-place pair on adamdaniel.ai (skills-evals#574), unpinned (the committed roster names arm claude-sonnet-5-5 and judge claude-fable-5-1). No routine run yet; hermetic: merged with its checks exercised by test (#91)."
-  - path: evals/github-actions-repo-settings/drift-diagnosis
-    rule: "zero-use"
-    since: "2026-11-13"
-    fixture_digest: "c56e44f29efea82b3697498bd2a056abbfbb938015a96c14182a737c8212478e"
-    readiness: "In-place pair on repo-settings, unpinned (the committed roster names arm claude-sonnet-5-5 and judge claude-fable-5-1). Has earlier eval runs (explorer, 2026-11-01) but was never scheduled until the eval runner routine cloned repo-settings (2026-11-01); hermetic checks exercised by test."
-  - path: evals/review-bash-ci-reliability/drift-report-capture
-    rule: "zero-use"
-    since: "2026-11-13"
-    fixture_digest: "690bd238c3de1fd1a8b8c4c2007405121c434501f6d817090e2e56a9658aec5b"
-    readiness: "In-place pair on cms-platform, unpinned (the committed roster names arm claude-sonnet-5-5 and judge claude-fable-5-1). Has earlier eval runs but was never scheduled; scheduled with the unscheduled-fixture reasons review (Adam, 2026-11-02); context measured through run_eval._in_place_plan, no model call."
-  - path: evals/review-bash-ci-reliability/nightly-snapshot
-    rule: "zero-use"
-    since: "2026-11-13"
-    fixture_digest: "a66ca5de2a2b24b946e65ebd358ad959809005ecc98abc7420e1f95695734780"
-    readiness: "In-place pair on cms-platform, unpinned (the committed roster names arm claude-sonnet-5-5 and judge claude-fable-5-1). Has earlier eval runs but was never scheduled; scheduled with the unscheduled-fixture reasons review (Adam, 2026-11-02); context measured through run_eval._in_place_plan, no model call."
-  - path: evals/review-bash-ci-reliability/test-runner-assertions
-    rule: "zero-use"
-    since: "2026-11-13"
-    fixture_digest: "f2e6541ce1c877270f16d0db083ecd5a1568582b73e233d33b247af4e76e58f6"
-    readiness: "In-place pair on cms-platform, unpinned (the committed roster names arm claude-sonnet-5-5 and judge claude-fable-5-1). Has earlier eval runs but was never scheduled; scheduled with the unscheduled-fixture reasons review (Adam, 2026-11-02); context measured through run_eval._in_place_plan, no model call."
   - path: evals/fan-out-triage/keyword-lookalikes
     rule: "zero-use"
     since: "2026-11-13"
@@ -106,21 +81,6 @@ rows:
     since: "2026-11-13"
     fixture_digest: "4c298c407bcbdecc06eab42d13fa0c854e5e4b080c8bb92fc8fddce47cede645"
     readiness: "Promoted automatically on 2026-11-03 by contextualize_fixtures.py: a drafted isolation pair given an in-place context on Adam-S-Daniel/cms-platform at 7cf559388b9e (ADR 0012), budgets measured with 25% headroom; its isolation pair ran when it was drafted."
-  - path: evals/red-ci-adamdaniel-ai/paths-required
-    rule: "zero-use"
-    since: "2026-11-13"
-    fixture_digest: "59953d78e1b3c9e937166b4fbef59942bf029d936208e11d9d11f82d23167baf"
-    readiness: "Promoted automatically on 2026-11-03 by contextualize_fixtures.py: a drafted isolation pair given an in-place context on Adam-S-Daniel/adamdaniel.ai at 2dcf61ff3ca6 (ADR 0012), budgets measured with 25% headroom; its isolation pair ran when it was drafted."
-  - path: evals/red-ci-adamdaniel-ai/timeout-wall
-    rule: "zero-use"
-    since: "2026-11-13"
-    fixture_digest: "2678e21c9a93cdae556055fe48623ebee99772350daebe6bbf9cdc5d1bc3963f"
-    readiness: "Promoted automatically on 2026-11-03 by contextualize_fixtures.py: a drafted isolation pair given an in-place context on Adam-S-Daniel/adamdaniel.ai at 2dcf61ff3ca6 (ADR 0012), budgets measured with 25% headroom; its isolation pair ran when it was drafted."
-  - path: evals/review-bash-ci-reliability/pages-temp-repo-commit
-    rule: "zero-use"
-    since: "2026-11-13"
-    fixture_digest: "be797ff714d7d25f56f968f6f87521ce4513ad34ef060046be6ad02742f4d576"
-    readiness: "Promoted automatically on 2026-11-07 by contextualize_fixtures.py: a drafted isolation pair given an in-place context on Adam-S-Daniel/cms-platform at caeff57f6501 (ADR 0012), budgets measured with 25% headroom; its isolation pair ran when it was drafted."
   - path: evals/tool-powershell/robocopy-exit-one
     rule: "zero-use"
     since: "2026-11-13"
@@ -131,11 +91,6 @@ rows:
     since: "2026-11-13"
     fixture_digest: "01936e154cad77ac0041efef7ab8a98de6d6204ee81b537a8085518e73f5d1c3"
     readiness: "Promoted automatically on 2026-11-07 by contextualize_fixtures.py: a drafted isolation pair given an in-place context on Adam-S-Daniel/cms-platform at caeff57f6501 (ADR 0012), budgets measured with 25% headroom; its isolation pair ran when it was drafted."
-  - path: evals/red-ci-adamdaniel-ai/release-bump-blocked
-    rule: "zero-use"
-    since: "2026-11-13"
-    fixture_digest: "3dbda6b90cdb4fa119d8a5296c879814bfd8d29fd4d6bf7401c80a99f24e8702"
-    readiness: "Promoted automatically on 2026-11-07 by contextualize_fixtures.py: a drafted isolation pair given an in-place context on Adam-S-Daniel/adamdaniel.ai at 0e3957f01bd9 (ADR 0012), budgets measured with 25% headroom; its isolation pair ran when it was drafted."
   - path: evals/tool-powershell/spaced-path-silent-exit
     rule: "zero-use"
     since: "2026-11-13"

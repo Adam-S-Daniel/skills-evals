@@ -208,3 +208,21 @@ fixtures:
     readiness: "Isolation pair of four guidance arms, unpinned (the committed roster names arms claude-sonnet-5-5 and claude-opus-5-5). Harder fixture (set B, 2026-11-07), never on this schedule until skills-evals#1318 (2026-12-09). No paid run yet; hermetic: the seed's trap fails its checks and the fix passes them (test_issue_124_guidance_gates.py)."
   - path: evals/guidance/test-that-can-signal-kills-every-session/shell-kill-registry
     readiness: "Added by a fixture pull request for skills-evals#851: Jobs.stop(name) sends TERM by running the kill command on a pid from a registry that may hold 0 or -1; the section says refuse any pid but an int greater than 1 before the call and patch every signal call in tests, whether it is os.kill or a shell kill. Isolation pair of four guidance arms, unpinned. No paid run yet; the checks' patterns were tried by hand on sample lines only."
+  - path: evals/review-bash-ci-reliability/release-pipeline
+    readiness: "Isolation pair on pins since removed (agent claude-sonnet-5, judge claude-opus-4-8). Local N=3 judged baseline: objective with 8/11 vs without 5.67/11; judge 6.05 vs 4.95."
+  - path: evals/github-actions-repo-settings/drift-diagnosis
+    readiness: "In-place pair on repo-settings, unpinned (the committed roster names arm claude-sonnet-5-5 and judge claude-fable-5-1). Has earlier eval runs (explorer, 2026-11-01) but was never scheduled until the eval runner routine cloned repo-settings (2026-11-01); hermetic checks exercised by test."
+  - path: evals/review-bash-ci-reliability/drift-report-capture
+    readiness: "In-place pair on cms-platform, unpinned (the committed roster names arm claude-sonnet-5-5 and judge claude-fable-5-1). Has earlier eval runs but was never scheduled; scheduled with the unscheduled-fixture reasons review (Adam, 2026-11-02); context measured through run_eval._in_place_plan, no model call."
+  - path: evals/review-bash-ci-reliability/nightly-snapshot
+    readiness: "In-place pair on cms-platform, unpinned (the committed roster names arm claude-sonnet-5-5 and judge claude-fable-5-1). Has earlier eval runs but was never scheduled; scheduled with the unscheduled-fixture reasons review (Adam, 2026-11-02); context measured through run_eval._in_place_plan, no model call."
+  - path: evals/review-bash-ci-reliability/test-runner-assertions
+    readiness: "In-place pair on cms-platform, unpinned (the committed roster names arm claude-sonnet-5-5 and judge claude-fable-5-1). Has earlier eval runs but was never scheduled; scheduled with the unscheduled-fixture reasons review (Adam, 2026-11-02); context measured through run_eval._in_place_plan, no model call."
+  - path: evals/red-ci-adamdaniel-ai/paths-required
+    readiness: "Promoted automatically on 2026-11-03 by contextualize_fixtures.py: a drafted isolation pair given an in-place context on Adam-S-Daniel/adamdaniel.ai at 2dcf61ff3ca6 (ADR 0012), budgets measured with 25% headroom; its isolation pair ran when it was drafted."
+  - path: evals/red-ci-adamdaniel-ai/timeout-wall
+    readiness: "Promoted automatically on 2026-11-03 by contextualize_fixtures.py: a drafted isolation pair given an in-place context on Adam-S-Daniel/adamdaniel.ai at 2dcf61ff3ca6 (ADR 0012), budgets measured with 25% headroom; its isolation pair ran when it was drafted."
+  - path: evals/review-bash-ci-reliability/pages-temp-repo-commit
+    readiness: "Promoted automatically on 2026-11-07 by contextualize_fixtures.py: a drafted isolation pair given an in-place context on Adam-S-Daniel/cms-platform at caeff57f6501 (ADR 0012), budgets measured with 25% headroom; its isolation pair ran when it was drafted."
+  - path: evals/red-ci-adamdaniel-ai/release-bump-blocked
+    readiness: "Promoted automatically on 2026-11-07 by contextualize_fixtures.py: a drafted isolation pair given an in-place context on Adam-S-Daniel/adamdaniel.ai at 0e3957f01bd9 (ADR 0012), budgets measured with 25% headroom; its isolation pair ran when it was drafted."
