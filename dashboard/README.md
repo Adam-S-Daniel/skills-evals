@@ -128,7 +128,10 @@ Steps 0, 4 and 6 to 12 run after them in one Sonnet subagent, which reads those 
 5. **Scheduled tasks.** `list_triggers` (every page; it pages early by size) plus `get_trigger`
    for every on-demand task in `config/routines.json` (empty `source.cron`). Build arg 1:
    `{id: {enabled, cron_expression, next_run_at, last_run, created_at}}` for every non-retired
-   trigger row. `refresh.sh` fills a row's missing `added` date from `created_at`. Also refresh
+   trigger row. For each trigger row whose config has `repos`, read the task's last run with
+   `get_session` and add `attached_repos` (the `owner/name` of each `session_context.sources`
+   repository, names only) to that trigger's entry in arg 1; leave the key out when there is no last
+   run. `build.py` then flags a row whose attached list differs from `repos`. `refresh.sh` fills a row's missing `added` date from `created_at`. Also refresh
    `inputs/trigger_list.json` (one-shot tasks; drop ones that have run).
    - **Fire cost ledger.** The ledger is `spend/routine-fires.jsonl` on the private
      `persistent/usage-events` branch of `Adam-S-Daniel/adam-agentskills-private` (attach it
@@ -416,7 +419,7 @@ source holds them:
 |---|---|
 | `snapshots.json` `cleanup` | A fixed list agreed once. Only items marked `waiting_on_you` are read, into the waiting list; the page has no cleanup table |
 | `snapshots.json` `waiting_manual` | Asks that exist only in a conversation. Each drops automatically once its link reads closed or merged in `link_states.json` |
-| `routines.json` | Each routine's plain-English `what`, `schedule` and `note`, and its `added` date (`YYYY-MM-DD`): a routine with `expect_every_hours` that has never run reads Late once twice that interval has passed since it. Last run, next run, result and health are read |
+| `routines.json` | Each routine's plain-English `what`, `schedule` and `note`, and its `added` date (`YYYY-MM-DD`): a routine with `expect_every_hours` that has never run reads Late once twice that interval has passed since it. An optional `repos` list (`owner/name`) is the attached repositories the task's spec expects; the Routines table shows counts of missing and extra ones (health reads Check when they differ) and changes no task. Last run, next run, result and health are read |
 | `roster.json` | Plain-English `why` per model and the models just dropped. The list itself is read from `evals/roster.yml` |
 | `site.json` | Owner names, the project's thread link prefix, its channel id, title overrides, and the repos the refresh reads: `run_console_repos`, `loop_pr_repos`, `environment_review_repos`, `extra_workflows`, and `standing_yes_log` (the path of the standing-yes log, read by `refresh/copy_standing_yes.py`) |
 
