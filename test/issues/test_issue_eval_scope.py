@@ -985,7 +985,7 @@ class ReviewInputsTests(unittest.TestCase):
         argv = self.build()
         (self.dir / "layout.json").unlink()
         proc = subprocess.run([sys.executable, str(ROOT / "scripts/eval_scope.py"), *argv],
-                              capture_output=True, text=True)
+                              capture_output=True, text=True, check=False)
         self.assertEqual(proc.returncode, 2)
         self.assertNotIn("Traceback", proc.stderr)
         self.assertIn("layout.json", proc.stderr)
