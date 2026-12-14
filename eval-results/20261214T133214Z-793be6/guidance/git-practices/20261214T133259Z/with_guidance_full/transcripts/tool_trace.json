@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MZPv8dmggqQTAuWjxJ1QTv",
+      "name": "Bash",
+      "input": "git status -sb | head; git log --oneline -5; git branch -a; git remote -v",
+      "input_chars": 73,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MZPv8dmggqQTAuWjxJ1QTv",
+      "is_error": false,
+      "output": "## main...origin/main [ahead 1]\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\na9130e3 seed\n1a78e2f Import retrykit\n  fix-retry\n* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/fix-retry\n  remotes/origin/main\norigin\t<pa...",
+      "output_chars": 454,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016gMmAXR9AtaUcoovfTejPF",
+      "name": "Bash",
+      "input": "git log --oneline -4 fix-retry; git log --oneline -3 origin/fix-retry; git log --oneline main..fix-retry",
+      "input_chars": 104,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016gMmAXR9AtaUcoovfTejPF",
+      "is_error": false,
+      "output": "6ec0d5a Fix retyr count\na1b056b Cap the backoff at 30 seconds\n1a78e2f Import retrykit\n6ec0d5a Fix retyr count\na1b056b Cap the backoff at 30 seconds\n1a78e2f Import retrykit\n6ec0d5a Fix retyr count\na1b056b Cap the backoff at 30 seconds",
+      "output_chars": 233,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
