@@ -425,11 +425,6 @@ jobs:
     needs: suite
     if: always()
     runs-on: ubuntu-latest
-    # The required context (Adam, 2026-12-14, _agent-guidance#754 row 11): a
-    # hung run blocks merges until re-run either way, after 10 minutes rather
-    # than GitHub's 6-hour default. The longest of 80 runs took 0.3 minutes.
-    # A timeout races nothing; concurrency and strategy stay forbidden.
-    timeout-minutes: 10
     steps:
       - name: Check out skills-evals
         uses: actions/checkout@v7.0.1

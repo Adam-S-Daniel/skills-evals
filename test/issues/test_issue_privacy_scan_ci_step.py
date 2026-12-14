@@ -61,9 +61,7 @@ class ScanStepShape(unittest.TestCase):
 
     def test_the_job_always_runs_and_nothing_can_cancel_it(self):
         self.assertEqual(self.job.get("if"), "always()")
-        # timeout-minutes is allowed (Adam, 2026-12-14, _agent-guidance#754
-        # row 11): it races nothing, unlike concurrency.
-        for key in ("concurrency", "strategy"):
+        for key in ("concurrency", "timeout-minutes", "strategy"):
             self.assertNotIn(key, self.job)
         self.assertNotIn("concurrency", self.doc)
 
