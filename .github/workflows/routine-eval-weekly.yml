@@ -266,6 +266,11 @@ jobs:
             --ranking-out "$RUNNER_TEMP/improve-ranking.json" \
             --batch-policy evals/batch-policy.yml \
             --batch-out "$RUNNER_TEMP/batch.json"
+          # The step's wall time beside its CPU time, so any run's log says
+          # whether a slow plan computed or waited. `times` prints user and
+          # system time for the shell, then for its children (the planner).
+          echo "plan wall: ${SECONDS}s; CPU, user and system, shell then children:"
+          times
       - name: Upload the improve ranking
         uses: actions/upload-artifact@v7.0.2
         with:

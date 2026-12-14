@@ -1385,6 +1385,24 @@ class DispatchLegTests(unittest.TestCase):
         # step never sets.
         self.assertEqual(steps["Space the next fire"]["if"], "steps.slot.outputs.open == 'true'")
 
+    def test_the_plan_step_logs_its_wall_and_cpu_time(self):
+        # The plan step printed nothing for its 240 to 407 seconds (seven
+        # sweeps, 2026-12-14), so no run said whether the planner computed
+        # or waited on the API. The step ends with both clocks, after the
+        # planner: under `set -e` a failed plan stops before them.
+        doc = yaml.safe_load(
+            (ROOT / ".github/workflows/routine-eval-weekly.yml").read_text())
+        steps = {s["name"]: s for s in doc["jobs"]["plan"]["steps"]}
+        run = steps["Plan the week's fires by band within the weekly allowance"]["run"]
+        lines = [line.strip() for line in run.splitlines()
+                 if line.strip() and not line.strip().startswith("#")]
+        self.assertEqual(lines[0], "set -euo pipefail")
+        self.assertTrue(lines[-2].startswith('echo "plan wall: ${SECONDS}s'), lines[-2])
+        self.assertEqual(lines[-1], "times")
+        planner = [i for i, line in enumerate(lines) if "scripts/plan_week.py plan " in line]
+        self.assertEqual(len(planner), 1)
+        self.assertLess(planner[0], len(lines) - 2)
+
 
 class PlanCommandTests(unittest.TestCase):
     """The step's own command on the real evals directory, an empty results
