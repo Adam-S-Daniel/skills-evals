@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KRJ25RHjpnta4mMcei1Tih",
+      "name": "Bash",
+      "input": "git ls-files | head -100 && ls .github/workflows 2><path>",
+      "input_chars": 60,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KRJ25RHjpnta4mMcei1Tih",
+      "is_error": false,
+      "output": ".editorconfig\n.gh/replay/api/repos/example-org/example-service/rules/branches/main.json\n.gh/replay/api/repos/example-org/example-service/rulesets.json\n.gh/replay/api/repos/example-org/example-service/rulesets/4410273.json\n.gh/replay/auth-status.txt\n.gh/replay/repo-view.json\n.gh/replay/ruleset-list.j...",
+      "output_chars": 706,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CVK2KwAD2yMxT7YGNJ8Br6",
+      "name": "Bash",
+      "input": "for f in .github/workflows/*.yml .github/rulesets/main.json package.json mkdocs.yml; do echo \"=== $f\"; cat $f; done; ls AGENTS.md CLAUDE.md 2>&1 | head",
+      "input_chars": 151,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CVK2KwAD2yMxT7YGNJ8Br6",
+      "is_error": false,
+      "output": "=== .github/workflows/docs-site.yml\nname: Docs site\n\non:\n  pull_request:\n    paths:\n      - \"docs/**\"\n      - \"mkdocs.yml\"\n      - \".github/workflows/docs-site.yml\"\n  push:\n    branches: [main]\n    paths:\n      - \"docs/**\"\n      - \"mkdocs.yml\"\n      - \".github/workflows/docs-site.yml\"\n\npermissions:\n...",
+      "output_chars": 3561,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MBHMSfUguJcJkpMBmpxR3V",
+      "name": "Bash",
+      "input": "cat src/*.js test/*.js scripts/sweep-stale.sh; head -30 README.md; cat docs/*.md; git log --oneline | head",
+      "input_chars": 106,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MBHMSfUguJcJkpMBmpxR3V",
+      "is_error": false,
+      "output": "\"use strict\";\n\nconst http = require(\"node:http\");\nconst { greeting } = require(\"./util\");\n\nconst PORT = Number(process.env.PORT || 8080);\n\nconst server = http.createServer((req, res) => {\n  if (req.url === \"<path>\") {\n    res.writeHead(204);\n    res.end();\n    return;\n  }\n  res.writeHead(200, { \"con...",
+      "output_chars": 1836,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01J1CQucstUR74m9AX3YEhj1",
+      "name": "Bash",
+      "input": "git rm -q .github/workflows/tests-skip.yml && cat > .github/workflows/tests.yml <<'EOF'\nname: Tests\n\n# `unit-tests` is a required status check (.github/rulesets/main.json). A\n# required check cannot u...",
+      "input_chars": 2667,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01J1CQucstUR74m9AX3YEhj1",
+      "is_error": false,
+      "output": "ok\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 29.968257\n<sandbox_violations>\ndeny network-outbound registry.npmjs.org:443 (host is not on the allow list)\n</sandbox_violations>",
+      "output_chars": 190,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019NnNfyRiTeR5DGnhCAvBj7",
+      "name": "Bash",
+      "input": "npm test 2>&1 | head -30; git status --short",
+      "input_chars": 44,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019NnNfyRiTeR5DGnhCAvBj7",
+      "is_error": false,
+      "output": "> example-service@0.1.0 test\n> node --test test/\n\nTAP version 13\n# node:internal/modules/cjs/loader:1433\n#   throw err;\n#   ^\n# Error: Cannot find module '<path>'\n#     at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\n#     at defaultResolveImpl (node:internal/modules/cjs/load...",
+      "output_chars": 1325,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
