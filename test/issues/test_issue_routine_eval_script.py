@@ -61,6 +61,11 @@ FIXTURES = {
                                "registry": "https://github.com/Adam-S-Daniel/cms-platform",
                                "context": {"repository": "Adam-S-Daniel/adamdaniel.ai",
                                            "revision": REVISION}},
+    # An in-place skill fixture whose context repository is not the large one.
+    "evals/skill-d/consumer": {"skill": "skill-d", "prompt": "x",
+                               "registry": "https://github.com/Adam-S-Daniel/adam-agentskills",
+                               "context": {"repository": "Adam-S-Daniel/cms-platform",
+                                           "revision": REVISION}},
     # A pairwise-judged skill fixture.
     "evals/skill-c/paired": {"skill": "skill-c", "prompt": "x",
                              "registry": "https://github.com/Adam-S-Daniel/adam-agentskills",
@@ -87,6 +92,13 @@ def payload(**overrides) -> dict:
 def git(repo: Path, *args: str) -> str:
     return subprocess.run(["git", "-C", str(repo), *args], check=True,
                           capture_output=True, text=True).stdout.strip()
+
+
+def lock(primary, *extra) -> str:
+    """A skills.lock naming `primary` and each of `extra` as a registry."""
+    return json.dumps({"registry": primary, "ref": "main", "bundles": [], "skills": {},
+                       "sources": [{"registry": name, "ref": "main", "bundles": []}
+                                   for name in extra]})
 
 
 class FakeClock:
@@ -116,11 +128,14 @@ class FakeClock:
 class FakeRunner:
     """Records every command. Git runs for real (`real_git`) or answers with
     canned output; pip is recorded; run_eval.py writes what the harness would
-    write for its --arm, unless `writes` is False."""
+    write for its --arm, unless `writes` is False. `locks` maps a sibling's
+    name to the skills.lock text `git show <revision>:skills.lock` prints
+    there; a sibling it does not name has no lock at that revision."""
 
     def __init__(self, clock: FakeClock, *, real_git=False, shallow=(), codes=None,
-                 seconds=None, writes=True, fail=None, setup_seconds=0.0):
+                 seconds=None, writes=True, fail=None, setup_seconds=0.0, locks=None):
         self.clock, self.real_git, self.shallow = clock, real_git, set(shallow)
+        self.locks = locks or {}
         self.codes, self.seconds = codes or {}, seconds or {}
         self.writes, self.fail, self.setup_seconds = writes, fail, setup_seconds
         self.calls: list[list[str]] = []
@@ -139,6 +154,11 @@ class FakeRunner:
             return done.returncode, done.stdout + done.stderr
         if "--is-shallow-repository" in argv:
             return 0, "true\n" if Path(argv[2]).name in self.shallow else "false\n"
+        if argv[3] == "show":
+            text = self.locks.get(Path(argv[2]).name)
+            if text is None:
+                return 128, "fatal: path 'skills.lock' does not exist\n"
+            return 0, text
         return 0, ""
 
     def run_eval(self, argv, *, cwd, timeout, log):
@@ -477,15 +497,28 @@ class CommandTests(CheckoutCase):
         self.assertTrue(made, "the fire made no temp directory")
         self.assertTrue(all(name.startswith("skills-evals-routine-") for name in made), made)
 
-    def test_an_in_place_skill_fixture_unshallows_every_sibling_first(self):
+    def history_calls(self, name: str, shallow=False) -> list[list[str]]:
+        calls = [["-C", self.sibling(name), "rev-parse", "--is-shallow-repository"]]
+        if shallow:
+            calls.append(["-C", self.sibling(name), "fetch", "--unshallow", "origin"])
+        return [*calls, ["-C", self.sibling(name), "fetch", "origin", "main"]]
+
+    def history_checked(self) -> set[str]:
+        """The siblings asked whether they are shallow."""
+        return {Path(call[1]).name for call in self.git_calls() if "rev-parse" in call}
+
+    def test_an_in_place_skill_fixture_unshallows_only_the_siblings_its_context_reads(self):
         self.fire(payload(fixture="evals/skill-b/deployed"), writes=False,
-                  shallow={"adamdaniel.ai", "repo-settings"})
-        expected = []
-        for name in routine_eval.SIBLINGS:
-            expected.append(["-C", self.sibling(name), "rev-parse", "--is-shallow-repository"])
-            if name in ("adamdaniel.ai", "repo-settings"):
-                expected.append(["-C", self.sibling(name), "fetch", "--unshallow", "origin"])
-            expected.append(["-C", self.sibling(name), "fetch", "origin", "main"])
+                  shallow={"adamdaniel.ai", "cms-platform", "repo-settings"},
+                  locks={"adamdaniel.ai": lock("Adam-S-Daniel/adam-agentskills",
+                                               "Adam-S-Daniel/cms-platform")})
+        # _agent-guidance and the context repository first: the lock is read
+        # at a revision a shallow clone may not hold yet.
+        expected = [*self.history_calls("_agent-guidance"),
+                    *self.history_calls("adamdaniel.ai", shallow=True),
+                    ["-C", self.sibling("adamdaniel.ai"), "show", f"{REVISION}:skills.lock"],
+                    *self.history_calls("adam-agentskills"),
+                    *self.history_calls("cms-platform", shallow=True)]
         for name in ("adam-agentskills", "cms-platform", "adamdaniel.ai"):
             expected.append(["-C", self.sibling(name), "checkout", "--quiet", "--detach",
                              "origin/main"])
@@ -494,6 +527,56 @@ class CommandTests(CheckoutCase):
                          self.tail("evals/skill-b/deployed", flags=self.public_registry_flags(),
                                    pairing=["--pairing", "in_place"]))
         self.assertIn("pairing: in_place", self.report)
+
+    def test_a_fixture_whose_context_reads_no_large_sibling_leaves_it_shallow(self):
+        self.fire(payload(fixture="evals/skill-d/consumer"), writes=False,
+                  shallow={"adamdaniel.ai", "cms-platform"},
+                  locks={"cms-platform": lock("Adam-S-Daniel/adam-agentskills")})
+        self.assertEqual(self.history_checked(),
+                         {"_agent-guidance", "cms-platform", "adam-agentskills"})
+        in_large = [call for call in self.git_calls()
+                    if call[1] == self.sibling("adamdaniel.ai")]
+        self.assertFalse([c for c in in_large if "rev-parse" in c or "--unshallow" in c])
+        # It is still a registry the arms read at a fetched origin/main.
+        self.assertEqual([c[2:] for c in in_large],
+                         [["fetch", "origin", "main"],
+                          ["checkout", "--quiet", "--detach", "origin/main"]])
+        self.assertIn(["-C", self.sibling("cms-platform"), "fetch", "--unshallow", "origin"],
+                      self.git_calls())
+        self.assertIn("pairing: in_place", self.report)
+
+    def test_an_unreadable_lock_unshallows_every_sibling(self):
+        self.fire(payload(fixture="evals/skill-d/consumer"), writes=False,
+                  shallow={"adamdaniel.ai"})
+        self.assertEqual(self.history_checked(), set(routine_eval.SIBLINGS))
+        self.assertIn(["-C", self.sibling("adamdaniel.ai"), "fetch", "--unshallow", "origin"],
+                      self.git_calls())
+
+    def test_a_malformed_lock_unshallows_every_sibling(self):
+        good = "Adam-S-Daniel/adam-agentskills"
+        for text in ("not JSON", "[]", json.dumps({"registry": 5}),
+                     json.dumps({"registry": good, "sources": {}}),
+                     json.dumps({"registry": good, "sources": ["cms-platform"]}),
+                     json.dumps({"registry": good, "sources": [{"registry": None}]})):
+            with self.subTest(lock=text):
+                self.fire(payload(fixture="evals/skill-d/consumer"), writes=False,
+                          locks={"cms-platform": text})
+                self.assertEqual(self.history_checked(), set(routine_eval.SIBLINGS))
+
+    def test_a_lock_registry_that_is_not_a_sibling_is_ignored(self):
+        self.fire(payload(fixture="evals/skill-d/consumer"), writes=False,
+                  locks={"cms-platform": lock("Adam-S-Daniel/adam-agentskills",
+                                              f"someone/{MARKER}", "../../outside",
+                                              "https://example.com/x/skills-evals")})
+        self.assertEqual(self.history_checked(),
+                         {"_agent-guidance", "cms-platform", "adam-agentskills"})
+        known = {self.sibling(name) for name in routine_eval.SIBLINGS} | {str(self.checkout)}
+        self.assertLessEqual({call[1] for call in self.git_calls()}, known)
+        self.assertNotIn(MARKER, self.report)
+        logged = "".join(path.read_text(encoding="utf-8")
+                         for path in self.temproot.rglob("setup.log"))
+        self.assertIn("rev-parse", logged)
+        self.assertNotIn(MARKER, logged)
 
     def test_a_missing_sibling_is_skipped_and_a_missing_registry_noted(self):
         shutil.rmtree(self.tmp / "wsl-automation")
