@@ -80,6 +80,9 @@ jobs:
   # reads the total from strategy.job-total, so nothing else changes.
   suite:
     runs-on: ubuntu-latest
+    # About 3 times the longest of 320 recent runs (16.7 minutes, 2026-12-14),
+    # so a hung step fails the job instead of holding a runner for 6 hours.
+    timeout-minutes: 50
     strategy:
       # Every shard reports, so one red run lists every failure.
       fail-fast: false
