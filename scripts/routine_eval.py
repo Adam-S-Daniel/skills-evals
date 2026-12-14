@@ -23,9 +23,10 @@ then does what the EVAL STEPS paragraph used to ask of the session:
 3. Reads the fixture's fixture.yaml with yaml.safe_load. A top-level
    `context` mapping means --pairing in_place, after the sibling checkouts
    the harness reads at a pinned revision are made full history with a
-   current origin/main: _agent-guidance, the context repository, and each
-   registry the context repository's skills.lock names at the pinned
-   revision (every sibling when that cannot be established);
+   current origin/main: _agent-guidance and each registry the context
+   repository's skills.lock names at the pinned revision, while the context
+   repository gets only its pinned commit (every sibling made full history
+   when any of that cannot be established);
    `judge.mode: pairwise`
    means --no-judge; a guidance fixture gets --guidance and a skill fixture
    one --registry per harness/registries.yml entry it may read (the three
@@ -556,9 +557,9 @@ class Steps:
     def unshallow_siblings(self, fixture: Fixture) -> None:
         """Full history, with a current origin/main, for the sibling
         checkouts the harness reads at a pinned revision (harness/context.py
-        `resolve_context`): _agent-guidance, the fixture's context
-        repository, and each registry that repository's skills.lock names at
-        the pinned revision. The rest stay as cloned: a `fetch --unshallow`
+        `resolve_context`): _agent-guidance and each registry the fixture's
+        context repository's skills.lock names at the pinned revision. The
+        context repository itself needs only that commit (`pinned_commit`). The rest stay as cloned: a `fetch --unshallow`
         of a large sibling no in-place read touches was most of an in-place
         fire's setup time. Every sibling, as before, whenever the set cannot
         be established."""
@@ -567,9 +568,32 @@ class Steps:
         if repo is None or fixture.context_revision is None:
             self.full_history(SIBLINGS)
             return
-        self.full_history({GUIDANCE_CHECKOUT, context})
+        self.full_history({GUIDANCE_CHECKOUT})
+        if not self.pinned_commit(repo, fixture.context_revision):
+            self.full_history(SIBLINGS)
+            return
         registries = self.lock_registries(repo, fixture.context_revision)
         self.full_history(SIBLINGS if registries is None else registries)
+
+    def pinned_commit(self, repo: Path, revision: str) -> bool:
+        """True once the context checkout holds `revision` (40 hex,
+        validated by load_fixture), fetching that one commit at depth 1 when
+        it is missing. The harness reads the context repository only at that
+        commit, so its history is not needed: unshallowing adamdaniel.ai was
+        about 50 s of a fire. A plain fetch, not a partial clone, so no later
+        read lazily fetches through the harness's object reader, which runs
+        Git with no global config. False when the commit cannot be had."""
+        def present() -> bool:
+            code, _ = self.runner.run(
+                ["git", "-C", str(repo), "cat-file", "-e", f"{revision}^{{commit}}"],
+                timeout=self.setup_left())
+            return code == 0
+        if present():
+            return True
+        code, _ = self.runner.run(
+            ["git", "-C", str(repo), "fetch", "--depth", "1", "origin", revision],
+            timeout=self.setup_left())
+        return code == 0 and present()
 
     def detach_registries(self, names: list[str]) -> list[tuple[str, Path]]:
         """Each registry clone the run reads, detached at a fetched
