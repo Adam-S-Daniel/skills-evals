@@ -43,8 +43,11 @@ name: Weekly routine evals
 #   and the next
 #   re-plan (an ingest or the watchdog) plans the cell again. A leg skips
 #   the same way without polling once no fire in flight can free a slot in
-#   what is left of the 25 minutes (plan_week.py `slot_holders`): a
-#   finished fire holds its slot for a fixed time, so that is known.
+#   what is left of the 25 minutes (plan_week.py `slot_holders`): an
+#   improve fire holds its slot for a fixed time, so that is known. An eval
+#   fire frees its slot as soon as its results are pushed
+#   (routine-eval-results-pushed.yml; Adam, 2026-12-14, #1376), at most
+#   20 minutes per model after it started.
 #   Improve fires are planned last, so a long improve run never holds up
 #   the evals.
 # * Pair fires (plan_week.py, PAIR FIRES): two planned eval cells of one

@@ -1458,6 +1458,7 @@ class DispatchLegTests(unittest.TestCase):
                 stdout = io.StringIO()
                 with mock.patch.dict(os.environ, {"GITHUB_OUTPUT": str(output), "GH_TOKEN": "t"}), \
                         mock.patch.object(io_mod, "fetch_fire_runs", return_value=runs), \
+                        mock.patch.object(plan_week, "fetch_runs", return_value=[]), \
                         mock.patch.object(plan_week.time, "sleep"), \
                         contextlib.redirect_stdout(stdout):
                     code = plan_week.main(["wait-slot", "--max-wait", "0",
@@ -1470,8 +1471,82 @@ class DispatchLegTests(unittest.TestCase):
 
     def test_a_malformed_sweep_start_is_refused(self):
         with mock.patch.object(io_mod, "fetch_fire_runs", return_value=[]), \
+                mock.patch.object(plan_week, "fetch_runs", return_value=[]), \
                 contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             self.assertNotEqual(plan_week.main(["wait-slot", "--sweep-started", "soon"]), 0)
+
+    @staticmethod
+    def pushed(run_id, conclusion="success", branch=None):
+        """One routine-eval-results-pushed.yml run, as the API lists it."""
+        return {"id": 1, "event": "push", "conclusion": conclusion, "status": "completed",
+                "head_branch": branch or f"claude/eval-{run_id}"}
+
+    def test_an_eval_fire_frees_its_slot_once_its_results_are_pushed(self):
+        # Adam, 2026-12-14 (#1376 owner decision 4): a run takes p50 3.5
+        # minutes, so a fixed 20-minute hold kept most slots for nothing.
+        # The fire stamps its run id inside its own run (40 seconds here).
+        title = "Fire eval routine: eval evals/x m"
+        runs = [fire(n, title, NOW - timedelta(minutes=m)) for n, m in ((1, 9), (2, 6), (3, 3))]
+        stamp = lambda m: (NOW - timedelta(minutes=m) + timedelta(seconds=14)).strftime(
+            "%Y%m%dT%H%M%SZ") + "-abc123"
+        self.assertEqual(len(plan_week.slot_holders(runs, NOW)), 3)
+        self.assertEqual(plan_week.slot_holders(runs, NOW, []), [NOW] * 3)
+        pushes = [self.pushed(stamp(9)), self.pushed(stamp(3))]
+        self.assertEqual(plan_week.in_flight(runs, NOW, pushes), 1)
+        # Only a successful push of an eval results branch counts; a cost
+        # branch, a failed run and a stamp outside every fire's run do not.
+        for push in (self.pushed(stamp(6), conclusion="failure"),
+                     self.pushed(stamp(6), branch=f"claude/eval-cost-{stamp(6)}"),
+                     self.pushed(stamp(30)), "not a run"):
+            with self.subTest(push=push):
+                self.assertEqual(plan_week.in_flight(runs, NOW, [push]), 3)
+        # One push frees one fire: two fires bracketing one stamp keep one.
+        twins = [fire(n, title, NOW - timedelta(minutes=3)) for n in (1, 2)]
+        self.assertEqual(plan_week.in_flight(twins, NOW, [self.pushed(stamp(3))]), 1)
+
+    def test_a_pair_fire_frees_on_its_one_push_and_improve_fires_never_do(self):
+        pair = fire(1, "Fire eval routine: eval evals/x m1,m2", NOW - timedelta(minutes=5))
+        improve = fire(2, "Fire eval routine: improve a ", NOW - timedelta(minutes=5))
+        stamp = (NOW - timedelta(minutes=5)).strftime("%Y%m%dT%H%M%SZ") + "-abc123"
+        self.assertEqual(plan_week.slot_holders([pair, improve], NOW, [self.pushed(stamp)]),
+                         [NOW - timedelta(minutes=5) + plan_week.IMPROVE_FLIGHT])
+
+    def test_a_leg_waits_for_results_rather_than_the_fixed_flight(self):
+        # Three eval fires 1 to 3 minutes old would hold the cap 17 minutes
+        # more; their results land at the second poll and the leg fires.
+        title = "Fire eval routine: eval evals/x m"
+        runs = [fire(n, title, NOW - timedelta(minutes=n)) for n in (1, 2, 3)]
+        landed = [self.pushed((NOW - timedelta(minutes=n)).strftime("%Y%m%dT%H%M%SZ") + "-abc123")
+                  for n in (1, 2, 3)]
+        fetch, clock, sleep, fetched, slept = self.waiter(runs, NOW)
+        self.assertTrue(plan_week.wait_slot(
+            fetch, 1500, clock, sleep,
+            fetch_pushes=lambda since: landed[:1] if len(slept) >= 2 else []))
+        self.assertEqual(slept, [60, 60])
+        # Without results the leg keeps polling (they can land at any poll)
+        # and gives up only when its budget is spent.
+        fetch, clock, sleep, fetched, slept = self.waiter(runs, NOW)
+        self.assertFalse(plan_week.wait_slot(fetch, 300, clock, sleep,
+                                             fetch_pushes=lambda since: []))
+        self.assertEqual(slept, [60] * 5)
+
+    def test_wait_slot_reads_the_results_pushes(self):
+        recent = datetime.now(timezone.utc) - timedelta(minutes=1)
+        runs = [fire(n, "Fire eval routine: eval evals/x m", recent) for n in (1, 2, 3)]
+        landed = [self.pushed(recent.strftime("%Y%m%dT%H%M%SZ") + "-abc123")]
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "out"
+            with mock.patch.dict(os.environ, {"GITHUB_OUTPUT": str(output), "GH_TOKEN": "t"}), \
+                    mock.patch.object(io_mod, "fetch_fire_runs", return_value=runs), \
+                    mock.patch.object(plan_week, "fetch_runs", return_value=landed) as pushes, \
+                    mock.patch.object(plan_week.time, "sleep"), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(plan_week.main(["wait-slot", "--max-wait", "0"]), 0)
+            self.assertEqual(output.read_text(), "open=true\n")
+        workflow, token, query = pushes.call_args.args
+        self.assertEqual((workflow, token), (plan_week.RESULTS_PUSHED_WORKFLOW, "t"))
+        self.assertEqual(query["event"], "push")
+        self.assertTrue(query["created"].startswith(">="))
 
     def test_validate_fire_accepts_only_planned_shapes(self):
         good = {"MODE": "eval", "ARMS": "both", "FIXTURE": "evals/writing-adrs/bootstrap",
