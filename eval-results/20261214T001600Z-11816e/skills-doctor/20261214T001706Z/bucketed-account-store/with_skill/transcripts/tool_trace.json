@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01ScJzSNu5djy3NcwzZAReKp",
+      "name": "Bash",
+      "input": "git status --short | head; find . -path ./.git -prune -o -type f -print | head -100",
+      "input_chars": 83,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01ScJzSNu5djy3NcwzZAReKp",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n./.idea\n./.bashrc\n./.gitconfig\n./.zprofile\n./README.md\n./.ripgreprc\n./.profile\n./session/skills/.skills-bootstrap-installed.json\n./session/skills/synced/00000000-0000-4000...",
+      "output_chars": 986,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011UFhnBac1gYKrCGLNy3ZPK",
+      "name": "Bash",
+      "input": "git log --oneline | head; for f in README.md session/skills.lock session/skills/.skills-bootstrap-installed.json session/skills/synced/*/manifest.json; do echo \"=== $f\"; cat \"$f\"; done; ls -la session...",
+      "input_chars": 255,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011UFhnBac1gYKrCGLNy3ZPK",
+      "is_error": false,
+      "output": "40b231f initial commit\n=== README.md\n# Session capture \u2014 laptop, 2026-09-18\n\nCopied off the machine so the delivery question can be answered away from it.\n\n- `session/skills/` \u2014 the personal skill store as it stood, including whatever\n  the claude.ai account sync had put there.\n- `session/skills.loc...",
+      "output_chars": 3834,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01STqd4aaLuMWHmPdNHnBjir",
+      "name": "Bash",
+      "input": "for f in registry/plugins/adam/skills/writing-adrs/SKILL.md session/skills/writing-adrs/SKILL.md session/skills/synced/*<path> session/skills/synced/*<path>; do echo \"=== $f\"; cat -A \"$f\" | head -80; ...",
+      "input_chars": 669,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01STqd4aaLuMWHmPdNHnBjir",
+      "is_error": false,
+      "output": "=== registry/plugins/adam/skills/writing-adrs/SKILL.md\n---$\nname: writing-adrs$\ndescription: Write a lightweight Nygard-style ADR under docs/decisions/.$\n---$\n$\n# Writing ADRs$\n$\nOne ADR per decision. Title is an imperative statement of what was decided.$\nStatus is one of Proposed, Accepted, Superse...",
+      "output_chars": 3144,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012fCDu37iEmYexBgc1nBV8g",
+      "name": "Bash",
+      "input": "P=<path>; ls -R $P/skills/skills-doctor; cat $P/skills/skills-doctor/SKILL.md; date -u -d @1789713628",
+      "input_chars": 204,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012fCDu37iEmYexBgc1nBV8g",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (34KB). Full output saved to: <path>\n\nPreview (first 2KB):\n<path>:\nPURPOSE.md\nSKILL.md\nscripts\n\n<path>:\ncheck_provenance.py\ntest_check_provenance.py\n---\nname: skills-doctor\ndescription: >\n  Diagnose skill DELIVERY health for the current session: name the surface,\n...",
+      "output_chars": 2235,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LmTmuZrbjndjzn2u6C1e24",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 145,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LmTmuZrbjndjzn2u6C1e24",
+      "is_error": false,
+      "output": "1\t<path>:\n2\tPURPOSE.md\n3\tSKILL.md\n4\tscripts\n5\t\n6\t<path>:\n7\tcheck_provenance.py\n8\ttest_check_provenance.py\n9\t---\n10\tname: skills-doctor\n11\tdescription: >\n12\t  Diagnose skill DELIVERY health for the current session: name the surface,\n13\t  diff the expected set in `skills.lock` against what actually lo...",
+      "output_chars": 36867,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011pDGMLhJQSdM2jRameQWNK",
+      "name": "Bash",
+      "input": "S=<path>; md5sum $(git ls-files) > $TMPDIR/before; python3 -I $S/check_provenance.py --help | head -30; env -u CLAUDE_CODE_REMOTE_SESSION_ID -u SKILLS_BOOTSTRAP_FORCE CLAUDE_CODE_ENTRYPOINT=cli CLAUDE...",
+      "input_chars": 602,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011pDGMLhJQSdM2jRameQWNK",
+      "is_error": false,
+      "output": "usage: check_provenance.py [-h] [--skills-dir DIR] [--lock PATH]\n                           [--project-dir DIR] [--account-channel]\n                           [--settings PATH]\n\nAttribute every skill in the personal store to the registry and bundle it came\nfrom, using the bootstrap hook's own instal...",
+      "output_chars": 5151,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Rypt7JCTtPJerWb1CZkoAg",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 45,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Rypt7JCTtPJerWb1CZkoAg",
+      "is_error": false,
+      "output": "File created successfully at: <path> (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 141,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
