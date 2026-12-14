@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01D4EaayKB3qywGJjTRVKPUW",
+      "name": "Bash",
+      "input": "ls -la && find . -path ./.git -prune -o -ipath '*release-notes*' -print | head -50 && cat skills.lock 2><path> | head -50",
+      "input_chars": 124,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01D4EaayKB3qywGJjTRVKPUW",
+      "is_error": false,
+      "output": "total 28\ndrwxr-xr-x  6 root root 4096 Dec 14 09:39 .\ndrwx------  6 root root 4096 Dec 14 09:39 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 14 09:06 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 14 09:06 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 14 09:39 .claude\ndrwxr-xr-x 13 root root 4096 Dec 14 09:39 .git...",
+      "output_chars": 1069,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01B4ZjWvwXxyKNfPcZWcZrzh",
+      "name": "Bash",
+      "input": "cat README.md; find . -path ./.git -prune -o -type f -print -o -type l -print | grep -v '^./.git/' | head -80; ls -laR session repo .claude | head -80",
+      "input_chars": 150,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01B4ZjWvwXxyKNfPcZWcZrzh",
+      "is_error": false,
+      "output": "# Session capture \u2014 cloud session on example-app, 2026-10-14\n\nCopied out of the container so the delivery question can be answered after it\nwas gone.\n\n- `session/skills/` \u2014 the personal skill store (`<path>`) as it\n  stood, including the bootstrap hook's install record.\n- `repo/` \u2014 the example-app c...",
+      "output_chars": 3346,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NxcHVDRKA27jsxdHe5RVgd",
+      "name": "Bash",
+      "input": "for f in repo/skills.lock session/skills/.skills-bootstrap-installed.json session/skills/release-notes/SKILL.md repo/dot-claude/skills/release-notes/SKILL.md session/skills/writing-adrs/SKILL.md; do e...",
+      "input_chars": 226,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NxcHVDRKA27jsxdHe5RVgd",
+      "is_error": false,
+      "output": "=== repo/skills.lock\n{\n  \"registry\": \"Adam-S-Daniel/adam-agentskills\",\n  \"ref\": \"2f5987bd8a7dc6fd7e4bfc36dcba19f33fda0c1f\",\n  \"bundles\": [\n    \"adam-anything-anywhere\"\n  ],\n  \"skills\": {\n    \"adam-anything-anywhere/writing-adrs\": \"sha256:e8cd86670c8590eac5c490595ca8ba695ac0b623f36266bda4d31d64ad87b8...",
+      "output_chars": 1948,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HrtsgaJXzGWrAe5ZB8xaHG",
+      "name": "Bash",
+      "input": "git log --oneline --all | head; git status --short | head; grep -rn \"release-notes\" --include=* . 2><path> | grep -v '^./.git/' | head",
+      "input_chars": 137,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HrtsgaJXzGWrAe5ZB8xaHG",
+      "is_error": false,
+      "output": "42ba634 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n./README.md:28:Pull request 214 in example-app changed the repo's own `release-notes` skill\n./README.md:29:to require a new section, merged on 2026-...",
+      "output_chars": 464,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AfBfuehpXaJoinmTdkTGku",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 45,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AfBfuehpXaJoinmTdkTGku",
+      "is_error": false,
+      "output": "File created successfully at: <path> (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 141,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
