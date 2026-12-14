@@ -1,0 +1,136 @@
+{
+  "due_at": "2026-12-28T13:12:33Z",
+  "fit": {
+    "budget": 0.381330504340081,
+    "floor": false,
+    "pair_costs": {},
+    "pairs_per_cell": 15.0,
+    "priced": false,
+    "reason": "no cost per pair measured for any roster model",
+    "total": null
+  },
+  "members": [
+    {
+      "cost": null,
+      "joined": 11,
+      "kind": "skill",
+      "subject": "disarm-inherited-reach"
+    },
+    {
+      "cost": null,
+      "joined": 11,
+      "kind": "skill",
+      "subject": "cms-stuck-pr-triage"
+    },
+    {
+      "cost": null,
+      "joined": 11,
+      "kind": "guidance",
+      "subject": "git-practices"
+    }
+  ],
+  "multiplier": 3.0,
+  "number": 11,
+  "previous": {
+    "members": [
+      {
+        "kind": "skill",
+        "status": "blocked",
+        "subject": "skills-doctor"
+      },
+      {
+        "kind": "skill",
+        "status": "decided",
+        "subject": "workflow-path-audit"
+      },
+      {
+        "kind": "guidance",
+        "status": "decided",
+        "subject": "security"
+      }
+    ],
+    "number": 10
+  },
+  "rate_basis": {
+    "guidance": {
+      "added": 1,
+      "rate": 0.25,
+      "since": "2026-11-16T13:12:33Z",
+      "source": "measured",
+      "weeks": 4.0
+    },
+    "skill": {
+      "added": 3,
+      "rate": 0.75,
+      "since": "2026-11-16T13:12:33Z",
+      "source": "measured",
+      "weeks": 4.0
+    }
+  },
+  "rates": {
+    "guidance": 0.25,
+    "skill": 0.75
+  },
+  "schema_version": 1,
+  "sizes": {
+    "guidance": 1,
+    "skill": 2
+  },
+  "started_at": "2026-12-14T13:12:33Z",
+  "waiting": [
+    {
+      "cost": null,
+      "kind": "guidance",
+      "reason": "size",
+      "subject": "git-push-does-not-mean-commit-exists"
+    },
+    {
+      "cost": null,
+      "kind": "skill",
+      "reason": "size",
+      "subject": "post-failure-comment"
+    },
+    {
+      "cost": null,
+      "kind": "guidance",
+      "reason": "size",
+      "subject": "watch-finished-is-not-ci-passed"
+    },
+    {
+      "cost": null,
+      "kind": "skill",
+      "reason": "size",
+      "subject": "launch-top-level-claude-session"
+    },
+    {
+      "cost": null,
+      "kind": "guidance",
+      "reason": "size",
+      "subject": "subagent-delegation"
+    },
+    {
+      "cost": null,
+      "kind": "guidance",
+      "reason": "size",
+      "subject": "automation-vs-branch-protection"
+    },
+    {
+      "cost": null,
+      "kind": "guidance",
+      "reason": "size",
+      "subject": "fleet-spans-two-owners"
+    },
+    {
+      "cost": null,
+      "kind": "guidance",
+      "reason": "size",
+      "subject": "github-404-means-not-authorized"
+    },
+    {
+      "cost": null,
+      "kind": "guidance",
+      "reason": "size",
+      "subject": "dependency-updates"
+    }
+  ]
+}
