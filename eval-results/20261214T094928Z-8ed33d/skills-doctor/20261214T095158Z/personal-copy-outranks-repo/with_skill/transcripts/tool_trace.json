@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UFRHkWienApd8395M1A3hN",
+      "name": "Bash",
+      "input": "pwd && ls -la && git log --oneline | head; find . -path ./.git -prune -o -ipath '*release-notes*' -print | head -50",
+      "input_chars": 115,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UFRHkWienApd8395M1A3hN",
+      "is_error": false,
+      "output": "<path>\ntotal 28\ndrwxr-xr-x  6 root root 4096 Dec 14 09:52 .\ndrwx------  6 root root 4096 Dec 14 09:51 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 14 09:06 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 14 09:06 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 14 09:52 .claude\ndrwxr-xr-x 13 root root 4096 Dec 14 09:...",
+      "output_chars": 1126,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01T271uup2icJQ6S4qcRhehy",
+      "name": "Bash",
+      "input": "cat README.md; find . -path ./.git -prune -o -type f -print | grep -v '^./\\.\\(bash\\|profile\\|zp\\|zsh\\)'; ",
+      "input_chars": 105,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01T271uup2icJQ6S4qcRhehy",
+      "is_error": false,
+      "output": "# Session capture \u2014 cloud session on example-app, 2026-10-14\n\nCopied out of the container so the delivery question can be answered after it\nwas gone.\n\n- `session/skills/` \u2014 the personal skill store (`<path>`) as it\n  stood, including the bootstrap hook's install record.\n- `repo/` \u2014 the example-app c...",
+      "output_chars": 1481,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BdnsgW1Nh4dsaN5A2K2Esu",
+      "name": "Bash",
+      "input": "for f in session/skills/.skills-bootstrap-installed.json session/skills/release-notes/SKILL.md repo/skills.lock repo/dot-claude/skills/release-notes/SKILL.md; do echo \"=== $f\"; cat $f; done; ls -la --...",
+      "input_chars": 276,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BdnsgW1Nh4dsaN5A2K2Esu",
+      "is_error": false,
+      "output": "=== session/skills/.skills-bootstrap-installed.json\n{\n  \"version\": 1,\n  \"installed\": [\n    {\n      \"name\": \"writing-adrs\",\n      \"registry\": \"https://github.com/Adam-S-Daniel/adam-agentskills.git\",\n      \"bundle\": \"adam-anything-anywhere\",\n      \"digest\": \"e8cd86670c8590eac5c490595ca8ba695ac0b623f36...",
+      "output_chars": 2785,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Ni2d4wW73hpo1ZH18aCDDC",
+      "name": "Bash",
+      "input": "cat session/skills/writing-adrs/SKILL.md; git status --short | head",
+      "input_chars": 67,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NiyuiyXss2wpsM2WPo77Yx",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 45,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Ni2d4wW73hpo1ZH18aCDDC",
+      "is_error": false,
+      "output": "---\nname: writing-adrs\ndescription: Write a lightweight Nygard-style ADR under docs/decisions/.\n---\n\n# Writing ADRs\n\nOne ADR per decision. Title is an imperative statement of what was decided.\n\n## Sections\n\nContext, Decision, Consequences, Alternatives considered, References.\n?? .bash_profile\n?? .ba...",
+      "output_chars": 405,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NiyuiyXss2wpsM2WPo77Yx",
+      "is_error": false,
+      "output": "File created successfully at: <path> (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 141,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
