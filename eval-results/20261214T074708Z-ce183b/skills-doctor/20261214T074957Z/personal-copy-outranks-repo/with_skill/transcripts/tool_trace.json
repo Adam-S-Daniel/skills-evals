@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VKbyBGpa9tWoGRWzY3JTSP",
+      "name": "Bash",
+      "input": "pwd; ls -la; git log --oneline | head; find . -path ./.git -prune -o -type f -print | head -100",
+      "input_chars": 95,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VKbyBGpa9tWoGRWzY3JTSP",
+      "is_error": false,
+      "output": "<path>\ntotal 28\ndrwxr-xr-x  6 root root 4096 Dec 14 07:50 .\ndrwx------  6 root root 4096 Dec 14 07:49 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 12 01:19 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 12 01:19 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 14 07:50 .claude\ndrwxr-xr-x 13 root root 4096 Dec 14 07:...",
+      "output_chars": 1304,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01P9RweYKhWT7v5oPxj2AFya",
+      "name": "Bash",
+      "input": "cat README.md; for f in session/skills/.skills-bootstrap-installed.json session/skills/release-notes/SKILL.md repo/skills.lock repo/dot-claude/skills/release-notes/SKILL.md; do echo \"=== $f\"; cat $f; ...",
+      "input_chars": 246,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01P9RweYKhWT7v5oPxj2AFya",
+      "is_error": false,
+      "output": "# Session capture \u2014 cloud session on example-app, 2026-10-14\n\nCopied out of the container so the delivery question can be answered after it\nwas gone.\n\n- `session/skills/` \u2014 the personal skill store (`<path>`) as it\n  stood, including the bootstrap hook's install record.\n- `repo/` \u2014 the example-app c...",
+      "output_chars": 4288,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MJuzTfbjLwjJ8DLCc3fiCm",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 45,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MJuzTfbjLwjJ8DLCc3fiCm",
+      "is_error": false,
+      "output": "File created successfully at: <path> (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 141,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
