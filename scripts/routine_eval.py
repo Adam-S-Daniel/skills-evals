@@ -507,7 +507,7 @@ class Steps:
             self.git(repo, "fetch", "origin", "main", what=f"git fetch in {repo.name}")
             self.fetched.add(repo)
 
-    def full_history(self, names) -> None:
+    def full_history(self, names: set[str] | tuple[str, ...]) -> None:
         """Each sibling in `names` that is cloned, full history with a
         current origin/main, once. Paths come from SIBLINGS, never from a
         fixture's or a lock's text."""
