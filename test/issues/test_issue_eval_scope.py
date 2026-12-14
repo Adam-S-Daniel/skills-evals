@@ -984,12 +984,12 @@ class ReviewInputsTests(unittest.TestCase):
     def test_a_missing_or_malformed_input_exits_2_without_a_traceback(self):
         argv = self.build()
         (self.dir / "layout.json").unlink()
-        proc = subprocess.run([sys.executable, str(ROOT / "scripts/eval_scope.py"), *argv],
-                              capture_output=True, text=True, check=False)
-        self.assertEqual(proc.returncode, 2)
-        self.assertNotIn("Traceback", proc.stderr)
-        self.assertIn("layout.json", proc.stderr)
-        self.assertEqual(len(proc.stderr.strip().splitlines()), 1)
+        # In process: an exception would escape main() and fail the test, so
+        # exit 2 with one stderr line is the no-traceback proof.
+        code, _, err = self.run_cli(argv)
+        self.assertEqual(code, 2)
+        self.assertIn("layout.json", err)
+        self.assertEqual(len(err.strip().splitlines()), 1)
         argv = self.build()
         (self.dir / "cov.yml").write_text("{", encoding="utf-8")
         code, _, err = self.run_cli(argv)
