@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HAQYzq5QxTWHQunz7r4dXE",
+      "name": "Bash",
+      "input": "git status --short | head; find . -path ./.git -prune -o -type f -print | head -100",
+      "input_chars": 83,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HAQYzq5QxTWHQunz7r4dXE",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n./.idea\n./.bashrc\n./.gitconfig\n./.zprofile\n./README.md\n./.ripgreprc\n./.profile\n./session/skills/.skills-bootstrap-installed.json\n./session/skills/synced/00000000-0000-4000...",
+      "output_chars": 986,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FjqMaoMXLmNJVgBKHNWPLW",
+      "name": "Bash",
+      "input": "cat README.md; echo ====; cat session/skills.lock; echo ====; cat session/skills/.skills-bootstrap-installed.json; echo ====; cat session/skills/synced/*/manifest.json; ls -la session/skills/synced/; ...",
+      "input_chars": 261,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FjqMaoMXLmNJVgBKHNWPLW",
+      "is_error": false,
+      "output": "# Session capture \u2014 laptop, 2026-09-18\n\nCopied off the machine so the delivery question can be answered away from it.\n\n- `session/skills/` \u2014 the personal skill store as it stood, including whatever\n  the claude.ai account sync had put there.\n- `session/skills.lock` \u2014 the lock the bootstrap hook inst...",
+      "output_chars": 2922,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012EDYh4ijUuhBUMywkTSFUQ",
+      "name": "Bash",
+      "input": "for f in registry/plugins/adam/skills/writing-adrs/SKILL.md session/skills/writing-adrs/SKILL.md session/skills/synced/*<path>; do echo \"=== $f\"; cat \"$f\"; done; echo; sha256sum $(find registry sessio...",
+      "input_chars": 453,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012EDYh4ijUuhBUMywkTSFUQ",
+      "is_error": false,
+      "output": "=== registry/plugins/adam/skills/writing-adrs/SKILL.md\n---\nname: writing-adrs\ndescription: Write a lightweight Nygard-style ADR under docs/decisions/.\n---\n\n# Writing ADRs\n\nOne ADR per decision. Title is an imperative statement of what was decided.\nStatus is one of Proposed, Accepted, Superseded.\n\n##...",
+      "output_chars": 2805,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WkqNojDGcgwHW1drHcdYwK",
+      "name": "Bash",
+      "input": "S=session/skills/synced/*<path>; file registry/plugins/adam/skills/*/SKILL.md $S session/skills/synced/*<path>; od -c $S | head -5; cat session/skills/synced/*<path>; date -u -d @1789713628; ls -la --...",
+      "input_chars": 360,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WkqNojDGcgwHW1drHcdYwK",
+      "is_error": false,
+      "output": "registry/plugins/adam/skills/adam-writing-style/SKILL.md:                                                              ASCII text\nregistry/plugins/adam/skills/writing-adrs/SKILL.md:                                                                    ASCII text\nsession/skills/synced/00000000-0000-4000...",
+      "output_chars": 2135,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016sfqXHVqsPmp8q8kpHSXxS",
+      "name": "Bash",
+      "input": "cd <path> && for s in writing-adrs adam-writing-style; do echo $s; (cd $s && find . -type f | sort | xargs sha256sum | sha256sum); (cd $s && sha256sum SKILL.md | sha256sum); tar --sort=name --mtime=@0...",
+      "input_chars": 469,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016sfqXHVqsPmp8q8kpHSXxS",
+      "is_error": false,
+      "output": "writing-adrs\n8ee58d77c0b1817d4045bacb5ab25e024c5be6f14658534f29500cd9694d7401  -\n639a844a86737410285be96b73af70b56408bcf47a85ff060bd217c0476971c6  -\n7a88dc4fa4d72c8c24bfecc5db49216a3085271fe3085ba3df0c7eeb90635f70  -\n5b1acad60624317189b4f8a1fc0cb5dffbe1e8a1e415b2b1b992c325a981a390  -\n30163f31b9ba569...",
+      "output_chars": 787,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011PM5igS7FQKjFCDem51QBc",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 45,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011PM5igS7FQKjFCDem51QBc",
+      "is_error": false,
+      "output": "File created successfully at: <path> (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 141,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
