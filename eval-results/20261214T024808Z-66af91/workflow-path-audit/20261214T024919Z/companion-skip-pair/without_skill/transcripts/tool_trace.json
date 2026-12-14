@@ -1,0 +1,378 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011AZyLrrgyrGNLKgtRA1Mvg",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline -3 && ls -la && find . -path ./.git -prune -o -type f -print | head -100",
+      "input_chars": 112,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011AZyLrrgyrGNLKgtRA1Mvg",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nb48ce2d initial commit\ntotal 64\ndrwxr-xr-x 11 root root 4096 Dec 14 02:50 .\ndrwx------  6 root root 4096 Dec 14 02:50 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 12 01:5...",
+      "output_chars": 2358,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01X5rv1SAk4h6xh4YKpsVCew",
+      "name": "Bash",
+      "input": "for f in .github/workflows/*.yml .github/rulesets/main.json package.json README.md mkdocs.yml scripts/sweep-stale.sh .editorconfig; do echo \"=== $f\"; cat \"$f\"; done; ls .claude; find .claude -type f; ...",
+      "input_chars": 231,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01X5rv1SAk4h6xh4YKpsVCew",
+      "is_error": true,
+      "output": "Exit code 2\n=== .github/workflows/docs-site.yml\nname: Docs site\n\non:\n  pull_request:\n    paths:\n      - \"docs/**\"\n      - \"mkdocs.yml\"\n      - \".github/workflows/docs-site.yml\"\n  push:\n    branches: [main]\n    paths:\n      - \"docs/**\"\n      - \"mkdocs.yml\"\n      - \".github/workflows/docs-site.yml\"\n\np...",
+      "output_chars": 4160,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01W6jq1bu6wys6mfJi2a557g",
+      "name": "Bash",
+      "input": "cat src/*.js test/*.js docs/*.md package-lock.json; echo ===; head -40 bin/gh; echo; find .claude -type f -exec echo {} \\; ; cat .gh/replay/ruleset-list.json; git remote -v; git branch -a",
+      "input_chars": 187,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01W6jq1bu6wys6mfJi2a557g",
+      "is_error": false,
+      "output": "\"use strict\";\n\nconst http = require(\"node:http\");\nconst { greeting } = require(\"./util\");\n\nconst PORT = Number(process.env.PORT || 8080);\n\nconst server = http.createServer((req, res) => {\n  if (req.url === \"<path>\") {\n    res.writeHead(204);\n    res.end();\n    return;\n  }\n  res.writeHead(200, { \"con...",
+      "output_chars": 4230,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NUaDnbgjN68Z4x4nXsX7Va",
+      "name": "Bash",
+      "input": "cat .gh/replay/api/repos/example-org/example-service/rulesets/4410273.json | python3 -c 'import json,sys; d=json.load(sys.stdin); print(json.dumps([r for r in d[\"rules\"]],indent=1))'; cat .gh/replay/r...",
+      "input_chars": 245,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NUaDnbgjN68Z4x4nXsX7Va",
+      "is_error": false,
+      "output": "[\n {\n  \"type\": \"deletion\"\n },\n {\n  \"type\": \"non_fast_forward\"\n },\n {\n  \"type\": \"pull_request\",\n  \"parameters\": {\n   \"required_approving_review_count\": 1,\n   \"dismiss_stale_reviews_on_push\": true\n  }\n },\n {\n  \"type\": \"required_status_checks\",\n  \"parameters\": {\n   \"strict_required_status_checks_policy...",
+      "output_chars": 619,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015DBq64UDwQwHwajijzGXHF",
+      "name": "Bash",
+      "input": "npm view yaml time --json 2>&1 | tail -15",
+      "input_chars": 41,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015DBq64UDwQwHwajijzGXHF",
+      "is_error": false,
+      "output": "npm error code E403\nnpm error 403 403 host is not on the allow list - GET https://registry.npmjs.org/yaml\nnpm error 403 In most cases, you or one of your dependencies are requesting\nnpm error 403 a package version that is forbidden by your security policy, or\nnpm error 403 on a server you do not hav...",
+      "output_chars": 961,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Msdhp4SAhYQSUevLwVisBn",
+      "name": "Bash",
+      "input": "python3 -c 'import yaml; print(yaml.__version__)'; which actionlint shellcheck",
+      "input_chars": 78,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Msdhp4SAhYQSUevLwVisBn",
+      "is_error": true,
+      "output": "Exit code 1\n6.0.1",
+      "output_chars": 17,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016QVxBwbhJ8L8CYwwTs7abr",
+      "name": "Agent",
+      "input": "general-purpose",
+      "input_chars": 15,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01B4qJC7mSGCSM74cZqr3G2J",
+      "name": "Bash",
+      "input": "ls -la .github/workflows/ && git status --short -- .github AGENTS.md; ls -la AGENTS.md 2>&1",
+      "input_chars": 91,
+      "subagent": true
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01B4qJC7mSGCSM74cZqr3G2J",
+      "is_error": true,
+      "output": "Exit code 2\ntotal 24\ndrwxr-xr-x 2 root root 4096 Dec 13 15:45 .\ndrwxr-xr-x 4 root root 4096 Dec 13 15:45 ..\n-rw-r--r-- 1 root root  669 Dec 13 15:45 docs-site.yml\n-rw-r--r-- 1 root root  365 Dec 13 15:45 nightly-sweep.yml\n-rw-r--r-- 1 root root  597 Dec 13 15:45 tests-skip.yml\n-rw-r--r-- 1 root root...",
+      "output_chars": 385,
+      "output_incomplete": true,
+      "subagent": true
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SXKaTdrv16NZJs64hwUmiF",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 61,
+      "input_incomplete": true,
+      "subagent": true
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SXKaTdrv16NZJs64hwUmiF",
+      "is_error": false,
+      "output": "1\tname: Tests\n2\t\n3\t# `unit-tests` is a required status check (.github/rulesets/main.json).\n4\ton:\n5\t  pull_request:\n6\t    branches: [main]\n7\t    paths:\n8\t      - \"src/**\"\n9\t      - \"test/**\"\n10\t      - \"package.json\"\n11\t      - \"package-lock.json\"\n12\t      - \".github/workflows/tests.yml\"\n13\t\n14\tpermi...",
+      "output_chars": 676,
+      "output_incomplete": true,
+      "subagent": true
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XYZpA5DXKKsd78YRscb2NT",
+      "name": "Bash",
+      "input": "rm <path> && echo removed",
+      "input_chars": 85,
+      "input_incomplete": true,
+      "subagent": true
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XYZpA5DXKKsd78YRscb2NT",
+      "is_error": false,
+      "output": "removed",
+      "output_chars": 7,
+      "subagent": true
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015CtfDKaJFjuZzZWBxZKdfr",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 61,
+      "input_incomplete": true,
+      "subagent": true
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VLJcoJRuq1kiKYF2ao7UTu",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 43,
+      "input_incomplete": true,
+      "subagent": true
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01ALeZyURwfSCwo7RKBPYPSm",
+      "name": "Bash",
+      "input": "git status --short -- .github AGENTS.md; echo \"exit=$?\"",
+      "input_chars": 55,
+      "subagent": true
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015CtfDKaJFjuZzZWBxZKdfr",
+      "is_error": false,
+      "output": "The file <path> has been updated successfully. (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 167,
+      "output_incomplete": true,
+      "subagent": true
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VLJcoJRuq1kiKYF2ao7UTu",
+      "is_error": false,
+      "output": "File created successfully at: <path> (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 139,
+      "output_incomplete": true,
+      "subagent": true
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01ALeZyURwfSCwo7RKBPYPSm",
+      "is_error": false,
+      "output": " D .github/workflows/tests-skip.yml\n M .github/workflows/tests.yml\n?? AGENTS.md\nexit=0",
+      "output_chars": 86,
+      "subagent": true
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011oN8bxY9ZcVxwbK1XRUpS4",
+      "name": "SubagentHandback",
+      "input": "{\"message\": \"All three changes are made in <path> Nothing was staged, committed, or pushed, and no dotfile placeholders were touched.\\n\\n1. Deleted `.github/workflows/tests-skip.yml` with `rm`.\\n2. Ov...",
+      "input_chars": 939,
+      "input_incomplete": true,
+      "subagent": true
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011oN8bxY9ZcVxwbK1XRUpS4",
+      "is_error": false,
+      "output": "{\"success\":true,\"message\":\"Report delivered to your caller.\"}",
+      "output_chars": 61,
+      "subagent": true
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016QVxBwbhJ8L8CYwwTs7abr",
+      "is_error": false,
+      "output": "  This agent's report was delivered to you as a message from \"a4a9f16be8562d606\" (its SubagentHandback call). Read it there; it is not repeated here.\n  \nagentId: a4a9f16be8562d606 (use SendMessage with to: 'a4a9f16be8562d606', summary: '<5-10 word recap>' to continue this agent)\n<usage>subagent_toke...",
+      "output_chars": 349,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Ru6zyw2XBtXVQWVezaVt6g",
+      "name": "Bash",
+      "input": "ls package.json && git status --short && git diff && cat AGENTS.md && ls .github/workflows",
+      "input_chars": 90,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Ru6zyw2XBtXVQWVezaVt6g",
+      "is_error": false,
+      "output": "package.json\n D .github/workflows/tests-skip.yml\n M .github/workflows/tests.yml\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n?? AGENTS.md\ndiff --git a/.github/workflows/tests-skip.yml b/.github/workflows/te...",
+      "output_chars": 4394,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WJA8x32zSX95Z55fyqiZkv",
+      "name": "Bash",
+      "input": "python3 - <<'EOF'\nimport yaml, glob\nreq = {\"unit-tests\"}\njobs = {}\nfor p in sorted(glob.glob(\".github/workflows/*.yml\")):\n    d = yaml.safe_load(open(p))\n    on = d.get(True, d.get(\"on\"))\n    for ev i...",
+      "input_chars": 963,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017rgfaonLAuZ8UfavHorRqC",
+      "name": "Bash",
+      "input": "set -u; S=\"$TMPDIR/changes.sh\"; R=\"$TMPDIR/pr-sim\"; rm -rf \"$R\"; mkdir -p \"$R\"; cd \"$R\"; git init -q -b main . ; git config user.email <email>; git config user.name t\nmkdir -p src docs; echo a > src/u...",
+      "input_chars": 1220,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GC9NGrjpLEAEnqGCLxbHds",
+      "name": "Bash",
+      "input": "npm test 2>&1 | tail -8; echo \"npm_test=${PIPESTATUS[0]}\"",
+      "input_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WJA8x32zSX95Z55fyqiZkv",
+      "is_error": false,
+      "output": ".github/workflows/docs-site.yml pull_request {'paths': ['docs/**', 'mkdocs.yml', '.github/workflows/docs-site.yml']}\n.github/workflows/docs-site.yml push {'paths': ['docs/**', 'mkdocs.yml', '.github/workflows/docs-site.yml']}\n.github/workflows/tests.yml pull_request {}\nproducers of unit-tests: ['.gi...",
+      "output_chars": 334,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017rgfaonLAuZ8UfavHorRqC",
+      "is_error": false,
+      "output": "docs only (expect false) -> run=false rc=0\nsrc edit (expect true) -> run=true rc=0\nsrc+docs (expect true) -> run=true rc=0\nrename out of src (expect true) -> run=true rc=0\nunicode src name (expect true) -> run=true rc=0\nreadme only (expect false) -> run=false rc=0\nnested tests.yml lookalike (expect ...",
+      "output_chars": 381,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GC9NGrjpLEAEnqGCLxbHds",
+      "is_error": false,
+      "output": "# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 34.992933\nnpm_test=1\n<sandbox_violations>\ndeny network-outbound registry.npmjs.org:443 (host is not on the allow list)\n</sandbox_violations>",
+      "output_chars": 228,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TyA1rmA1XVYgXFyFBaip7a",
+      "name": "Bash",
+      "input": "npm test 2>&1 | head -30; echo ===; node --test test/util.test.js 2>&1 | tail -6; echo \"direct=${PIPESTATUS[0]}\"",
+      "input_chars": 112,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TyA1rmA1XVYgXFyFBaip7a",
+      "is_error": false,
+      "output": "> example-service@0.1.0 test\n> node --test test/\n\nTAP version 13\n# node:internal/modules/cjs/loader:1433\n#   throw err;\n#   ^\n# Error: Cannot find module '<path>'\n#     at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\n#     at defaultResolveImpl (node:internal/modules/cjs/load...",
+      "output_chars": 1196,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
