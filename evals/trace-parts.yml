@@ -159,7 +159,9 @@ parts:
       Adam-S-Daniel/acsi-kit: []
   p3:
     name: Guidance and skill delivery
-    cross_checks: []
+    cross_checks:
+      - guidance-usage-records-recent
+      - local-skill-calls-recent
     paths:
       Adam-S-Daniel/skills-evals:
         - "harness/context.py"
@@ -311,7 +313,8 @@ parts:
         - "scripts/**"
   p7:
     name: Merge gates and what reaches Adam
-    cross_checks: []
+    cross_checks:
+      - broken-issue-open-a-week
     paths:
       Adam-S-Daniel/skills-evals:
         - ".github/workflows/ci.yml"
