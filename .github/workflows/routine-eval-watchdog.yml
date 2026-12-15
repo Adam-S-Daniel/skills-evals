@@ -23,8 +23,6 @@ name: Routine eval watchdog
 #   no required check. Logic and tests: scripts/plan_week.py `watchdog`,
 #   test/issues/test_issue_closed_loop_planner.py WatchdogTests.
 on:
-  schedule:
-    - cron: "11,41 * * * *"
   workflow_dispatch:
 
 concurrency:
@@ -57,7 +55,7 @@ jobs:
         id: watch
         env:
           GH_TOKEN: ${{ github.token }}
-          MODE: ${{ github.event_name == 'schedule' && 'check' || 'wait' }}
+          MODE: ${{ (github.event_name == 'schedule' || github.actor == 'asd-fleet-workflow-scheduler[bot]') && 'check' || 'wait' }}
         run: python3 scripts/plan_week.py watchdog --mode "$MODE"
       - name: Re-plan the sweep
         if: steps.watch.outputs.dispatch == 'true'
