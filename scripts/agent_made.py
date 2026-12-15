@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""agent_made.py — which git hook checks, skills and guidance sections agents
+"""agent_made.py — which checks, skills and guidance sections agents
 made, and what they did since (the explorer document's `agent_made`).
 
 The fleet guidance's "Turn lessons into checks, skills and guidance" section

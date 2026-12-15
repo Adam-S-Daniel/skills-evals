@@ -398,7 +398,7 @@ four of the census's eight weeks until that is raised.
 
 ## Hook rows
 
-The fleet's git hook runner (agent-checks, managed in `_agent-guidance`)
+The fleet's checks runner (agent-checks, managed in `_agent-guidance`)
 appends one JSON line per local hook run to
 `${AGENT_CHECKS_LOG:-${XDG_STATE_HOME:-$HOME/.local/state}/agent-checks/runs.jsonl}`:
 `{"v":1,"ts":"…Z","event":"pre-commit|pre-push","repo":"owner/name"|null,"checks":[ids],"failed":[ids]}`.
@@ -428,7 +428,7 @@ and `USAGE_HOOK_LOGS` replaces the list) and adds `kind: "hook"` rows:
 
 ### Cloud hook records
 
-Cloud sessions run the same git hooks (agent-checks `pre-commit` and
+Cloud sessions run the same checks from git hooks (agent-checks `pre-commit` and
 `pre-push`), and their runs are counted as a third surface, `cloud`, beside
 `local` and `ci`. The cloud Stop hook in `_agent-guidance` uploads one record
 per run-log line to `events/<YYYY-MM>/cloud-hooks/<16 hex>.jsonl` on the

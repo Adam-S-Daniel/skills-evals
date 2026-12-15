@@ -1248,11 +1248,11 @@ await test('R3 recommendation 5: the changes list is the last 30 days, newest fi
 });
 await test('R3 recommendation 5: the page shows the list with When, Change, Target, Why, Pull request and Undo, and removals only on #/changes/removed', () => {
   const t = flat(renderRoute(CHDOC(), { name: 'changes', id: null }, {}));
-  for (const w of ['What the loop changed', 'Edited skill', 'New skill', 'Removed skill', 'New git hook check', 'Removed guidance section', 'Why', 'Undo', 'Nov 10', 'adam-agentskills #142', 'Revert']) ok(t.includes(w), w);
+  for (const w of ['What the loop changed', 'Edited skill', 'New skill', 'Removed skill', 'New check', 'Removed guidance section', 'Why', 'Undo', 'Nov 10', 'adam-agentskills #142', 'Revert']) ok(t.includes(w), w);
   ok(t.indexOf('Nov 10') < t.indexOf('Nov 7') && t.indexOf('Nov 7') < t.indexOf('Nov 5'), 'newest first');
   const only = flat(renderRoute(CHDOC(), parseRoute('#/removed', '', Object.keys(ROUTE_GROUPS)), {}));
   ok(only.includes('old-skill') && only.includes('old-section') && only.includes('ancient'), 'every removal, whenever');
-  ok(!only.includes('Edited skill') && !only.includes('New git hook check'), 'nothing else');
+  ok(!only.includes('Edited skill') && !only.includes('New check'), 'nothing else');
   const hrefs = findAll(renderRoute(CHDOC(), { name: 'changes', id: null }, {}), (n) => n.tag === 'a').map((n) => n.attrs.href);
   ok(hrefSet(hrefs).has('#/changes/removed') && hrefSet(hrefs).has('#/skills/workflow-path-audit'), 'the filter and the subject pages');
 });

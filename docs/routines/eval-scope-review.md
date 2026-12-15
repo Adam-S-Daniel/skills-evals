@@ -50,7 +50,7 @@ Fetch `origin/main` of `Adam-S-Daniel/skills-evals`,
 Adam approved these on 2026-11-03:
 
 1. The subject reaches real sessions.
-2. Nothing already enforces it (a git hook, an agent-check, CI).
+2. Nothing already enforces it (an agent-checks check, CI).
 3. Its outcome can be scored.
 4. A fixture has headroom (without arm at 0.85 or below).
 5. A verdict would change something.

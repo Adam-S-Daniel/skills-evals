@@ -2,7 +2,7 @@
 """Build docs/rules.md and docs/rules.json from the policy YAMLs in evals/.
 
 The rules for keeping, removing, pausing and re-checking skills, guidance
-sections and git hooks live in evals/gate-policy.yml, removal-policy.yml,
+sections and checks live in evals/gate-policy.yml, removal-policy.yml,
 scope-policy.yml, hook-policy.yml, usage-unknown.yml and stakes.yml. This
 script reads them with the same loaders the code uses (so a file the code
 would refuse is refused here too) and writes:
@@ -386,9 +386,9 @@ def render_md(doc: dict) -> str:
         "few re-checks. A carried early stop counts only once the re-check's own pairs "
         "reach `CARRY_MIN_OWN_PAIRS` (harness/gates.py) and average at least the margin.",
         "",
-        "## Git hooks",
+        "## Checks",
         "",
-        "Each git hook check gets a verdict over the last "
+        "Each check gets a verdict over the last "
         f"{v(H + 'window_weeks')} weeks ({ref(H + 'window_weeks')}):",
         "",
         "- `earning`: blocked at least once, and overridden in at most "
@@ -401,7 +401,7 @@ def render_md(doc: dict) -> str:
         "unmeasured; `overridden-often` needs a measured rate. Non-public repositories "
         f"get their own row only when at least {v(H + 'min_private_repos')} feed the data "
         f"({ref(H + 'min_private_repos')}); below that, their runs and blocks still count, "
-        "unnamed, in each check's totals and verdict. **No rule removes a hook check**: the verdicts "
+        "unnamed, in each check's totals and verdict. **No rule removes a check**: the verdicts "
         "are reported, not acted on.",
         "",
     ]

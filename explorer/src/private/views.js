@@ -492,7 +492,7 @@ export function makeExt(dash, opts) {
       const rows = usage().filter((r) => r.kind !== 'hook_all');
       const sources = some(dash, 'usage_sources');
       return [panel(P.useHeading, rows.length ? [h('p', { class: 'note' }, P.useNote), asOf('usage_rows'), table([
-        { label: P.colKind, sort: (g) => g.kind, cell: (g) => (g.kind === 'hook' ? 'git hook' : clean(g.kind)) },
+        { label: P.colKind, sort: (g) => g.kind, cell: (g) => (g.kind === 'hook' ? 'check' : clean(g.kind)) },
         col(P.colName, 'name', clean),
         col(P.colUses, 'uses', n, true),
         col(P.colSessions, 'sessions', n, true),

@@ -1500,7 +1500,7 @@ the last run, keeps real work, and records where the agent was corrected,
 interrupted, failed the same tool call repeatedly, turned CI red after a push
 or stopped unfinished. Each record is a short redacted excerpt with a hashed
 session id. Records are grouped into proposal files on adam-agentskills-private's
-`persistent/lessons` branch: a new git-hook check when one could enforce the
+`persistent/lessons` branch: a new check when one could enforce the
 lesson, otherwise a skill or guidance edit, a new skill, a memory note, or a
 fixture candidate that a fixture writer turns into an eval. The layout and
 schema are in that repo's `lessons/README.md`. Commands: DESIGN.md, "Lessons

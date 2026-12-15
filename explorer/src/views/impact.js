@@ -1,5 +1,5 @@
 /* Spend and use: what the loop cost, what agents made (checks, skills,
-   guidance sections), and real-work use of skills and git hook checks by week. */
+   guidance sections), and real-work use of skills and checks by week. */
 import { STRINGS } from '../core/strings.js';
 import { clean, parseTime, dayKeyMs, fmtUtcDay, fmtDay, fmtDayKey, fmtWeekStart, fmtDateTime, fmtCount, fmtUsd } from '../core/format.js';
 import { h, link } from '../core/h.js';
