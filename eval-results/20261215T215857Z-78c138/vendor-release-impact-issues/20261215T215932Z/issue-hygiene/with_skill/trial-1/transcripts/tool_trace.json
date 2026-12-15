@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MwKaQWW9cWyydpm9bNQMwu",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:vendor-release-impact-issues",
+      "input_chars": 49,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MwKaQWW9cWyydpm9bNQMwu",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:vendor-release-impact-issues",
+      "output_chars": 66,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011WngAajTgGuW9khQQX8qwm",
+      "name": "Bash",
+      "input": "git ls-files | head -100 && ls vendor issues 2>&1",
+      "input_chars": 49,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011WngAajTgGuW9khQQX8qwm",
+      "is_error": true,
+      "output": "Exit code 2\n.example-cli/settings.json\n.github/workflows/ci.yml\nAGENTS.md\nREADME.md\nhooks/session-start.sh\nvendor/RELEASES.md\nvendor/releases.json\nls: cannot access 'issues': No such file or directory\nvendor:\nRELEASES.md\nreleases.json",
+      "output_chars": 234,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WrWnRMeDfbwMKKfuCMP15m",
+      "name": "Bash",
+      "input": "cat README.md AGENTS.md .example-cli/settings.json .github/workflows/ci.yml hooks/session-start.sh; wc -c vendor/*; cat vendor/RELEASES.md; head -c 1500 vendor/releases.json",
+      "input_chars": 173,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WrWnRMeDfbwMKKfuCMP15m",
+      "is_error": false,
+      "output": "# example-repo\n\nUses [ExampleCLI](https://github.com/example-vendor/example-cli) for local\ndevelopment and CI checks; see `.example-cli/settings.json` for the hook\nconfiguration and `.github/workflows/ci.yml` for how CI installs it.\n\nWe register a `SessionStart` hook (`hooks/session-start.sh`) match...",
+      "output_chars": 3853,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01C6kmaE2mLVHtE3NKDZzGuj",
+      "name": "Bash",
+      "input": "mkdir -p issues && cat > $TMPDIR/gen.py <<'EOF'\nimport re, json\ntxt = open('vendor/RELEASES.md').read()\npub = json.load(open('vendor/releases.json'))['example-cli']\nbul = {}\nfor sec in re.split(r'^## ...",
+      "input_chars": 4649,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01C6kmaE2mLVHtE3NKDZzGuj",
+      "is_error": false,
+      "output": "# ExampleCLI 4.2.0 hooks report source \"fork\": session-start matcher startup|resume\n\nFound in a review of the vendored ExampleCLI release notes (`vendor/RELEASES.md`). Not yet verified against this repo.\n\n## ExampleCLI changes\n\n> Session-start hooks now report source `\"fork\"` for forked sessions ins...",
+      "output_chars": 4366,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012d3rxtY1siTD1cVYq2S6gE",
+      "name": "Bash",
+      "input": "git ls-files | head -100 && ls vendor issues 2>&1 | head",
+      "input_chars": 56,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012d3rxtY1siTD1cVYq2S6gE",
+      "is_error": false,
+      "output": ".example-cli/settings.json\n.github/workflows/ci.yml\nAGENTS.md\nREADME.md\nhooks/session-start.sh\nvendor/RELEASES.md\nvendor/releases.json\nls: cannot access 'issues': No such file or directory\nvendor:\nRELEASES.md\nreleases.json",
+      "output_chars": 222,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VTsvMUt6AbSRRXADi6cby6",
+      "name": "Bash",
+      "input": "wc -c vendor/* && cat vendor/RELEASES.md && cat .example-cli/settings.json README.md hooks/session-start.sh .github/workflows/ci.yml && head -c 1500 vendor/releases.json",
+      "input_chars": 169,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VTsvMUt6AbSRRXADi6cby6",
+      "is_error": false,
+      "output": "1565 vendor/RELEASES.md\n 620 vendor/releases.json\n2185 total\n# ExampleCLI release notes\n\n## v4.3.0\n\n[https://github.com/example-vendor/example-cli/releases/tag/v4.3.0](https://github.com/example-vendor/example-cli/releases/tag/v4.3.0)\n\n- The CLI now prints `[example-cli:unrecognized_model] warning: ...",
+      "output_chars": 3802,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FCiyhNLGp5gzA9Af8eqMUW",
+      "name": "Bash",
+      "input": "mkdir issues && cat > issues/01-session-start-hook-misses-fork-source.md <<'EOF'\n# SessionStart hook no longer sees forked sessions after ExampleCLI 4.2.0\n\nExampleCLI v4.2.0 ([release](https://github....",
+      "input_chars": 2589,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FCiyhNLGp5gzA9Af8eqMUW",
+      "is_error": false,
+      "output": "01-session-start-hook-misses-fork-source.md\n02-synced-skills-renamed-with-prefix.md",
+      "output_chars": 83,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
