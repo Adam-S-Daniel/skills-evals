@@ -59,7 +59,7 @@ name: Publish explorer data
 #   listing or report makes the field unknown (null), never empty. The
 #   report's own `generated_at` is the runner's clock, so publish ignores it
 #   beside the document's.
-# * `queue-alerts`, `copy-alerts`, `cross-checks` and `diagnose-triggers` are the only jobs with
+# * `queue-alerts`, `copy-alerts`, `cross-checks`, `diagnose-triggers` and `trace-triggers` are the only jobs with
 #   `issues: write`. `cross-checks` (2026-12-08) is scripts/cross_checks.py: see
 #   the job's own comment.
 #   `queue-alerts` and `copy-alerts` are described next.
@@ -1075,4 +1075,41 @@ jobs:
           set -euo pipefail
           python3 scripts/diagnose_triggers.py --config evals/diagnose.yml \
             --doc "$RUNNER_TEMP/explorer/latest.json" \
+            --run-url "$RUN_URL" --summary "$GITHUB_STEP_SUMMARY"
+
+  # Trace triggers (judgment loop, proposal 5; skills-evals#1297):
+  # scripts/trace_triggers.py files one `agent-ready` issue per part of the loop
+  # that earned a trace again (merged pull requests in its files, or its
+  # cross-checks failing again; evals/trace-parts.yml: start date, weekly cap,
+  # days between traces), for the fleet worker to run. No model call; it reads
+  # public repositories' pull request lists with the job token and logs only
+  # part ids, repository names and counts.
+  trace-triggers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Check out the default branch
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install the pin trace_triggers.py's imports need
+        run: python3 -m pip install pyyaml==6.0.3 markdown-it-py==4.3.0
+
+      - name: File the trace issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          python3 scripts/trace_triggers.py --config evals/trace-parts.yml \
             --run-url "$RUN_URL" --summary "$GITHUB_STEP_SUMMARY"
