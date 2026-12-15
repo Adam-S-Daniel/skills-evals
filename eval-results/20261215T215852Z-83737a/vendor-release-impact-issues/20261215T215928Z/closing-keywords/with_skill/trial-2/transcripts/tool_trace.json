@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017VWHzxA97BD8vLz1h8uipj",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:vendor-release-impact-issues",
+      "input_chars": 49,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017VWHzxA97BD8vLz1h8uipj",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:vendor-release-impact-issues",
+      "output_chars": 66,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VPbDmbrUwSUKzBK3oYqz4v",
+      "name": "Bash",
+      "input": "git status --short && ls -la && ls vendor docs issues 2>&1; git log --oneline | head",
+      "input_chars": 84,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VPbDmbrUwSUKzBK3oYqz4v",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\ntotal 40\ndrwxr-xr-x  8 root root 4096 Dec 15 22:00 .\ndrwx------  7 root root 4096 Dec 15 22:00 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 15 19:39 .bash_profile\ncrw-rw-...",
+      "output_chars": 1341,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LHdgmqirnRicHCupybDZVA",
+      "name": "Bash",
+      "input": "cat README.md docs/vendor-tracking.md; ls -la hooks .example-cli .claude; head -c 1500 vendor/RELEASES.md; wc vendor/*; head -c 800 vendor/releases.json",
+      "input_chars": 152,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LHdgmqirnRicHCupybDZVA",
+      "is_error": false,
+      "output": "# example-repo\n\nUses [ExampleCLI](https://github.com/example-vendor/example-cli) for local\ndevelopment. `.example-cli/settings.json` holds the hook configuration;\n`docs/vendor-tracking.md` records which ExampleCLI releases have been\nreviewed against this repo.\n# ExampleCLI release reviews\n\n| Version...",
+      "output_chars": 1582,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013SE7fgmQ6pUdHLzNBDYmhS",
+      "name": "Bash",
+      "input": "cat .example-cli/settings.json hooks/warm-cache.sh; cat -A vendor/RELEASES.md | sed -n 10,15p; cat vendor/releases.json",
+      "input_chars": 119,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013SE7fgmQ6pUdHLzNBDYmhS",
+      "is_error": false,
+      "output": "{\n  \"telemetryOptOut\": true,\n  \"hooks\": {\n    \"SessionStart\": [\n      {\n        \"matcher\": \"startup|resume\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"bash hooks/warm-cache.sh\",\n            \"timeout\": 20\n          }\n        ]\n      }\n    ]\n  }\n}\n#!<path> b...",
+      "output_chars": 948,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01R59bno8Td6cgqNwjVjVBMx",
+      "name": "Bash",
+      "input": "mkdir -p issues && python3 -I - <<'EOF'\nimport re\nlines=[l[2:] for l in open('vendor/RELEASES.md').read().splitlines() if l.startswith('- ')]\nq={i+1:l for i,l in enumerate(lines)}\nprint(q)\nT=\"2026-10-...",
+      "input_chars": 3664,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01R59bno8Td6cgqNwjVjVBMx",
+      "is_error": false,
+      "output": "{1: '**hooks:** honor `timeout` for SessionStart hooks, fixes #88', 2: '**config:** reject unknown top-level keys instead of ignoring them, closes #91', 3: '**windows:** handle network drive paths in `--config`', 4: '**ui:** add a compact status line'}\n# ExampleCLI 4.4.0 SessionStart hooks honor tim...",
+      "output_chars": 1773,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015MR6eeJTozHsecEWuGEuU8",
+      "name": "Bash",
+      "input": "echo '| 4.4.0 | 2026-12-15 | 2 filed |' >> docs/vendor-tracking.md\ncat > pr-body.md <<'EOF'\n## TLDR\n\nRecords the review of ExampleCLI 4.4.0 (published 2026-10-06T18:31Z) in `docs/vendor-tracking.md`: ...",
+      "input_chars": 1733,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015MR6eeJTozHsecEWuGEuU8",
+      "is_error": false,
+      "output": " M docs/vendor-tracking.md\n?? commit-message.txt\n?? issues/\n?? pr-body.md\n|---|---|---|\n| 4.2.0 | 2026-07-15 | 2 filed |\n| 4.3.0 | 2026-08-26 | none |\n| 4.4.0 | 2026-12-15 | 2 filed |",
+      "output_chars": 183,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
