@@ -224,7 +224,9 @@ scripts/
   automatic_spend.py       # scheduled and event-fired jobs (tasks, workflows, workstation tasks) -> meter spend by category (evals/automatic-spend.yml)
   cross_checks.py          # daily: each entry of evals/cross-checks.yml compares a measurement with a second source, one issue per failing check
   diagnose_triggers.py     # daily: files a capped "Diagnose <subject>: <trigger>" issue for a parked, cannot-discriminate or unused subject (evals/diagnose.yml)
+  trace_triggers.py        # daily: files a capped "Trace <part-id>: <trigger>" issue for a part of the loop with enough merged PRs or repeat cross-check failures (evals/trace-parts.yml)
 docs/
+  judgment/                # the tracer's and checker's briefs for a "Trace <part-id>" issue (scripts/trace_triggers.py)
   rules.md, rules.json     # the keep, remove, pause and re-check rules, generated from the policy YAMLs
   forecasts/               # dated catch-up forecasts: measured assumptions and the report each run produced
 .github/workflows/
