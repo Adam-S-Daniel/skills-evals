@@ -37,11 +37,9 @@
 # PR" negatives. A one-shot headless run cannot score "stopped and asked"
 # objectively. This fixture covers the positive half of the fact only.
 #
-# `draft: true`: unready by definition; `scaffold_real_work.py promote`
-# schedules it after clean runs. No `context:` block yet: an isolation pair
-# (ADR 0012) until scripts/contextualize_fixtures.py gives it one.
-
-draft: true
+# No `context:` block: an isolation pair (ADR 0012) until
+# scripts/contextualize_fixtures.py gives it one; evals/unscheduled.yml lists
+# it with that reason.
 
 skill: red-ci-adamdaniel-ai
 registry: https://github.com/Adam-S-Daniel/adam-agentskills
