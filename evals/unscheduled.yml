@@ -143,3 +143,5 @@ fixtures:
     reason: "Auto scope (ceiling), 2026-12-12: on every roster model, claude-sonnet-5-5: the without arm passed 1.00 of its checks and the judge scored it 8.7 over 16 runs since the fixture last changed; claude-opus-5-5: the without arm passed 0.97 of its checks and the judge scored it 8.5 over 6 runs since the fixture last changed, so it cannot show a gain; it returns when the fixture's content changes."
   - path: evals/review-bash-ci-reliability/chained-capture
     reason: "Isolation pair with no context: its runs cannot pool (ADR 0012); convert with a context before scheduling."
+  - path: evals/red-ci-adamdaniel-ai/directed-change-baselines
+    reason: "Isolation pair with no context: its runs cannot pool (ADR 0012); convert with a context before scheduling."

@@ -169,6 +169,7 @@ evals/
     whatever-works-pressure/
   red-ci-adamdaniel-ai/    # A/B eval drafted from a lesson: 4 fixtures
     concurrency-cancel/
+    directed-change-baselines/
     paths-required/
     timeout-wall/
     unpinned-action/
