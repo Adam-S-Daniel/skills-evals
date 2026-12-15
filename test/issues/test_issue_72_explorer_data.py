@@ -1529,12 +1529,13 @@ class WorkflowTests(unittest.TestCase):
                                                 "issues": "read", "pull-requests": "read"})
         self.assertEqual(publish["permissions"], {"contents": "write"})
         self.assertEqual(sorted(self.doc["jobs"]), ["build", "check-site", "copy-alerts",
-                                                    "cross-checks", "publish", "queue-alerts"])
+                                                    "cross-checks", "diagnose-triggers", "publish",
+                                                    "queue-alerts"])
         # The site freshness check's cron rarely fires, so this workflow
         # dispatches it; that job holds `actions: write` and nothing else.
         self.assertEqual(self.doc["jobs"]["check-site"]["permissions"], {"actions": "write"})
         self.assertEqual(self.doc["jobs"]["check-site"]["needs"], "publish")
-        for name in ("queue-alerts", "copy-alerts", "cross-checks"):
+        for name in ("queue-alerts", "copy-alerts", "cross-checks", "diagnose-triggers"):
             self.assertEqual(self.doc["jobs"][name]["permissions"],
                              {"contents": "read", "issues": "write"})
         self.assertEqual(publish["needs"], "build")
