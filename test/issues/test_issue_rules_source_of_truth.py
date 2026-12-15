@@ -40,6 +40,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_rules  # noqa: E402
 import check_rule_restatements as checker  # noqa: E402
+from scheduler_schedules import scheduled_on  # noqa: E402
 
 RULES = json.loads((ROOT / "docs" / "rules.json").read_text(encoding="utf-8"))
 POLICY_FILES = ("gate-policy.yml", "removal-policy.yml", "scope-policy.yml", "hook-policy.yml",
@@ -294,7 +295,8 @@ class WiringTests(unittest.TestCase):
         path = ROOT / ".github" / "workflows" / "rules-consistency.yml"
         text = path.read_text(encoding="utf-8")
         doc = yaml.safe_load(text)
-        self.assertEqual(set(doc[True]), {"schedule", "workflow_dispatch"})
+        on = scheduled_on(doc[True], path.name)
+        self.assertEqual(set(on), {"schedule", "workflow_dispatch"})
         self.assertEqual(doc["permissions"], {"contents": "read", "issues": "write"})
         self.assertEqual(doc["concurrency"], {"group": "rules-consistency",
                                               "cancel-in-progress": False})

@@ -32,6 +32,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import explorer_data  # noqa: E402
 import plan_week  # noqa: E402
 import retire_skill  # noqa: E402
+from scheduler_schedules import scheduled_on  # noqa: E402
 
 WORKFLOW = ROOT / ".github" / "workflows" / "explorer-data.yml"
 SHA_A, SHA_B = "a" * 40, "b" * 40
@@ -1509,13 +1510,14 @@ class WorkflowTests(unittest.TestCase):
         self.on = self.doc.get("on", self.doc.get(True))
 
     def test_triggers(self):
-        self.assertEqual(sorted(self.on), ["schedule", "workflow_dispatch", "workflow_run"])
+        on = scheduled_on(self.on, WORKFLOW.name)
+        self.assertEqual(sorted(on), ["schedule", "workflow_dispatch", "workflow_run"])
         run = self.on["workflow_run"]
         self.assertEqual(run["types"], ["completed"])
         ingest = yaml.safe_load((ROOT / ".github/workflows/routine-eval-ingest.yml")
                                 .read_text(encoding="utf-8"))
         self.assertEqual(run["workflows"], [ingest["name"]])
-        self.assertEqual(len(self.on["schedule"]), 1)
+        self.assertEqual(len(on["schedule"]), 1)
 
     def test_permissions_are_minimal(self):
         self.assertEqual(self.doc["permissions"], {})

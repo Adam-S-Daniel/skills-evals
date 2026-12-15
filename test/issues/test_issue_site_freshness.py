@@ -29,6 +29,7 @@ sys.path.insert(0, str(ROOT / "test"))
 import site_freshness as sf  # noqa: E402
 from lockfile_pins import lock_problem  # noqa: E402
 from prereqs import require_executable, require_prerequisite  # noqa: E402
+from scheduler_schedules import scheduled_on  # noqa: E402
 
 WORKFLOW = ROOT / ".github" / "workflows" / "site-freshness.yml"
 NOW = datetime(2026, 11, 4, 12, 0, 0, tzinfo=timezone.utc)
@@ -466,7 +467,7 @@ class WorkflowTests(unittest.TestCase):
         self.steps = [s for j in self.doc["jobs"].values() for s in j["steps"]]
 
     def test_triggers(self):
-        on = self.doc.get("on", self.doc.get(True))
+        on = scheduled_on(self.doc.get("on", self.doc.get(True)), WORKFLOW.name)
         self.assertEqual(set(on), {"schedule", "workflow_run", "workflow_dispatch"})
         self.assertEqual(on["workflow_run"], {"workflows": ["Site sync"], "types": ["completed"]})
         cron = on["schedule"][0]["cron"]

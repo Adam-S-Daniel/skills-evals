@@ -929,8 +929,10 @@ class PublicationWorkflow(unittest.TestCase):
         # that its tag is locked in actions.lock.
         self.assertTrue(mint["uses"].startswith("actions/create-github-app-token@"))
         self.assertIsNone(lock_problem(mint["uses"], PROPAGATION_YML))
+        # The scheduler's dispatch (asd-fleet-workflow-scheduler[bot]) is the
+        # scheduled run now that the cron lives in .github/scheduler.yml.
         self.assertEqual(mint["if"],
-                         "github.event_name == 'schedule' && "
+                         "(github.event_name == 'schedule' || github.actor == 'asd-fleet-workflow-scheduler[bot]') && "
                          "vars.REGISTRY_READ_APP_CLIENT_ID != ''")
         self.assertEqual(mint["continue-on-error"], "true")
         self.assertEqual(mint["with"], {
@@ -940,7 +942,7 @@ class PublicationWorkflow(unittest.TestCase):
             "repositories": "adam-agentskills-private",
             "permission-contents": "read"})
         self.assertEqual(private["if"],
-                         "github.event_name == 'schedule' && "
+                         "(github.event_name == 'schedule' || github.actor == 'asd-fleet-workflow-scheduler[bot]') && "
                          "steps.registry-token.outcome == 'success'")
         self.assertEqual(private["with"]["token"],
                          "${{ steps.registry-token.outputs.token }}")
@@ -954,7 +956,7 @@ class PublicationWorkflow(unittest.TestCase):
     def test_publication_is_schedule_only_and_write_auth_is_step_local(self):
         job = self.workflow["jobs"]["coverage-publish"]
         self.assertEqual(job["if"],
-                         "github.event_name == 'schedule' && needs.coverage.result == 'success'")
+                         "(github.event_name == 'schedule' || github.actor == 'asd-fleet-workflow-scheduler[bot]') && needs.coverage.result == 'success'")
         self.assertEqual(job["needs"], "coverage")
         self.assertEqual(job["permissions"], {"contents": "write"})
         self.assertEqual(job["concurrency"]["group"], "real-eval")

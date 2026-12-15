@@ -45,6 +45,7 @@ sys.path.insert(0, str(ROOT / "test"))
 import eval_scope  # noqa: E402
 import skill_usage  # noqa: E402
 from lockfile_pins import lock_problem  # noqa: E402
+from scheduler_schedules import scheduled_on  # noqa: E402
 
 WORKFLOW = ROOT / ".github/workflows/eval-scope.yml"
 NOW = "2026-11-03T14:00:00Z"
@@ -775,7 +776,8 @@ class WorkflowTests(unittest.TestCase):
         cls.on = cls.doc.get("on", cls.doc.get(True))
 
     def test_triggers(self):
-        self.assertEqual(set(self.on), {"workflow_run", "schedule", "workflow_dispatch"})
+        on = scheduled_on(self.on, WORKFLOW.name)
+        self.assertEqual(set(on), {"workflow_run", "schedule", "workflow_dispatch"})
         self.assertNotIn("push", self.on)
         self.assertNotIn("pull_request", self.on)
         self.assertNotIn("pull_request_target", self.on)
@@ -784,7 +786,7 @@ class WorkflowTests(unittest.TestCase):
         ingest = yaml.safe_load(
             (ROOT / ".github/workflows/routine-eval-ingest.yml").read_text(encoding="utf-8"))
         self.assertEqual(run["workflows"], [ingest["name"]])
-        self.assertEqual(len(self.on["schedule"]), 1)
+        self.assertEqual(len(on["schedule"]), 1)
         # Success only, on the default branch.
         cond = self.doc["jobs"]["plan"]["if"]
         self.assertIn("workflow_run.conclusion == 'success'", cond)

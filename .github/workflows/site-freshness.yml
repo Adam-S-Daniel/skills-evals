@@ -33,8 +33,6 @@
 name: Site freshness
 
 on:
-  schedule:
-    - cron: '23 * * * *'
   workflow_run:
     workflows: [Site sync]
     types: [completed]
