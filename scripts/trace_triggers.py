@@ -232,7 +232,7 @@ class Reader:
             items = retire_skill._json_lines(text)
             for item in items:
                 try:
-                    updated = slug_time(item["updated_at"])
+                    slug_time(item["updated_at"])  # malformed means an error, not a skip
                     merged = slug_time(item["merged_at"]) if item.get("merged_at") else None
                     number, login = item["number"], item.get("login") or ""
                 except (KeyError, AttributeError, ValueError, TypeError) as exc:
