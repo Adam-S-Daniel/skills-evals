@@ -57,7 +57,7 @@ function buildTerms(you) {
   return {
   skill: { label: 'Skill', text: 'A page of instructions Claude reads before a certain kind of task. The improvement loop evaluates each skill and keeps, revises or removes it by the results.' },
   section: { label: 'Guidance section', text: 'One topic, under its own heading, in the guidance Claude reads at the start of every working session on ' + whose + ' projects.' },
-  subject: { label: 'Target', text: 'What is being measured: a check, a skill or a guidance section.' },
+  subject: { label: 'Target', text: 'What is being measured: a hard check, a skill or a guidance section.' },
   eval: { label: 'Eval', text: 'One fixed task (the fixture) plus the checks that score it.' },
   fixture: { label: 'Fixture', text: 'The fixed task inside an eval: one small practice task, the same every time.' },
   arm: { label: 'Arm', text: 'One way of running a task, such as with the skill or without it. Each eval run compares arms.' },

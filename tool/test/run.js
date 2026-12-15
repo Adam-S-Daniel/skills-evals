@@ -929,7 +929,7 @@ test('the skills view lists new-skill and skill items with kind, source, seen, d
   const rows = lessonRows(sec);
   eq(rows.length, 6, 'three miner rows, then three issue rows');
   eq(rows[0].join(' | '), 'Bash make commands kept failing | New skill idea | Session transcripts (Windows and WSL) a tool call kept failing ×7 | 7 times | Oct 1 | Oct 29 | Draft #41 (open)');
-  eq(rows[1].join(' | '), 'Red CI after pushes in example-site | New skill idea | Session transcripts (WSL) CI went red after a push ×5 | 5 times | Oct 2 | Oct 28 | The daily drafter takes the eligible proposal with the most evidence; some are skipped for good (sent to a check, already covered, or rejected).');
+  eq(rows[1].join(' | '), 'Red CI after pushes in example-site | New skill idea | Session transcripts (WSL) CI went red after a push ×5 | 5 times | Oct 2 | Oct 28 | The daily drafter takes the eligible proposal with the most evidence; some are skipped for good (sent to a hard check, already covered, or rejected).');
   eq(rows[2].join(' | '), 'example-skill-alpha | Change to a skill | Session transcripts (cloud) a rule the owner stated ×3 | 3 times | Oct 10 | Oct 20 | Queued for the loop: raises this skill\'s priority for an eval run');
   const hrefs = P.findAll(sec, (n) => n.tag === 'a').map((n) => n.attrs.href);
   eq(hrefs[0], 'https://github.com/Adam-S-Daniel/adam-agentskills/pull/41');
@@ -948,7 +948,7 @@ test('the guidance view lists guidance items by their heading', () => {
 
 test('the left-out note counts memory notes, git checks and private subjects, omitting zero parts', () => {
   const t = P.textOf(lessonsSection(fixture, 'skills'));
-  ok(t.includes('Left out on purpose: 2 personal memory notes, 1 proposed check and 4 about private skills or repos. No session text is published.'), t);
+  ok(t.includes('Left out on purpose: 2 personal memory notes, 1 proposed hard check and 4 about private skills or repos. No session text is published.'), t);
   const one = P.textOf(lessonsSection({ lessons: { date: '2026-10-30', items: [], left_out: { memory_note: 0, agent_check: 0, private: 1, other: 3 } } }, 'skills'));
   ok(one.includes('Left out on purpose: 1 about private skills or repos. No session text is published.'), one);
   ok(one.includes(P.STRINGS.lessonsEmptySkills), one);

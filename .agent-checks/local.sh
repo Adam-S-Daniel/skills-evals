@@ -13,7 +13,7 @@
 #
 # Also refuses "git hook check" in the explorer's source. A check runs from
 # local git hooks AND as the required agent-checks status check in CI (the
-# enforcement), so the explorer calls one a "check" and names git hooks only
+# enforcement), so the explorer calls one a "hard check" and names git hooks only
 # as where it runs locally (fleet terms: the header of .githooks/agent-checks).
 set -u
 
@@ -35,7 +35,7 @@ done
 for path in "${paths[@]}"; do
   case "$path" in explorer/src/*) ;; *) continue ;; esac
   if hit=$(show "$path" | grep -inE -m1 'git[- ]hook checks?') ; then
-    echo "agent-checks (local): $path says \"git hook check\" (${hit%%:*}). A check runs in local git hooks and in CI, which enforces it, so call it a \"check\" and name git hooks only as where it runs locally." >&2
+    echo "agent-checks (local): $path says \"git hook check\" (${hit%%:*}). A check runs in local git hooks and in CI, which enforces it, so call it a \"hard check\" (\"check\" for short) and name git hooks only as where it runs locally." >&2
     status=1
   fi
 done
