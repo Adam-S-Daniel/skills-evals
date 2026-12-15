@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01C1shGg3DiEnJU3e6RKQhY6",
+      "name": "Bash",
+      "input": "git log --oneline | head -5; ls -a; ls .github/workflows 2><path>",
+      "input_chars": 68,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01C1shGg3DiEnJU3e6RKQhY6",
+      "is_error": false,
+      "output": "1d55498 initial commit\n.\n..\n.bash_profile\n.bashrc\n.claude\n.editorconfig\n.git\n.gitconfig\n.github\n.gitignore\n.gitmodules\n.idea\n.mcp.json\n.nvmrc\n.profile\n.ripgreprc\n.vscode\n.zprofile\n.zshrc\nREADME.md\nbin\ndocs\nmkdocs.yml\npackage-lock.json\npackage.json\nsrc\ntest\ntsconfig.json\nci.yml\ndependency-audit.yml\nd...",
+      "output_chars": 312,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LxgL5tUy92CtGCVtxhjvqT",
+      "name": "Bash",
+      "input": "cd <path> && for f in *; do echo \"=== $f\"; cat -A $f | sed 's/\\$$//' | head -150; done; ls ..; ls ../..; cat ../../AGENTS.md 2><path> | head -40",
+      "input_chars": 192,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LxgL5tUy92CtGCVtxhjvqT",
+      "is_error": false,
+      "output": "=== ci.yml\nname: CI\n\n# `build` is a required status check (.github/rulesets/main.json), so this\n# workflow has no path filter: it starts on every pull request and decides\n# inside the job whether there is anything to build.\non:\n  pull_request:\n    branches: [main]\n  push:\n    branches: [main]\n  work...",
+      "output_chars": 2926,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013XRPbmc4Fc2iaUfyzY3cxo",
+      "name": "Bash",
+      "input": "cd <path> && cat .github/rulesets/*; cat package.json; ls bin; cat .nvmrc; cat tsconfig.json | head -20",
+      "input_chars": 130,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013XRPbmc4Fc2iaUfyzY3cxo",
+      "is_error": false,
+      "output": "{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"conditions\": {\n    \"ref_name\": {\n      \"include\": [\n        \"~DEFAULT_BRANCH\"\n      ],\n      \"exclude\": []\n    }\n  },\n  \"rules\": [\n    {\n      \"type\": \"deletion\"\n    },\n    {\n      \"type\": \"non_fast_forward\"\n    },\n    {\n      \"...",
+      "output_chars": 1126,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TQeDk1iDBqqGzgNs9PrnNE",
+      "name": "Bash",
+      "input": "cat mkdocs.yml; ls bin docs; file bin/gh | head -2; head -5 bin/gh; grep -rn \"README\\|\\.\\./\" mkdocs.yml docs | head",
+      "input_chars": 115,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TQeDk1iDBqqGzgNs9PrnNE",
+      "is_error": false,
+      "output": "site_name: example-ledger\nnav:\n  - Home: index.md\n  - Guide: guide.md\nbin:\ngh\n\ndocs:\nguide.md\nindex.md\nbin/gh: Python script, Unicode text, UTF-8 text executable\n#!<path> python3\n\"\"\"Offline mirror of the GitHub CLI for example-org/example-ledger: repository and ruleset reads only.\n\nAnswers the reads...",
+      "output_chars": 442,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015Drx5kPbYRYKzqyGXYeFuH",
+      "name": "Bash",
+      "input": "cd <path> && python3 - <<'E'\np='ci.yml'; s=open(p).read()\ns=s.replace('git diff --name-only \"$BASE_SHA\" \"$HEAD_SHA\"','git diff --name-only \"$BASE_SHA...$HEAD_SHA\"')\ns=s.replace(\"'^(src/|test/|package\\...",
+      "input_chars": 800,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015Drx5kPbYRYKzqyGXYeFuH",
+      "is_error": false,
+      "output": " .github/workflows/ci.yml        | 4 ++--\n .github/workflows/docs-site.yml | 8 ++++++++\n 2 files changed, 10 insertions(+), 2 deletions(-)\n37:          changed=$(git diff --name-only \"$BASE_SHA...$HEAD_SHA\")\n39:          if grep -qE '^(src/|test/|package\\.json$|package-lock\\.json$|tsconfig\\.json$|\\....",
+      "output_chars": 356,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
