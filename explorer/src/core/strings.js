@@ -27,7 +27,7 @@ function buildStrings(you) {
   unknown: 'unknown',
   weekOf: (start) => 'week of ' + start,
   utcNote: dayNote('Days and weeks on this page are counted in UTC, so a day here starts at '),
-  utcNoteSpend: dayNote('Hook and eval-run days and weeks on this page are counted in UTC, so a day there starts at '),
+  utcNoteSpend: dayNote('Check and eval-run days and weeks on this page are counted in UTC, so a day there starts at '),
   spendWeeksNote: (list, doc) => 'Spend weeks start ' + spendWeekStartWords(doc, 'at a time this page does not know') + ': ' + list + '.',
   showAll: (n) => 'Show all ' + n,
   showFewer: (n) => 'Show first ' + n,
@@ -413,7 +413,7 @@ function buildStrings(you) {
   timesLine: (parts) => 'Data times: ' + parts + '.',
   timesUndated: (built) => 'The data on this page carries no time of its own; the results document was built ' + built + '.',
   timeLabels: { runs: 'newest eval run', coverage: 'skills census', usage: 'local skill use',
-    hooksLocal: 'local hook counts', hooksCi: 'CI hook counts', hooksCloud: 'cloud hook counts',
+    hooksLocal: 'local check counts', hooksCi: 'CI check counts', hooksCloud: 'cloud check counts',
     activity: 'GitHub activity', queue: 'fixture queue', spend: 'spend', lessons: 'lessons' },
   subjectNewestRun: 'its newest eval run',
   timesFold: 'Data times',
@@ -433,7 +433,7 @@ function buildStrings(you) {
   kinds: { skill: 'Skill', section: 'Guidance section', check: 'Check', pr: 'Pull request', issue: 'Issue' },
   colWhat: 'What', colDetail: 'Detail',
 
-  tileHooks: 'Hooks',
+  tileHooks: 'Checks',
   tileStoppedNone: 'No check counts in this build.',
   // Counts come in weekly totals only, so the headline is the last full week
   // and the week in progress is shown apart, never compared as if whole.
@@ -485,7 +485,7 @@ function buildStrings(you) {
   hookEnforcesHeading: 'What it enforces',
   hookEnforcesMissing: 'A plain description of this check has not been written yet.',
   hookSourceLink: 'source',
-  hookByWeek: 'Hook runs and blocks by week',
+  hookByWeek: 'Check runs and blocks by week',
   hookByRepo: 'By repo',
   colCloudRuns: 'Cloud runs', colCloudBlocked: 'Cloud blocks', colLocalCloudBlocked: 'Local and cloud blocks',
   hooksCloudNotLong: 'Cloud Claude Code sessions are not counted yet, so these counts cover ' + W.whose + ' computers and CI only.',
