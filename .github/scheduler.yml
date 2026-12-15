@@ -7,12 +7,6 @@ credit-lane.yml:
   schedules:
     - cron: "41 */3 * * *"
 
-dependabot-auto-merge.yml:
-  # Daily sweep. It also lands PRs stranded mid-batch the way cms-platform
-  # hit in #118-122: see job `sweep`'s header comment.
-  schedules:
-    - cron: "17 6 * * *"
-
 draft-fixtures-follow.yml:
   schedules:
     - cron: "7,37 * * * *"
