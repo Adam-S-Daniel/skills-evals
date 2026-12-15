@@ -250,13 +250,17 @@ def replay_priced_questions(fixed: bool):
 
 def replay_broken_issue(fixed: bool):
     # skills-evals#1038: a half-built-or-broken finding left open for a week.
-    # Held (on-hold) and cross-check issues of any age are not this rule's.
+    # Held (on-hold), claimed or blocked (agent-working, agent-blocked; e.g.
+    # _agent-guidance#698, held to Dec 29) and cross-check issues of any age
+    # are not this rule's.
     old = 2 if fixed else 9
     rows = [issue(1038, "Site freshness check is failing", ["half-built-or-broken"], created=old),
             issue(1039, "text", ["half-built-or-broken", "on-hold"], created=30),
             issue(1040, "Finding-ID: skills-evals/cross-check-example", ["half-built-or-broken"],
                   created=30),
-            issue(1041, "text", ["agent-ready"], created=30)]
+            issue(1041, "text", ["agent-ready"], created=30),
+            issue(1042, "text", ["half-built-or-broken", "agent-working"], created=30),
+            issue(1043, "text", ["half-built-or-broken", "agent-blocked"], created=30)]
     return doc_base(), FakeGh(issues={EX: rows, "Adam-S-Daniel/_agent-guidance": []}), None
 
 

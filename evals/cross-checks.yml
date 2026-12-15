@@ -262,8 +262,9 @@ checks:
     description: >-
       No issue labeled half-built-or-broken may stay open past a week in
       skills-evals or _agent-guidance (an owner hold is the on-hold label; a
-      failing cross-check's own issue is the repeat-failure rule's, not this
-      one's). A monitor's finding that nobody closes is the same state, seen
+      claimed or blocked issue, agent-working or agent-blocked, is the stale
+      claim sweep's; a failing cross-check's own issue is the repeat-failure
+      rule's, not this one's). A monitor's finding that nobody closes is the same state, seen
       from the other side.
     caught:
       case: >-
@@ -279,7 +280,7 @@ checks:
         - Adam-S-Daniel/skills-evals
         - Adam-S-Daniel/_agent-guidance
       labels_any: [half-built-or-broken]
-      labels_none: [on-hold]
+      labels_none: [on-hold, agent-working, agent-blocked]
       body_not_regex: 'Finding-ID: skills-evals/cross-check-'
 
   - id: guidance-usage-records-recent
