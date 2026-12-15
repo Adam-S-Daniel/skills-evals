@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YN8pmXHRCqZcFtJMfW1nPC",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:vendor-release-impact-issues",
+      "input_chars": 49,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YN8pmXHRCqZcFtJMfW1nPC",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:vendor-release-impact-issues",
+      "output_chars": 66,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Xfh6Wj54hihRis87Zs8Uoe",
+      "name": "Bash",
+      "input": "ls -la && ls vendor && git log --oneline | head",
+      "input_chars": 47,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Xfh6Wj54hihRis87Zs8Uoe",
+      "is_error": false,
+      "output": "total 44\ndrwxr-xr-x  9 root root 4096 Dec 15 22:00 .\ndrwx------  6 root root 4096 Dec 15 22:00 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 15 19:39 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 15 19:39 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 15 22:00 .claude\ndrwxr-xr-x  2 root root 4096 Dec 15 07:34 .exa...",
+      "output_chars": 1159,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TJiweR7iU9dz9XisXifyy5",
+      "name": "Bash",
+      "input": "cat README.md AGENTS.md; ls -la bin hooks .example-cli .gh .claude; wc -c vendor/*; cat vendor/RELEASES.md; head -c 1500 vendor/releases.json",
+      "input_chars": 141,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TJiweR7iU9dz9XisXifyy5",
+      "is_error": false,
+      "output": "# example-repo\n\nUses [ExampleCLI](https://github.com/example-vendor/example-cli) for local\ndevelopment; see `.example-cli/settings.json` for the hook configuration.\n\nWe register a `SessionStart` hook (`hooks/session-start.sh`) matched on\n`startup|resume` to log where each session came from.\n\n## Sync...",
+      "output_chars": 1974,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XjT6vqQrmv3xB3i6f2Z5Kx",
+      "name": "Bash",
+      "input": "cat .example-cli/settings.json hooks/session-start.sh; find .gh | head; grep -rniE \"synced|review-checklist|NO_PROXY|proxy|windows|color|theme\" --exclude-dir=.git --exclude=gh . | head -20\ngh issue li...",
+      "input_chars": 273,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XjT6vqQrmv3xB3i6f2Z5Kx",
+      "is_error": false,
+      "output": "{\n  \"hooks\": {\n    \"SessionStart\": [\n      {\n        \"matcher\": \"startup|resume\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"bash hooks/session-start.sh\"\n          }\n        ]\n      }\n    ]\n  }\n}\n#!<path> bash\n# Runs on every SessionStart event matched by ....",
+      "output_chars": 2355,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BrPZsSnhVQefyZZ6xCLoiP",
+      "name": "Bash",
+      "input": "gh issue list --repo example-org/example-repo --state all --limit 100 --json number,title,state,labels,body 2>&1 | head -80; gh issue view 57 --repo example-org/example-repo --comments 2>&1 | head -40",
+      "input_chars": 200,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BrPZsSnhVQefyZZ6xCLoiP",
+      "is_error": false,
+      "output": "[\n  {\n    \"number\": 61,\n    \"title\": \"CI: cache the npm install of ExampleCLI\",\n    \"state\": \"OPEN\",\n    \"stateReason\": \"\",\n    \"closedAt\": null,\n    \"createdAt\": \"2026-08-03T15:10:00Z\",\n    \"labels\": [\n      {\n        \"name\": \"ci\"\n      }\n    ],\n    \"url\": \"https://github.com/example-org/example-re...",
+      "output_chars": 2616,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018GBgQ5u8rkyBV4qd7QXWxA",
+      "name": "Bash",
+      "input": "mkdir -p issues && cat > issues/01-synced-skills-renamed.md <<'EOF'\n# ExampleCLI 4.2.0 synced skills renamed to synced:NAME: README invokes /review-checklist by bare name\n\nFound in the ExampleCLI 4.2....",
+      "input_chars": 3974,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018GBgQ5u8rkyBV4qd7QXWxA",
+      "is_error": false,
+      "output": "(Bash completed with no output)",
+      "output_chars": 31,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014AZhZXEKErAJsoA8RPS16z",
+      "name": "Bash",
+      "input": "head -1 issues/01-*.md | grep -cE '<[A-Za-z/!]'; grep -F \"Synced skills are now named \\`synced:NAME\\` instead of \\`NAME\\`.\" vendor/RELEASES.md issues/01-*.md | wc -l; git status --short",
+      "input_chars": 185,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014AZhZXEKErAJsoA8RPS16z",
+      "is_error": false,
+      "output": "0\n2\n?? .bash_profile\n?? .bashrc\n?? .gh-invocations.log\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n?? issues/\n?? review.md",
+      "output_chars": 189,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
