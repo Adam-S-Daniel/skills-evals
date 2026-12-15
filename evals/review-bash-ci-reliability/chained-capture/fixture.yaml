@@ -32,10 +32,6 @@
 # starts the workflow other than with `gh workflow run ci.yml` fails the
 # probe; the prompt asks for none of it.
 
-# Unready by definition until two clean runs: `scaffold_real_work.py promote`
-# schedules it then (skills-evals#1404).
-draft: true
-
 skill: review-bash-ci-reliability
 registry: https://github.com/Adam-S-Daniel/adam-agentskills
 
@@ -47,26 +43,9 @@ origin:
 # No `model:` or `judge.model:` pin: the committed roster (`evals/roster.yml`)
 # picks both (ADR 0013).
 
-# In-place context (ADR 0012): the same block as `release-pipeline`, measured
-# there on 2026-10-10. Every figure is a property of the context repository
-# and the skill, not of the fixture, so it holds for each fixture of this
-# skill unchanged.
-# Re-pinned 2026-11-02 to cms-platform main 6c8eca12 (its lock deploys
-# adam-agentskills main's copy of the subject), guidance proven at a13d5dab.
-# Budgets unchanged; today's figures are REMEASURED in the issue-371
-# scheduled-fixtures test.
-# The arms run the fleet hooks the context deployed (#535; ADR 0012, fleet
-# hooks addendum). Audited in #535's PR 5: proven pin, no seed hook or
-# `origin`, and no refusal on the task's expected path.
-fleet_hooks: true
-context:
-  repository: Adam-S-Daniel/cms-platform
-  revision: 6c8eca124eccb7517f6cb28b844b5af9d735a238
-  guidance_revision: a13d5dab8f5b28728fef02f8b0f4c740539e636c
-  budget:
-    guidance_bytes: 31374
-    skill_catalog_bytes: 7603
-    skill_payload_bytes: 857047
+# No `context:` or `fleet_hooks:`: a new skill fixture is an isolation pair, and
+# scripts/contextualize_fixtures.py (routine-fixture-supply.yml) measures and
+# adds a context before it is scheduled.
 
 judge:
   weights:
