@@ -59,8 +59,6 @@ fixtures:
     reason: "Scope decision 2026-11-03: both arms pass every check, so the fixture cannot show a gain; dropped from the removal side. Rechecked 2026-11-14, holds: fails criterion 4 (the fixture is unchanged since its in-place context was added 2026-11-03 03:46 UTC, and both runs after that, 20261103T055107Z-24fcbb on Sonnet 5.5 and 20261103T122112Z-bc90a8 on Opus 5.5, have the without arm at 4/4 checks) and now criterion 1 (the local census of 2026-11-14 records no use of tool-powershell in 8 weeks)."
   - path: evals/pdf-ocr-audit
     reason: "Auto scope (zero-use), 2026-11-03: no recorded use of the skill in the last 8 weeks on the surfaces it reaches; it returns when the skill is used again."
-  - path: evals/windows-elevation-from-wsl
-    reason: "Auto scope (zero-use), 2026-11-03: no recorded use of the skill in the last 8 weeks on the surfaces it reaches; it returns when the skill is used again."
   - path: evals/tool-powershell/preview-before-delete
     reason: "Auto scope (zero-use), 2026-11-03: no recorded use of the skill in the last 8 weeks on the surfaces it reaches; it returns when the skill is used again."
   - path: evals/tool-powershell/protected-path-cleanup
