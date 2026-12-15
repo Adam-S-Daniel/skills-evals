@@ -29,6 +29,7 @@ import fixture_pr_gate  # noqa: E402
 WORKFLOW = ROOT / ".github/workflows/eval.yml"
 sys.path.insert(0, str(ROOT / "test"))
 from lockfile_pins import lock_problem  # noqa: E402
+from scheduler_schedules import scheduled_on  # noqa: E402
 REVIEWED = ["evals/embeddable-tool-pages",
             "evals/review-bash-ci-reliability/release-pipeline",
             "evals/skills-doctor/bucketed-account-store",
@@ -716,7 +717,7 @@ class WeeklyRoutineCallerTests(unittest.TestCase):
 
     def test_weekly_caller_plans_by_band_and_leaves_fire_credentials_separate(self):
         workflow = self.workflow()
-        trigger = workflow.get("on", workflow.get(True))
+        trigger = scheduled_on(workflow.get("on", workflow.get(True)), "routine-eval-weekly.yml")
         # A manual dispatch runs the sweep when GitHub skips the schedule
         # (2026-10-27); it takes no inputs. The top-up after each ingest
         # (and after the daily health audit, the backstop) spends room that

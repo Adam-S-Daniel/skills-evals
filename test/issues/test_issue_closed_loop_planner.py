@@ -35,6 +35,7 @@ import improve_outcomes as io_mod  # noqa: E402
 import compute_gates as plan_week_compute_gates  # noqa: E402
 import gates  # noqa: E402
 import plan_week  # noqa: E402
+from scheduler_schedules import scheduled_on  # noqa: E402
 
 NOW = datetime(2026, 10, 27, 7, 0, 0, tzinfo=timezone.utc)
 LIMITS = {"weekly_cap": 0.30, "per_run_cap": 0.03, "per_run_overrun": 0.005,
@@ -2738,11 +2739,12 @@ class WatchdogTests(unittest.TestCase):
 
     def test_the_watchdog_workflow_shape(self):
         doc = yaml.safe_load((ROOT / ".github/workflows/routine-eval-watchdog.yml").read_text())
-        triggers = doc.get("on", doc.get(True))
+        triggers = scheduled_on(doc.get("on", doc.get(True)), "routine-eval-watchdog.yml")
         # workflow_run would be a fourth level after push, ingest and sweep.
         self.assertEqual(sorted(triggers), ["schedule", "workflow_dispatch"])
         self.assertEqual(doc["concurrency"], {
-            "group": "routine-eval-watchdog-${{ github.event_name }}",
+            "group": "routine-eval-watchdog-${{ (github.event_name == 'schedule' || "
+                     "github.actor == 'asd-fleet-workflow-scheduler[bot]') && 'check' || 'wait' }}",
             "cancel-in-progress": True})
         self.assertEqual(doc["permissions"], {})
         job = doc["jobs"]["watch"]
@@ -2750,7 +2752,7 @@ class WatchdogTests(unittest.TestCase):
         self.assertGreater(job["timeout-minutes"] * 60, plan_week.WATCHDOG_MAX_WAIT)
         steps = {s.get("id"): s for s in job["steps"]}
         self.assertEqual(steps["watch"]["env"]["MODE"],
-                         "${{ github.event_name == 'schedule' && 'check' || 'wait' }}")
+                         "${{ (github.event_name == 'schedule' || github.actor == 'asd-fleet-workflow-scheduler[bot]') && 'check' || 'wait' }}")
         self.assertIn('plan_week.py watchdog --mode "$MODE"', steps["watch"]["run"])
         replan = job["steps"][-1]
         self.assertEqual(replan["if"], "steps.watch.outputs.dispatch == 'true'")

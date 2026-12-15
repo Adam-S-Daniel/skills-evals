@@ -112,9 +112,10 @@ permissions:
 # share a ref: without it they cancel each other, and a cancelled run is not
 # failure(), so `report` would stay silent about a day's probe never having
 # run. Two pushes to the same pull request still share a group, which is what
-# keeps iteration cheap.
+# keeps iteration cheap. The workflow scheduler's dispatch (asd-fleet-workflow-scheduler[bot]) is
+# the scheduled run, so it takes the schedule's group, not a manual run's.
 concurrency:
-  group: propagation-${{ github.event_name }}-${{ github.ref }}
+  group: propagation-${{ github.actor == 'asd-fleet-workflow-scheduler[bot]' && 'schedule' || github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
