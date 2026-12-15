@@ -573,16 +573,16 @@ await test('times line: the summary dates every source by its own time, and a pa
   const fold = findAll(node, (n) => n.tag === 'details' && String(n.attrs && n.attrs.class || '').includes('asof-times'))[0];
   ok(fold && !fold.attrs.open, 'the data times fold is shut by default');
   const days = findAll(fold, (n) => n.tag === 'li').map((n) => textOf(n).replace(/\s+/g, ' ').trim());
-  eq(days[0], 'Nov 14 removal PRs (opened by "remove" verdicts), lesson funnel, fixture checks 7:37 PM \u00b7 local skill use 12:37 PM \u00b7 local hook counts 12:37 PM \u00b7 CI hook counts 8:49 AM', 'newest Eastern day first, newest time first, what the build read merged into its day: ' + days.join(' | '));
+  eq(days[0], 'Nov 14 removal PRs (opened by "remove" verdicts), lesson funnel, fixture checks 7:37 PM \u00b7 local skill use 12:37 PM \u00b7 local check counts 12:37 PM \u00b7 CI check counts 8:49 AM', 'newest Eastern day first, newest time first, what the build read merged into its day: ' + days.join(' | '));
   eq(days[1], 'Nov 12 skills census 11:53 AM');
   eq(days[2], 'Nov 11 newest eval run 9:26 PM');
   eq(days.length, 3, 'no "Read at build" row: ' + days.join(' | '));
   const alone = findAll(renderRoute(doc({ generated_at: '2026-11-15T00:37:06Z', newest_run: '2026-11-12T02:26:42Z' }), { name: 'summary', id: null }, {}), (n) => n.tag === 'li' && /fixture checks/.test(textOf(n))).map((n) => textOf(n).replace(/\s+/g, ' ').trim());
   ok(alone.length === 1 && /^Nov 14 .*fixture checks 7:37 PM/.test(alone[0]), 'the build day gets a row when no source shares it: ' + alone.join(' | '));
   ok(!sum.includes('Data read between'), sum);
-  ok(!sum.includes('cloud hook counts'), 'an undated source is left out, never given the document time: ' + sum);
+  ok(!sum.includes('cloud check counts'), 'an undated source is left out, never given the document time: ' + sum);
   const hooks = textOf(renderRoute(d, { name: 'hooks', id: null }, {})).replace(/\s+/g, ' ');
-  ok(hooks.includes('Data times: local hook counts Nov 14, 2026, 12:37 PM ET \u00b7 CI hook counts Nov 14, 2026, 8:49 AM ET.'), hooks);
+  ok(hooks.includes('Data times: local check counts Nov 14, 2026, 12:37 PM ET \u00b7 CI check counts Nov 14, 2026, 8:49 AM ET.'), hooks);
   ok(!hooks.includes('skills census'), 'the hooks page does not date the census: ' + hooks);
   const old = textOf(renderRoute(doc({ generated_at: '2026-11-15T00:37:06Z', hooks: Object.assign({}, d.hooks, { read_at: undefined }) }), { name: 'hooks', id: null }, {})).replace(/\s+/g, ' ');
   ok(old.includes('carries no time of its own; the results document was built Nov 14, 2026, 7:37 PM ET.'), 'undated hook counts are not stamped with the build time as if it were theirs: ' + old);
@@ -1248,11 +1248,11 @@ await test('R3 recommendation 5: the changes list is the last 30 days, newest fi
 });
 await test('R3 recommendation 5: the page shows the list with When, Change, Target, Why, Pull request and Undo, and removals only on #/changes/removed', () => {
   const t = flat(renderRoute(CHDOC(), { name: 'changes', id: null }, {}));
-  for (const w of ['What the loop changed', 'Edited skill', 'New skill', 'Removed skill', 'New git hook check', 'Removed guidance section', 'Why', 'Undo', 'Nov 10', 'adam-agentskills #142', 'Revert']) ok(t.includes(w), w);
+  for (const w of ['What the loop changed', 'Edited skill', 'New skill', 'Removed skill', 'New hard check', 'Removed guidance section', 'Why', 'Undo', 'Nov 10', 'adam-agentskills #142', 'Revert']) ok(t.includes(w), w);
   ok(t.indexOf('Nov 10') < t.indexOf('Nov 7') && t.indexOf('Nov 7') < t.indexOf('Nov 5'), 'newest first');
   const only = flat(renderRoute(CHDOC(), parseRoute('#/removed', '', Object.keys(ROUTE_GROUPS)), {}));
   ok(only.includes('old-skill') && only.includes('old-section') && only.includes('ancient'), 'every removal, whenever');
-  ok(!only.includes('Edited skill') && !only.includes('New git hook check'), 'nothing else');
+  ok(!only.includes('Edited skill') && !only.includes('New hard check'), 'nothing else');
   const hrefs = findAll(renderRoute(CHDOC(), { name: 'changes', id: null }, {}), (n) => n.tag === 'a').map((n) => n.attrs.href);
   ok(hrefSet(hrefs).has('#/changes/removed') && hrefSet(hrefs).has('#/skills/workflow-path-audit'), 'the filter and the subject pages');
 });
