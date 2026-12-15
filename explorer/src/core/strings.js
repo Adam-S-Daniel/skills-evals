@@ -606,7 +606,9 @@ function buildStrings(you) {
     removeSkill: 'Its eval runs showed no benefit, or it went unused.',
     removeSection: 'Its eval runs showed no benefit on any model.',
     checkRan: (runs, blocked) => 'Added by an agent; it has run ' + runs + ' times and blocked ' + blocked + '.',
-    checkNew: 'Added by an agent; it has not run yet.',
+    checkRanAtLeast: (runs, blocked) => 'Added by an agent; it has run at least ' + runs + ' times (CI runs are not counted) and blocked ' + blocked + '.',
+    checkCiBlocked: (blocked) => 'Added by an agent; it runs in CI, where runs are not counted, and has blocked ' + blocked + '.',
+    checkNew: 'Added by an agent; no run is recorded yet (CI runs are not counted).',
     newSection: 'Added by an agent; its eval runs have not decided it yet.'
   },
   colChange: 'Change', colWhy: 'Why', colUndo: 'Undo',
@@ -626,6 +628,8 @@ function buildStrings(you) {
      each check, so the sum counts check executions, not hook runs (2026-12-08:
      89,119 were labeled runs). */
   agentMadeImpact: { check: (runs, blocked) => runs + (runs === '1' ? ' run, ' : ' runs, ') + blocked + ' blocked',
+    checkAtLeast: (runs, blocked) => 'at least ' + runs + ' runs (CI not counted), ' + blocked + ' blocked',
+    checkCi: (blocked) => 'CI runs not counted, ' + blocked + ' blocked',
     checks: (n, blocked) => n + (n === '1' ? ' check execution, ' : ' check executions, ') + blocked + ' blocked', skill: (uses) => uses + (uses === '1' ? ' use' : ' uses'), section: () => '' },
   agentVerdicts: { retire: 'Decided: remove', 'retire-pending': 'Removal pending', retired: 'Removed' },
   colUnknown: 'Unknown', agentMadeOlder: (n) => 'Older targets (' + n + ')',

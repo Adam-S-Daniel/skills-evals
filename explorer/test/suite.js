@@ -38,7 +38,7 @@ const hrefSet = (hrefs) => new Set(hrefs);
 import { hashFor, parseRoute, GROUPS as ROUTE_GROUPS } from '../src/core/route.js';
 import { sectionItems, skillItems } from '../src/core/items.js';
 import { trendingRows, changeNodes } from '../src/views/trending.js';
-import { changeRows, pullKind, pullSubject } from '../src/views/changes.js';
+import { changeRows, pullKind, pullSubject, checkWhy } from '../src/views/changes.js';
 import { LOOP_KINDS, LOOP_TITLE, LOOP_BRANCH, isLoopPull, LIST_CAP } from '../src/views/loop.js';
 import { fmtUsd, fmtDay, fmtCalendarDay, fmtDayKey, fmtWeekStart, fmtWeekOf, fmtResetLabel, weekKeyOf, dayKeysBetween } from '../src/core/format.js';
 import { weekChart } from '../src/views/weekchart.js';
@@ -1344,6 +1344,15 @@ await test('PR 984: the changes list and the loop filter share one table of kind
   ok(!isLoopPull({ head_ref: 'feature/x', title: 'New skill: x' }));
   eq(pullKind({ title: 'Fix a typo' }), null);
   ok(!STRINGS.changeWhy.checkRan(1, 1).includes('lesson') && !STRINGS.changeWhy.checkNew.includes('lesson'), 'no claim the data cannot back');
+});
+await test('a check CI ran never reads as not run: blocks or counted runs show it ran', () => {
+  // workflow-rules (CI only, 10 blocks) and privacy (counted locally, CI uncounted) read "not run yet" on Dec 15.
+  const notRun = STRINGS.changeWhy.checkNew;
+  ok(checkWhy({ runs: null, runs_counted: 0, blocked: 10 }) !== notRun && checkWhy({ runs: null, runs_counted: 0, blocked: 10 }).includes('10'), 'CI blocks count as runs');
+  ok(checkWhy({ runs: null, runs_counted: 5597, blocked: 10 }).includes('at least 5597'), 'counted runs are a floor');
+  ok(checkWhy({ runs: 12, runs_counted: 12, blocked: 3 }).includes('12 times'), 'a full count stays exact');
+  eq(checkWhy({ runs: 0, runs_counted: 0, blocked: 0 }), notRun, 'nothing recorded');
+  ok(!/has not run/.test(notRun), 'no claim the data cannot back: CI runs are not counted');
 });
 await test('PR 984: private Spend shows the weekly money once, the cost table folded, and explains approximate points once', () => {
   const weeks = [{ week: '2026-11-09', eval_runs: 3, plan_meter_points: 1, api_usd: 14.41, thread_spend_usd: 335.49, run_usd: 91.75 }];
