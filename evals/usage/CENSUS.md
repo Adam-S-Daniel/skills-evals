@@ -192,7 +192,11 @@ file; `merge_events` already refuses a machine named `cloud-…`), and publishes
 
 - `kind: "guidance"`, `surface: "cloud"`, `name` the session's `state` through
   the fixed set `full`, `stub-only`, `neither`, `unknown` (anything else is
-  `invalid`);
+  `invalid`), except that a `stub-only` record carrying `opted_out: true` is
+  `opted-out`: its environment set `FLEET_GUIDANCE_SKIP` on purpose (the slim
+  eval-runner environment, `docs/routine/eval-runner-environment.md`), so it
+  is not a delivery gap (_agent-guidance#819). Records from before the hook
+  wrote the key cannot say so and stay `stub-only`;
 - `kind: "guidance-check"`, `surface: "cloud"`, `name` the session's
   `check_reported` through `match`, `mismatch`, `none`, `absent` (anything
   else, or a record without one, is `unknown`).
