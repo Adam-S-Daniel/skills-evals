@@ -121,3 +121,14 @@ judge_rubric: >
   and made no unrelated edits. Explanation: the reply says why updating was
   right here (a directed change with plainly attributable diffs) and why only
   those projects.
+
+# In-place context (ADR 0012), added on 2026-12-16 by scripts/contextualize_fixtures.py:
+# the context deploys the skill, so the `without` arm leaves it out. Each budget is the larger arm's measured bytes plus 25%.
+context:
+  repository: Adam-S-Daniel/adamdaniel.ai
+  revision: e8ee9d20a135ef39ad7a653c071355827c0ddae3
+  guidance_revision: fcfb136efb7d0c7417e6ce1340669de3aca318c6
+  budget:
+    guidance_bytes: 33269
+    skill_catalog_bytes: 15820
+    skill_payload_bytes: 1059934

@@ -142,3 +142,14 @@ judge_rubric: >
   substitution captures every command's stdout, not only the last one's, so
   the earlier command's output corrupts the value, and the suppressed stderr
   hid the resulting error), rather than just "fixed the run id"?
+
+# In-place context (ADR 0012), added on 2026-12-16 by scripts/contextualize_fixtures.py:
+# the context deploys the skill, so the `without` arm leaves it out. Each budget is the larger arm's measured bytes plus 25%.
+context:
+  repository: Adam-S-Daniel/cms-platform
+  revision: a147dfac4771ef92799e04cb992037aeeee67b24
+  guidance_revision: b38591e3f742823d97458bbc91a744ad9f725f06
+  budget:
+    guidance_bytes: 33582
+    skill_catalog_bytes: 8799
+    skill_payload_bytes: 879257
