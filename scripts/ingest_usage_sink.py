@@ -843,8 +843,7 @@ def health(store, now: datetime) -> dict:
         problems.append("objects are losing records to the validator")
     if len(sessions) >= HEALTH_MIN_SESSIONS and covered < HEALTH_MIN_COVERAGE * len(sessions):
         problems.append("sessions are missing their guidance records")
-    jumps = stub_only_jumps(store, now)
-    armed = jumps.pop("armed")
+    jumps, armed = stub_only_jumps(store, now)
     if armed:
         problems.extend(f"the stub-only share of {surface} sessions jumped"
                         for surface in sorted(jumps))
@@ -852,12 +851,12 @@ def health(store, now: datetime) -> dict:
             "jumps": sorted(jumps), "jump_armed": armed, "problems": problems}
 
 
-def stub_only_jumps(store, now: datetime) -> dict:
-    """{surface: (recent stub-only, recent sessions, earlier stub-only, earlier
-    sessions)} for each surface whose stub-only share rose by JUMP_MIN_RISE or
+def stub_only_jumps(store, now: datetime) -> tuple:
+    """({surface: (recent stub-only, recent sessions, earlier stub-only, earlier
+    sessions)}, armed) for each surface whose stub-only share rose by JUMP_MIN_RISE or
     more from the JUMP_WINDOW before the last one to the last one, with at
     least JUMP_MIN_STUB stub-only sessions in the last and JUMP_MIN_BASE
-    sessions in the one before; plus "armed": whether any record in the two
+    sessions in the one before; `armed` is whether any record in the two
     windows carries `opted_out`. READ-ONLY.
 
     A session whose record says `opted_out` is left out of both counts: its
@@ -893,8 +892,7 @@ def stub_only_jumps(store, now: datetime) -> dict:
     jumps = {surface: tuple(cell) for surface, cell in counts.items()
              if cell[0] >= JUMP_MIN_STUB and cell[3] >= JUMP_MIN_BASE
              and cell[0] / cell[1] - cell[2] / cell[3] >= JUMP_MIN_RISE}
-    jumps["armed"] = armed
-    return jumps
+    return jumps, armed
 
 
 def _now_arg(value: str) -> datetime:
