@@ -21,7 +21,7 @@ Seven questions that five Nov 15 reviews raised again and again, each with the c
 | 3. Why do subjects stay parked? | Answered Dec 15 (below): 56 of 70 subjects have no verdict; three blocker types and two decisions account for them | Run the catch-up forecast on today's data; name each subject's blocker | 0.1 | Nothing (skills-evals#1233 merged Dec 8) |
 | 4. What can the usage count not see? | Answered Dec 15 (below): project threads and routine runs are recorded; cloud sessions started from the app or by another session mostly are not | Find which environment those sessions ran in | 0 | Nothing |
 | 5. How well do evals stand for real work? | One prompt, no network, no judge calibration. Test one answered Dec 15 (below): the published records cannot say | Count skill calls in existing traces; rerun 10 tasks at real context size | 0.1, then 5.7 | Optional: label 30 transcripts |
-| 6. Do auto-merged skill edits help? | 3 edits, 18 trials per side, none re-measured | Compare pass rates before and after each edit; 10 fresh pairs per skill | 1.9 | Nothing |
+| 6. Do auto-merged skill edits help? | Answered Dec 16 (below): none of the three edits hurt; only vendor-release-impact-issues leans better, on thin data | Compare pass rates before and after each edit; 10 fresh pairs per skill | 1.9 | Nothing |
 | 7. Did removals rest on the right evidence? | Answered Dec 15 (below): the evidence covered most of the job for two of five, one slice for three | Replay each removal's cells against the skill's real job | 0.1 | Nothing |
 
 ## 1. What a verdict costs
@@ -51,6 +51,16 @@ harness_facts.md: one `-p` prompt per trial, 2 of 187 tasks have follow-ups, no 
 
 ## 6. Do auto-merged edits help
 Three edits merged without a person: fan-out-triage (Nov 7), vendor-release-impact-issues and workflow-path-audit (Nov 10), each on 18 baseline and 18 candidate trials (R1 item 5, R3 item 4, E2 item 3). Each edit voids the skill's earlier runs. Test: compare pass rates before and after from existing runs, then 3 skills x 10 pairs x 0.063 = 1.9 points.
+
+**Answer, Dec 16** (judgment loop, skills-evals#1298; Adam picked this test Dec 15). A trial counts as a pass when every objective check passed; judge scores are left out as too noisy. Each figure is the with-skill pass rate minus the baseline pass rate on Sonnet 5.5.
+
+| Skill | Before the edit (existing runs) | After the edit (existing runs) | Fresh, Dec 15 (9 pairs) |
+|---|---|---|---|
+| fan-out-triage (edit Nov 7) | +0.80 (24/30 vs 0/33) | +0.74 (28/38 vs 0/50) | +1.00 (9/9 vs 0/9) |
+| vendor-release-impact-issues (edit Nov 10) | +0.59 (43/66 vs 5/78) | +0.75 (12/16 vs 0/19) | +0.56 (8/9 vs 3/9) |
+| workflow-path-audit (edit Nov 10) | +0.25 (58/78 vs 44/90) | +0.32 (57/82 vs 31/82) | +0.44 (6/9 vs 2/9) |
+
+Before and after split at each edit's commit in adam-agentskills (4867327a, 4f9f9965, 4ad0324c), matched by `context_subject.tested_digest`. The fresh runs (nine `routine-eval-fire.yml` fires, 3 pairs each, fixtures: fan-out-triage keyword-lookalikes, shifted-draft, three-files; vendor-release-impact-issues closed-duplicate, closing-keywords, issue-hygiene; workflow-path-audit companion-skip-pair, workflow-doc-in-step, required-gate-salience) test today's skill text, on a subset of fixtures, so they say the skills still help, not what the November edits did alone. workflow-path-audit was also edited by hand on Dec 8 and Dec 14, so its "after" mixes versions. Conclusion: no edit made its skill worse; fan-out-triage's edit changed nothing measurable; vendor-release-impact-issues leans better but on 16 trials; workflow-path-audit cannot be read for the Nov 10 edit alone. Cost: 0.47 points for the nine runs (their reports' token-based estimates) plus about 0.03 per routine session, about 0.75 points in all, below the 1.9 priced. In workflow-doc-in-step both arms failed the same four routing checks in every trial, which points at the fixture rather than the skill.
 
 ## 7. Did removals rest on the right evidence
 github-actions-sha-pinning and consumer-repo-provisioning went on Nov 13 (R1 item 4, R2 item 7, E1 item 4); a Dec 2 review found a queued removal rested on a test of half the skill's job (W3-12). Auto removal is the owner's decision; this asks only whether the evidence matched the job. Test: three Sonnet checks, 3 x 0.02 = 0.06, rounded to 0.1.
