@@ -20,8 +20,8 @@
 | adam-coding-anywhere | disarm-inherited-reach | covered | 1 |  |
 | adam-coding-anywhere | fan-out-triage | covered | 5 |  |
 | adam-coding-anywhere | github-actions-repo-settings | covered | 4 |  |
-| adam-coding-anywhere | red-ci-adamdaniel-ai | covered | 5 |  |
-| adam-coding-anywhere | review-bash-ci-reliability | covered | 6 |  |
+| adam-coding-anywhere | red-ci-adamdaniel-ai | covered | 6 |  |
+| adam-coding-anywhere | review-bash-ci-reliability | covered | 7 |  |
 | adam-coding-anywhere | skills-doctor | covered | 5 |  |
 | adam-coding-anywhere | vendor-release-impact-issues | covered | 5 |  |
 | adam-coding-anywhere | workflow-path-audit | covered | 6 |  |
@@ -77,6 +77,6 @@ Fixtures whose skill is gone from its registry, kept by the eval scope pass. Not
 
 ## Fixture metadata readiness
 
-- Fixtures: 190; draft: 11.
-- Context declared: 77; missing: 113; guidance unproven: 0.
+- Fixtures: 192; draft: 11.
+- Context declared: 77; missing: 115; guidance unproven: 0.
 - Paired context delivery verified: no. These counts validate metadata only; ADR 0012 currently resolves context without delivering it to either arm.
