@@ -227,7 +227,7 @@ class CellReaderTests(unittest.TestCase):
         doc = self.doc()
         landed = stamp(started + timedelta(minutes=5))
         doc["skills"]["disarm-inherited-reach"] = {"cells": [
-            {"fixture": None, "model": A, "class": "missing",
+            {"fixture": "scratch-copy-reaper", "model": A, "class": "missing",
              "runs": {"with": [], "without": []},
              "newest_on_model": landed, "run_stamps_on_model": [landed]}]}
         pair = self.cells([fire(1, SKILL_FIXTURE, started, PAIR)], doc)

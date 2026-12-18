@@ -84,7 +84,7 @@ class LostFireTests(unittest.TestCase):
                     "run_stamps_on_model": runs}
         return {"roster_models": [MODEL], "skills": {
             "writing-adrs": {"cells": [row("bootstrap", [])]},
-            "disarm-inherited-reach": {"cells": [row(None, other_runs)]}}}
+            "disarm-inherited-reach": {"cells": [row("scratch-copy-reaper", other_runs)]}}}
 
     def cell(self, doc, fires, now=NOW):
         return one(plan_week.eval_cells(ROOT / "evals", doc, fires, now), SKILL_FIXTURE)

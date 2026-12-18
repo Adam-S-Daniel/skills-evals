@@ -35,7 +35,7 @@ REVIEWED = ["evals/embeddable-tool-pages",
             "evals/skills-doctor/bucketed-account-store",
             "evals/github-actions-sha-pinning",
             "evals/writing-adrs/bootstrap",
-            "evals/disarm-inherited-reach",
+            "evals/disarm-inherited-reach/scratch-copy-reaper",
             "evals/windows-elevation-from-wsl",
             # Guidance section fixtures (#124): four arms each.
             "evals/guidance/anything-you-name-gets-its-link/handoff",
