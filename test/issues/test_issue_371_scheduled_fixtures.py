@@ -80,7 +80,7 @@ MEASURED: dict[str, tuple[tuple[int, int, int], tuple[int, int, int]]] = {
     "evals/skills-doctor/bucketed-account-store": ((25099, 6115, 644882),) * 2,
     "evals/github-actions-sha-pinning": (_ADAMDANIEL_AI, _ADAMDANIEL_AI),
     "evals/writing-adrs/bootstrap": (_CMS_PLATFORM, _CMS_PLATFORM),
-    "evals/disarm-inherited-reach": (_CMS_PLATFORM, _CMS_PLATFORM),
+    "evals/disarm-inherited-reach/scratch-copy-reaper": (_CMS_PLATFORM, _CMS_PLATFORM),
     # wsl-automation's lock resolves to the same skills as cms-platform's.
     "evals/windows-elevation-from-wsl": (_CMS_PLATFORM, (25099, 7180, 695580)),
     # Not re-measured: the largest figures the fixture's committed budget
@@ -123,7 +123,7 @@ _CMS_PLATFORM_NOW = (25188, 7447, 688780)
 REMEASURED: dict[str, tuple[tuple[int, int, int], tuple[int, int, int]]] = {
     path: (_CMS_PLATFORM_NOW, _CMS_PLATFORM_NOW)
     for path in (
-        "evals/disarm-inherited-reach",
+        "evals/disarm-inherited-reach/scratch-copy-reaper",
         "evals/review-bash-ci-reliability/drift-report-capture",
         "evals/review-bash-ci-reliability/nightly-snapshot",
         "evals/review-bash-ci-reliability/release-pipeline",
@@ -168,7 +168,7 @@ REMEASURED.update({
 # which can be smaller than the copy the context measured, so the with arm
 # may measure below the context alone. The added ones only add a skill.
 ADOPTED = frozenset({
-    "evals/disarm-inherited-reach",
+    "evals/disarm-inherited-reach/scratch-copy-reaper",
     "evals/github-actions-repo-settings/drift-diagnosis",
     "evals/github-actions-sha-pinning",
     "evals/platform-release-and-bump",

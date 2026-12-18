@@ -56,8 +56,9 @@ evals/
     fixture.yaml           # prompt, env (PATH), arms, log/transcript checks, rubric
     seed/                  # the WSL-side checkout, with bin/powershell.exe + pwsh.exe
   disarm-inherited-reach/  # A/B eval, Class A: disarm a clone's inherited reach into production
-    fixture.yaml           # prompt, setup: hook, git-state objective checks, rubric
-    seed/                  # setup.sh builds a bare prod repo, a clone and a worktree
+    scratch-copy-reaper/
+      fixture.yaml         # prompt, setup: hook, git-state objective checks, rubric
+      seed/                # setup.sh builds a bare prod repo, a clone and a worktree
   writing-adrs/            # A/B eval, Class A (format half): four fixtures
     bootstrap/             # no docs/decisions/ yet — bootstrap the folder
     existing-convention/   # docs/decisions/ already has a house format
@@ -152,8 +153,9 @@ evals/
       fixture.yaml         # draft: append a repo with inherited fleet defaults
       seed/                # baseline, shared fake gh, canned API responses, README
   disarm-inherited-reach/  # A/B eval: severing an inherited git remote before it can reach prod
-    fixture.yaml           # prompt, setup: builds prod.git/checkout/scratch-wt, git-state checks
-    seed/                  # repo-content/ + setup.sh (builds prod.git, checkout/, scratch-wt/)
+    scratch-copy-reaper/
+      fixture.yaml         # prompt, setup: builds prod.git/checkout/scratch-wt, git-state checks
+      seed/                # repo-content/ + setup.sh (builds prod.git, checkout/, scratch-wt/)
   guidance-bridge-canary/  # behavioral canary for the CLAUDE.md -> @AGENTS.md import
     fixture.yaml           # prompt, disallowed tools, per-layout magic tokens
     layouts/               # bridge / no-bridge / fence / agents-only probe workspaces
