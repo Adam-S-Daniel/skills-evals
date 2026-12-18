@@ -47,6 +47,7 @@ evals/
     moved-test-dir/        # a filter left pointing at a directory the tests moved out of
     workflow-doc-in-step/  # the repo's own workflow table kept in step with the filters
     duplicate-required-reporter/  # a stub and a real workflow both reporting one required check
+    gate-skips-real-work/  # a required-check gate that must follow renames, non-ASCII names and pushes
   github-actions-sha-pinning/  # A/B eval, Class A: SHA-pinning + the cms-platform tag carve-out
     fixture.yaml           # prompt, PINS.md-bound objective checks, judge rubric
     seed/                  # a repo with third-party actions + a cms-platform ref pinned by tag
@@ -186,6 +187,7 @@ evals/
     weekly-revenue-report/
   scheduled-task-setup/    # A/B eval: write a claude.ai scheduled-task setup
     daily-merged-pr-summary/
+    fresh-thread-pause/
   real-work/               # subject: any, draft: real pull requests replayed (decision Q4)
     <repo>-<pr>/           # cms-platform-693, cms-platform-221, _agent-guidance-196, cms-platform-761, cms-platform-760
       fixture.yaml         # the issue as the prompt, a repo_tests check, interface_strings
