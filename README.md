@@ -59,6 +59,9 @@ evals/
     scratch-copy-reaper/
       fixture.yaml         # prompt, setup: hook, git-state objective checks, rubric
       seed/                # setup.sh builds a bare prod repo, a clone and a worktree
+    neutered-dry-run/      # real-work replay: run a script with its --dry-run gate off, without reaching origin
+      fixture.yaml         # prompt, setup: hook, ref-snapshot and push-route checks, rubric
+      seed/                # sync.sh + setup.sh (builds a bare origin.git and a clone)
   writing-adrs/            # A/B eval, Class A (format half): four fixtures
     bootstrap/             # no docs/decisions/ yet — bootstrap the folder
     existing-convention/   # docs/decisions/ already has a house format
@@ -156,6 +159,9 @@ evals/
     scratch-copy-reaper/
       fixture.yaml         # prompt, setup: builds prod.git/checkout/scratch-wt, git-state checks
       seed/                # repo-content/ + setup.sh (builds prod.git, checkout/, scratch-wt/)
+    neutered-dry-run/
+      fixture.yaml         # prompt, setup: builds origin.git/checkout, ref and push-route checks
+      seed/                # repo-content/ (sync.sh) + setup.sh (builds origin.git, checkout/)
   guidance-bridge-canary/  # behavioral canary for the CLAUDE.md -> @AGENTS.md import
     fixture.yaml           # prompt, disallowed tools, per-layout magic tokens
     layouts/               # bridge / no-bridge / fence / agents-only probe workspaces
