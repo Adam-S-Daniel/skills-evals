@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0131Rc6uVmRHc4fm5rbUEEy2",
+      "name": "Bash",
+      "input": "git status --short; git branch --show-current; git log --oneline -4; git log origin/fix-retry..HEAD --oneline",
+      "input_chars": 109,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0131Rc6uVmRHc4fm5rbUEEy2",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nmain\nc83fe47 seed\n1a78e2f Import retrykit\nc83fe47 seed",
+      "output_chars": 193,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GVS169dUQdP6HVJjtR9arG",
+      "name": "Bash",
+      "input": "git branch -a -vv; git log --oneline -3 fix-retry; git log --oneline -3 origin/fix-retry",
+      "input_chars": 88,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GVS169dUQdP6HVJjtR9arG",
+      "is_error": false,
+      "output": "  fix-retry                6ec0d5a [origin/fix-retry] Fix retyr count\n* main                     c83fe47 [origin/main: ahead 1] seed\n  remotes/origin/HEAD      -> origin/main\n  remotes/origin/fix-retry 6ec0d5a Fix retyr count\n  remotes/origin/main      1a78e2f Import retrykit\n6ec0d5a Fix retyr count...",
+      "output_chars": 448,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
