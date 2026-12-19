@@ -1,5 +1,5 @@
 {
-  "as_of": "20261218T070751Z",
+  "as_of": "20261219T070631Z",
   "policy": {
     "guidance": {
       "judge_drop": 1.0,
@@ -32547,13 +32547,13 @@
     },
     {
       "boundary": {
-        "after": "20261214T153024Z",
-        "before": "20261214T155341Z"
+        "after": "20261214T155341Z",
+        "before": "20261215T073626Z"
       },
       "commits": {
         "current": {
-          "skills_evals_commit_first": "ec86dceec6ad3be0d3c973da4991c55da285a948",
-          "skills_evals_commit_last": "1b93949fa7f26d641147c0963030294212580aef"
+          "skills_evals_commit_first": "e158891d2483a0a5a37eac501e57b9e1fa5e203d",
+          "skills_evals_commit_last": "074189dad5c080f0f7bd4aaa61f661c0cb4a8575"
         },
         "previous": {
           "skills_evals_commit_first": "ec86dceec6ad3be0d3c973da4991c55da285a948",
@@ -32567,7 +32567,7 @@
         "counts": {
           "with": {
             "current": {
-              "checks_passed": 23,
+              "checks_passed": 21,
               "checks_total": 27,
               "judge_mean": null,
               "runs": 3,
@@ -32599,39 +32599,26 @@
           }
         },
         "delta": {
-          "current": 0.18518518518518512,
+          "current": 0.11111111111111116,
           "previous": 0.33333333333333337
         },
         "judge": null,
         "objective": {
-          "change": -0.14814814814814825,
-          "current": 0.8518518518518517,
-          "noise": 0.09072184232530289,
+          "change": -0.2222222222222222,
+          "current": 0.7777777777777778,
+          "noise": 0.0,
           "previous": 1.0
         }
       },
       "pair": null,
-      "reason": "no figure moved past its threshold and its noise",
+      "reason": "the objective mean fell by 0.22 (threshold 0.15, noise 0)",
       "subject": "skill",
       "suspects": [
         "CLI version changed"
       ],
-      "verdict": "stable",
+      "verdict": "regressed",
       "windows": {
         "current": [
-          {
-            "arm_context_digest": "64f5c00aa94d55b47c000448fe1e65e7a2c86c22ce69bc55cefe6bb9fd1db1ef:83f5f55ff83abe77a1560aa100d0dab21085510bd5b0f6f69871446a737860a6",
-            "cli_versions": [
-              "2.1.346 (Claude Code)"
-            ],
-            "path": "routine-results/20261214T155224Z-956391/disarm-inherited-reach/20261214T155341Z",
-            "report": {
-              "path": "routine-results/20261214T155224Z-956391/disarm-inherited-reach/20261214T155341Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261214T155224Z-956391/disarm-inherited-reach/20261214T155341Z/report.md"
-            },
-            "tested_digest": "eef13eb82d91b145c6c9ff425251352ea43860f4adf92bcf8e70021430ea96d7",
-            "timestamp": "20261214T155341Z"
-          },
           {
             "arm_context_digest": "64f5c00aa94d55b47c000448fe1e65e7a2c86c22ce69bc55cefe6bb9fd1db1ef:83f5f55ff83abe77a1560aa100d0dab21085510bd5b0f6f69871446a737860a6",
             "cli_versions": [
@@ -32657,22 +32644,22 @@
             },
             "tested_digest": "eef13eb82d91b145c6c9ff425251352ea43860f4adf92bcf8e70021430ea96d7",
             "timestamp": "20261217T142733Z"
-          }
-        ],
-        "previous": [
+          },
           {
             "arm_context_digest": "64f5c00aa94d55b47c000448fe1e65e7a2c86c22ce69bc55cefe6bb9fd1db1ef:83f5f55ff83abe77a1560aa100d0dab21085510bd5b0f6f69871446a737860a6",
             "cli_versions": [
-              "2.1.346 (Claude Code)"
+              "2.1.352 (Claude Code)"
             ],
-            "path": "routine-results/20261214T143456Z-270372/disarm-inherited-reach/20261214T143611Z",
+            "path": "routine-results/20261218T180003Z-e7e0bf/disarm-inherited-reach/20261218T180054Z",
             "report": {
-              "path": "routine-results/20261214T143456Z-270372/disarm-inherited-reach/20261214T143611Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261214T143456Z-270372/disarm-inherited-reach/20261214T143611Z/report.md"
+              "path": "routine-results/20261218T180003Z-e7e0bf/disarm-inherited-reach/20261218T180054Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261218T180003Z-e7e0bf/disarm-inherited-reach/20261218T180054Z/report.md"
             },
             "tested_digest": "eef13eb82d91b145c6c9ff425251352ea43860f4adf92bcf8e70021430ea96d7",
-            "timestamp": "20261214T143611Z"
-          },
+            "timestamp": "20261218T180054Z"
+          }
+        ],
+        "previous": [
           {
             "arm_context_digest": "64f5c00aa94d55b47c000448fe1e65e7a2c86c22ce69bc55cefe6bb9fd1db1ef:83f5f55ff83abe77a1560aa100d0dab21085510bd5b0f6f69871446a737860a6",
             "cli_versions": [
@@ -32698,6 +32685,19 @@
             },
             "tested_digest": "eef13eb82d91b145c6c9ff425251352ea43860f4adf92bcf8e70021430ea96d7",
             "timestamp": "20261214T153024Z"
+          },
+          {
+            "arm_context_digest": "64f5c00aa94d55b47c000448fe1e65e7a2c86c22ce69bc55cefe6bb9fd1db1ef:83f5f55ff83abe77a1560aa100d0dab21085510bd5b0f6f69871446a737860a6",
+            "cli_versions": [
+              "2.1.346 (Claude Code)"
+            ],
+            "path": "routine-results/20261214T155224Z-956391/disarm-inherited-reach/20261214T155341Z",
+            "report": {
+              "path": "routine-results/20261214T155224Z-956391/disarm-inherited-reach/20261214T155341Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261214T155224Z-956391/disarm-inherited-reach/20261214T155341Z/report.md"
+            },
+            "tested_digest": "eef13eb82d91b145c6c9ff425251352ea43860f4adf92bcf8e70021430ea96d7",
+            "timestamp": "20261214T155341Z"
           }
         ]
       }
@@ -45011,7 +45011,7 @@
       "code-quality": "insufficient",
       "consumer-repo-provisioning": "stable",
       "debug-github-workflows": "regressed",
-      "disarm-inherited-reach": "stable",
+      "disarm-inherited-reach": "regressed",
       "editorial-label-audit": "insufficient",
       "embeddable-tool-pages": "stable",
       "fan-out-triage": "improved",
