@@ -73,7 +73,12 @@ output small: no README reads, no listings, no `add_repo` other than the first.
    has `RUN-WATCH: <n>` with n above 0, send `$REFRESH_WORK/run_watch.txt` to the coordinator with
    `message_coordinator` (one call), then run `python3 -I dashboard/refresh/run_watch.py --mark` with
    the same exports. Why it exists: the Fleet worker's session fired 2026-12-20 00:22 UTC died
-   after 210 s and the task record showed it failed, but nothing read that record and the fire workflow stayed green. Why: a cross-check alarm is filed `agent-ready`, so when the
+   after 210 s and the task record showed it failed, but nothing read that record and the fire workflow stayed green.
+   The helper reads the registry, `config/routines.json`, itself, so its message can also carry
+   `unwatched-task` (a row there that worker C wrote no record for) and `unregistered-task` (a
+   task with a record and no row: on 2026-12-20 the first run watched only the eleven tasks that
+   had a row, and three live tasks had none). Send those lines like any other; never add or
+   change a row yourself, and never rerun worker C for them. Why: a cross-check alarm is filed `agent-ready`, so when the
    Fleet worker's queue stalls nobody reads it; on 2026-12-09 two such alarms
    (skills-evals#1310 and #1311) sat unread until Adam noticed 46 open issues on
    2026-12-11.
@@ -104,7 +109,10 @@ Worker brief (fill in the steps, the checkout path and the private folder):
 > `NEEDS-MAIN: <step>`. Return one line: each step number you finished with
 > its counts and, after step 7, the `ESCALATE: <n>` its stale-alarms helper
 > printed, after step 5a the `RUN-WATCH: <n>` its run-watch helper printed, or the `STOP:` text. A step you skipped is a step not done (on
-> 2026-11-19 the Sonnet worker skipped step 10 until asked).
+> 2026-11-19 the Sonnet worker skipped step 10 until asked). In step 5a, write a record for
+> every scheduled task step 5 read, with or without a row in `config/routines.json`, and none
+> for a one-off check-in (on 2026-12-20 only the tasks with a row got one, so three live tasks
+> went unwatched).
 
 Prompt (as stored; an agent cannot edit a project task's prompt, so it still names the
 README, whose "Every run" section sends the main session to "Run" above):

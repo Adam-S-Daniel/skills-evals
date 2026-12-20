@@ -158,29 +158,102 @@ Steps 0, 4 and 6 to 12 run after them in one Sonnet subagent, which reads those 
    00:22 UTC died 210 s in ("Autocompact is thrashing"), the task record showed it failed (status
    FAILED, failure_reason RUN_ERRORED), nothing read that record, and the fire workflow stayed green
    because it only checks that the fire request returned HTTP 200 (it holds no token that can read
-   sessions, by the owner's choice). So this step reads each enabled non-retired task and writes
-   `inputs/run_watch.json` (shape and thresholds in `dashboard/refresh/run_watch.py`): `checked_at`
-   (the time you noted at the start of the step) and `tasks`, one entry per task with `trigger_id`,
-   `name`, `enabled`, `expect_every_hours` (from `config/routines.json`, or null),
-   `last_run` (the task record's `last_run`: `status`, `status_bucket`, `failure_reason`, `fired_at`,
-   `finished_at`, `session_id`, copied as read, never retyped), and, when you can read them, `compact_point_tokens` (the session record's
-   `autocompact_state.threshold`, from `get_session` on a cloud session), `auto_compact_window` (only
-   when no threshold is shown) and `start_context_tokens` (the first model request of `last_run`'s
-   session: input plus cache-read plus cache-creation tokens, when the event list shows usage). When a
-   tool does not show one, leave it out; the helper then lists the task under `unknown-context`. Leave a field
-   out or null when you could not read it; the helper reports a missing input as its own finding and
-   never as a pass. A task record shows only its last run, so the helper takes each task's earlier
-   runs from `inputs/run_stream.json` (step 6 of earlier refreshes); `run-short` stays silent until
-   that holds five completed runs of the task. Then run `python3 -I dashboard/refresh/run_watch.py`; with `RUN-WATCH: <n>` above
-   0 the main session sends `$REFRESH_WORK/run_watch.txt` to the coordinator and runs
-   `run_watch.py --mark` (`dashboard/tasks/refresh.md`, step 6). Findings: `run-failed`, `run-short`
-   (a run with no error status that ended under half the task's own median length; a heuristic), `context-over` and `context-near` (start
-   within 15% of the compact point, the threshold or 0.8 x (window - 20,000)), `no-recent-completion` (no completed
-   run for twice `expect_every_hours`, the build's "Late" rule; a run still in flight counts only
-   once it has been in flight that long), `unknown-context`, `unknown-cadence`,
-   `unreadable-record` and `unreadable-input` (the input file itself is missing or does not parse; the
-   helper reports it and never prints `STOP:`, so this step cannot hold up the refresh). Each run's finding is sent once; a standing one again after 7 days. Never
-   switch a task off or edit it because of a finding.
+   sessions, by the owner's choice). So this step writes one record per scheduled task to
+   `inputs/run_watch.json` and runs `python3 -I dashboard/refresh/run_watch.py`, which judges them.
+
+   **The registry is `config/routines.json`, and the helper reads it itself.** Never copy a name, a
+   cadence or `expect_every_hours` from it into a record, and never use its rows as the list of
+   tasks to write. The first real run (2026-12-20) wrote a record only for the eleven tasks that had
+   a row; the Loop worker, Memory promotion and Handoff measurements had no row and went unwatched,
+   and nothing said so. So the helper compares the two both ways: a row that is not `retired` and
+   whose `source.kind` is `trigger`, with no record, is `unwatched-task`; an enabled task with a
+   record and no such row is `unregistered-task`, and its runs are checked all the same.
+
+   **Which tasks get a record.** Every scheduled task step 5 read, whether or not it has a row and
+   whether or not it is enabled:
+   - every row `list_triggers` returned, on every page, except a one-off check-in: a row whose
+     `run_once_at` is set or whose `created_kind` is `reminder` (the account lists dozens; they go to
+     `inputs/trigger_list.json` as step 5 says and get no record). When you cannot tell, write the
+     record and copy the row's `run_once_at` and `created_kind` into it: the helper leaves a one-off
+     with no row alone.
+   - every task step 5 read with `get_trigger`.
+
+   **The file** is `{"checked_at": "<the UTC time you noted at the start of this step>", "tasks": [<records>]}`.
+   **A record** has these keys, each value copied from the tool's answer as read, never retyped
+   from memory (the task's row in `list_triggers`, or the `trigger` object of `get_trigger`'s answer):
+   - `trigger_id`, `name`, `enabled`: the task's id, its `name` and its `enabled`.
+   - `cron_expression`: the task's `cron_expression` exactly as read, with any `CRON_TZ=` prefix;
+     `""` when it is empty (a task fired on demand has none).
+   - `last_run`: the task's `last_run` object whole (`status`, `status_bucket`, `failure_reason`,
+     `fired_at`, `finished_at`, `session_id`), or `null` when the task has none. With `null`, or
+     with no `session_id`, leave the next three keys out.
+   - `autocompact_state`: call `get_session` on `last_run.session_id` (with the `session_` prefix in
+     place of `cse_`, as in step 3) and copy the object under the key `autocompact_state` whole,
+     wherever in the answer that key sits, with every key it has (`threshold`, `effective_window`
+     and the rest). `null` when the answer has no such key or the call fails. Do not work a number
+     out of it: the helper takes the compact point from `threshold`, else 0.8 x `effective_window`.
+   - `start_context_tokens`: the size of the session's FIRST model request, from `list_events` on
+     that session with `kinds: ["assistant"]` (leave `kinds` out if the tool refuses that kind). The
+     first request is the OLDEST event that carries a `usage` object (it sits in the event's
+     `message`); write the sum of its `input_tokens`, `cache_read_input_tokens` and
+     `cache_creation_input_tokens`. If the tool's schema has an argument that returns the oldest
+     events first, use it with `limit: 5`. Otherwise the newest events come first: call it with
+     `limit: 100` and follow its cursor to older pages until a page returns no further cursor, at
+     most 3 calls for one session; only that last page holds the first request. Write `null` when 3
+     calls do not reach the last page, when no event carries `usage`, or when the call fails. Never
+     write a later request's usage: every later request is larger, so it would read as a start near
+     the compact point.
+   - `context_note`: only when `autocompact_state` or `start_context_tokens` is `null`: what the tool
+     answered, in under 15 words and with no ids, for example `get_session: no autocompact_state
+     key`, `get_session: HTTP 404`, `list_events: first request not reached in 3 calls`,
+     `list_events: no usage on any event`.
+   - A run whose `finished_at` is under 5 seconds after its `fired_at` only started a project
+     thread (this refresh's own task does): its session is a stub with no model request. Make no
+     session call for it; write `autocompact_state` and `start_context_tokens` `null` and
+     `context_note` `stub session: the task starts a project thread`.
+
+   Do not write `expect_every_hours`, `compact_point_tokens` or `auto_compact_window` (the helper
+   ignores the first and reads the other two only when a record gives them), nor `recent_runs`
+   unless you already hold a task's earlier runs (`status`, `fired_at`, `finished_at` each): a task
+   record shows only its last run, so the helper takes earlier runs from `inputs/run_stream.json`
+   (step 6 of earlier refreshes), and `run-short` stays silent until that holds five completed runs
+   of the task. A reading you could not take is a `null` and a note, never a guess: the helper
+   reports a missing reading as its own finding and never as a pass.
+
+   **Cadence** is the helper's to work out, in this order: the row's `expect_every_hours`; else the
+   longest wait between two fires of the task's cron (the record's `cron_expression`, else the
+   row's `source.cron`); else none. A task with an empty cron and no `expect_every_hours` is fired
+   on demand: nothing says when its next run is due, so it gets no `no-recent-completion` check,
+   only the failed-run and context checks. That is how the Loop worker is handled without its name
+   appearing in code: its fire workflow holds every fire while the account is ahead of its weekly
+   pace, so it goes days without a run on purpose, and its row carries no `expect_every_hours`
+   (step 10 keeps it that way).
+
+   With `RUN-WATCH: <n>` above 0 (n is the number of lines to send) the main session sends
+   `$REFRESH_WORK/run_watch.txt` to the coordinator and runs `run_watch.py --mark`
+   (`dashboard/tasks/refresh.md`, step 6). Findings:
+   - `unwatched-task` and `unregistered-task`: the registry and the input disagree, as above. This
+     step never adds or changes a row; the line goes to the coordinator like any other.
+   - `run-failed`: the last run's status, bucket or failure reason says it failed.
+   - `run-short`: a run with no error status that ended under half the task's own median length; a
+     heuristic.
+   - `context-over` and `context-near`: the run started above its compact point, or within 15% of it.
+   - `no-recent-completion`: no completed run for twice the cadence, the build's "Late" rule; a run
+     still in flight counts only once it has been in flight that long.
+   - `unknown-context`: up to two lines, each naming its tasks: one for tasks whose last run's start
+     size was not read, one for tasks with a start size and no compact point (with that size, what
+     the record showed in its place, and your `context_note`). On 2026-12-20 four of eleven tasks
+     had a start size and seven a compact point, so expect this line: a session's record does not
+     always show the state, and a long session's first request is pages back.
+   - `unknown-cadence`: a task with no `expect_every_hours` and a cron that is missing from both
+     the record and the row, or does not parse.
+   - `unreadable-record`: a record that does not have the shape above; it was not checked.
+   - `unreadable-registry` and `unreadable-input`: `config/routines.json` or the input file is
+     missing or does not parse (or one row of the registry does not). The helper reports it, still
+     checks what it can, exits 0 and never prints `STOP:`, so this step cannot hold up the refresh.
+
+   Each finding is sent once and a standing one again after 7 days, counted per task, so a task
+   that newly joins a line is sent at once. Never switch a task off or edit it because of a finding.
 6. **Run console.** `python3 -I dashboard/refresh/collect_runs.py '<list of {trigger_id,name,fired_at,finished_at,status}>'`.
    It keeps 7 days of workflow runs from `site.json` `run_console_repos` (with each workflow's
    own name) and of scheduled-task runs in `inputs/run_stream.json`. The build keeps only the
@@ -245,13 +318,21 @@ Steps 0, 4 and 6 to 12 run after them in one Sonnet subagent, which reads those 
     what step 5 and `inputs/workflow_runs.json` show, and rewrite any sentence that is no longer
     true. A task fired by a workflow on a cadence variable (a repository variable the fire job
     prints): runs whose log says "skipped" did not fire it, and `expect_every_hours` must equal
-    that cadence. Read the cadence only from the fire job's log, where a skipped scheduled run
+    that cadence (not for a task its fire job can hold back on purpose: see the end of this
+    step). Read the cadence only from the fire job's log, where a skipped scheduled run
     prints `skipped: <VARIABLE> is <N> and the cron line ...`; never from the Actions variables
     API, which answers HTTP 403 to this task (2026-12-14, `FLEET_WORKER_EVERY_HOURS`). Scheduled
     runs over the last day with no such line fired at every slot, so the cadence is the cron's.
     If the logs cannot be read either, leave the row as it is and say which row and why in step
     11's log line and in the run's final message: a row this step could not check is never left
     silently.
+    A task whose fire workflow can hold its fires back on purpose is the exception: the Loop
+    worker's fire job skips every fire while the account is ahead of its weekly pace, and its log
+    then prints `skipped: the account is ahead of its weekly pace`. Such a row keeps `source.cron`
+    `""` and gets NO `expect_every_hours`, whatever its cadence variable says: a held task is not
+    late, and with no `expect_every_hours` the run watch (step 5a) checks its failed runs and its
+    context and nothing else. Never add the key to such a row, and say in step 11's log line when
+    you removed one.
 11. **Log.** Append one line to `$DASHBOARD_HOME/watch/log.md`:
     `- <UTC start> <UTC end> refresh: <counts, what changed>`.
 12. **No backstop wake.** Do not `send_later` to this session. The task starts a fresh thread
@@ -446,7 +527,7 @@ source holds them:
 |---|---|
 | `snapshots.json` `cleanup` | A fixed list agreed once. Only items marked `waiting_on_you` are read, into the waiting list; the page has no cleanup table |
 | `snapshots.json` `waiting_manual` | Asks that exist only in a conversation. Each drops automatically once its link reads closed or merged in `link_states.json` |
-| `routines.json` | Each routine's plain-English `what`, `schedule` and `note`, and its `added` date (`YYYY-MM-DD`): a routine with `expect_every_hours` that has never run reads Late once twice that interval has passed since it. An optional `repos` list (`owner/name`) is the attached repositories the task's spec expects; the Routines table shows counts of missing and extra ones (health reads Check when they differ) and changes no task. Last run, next run, result and health are read |
+| `routines.json` | Each routine's plain-English `what`, `schedule` and `note`, and its `added` date (`YYYY-MM-DD`): a routine with `expect_every_hours` that has never run reads Late once twice that interval has passed since it. An optional `repos` list (`owner/name`) is the attached repositories the task's spec expects; the Routines table shows counts of missing and extra ones (health reads Check when they differ) and changes no task. Last run, next run, result and health are read. The run watch (Refresh, step 5a) reads this file as the list of scheduled tasks to watch and reports a task with no row here; a task fired on demand (`source.cron` `""`) carries `expect_every_hours` only when a workflow fires it on a fixed cadence that nothing holds back |
 | `roster.json` | Plain-English `why` per model and the models just dropped. The list itself is read from `evals/roster.yml` |
 | `site.json` | Owner names, the project's thread link prefix, its channel id, title overrides, and the repos the refresh reads: `run_console_repos`, `loop_pr_repos`, `environment_review_repos`, `extra_workflows`, and `standing_yes_log` (the path of the standing-yes log, read by `refresh/copy_standing_yes.py`) |
 
