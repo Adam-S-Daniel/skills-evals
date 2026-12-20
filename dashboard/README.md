@@ -177,8 +177,9 @@ Steps 0, 4 and 6 to 12 run after them in one Sonnet subagent, which reads those 
    (a run with no error status that ended under half the task's own median length; a heuristic), `context-over` and `context-near` (start
    within 15% of the compact point, the threshold or 0.8 x (window - 20,000)), `no-recent-completion` (no completed
    run for twice `expect_every_hours`, the build's "Late" rule; a run still in flight counts only
-   once it has been in flight that long), `unknown-context`, `unknown-cadence`
-   and `unreadable-record`. Each run's finding is sent once; a standing one again after 7 days. Never
+   once it has been in flight that long), `unknown-context`, `unknown-cadence`,
+   `unreadable-record` and `unreadable-input` (the input file itself is missing or does not parse; the
+   helper reports it and never prints `STOP:`, so this step cannot hold up the refresh). Each run's finding is sent once; a standing one again after 7 days. Never
    switch a task off or edit it because of a finding.
 6. **Run console.** `python3 -I dashboard/refresh/collect_runs.py '<list of {trigger_id,name,fired_at,finished_at,status}>'`.
    It keeps 7 days of workflow runs from `site.json` `run_console_repos` (with each workflow's

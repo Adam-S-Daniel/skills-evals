@@ -22,7 +22,9 @@ the task's recent runs (README step 5a):
      "auto_compact_window": int or null}]}   (used through the formula when no threshold is given)
 A task record shows only its last run, so each task's earlier runs also come from the run console's
 input, $DASHBOARD_HOME/inputs/run_stream.json `routine_runs` (README step 6 of earlier refreshes),
-when that file is there. `checked_at` is the only clock. Field names are as observed on 2026-12-20, not documented, so a
+when that file is there. `checked_at` is the only clock. An input file that is missing or does not
+parse is one more finding (`unreadable-input`, timed by the wall clock), never a `STOP:`: this check
+must not hold up the refresh, which the loop's spend guard depends on. Field names are as observed on 2026-12-20, not documented, so a
 task record that does not parse is a finding of its own, never a pass; so is a missing input a
 check needs (an `unknown-*` finding, grouped into one line per kind).
 
@@ -310,8 +312,9 @@ def main(argv: list[str]) -> None:
         checked, found = evaluate(json.loads(path.read_text(encoding="utf-8")),
                                   load_history(home / "inputs" / "run_stream.json"))
     except (OSError, ValueError) as e:  # BadRecord is a ValueError
-        print(f"STOP: cannot read {path} ({type(e).__name__}); write it from README step 5a and run again.")
-        sys.exit(1)
+        checked = datetime.now(timezone.utc)
+        found = [unknown("unreadable-input", [path.name], f"the input could not be read ({type(e).__name__}), "
+                         "so no task was checked; write it as README step 5a says")]
     state_path = home / "watch" / "run_watch_sent.json"
     state = load_state(state_path)
     fresh = [f for f in found if not recently_sent(state, f["key"], checked)]

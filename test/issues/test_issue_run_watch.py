@@ -253,15 +253,23 @@ class RunWatch(unittest.TestCase):
         self.assertIn("Broken one", text)
         self.assertIn("No id", text)
 
-    def test_a_missing_or_malformed_input_stops(self):
-        r = self.run_helper()
-        self.assertEqual(r.returncode, 1)
-        self.assertTrue(r.stdout.startswith("STOP:"), r.stdout)
-        self.assertIn("run_watch.json", r.stdout)
-        (self.home / "inputs" / "run_watch.json").write_text("{not json")
-        self.assertEqual(self.run_helper().returncode, 1)
-        (self.home / "inputs" / "run_watch.json").write_text('{"checked_at": "2026-12-20T12:00:00Z"}')
-        self.assertEqual(self.run_helper().returncode, 1)
+    def test_a_missing_or_malformed_input_is_a_finding_and_never_stops_the_refresh(self):
+        # The refresh feeds the loop's spend guard, so this check may report but never hold it up.
+        for text in (None, "{not json", '{"checked_at": "2026-12-20T12:00:00Z"}', '{"tasks": []}'):
+            with self.subTest(text=text):
+                if text is not None:
+                    (self.home / "inputs" / "run_watch.json").write_text(text)
+                r = self.run_helper()
+                self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+                self.assertEqual(r.stdout.strip(), "RUN-WATCH: 1")
+                self.assertNotIn("STOP", r.stdout)
+                self.assertEqual(self.kinds(), ["unreadable-input"])
+                self.assertIn("run_watch.json", self.out.read_text())
+
+    def test_an_unreadable_input_is_sent_once_then_waits_out_the_repeat_window(self):
+        self.assertEqual(self.count(), "RUN-WATCH: 1")
+        self.assertEqual(self.count("--mark"), "marked 1")
+        self.assertEqual(self.count(), "RUN-WATCH: 0")
 
     def test_it_stops_without_dashboard_home(self):
         r = self.run_helper(home=False)
