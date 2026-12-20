@@ -69,7 +69,11 @@ output small: no README reads, no listings, no `add_repo` other than the first.
    `$REFRESH_WORK/escalate.txt`, send its text to the coordinator with
    `message_coordinator` (one call, no attachments), then run
    `python3 -I dashboard/refresh/stale_alarms.py --mark` with the same exports;
-   with 0, do nothing. Why: a cross-check alarm is filed `agent-ready`, so when the
+   with 0, do nothing. Do the same for the run watch (README step 5a): when the build worker's line
+   has `RUN-WATCH: <n>` with n above 0, send `$REFRESH_WORK/run_watch.txt` to the coordinator with
+   `message_coordinator` (one call), then run `python3 -I dashboard/refresh/run_watch.py --mark` with
+   the same exports. Why it exists: on 2026-12-19 the Fleet worker's fired session died after 3.5
+   minutes and the run read as succeeded, with nothing telling the owner. Why: a cross-check alarm is filed `agent-ready`, so when the
    Fleet worker's queue stalls nobody reads it; on 2026-12-09 two such alarms
    (skills-evals#1310 and #1311) sat unread until Adam noticed 46 open issues on
    2026-12-11.
@@ -99,7 +103,7 @@ Worker brief (fill in the steps, the checkout path and the private folder):
 > tool a step needs is not available to you, stop and return
 > `NEEDS-MAIN: <step>`. Return one line: each step number you finished with
 > its counts and, after step 7, the `ESCALATE: <n>` its stale-alarms helper
-> printed, or the `STOP:` text. A step you skipped is a step not done (on
+> printed, after step 5a the `RUN-WATCH: <n>` its run-watch helper printed, or the `STOP:` text. A step you skipped is a step not done (on
 > 2026-11-19 the Sonnet worker skipped step 10 until asked).
 
 Prompt (as stored; an agent cannot edit a project task's prompt, so it still names the

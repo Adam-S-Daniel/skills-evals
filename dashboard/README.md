@@ -154,6 +154,28 @@ Steps 0, 4 and 6 to 12 run after them in one Sonnet subagent, which reads those 
      `bash scripts/push_with_rebase_retry.sh origin persistent/usage-events` from the clone.
      Only `last_run` is visible, so a task that fires more than once between refreshes loses
      the fires in between. acsi-kit's plan model and `scripts/automatic_spend.py` read this ledger.
+5a. **Run watch.** A task's own status is not proof it worked: on 2026-12-19 the Fleet worker's fired
+   session died 3.5 minutes in ("Autocompact is thrashing", starting context about 157,000 against a
+   compact point of 144,000) and the platform recorded the run as succeeded, and the fire workflow
+   stayed green because it only checks that the fire request returned HTTP 200 (it holds no token that
+   can read sessions, by the owner's choice). So this step reads each enabled non-retired task and
+   writes `inputs/run_watch.json` (shape and thresholds in `dashboard/refresh/run_watch.py`):
+   `checked_at` (the time you noted at the start of the step) and `tasks`, one entry per task with
+   `trigger_id`, `name`, `enabled`, `expect_every_hours` (from `config/routines.json`, or null),
+   `last_run` (the task record's `last_run`: `status`, `status_bucket`, `failure_reason`, `fired_at`,
+   `finished_at`, `session_id`, copied as read, never retyped), `recent_runs` (the task's recent runs
+   from the task-run listing, `status`, `fired_at`, `finished_at`; leave out when the tool cannot list
+   them), and, when you can read them, `start_context_tokens` (the first model request of `last_run`'s
+   session: input plus cache-read plus cache-creation tokens) and `auto_compact_window`. Leave a field
+   out or null when you could not read it; the helper reports a missing input as its own finding and
+   never as a pass. Then run `python3 -I dashboard/refresh/run_watch.py`; with `RUN-WATCH: <n>` above
+   0 the main session sends `$REFRESH_WORK/run_watch.txt` to the coordinator and runs
+   `run_watch.py --mark` (`dashboard/tasks/refresh.md`, step 6). Findings: `run-failed`, `run-short`
+   (a succeeded run under half the task's own median length), `context-over` and `context-near` (start
+   within 15% of the compact point, 0.8 x (window - 20,000)), `no-recent-completion` (no completed
+   run for twice `expect_every_hours`, the build's "Late" rule), `unknown-context`, `unknown-cadence`
+   and `unreadable-record`. Each run's finding is sent once; a standing one again after 7 days. Never
+   switch a task off or edit it because of a finding.
 6. **Run console.** `python3 -I dashboard/refresh/collect_runs.py '<list of {trigger_id,name,fired_at,finished_at,status}>'`.
    It keeps 7 days of workflow runs from `site.json` `run_console_repos` (with each workflow's
    own name) and of scheduled-task runs in `inputs/run_stream.json`. The build keeps only the
