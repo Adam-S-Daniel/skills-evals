@@ -72,8 +72,8 @@ output small: no README reads, no listings, no `add_repo` other than the first.
    with 0, do nothing. Do the same for the run watch (README step 5a): when the build worker's line
    has `RUN-WATCH: <n>` with n above 0, send `$REFRESH_WORK/run_watch.txt` to the coordinator with
    `message_coordinator` (one call), then run `python3 -I dashboard/refresh/run_watch.py --mark` with
-   the same exports. Why it exists: on 2026-12-19 the Fleet worker's fired session died after 3.5
-   minutes and the run read as succeeded, with nothing telling the owner. Why: a cross-check alarm is filed `agent-ready`, so when the
+   the same exports. Why it exists: the Fleet worker's session fired 2026-12-20 00:22 UTC died
+   after 210 s and the task record showed it failed, but nothing read that record and the fire workflow stayed green. Why: a cross-check alarm is filed `agent-ready`, so when the
    Fleet worker's queue stalls nobody reads it; on 2026-12-09 two such alarms
    (skills-evals#1310 and #1311) sat unread until Adam noticed 46 open issues on
    2026-12-11.

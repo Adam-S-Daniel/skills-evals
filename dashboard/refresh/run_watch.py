@@ -3,10 +3,10 @@
 its compact point, or has not completed for far longer than its cadence (dashboard/README.md
 "Refresh", step 5a).
 
-Why: on 2026-12-19 the Fleet worker's fired session died 3.5 minutes in ("Autocompact is
-thrashing": it started at about 157,000 tokens, above its compact point of 144,000) and the fire
-workflow stayed green, because it only checks that the fire request returned HTTP 200. The Loop
-worker was skipped by a pace hold at every slot for 5 days, also green. Nothing raised either one.
+Why: the Fleet worker's session fired 2026-12-20 00:22 UTC died 210 s in ("Autocompact is
+thrashing": it started above its compact point). The task record showed the run as failed
+(status FAILED, failure_reason RUN_ERRORED), nothing read that record, and the fire workflow stayed
+green. The Loop worker was skipped by a pace hold at every slot for 5 days, also green.
 The fire workflow has no token that can read sessions (the owner declined one), so the check runs
 here, where the refresh session already reads tasks and sessions.
 
@@ -18,7 +18,8 @@ the task's recent runs (README step 5a):
                   "session_id"} or null,
      "recent_runs": [{"status", "fired_at", "finished_at"}, ...]   (optional, newest first),
      "start_context_tokens": int or null,   (first request: input + cache read + cache write)
-     "auto_compact_window": int or null}]}
+     "compact_point_tokens": int or null,   (the run's own threshold, from its session record)
+     "auto_compact_window": int or null}]}   (used through the formula when no threshold is given)
 `checked_at` is the only clock. Field names are as observed on 2026-12-20, not documented, so a
 task record that does not parse is a finding of its own, never a pass; so is a missing input a
 check needs (an `unknown-*` finding, grouped into one line per kind).
@@ -42,23 +43,18 @@ from pathlib import Path
 
 # Owner's ask, 2026-12-19: raise when a run's starting context is within 15% of its compact point.
 CONTEXT_MARGIN = 0.15
-# Claude Code compacts at 0.8 x (auto-compact window - 20,000) tokens. Check: the 2026-12-19 death
-# had a 200,000 window, 0.8 x 180,000 = 144,000, and started at about 157,000.
+# Claude Code compacts at 0.8 x (auto-compact window - 20,000) tokens. The compact point comes from
+# the run itself (`compact_point_tokens`, the session's autocompact threshold), else from its
+# `auto_compact_window` through this formula. No date or default guesses a window: an environment
+# picks up a window setting only when its setup snapshot refreshes.
 COMPACT_FRACTION = 0.8
 COMPACT_RESERVE = 20_000
-# The cloud environment's CLAUDE_CODE_AUTO_COMPACT_WINDOW was 200,000 until the compact-window
-# change in adam-agentskills (merged 2026-12-18, then 400,000); a session with no setting gets
-# 1,000,000. The session cannot read the environment, so a run takes the window of the day it
-# fired unless the input names one. Adjust when the environment changes.
-WINDOW_UNTIL_CHANGE = 200_000
-WINDOW_AFTER_CHANGE = 400_000
-WINDOW_CHANGED_AT = datetime(2026, 12, 18, 19, 9, tzinfo=timezone.utc)
 # Same rule as dashboard/build.py's "Late": no completed run for twice the task's
 # `expect_every_hours` (config/routines.json).
 STALE_FACTOR = 2
 # A run shorter than this share of the task's own median run length, with at least MIN_SAMPLES
-# earlier completed runs to take the median from, ended early. A heuristic: the platform marked
-# the 2026-12-19 death SUCCEEDED, so status alone does not find it.
+# earlier completed runs to take the median from, ended early. A heuristic for a run that ends early
+# with no error status; healthy runs of a task vary a lot (3 to 6 minutes for the Fleet worker).
 SHORT_RUN_FRACTION = 0.5
 MIN_SAMPLES = 5
 # Send a finding again only after this long, if it is still there.
@@ -88,15 +84,26 @@ def compact_point(window: int) -> float:
     return COMPACT_FRACTION * (window - COMPACT_RESERVE)
 
 
-def window_for(task: dict, fired: datetime | None) -> int:
-    given = task.get("auto_compact_window")
-    if given is not None:
-        if not isinstance(given, int) or isinstance(given, bool) or given <= COMPACT_RESERVE:
-            raise BadRecord("auto_compact_window is not a usable integer")
-        return given
-    if fired is not None and fired < WINDOW_CHANGED_AT:
-        return WINDOW_UNTIL_CHANGE
-    return WINDOW_AFTER_CHANGE
+def count_field(task: dict, name: str) -> int | None:
+    value = task.get(name)
+    if value is None:
+        return None
+    if not isinstance(value, int) or isinstance(value, bool) or value <= 0:
+        raise BadRecord(f"{name} is not a positive integer")
+    return value
+
+
+def point_for(task: dict) -> float | None:
+    """The run's compact point, or None when the task gives neither input."""
+    threshold = count_field(task, "compact_point_tokens")
+    window = count_field(task, "auto_compact_window")
+    if threshold is not None:
+        return float(threshold)
+    if window is not None:
+        if window <= COMPACT_RESERVE:
+            raise BadRecord("auto_compact_window is not a usable window")
+        return compact_point(window)
+    return None
 
 
 def finding(task: dict, kind: str, detail: str, key_part: str) -> dict:
@@ -162,12 +169,12 @@ def check_task(task: dict, checked: datetime) -> tuple[list[dict], set[str]]:
                                      f"of {len(earlier)} earlier runs; the platform called it succeeded, "
                                      f"so read its session", run_id))
         tokens = task.get("start_context_tokens")
-        if tokens is None:
-            lacks.add("unknown-context")
-        elif not isinstance(tokens, int) or isinstance(tokens, bool) or tokens < 0:
+        if tokens is not None and (not isinstance(tokens, int) or isinstance(tokens, bool) or tokens < 0):
             raise BadRecord("start_context_tokens is not a count")
+        point = point_for(task)
+        if tokens is None or point is None:
+            lacks.add("unknown-context")
         else:
-            point = compact_point(window_for(task, fired))
             if tokens >= point:
                 found.append(finding(task, "context-over", f"last run started at {tokens} tokens, over its "
                                      f"compact point of {int(point)}", run_id))
@@ -191,7 +198,7 @@ def check_task(task: dict, checked: datetime) -> tuple[list[dict], set[str]]:
 
 
 UNKNOWN_TEXT = {
-    "unknown-context": "starting context size not recorded, so the compact-point check did not run",
+    "unknown-context": "starting context size or compact point not given, so the compact-point check did not run",
     "unknown-cadence": "no expect_every_hours, so the no-completed-run check did not run",
 }
 
@@ -231,8 +238,8 @@ def recently_sent(state: dict, key: str, checked: datetime) -> bool:
 
 
 def message(found: list[dict]) -> str:
-    lines = ["Scheduled-task run watch: these need a look. A task's own status can read succeeded for a "
-             "session that died, so open the session when a line says so."]
+    lines = ["Scheduled-task run watch: these need a look. Open the task's session when a line says so; "
+             "run-short is a heuristic, not a known failure."]
     for f in found[:MAX_LINES]:
         lines.append(f"{f['kind']}: {f['name']}: {f['detail']}")
     if len(found) > MAX_LINES:

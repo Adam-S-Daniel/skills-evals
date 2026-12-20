@@ -37,6 +37,8 @@ def task(last_run=None, recent=None, tokens=100_000, window=None, expect=24, ena
          "recent_runs": recent if recent is not None else [], "start_context_tokens": tokens}
     if window is not None:
         t["auto_compact_window"] = window
+    else:
+        t["compact_point_tokens"] = 304_000  # a 400,000 window's point
     t.update(extra)
     return t
 
@@ -127,15 +129,28 @@ class RunWatch(unittest.TestCase):
         self.write([task(tokens=122_399, window=200_000)])
         self.assertEqual(self.count(), "RUN-WATCH: 0")
 
-    def test_the_window_defaults_by_the_day_the_run_fired(self):
-        # 157,000 is over a 200,000 window and quiet under a 400,000 one (point 304,000).
-        before = run(hours_ago=24 * 10)
-        self.write([task(last_run=before, tokens=157_000, expect=999)])
-        self.assertEqual(self.kinds(), ["context-over"])
-        self.write([task(tokens=157_000)])
+    def test_a_given_threshold_beats_the_window_formula(self):
+        # The window would put the point at 144,000; the run's own threshold says 300,000.
+        self.write([task(tokens=157_000, window=200_000, compact_point_tokens=300_000)])
         self.assertEqual(self.count(), "RUN-WATCH: 0")
-        self.write([task(tokens=258_400)])
+        self.write([task(tokens=157_000, compact_point_tokens=157_000)])
+        self.assertEqual(self.kinds(), ["context-over"])
+        self.write([task(tokens=258_400, compact_point_tokens=304_000)])
         self.assertEqual(self.kinds(), ["context-near"])
+
+    def test_neither_threshold_nor_window_is_unknown_context_not_a_guess(self):
+        self.write([task(tokens=399_000, compact_point_tokens=None)])
+        self.assertEqual(self.kinds(), ["unknown-context"])
+
+    def test_a_threshold_without_start_tokens_is_unknown_context(self):
+        self.write([task(tokens=None, compact_point_tokens=144_000)])
+        self.assertEqual(self.kinds(), ["unknown-context"])
+
+    def test_a_bad_threshold_is_an_unreadable_record(self):
+        for bad in (0, -5, "144000", 1.5, True):
+            with self.subTest(bad=bad):
+                self.write([task(tokens=100, compact_point_tokens=bad)])
+                self.assertEqual(self.kinds(), ["unreadable-record"])
 
     def test_an_unknown_context_is_a_finding_not_a_pass(self):
         self.write([task(tokens=None), task(tokens=None, trigger_id="trig_example2", name="Other")])
