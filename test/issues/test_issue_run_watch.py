@@ -172,11 +172,65 @@ class RunWatch(unittest.TestCase):
         self.write([task(last_run=bad, recent=[run(hours_ago=100, sid="cse_old")], expect=24)])
         self.assertEqual(sorted(self.kinds()), ["no-recent-completion", "run-failed"])
 
-    def test_no_completed_run_in_the_history_read_is_reported(self):
+    def test_a_task_with_no_run_on_record_is_reported(self):
         t = task(expect=24)
         t["last_run"] = None
         self.write([t])
         self.assertEqual(self.kinds(), ["no-recent-completion"])
+        self.assertIn("no run on record", self.out.read_text())
+
+    def test_a_run_in_flight_is_not_a_missed_run_until_it_outlasts_the_limit(self):
+        # The refresh often starts minutes after a fire: that run is live and nothing else is known.
+        live = run(hours_ago=0.1, status="ROUTINE_RUN_STATUS_RUNNING", bucket="running")
+        live["finished_at"] = None
+        self.write([task(last_run=live, expect=24)])
+        self.assertEqual(self.count(), "RUN-WATCH: 0")
+        stuck = run(hours_ago=49, status="ROUTINE_RUN_STATUS_RUNNING", bucket="running")
+        stuck["finished_at"] = None
+        self.write([task(last_run=stuck, expect=24)])
+        self.assertEqual(self.kinds(), ["no-recent-completion"])
+        self.assertIn("has not finished", self.out.read_text())
+
+    def test_a_failed_run_with_no_other_history_is_one_line(self):
+        self.write([task(last_run=run(status=FAILED, bucket="failed"), expect=24)])
+        self.assertEqual(self.kinds(), ["run-failed"])
+
+    # earlier runs come from the run console's input, since a task record shows only its last run
+    def write_stream(self, rows):
+        (self.home / "inputs" / "run_stream.json").write_text(json.dumps({"routine_runs": rows}))
+
+    def stream_rows(self, runs, trigger_id="trig_example1"):
+        return [{"trigger_id": trigger_id, "name": "Example worker", "fired_at": r["fired_at"],
+                 "finished_at": r["finished_at"], "status": r["status"]} for r in runs]
+
+    def test_a_short_run_is_judged_against_the_run_streams_earlier_runs(self):
+        self.write_stream(self.stream_rows(history()))
+        self.write([task(last_run=run(seconds=183))])
+        self.assertEqual(self.kinds(), ["run-short"])
+
+    def test_the_run_stream_of_another_task_is_not_this_tasks_history(self):
+        self.write_stream(self.stream_rows(history(), trigger_id="trig_example9"))
+        self.write([task(last_run=run(seconds=183))])
+        self.assertEqual(self.count(), "RUN-WATCH: 0")
+
+    def test_the_run_stream_shows_a_success_older_than_a_failed_last_run(self):
+        self.write_stream(self.stream_rows([run(hours_ago=100, sid="cse_old")]))
+        bad = run(status=FAILED, bucket="failed", reason="ROUTINE_RUN_FAILURE_REASON_RUN_ERRORED")
+        self.write([task(last_run=bad, expect=24)])
+        self.assertEqual(sorted(self.kinds()), ["no-recent-completion", "run-failed"])
+
+    def test_a_run_in_both_lists_counts_once(self):
+        rows = history(n=3)
+        self.write_stream(self.stream_rows(rows))
+        self.write([task(last_run=run(seconds=183), recent=rows)])
+        self.assertEqual(self.count(), "RUN-WATCH: 0")  # 3 earlier runs, not 6: too few to judge
+
+    def test_an_unreadable_run_stream_is_no_history_not_a_crash(self):
+        (self.home / "inputs" / "run_stream.json").write_text("{not json")
+        self.write([task(last_run=run(seconds=183))])
+        self.assertEqual(self.count(), "RUN-WATCH: 0")
+        self.write_stream([{"trigger_id": "trig_example1", "fired_at": "never", "status": OK}, "x", {"trigger_id": 5}])
+        self.assertEqual(self.count(), "RUN-WATCH: 0")
 
     def test_an_unknown_cadence_is_a_finding_not_a_pass(self):
         self.write([task(expect=None)])
@@ -252,6 +306,9 @@ class WiringTests(unittest.TestCase):
         self.assertIn("run_watch.py --mark", run_section)
         self.assertIn("RUN-WATCH: <n>", run_section)
         self.assertIn("message_coordinator", run_section)
+        # Step 5a must be handed to a worker, or nobody runs it: the main session only dispatches.
+        dispatch = run_section.split("\n3. ", 1)[1].split("\n4. ", 1)[0]
+        self.assertIn("5a", dispatch)
 
     def test_the_readme_says_how_the_input_is_written(self):
         text = (REPO / "dashboard" / "README.md").read_text(encoding="utf-8")

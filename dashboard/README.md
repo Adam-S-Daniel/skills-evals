@@ -81,8 +81,8 @@ a project task's prompt (2026-11-18), so this line is the entry point.
 
 **Who runs what.** The main session only dispatches, as `tasks/refresh.md` "Run" says: it
 runs on Opus whatever the task page says, and each of its calls re-reads a context that starts
-near 100k tokens. Steps 1 and 3, step 2, and step 5 (with its fire cost ledger) run in three
-subagents at once (Haiku for steps 1 to 3, Sonnet for step 5); their tool output is large (every thread, the owner's new messages,
+near 100k tokens. Steps 1 and 3, step 2, and steps 5 (with its fire cost ledger) and 5a run in three
+subagents at once (Haiku for steps 1 to 3, Sonnet for steps 5 and 5a); their tool output is large (every thread, the owner's new messages,
 every session and every scheduled task). Each writes its result straight to the file or helper
 the step names (step 5 also writes arg 1 to `$REFRESH_WORK/arg1.json` and the run list for
 step 6 to `$REFRESH_WORK/runs.json`) and returns one line: its counts, or the `STOP:` text.
@@ -163,20 +163,21 @@ Steps 0, 4 and 6 to 12 run after them in one Sonnet subagent, which reads those 
    (the time you noted at the start of the step) and `tasks`, one entry per task with `trigger_id`,
    `name`, `enabled`, `expect_every_hours` (from `config/routines.json`, or null),
    `last_run` (the task record's `last_run`: `status`, `status_bucket`, `failure_reason`, `fired_at`,
-   `finished_at`, `session_id`, copied as read, never retyped), `recent_runs` (the task's recent runs
-   from the task-run listing, `status`, `fired_at`, `finished_at`; leave out when the tool cannot list
-   them), and, when you can read them, `compact_point_tokens` (the session record's
+   `finished_at`, `session_id`, copied as read, never retyped), and, when you can read them, `compact_point_tokens` (the session record's
    `autocompact_state.threshold`, from `get_session` on a cloud session), `auto_compact_window` (only
    when no threshold is shown) and `start_context_tokens` (the first model request of `last_run`'s
    session: input plus cache-read plus cache-creation tokens, when the event list shows usage). When a
    tool does not show one, leave it out; the helper then lists the task under `unknown-context`. Leave a field
    out or null when you could not read it; the helper reports a missing input as its own finding and
-   never as a pass. Then run `python3 -I dashboard/refresh/run_watch.py`; with `RUN-WATCH: <n>` above
+   never as a pass. A task record shows only its last run, so the helper takes each task's earlier
+   runs from `inputs/run_stream.json` (step 6 of earlier refreshes); `run-short` stays silent until
+   that holds five completed runs of the task. Then run `python3 -I dashboard/refresh/run_watch.py`; with `RUN-WATCH: <n>` above
    0 the main session sends `$REFRESH_WORK/run_watch.txt` to the coordinator and runs
    `run_watch.py --mark` (`dashboard/tasks/refresh.md`, step 6). Findings: `run-failed`, `run-short`
    (a run with no error status that ended under half the task's own median length; a heuristic), `context-over` and `context-near` (start
    within 15% of the compact point, the threshold or 0.8 x (window - 20,000)), `no-recent-completion` (no completed
-   run for twice `expect_every_hours`, the build's "Late" rule), `unknown-context`, `unknown-cadence`
+   run for twice `expect_every_hours`, the build's "Late" rule; a run still in flight counts only
+   once it has been in flight that long), `unknown-context`, `unknown-cadence`
    and `unreadable-record`. Each run's finding is sent once; a standing one again after 7 days. Never
    switch a task off or edit it because of a finding.
 6. **Run console.** `python3 -I dashboard/refresh/collect_runs.py '<list of {trigger_id,name,fired_at,finished_at,status}>'`.

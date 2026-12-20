@@ -16,11 +16,13 @@ the task's recent runs (README step 5a):
      "trigger_id", "name", "enabled", "expect_every_hours" (or null),
      "last_run": {"status", "status_bucket", "failure_reason", "fired_at", "finished_at",
                   "session_id"} or null,
-     "recent_runs": [{"status", "fired_at", "finished_at"}, ...]   (optional, newest first),
+     "recent_runs": [{"status", "fired_at", "finished_at"}, ...]   (optional),
      "start_context_tokens": int or null,   (first request: input + cache read + cache write)
      "compact_point_tokens": int or null,   (the run's own threshold, from its session record)
      "auto_compact_window": int or null}]}   (used through the formula when no threshold is given)
-`checked_at` is the only clock. Field names are as observed on 2026-12-20, not documented, so a
+A task record shows only its last run, so each task's earlier runs also come from the run console's
+input, $DASHBOARD_HOME/inputs/run_stream.json `routine_runs` (README step 6 of earlier refreshes),
+when that file is there. `checked_at` is the only clock. Field names are as observed on 2026-12-20, not documented, so a
 task record that does not parse is a finding of its own, never a pass; so is a missing input a
 check needs (an `unknown-*` finding, grouped into one line per kind).
 
@@ -129,7 +131,8 @@ def durations(runs: list[dict]) -> list[float]:
     return out
 
 
-def check_task(task: dict, checked: datetime) -> tuple[list[dict], set[str]]:
+def check_task(task: dict, checked: datetime,
+               history: dict[str, list[dict]] | None = None) -> tuple[list[dict], set[str]]:
     """(findings, kinds of unknown input this task lacks). Raises BadRecord."""
     if not isinstance(task, dict):
         raise BadRecord("task entry is not an object")
@@ -148,6 +151,9 @@ def check_task(task: dict, checked: datetime) -> tuple[list[dict], set[str]]:
     recent = task.get("recent_runs") or []
     if not isinstance(recent, list) or not all(isinstance(r, dict) for r in recent):
         raise BadRecord("recent_runs is not a list of objects")
+    seen = {r.get("fired_at") for r in recent}
+    recent = [*recent, *(r for r in (history or {}).get(str(task["trigger_id"]), [])
+                         if r.get("fired_at") not in seen)]
     fired = None
     if run is not None:
         if not isinstance(run, dict) or not isinstance(run.get("status"), str):
@@ -166,7 +172,7 @@ def check_task(task: dict, checked: datetime) -> tuple[list[dict], set[str]]:
             if len(earlier) >= MIN_SAMPLES and length < SHORT_RUN_FRACTION * statistics.median(earlier):
                 found.append(finding(task, "run-short", f"last run ended after {int(length)} s, under "
                                      f"{int(SHORT_RUN_FRACTION * 100)}% of the median {int(statistics.median(earlier))} s "
-                                     f"of {len(earlier)} earlier runs; the platform called it succeeded, "
+                                     f"of {len(earlier)} earlier runs; its status is succeeded, "
                                      f"so read its session", run_id))
         tokens = task.get("start_context_tokens")
         if tokens is not None and (not isinstance(tokens, int) or isinstance(tokens, bool) or tokens < 0):
@@ -187,13 +193,21 @@ def check_task(task: dict, checked: datetime) -> tuple[list[dict], set[str]]:
         completed = [parse_time(r["finished_at"]) for r in [run, *recent]
                      if isinstance(r, dict) and r.get("status") == OK_STATUS and r.get("finished_at")]
         limit = timedelta(hours=STALE_FACTOR * expect)
-        if not completed:
-            found.append(finding(task, "no-recent-completion", "no completed run in the history read", "none"))
-        else:
+        if completed:
             last = max(completed)
             if checked - last > limit:
                 found.append(finding(task, "no-recent-completion", f"last completed run ended {last:%Y-%m-%dT%H:%MZ}, "
                                      f"over {STALE_FACTOR} x {expect} h ago", last.strftime("%Y-%m-%dT%H:%M:%SZ")))
+        elif run is None:
+            found.append(finding(task, "no-recent-completion", "no run on record", "none"))
+        elif run["status"] in LIVE_STATUSES:
+            # A run in flight is not a missed one (the refresh often starts minutes after a fire),
+            # unless it has been in flight for longer than the limit.
+            if checked - fired > limit:
+                found.append(finding(task, "no-recent-completion", f"last run, fired {run['fired_at']}, has not "
+                                     f"finished {STALE_FACTOR} x {expect} h later", run_id))
+        elif not any(f["kind"] == "run-failed" for f in found):  # a failed run is already one line
+            found.append(finding(task, "no-recent-completion", "no completed run in the history read", "none"))
     return found, lacks
 
 
@@ -203,7 +217,7 @@ UNKNOWN_TEXT = {
 }
 
 
-def evaluate(doc: object) -> tuple[datetime, list[dict]]:
+def evaluate(doc: object, history: dict[str, list[dict]] | None = None) -> tuple[datetime, list[dict]]:
     """All findings for one input document. Raises BadRecord when the document itself is unusable."""
     if not isinstance(doc, dict) or not isinstance(doc.get("tasks"), list):
         raise BadRecord("input has no tasks list")
@@ -214,7 +228,7 @@ def evaluate(doc: object) -> tuple[datetime, list[dict]]:
     for i, task in enumerate(doc["tasks"]):
         label = str(task.get("name") or task.get("trigger_id")) if isinstance(task, dict) else f"entry {i}"
         try:
-            f, lacks = check_task(task, checked)
+            f, lacks = check_task(task, checked, history)
         except BadRecord as e:
             unreadable.append(f"{label[:NAME_MAX]} ({e})")
             continue
@@ -228,6 +242,27 @@ def evaluate(doc: object) -> tuple[datetime, list[dict]]:
     if not doc["tasks"]:
         found.append(unknown("unreadable-record", ["(no tasks)"], "the input lists no tasks"))
     return checked, found
+
+
+def load_history(path: Path) -> dict[str, list[dict]]:
+    """Earlier runs by task from the run console's input; empty when the file is missing or unreadable.
+    A row whose times do not parse is left out, so an old row cannot make a task unreadable."""
+    try:
+        rows = json.loads(path.read_text(encoding="utf-8")).get("routine_runs")
+    except (OSError, ValueError, AttributeError):
+        return {}
+    out: dict[str, list[dict]] = {}
+    for r in rows if isinstance(rows, list) else []:
+        try:
+            if not isinstance(r, dict) or not isinstance(r.get("trigger_id"), str):
+                continue
+            parse_time(r.get("fired_at"))
+            if r.get("finished_at"):
+                parse_time(r["finished_at"])
+        except BadRecord:
+            continue
+        out.setdefault(r["trigger_id"], []).append(r)
+    return out
 
 
 def recently_sent(state: dict, key: str, checked: datetime) -> bool:
@@ -272,7 +307,8 @@ def main(argv: list[str]) -> None:
     work = Path(os.environ.get("REFRESH_WORK") or "/tmp/dashboard-refresh")
     path = home / "inputs" / "run_watch.json"
     try:
-        checked, found = evaluate(json.loads(path.read_text(encoding="utf-8")))
+        checked, found = evaluate(json.loads(path.read_text(encoding="utf-8")),
+                                  load_history(home / "inputs" / "run_stream.json"))
     except (OSError, ValueError) as e:  # BadRecord is a ValueError
         print(f"STOP: cannot read {path} ({type(e).__name__}); write it from README step 5a and run again.")
         sys.exit(1)

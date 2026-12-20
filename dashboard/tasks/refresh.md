@@ -50,8 +50,8 @@ output small: no README reads, no listings, no `add_repo` other than the first.
 3. In ONE message, start three Agent calls with `subagent_type: "general-purpose"`
    and `run_in_background: false`, so they run together and the session takes
    one turn for all three. Each prompt is the worker brief below with its steps:
-   A = README steps 1 and 3 and B = step 2, both `model: "haiku"`; C = step 5
-   (with its fire cost ledger), `model: "sonnet"`. Step 5 moved to Sonnet after
+   A = README steps 1 and 3 and B = step 2, both `model: "haiku"`; C = steps 5
+   (with its fire cost ledger) and 5a, `model: "sonnet"`. Step 5 moved to Sonnet after
    the 2026-11-25 Haiku worker left three trigger rows out of arg 1 (so the
    build stopped and their fires went unledgered), under Adam's 2026-11-18 rule
    that a Haiku step which skips work moves to Sonnet.
@@ -69,7 +69,7 @@ output small: no README reads, no listings, no `add_repo` other than the first.
    `$REFRESH_WORK/escalate.txt`, send its text to the coordinator with
    `message_coordinator` (one call, no attachments), then run
    `python3 -I dashboard/refresh/stale_alarms.py --mark` with the same exports;
-   with 0, do nothing. Do the same for the run watch (README step 5a): when the build worker's line
+   with 0, do nothing. Do the same for the run watch (README step 5a): when worker C's line
    has `RUN-WATCH: <n>` with n above 0, send `$REFRESH_WORK/run_watch.txt` to the coordinator with
    `message_coordinator` (one call), then run `python3 -I dashboard/refresh/run_watch.py --mark` with
    the same exports. Why it exists: the Fleet worker's session fired 2026-12-20 00:22 UTC died
