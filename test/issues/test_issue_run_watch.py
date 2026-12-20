@@ -201,13 +201,13 @@ class RunWatch(unittest.TestCase):
 
     # sending
     def test_mark_silences_the_rerun_until_seven_days_pass(self):
-        self.write([task(last_run=run(status=FAILED, bucket="failed"), recent=history())])
+        self.write([task(last_run=run(status=FAILED, bucket="failed"), recent=history(), expect=9999)])
         self.assertEqual(self.count(), "RUN-WATCH: 1")
         self.assertEqual(self.count("--mark"), "marked 1")
         self.assertEqual(self.count(), "RUN-WATCH: 0")
         self.assertFalse(self.out.exists())
         later = CHECKED + dt.timedelta(days=7)
-        self.write([task(last_run=run(status=FAILED, bucket="failed"), recent=history(n=9))], checked=later)
+        self.write([task(last_run=run(status=FAILED, bucket="failed"), recent=history(), expect=9999)], checked=later)
         self.assertEqual(self.count(), "RUN-WATCH: 1")
 
     def test_default_mode_does_not_write_the_state(self):
