@@ -82,7 +82,7 @@ class RunWatch(unittest.TestCase):
     # 1. a failed or dead run
     def test_a_failed_run_is_reported(self):
         self.write([task(last_run=run(status=FAILED, bucket="failed",
-                                      reason="ROUTINE_RUN_FAILURE_REASON_RUN_ERRORED"))])
+                                      reason="ROUTINE_RUN_FAILURE_REASON_RUN_ERRORED"), recent=history())])
         self.assertEqual(self.count(), "RUN-WATCH: 1")
         self.assertEqual(self.kinds(), ["run-failed"])
         self.assertIn("RUN_ERRORED", self.out.read_text())
@@ -99,7 +99,7 @@ class RunWatch(unittest.TestCase):
     def test_a_run_still_running_is_not_a_failure(self):
         r = run(status="ROUTINE_RUN_STATUS_RUNNING", bucket="running")
         r["finished_at"] = None
-        self.write([task(last_run=r)])
+        self.write([task(last_run=r, recent=history())])
         self.assertEqual(self.count(), "RUN-WATCH: 0")
 
     def test_a_succeeded_run_that_ended_far_too_early_is_reported(self):
@@ -201,13 +201,13 @@ class RunWatch(unittest.TestCase):
 
     # sending
     def test_mark_silences_the_rerun_until_seven_days_pass(self):
-        self.write([task(last_run=run(status=FAILED, bucket="failed"))])
+        self.write([task(last_run=run(status=FAILED, bucket="failed"), recent=history())])
         self.assertEqual(self.count(), "RUN-WATCH: 1")
         self.assertEqual(self.count("--mark"), "marked 1")
         self.assertEqual(self.count(), "RUN-WATCH: 0")
         self.assertFalse(self.out.exists())
         later = CHECKED + dt.timedelta(days=7)
-        self.write([task(last_run=run(status=FAILED, bucket="failed"))], checked=later)
+        self.write([task(last_run=run(status=FAILED, bucket="failed"), recent=history(n=9))], checked=later)
         self.assertEqual(self.count(), "RUN-WATCH: 1")
 
     def test_default_mode_does_not_write_the_state(self):
@@ -223,7 +223,7 @@ class RunWatch(unittest.TestCase):
 
     def test_more_than_fifteen_are_capped(self):
         tasks = [task(last_run=run(status=FAILED, bucket="failed"), trigger_id=f"trig_example{n}",
-                      name=f"Task {n}") for n in range(18)]
+                      recent=history(), name=f"Task {n}") for n in range(18)]
         self.write(tasks)
         self.assertEqual(self.count(), "RUN-WATCH: 18")
         self.assertIn("and 3 more", self.out.read_text())
