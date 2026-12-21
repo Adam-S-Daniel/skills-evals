@@ -235,8 +235,8 @@ Steps 0, 4 and 6 to 12 run after them in one Sonnet subagent, which reads those 
    - `unwatched-task` and `unregistered-task`: the registry and the input disagree, as above. This
      step never adds or changes a row; the line goes to the coordinator like any other.
    - `run-failed`: the last run's status, bucket or failure reason says it failed.
-   - `run-short`: a run with no error status that ended under half the task's own median length; a
-     heuristic.
+   - `run-short`: a run with no error status that ended under half the task's own shortest earlier
+     completed run, so a task whose runs often end quickly does not report each one; a heuristic.
    - `context-over` and `context-near`: the run started above its compact point, or within 15% of it.
    - `no-recent-completion`: no completed run for twice the cadence, the build's "Late" rule; a run
      still in flight counts only once it has been in flight that long.
