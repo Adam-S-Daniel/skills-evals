@@ -140,7 +140,8 @@ Steps 0, 4 and 6 to 12 run after them in one Sonnet subagent, which reads those 
      persistent/usage-events ...`) and export `ROUTINE_FIRES_LEDGER=<clone>/spend/routine-fires.jsonl`.
      Also sparse-clone `.github/workflows` of `Adam-S-Daniel/_agent-guidance` to
      `<root>/_agent-guidance/.github/workflows` (`git clone --depth 1 --filter=blob:none --sparse`,
-     then `git sparse-checkout set .github/workflows`) and export `WORKFLOWS_ROOT=<root>`: the fleet
+     then `git sparse-checkout set .github/workflows .github/scheduler.d`, which also brings
+     `.github/scheduler.yml`: the crons live in those scheduler files) and export `WORKFLOWS_ROOT=<root>`: the fleet
      worker's runs a week come from the workflow that fires it. `refresh.sh` stops when either is
      missing, since scheduled-task cost would read as no value.
      For each of the rows above whose `last_run.session_id` is not yet in the ledger and whose
@@ -412,7 +413,8 @@ precision, `rates` (the display rates below) and `plan` when `site.json` names o
 `loop_jobs` (`as_of`, `points_per_week`, `usd_per_week`) is the loop's own automatic jobs'
 weekly meter use from `scripts/automatic_spend.py`, over `inputs/triggers.json`, the
 `ROUTINE_FIRES_LEDGER` fires and `--workflows-root`; it is left out when either is unset (the
-allowance guard then refuses evals rather than guess), or when an in-loop task's rate cannot be read.
+allowance guard then refuses evals rather than guess). When both are set and an in-loop task's rate
+cannot be read, the build stops, names the task and writes no spend file: never push one without the block.
 An in-loop task with no fire on its current model yet is priced at its dearest recorded fire, a
 task never costed at all at the dearest in-loop fire; tasks scheduled on the owner's local machine are not counted; and
 `scripts/explorer_public.py` never copies it. `eval_routine` (`as_of`, `points_per_fire`,
