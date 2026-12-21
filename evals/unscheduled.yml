@@ -143,9 +143,3 @@ fixtures:
     reason: "Auto scope (ceiling), 2026-12-12: on every roster model, claude-sonnet-5-5: the without arm passed 1.00 of its checks and the judge scored it 8.7 over 16 runs since the fixture last changed; claude-opus-5-5: the without arm passed 0.97 of its checks and the judge scored it 8.5 over 6 runs since the fixture last changed, so it cannot show a gain; it returns when the fixture's content changes."
   - path: evals/workflow-path-audit/duplicate-required-reporter
     reason: "Real-work fixture replaying adamdaniel.ai PR 5374 (a stub and a real workflow both reporting the required e2e check). No in-place context yet: an isolation pair until scripts/contextualize_fixtures.py gives it one and promotes it to evals/scheduled.yml. No paid run yet; scored offline: the seed fails the one-reporter and probe checks, a hand-made fix passes every check."
-  - path: evals/workflow-path-audit/gate-skips-real-work
-    reason: "Isolation pair with no context: its runs cannot pool (ADR 0012); convert with a context before scheduling."
-  - path: evals/disarm-inherited-reach/neutered-dry-run
-    reason: "Isolation pair with no context: its runs cannot pool (ADR 0012); convert with a context before scheduling."
-  - path: evals/disarm-inherited-reach/worktree-force-release
-    reason: "Isolation pair with no context: its runs cannot pool (ADR 0012); convert with a context before scheduling."
