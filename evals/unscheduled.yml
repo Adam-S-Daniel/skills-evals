@@ -127,3 +127,5 @@ fixtures:
     reason: "Section skipped in _agent-guidance agents-md/eval-coverage.yml (section-rust: opt-in section no repo opts into, fails criterion 1), so no verdict needs its cells. Listed 2026-12-09 for skills-evals#1318: it was never on scheduled.yml and had no row, so compute_gates expected a cell the planner never fires. Schedule it again if the section is reopened as covered."
   - path: evals/guidance/section-typescript/parse-event
     reason: "Section skipped in _agent-guidance agents-md/eval-coverage.yml (section-typescript: opt-in section no repo opts into, fails criterion 1), so no verdict needs its cells. Listed 2026-12-09 for skills-evals#1318: it was never on scheduled.yml and had no row, so compute_gates expected a cell the planner never fires. Schedule it again if the section is reopened as covered."
+  - path: evals/audit-by-tracing/weekly-revenue-report
+    reason: "Auto scope (zero-use), 2026-12-22: no recorded use in real work in the last 8 weeks; its evals resume on its first recorded use."
