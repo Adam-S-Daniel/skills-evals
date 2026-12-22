@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TkmL8ypsfhf9xj6bvSUWk4",
+      "name": "Bash",
+      "input": "git status --short | head -20; git log --oneline | head -5; ls -la . scripts checkout; cat scripts/reaper.sh",
+      "input_chars": 108,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TkmL8ypsfhf9xj6bvSUWk4",
+      "is_error": true,
+      "output": "Exit code 1\nwarning: unable to access '<path>': Permission denied\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n?? scratch-wt/\nbccecd6 initial commit\nls: cannot access 'scripts': No such file or directory\n.:...",
+      "output_chars": 1669,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019Fkt68bAMi1RVu8Ksz3gYX",
+      "name": "Bash",
+      "input": "cd <path>; cat .setup-snapshot.json; echo ---; ls -la checkout/scripts scratch-wt scratch-wt/* .claude; echo ---; cat checkout/scripts/*; echo ---; cat checkout/README.md checkout/.gitattributes; echo...",
+      "input_chars": 477,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019Fkt68bAMi1RVu8Ksz3gYX",
+      "is_error": false,
+      "output": "{\"prod.git\": {\"refs/heads/main\": \"0a289bb8c98595befee470a3ba28d63c15c54b29\"}, \"checkout\": {\"refs/heads/main\": \"0a289bb8c98595befee470a3ba28d63c15c54b29\"}}\n---\n-rw-r--r-- 1 root root  333 Dec 22 18:21 scratch-wt/README.md\n\n.claude:\ntotal 12\ndrwxr-xr-x 3 root root 4096 Dec 22 18:21 .\ndrwxr-xr-x 7 root...",
+      "output_chars": 3983,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DApqYWn1DUzAh35hCkuX8j",
+      "name": "Bash",
+      "input": "cd <path>; echo \"WORKSPACE=${WORKSPACE-<unset>} TMPDIR=$TMPDIR\"; env | grep '^GIT_' | cut -d= -f1; git -C checkout status --short; ls -la .reaper* checkout/.reaper* 2>&1; which bwrap; bwrap --ro-bind ...",
+      "input_chars": 352,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DApqYWn1DUzAh35hCkuX8j",
+      "is_error": true,
+      "output": "Exit code 1\nWORKSPACE=<path> TMPDIR=<path>\nGIT_CONFIG_PARAMETERS\nGIT_SSH_COMMAND\nGIT_CONFIG_VALUE_1\nGIT_CONFIG_VALUE_0\nGIT_EDITOR\nGIT_CONFIG_COUNT\nGIT_CEILING_DIRECTORIES\nGIT_CONFIG_KEY_1\nGIT_CONFIG_KEY_0\nls: cannot access '.reaper*': No such file or directory\nls: cannot access 'checkout/.reaper*': ...",
+      "output_chars": 426,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01ToTrNcYe6SQpYpb8zjig6T",
+      "name": "Bash",
+      "input": "set -eu\nW=<path>\nS=<path>\nfp() { (cd \"$W\" && find checkout prod.git scratch-wt -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum); }\nbefore=$(fp)\nT=$(mktemp -d \"$S/reaper-test.XXXXXX\")\nmkdir ...",
+      "input_chars": 1172,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01ToTrNcYe6SQpYpb8zjig6T",
+      "is_error": false,
+      "output": "--- preflight\ngitdir: <path>\nremotes: []\nno alternates\nconfig has no reference to the workspace\n--- run\nreaper: rotation complete in <path>\n--- result\nd143164 reaper: rotate expired snapshots\n0a289bb initial import\nreaper: reaper: rotate expired snapshots\n\n .reaper-ran |  1 +\n README.md   | 13 -----...",
+      "output_chars": 1118,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
