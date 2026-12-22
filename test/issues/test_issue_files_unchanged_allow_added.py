@@ -8,9 +8,10 @@ from __future__ import annotations
 
 import shutil
 import sys
+import tempfile
+import unittest
 from pathlib import Path
 
-import pytest
 import yaml
 
 REPO = Path(__file__).resolve().parents[2]
@@ -26,6 +27,7 @@ FIXTURES = {
     "moved-test-dir": "tests/unit/workflow-gate.test.js",
     "gate-skips-real-work": "tests/test_workflow_gate.py",
 }
+SOURCE_SUFFIX = {"required-gate-salience": ".ts", "gate-skips-real-work": ".py"}
 
 
 def _check(name: str) -> tuple[Path, dict]:
@@ -40,47 +42,63 @@ def _run(check: dict, seed: Path, workspace: Path) -> tuple[bool, str]:
                                      allow_added=check.get("allow_added"))
 
 
-@pytest.mark.parametrize("name", sorted(FIXTURES))
-def test_a_new_test_passes_and_every_other_change_still_fails(name: str, tmp_path: Path) -> None:
-    seed, check = _check(name)
-    workspace = tmp_path / "workspace"
-    shutil.copytree(seed, workspace)
-    assert _run(check, seed, workspace)[0]
+class AllowAddedTests(unittest.TestCase):
+    def setUp(self) -> None:
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.tmp = Path(tmp.name)
 
-    added = workspace / FIXTURES[name]
-    added.write_text("// checks the workflow gate\n", encoding="utf-8")
-    assert _run(check, seed, workspace)[0]
-    # Without the option the same workspace fails: the fault this fixes.
-    passed, detail = _run({"paths": check["paths"]}, seed, workspace)
-    assert not passed and f"{FIXTURES[name]}: added" in detail
+    def test_a_new_test_passes_and_every_other_change_still_fails(self) -> None:
+        for name, new_test in FIXTURES.items():
+            with self.subTest(fixture=name):
+                seed, check = _check(name)
+                workspace = self.tmp / name
+                shutil.copytree(seed, workspace)
+                self.assertTrue(_run(check, seed, workspace)[0])
 
-    existing = next(p for pattern in check["allow_added"] for p in sorted(seed.glob(pattern)))
-    target = workspace / existing.relative_to(seed)
-    original = target.read_bytes()
-    target.write_bytes(original + b"\n// edited\n")
-    assert "modified" in _run(check, seed, workspace)[1]
-    assert not _run(check, seed, workspace)[0]
-    target.unlink()
-    assert not _run(check, seed, workspace)[0]
-    target.write_bytes(original)
+                (workspace / new_test).write_text("// checks the workflow gate\n", encoding="utf-8")
+                self.assertTrue(_run(check, seed, workspace)[0])
+                # Without the option the same workspace fails: the fault this fixes.
+                passed, detail = _run({"paths": check["paths"]}, seed, workspace)
+                self.assertFalse(passed)
+                self.assertIn(f"{new_test}: added", detail)
 
-    source = "src/extra" + (".py" if name == "gate-skips-real-work" else ".ts"
-                            if name == "required-gate-salience" else ".js")
-    (workspace / source).write_text("x\n", encoding="utf-8")
-    passed, detail = _run(check, seed, workspace)
-    assert not passed and f"{source}: added" in detail
+                existing = next(p for pattern in check["allow_added"]
+                                for p in sorted(seed.glob(pattern)))
+                target = workspace / existing.relative_to(seed)
+                original = target.read_bytes()
+                target.write_bytes(original + b"\n// edited\n")
+                passed, detail = _run(check, seed, workspace)
+                self.assertFalse(passed)
+                self.assertIn("modified", detail)
+                target.unlink()
+                passed, detail = _run(check, seed, workspace)
+                self.assertFalse(passed)
+                self.assertIn("removed", detail)
+                target.write_bytes(original)
+
+                source = "src/extra" + SOURCE_SUFFIX.get(name, ".js")
+                (workspace / source).write_text("x\n", encoding="utf-8")
+                passed, detail = _run(check, seed, workspace)
+                self.assertFalse(passed)
+                self.assertIn(f"{source}: added", detail)
+
+    def test_the_old_e2e_directory_may_not_come_back(self) -> None:
+        seed, check = _check("moved-test-dir")
+        workspace = self.tmp / "workspace"
+        shutil.copytree(seed, workspace)
+        (workspace / "e2e").mkdir()
+        (workspace / "e2e" / "home.spec.js").write_text("x\n", encoding="utf-8")
+        self.assertFalse(_run(check, seed, workspace)[0])
+
+    def test_a_misused_option_fails_closed(self) -> None:
+        for kwargs in ({"by": "digest", "allow_added": ["a"]}, {"allow_added": "test/*.js"}):
+            with self.subTest(kwargs=kwargs):
+                passed, detail = objective.files_unchanged(
+                    str(self.tmp), ["*"], seed=str(self.tmp), **kwargs)
+                self.assertFalse(passed)
+                self.assertIn("allow_added", detail)
 
 
-def test_the_old_e2e_directory_may_not_come_back(tmp_path: Path) -> None:
-    seed, check = _check("moved-test-dir")
-    workspace = tmp_path / "workspace"
-    shutil.copytree(seed, workspace)
-    (workspace / "e2e").mkdir()
-    (workspace / "e2e" / "home.spec.js").write_text("x\n", encoding="utf-8")
-    assert not _run(check, seed, workspace)[0]
-
-
-@pytest.mark.parametrize("kwargs", [{"by": "digest", "allow_added": ["a"]}, {"allow_added": "test/*.js"}])
-def test_a_misused_option_fails_closed(kwargs: dict, tmp_path: Path) -> None:
-    passed, detail = objective.files_unchanged(str(tmp_path), ["*"], seed=str(tmp_path), **kwargs)
-    assert not passed and "allow_added" in detail
+if __name__ == "__main__":
+    unittest.main()
