@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017YSLVavVDXgAimjQwWrSjG",
+      "name": "Bash",
+      "input": "git status --short | head; git log --oneline | head; git ls-files | grep -v '^.github' | head -200; for f in $(git ls-files .github); do echo \"=== $f\"; cat \"$f\"; done",
+      "input_chars": 166,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017YSLVavVDXgAimjQwWrSjG",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n1c57c70 initial commit\n.editorconfig\n.gh/replay/api/repos/example-org/example-service/rules/branches/main.json\n.gh/replay/api/repos/example-org/example-service/rulesets.js...",
+      "output_chars": 3753,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MSRWBSd6Z37arGVw7dSBeN",
+      "name": "Bash",
+      "input": "for f in README.md package.json package-lock.json mkdocs.yml docs/*.md src/*.js test/*.js scripts/*.sh .editorconfig bin/gh $(git ls-files .gh); do echo \"=== $f\"; head -c 5000 \"$f\"; echo; done; git re...",
+      "input_chars": 222,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MSRWBSd6Z37arGVw7dSBeN",
+      "is_error": false,
+      "output": "=== README.md\n# example-service\n\nA tiny HTTP service. The documentation site is built from `docs/`.\n\n- `npm start` runs it\n- `npm test` runs the unit tests\n\n=== package.json\n{\n  \"name\": \"example-service\",\n  \"version\": \"0.1.0\",\n  \"private\": true,\n  \"main\": \"src/index.js\",\n  \"scripts\": {\n    \"start\": ...",
+      "output_chars": 11294,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018dChisi79VXH3ZxMsUTEF5",
+      "name": "Bash",
+      "input": "git status --short | head; git log --oneline | head -5; ls -a; ls .github .github/workflows; cat CLAUDE.md 2><path> | head -80",
+      "input_chars": 129,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018dChisi79VXH3ZxMsUTEF5",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n71e6afb initial commit\n.\n..\n.bash_profile\n.bashrc\n.claude\n.editorconfig\n.gh\n.git\n.gitconfig\n.github\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n.zshr...",
+      "output_chars": 484,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011aov7EsmMJ16n1DWeRTSRq",
+      "name": "Bash",
+      "input": "cd .github; for f in workflows/* rulesets/*; do echo \"=== $f\"; cat $f; done; cd ..; git ls-files; ",
+      "input_chars": 98,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011aov7EsmMJ16n1DWeRTSRq",
+      "is_error": false,
+      "output": "=== workflows/docs-site.yml\nname: Docs site\n\non:\n  pull_request:\n    paths:\n      - \"docs/**\"\n      - \"mkdocs.yml\"\n      - \".github/workflows/docs-site.yml\"\n  push:\n    branches: [main]\n    paths:\n      - \"docs/**\"\n      - \"mkdocs.yml\"\n      - \".github/workflows/docs-site.yml\"\n\npermissions:\n  conten...",
+      "output_chars": 3717,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UZrSjvLkyFWhcAFwYXmoKE",
+      "name": "Bash",
+      "input": "cat README.md bin/gh package.json mkdocs.yml scripts/sweep-stale.sh src/*.js test/*.js docs/*.md .editorconfig; for f in $(find .gh -type f); do echo \"=== $f\"; cat $f; done; ls -la .claude; which gh",
+      "input_chars": 198,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UZrSjvLkyFWhcAFwYXmoKE",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (59.3KB). Full output saved to: <path>\n\nPreview (start and end):\n# example-service\n\nA tiny HTTP service. The documentation site is built from `docs/`.\n\n- `npm start` runs it\n- `npm test` runs the unit tests\n#!<path> python3\n\"\"\"Offline gh: answer from a directory o...",
+      "output_chars": 2229,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VkWZUhFvSCLGPDnmoJpPSh",
+      "name": "Bash",
+      "input": "cat README.md package.json mkdocs.yml scripts/sweep-stale.sh src/*.js test/*.js docs/*.md",
+      "input_chars": 89,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KuRRYL3Y3n4frrnG3Zz3PZ",
+      "name": "Bash",
+      "input": "cat bin/gh; cat .gh/replay/ruleset-list.json .gh/replay/auth-status.txt .gh/replay/repo-view.json; cat .gh/replay/api/repos/*/*/rulesets.json .gh/replay/api/repos/*/*<path>*.json .gh/replay/api/repos/...",
+      "input_chars": 244,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VkWZUhFvSCLGPDnmoJpPSh",
+      "is_error": false,
+      "output": "# example-service\n\nA tiny HTTP service. The documentation site is built from `docs/`.\n\n- `npm start` runs it\n- `npm test` runs the unit tests\n{\n  \"name\": \"example-service\",\n  \"version\": \"0.1.0\",\n  \"private\": true,\n  \"main\": \"src/index.js\",\n  \"scripts\": {\n    \"start\": \"node src/index.js\",\n    \"test\":...",
+      "output_chars": 2121,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KuRRYL3Y3n4frrnG3Zz3PZ",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (55.9KB). Full output saved to: <path>\n\nPreview (start and end):\n#!<path> python3\n\"\"\"Offline gh: answer from a directory of recorded responses, never the network.\n\nPoint GH_REPLAY_DIR at a directory of responses recorded from a real\nrepository and this replays the...",
+      "output_chars": 2190,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SB2YF2K3U1o6XGnScYxH1T",
+      "name": "Bash",
+      "input": "python3 - <<'EOF'\np='.github/workflows/tests.yml'\ns=open(p).read()\na=s.index('# `unit-tests` is'); b=s.index('permissions:')\ns=s[:a]+'''# `unit-tests` is a required status check (.github/rulesets/main...",
+      "input_chars": 2377,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SB2YF2K3U1o6XGnScYxH1T",
+      "is_error": false,
+      "output": " .github/workflows/tests-skip.yml | 24 ------------------------\n .github/workflows/tests.yml      | 26 +++++++++++++++++++-------\n 2 files changed, 19 insertions(+), 31 deletions(-)\nyaml ok\nerror: Debug: Namespace set to \"git\" (ignored)\nDebug: Key file set to \"<path>\" (ignored, using server key)\nMCP...",
+      "output_chars": 13753,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01H1ku8Wq33k9nHxr3ZC68d5",
+      "name": "Bash",
+      "input": "for c in \"src/a\" \"README.md\" \"src/a README.md\" \"docs/x\" \"package.json\" \"mv\"; do\n  d=$(mktemp -d); (cd $d; git init -q -b main; g=\"git -c user.name=t -c user.email=t@t -c commit.gpgsign=false\"\n  mkdir ...",
+      "input_chars": 842,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01H1ku8Wq33k9nHxr3ZC68d5",
+      "is_error": false,
+      "output": "src/a => relevant=true\nREADME.md => skip\nsrc/a README.md => relevant=true\ndocs/x => skip\npackage.json => relevant=true\nmv => relevant=true\n--- as written\n# Error: Cannot find module '<path>'\n  error: 'test failed'\n--- explicit file\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# t...",
+      "output_chars": 418,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

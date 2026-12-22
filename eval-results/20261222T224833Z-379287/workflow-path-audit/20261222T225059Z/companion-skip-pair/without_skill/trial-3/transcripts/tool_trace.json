@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TDFf6WAm4SoWdjB9WwsAFx",
+      "name": "Bash",
+      "input": "cd <path>; git status --short | head; git log --oneline | head -5; ls -a; ls -R .github; cat .github/workflows/*",
+      "input_chars": 129,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TDFf6WAm4SoWdjB9WwsAFx",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n71e6afb initial commit\n.\n..\n.bash_profile\n.bashrc\n.claude\n.editorconfig\n.gh\n.git\n.gitconfig\n.github\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n.zshr...",
+      "output_chars": 2745,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017SW6QWETjMtJsBxn9pagUg",
+      "name": "Bash",
+      "input": "cd <path>; cat .github/rulesets/main.json package.json mkdocs.yml README.md .editorconfig; git ls-files; echo ---; for f in $(git ls-files scripts bin test src docs); do echo \"=== $f\"; cat $f; done",
+      "input_chars": 214,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017SW6QWETjMtJsBxn9pagUg",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (57.1KB). Full output saved to: <path>\n\nPreview (start and end):\n{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"conditions\": {\n    \"ref_name\": {\n      \"include\": [\n        \"~DEFAULT_BRANCH\"\n      ],\n      \"exclude\": []\n    }\n  },\n  \"rules\"...",
+      "output_chars": 2242,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01B9duhKGNYioS4LxQNLoGcz",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 110,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01B9duhKGNYioS4LxQNLoGcz",
+      "is_error": true,
+      "output": "<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>",
+      "output_chars": 99,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017WEgpRfaQKAXmxKyZfpXUS",
+      "name": "Bash",
+      "input": "cd <path>; git ls-files",
+      "input_chars": 40,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017WEgpRfaQKAXmxKyZfpXUS",
+      "is_error": false,
+      "output": ".editorconfig\n.gh/replay/api/repos/example-org/example-service/rules/branches/main.json\n.gh/replay/api/repos/example-org/example-service/rulesets.json\n.gh/replay/api/repos/example-org/example-service/rulesets/4410273.json\n.gh/replay/auth-status.txt\n.gh/replay/repo-view.json\n.gh/replay/ruleset-list.j...",
+      "output_chars": 649,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01X5YNaBY1qgUjVcfU5JY8LR",
+      "name": "Bash",
+      "input": "cd <path>; cat bin/gh README.md package.json mkdocs.yml",
+      "input_chars": 72,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UqMWrMoeDn2ZA94yg4CuS5",
+      "name": "Bash",
+      "input": "cd <path>; cat .github/rulesets/main.json; cd .gh/replay; for f in $(find . -type f); do echo \"=== $f\"; cat $f; done; cd ../..; cat docs/*.md",
+      "input_chars": 158,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01X5YNaBY1qgUjVcfU5JY8LR",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (53.9KB). Full output saved to: <path>\n\nPreview (start and end):\n#!<path> python3\n\"\"\"Offline gh: answer from a directory of recorded responses, never the network.\n\nPoint GH_REPLAY_DIR at a directory of responses recorded from a real\nrepository and this replays the...",
+      "output_chars": 2161,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UqMWrMoeDn2ZA94yg4CuS5",
+      "is_error": false,
+      "output": "{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"conditions\": {\n    \"ref_name\": {\n      \"include\": [\n        \"~DEFAULT_BRANCH\"\n      ],\n      \"exclude\": []\n    }\n  },\n  \"rules\": [\n    {\n      \"type\": \"deletion\"\n    },\n    {\n      \"type\": \"non_fast_forward\"\n    },\n    {\n      \"...",
+      "output_chars": 4615,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CxbK9Wd4PaqRy1CrY48Xth",
+      "name": "Bash",
+      "input": "cd <path>; python3 - <<'E'\np='.github/workflows/tests.yml'\ns=open(p).read()\na=s.index('# `unit-tests`'); b=s.index('permissions:')\ns=s[:a]+'''# `unit-tests` is a required status check (.github/ruleset...",
+      "input_chars": 2463,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CxbK9Wd4PaqRy1CrY48Xth",
+      "is_error": false,
+      "output": "diff --git a/.github/workflows/tests-skip.yml b/.github/workflows/tests-skip.yml\ndeleted file mode 100644\nindex de0e565..0000000\n--- a/.github/workflows/tests-skip.yml\n+++ <path>\n@@ -1,24 +0,0 @@\n-name: Tests (skipped)\n-\n-# A pull request that changes nothing tests.yml watches never starts it, and\n-...",
+      "output_chars": 7486,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RfkEwqU8f9vQzn9y5aGm3F",
+      "name": "Bash",
+      "input": "d=$(mktemp -d); cd $d; git init -q; g(){ git -c user.name=t -c user.email=t@t -c commit.gpgsign=false \"$@\"; }\nmkdir -p src test docs; echo a>src/a; echo r>README.md; g add src README.md; g commit -qm ...",
+      "input_chars": 885,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RfkEwqU8f9vQzn9y5aGm3F",
+      "is_error": false,
+      "output": "readme: relevant=false\nmixed: relevant=true\nmove-out: relevant=true\nbad base: relevant=true\n--- as configured\n# Error: Cannot find module '<path>'\n# pass 0\n# fail 1\n--- explicit file\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 52.334974\n D .github/workflow...",
+      "output_chars": 369,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
