@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TNeqxCXku5CE5dNW4n1qUW",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; find . -path ./.git -prune -o \\( -name '*.yml' -o -name '*.yaml' -o -name '*.sh' \\) -type f -print | xargs tail -n +1; cat AGENT...",
+      "input_chars": 266,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TNeqxCXku5CE5dNW4n1qUW",
+      "is_error": true,
+      "output": "Exit code 1\n9ae3907 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/smoke.yml\nREADME.md\nscripts/run-smoke.sh\n==> ./.github/workflows/smoke.yml <==\nname: Nightly smoke\n\non:\n  sc...",
+      "output_chars": 1842,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VvFyHRE9E31jiwx9Q4DyJP",
+      "name": "Bash",
+      "input": "cp scripts/run-smoke.sh \"$TMPDIR/old.sh\"\ncat > scripts/run-smoke.sh <<'EOF'\n#!<path> bash\n# Start ci.yml, then wait for the run it created and report how it ended.\nset -euo pipefail\n\nPOLL_SECONDS=30\nM...",
+      "input_chars": 4851,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VvFyHRE9E31jiwx9Q4DyJP",
+      "is_error": false,
+      "output": "ok - success passes\nok - our failure is not hidden by an older success\nok - a failed poll is retried\nok - persistent read errors are shown\nok - a run that never finishes times out\nok - a failed dispatch fails the job\nok - a dispatch reply without an id fails the job\n7 tests, 0 failed\nnew exit 0\n----...",
+      "output_chars": 1317,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
