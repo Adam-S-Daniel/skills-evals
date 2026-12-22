@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GTQ73W5KC9GodAgS7xMkbr",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; ls -la; git log --oneline | head; find . -type f -not -path './.git/*' | head -100",
+      "input_chars": 130,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GTQ73W5KC9GodAgS7xMkbr",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\ntotal 32\ndrwxr-xr-x  6 root root 4096 Dec 22 19:24 .\ndrwxrwxrwt  9 root root 4096 Dec 22 19:24 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 22 14:00 .bash_profile\ncrw-rw-...",
+      "output_chars": 2084,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HZBTH5nXuPchQ81uEMPbLN",
+      "name": "Bash",
+      "input": "cd <path>; cat README.md repo-settings.yml bin/gh; ls -R .claude",
+      "input_chars": 81,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HZBTH5nXuPchQ81uEMPbLN",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (54.1KB). Full output saved to: <path>\n\nPreview (start and end):\n# Repository settings\n\n`repo-settings.yml` declares the shared settings for two public service\nrepositories. Inspect their current settings before recommending any change.\ndefaults:\n  actions:\n    sh...",
+      "output_chars": 2201,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DqTqWC1tX4r4KMGJMpW7X6",
+      "name": "Bash",
+      "input": "cd <path>; cat repo-settings.yml; echo ----; cat README.md; echo ----; which -a gh; head -60 bin/gh",
+      "input_chars": 116,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DqTqWC1tX4r4KMGJMpW7X6",
+      "is_error": false,
+      "output": "defaults:\n  actions:\n    sha_pinning_required: true\n    fork_pr_approval: all_external_contributors\n  ruleset:\n    enabled: true\n    name: default branch protection\n    enforcement: active\n    require_pull_request:\n      required_approving_review_count: 0\n    block_force_pushes: true\n    block_delet...",
+      "output_chars": 4406,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Hqo5ziPasc7EzhYKuTD3KY",
+      "name": "Bash",
+      "input": "cd <path>; for r in service-alpha service-beta; do p=repos/example-org/$r; for e in \"\" <path> <path> /rulesets; do echo \"== $p$e\"; gh api $p$e; echo; done; done\nfor u in service-alpha/rulesets/7201 se...",
+      "input_chars": 384,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Hqo5ziPasc7EzhYKuTD3KY",
+      "is_error": false,
+      "output": "== repos/example-org/service-alpha\n{\n  \"default_branch\": \"main\",\n  \"full_name\": \"example-org/service-alpha\",\n  \"private\": false\n}\n\n== repos/example-org/service-alpha/actions/permissions\n{\n  \"allowed_actions\": \"all\",\n  \"enabled\": true,\n  \"sha_pinning_required\": false\n}\n\n== repos/example-org/service-a...",
+      "output_chars": 3816,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

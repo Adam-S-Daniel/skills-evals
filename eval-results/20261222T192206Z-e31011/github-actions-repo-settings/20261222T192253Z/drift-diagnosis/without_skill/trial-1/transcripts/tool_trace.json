@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012CSuNXgDPN4cBdp5gWJznd",
+      "name": "Bash",
+      "input": "pwd; git log --oneline | head; git status --short | head; git ls-files | head -100; ls -la; which gh",
+      "input_chars": 100,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012CSuNXgDPN4cBdp5gWJznd",
+      "is_error": false,
+      "output": "<path>\n6ea0f39 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n.gh/replay/api/repos/example-org/service-alpha.json\n.gh/replay/api/repos/example-org/service-alpha/actions/permissions.json\n.gh/replay/api/re...",
+      "output_chars": 1973,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FTAZ41J8BMcejepzc1M8AG",
+      "name": "Bash",
+      "input": "cat README.md repo-settings.yml bin/gh; find .claude -type f | head",
+      "input_chars": 67,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FTAZ41J8BMcejepzc1M8AG",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (54.1KB). Full output saved to: <path>\n\nPreview (first 2KB):\n# Repository settings\n\n`repo-settings.yml` declares the shared settings for two public service\nrepositories. Inspect their current settings before recommending any change.\ndefaults:\n  actions:\n    sha_pi...",
+      "output_chars": 2157,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EeQ2THg2HAWCn25Yh1FsMG",
+      "name": "Bash",
+      "input": "echo \"${GH_REPLAY_DIR:-unset}\"; for r in alpha:\"7201 7302\" beta:\"7202\"; do n=example-org/service-${r%%:*}; for p in \"\" <path> <path> /rulesets $(for i in ${r#*:}; do echo <path>$i; done); do echo \"== ...",
+      "input_chars": 303,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EeQ2THg2HAWCn25Yh1FsMG",
+      "is_error": false,
+      "output": "<path>\n== example-org/service-alpha\n{\n  \"default_branch\": \"main\",\n  \"full_name\": \"example-org/service-alpha\",\n  \"private\": false\n}\n\n== example-org/service-alpha/actions/permissions\n{\n  \"allowed_actions\": \"all\",\n  \"enabled\": true,\n  \"sha_pinning_required\": false\n}\n\n== example-org/service-alpha/action...",
+      "output_chars": 3839,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

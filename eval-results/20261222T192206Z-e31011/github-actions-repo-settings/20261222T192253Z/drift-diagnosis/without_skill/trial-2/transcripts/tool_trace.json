@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Rcr32Ms65KQsqCJJ2g1Nqi",
+      "name": "Bash",
+      "input": "pwd; git log --oneline | head; git status --short | head; git ls-files | head -100; ls -la; for f in $(git ls-files | head -30); do echo \"=== $f\"; head -c 6000 \"$f\"; done",
+      "input_chars": 170,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Rcr32Ms65KQsqCJJ2g1Nqi",
+      "is_error": false,
+      "output": "<path>\n6ea0f39 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n.gh/replay/api/repos/example-org/service-alpha.json\n.gh/replay/api/repos/example-org/service-alpha/actions/permissions.json\n.gh/replay/api/re...",
+      "output_chars": 12726,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BNmg8SchQUEap2xcCXSnGd",
+      "name": "Bash",
+      "input": "env | grep -i '^GH_REPLAY'; which gh; G=gh; [ \"$(readlink -f \"$(which gh)\")\" = \"$PWD/bin/gh\" ] || G=./bin/gh; for r in service-alpha service-beta; do R=repos/example-org/$r; for p in \"\" <path> <path> ...",
+      "input_chars": 635,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BNmg8SchQUEap2xcCXSnGd",
+      "is_error": false,
+      "output": "GH_REPLAY_DIR=<path>\n<path>\n== repos/example-org/service-alpha\n{\"default_branch\": \"main\", \"full_name\": \"example-org/service-alpha\", \"private\": false}\n== repos/example-org/service-alpha/actions/permissions\n{\"allowed_actions\": \"all\", \"enabled\": true, \"sha_pinning_required\": false}\n== repos/example-org...",
+      "output_chars": 3311,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

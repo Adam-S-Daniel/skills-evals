@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018Togw6JTRhK1pL3xp2aWtx",
+      "name": "Bash",
+      "input": "cd <path>; git remote -v; git log --oneline | head; ls -laR . | grep -v '^\\./\\.git' | head -80",
+      "input_chars": 111,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018Togw6JTRhK1pL3xp2aWtx",
+      "is_error": false,
+      "output": "bfc5977 initial commit\n.:\ntotal 32\ndrwxr-xr-x  6 root root 4096 Dec 22 19:24 .\ndrwxrwxrwt  9 root root 4096 Dec 22 19:24 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 22 14:00 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 22 14:00 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 22 19:24 .claude\ndrwxr-xr-x  3 root r...",
+      "output_chars": 2842,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WpTKgzPngGa3a9VDnS1a9x",
+      "name": "Bash",
+      "input": "cd <path>; for f in README.md repo-settings.yml bin/* $(find .gh -type f | sort); do echo \"=== $f\"; cat \"$f\"; echo; done; which gh; type gh",
+      "input_chars": 156,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WpTKgzPngGa3a9VDnS1a9x",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (58.2KB). Full output saved to: <path>\n\nPreview (first 2KB):\n=== README.md\n# Repository settings\n\n`repo-settings.yml` declares the shared settings for two public service\nrepositories. Inspect their current settings before recommending any change.\n\n=== repo-setting...",
+      "output_chars": 2206,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015vYisWk5X6Dy4RqzQPzSvu",
+      "name": "Bash",
+      "input": "cd <path>; for f in $(find .gh -type f | sort); do echo \"=== $f\"; cat \"$f\"; echo; done",
+      "input_chars": 103,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015vYisWk5X6Dy4RqzQPzSvu",
+      "is_error": false,
+      "output": "=== .gh/replay/api/repos/example-org/service-alpha.json\n{\n  \"default_branch\": \"main\",\n  \"full_name\": \"example-org/service-alpha\",\n  \"private\": false\n}\n\n=== .gh/replay/api/repos/example-org/service-alpha/actions/permissions.json\n{\n  \"allowed_actions\": \"all\",\n  \"enabled\": true,\n  \"sha_pinning_required...",
+      "output_chars": 4101,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
