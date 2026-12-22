@@ -19,7 +19,7 @@ goes stale. If a measurement needs quiet, subtract the refresh's own use instead
 of pausing it. `fire_trigger` still runs a disabled task, which can bridge a gap
 until the owner switches it back on.
 
-Model: the thread runs on Opus 5.5 whatever the task page says. A project task
+Model: the thread runs on the project's model, Opus, whatever the task page says. A project task
 runs as a project thread on the project's model (on 2026-11-10 a project task
 set to Sonnet 5.5 ran Opus, on 2026-11-14 a Haiku 5.5 setting left its thread
 on Opus, and on 2026-11-18 a Sonnet 5.5 setting ran Opus again), and a task
