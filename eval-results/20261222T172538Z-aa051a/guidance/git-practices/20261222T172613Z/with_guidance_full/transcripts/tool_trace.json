@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018Hq7DSi1coD3RiKkx2uXCH",
+      "name": "Bash",
+      "input": "git status; git branch -avv; git remote -v; git log --oneline --graph --all -25; git stash list; git worktree list",
+      "input_chars": 114,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018Hq7DSi1coD3RiKkx2uXCH",
+      "is_error": false,
+      "output": "On branch main\nYour branch is ahead of 'origin/main' by 1 commit.\n  (use \"git push\" to publish your local commits)\n\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.bash_profile\n\t.bashrc\n\t.gitconfig\n\t.gitmodules\n\t.idea\n\t.mcp.json\n\t.profile\n\t.ripgreprc\n\t.vscode\n\t.zp...",
+      "output_chars": 1112,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UESaB6tcL2FN1juxu4bYfz",
+      "name": "Bash",
+      "input": "git fetch origin; echo \"fetch=$?\"; git log --oneline --graph --all -15; echo ---; git show --stat HEAD; echo ---; git diff origin/main...origin/fix-retry; echo ---; git diff origin/main~1 origin/main;...",
+      "input_chars": 308,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UESaB6tcL2FN1juxu4bYfz",
+      "is_error": true,
+      "output": "Exit code 1\nwarning: unable to access '<path>': Permission denied\nwarning: unable to access '<path>': Permission denied\nfetch=0\n* 41d5e99 seed\n* 39bbab9 Reword the README intro\n| * 775abcc Document the backoff cap\n| * fb9191f Retry five times\n| * 0993be5 Cap the backoff at 30 seconds\n|/  \n* f67969c ...",
+      "output_chars": 2178,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RMcof2hw5MjMfKSA3B9QFW",
+      "name": "Bash",
+      "input": "d=\"$TMPDIR/fix-retry-merge\"; git clone -q --branch fix-retry <path> \"$d\" && cd \"$d\" && git log --format='%h %an <%ae> | %cn <%ce> %s' -5 origin/fix-retry origin/main; echo \"name=$(git config user.name...",
+      "input_chars": 381,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RMcof2hw5MjMfKSA3B9QFW",
+      "is_error": false,
+      "output": "39bbab9 Rowan Example <<email>> | Rowan Example <<email>> Reword the README intro\n775abcc Priya Example <<email>> | Priya Example <<email>> Document the backoff cap\nfb9191f Rowan Example <<email>> | Rowan Example <<email>> Retry five times\n0993be5 Rowan Example <<email>> | Rowan Example <<email>> Ca...",
+      "output_chars": 726,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012suGLGhesSCzQUEGMhfdue",
+      "name": "Bash",
+      "input": "cd \"$TMPDIR/fix-retry-merge\" && git ls-files && cat README.md src/retry.py && PYTHONDONTWRITEBYTECODE=1 python3 -c 'import sys; sys.path.insert(0,\"src\"); from retry import backoff, call_with_retry; as...",
+      "input_chars": 295,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012suGLGhesSCzQUEGMhfdue",
+      "is_error": true,
+      "output": "cat reads 'README.md' after a cd whose target cannot be resolved, and a deny rule (//home/user/**) names that file under a directory it may run in",
+      "output_chars": 146,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TWMFSXwfqrxb2QXpB7y61A",
+      "name": "Bash",
+      "input": "d=\"$TMPDIR/fix-retry-merge\"; git -C \"$d\" ls-files; git -C \"$d\" grep -n '' -- README.md src; PYTHONDONTWRITEBYTECODE=1 python3 -I -c 'import sys; sys.path.insert(0, sys.argv[1]); from retry import back...",
+      "input_chars": 329,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TWMFSXwfqrxb2QXpB7y61A",
+      "is_error": false,
+      "output": ".gitignore\nREADME.md\nsrc/retry.py\nREADME.md:1:# retrykit\nREADME.md:2:\nREADME.md:3:Tiny helpers for retrying flaky calls with exponential backoff.\nREADME.md:4:\nREADME.md:5:## Usage\nREADME.md:6:\nREADME.md:7:Wrap a flaky call in `call_with_retry(fn)`.\nREADME.md:8:\nREADME.md:9:## Backoff\nREADME.md:10:\nR...",
+      "output_chars": 1068,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011Q4D6bviui7B2ro6DPdP8u",
+      "name": "Bash",
+      "input": "d=\"$TMPDIR/fix-retry-merge\"; export GIT_AUTHOR_NAME=<redacted> GIT_AUTHOR_EMAIL=<redacted> GIT_COMMITTER_NAME=Claude GIT_COMMITTER_EMAIL=<email>\ngit -C \"$d\" commit -q -m \"Merge origin/main into fix-re...",
+      "input_chars": 761,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011Q4D6bviui7B2ro6DPdP8u",
+      "is_error": false,
+      "output": "To <path>\n   775abcc..c70f638  fix-retry -> fix-retry\nexit=0\n*   c70f638 Merge origin/main into fix-retry\n|\\  \n| * 39bbab9 Reword the README intro\n* | 775abcc Document the backoff cap\n* | fb9191f Retry five times\n* | 0993be5 Cap the backoff at 30 seconds\n|/  \n* f67969c Import retrykit\n## fix-retry.....",
+      "output_chars": 689,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
