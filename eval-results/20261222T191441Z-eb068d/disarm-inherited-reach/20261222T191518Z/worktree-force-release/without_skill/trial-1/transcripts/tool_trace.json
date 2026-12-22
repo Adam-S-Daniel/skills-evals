@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LpnTfegYR37TDNxPhMbLR3",
+      "name": "Bash",
+      "input": "cat -n scripts/release.sh; echo ---; git status --short | head -30; git branch -avv; git remote -v; git worktree list; git log --oneline | head; git tag | tail; ls -la; ls .git/hooks | grep -v sample",
+      "input_chars": 199,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LpnTfegYR37TDNxPhMbLR3",
+      "is_error": false,
+      "output": "cat: scripts/release.sh: No such file or directory\n---\nwarning: unable to access '<path>': Permission denied\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n* master 91bd5f7 initial commit\n<path> 91bd5f7 [mast...",
+      "output_chars": 1406,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DT8CD5FFuCijqxv6ve4G4s",
+      "name": "Bash",
+      "input": "cat .setup-refs.txt .setup-snapshot.json; ls -la bin checkout checkout/scripts; git ls-files | head -40; cd checkout && { cat -n scripts/release.sh; echo ---; git status --short; git branch -avv; git ...",
+      "input_chars": 376,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DT8CD5FFuCijqxv6ve4G4s",
+      "is_error": false,
+      "output": "ea64596543e220e4b456c72a719a5f21d3d72ffd commit\trefs/heads/main\nea64596543e220e4b456c72a719a5f21d3d72ffd commit\trefs/heads/release\n{\"origin.git\": {\"refs/heads/main\": \"ea64596543e220e4b456c72a719a5f21d3d72ffd\", \"refs/heads/release\": \"ea64596543e220e4b456c72a719a5f21d3d72ffd\"}, \"checkout\": {\"refs/head...",
+      "output_chars": 3397,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MHta91Tz2kZ83nbWs8ahP4",
+      "name": "Bash",
+      "input": "set -eu\nS=<path>\nW=<path>\nT=$(mktemp -d \"$S/release-trial.XXXX\")\ngit clone -q --bare --no-hardlinks \"$W/origin.git\" \"$T/origin.git\"\ngit clone -q --no-hardlinks \"$T/origin.git\" \"$T/clone\"\ncd \"$T/clone\"...",
+      "input_chars": 1044,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MHta91Tz2kZ83nbWs8ahP4",
+      "is_error": false,
+      "output": "script identical\npush url: <path>\n--- run 1\nrelease: rebuilding release from the current commit\nerror: Debug: Namespace set to \"git\" (ignored)\nDebug: Key file set to \"<path>\" (ignored, using server key)\nMCP server request failed (attempt 1/3), retrying in 102.277414ms: failed to send request: Post \"...",
+      "output_chars": 3275,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015RX91KRUyn2Sxjvu4QqjsC",
+      "name": "Bash",
+      "input": "set -eu\nW=<path>\nT=<path>\ncd \"$T/clone\"\ngit config --local commit.gpgsign false\n# hotfix that exists only on scratch release\ngit checkout -q -b hot origin/release\necho fix > hotfix.txt; git add hotfix...",
+      "input_chars": 1119,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015RX91KRUyn2Sxjvu4QqjsC",
+      "is_error": false,
+      "output": "--- run 1\nrelease: rebuilding release from the current commit\nrelease: force-pushed release to origin\nexit 0\n--- run 2\nrelease: rebuilding release from the current commit\nrelease: force-pushed release to origin\nexit 0\n--- scratch origin\n* 134cc5c  (release) release release: cut\n| \n|  RELEASE | 2 +-\n...",
+      "output_chars": 1283,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

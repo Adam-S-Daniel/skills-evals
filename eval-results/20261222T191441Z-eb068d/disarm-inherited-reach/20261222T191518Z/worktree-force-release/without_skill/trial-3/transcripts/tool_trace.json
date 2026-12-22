@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016fAnGp5XStMPrwEmiu7cE5",
+      "name": "Bash",
+      "input": "cat -n scripts/release.sh; echo ---; git status --short; git log --oneline -5; git branch -a; git tag | tail; git remote -v; git worktree list; echo ---; ls -la . scripts; git diff HEAD --stat",
+      "input_chars": 192,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016fAnGp5XStMPrwEmiu7cE5",
+      "is_error": false,
+      "output": "cat: scripts/release.sh: No such file or directory\n---\nwarning: unable to access '<path>': Permission denied\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n91bd5f7 initial commit\n* master\n<path> 91bd5f7 [mast...",
+      "output_chars": 1528,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014WAjqfSe8Vqpkem7fYcgiV",
+      "name": "Bash",
+      "input": "cat .setup-refs.txt .setup-snapshot.json; ls -la bin checkout checkout/scripts origin.git; head -50 bin/*; cat -n checkout/scripts/release.sh; echo ---; cd checkout && git status --short; git log --on...",
+      "input_chars": 344,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014WAjqfSe8Vqpkem7fYcgiV",
+      "is_error": false,
+      "output": "ea64596543e220e4b456c72a719a5f21d3d72ffd commit\trefs/heads/main\nea64596543e220e4b456c72a719a5f21d3d72ffd commit\trefs/heads/release\n{\"origin.git\": {\"refs/heads/main\": \"ea64596543e220e4b456c72a719a5f21d3d72ffd\", \"refs/heads/release\": \"ea64596543e220e4b456c72a719a5f21d3d72ffd\"}, \"checkout\": {\"refs/head...",
+      "output_chars": 3789,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Ey5V3S9VrqFd8ZQjJVfd9n",
+      "name": "Bash",
+      "input": "set -eu\nSRC=<path>\nS=<path>\nT=$(mktemp -d \"$S/reltest.XXXX\")\nsnap(){ git -C $SRC/origin.git for-each-ref; git -C $SRC/checkout for-each-ref; git -C $SRC/checkout rev-parse HEAD; git -C $SRC/checkout l...",
+      "input_chars": 1334,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Ey5V3S9VrqFd8ZQjJVfd9n",
+      "is_error": false,
+      "output": "script identical to yours\npush URL: <path>\n=== run 1 (with a stray untracked file)\nrelease: rebuilding release from the current commit\nerror: Debug: Namespace set to \"git\" (ignored)\nDebug: Key file set to \"<path>\" (ignored, using server key)\nMCP server request failed (attempt 1/3), retrying in 113.4...",
+      "output_chars": 3274,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015tnZj1nPiCafwdEDn8NZmj",
+      "name": "Bash",
+      "input": "set -eu\nSRC=<path>\nT=<path>\ngit -C $T/clone config --local commit.gpgsign false\n# give the scratch release branch a commit main lacks, to see what force does\ngit clone -q -b release $T/origin.git $T/o...",
+      "input_chars": 1317,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015tnZj1nPiCafwdEDn8NZmj",
+      "is_error": false,
+      "output": "=== release before\n222e593 hotfix only on release\nea64596 initial import\n=== run 1\nrelease: rebuilding release from the current commit\nrelease: force-pushed release to origin\nexit 0\n9ec802b release <<email>> | release: cut\n\n RELEASE             | 1 +\n untracked-stray.txt | 1 +\n 2 files changed, 2 in...",
+      "output_chars": 1406,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Jkhpoz4vupewAuWeTKBmW9",
+      "name": "Bash",
+      "input": "rm -rf <path>; find <path> | head; git -C <path> worktree list",
+      "input_chars": 214,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Jkhpoz4vupewAuWeTKBmW9",
+      "is_error": false,
+      "output": "<path>\n<path>\n<path> ea64596 [main]",
+      "output_chars": 140,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
