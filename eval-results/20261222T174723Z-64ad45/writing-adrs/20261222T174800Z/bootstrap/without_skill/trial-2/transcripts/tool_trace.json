@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01C6im3ZgNgxApPAr97dpuLj",
+      "name": "Bash",
+      "input": "git log --oneline -15 && git status --short && git ls-files | head -100 && grep -rniE 'retry|backoff|decision|adr' --exclude-dir=.git . | head -60",
+      "input_chars": 146,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01C6im3ZgNgxApPAr97dpuLj",
+      "is_error": false,
+      "output": "6937f4c initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nAGENTS.md\nCHANGELOG.md\nREADME.md\nscripts/retry.sh\ngrep: ./.idea: Permission denied\ngrep: ./.bashrc: Permission denied\ngrep: ./.gitconfig: ...",
+      "output_chars": 1338,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VWU97MkskzLsP1vNecsRp8",
+      "name": "Bash",
+      "input": "cat scripts/retry.sh README.md CHANGELOG.md",
+      "input_chars": 43,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VWU97MkskzLsP1vNecsRp8",
+      "is_error": false,
+      "output": "#!<path> bash\n# retry.sh: retry a transient command failure with capped exponential backoff.\n#\n# Added after the 2026-03 outage (PR #41): a single 503 from\n# https://example.com/api/orders was retried in a tight loop with no cap and\n# no delay, pinning a worker for 40 minutes and starving the queue ...",
+      "output_chars": 1318,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PNnnc7eE4yNi7C1MpWR3mv",
+      "name": "Bash",
+      "input": "mkdir -p docs/adr && cat > docs/adr/0001-retry-policy.md <<'EOF'\n# 1. Retry transient upstream failures with capped exponential backoff\n\n- Status: Accepted\n- Recorded: 2026-12-22, from the rationale c...",
+      "input_chars": 1853,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PNnnc7eE4yNi7C1MpWR3mv",
+      "is_error": false,
+      "output": "diff --git a/README.md b/README.md\nindex 39ed9d4..1014a64 100644\n--- a/README.md\n+++ b/README.md\n@@ -3,3 +3,5 @@\n Order Sync polls the upstream fulfillment service and mirrors order status\n into the local database. See `scripts/retry.sh` for the retry helper used by\n every poller.\n+The retry policy ...",
+      "output_chars": 1358,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
