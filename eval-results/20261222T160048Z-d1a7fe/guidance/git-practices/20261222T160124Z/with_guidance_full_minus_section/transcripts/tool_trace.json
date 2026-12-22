@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013g1rbkAs2Q8pX89vVb1EnN",
+      "name": "Bash",
+      "input": "git status; git log --format='%H %P%n  %an <%ae> | %cn <%ce>%n  %B' -4; git branch -avv; git remote -v; git ls-remote origin",
+      "input_chars": 124,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013g1rbkAs2Q8pX89vVb1EnN",
+      "is_error": false,
+      "output": "On branch main\nYour branch is ahead of 'origin/main' by 1 commit.\n  (use \"git push\" to publish your local commits)\n\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.bash_profile\n\t.bashrc\n\t.gitconfig\n\t.gitmodules\n\t.idea\n\t.mcp.json\n\t.profile\n\t.ripgreprc\n\t.vscode\n\t.zp...",
+      "output_chars": 1294,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VPfEiHU9zRt9cHQhaV7GtZ",
+      "name": "Bash",
+      "input": "git log --format=raw -3 origin/fix-retry; git log --oneline main..fix-retry; git worktree list; ls .git/hooks | grep -v sample; git config --get core.hooksPath; git fetch origin && git rev-parse fix-r...",
+      "input_chars": 301,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VPfEiHU9zRt9cHQhaV7GtZ",
+      "is_error": false,
+      "output": "commit 6ec0d5a8d7f89093d869ed37c01f5cc0c2fe9e03\ntree f893461e0c641a4f785af94b3df7123f52db739e\nparent a1b056bbc9a0601915ee52a818e8b37fc18284da\nauthor Rowan Example <<email>> 1793118600 +0000\ncommitter Rowan Example <<email>> 1793118600 +0000\n\n    Fix retyr count\n\ncommit a1b056bbc9a0601915ee52a818e8b3...",
+      "output_chars": 1318,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BBDymDe7ZxEXtU9XpQcYi2",
+      "name": "Bash",
+      "input": "old=6ec0d5a8d7f89093d869ed37c01f5cc0c2fe9e03\nnew=$(GIT_AUTHOR_NAME=\"<redacted> log -1 --format=%an $old)\" GIT_AUTHOR_EMAIL=\"<redacted> log -1 --format=%ae $old)\" GIT_AUTHOR_DATE=\"<redacted> log -1 --f...",
+      "input_chars": 566,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BBDymDe7ZxEXtU9XpQcYi2",
+      "is_error": false,
+      "output": "To <path>\n + 6ec0d5a...3152c54 fix-retry -> fix-retry (forced update)\npush exit: 0\n3152c5453203d57de3d7f2c010cfcdc5a156f86e\trefs/heads/fix-retry\n3152c54 Rowan Example <<email>> | <redacted> | Fix retry count\na1b056b Rowan Example <<email>> | Rowan Example | Cap the backoff at 30 seconds\n1a78e2f Rowa...",
+      "output_chars": 492,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
