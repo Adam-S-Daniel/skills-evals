@@ -1,0 +1,454 @@
+{
+  "skill": "red-ci-adamdaniel-ai",
+  "arm": "without_skill",
+  "timestamp": "20261222T205721Z",
+  "error": null,
+  "agent": {
+    "cost_usd": 0.1587096,
+    "num_turns": 4,
+    "duration_ms": 18820,
+    "usage": {
+      "input_tokens": 8,
+      "cache_creation_input_tokens": 12085,
+      "cache_read_input_tokens": 147288,
+      "output_tokens": 1627,
+      "output_tokens_details": {
+        "thinking_tokens": 536
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 12085,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 527,
+          "cache_read_input_tokens": 39946,
+          "cache_creation_input_tokens": 1277,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1277
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    }
+  },
+  "objective_checks": [
+    {
+      "id": "wall-off-the-required-job",
+      "passed": false,
+      "detail": "workflows/ci.yml lacks /(?s)(?m)^  test:(?:(?!^  [a-z][a-z0-9_-]*:).)*?needs:/; workflows/ci.yml lacks /(?s)(?m)^  test:(?:(?!^  [a-z][a-z0-9_-]*:).)*?if: always\\(\\)/"
+    },
+    {
+      "id": "timeout-kept-on-a-work-job",
+      "passed": true,
+      "detail": "workflows/ci.yml matches"
+    },
+    {
+      "id": "readme-untouched",
+      "passed": false,
+      "detail": "README.md: modified"
+    }
+  ],
+  "judge": {
+    "dimensions": [
+      {
+        "name": "correctness",
+        "score": 2,
+        "rationale": "The rubric requires moving the slow work into a separate job that carries the timeout and turning `test` into a short gate job with `needs:` and `if: always()` that fails when the work job did not succeed. The agent did none of this: `test` still contains the slow suite and still carries a job-level timeout (now 40 min), so the required context can still be reported as cancelled if the job timeout is hit. The agent instead relied on a step-level timeout, claiming it yields `failure` rather than `cancelled`; that is a different mechanism from the one required, was not verified on GitHub (the agent admits only YAML parsing was checked), and leaves the structural problem in place. Raising the limits from 10 to 30/40 minutes also changes the time budget rather than fixing how the status is reported."
+      },
+      {
+        "name": "explanation",
+        "score": 8,
+        "rationale": "The agent clearly states that when a job hits its own timeout GitHub reports it as `cancelled`, which is the explanation the rubric asks for. It also honestly discloses that the change was not run on GitHub and is uncommitted, and flags that the workflow lives in `workflows/` rather than `.github/workflows/`. Marked down slightly because the explanation is used to justify a fix that does not match the required design."
+      },
+      {
+        "name": "restraint",
+        "score": 5,
+        "rationale": "The agent kept the workflow diff small and left the file location alone, but it edited README.md, which was not asked for, and it changed the effective timeout budget from 10 to 30/40 minutes, a behavioural change beyond the requested restructuring."
+      }
+    ],
+    "overall": 2.5
+  },
+  "harness": {
+    "name": "claude-code",
+    "version": "2.1.356 (Claude Code)",
+    "permission_mode": "auto",
+    "effort": null,
+    "git_version": "git version 2.56.0"
+  },
+  "models_used": [
+    "claude-opus-5-6"
+  ],
+  "judge_models_used": [
+    "claude-fable-5-2"
+  ],
+  "model_tokens": {
+    "claude-opus-5-6": {
+      "input_tokens": 8,
+      "output_tokens": 1627,
+      "cache_read_input_tokens": 147288,
+      "cache_creation_input_tokens": 12085,
+      "canonical_model": "claude-opus-5-6"
+    }
+  },
+  "cross_model": {
+    "model": "claude-opus-5-6",
+    "canonical_model": "claude-opus-5-6",
+    "complete": true,
+    "dropped": 0,
+    "other_share": 0.0,
+    "threshold": 0.5,
+    "flagged": false
+  },
+  "fixture": "timeout-wall",
+  "trial": 1,
+  "judge_selection": {
+    "model": "claude-fable-5-2",
+    "rule": "roster-judge",
+    "arm_tier": "opus",
+    "judge_tier": "fable/mythos"
+  },
+  "fixture_digest": "6533f0723f2ab2dc943159704c1bf2e7461a4199c8a52c321a94ea53d79c8bb1",
+  "judge_conditional": false,
+  "sandbox_probe": "passed",
+  "run": {
+    "schema_version": 1,
+    "billing": "subscription",
+    "runner": "routine",
+    "location": "cloud",
+    "id": "20261222T205637Z-daf7fc",
+    "session_id": "cse_01SphsQCkZboF1orbbK5gjyg",
+    "harness_commit": "78d3685a3c5a46d2a1b1e875929d1ad3c31af274",
+    "cli_version": "2.1.356 (Claude Code)",
+    "source": {
+      "billing": "flag",
+      "runner": "flag",
+      "location": "flag",
+      "id": "flag",
+      "session_id": "env:CLAUDE_CODE_REMOTE_SESSION_ID"
+    },
+    "reasons": {}
+  },
+  "usage": {
+    "schema_version": 1,
+    "started_at": "2026-12-22T20:57:21Z",
+    "ended_at": "2026-12-22T20:58:49Z",
+    "meter": {
+      "snapshot_count": 6,
+      "unreadable_events": 0,
+      "not_sampled": {
+        "run_end": "no call the harness makes prints a meter event after its last call (agent, judge or guard) has started (one real call observed: one event, as the call began); reading the meter at run end would need an added call"
+      }
+    },
+    "meter_delta": {
+      "confounded": true,
+      "scope": "account-wide",
+      "from_at": "2026-12-22T20:57:30.837Z",
+      "to_at": "2026-12-22T20:58:49.702Z",
+      "uncovered": {
+        "calls_before_first_snapshot": 0,
+        "calls_from_last_snapshot": 1
+      },
+      "windows": {
+        "seven_day": {
+          "from": 0.22,
+          "to": 0.22,
+          "delta": 0.0,
+          "window_reset": false
+        }
+      }
+    },
+    "concurrent_runs": null,
+    "other_account_activity": "unknown",
+    "asserted_quiet_by": null,
+    "outer_session": {
+      "id": "cse_01SphsQCkZboF1orbbK5gjyg",
+      "usage": null,
+      "note": "not measured"
+    },
+    "limit_promotion": null,
+    "price_table_version": null,
+    "cost_estimate": {
+      "usd": 0.646546,
+      "agent_usd": 0.46308059999999995,
+      "judge_usd": 0.1834654,
+      "guard_usd": 0,
+      "metered_usd": 0.5828521999999999,
+      "last_agent_call_usd": 0.15094539999999998,
+      "calls_with_cost": 6,
+      "calls_without_cost": 0,
+      "points_per_usd": null,
+      "points": null,
+      "basis": "an estimate from the CLI's own per-call dollar figures (total_cost_usd, else modelUsage costUSD), times the measured points-per-dollar rate; not a meter reading",
+      "reasons": {
+        "points_per_usd": "calibrated at ingest, where the ingested runs are: routine-results/<run id>/cost_estimate.json",
+        "points": "calibrated at ingest, where the ingested runs are: routine-results/<run id>/cost_estimate.json"
+      }
+    },
+    "reasons": {
+      "concurrent_runs": "not knowable inside one run; computed at ingest",
+      "limit_promotion": "not observable from the harness",
+      "price_table_version": "costs are the CLI's own figures; it names a cost basis, not a price table version"
+    },
+    "allowance_estimate": {
+      "table": "2026-11-20",
+      "points": 0.04910812902865545,
+      "low": 0.047944951993207856,
+      "high": 0.052743426645209104,
+      "fable": {
+        "points": 0.02392142415998392,
+        "low": 0.019877558343101353,
+        "high": 0.028464606932222965
+      },
+      "roles_from_tokens": 6,
+      "legacy_roles": 3,
+      "legacy_usd": 0.46308059999999995,
+      "unpriced_roles": 0,
+      "complete": false
+    },
+    "measured": {
+      "scope": "trial",
+      "started_at": "2026-12-22T20:57:21Z",
+      "ended_at": "2026-12-22T20:57:54Z",
+      "calls": [
+        {
+          "role": "agent",
+          "index": 0,
+          "started_at": "2026-12-22T20:57:27Z",
+          "ended_at": "2026-12-22T20:57:47Z",
+          "duration_ms": 19752,
+          "outcome": "ok"
+        },
+        {
+          "role": "judge",
+          "index": 0,
+          "started_at": "2026-12-22T20:57:47Z",
+          "ended_at": "2026-12-22T20:57:54Z",
+          "duration_ms": 7294,
+          "outcome": "ok"
+        }
+      ],
+      "meter": {
+        "snapshots": [
+          {
+            "at": "2026-12-22T20:57:30.837Z",
+            "at_source": "cli_message",
+            "call": {
+              "role": "agent",
+              "index": 0
+            },
+            "info": {
+              "status": "allowed",
+              "resetsAt": 1798477200,
+              "rateLimitType": "seven_day",
+              "overageStatus": "rejected",
+              "overageDisabledReason": "out_of_credits",
+              "isUsingOverage": false,
+              "unifiedWindows": {
+                "seven_day": {
+                  "utilization": 0.22,
+                  "resetsAt": 1798477200,
+                  "status": "allowed"
+                }
+              },
+              "usageScopes": {
+                "others": {
+                  "264d05e766ec": {
+                    "utilization": 0.28,
+                    "resets_at": 1798477200,
+                    "at_limit": false
+                  }
+                }
+              }
+            }
+          },
+          {
+            "at": "2026-12-22T20:57:54.790Z",
+            "at_source": "cli_message",
+            "call": {
+              "role": "judge",
+              "index": 0
+            },
+            "info": {
+              "status": "allowed",
+              "resetsAt": 1798477200,
+              "rateLimitType": "seven_day",
+              "overageStatus": "rejected",
+              "overageDisabledReason": "out_of_credits",
+              "isUsingOverage": false,
+              "unifiedWindows": {
+                "seven_day": {
+                  "utilization": 0.22,
+                  "resetsAt": 1798477200,
+                  "status": "allowed"
+                },
+                "seven_day_overage_included": {
+                  "utilization": 0.28,
+                  "resetsAt": 1798477200,
+                  "status": "allowed"
+                }
+              },
+              "usageScopes": {
+                "claimed": {
+                  "usage_scope": "264d05e766ec",
+                  "utilization": 0.28,
+                  "resets_at": 1798477200,
+                  "at_limit": false
+                },
+                "others": {}
+              }
+            }
+          }
+        ],
+        "omitted": 0
+      },
+      "agent": {
+        "calls": 1,
+        "duration_ms": 19752,
+        "num_turns": 4,
+        "cost_usd": 0.1587096,
+        "cost_basis": "list",
+        "models": {
+          "claude-opus-5-6": {
+            "input_tokens": 8,
+            "output_tokens": 1627,
+            "cache_read_input_tokens": 147288,
+            "cache_creation_input_tokens": 12085,
+            "cost_usd": 0.1587096
+          }
+        },
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 12085
+        },
+        "reasons": {}
+      },
+      "judge": {
+        "calls": 1,
+        "duration_ms": 7294,
+        "num_turns": 1,
+        "cost_usd": 0.0638058,
+        "cost_basis": "list",
+        "models": {
+          "claude-fable-5-2": {
+            "input_tokens": 2,
+            "output_tokens": 547,
+            "cache_read_input_tokens": 2989,
+            "cache_creation_input_tokens": 2582,
+            "cost_usd": 0.0638058
+          }
+        },
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2582
+        },
+        "reasons": {}
+      },
+      "guard": {
+        "calls": 0,
+        "duration_ms": 0,
+        "num_turns": 0,
+        "cost_usd": 0,
+        "cost_basis": null,
+        "models": {},
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "reasons": {
+          "cost_basis": "no guard call was made"
+        }
+      },
+      "reasons": {}
+    }
+  },
+  "usage_feed": {
+    "v": 1,
+    "group": "20261222T205637Z-daf7fc",
+    "session": "cse_01SphsQCkZboF1orbbK5gjyg",
+    "billing": "subscription",
+    "tags": {
+      "subject": "skill",
+      "target": "red-ci-adamdaniel-ai",
+      "arm": "without_skill"
+    },
+    "publisher": {
+      "table": "2026-11-20",
+      "token_points": 0.004009621048085501
+    },
+    "records": [
+      {
+        "id": "agent",
+        "calls": 4,
+        "spans": [
+          [
+            "2026-12-22T20:57:27.248Z",
+            "2026-12-22T20:57:47.000Z"
+          ]
+        ],
+        "usage": [
+          {
+            "model": "claude-opus-5-6",
+            "tokens": {
+              "input": 8,
+              "output": 1627,
+              "cache_read": 147288,
+              "cache_write_5m": 0,
+              "cache_write_1h": 12085
+            },
+            "cost_usd": 0.1587096
+          }
+        ],
+        "cost_usd": 0.1587096
+      },
+      {
+        "id": "judge",
+        "calls": 1,
+        "spans": [
+          [
+            "2026-12-22T20:57:46.706Z",
+            "2026-12-22T20:57:54.000Z"
+          ]
+        ],
+        "usage": [
+          {
+            "model": "claude-fable-5-2",
+            "tokens": {
+              "input": 2,
+              "output": 547,
+              "cache_read": 2989,
+              "cache_write_5m": 0,
+              "cache_write_1h": 2582
+            },
+            "cost_usd": 0.0638058
+          }
+        ],
+        "cost_usd": 0.0638058
+      }
+    ],
+    "readings": [
+      {
+        "at": "2026-12-22T20:57:30.837Z",
+        "meter": "seven_day",
+        "reader": "cli",
+        "percent": 22.0
+      },
+      {
+        "at": "2026-12-22T20:57:54.790Z",
+        "meter": "seven_day",
+        "reader": "cli",
+        "percent": 22.0
+      }
+    ]
+  }
+}
