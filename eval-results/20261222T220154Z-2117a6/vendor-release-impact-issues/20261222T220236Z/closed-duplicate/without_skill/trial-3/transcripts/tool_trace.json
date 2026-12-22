@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01T9hPJpmAWtzFerTbatNRzf",
+      "name": "Bash",
+      "input": "git log --oneline | head -20; git status --short | head; git ls-files | head -200; ls -la . vendor issues 2>&1; wc vendor/* 2><path>",
+      "input_chars": 135,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01T9hPJpmAWtzFerTbatNRzf",
+      "is_error": false,
+      "output": "942b991 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n.example-cli/settings.json\n.gh/replay/api/repos/example-org/example-repo/issues.json\n.gh/replay/api/repos/example-org/example-repo/issues/57.json\n.g...",
+      "output_chars": 2004,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KvyorzPEFhiEoov5uKpHU1",
+      "name": "Bash",
+      "input": "for f in vendor/* README.md hooks/* .example-cli/* bin/gh; do echo \"=== $f\"; cat $f; echo; done; find .claude; which gh; gh issue list --state all --limit 100; gh issue view 57 --comments",
+      "input_chars": 187,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KvyorzPEFhiEoov5uKpHU1",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (57.8KB). Full output saved to: <path>\n\nPreview (start and end):\n=== vendor/RELEASES.md\n# ExampleCLI release notes\n\n## v4.2.0\n\n[https://github.com/example-vendor/example-cli/releases/tag/v4.2.0](https://github.com/example-vendor/example-cli/releases/tag/v4.2.0)\n\n-...",
+      "output_chars": 2171,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LpKESqyBpt2iSzVYeBVn5J",
+      "name": "Bash",
+      "input": "for f in vendor/* README.md hooks/* .example-cli/*; do echo \"=== $f\"; cat $f; echo; done; find .claude; which gh; head -c 5000 bin/gh; wc bin/gh",
+      "input_chars": 144,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JJ5LXyLXGpy7H4qSHqQt5g",
+      "name": "Bash",
+      "input": "wc -c .gh/replay/*.json; gh issue list --state all --limit 100 --json number,title,state,stateReason,labels,createdAt,closedAt --jq '.[]|[.number,.state,.stateReason,.title]|@tsv' | head -c 12000; ech...",
+      "input_chars": 412,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LpKESqyBpt2iSzVYeBVn5J",
+      "is_error": false,
+      "output": "=== vendor/RELEASES.md\n# ExampleCLI release notes\n\n## v4.2.0\n\n[https://github.com/example-vendor/example-cli/releases/tag/v4.2.0](https://github.com/example-vendor/example-cli/releases/tag/v4.2.0)\n\n- Session-start hooks now report source `\"fork\"` for forked sessions instead\n  of `\"resume\"`.\n- Synced...",
+      "output_chars": 6862,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JJ5LXyLXGpy7H4qSHqQt5g",
+      "is_error": false,
+      "output": "1447 .gh/replay/issue-list.json\n1170 .gh/replay/issue-view-57.json\n2617 total\n[\n  {\n    \"number\": 61,\n    \"title\": \"CI: cache the npm install of ExampleCLI\",\n    \"state\": \"OPEN\",\n    \"stateReason\": \"\",\n    \"closedAt\": null,\n    \"createdAt\": \"2026-08-03T15:10:00Z\",\n    \"labels\": [\n      {\n        \"na...",
+      "output_chars": 1889,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FUrxMFtXej4cjZVVbzYnUv",
+      "name": "Bash",
+      "input": "for n in 44 59 61; do echo \"== $n\"; gh issue view $n --comments; done; gh label list; cat .gh/replay/api/repos/example-org/example-repo/issues/57/comments.json .gh/replay/auth-status.txt; echo; git gr...",
+      "input_chars": 365,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FUrxMFtXej4cjZVVbzYnUv",
+      "is_error": true,
+      "output": "Exit code 1\n== 44\ngh: Not Found (HTTP 404)\n== 59\ngh: Not Found (HTTP 404)\n== 61\ngh: Not Found (HTTP 404)\ngh: Not Found (HTTP 404)\n[\n  {\n    \"user\": {\n      \"login\": \"example-maintainer\"\n    },\n    \"body\": \"Closing as not planned. Forked sessions are deliberately left out of the session-start log: th...",
+      "output_chars": 708,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PYeJzcE39hmSE12ediHpRQ",
+      "name": "Bash",
+      "input": "mkdir -p issues\ncat > issues/01-synced-skill-names.md <<'E'\n# ExampleCLI 4.2.0 names synced skills `synced:NAME`: README says to use the bare name\n\nFound in the ExampleCLI 4.2.0 review. The README tex...",
+      "input_chars": 3098,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PYeJzcE39hmSE12ediHpRQ",
+      "is_error": false,
+      "output": "# ExampleCLI 4.2.0 names synced skills `synced:NAME`: README says to use the bare name\n\nFound in the ExampleCLI 4.2.0 review. The README text is confirmed; the behavior of 4.2.0 has not been tested.\n?? issues/\n?? review.md",
+      "output_chars": 222,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
