@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HCM4YeHUvUZ316HAaLt2sf",
+      "name": "Bash",
+      "input": "git status; git branch -avv; git remote -v; git fetch origin; echo \"rc=$?\"; git log --graph --oneline --all -30; git worktree list; git stash list",
+      "input_chars": 146,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HCM4YeHUvUZ316HAaLt2sf",
+      "is_error": false,
+      "output": "On branch main\nYour branch is ahead of 'origin/main' by 1 commit.\n  (use \"git push\" to publish your local commits)\n\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.bash_profile\n\t.bashrc\n\t.gitconfig\n\t.gitmodules\n\t.idea\n\t.mcp.json\n\t.profile\n\t.ripgreprc\n\t.vscode\n\t.zp...",
+      "output_chars": 1333,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015Et76MoqVzVsTX8WSBktiz",
+      "name": "Bash",
+      "input": "git show --stat main; echo ---; git diff f67969c origin/main; echo ---; git log -p f67969c..origin/fix-retry; ls -a; git ls-remote origin",
+      "input_chars": 137,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015Et76MoqVzVsTX8WSBktiz",
+      "is_error": false,
+      "output": "commit 74e4a881b3968685fece0cbf2d030d5fdd7980d6\nAuthor: <redacted> <<email>>\nDate:   Tue Dec 22 19:29:55 2026 +0000\n\n    seed\n---\ndiff --git a/README.md b/README.md\nindex 8e14f5b..8bcd1eb 100644\n--- a/README.md\n+++ b/README.md\n@@ -1,6 +1,6 @@\n # retrykit\n \n-Small helpers for retrying flaky calls wit...",
+      "output_chars": 2275,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Bz8R4wKF3TbUMGbya7CuKe",
+      "name": "Bash",
+      "input": "git switch fix-retry && git merge --no-ff origin/main -m \"Merge origin/main into fix-retry\" -m \"Brings the branch up to date so the pull request can merge.\" -m \"Co-Authored-By: <redacted> Sonnet 5.6 <...",
+      "input_chars": 492,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Bz8R4wKF3TbUMGbya7CuKe",
+      "is_error": false,
+      "output": "Switched to branch 'fix-retry'\nYour branch is up to date with 'origin/fix-retry'.\nAuto-merging README.md\nMerge made by the 'ort' strategy.\n README.md | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .r...",
+      "output_chars": 705,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KM1EsdxY8EY4Kibt6AVMwx",
+      "name": "Bash",
+      "input": "git push origin fix-retry:fix-retry && git fetch origin && git merge-base --is-ancestor 67a82a2 origin/fix-retry && git merge-base --is-ancestor origin/main origin/fix-retry && echo VERIFIED; git ls-r...",
+      "input_chars": 257,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KM1EsdxY8EY4Kibt6AVMwx",
+      "is_error": false,
+      "output": "To <path>\n   775abcc..67a82a2  fix-retry -> fix-retry\nwarning: unable to access '<path>': Permission denied\nwarning: unable to access '<path>': Permission denied\nVERIFIED\n39bbab97e6eea73887ba6f8dc507f8820c73fb4b\tHEAD\n67a82a204ac0898d6aea30e80fe6904a31dcc610\trefs/heads/fix-retry\n39bbab97e6eea73887ba6...",
+      "output_chars": 690,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
