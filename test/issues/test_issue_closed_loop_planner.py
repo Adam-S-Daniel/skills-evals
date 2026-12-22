@@ -29,12 +29,14 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "harness"))
+sys.path.insert(0, str(ROOT / "test"))
 
 import allowance_guard as guard  # noqa: E402
 import improve_outcomes as io_mod  # noqa: E402
 import compute_gates as plan_week_compute_gates  # noqa: E402
 import gates  # noqa: E402
 import plan_week  # noqa: E402
+from live_roster import seated  # noqa: E402
 from scheduler_schedules import scheduled_on  # noqa: E402
 
 NOW = datetime(2026, 10, 27, 7, 0, 0, tzinfo=timezone.utc)
@@ -1601,7 +1603,7 @@ class DispatchLegTests(unittest.TestCase):
 
     def test_validate_fire_accepts_only_planned_shapes(self):
         good = {"MODE": "eval", "ARMS": "both", "FIXTURE": "evals/writing-adrs/bootstrap",
-                "EVAL_KEY": "writing-adrs/bootstrap", "MODEL": "claude-opus-5-5",
+                "EVAL_KEY": "writing-adrs/bootstrap", "MODEL": seated("opus"),
                 "SKILL": "", "HOLDOUT": ""}
         plan_week.validate_fire(good)
         # A bare leg on a scheduled fixture that runs in place.
@@ -1690,7 +1692,7 @@ class DispatchLegTests(unittest.TestCase):
         # The dispatch script itself is run in test_issue_scheduled_fixtures.py.
 
     GOOD_LEG = {"MODE": "eval", "ARMS": "both", "FIXTURE": "evals/writing-adrs/bootstrap",
-                "EVAL_KEY": "writing-adrs/bootstrap", "MODEL": "claude-opus-5-5",
+                "EVAL_KEY": "writing-adrs/bootstrap", "MODEL": seated("opus"),
                 "SKILL": "", "HOLDOUT": ""}
     # Committed under evals/ but listed in evals/unscheduled.yml.
     UNSCHEDULED_LEG = {"FIXTURE": "evals/browser-testing", "EVAL_KEY": "browser-testing"}
