@@ -4648,12 +4648,13 @@ def gather(args, now: datetime) -> dict:
         print(f"{held} private cells held")  # a count only: no name in the log
     return {"policy": gates_doc["policy"], "reservation": state["reservation"],
             "overrun": limits["per_run_overrun"], "improve_charge": state["improve_charge"],
-            "room": guard.room(state),
+            "room": guard.room(state, "eval"),
             # What allowance_guard.improve_cap reads, for build_plan's walk.
             "improve_state": {key: state[key] for key in (
-                "cap", "improve_charge", "improve_by_kind", "improve_in_flight")},
+                "cap", "improve_charge", "improve_by_kind", "improve_in_flight",
+                "pace_hold")},
             # One eval fire may go only to bring a newer reading.
-            "refresh": guard.fits(state) < 1 and guard.refresh(state),
+            "refresh": guard.fits(state, "eval") < 1 and guard.refresh(state),
             "points_per_usd": points_per_usd(args.results_tree, gates_doc, limits,
                                              guard.allowance_points.current_table(now)),
             "model_weights": model_weights(args.results_tree, gates_doc["roster_models"]),

@@ -29,7 +29,7 @@
 #
 # harness/budget.py validates it strictly: exactly these four keys, each a
 # number above 0 and at most 1, and `per_run_cap` no larger than
-# `weekly_cap`, plus `claude_plan` below. A change here is a spending
+# `weekly_cap`, plus the other keys below. A change here is a spending
 # decision: it is Adam's.
 
 # 25 points: all automated evals together, in each allowance week of the
@@ -93,6 +93,15 @@ legacy_usd_per_point: 12.35
 # limit"). The finish week that ended 2026-11-09 17:00 UTC ran at 85 to 96
 # (Adam, 2026-11-02 to 2026-11-09).
 stop_when_account_above: 0.80
+
+# Until this instant (UTC; Sunday 2027-01-03 7 PM Eastern) eval fires may run
+# while the account is ahead of its pace line. Adam, 2026-12-22: "Yes, until
+# the 2x ends Jan 3". Usage counts half toward the weekly limit until then.
+# Only the pace line is lifted, and only for eval fires: `weekly_cap` and
+# `stop_when_account_above` hold as before, and the loop's other jobs still
+# wait for the line. It ends by itself; delete it any time after
+# (scripts/allowance_guard.py, "Pace exception").
+evals_ahead_of_pace_until: "2027-01-04T00:00:00Z"
 
 # The subscription this account is on, which decides whether the 5-hour stop
 # applies (harness/budget.py, FIVE_HOUR_WINDOW, cites Anthropic's help center

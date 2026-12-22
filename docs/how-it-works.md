@@ -240,6 +240,12 @@ inside a week, so that reading settles the hold without spending a fire
 (no GitHub API call) and is not fired while it holds. The module docstring's
 "Pace hold" section has the details.
 
+Until the instant in `evals/budget.yml`'s `evals_ahead_of_pace_until`, eval
+fires alone may go while the account is ahead of the line (Adam, 2026-12-22,
+for the holiday usage offer). The weekly cap and the account stop still bound
+them, evals get no pace room above the cap meanwhile, and every other mode and
+the Loop worker still wait. The key is a date, so the exception ends by itself.
+
 The hold does not leave evals nothing when the owner's own use passes the
 stop over a week. It compares the reading with a line that rises through the
 week, so evals still run whenever other use is under it: in the hours after

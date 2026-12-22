@@ -109,9 +109,8 @@ REFRESH_INTERVAL_HOURS = 24
 def allowance(er, now):
     sys.path.insert(0, str(REPO / "scripts"))
     sys.path.insert(0, str(REPO / "harness"))
-    import yaml
     import allowance_guard as g
-    limits = yaml.safe_load(open(REPO / "evals" / "budget.yml"))
+    limits = g.budget_file.load_budget(REPO / "evals" / "budget.yml")
     # The guard caps spend since the account's last weekly reset (`window_start`; the
     # guard's own reset, or a manual one), not a rolling seven days. Every figure below
     # is the guard's own number for that window, so the page never recomputes it.
