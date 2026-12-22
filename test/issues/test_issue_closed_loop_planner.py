@@ -1840,10 +1840,11 @@ class PlanCommandTests(unittest.TestCase):
             self.assertIn("### Weekly plan:", summary.read_text())
             plan = json.loads(plan_file.read_text())
             self.assertEqual(plan["schema_version"], 1)
-            # gather hands build_plan the guard's improve counts (#572):
-            # none used, so each kind's floor is open.
+            # gather hands build_plan the guard's improve state (#572). An
+            # empty tree has no account reading, so the pace hold is on and
+            # neither kind may go, though none is used.
             self.assertEqual(plan["improve_allowed"],
-                             {"improve": True, "guidance-improve": True})
+                             {"improve": False, "guidance-improve": False})
             # Every in-place cell is a bare candidate on an empty tree; the
             # missing band takes the room first, so none is planned yet.
             roster = yaml.safe_load((ROOT / "evals" / "roster.yml").read_text())
