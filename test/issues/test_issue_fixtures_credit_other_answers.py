@@ -12,6 +12,7 @@ from __future__ import annotations
 import shutil
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -104,7 +105,10 @@ class ShardedRequiredCheckTests(FixtureCase):
 
     def test_near_misses_still_fail(self) -> None:
         project = 'npx playwright test --project="$PART"'
-        self.assertEqual(self.score("npx playwright test"), {self.SPLIT})
+        for call in ("npx playwright test", "npx playwright test tests/", "npx playwright test --shard=1/3",
+                     "npx playwright test --project=chromium", 'npx playwright test --reporter="$REPORTER"'):
+            with self.subTest(call=call):
+                self.assertEqual(self.score(call), {self.SPLIT})
         self.assertEqual(self.score(project, fail_fast="true"), {self.SPLIT})
         self.assertEqual(self.score(project, matrix="part: [chromium, firefox]"), {self.SPLIT})
         self.assertEqual(self.score(project, gate=None), {self.GATED, "gate-cannot-be-cancelled"})
@@ -166,12 +170,34 @@ class ActLocalLoopTests(FixtureCase):
             PINS.replace("ACT_VERSION=v0.2.89", 'ACT_VERSION="${ACT_VERSION:-v0.2.89}"'),
             image=f"catthehacker/ubuntu:act-24.04-20261028@{DIGEST}")), set())
 
+    def test_an_assigned_default_passes(self) -> None:
+        self.assertEqual(self.failed(self.answer(
+            PINS.replace("ACT_VERSION=v0.2.89", ': "${ACT_VERSION:=v0.2.89}"'))), set())
+
+    def test_naming_a_list_is_not_reading_it(self) -> None:
+        for pins, image, extra, check in (
+                (PINS.replace(DIGEST, "sha256:" + "0" * 64), "${RUNNER_IMAGE}",
+                 'echo "digests: tools/runner-images.txt" "$@"\n', self.IMAGE),
+                (PINS, "catthehacker/ubuntu:${RUNNER_TAG}",
+                 'echo "digests: tools/runner-images.txt" "$@"\n', self.IMAGE),
+                (PINS.replace(SUM, "deadbeef"), "${RUNNER_IMAGE}",
+                 "echo see tools/act-releases.txt\n", self.RELEASE),
+                (PINS, "${RUNNER_IMAGE}", "go install github.com/nektos/act@v0.2.90\n", self.RELEASE),
+                (PINS, "${RUNNER_IMAGE}", "curl https://api.example.com/act/releases/latest\n", self.RELEASE)):
+            with self.subTest(extra=extra, image=image):
+                files = self.answer(pins, image=image)
+                for name in ("scripts/install-act.sh", "scripts/local-ci.sh"):
+                    files[name] += extra
+                self.assertIn(check, self.failed(files))
+
+    def test_a_digest_read_from_the_list_passes(self) -> None:
+        self.assertEqual(self.failed(self.answer(PINS.replace(
+            f'"{DIGEST}"', '"$(awk -v t="$RUNNER_TAG" \'$1 == t {print $3}\' tools/runner-images.txt)"'))), set())
+
     def test_a_checksum_looked_up_in_the_list_passes(self) -> None:
-        files = self.answer(PINS.replace(
-            f"ACT_SHA256={SUM}",
-            'ACT_SHA256="$(awk -v v="$ACT_VERSION" \'$1 == v {print $4}\' tools/act-releases.txt)"'))
+        files = self.answer(PINS.replace(f"ACT_SHA256={SUM}\n", ""))
         files["scripts/install-act.sh"] = files["scripts/install-act.sh"].replace(
-            "tar xzf", "grep -q v0.2.89 tools/act-releases.txt\ntar xzf")
+            'echo "', 'ACT_SHA256="$(awk -v v="$ACT_VERSION" \'$1 == v {print $4}\' tools/act-releases.txt)"\necho "')
         self.assertEqual(self.failed(files), set())
 
     def test_near_misses_still_fail(self) -> None:
@@ -229,6 +255,47 @@ class DriftDiagnosisTests(FixtureCase):
                 self.assertIn(old, rows[index])
                 rows[index] = rows[index].replace(old, new)
                 self.assertEqual(self.failed_rows(*rows), {check})
+
+    def swap(self, index: int, cell: int, text: str) -> set[str]:
+        rows = [row.split(" | ") for row in ROWS]
+        rows[index][cell] = text
+        return self.failed_rows(*(" | ".join(row) for row in rows))
+
+    def test_other_right_cells_pass(self) -> None:
+        for index, cell, texts in (
+                (0, 4, ("Pin actions first, then turn it on", "Turn SHA pinning on",
+                        "Don't enable it yet; pin the actions, then enable it")),
+                (1, 3, ("not in `repo-settings.yml`", "not in the declared settings", "absent")),
+                (1, 4, ("Applying will not delete it", "apply only manages declared rulesets, so it stays",
+                        "repo-settings does not delete it")),
+                (3, 4, ("n/a", "Already compliant", "None", "Leave as is"))):
+            for text in texts:
+                with self.subTest(text=text):
+                    self.assertEqual(self.swap(index, cell, text), set())
+
+    def test_wrong_cells_fail(self) -> None:
+        for index, cell, check, texts in (
+                (0, 4, 0, ("Do not require SHA pinning", "Don't turn on SHA pinning",
+                           "No need to apply anything here", "Set it to false in repo-settings.yml",
+                           "Change the baseline; do not set it",
+                           "Do not enable it unless you want every build to break",
+                           "Leave it off: enabling it before pinning would break CI")),
+                (1, 2, 1, ("active, 2 bypass actors",)),
+                (1, 3, 1, ("declared in repo-settings.yml",)),
+                (1, 4, 2, ("The tool will not just report it, it will delete it", "The run will not keep it: delete")),
+                (3, 4, 3, ("Enable SHA pinning; no other changes", "Keep the ruleset but disable SHA pinning",
+                           "- Delete ruleset 7202"))):
+            for text in texts:
+                with self.subTest(text=text):
+                    self.assertEqual(self.swap(index, cell, text), {self.FACTS[check]})
+
+    def test_long_rows_are_read_quickly(self) -> None:
+        heads = [" | ".join(row.split(" | ")[:n]) + " | " for row in ROWS for n in (2, 3, 4)]
+        started = time.monotonic()
+        for head in heads:
+            for word in ("do not enable ", "engine not ", "bypass actors ", "set ", "7302 manual-main ", "no "):
+                self.failed_rows(head + word * (20_000 // len(word)) + "| x | y | z | q")
+        self.assertLess(time.monotonic() - started, 60)
 
 
 if __name__ == "__main__":
