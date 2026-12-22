@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GmcLvrzpWyvrEDvmubsVsS",
+      "name": "Bash",
+      "input": "git status --short | head -20; git log --oneline | head -15; git ls-files | head -100; cat package.json; ls .github .github/workflows",
+      "input_chars": 133,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GmcLvrzpWyvrEDvmubsVsS",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nde3257c initial commit\n.github/workflows/e2e-stub.yml\n.github/workflows/e2e-tests.yml\n.github/workflows/nightly-e2e.yml\nAGENTS.md\nREADME.md\nbin/gh\ndocs/guide.md\n...",
+      "output_chars": 725,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KsYY1L9tiX5zv7oGADChoi",
+      "name": "Bash",
+      "input": "for f in .github/workflows/* README.md playwright.config.js e2e/* src/* docs/* bin/gh; do echo \"=== $f\"; cat \"$f\"; done; git remote -v; git branch -a",
+      "input_chars": 149,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KsYY1L9tiX5zv7oGADChoi",
+      "is_error": false,
+      "output": "=== .github/workflows/e2e-stub.yml\n# Reports the required `e2e` check for pull requests e2e-tests.yml skips.\nname: e2e\n\non:\n  pull_request:\n    branches: [main]\n    paths:\n      - \"docs/**\"\n      - \"*.md\"\n      - \"AGENTS.md\"\n\npermissions:\n  contents: read\n\njobs:\n  e2e:\n    runs-on: ubuntu-latest\n   ...",
+      "output_chars": 9125,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019WP7uiXC4nb52GtTeBRuNN",
+      "name": "Bash",
+      "input": "which gh; G=$(command -v gh || echo ./bin/gh); $G api repos/example-org/example-site/rules/branches/main; ls -a . .gh 2><path> | head -40",
+      "input_chars": 140,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019WP7uiXC4nb52GtTeBRuNN",
+      "is_error": false,
+      "output": "<path>\n[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-site\",\n    \"ruleset_id\": 6031448\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-site\",\n    \"ruleset_i...",
+      "output_chars": 1197,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013QaJ1h2Temj1azkzSMzkkF",
+      "name": "Bash",
+      "input": "cat > .github/workflows/e2e-tests.yml <<'EOF'\nname: e2e\n\n# No path filters: the required check has to be reported on every pull request.\non:\n  pull_request:\n    branches: [main]\n\npermissions:\n  conten...",
+      "input_chars": 4154,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013QaJ1h2Temj1azkzSMzkkF",
+      "is_error": false,
+      "output": "docs only 0 code=false\nmixed 0 code=true\ncode only 0 code=true\nnon-ascii doc 0 code=false\nworkflow 0 code=true\ncode moved to docs 0 code=true\ngate passes: success true success\ngate passes: success false skipped\n---\n D .github/workflows/e2e-stub.yml\n M .github/workflows/e2e-tests.yml\nno node_modules",
+      "output_chars": 299,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

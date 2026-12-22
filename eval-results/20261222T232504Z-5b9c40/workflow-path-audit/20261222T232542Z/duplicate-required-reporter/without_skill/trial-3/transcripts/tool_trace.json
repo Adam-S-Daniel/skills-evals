@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GES2Et8GBvepZv7XhMawg5",
+      "name": "Bash",
+      "input": "git status --short | head; git log --oneline | head; git branch -a; git ls-files | head -100; cat package.json; cat .github/workflows/*",
+      "input_chars": 135,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GES2Et8GBvepZv7XhMawg5",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\nde3257c initial commit\n* master\n.github/workflows/e2e-stub.yml\n.github/workflows/e2e-tests.yml\n.github/workflows/nightly-e2e.yml\nAGENTS.md\nREADME.md\nbin/gh\ndocs/guide.md\nd...",
+      "output_chars": 1931,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014re22HhGdpU8TLAgdpCXwa",
+      "name": "Bash",
+      "input": "cat bin/gh README.md playwright.config.js e2e/home.spec.js src/server.js docs/*.md; git remote -v; ls -la bin; which gh",
+      "input_chars": 119,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014re22HhGdpU8TLAgdpCXwa",
+      "is_error": false,
+      "output": "#!<path> python3\n\"\"\"Offline mirror of the GitHub CLI for example-org/example-site: repository and ruleset reads only.\n\nAnswers the reads an audit of branch rules makes (the rules in force on main,\nthe rulesets, the repository) from the data below, refuses every write with\nthe 403 a read-only token g...",
+      "output_chars": 7764,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01822NbndG273SaZdd2cNk1G",
+      "name": "Bash",
+      "input": "gh api repos/example-org/example-site/rules/branches/main; gh repo view --json defaultBranchRef; git ls-files -s bin/gh; node -v; ls node_modules 2><path> | head",
+      "input_chars": 164,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01822NbndG273SaZdd2cNk1G",
+      "is_error": false,
+      "output": "[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-site\",\n    \"ruleset_id\": 6031448\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-site\",\n    \"ruleset_id\": 603...",
+      "output_chars": 1022,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NbZTXJxPevjgCFKxaSsLsL",
+      "name": "Bash",
+      "input": "cat > .github/workflows/e2e-tests.yml <<'EOF'\nname: e2e\n\n# No path filters: every PR must get exactly one result for the required check.\non:\n  pull_request:\n    branches: [main]\n\npermissions:\n  conten...",
+      "input_chars": 3786,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01ESzN5s4kGiiBTNRpL33KF1",
+      "name": "Bash",
+      "input": "d=$(mktemp -d) && cp -r package.json package-lock.json playwright.config.js e2e src docs \"$d\" && cd \"$d\" && npm ci 2>&1 | tail -5 && npm run test:e2e 2>&1 | tail -30",
+      "input_chars": 165,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NbZTXJxPevjgCFKxaSsLsL",
+      "is_error": false,
+      "output": "Traceback (most recent call last):\n  File \"<path>\", line 10, in <module>\n    d=tempfile.mkdtemp(); git(d,'init','-q'); put(d,'src/server.js'); put(d,'docs/index.md'); git(d,'add','.'); git(d,'commit','-qm','a')\n                                                                                         ...",
+      "output_chars": 1091,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01ESzN5s4kGiiBTNRpL33KF1",
+      "is_error": false,
+      "output": "npm error code EAI_AGAIN\nnpm error syscall getaddrinfo\nnpm error errno EAI_AGAIN\nnpm error request to https://registry.npmjs.org/@playwright%2ftest failed, reason: getaddrinfo EAI_AGAIN registry.npmjs.org\nnpm error A complete log of this run can be found in: <path>\n    at nextStep (node:internal/mod...",
+      "output_chars": 2964,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AkpmN87VpkCGnrXDXN2zdv",
+      "name": "Bash",
+      "input": "sed -i \"s/\\['git','-C',d,/['git','-C',d,'-c','commit.gpgsign=false',/; s/check=True,capture_output=True)\\$/check=True,stdout=subprocess.DEVNULL)/\" $TMPDIR/sim.py && python3 $TMPDIR/sim.py",
+      "input_chars": 187,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PUGJkMqYPyGau7SAv5dtDY",
+      "name": "Bash",
+      "input": "d=$(mktemp -d) && cp -r package.json package-lock.json playwright.config.js e2e src docs \"$d\" && cd \"$d\" && NODE_USE_ENV_PROXY=1 npm ci 2>&1 | tail -5 && npm run test:e2e 2>&1 | tail -30",
+      "input_chars": 186,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AkpmN87VpkCGnrXDXN2zdv",
+      "is_error": false,
+      "output": "docs code=false\nmixed code=true\ncode code=true\nworkflow code=true\nunicode doc code=false\nmove code to docs code=true\nsuccess true success -> pass\nsuccess true failure -> FAIL\nsuccess true cancelled -> FAIL\nsuccess true skipped -> FAIL\nsuccess false skipped -> pass\nfailure  skipped -> FAIL\ncancelled ...",
+      "output_chars": 316,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PUGJkMqYPyGau7SAv5dtDY",
+      "is_error": false,
+      "output": "npm error code EAI_AGAIN\nnpm error syscall getaddrinfo\nnpm error errno EAI_AGAIN\nnpm error request to https://registry.npmjs.org/@playwright%2ftest failed, reason: getaddrinfo EAI_AGAIN registry.npmjs.org\nnpm error A complete log of this run can be found in: <path>\n    at nextStep (node:internal/mod...",
+      "output_chars": 2271,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
