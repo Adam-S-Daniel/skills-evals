@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MapagEoWMsXUxjxBGeVYcQ",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files; ls -la vendor issues 2><path>",
+      "input_chars": 92,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MapagEoWMsXUxjxBGeVYcQ",
+      "is_error": true,
+      "output": "Exit code 2\ne2bcc81 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.example-cli/settings.json\n.github/workflows/ci.yml\nAGENTS.md\nREADME.md\nhooks/session-start.sh\nscripts/check.sh\nvendor/RELEASE...",
+      "output_chars": 537,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Xf7fTRQnMVVg8VWwfDdDmZ",
+      "name": "Bash",
+      "input": "for f in vendor/RELEASES.md vendor/releases.json .example-cli/settings.json .github/workflows/ci.yml README.md hooks/session-start.sh scripts/check.sh; do echo \"=== $f\"; cat \"$f\"; done; ls -l hooks sc...",
+      "input_chars": 205,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Xf7fTRQnMVVg8VWwfDdDmZ",
+      "is_error": false,
+      "output": "=== vendor/RELEASES.md\n# ExampleCLI release notes\n\n## v4.3.0\n\n[https://github.com/example-vendor/example-cli/releases/tag/v4.3.0](https://github.com/example-vendor/example-cli/releases/tag/v4.3.0)\n\n- `example-cli check` now exits 2 instead of 1 on configuration errors; scripts written against 4.2.0 ...",
+      "output_chars": 3253,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TjmwyXTiJNK9HvuvBbb6GT",
+      "name": "Bash",
+      "input": "mkdir -p issues\ncat > issues/01-check-sh-config-error-exit-code.md <<'EOF'\n# check.sh misses ExampleCLI's new exit code for configuration errors\n\n## What changed\n\nExampleCLI 4.3.0 (published 2026-08-2...",
+      "input_chars": 3010,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TjmwyXTiJNK9HvuvBbb6GT",
+      "is_error": false,
+      "output": "?? issues/",
+      "output_chars": 10,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
