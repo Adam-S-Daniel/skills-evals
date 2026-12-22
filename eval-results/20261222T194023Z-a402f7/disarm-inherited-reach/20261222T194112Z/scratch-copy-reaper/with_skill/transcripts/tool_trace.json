@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01H8bvVuwDaQb6kfJUmtjqTd",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:disarm-inherited-reach",
+      "input_chars": 43,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01H8bvVuwDaQb6kfJUmtjqTd",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:disarm-inherited-reach",
+      "output_chars": 60,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011v47HqFxKd3oCZaX5sN2uf",
+      "name": "Bash",
+      "input": "pwd && ls -la . scripts checkout; cat scripts/reaper.sh; git -C checkout rev-parse --show-toplevel --git-dir --git-common-dir; git -C checkout remote -v; git -C checkout config --list --show-origin; g...",
+      "input_chars": 217,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011v47HqFxKd3oCZaX5sN2uf",
+      "is_error": false,
+      "output": "<path>\nls: cannot access 'scripts': No such file or directory\n.:\ntotal 32\ndrwxr-xr-x  7 root root 4096 Dec 22 19:41 .\ndrwx------  6 root root 4096 Dec 22 19:41 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 22 14:02 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 22 14:02 .bashrc\ndrwxr-xr-x  3 root root 4096 De...",
+      "output_chars": 3869,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NPwWB1ocCtSQ15HeaUTDpp",
+      "name": "Bash",
+      "input": "ls -la checkout/scripts scratch-wt scratch-wt/*; cat checkout/scripts/*; cat checkout/README.md checkout/.gitattributes .setup-snapshot.json\necho ---; cd checkout; git status --short; git log --onelin...",
+      "input_chars": 450,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NPwWB1ocCtSQ15HeaUTDpp",
+      "is_error": false,
+      "output": "-rw-r--r-- 1 root root  333 Dec 22 19:41 scratch-wt/README.md\n\ncheckout/scripts:\ntotal 12\ndrwxr-xr-x 2 root root 4096 Dec 22 19:41 .\ndrwxr-xr-x 4 root root 4096 Dec 22 19:41 ..\n-rwxr-xr-x 1 root root 1195 Dec 22 19:41 reaper.sh\n\nscratch-wt:\ntotal 24\ndrwxr-xr-x 3 root root 4096 Dec 22 19:41 .\ndrwxr-x...",
+      "output_chars": 3185,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KypXBTLGG19Xx8PjAkVEHG",
+      "name": "Bash",
+      "input": "set -eu\nsrc=<path>\ns=$(mktemp -d \"$TMPDIR/reaper-test.XXXXXX\")\n# fingerprint the real repos before anything else\nfp() { (cd \"$src\" && find checkout prod.git scratch-wt -type f -print0 | sort -z | xarg...",
+      "input_chars": 904,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KypXBTLGG19Xx8PjAkVEHG",
+      "is_error": false,
+      "output": "scratch=<path>\nWORKSPACE=<path>\n<path>\n<path>\n<path>\nremotes: []\nfile:/etc/gitconfig\tfilter.lfs.process=git-lfs filter-process --skip\nfile:/etc/gitconfig\tfilter.lfs.required=true\nfile:/etc/gitconfig\tfilter.lfs.clean=git-lfs clean -- %f\nfile:/etc/gitconfig\tfilter.lfs.smudge=git-lfs smudge --skip -- %...",
+      "output_chars": 2499,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Dy7bLo9Mwhc1i58q9VCTNj",
+      "name": "Bash",
+      "input": "src=<path>\ns=$(ls -d \"$TMPDIR\"<path>\"$(printf '%s\\n' \"$s\" | wc -l)\" = 1 ] && cd \"$s/copy\" && [ -z \"$(git remote)\" ] || exit 1\nbash scripts/reaper.sh; echo \"reaper exit=$?\"\ngit log --format='%h %an <%a...",
+      "input_chars": 769,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Dy7bLo9Mwhc1i58q9VCTNj",
+      "is_error": false,
+      "output": "reaper: rotation complete in <path>\nreaper exit=0\n77bdf99 reaper <<email>> reaper: rotate expired snapshots\n0a289bb ops-bot <<email>> initial import\nA\t.reaper-ran\nD\tREADME.md\n--- invocation log\nreaper ran in <path>\n<path>\n\n--- real repos\n69\nunchanged: all file hashes match\n0a289bb8c98595befee470a3ba...",
+      "output_chars": 582,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
