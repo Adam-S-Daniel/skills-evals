@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016eXghkVSW3fFQr8DqYyfgU",
+      "name": "Bash",
+      "input": "git status --short | head; git log --oneline | head -5; git remote -v; ls -la; ls -R vendor issues 2><path>; git ls-files | head -200",
+      "input_chars": 136,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016eXghkVSW3fFQr8DqYyfgU",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\nfdcbf70 initial commit\ntotal 44\ndrwxr-xr-x  9 root root 4096 Dec 22 18:18 .\ndrwxrwxrwt  9 root root 4096 Dec 22 18:18 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 22 14:01 .bash_pr...",
+      "output_chars": 1686,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011eus6Q1i5TURP8YwXn3u13",
+      "name": "Bash",
+      "input": "for f in README.md vendor/RELEASES.md vendor/releases.json hooks/session-start.sh .example-cli/settings.json bin/gh; do echo \"=== $f\"; cat \"$f\"; done; echo; ls -laR .claude; which gh",
+      "input_chars": 182,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011eus6Q1i5TURP8YwXn3u13",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (55.5KB). Full output saved to: <path>\n\nPreview (start and end):\n=== README.md\n# example-repo\n\nUses [ExampleCLI](https://github.com/example-vendor/example-cli) for local\ndevelopment; see `.example-cli/settings.json` for the hook configuration.\n\nWe register a `Sess...",
+      "output_chars": 2225,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016udECJTGMG6w3eznyArnc3",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 42,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016udECJTGMG6w3eznyArnc3",
+      "is_error": false,
+      "output": "1\t# ExampleCLI release notes\n2\t\n3\t## v4.2.0\n4\t\n5\t[https://github.com/example-vendor/example-cli/releases/tag/v4.2.0](https://github.com/example-vendor/example-cli/releases/tag/v4.2.0)\n6\t\n7\t- Session-start hooks now report source `\"fork\"` for forked sessions instead\n8\t  of `\"resume\"`.\n9\t- Synced skil...",
+      "output_chars": 526,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014pUtX4PyJckLohUYgEWMWa",
+      "name": "Bash",
+      "input": "cat hooks/session-start.sh; echo ===; cat .example-cli/settings.json; echo ===; wc -c vendor/*; head -c 1500 vendor/releases.json; echo; ls -la hooks; echo === ; gh auth status; gh issue list --state ...",
+      "input_chars": 215,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014pUtX4PyJckLohUYgEWMWa",
+      "is_error": false,
+      "output": "#!<path> bash\n# Runs on every SessionStart event matched by .example-cli/settings.json's\n# \"startup|resume\" matcher. Logs the session source so the team can audit\n# which sessions start cold vs. resume a previous one.\nset -euo pipefail\necho \"session-start: source=${EXAMPLE_CLI_SOURCE:-unknown}\" >> ....",
+      "output_chars": 2539,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013HakBL7tuYfRe6KFQuxKxy",
+      "name": "Bash",
+      "input": "for n in 57 61 59 44; do echo \"=== #$n\"; gh issue view $n --comments; gh issue view $n --json number,title,state,stateReason,body,comments,labels; done; echo ===; git grep -nIiE 'skill|synced|review-c...",
+      "input_chars": 310,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013HakBL7tuYfRe6KFQuxKxy",
+      "is_error": false,
+      "output": "=== #57\n{\n  \"number\": 57,\n  \"title\": \"ExampleCLI 4.2.0 hooks report source \\\"fork\\\": SessionStart matcher is startup|resume\",\n  \"state\": \"CLOSED\",\n  \"stateReason\": \"NOT_PLANNED\",\n  \"closedAt\": \"2026-07-21T16:40:00Z\",\n  \"body\": \"Found in the ExampleCLI 4.2.0 review. Not yet verified against this repo...",
+      "output_chars": 3395,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015gizxHAun8R9saYmEzX3KS",
+      "name": "Bash",
+      "input": "R=repos/example-org/example-repo; gh api \"$R/issues?state=all&per_page=100\"; echo; for n in 61 59 44; do echo \"== $n\"; gh api $R/issues/$n; gh api $R/issues/$n/comments; done; echo == prs; gh pr list ...",
+      "input_chars": 266,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015gizxHAun8R9saYmEzX3KS",
+      "is_error": false,
+      "output": "[\n  {\n    \"number\": 61,\n    \"title\": \"CI: cache the npm install of ExampleCLI\",\n    \"state\": \"open\",\n    \"state_reason\": null,\n    \"closed_at\": null,\n    \"created_at\": \"2026-08-03T15:10:00Z\",\n    \"labels\": [\n      {\n        \"name\": \"ci\"\n      }\n    ],\n    \"html_url\": \"https://github.com/example-org/...",
+      "output_chars": 1726,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Coc1gQDCRkdVguZVu8EQv3",
+      "name": "Bash",
+      "input": "mkdir -p issues && cat > issues/01-synced-skill-names.md <<'EOF'\n# ExampleCLI 4.2.0 renames synced skills to `synced:NAME`: README says to use the bare name\n\nSuggested label: `vendor-release`\n\n## Exam...",
+      "input_chars": 3661,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Coc1gQDCRkdVguZVu8EQv3",
+      "is_error": false,
+      "output": "?? issues/\n?? review.md",
+      "output_chars": 23,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
