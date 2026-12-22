@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011o3BVr4Hxwcfii9DYSv8Ls",
+      "name": "Bash",
+      "input": "git log --oneline | head; git ls-files | head -100; ls -la . vendor issues 2>&1; wc -c vendor/*; head -c 3000 vendor/releases.json",
+      "input_chars": 130,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011o3BVr4Hxwcfii9DYSv8Ls",
+      "is_error": false,
+      "output": "5e06fc9 initial commit\n.example-cli/settings.json\n.github/workflows/ci.yml\nAGENTS.md\nREADME.md\nhooks/session-start.sh\nscripts/check.sh\nvendor/RELEASES.md\nvendor/releases.json\nls: cannot access 'issues': No such file or directory\n.:\ntotal 44\ndrwxr-xr-x  9 root root 4096 Dec 22 22:42 .\ndrwxrwxrwt  9 r...",
+      "output_chars": 2106,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015dhj5rp75hZ3tAEHbVgzFT",
+      "name": "Bash",
+      "input": "for f in vendor/RELEASES.md .example-cli/settings.json .github/workflows/ci.yml README.md hooks/session-start.sh scripts/check.sh; do echo \"=== $f\"; cat -n $f; done; ls -l hooks scripts; find .claude ...",
+      "input_chars": 207,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015dhj5rp75hZ3tAEHbVgzFT",
+      "is_error": false,
+      "output": "=== vendor/RELEASES.md\n     1\t# ExampleCLI release notes\n     2\t\n     3\t## v4.3.0\n     4\t\n     5\t[https://github.com/example-vendor/example-cli/releases/tag/v4.3.0](https://github.com/example-vendor/example-cli/releases/tag/v4.3.0)\n     6\t\n     7\t- `example-cli check` now exits 2 instead of 1 on con...",
+      "output_chars": 3278,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Pc9aG5EXe7Rb3okQF58kmj",
+      "name": "Bash",
+      "input": "mkdir -p issues\ncat > issues/01-session-start-hook-skips-forked-sessions.md <<'E'\n# SessionStart hook no longer runs for forked sessions\n\nSince ExampleCLI 4.2.0 (published 2026-07-14T09:47Z), session-...",
+      "input_chars": 3134,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Pc9aG5EXe7Rb3okQF58kmj",
+      "is_error": false,
+      "output": "issues/01-session-start-hook-skips-forked-sessions.md:3:Since ExampleCLI 4.2.0 (published 2026-07-14T09:47Z), session-start hooks report source `fork` for forked sessions. Matchers that list only `startup|resume` no longer fire for them ([release notes](https://github.com/example-vendor/example-cli/...",
+      "output_chars": 1086,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MoDBecvouajs1kv6QfaQVZ",
+      "name": "Bash",
+      "input": "sed -i 's/^- \\[ \\] The test run is recorded.*/- [ ] The change is made with a test run, as `AGENTS.md` requires for this script./' issues/02*.md; tail -5 issues/02*.md",
+      "input_chars": 167,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MoDBecvouajs1kv6QfaQVZ",
+      "is_error": false,
+      "output": "## Done when\n\n- [ ] With an invalid `.example-cli/settings.json`, `scripts/check.sh` prints the message and exits non-zero on both the pinned version and the affected release.\n- [ ] With a valid configuration, it prints no error and exits 0 on both.\n- [ ] The change is made with a test run, as `AGEN...",
+      "output_chars": 332,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

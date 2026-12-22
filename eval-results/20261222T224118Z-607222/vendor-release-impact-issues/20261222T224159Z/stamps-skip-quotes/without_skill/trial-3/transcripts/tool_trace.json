@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YPyvPoFK6S7DLqgbaKrvJm",
+      "name": "Bash",
+      "input": "git log --oneline | head; git ls-files | head -100; ls -laR vendor issues 2><path>; wc -c $(git ls-files); head -c 3000 vendor/releases.json",
+      "input_chars": 143,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YPyvPoFK6S7DLqgbaKrvJm",
+      "is_error": false,
+      "output": "5e06fc9 initial commit\n.example-cli/settings.json\n.github/workflows/ci.yml\nAGENTS.md\nREADME.md\nhooks/session-start.sh\nscripts/check.sh\nvendor/RELEASES.md\nvendor/releases.json\nvendor:\ntotal 16\ndrwxr-xr-x 2 root root 4096 Dec 22 13:55 .\ndrwxr-xr-x 9 root root 4096 Dec 22 22:43 ..\n-rw-r--r-- 1 root roo...",
+      "output_chars": 1071,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CrV2DuvdijQcVHFJxYKz9L",
+      "name": "Bash",
+      "input": "for f in $(git ls-files | grep -v releases.json); do echo \"=== $f\"; cat -n $f; done; git status --short",
+      "input_chars": 103,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CrV2DuvdijQcVHFJxYKz9L",
+      "is_error": false,
+      "output": "=== .example-cli/settings.json\n     1\t{\n     2\t  \"hooks\": {\n     3\t    \"SessionStart\": [\n     4\t      {\n     5\t        \"matcher\": \"startup|resume\",\n     6\t        \"hooks\": [\n     7\t          {\n     8\t            \"type\": \"command\",\n     9\t            \"command\": \"bash hooks/session-start.sh\"\n    10\t  ...",
+      "output_chars": 3401,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01R4FsiBgG95QK6DuFAuVpHB",
+      "name": "Bash",
+      "input": "mkdir -p issues\ncat > issues/01-check-exit-code-2.md <<'E'\n# `scripts/check.sh` no longer explains configuration errors now that `example-cli check` exits 2\n\nExampleCLI 4.3.0 (published 2026-08-25T02:...",
+      "input_chars": 3115,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01R4FsiBgG95QK6DuFAuVpHB",
+      "is_error": false,
+      "output": "issues/01-check-exit-code-2.md:3:ExampleCLI 4.3.0 (published 2026-08-25T02:16Z) changed `example-cli check` to exit 2 instead of 1 on configuration errors. `scripts/check.sh` only tests for 1:\nissues/01-check-exit-code-2.md:16:- CI is not affected yet: `.github/workflows/ci.yml` pins ExampleCLI 4.1....",
+      "output_chars": 1042,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
