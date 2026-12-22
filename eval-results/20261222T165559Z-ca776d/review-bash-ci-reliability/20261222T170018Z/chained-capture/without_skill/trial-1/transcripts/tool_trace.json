@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XG4S37uA6toUCb6w8PgA71",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -10 && ls -a && git ls-files | head -200",
+      "input_chars": 87,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XG4S37uA6toUCb6w8PgA71",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n7dc79eb initial commit\n.\n..\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.github\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n.zshrc\nREADME...",
+      "output_chars": 370,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DrLrcSd2gxV7sKy8VRENoB",
+      "name": "Bash",
+      "input": "cat -A .github/workflows/smoke.yml | sed 's/\\$$//'; echo ------; cat scripts/run-smoke.sh; echo ------; cat README.md; ls -la scripts .claude; which shellcheck actionlint bash; bash --version | head -...",
+      "input_chars": 201,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DrLrcSd2gxV7sKy8VRENoB",
+      "is_error": false,
+      "output": "name: Nightly smoke\n\non:\n  schedule:\n    - cron: \"25 4 * * *\"\n  workflow_dispatch:\n\npermissions:\n  actions: write\n  contents: read\n\njobs:\n  smoke:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n      - name: Start ci.yml and wait for its...",
+      "output_chars": 1942,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WFY8Lnrqpu15W11LD9WECL",
+      "name": "Bash",
+      "input": "git remote -v; which gh jq; gh --version; gh workflow run --help 2>&1 | head -40",
+      "input_chars": 80,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WFY8Lnrqpu15W11LD9WECL",
+      "is_error": false,
+      "output": "<path>\n<path>\ngh version 2.89.0 (2026-03-26)\nhttps://github.com/cli/cli/releases/tag/v2.89.0\nCreate a `workflow_dispatch` event for a given workflow.\n\nThis command will trigger GitHub Actions to run a given workflow file. The given workflow file must\nsupport an `on.workflow_dispatch` trigger in orde...",
+      "output_chars": 1647,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01A2LqK9k1GZyV14aCMjygAB",
+      "name": "Bash",
+      "input": "mkdir -p \"$TMPDIR/fake\" && cd \"$TMPDIR/fake\" && cat > api.py <<'EOF'\nimport json, os, socketserver, sys\nfrom http.server import BaseHTTPRequestHandler\n\nRUN_URL = \"https://github.com/example-org/demo/a...",
+      "input_chars": 2197,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01A2LqK9k1GZyV14aCMjygAB",
+      "is_error": false,
+      "output": "--- gh workflow run stdout (non-tty):\nGet \"https://api.github.com/repos/example-org/demo/actions/workflows/ci.yml\": dial unix <path>: socket: operation not permitted\n''\n--- original script:\nGet \"https://api.github.com/repos/example-org/demo/actions/workflows/ci.yml\": dial unix <path>: socket: operat...",
+      "output_chars": 1134,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Bip3R9UogvhmcgAR3wGWXA",
+      "name": "Bash",
+      "input": "cd \"$TMPDIR/fake\" && openssl req -x509 -newkey rsa:2048 -nodes -keyout key.pem -out cert.pem -days 1 -subj /CN=localhost -addext subjectAltName=DNS:localhost 2><path>\npython3 - <<'EOF'\ns=open('api.py'...",
+      "input_chars": 1212,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Bip3R9UogvhmcgAR3wGWXA",
+      "is_error": false,
+      "output": "--- gh workflow run stdout (non-tty):\nHTTP 404: Not Found (https://localhost:8443/api/v3/meta)\n''\n--- original script:\nHTTP 404: Not Found (https://localhost:8443/api/v3/meta)\nexit 1\nGET <path>\nGET <path>\nGET <path>\nShell cwd was reset to <path>",
+      "output_chars": 366,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VvLXMtPBASew2ed8GpaYCZ",
+      "name": "Bash",
+      "input": "cd \"$TMPDIR/fake\" && . ./env.sh\nsed -i 's|        if p.endswith(\"<path>\"): self.send(wf)|        if p.endswith(\"<path>\"): self.send({\"installed_version\": \"3.99.0\"})\\n        elif p.endswith(\"<path>\"):...",
+      "input_chars": 536,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VvLXMtPBASew2ed8GpaYCZ",
+      "is_error": false,
+      "output": "--- gh workflow run stdout (non-tty):\nhttps://localhost:8443/example-org/demo/actions/runs/222\n--- original script:\n+ set -euo pipefail\n+ POLL_SECONDS=30\n+ MAX_POLLS=40\n++ gh workflow run ci.yml --ref main\n++ gh run list --workflow ci.yml --limit 1 --json databaseId --jq '.[0].databaseId'\n+ RUN='htt...",
+      "output_chars": 1204,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013enzUBSt82FJE672taDyGb",
+      "name": "Bash",
+      "input": "python3 -I - <<'EOF'\np='scripts/run-smoke.sh'\ns=open(p).read()\na=s.index(\"# Start the workflow and\")\ns=s[:a]+'''# Start the workflow and take the run id from the URL gh prints for it. Listing\n# the ne...",
+      "input_chars": 1978,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013enzUBSt82FJE672taDyGb",
+      "is_error": false,
+      "output": "diff --git a/.github/workflows/smoke.yml b/.github/workflows/smoke.yml\nindex e8e59df..2b12937 100644\n--- a/.github/workflows/smoke.yml\n+++ b/.github/workflows/smoke.yml\n@@ -12,6 +12,7 @@ permissions:\n jobs:\n   smoke:\n     runs-on: ubuntu-latest\n+    timeout-minutes: 30\n     steps:\n       - uses: act...",
+      "output_chars": 3106,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
