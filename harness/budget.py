@@ -92,6 +92,10 @@ WORKING_HOURS_KEYS = ("timezone", "days", "start", "end", "session_stop")
 #: the meter, as before 2026-11-03); when present, a finite number above 0
 #: with no upper bound, as dollars per point. The committed budget sets it.
 LEGACY_RATE = "legacy_usd_per_point"
+#: Optional: until this instant ("YYYY-MM-DDTHH:MM:SSZ") the allowance guard's
+#: pace hold does not refuse eval fires (scripts/allowance_guard.py, "Pace
+#: exception"). A date, not a switch, so it cannot be left on.
+PACE_EXCEPTION = "evals_ahead_of_pace_until"
 
 
 def allowance_scale(budget) -> float:
@@ -124,8 +128,8 @@ _UniqueLoader.add_constructor("tag:yaml.org,2002:map", _mapping)
 def parse_budget(text: str) -> dict:
     """The validated budget in `text`, or BudgetError: {key: float} for the
     fractions and `legacy_usd_per_point`, the `claude_plan` string, its
-    `allowance_scale` (`ALLOWANCE_SCALE`), and the
-    parsed `working_hours` (`_working_hours`) when set."""
+    `allowance_scale` (`ALLOWANCE_SCALE`), and, when set, the
+    parsed `working_hours` (`_working_hours`) and the `PACE_EXCEPTION` instant."""
     try:
         document = yaml.load(text, Loader=_UniqueLoader)
     except yaml.YAMLError:
@@ -133,7 +137,7 @@ def parse_budget(text: str) -> dict:
     if not isinstance(document, dict):
         raise BudgetError("budget must be a mapping")
     unknown = sorted(set(document) - set(KEYS) - set(OPTIONAL_KEYS)
-                     - {LEGACY_RATE, PLAN_KEY, WORKING_HOURS})
+                     - {LEGACY_RATE, PLAN_KEY, WORKING_HOURS, PACE_EXCEPTION})
     if unknown:
         raise BudgetError(f"budget has unknown keys {unknown}")
     missing = [key for key in KEYS if key not in document]
@@ -152,6 +156,13 @@ def parse_budget(text: str) -> dict:
                 or not math.isfinite(rate) or rate <= 0:
             raise BudgetError(f"budget {LEGACY_RATE} must be a finite number above 0")
         budget[LEGACY_RATE] = float(rate)
+    if PACE_EXCEPTION in document:
+        try:
+            budget[PACE_EXCEPTION] = datetime.strptime(
+                document[PACE_EXCEPTION], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+        except (TypeError, ValueError):
+            raise BudgetError(f"budget {PACE_EXCEPTION} must be a quoted UTC time, "
+                              "YYYY-MM-DDTHH:MM:SSZ") from None
     if budget["per_run_cap"] > budget["weekly_cap"]:
         raise BudgetError("budget per_run_cap must not exceed weekly_cap")
     _plan(document, budget)
@@ -260,6 +271,12 @@ def session_limit(budget: dict, now: datetime | None) -> float | None:
             and in_working_hours(hours, now):
         return hours["session_stop"]
     return stop
+
+
+def pace_exception(budget: dict, now: datetime) -> bool:
+    """Whether eval fires may run ahead of the pace line at `now`."""
+    until = budget.get(PACE_EXCEPTION)
+    return until is not None and now < until
 
 
 def load_budget(path: Path | None = None) -> dict:

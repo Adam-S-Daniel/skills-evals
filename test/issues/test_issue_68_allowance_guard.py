@@ -119,7 +119,11 @@ class BudgetFileTests(unittest.TestCase):
                           "stop_when_account_above": 0.80,
                           "per_run_cap": 0.01, "per_run_overrun": 0.0005,
                           "legacy_usd_per_point": 12.35, "claude_plan": "ultra",
-                          "allowance_scale": 1})
+                          "allowance_scale": 1,
+                          # Until the usage offer ends, Sunday Jan 3 2027 7 PM
+                          # Eastern (Adam, 2026-12-22). Delete both after it.
+                          "evals_ahead_of_pace_until":
+                              datetime(2027, 1, 4, tzinfo=timezone.utc)})
         self.assertEqual(budget.DEFAULT_BUDGET, ROOT / "evals" / "budget.yml")
         self.assertAlmostEqual(budget.run_reservation(LIMITS), RESERVE, places=12)
 
@@ -1322,6 +1326,102 @@ class PaceHoldTests(unittest.TestCase):
                 self.assertEqual(guard.check(state, mode), guard.PACE_REFUSAL)
         self.assertIn("PACE HOLD: no fire goes;", guard.describe(state))
         self.assertNotIn("probe", guard.describe(state))
+
+    EXCEPTION = {**LIMITS, "evals_ahead_of_pace_until": NOW + timedelta(minutes=1)}
+
+    def excepted(self, limits=None, fires=(1, 1), eval_started=()):
+        return guard.account(self.tree, limits or self.EXCEPTION, NOW, fires,
+                             eval_started=list(eval_started))
+
+    def test_the_pace_exception_lets_only_eval_fires_go(self):
+        self.metered(0.20)
+        state = self.excepted()
+        self.assertTrue(state["pace_hold"])
+        self.assertIsNone(guard.check(state, "eval"))
+        self.assertGreater(guard.fits(state, "eval"), 0)
+        self.assertIn("only eval fires go", guard.describe(state))
+        for mode in ("scaffold", "draft", *guard.IMPROVE_MODES):
+            with self.subTest(mode=mode):
+                self.assertEqual(guard.check(state, mode), guard.PACE_REFUSAL)
+        for mode in guard.IMPROVE_MODES:
+            self.assertFalse(guard.improve_cap(state, mode))
+        # The draft and scaffold lanes ask `fits` with no mode.
+        self.assertEqual(guard.fits(state), 0)
+        self.assertLessEqual(guard.room(state), 0)
+
+    def test_the_pace_exception_ends_at_its_instant(self):
+        self.metered(0.20)
+        state = self.excepted({**LIMITS, "evals_ahead_of_pace_until": NOW})
+        self.assertEqual(guard.check(state, "eval"), guard.PACE_REFUSAL)
+        self.assertEqual(guard.fits(state, "eval"), 0)
+
+    def test_the_pace_exception_keeps_the_cap_and_the_account_stop(self):
+        self.metered(LIMITS["weekly_cap"])  # the reading bounds what is charged
+        full = guard.math.ceil(LIMITS["weekly_cap"] / RESERVE)
+        self.assertEqual(guard.fits(self.excepted(fires=(full + 1, full + 1)), "eval"), 0)
+        self.metered(LIMITS["stop_when_account_above"])
+        state = self.excepted()
+        self.assertEqual(guard.fits(state, "eval"), 0)
+        self.assertEqual(guard.check(state, "eval"), guard.REFUSAL)
+
+    def test_the_pace_exception_gives_evals_no_room_above_the_cap(self):
+        # A pressed reset: a low meter with most of the week gone.
+        reset = NOW + timedelta(days=1)
+        self.metered(0.02, reset=reset)
+        plain, state = self.state(), self.excepted()
+        self.assertFalse(state["pace_hold"])
+        self.assertGreater(guard.room(plain, "eval"), LIMITS["weekly_cap"])
+        self.assertLessEqual(guard.room(state, "eval"), LIMITS["weekly_cap"])
+
+    def test_the_pace_exception_still_needs_a_reading(self):
+        # None at all: held, but for the probe.
+        state = self.excepted(fires=(0, 0))
+        self.assertTrue(guard.pace_held(state, "eval"))
+        self.assertTrue(state["pace_probe"])
+        # One too old, above the line and below the stop: the probe goes only
+        # under the exception. At the stop or above it never
+        # goes.
+        old = NOW - guard.PACE_MAX_AGE - timedelta(minutes=5)
+        for used, plain, excepted in ((0.40, False, True), (0.80, False, False),
+                                      (0.90, False, False)):
+            with self.subTest(used=used), \
+                 mock.patch.object(guard, "window_start", return_value=old - timedelta(hours=1)):
+                self.metered(used, at=old)
+                self.assertEqual(self.state(fires=(0, 0))["pace_probe"], plain)
+                self.assertEqual(self.excepted(fires=(0, 0))["pace_probe"], excepted)
+
+    def test_the_probe_under_the_exception_fits_the_cap(self):
+        old = NOW - guard.PACE_MAX_AGE - timedelta(minutes=5)
+        with mock.patch.object(guard, "window_start", return_value=old - timedelta(hours=1)):
+            self.metered(0.40, at=old)
+            self.assertTrue(self.excepted(fires=(0, 0))["pace_probe"])
+            # One reservation is left short by what this week's run spent.
+            state = self.excepted({**self.EXCEPTION, "weekly_cap": RESERVE}, fires=(0, 0))
+        self.assertGreater(state["spent"], 0)
+        self.assertFalse(state["pace_probe"])
+        self.assertFalse(guard.refresh(state))
+        self.assertEqual(guard.check(state, "eval"), guard.PACE_REFUSAL)
+
+    def test_the_pace_exception_opens_no_refresh_fire(self):
+        # Finished improve fires fill the cap: the refresh fire would pass it.
+        self.metered(0.20)
+        finished = NOW - guard.IMPROVE_MAX_RUN - timedelta(minutes=1)
+        state = guard.account(self.tree, {**self.EXCEPTION, "weekly_cap": RESERVE + 0.03}, NOW,
+                              (2, 0), (1, 0), improve_started=[finished], eval_started=[])
+        self.assertTrue(state["pace_hold"])
+        self.assertFalse(guard.pace_held(state, "eval"))
+        self.assertTrue(state["improve_finished"])
+        self.assertEqual(guard.fits(state, "eval"), 0)
+        self.assertFalse(guard.refresh(state))
+        self.assertEqual(guard.check(state, "eval"), guard.REFUSAL)
+        # With no line to be ahead of, the same week still gets one.
+        self.assertTrue(guard.refresh({**state, "pace_hold": False}))
+
+    def test_a_malformed_exception_is_refused(self):
+        for value in ("true", "2027-01-04", '"2027-01-04T00:00:00"', "2027-01-04T00:00:00Z", "5"):
+            with self.subTest(value=value), self.assertRaises(guard.budget_file.BudgetError):
+                guard.budget_file.parse_budget(
+                    VALID_BUDGET + f"\nevals_ahead_of_pace_until: {value}\n")
 
     def test_ahead_of_pace_overrides_the_refresh_fire(self):
         self.metered(0.20)
