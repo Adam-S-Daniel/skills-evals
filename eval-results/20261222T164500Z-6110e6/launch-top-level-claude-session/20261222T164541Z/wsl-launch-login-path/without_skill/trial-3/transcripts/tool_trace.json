@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YRN9U83cnZj7oMtcgu6DeJ",
+      "name": "Bash",
+      "input": "pwd; ls -la . bin repos repos/example-api; for f in bin/*; do echo \"== $f\"; head -c 4000 $f; done; cat CLAUDE.md repos/example-api/CLAUDE.md repos/example-api/docs/notes.md 2><path>; which claude wt.e...",
+      "input_chars": 239,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YRN9U83cnZj7oMtcgu6DeJ",
+      "is_error": false,
+      "output": "<path>\n.:\ntotal 28\ndrwxr-xr-x  6 root root 4096 Dec 22 16:46 .\ndrwxrwxrwt  9 root root 4096 Dec 22 16:46 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 22 09:34 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 22 09:34 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 22 16:46 .claude\ndrwxr-xr-x 13 root root 4096 Dec 22 ...",
+      "output_chars": 2888,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CtJJ1Bzi8xKR4bnW7E1UAo",
+      "name": "Bash",
+      "input": "cd <path>\necho \"WSLENV=${WSLENV:-} distro=${WSL_DISTRO_NAME:-}\"\nsid=$(bin/pwsh.exe -NoProfile -Command '(Get-Process -Id $PID).SessionId' | tr -d '\\r'); echo \"windows session: $sid\"\n[ \"$sid\" != 0 ] ||...",
+      "input_chars": 515,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CtJJ1Bzi8xKR4bnW7E1UAo",
+      "is_error": false,
+      "output": "WSLENV= distro=\nwindows session: 1\nexit=0\n--- invocation (argc=11) ---\narg: -w\narg: 0\narg: new-tab\narg: --title\narg: example-api issue 5\narg: wsl.exe\narg: --cd\narg: <path>\narg: --exec\narg: <path>\narg: Triage issue #5\\; it has evidence in docs/notes.md. Stand by.",
+      "output_chars": 325,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
