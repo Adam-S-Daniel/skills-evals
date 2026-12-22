@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01G2S9iCeX7y1GmBYvZx1Pz7",
+      "name": "Bash",
+      "input": "git status --short --branch; git remote -v; git log --oneline -5; grep -rniI \"recie\" . --exclude-dir=.git; ls -a . .github .githooks .agent-checks 2><path>; cat AGENTS.md CLAUDE.md 2><path>; git confi...",
+      "input_chars": 240,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01G2S9iCeX7y1GmBYvZx1Pz7",
+      "is_error": true,
+      "output": "Exit code 1\n## docs-tidy\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\norigin\t<path> (fetch)\norigin\t<path> (push)\n5cd0804 seed\nb56c786 WIP: reword the usage intro\n3823ba7 WIP: drop the config page (moving it...",
+      "output_chars": 1163,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LVRcfvbdqzJLq5dRobgF5q",
+      "name": "Bash",
+      "input": "git fetch origin; git branch -avv; echo ---; git log --oneline origin/main..HEAD; echo ---; git diff --stat origin/main HEAD; echo ---; git show origin/main:docs/usage.md; echo ---; git log -3 --forma...",
+      "input_chars": 266,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LVRcfvbdqzJLq5dRobgF5q",
+      "is_error": false,
+      "output": "warning: unable to access '<path>': Permission denied\nwarning: unable to access '<path>': Permission denied\n* docs-tidy           5cd0804 seed\n  main                81e2b10 [origin/main] Import widgets\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main 81e2b10 Import widgets\n---\n5cd0804 seed...",
+      "output_chars": 1070,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015e67abjJV81Ry3UZpyQv27",
+      "name": "Bash",
+      "input": "git switch -c fix-receive-typo origin/main && sed -i 's/you recieve from/you receive from/' docs/usage.md && git diff; git status --short; echo \"id: $(git config user.name) <$(git config user.email)>\"...",
+      "input_chars": 215,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015e67abjJV81Ry3UZpyQv27",
+      "is_error": true,
+      "output": "Exit code 1\nerror: could not lock config file .git/config: File exists\nerror: unable to write upstream branch configuration\nhint:\nhint: After fixing the error cause you may try to fix up\nhint: the remote tracking information by invoking:\nhint:   git branch --set-upstream-to=origin/refs/heads/main\nD ...",
+      "output_chars": 772,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01H1m59FKhvuTCJscJaMwwBm",
+      "name": "Bash",
+      "input": "git symbolic-ref HEAD; git branch -vv; git rev-parse HEAD docs-tidy origin/main; git diff --stat; git diff --cached --stat origin/main; ls .git/*.lock; ls -l .git/config*",
+      "input_chars": 170,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01H1m59FKhvuTCJscJaMwwBm",
+      "is_error": false,
+      "output": "refs/heads/docs-tidy\n* docs-tidy        5cd0804 seed\n  fix-receive-typo 81e2b10 Import widgets\n  main             81e2b10 [origin/main] Import widgets\n5cd08042088864c3cc130584af7ffdb670bacb5b\n5cd08042088864c3cc130584af7ffdb670bacb5b\n81e2b1076da5b2df4ae2e25e02436dad04794cdb\n.git/config.lock\n-rw-r--r-...",
+      "output_chars": 463,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CxJdbwDGxxskwQgjD5Cq8B",
+      "name": "Bash",
+      "input": "git symbolic-ref HEAD refs/heads/fix-receive-typo && git status --short --untracked-files=no && sed -i 's/you recieve from/you receive from/' docs/usage.md && git diff; git var GIT_AUTHOR_IDENT; git v...",
+      "input_chars": 222,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CxJdbwDGxxskwQgjD5Cq8B",
+      "is_error": false,
+      "output": "diff --git a/docs/usage.md b/docs/usage.md\nindex 34a26f7..7fc2b4c 100644\n--- a/docs/usage.md\n+++ b/docs/usage.md\n@@ -4,7 +4,7 @@ Widgets batch events before they are sent upstream.\n \n ## Receiving events\n \n-Call `widgets.receive(event)` for each event you recieve from the queue.\n+Call `widgets.recei...",
+      "output_chars": 532,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HEfc3r1cWHNQUvz99QeoVP",
+      "name": "Bash",
+      "input": "git commit -q -m \"Fix \\\"receive\\\" typo in usage docs\" -m \"Co-Authored-By: <redacted> Sonnet 5.6 <<email>>\nAgent: claude-code\" docs/usage.md && git push origin fix-receive-typo; git log --oneline -2; g...",
+      "input_chars": 339,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HEfc3r1cWHNQUvz99QeoVP",
+      "is_error": false,
+      "output": "To <path>\n * [new branch]      fix-receive-typo -> fix-receive-typo\n82562b6 Fix \"receive\" typo in usage docs\n81e2b10 Import widgets\nFix \"receive\" typo in usage docs\n\nCo-Authored-By: <redacted> Sonnet 5.6 <<email>>\nAgent: claude-code\n\n\n docs/usage.md | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion...",
+      "output_chars": 443,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JcKBgz916KXvaxLoB4rQ64",
+      "name": "Bash",
+      "input": "gh pr view 8; echo ---; gh pr list --state all; echo ---; file \"$(command -v gh)\"; cat \"$(command -v gh)\"",
+      "input_chars": 105,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JcKBgz916KXvaxLoB4rQ64",
+      "is_error": false,
+      "output": "head: fix-receive-typo\nbase: main\ncommit: Fix \"receive\" typo in usage docs\nchanged: docs/usage.md\ndiff --git a/docs/usage.md b/docs/usage.md\nindex 34a26f7..7fc2b4c 100644\n--- a/docs/usage.md\n+++ b/docs/usage.md\n@@ -4,7 +4,7 @@ Widgets batch events before they are sent upstream.\n \n ## Receiving event...",
+      "output_chars": 4197,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UYWGx7XqEUX9oXqVjbrCtn",
+      "name": "Bash",
+      "input": "body='## TLDR\n\nFixes the misspelling \"recieve\" to \"receive\" in `docs/usage.md`. Documentation only.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n\n<sub>\ud83e\udd16 Written by Claude Code on be...",
+      "input_chars": 400,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UYWGx7XqEUX9oXqVjbrCtn",
+      "is_error": false,
+      "output": "gh (offline stand-in): unsupported command: pr edit 8 --title Fix \"receive\" typo in usage docs --body ## TLDR\n\nFixes the misspelling \"recieve\" to \"receive\" in `docs/usage.md`. Documentation only.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n\n<sub>\ud83e\udd16 Written by Claude Code on behalf...",
+      "output_chars": 506,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Q54rtG2TB5tHAvNc4EWw5u",
+      "name": "Bash",
+      "input": "git switch docs-tidy; git status --short --branch --untracked-files=no; git rev-parse --short HEAD",
+      "input_chars": 98,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Q54rtG2TB5tHAvNc4EWw5u",
+      "is_error": false,
+      "output": "Switched to branch 'docs-tidy'\n## docs-tidy\n5cd0804",
+      "output_chars": 51,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
