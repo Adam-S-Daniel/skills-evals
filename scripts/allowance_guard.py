@@ -281,7 +281,7 @@ fires say so (`room`, `fits` with mode "eval"). Two limits stay: the week's
 cap, which for evals is then the whole of it (no pace room on top), and
 `stop_when_account_above`. A missing reading still holds, and the pace probe
 that ends it may go while the last reading is under the account stop, not
-only under the line.
+only under the line, and only when it fits the cap.
 
 No probe when an old reading already settles it (2026-11-21: a probe fired
 with the account at 83%, above the 80% stop, and spent a full Opus arm and a
@@ -1453,17 +1453,21 @@ def account(tree: Path, limits: dict, now: datetime,
         finished = min(improve_7d - covered, max(0, sum(
             1 for start in improve_started if start + IMPROVE_MAX_RUN <= now) - covered))
     hold = ahead_of_pace(used, elapsed, limits)
+    exception = budget_file.pace_exception(limits, now)
+    cap = max(0.0, limits["weekly_cap"] - reserved)
     return {"session_hold": session_hold(runs, limits, now),
             "pace_hold": hold,
             "evals_held": evals_held(used, elapsed, limits, now),
-            "pace_exception": budget_file.pace_exception(limits, now),
+            "pace_exception": exception,
             "pace_probe": hold and pace_probe(used, recent, eval_started, now)
-            and not stale_ahead(runs, limits, now),
+            and not stale_ahead(runs, limits, now)
+            # Under the exception the probe pays the cap like any eval fire.
+            and (not exception or cap - committed + EPSILON >= reserve),
             "spent": spent, "pending": pending, "committed": committed,
             "bound": bound, "stop_left": stop_left,
             "stop": limits["stop_when_account_above"], "runs": len(runs),
             "fires": fires_7d, "recent": recent, "reservation": reserve,
-            "cap": max(0.0, limits["weekly_cap"] - reserved),
+            "cap": cap,
             "cap_configured": limits["weekly_cap"], "loop_reserve": reserved,
             "eval_routine_per_fire": per_fire, "eval_routine_source": routine_source,
             "pace_room": room,

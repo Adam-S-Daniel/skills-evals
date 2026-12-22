@@ -3146,10 +3146,10 @@ def trim_items(ctx: dict) -> tuple:
     return fires, status, None
 
 
-def trim_work(status: dict, chosen: list, capped: list) -> list:
+def trim_work(status: dict, chosen: list, capped: list, held: bool = False) -> list:
     """One `description-trim` work item per skill of `status` (trim_items),
     in name order, routed "fire" when `chosen` (this plan's fires) holds its
-    trim and otherwise why not, and `status[skill]["planned"]` set in place.
+    trim and otherwise why not (`held`: the guard's pace hold is on), and `status[skill]["planned"]` set in place.
     Not issue-routed: the plan's `trims` map is the record until every
     waived skill is trimmed or rejected."""
     fired = {i["skill"] for i in chosen if i.get("trim_description")}
@@ -3161,7 +3161,7 @@ def trim_work(status: dict, chosen: list, capped: list) -> list:
         elif info["reasons"]:
             route = info["reasons"][0]
         elif name in cut:
-            route = "the improve cap is reached"
+            route = "the pace hold is on" if held else "the improve cap is reached"
         else:
             route = "not planned this sweep (no room, or the routine is down)"
         info["planned"] = name in fired
@@ -3466,7 +3466,8 @@ def build_plan(ctx: dict, now: datetime, max_fires: int = 30) -> dict:
             "batch": None if batch is None else {**batch, "outside": outside},
             # Trims first (a fixed chore), then trigger items just before
             # improve's.
-            "work": trim_work(trim_status, chosen, capped) + triggers + needs + work,
+            "work": trim_work(trim_status, chosen, capped,
+                              bool((improve_state or {}).get("pace_hold"))) + triggers + needs + work,
             "fixture_throttle": throttled,
             "skills": status, "guidance": guidance_status, "improve_ranking": ranking,
             # THE TRIGGER LANE: every judged skill, the only ones whose

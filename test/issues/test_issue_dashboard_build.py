@@ -296,8 +296,7 @@ class DashboardBuildTests(unittest.TestCase):
             write(er / "routine-results" / run / "x" / "with_skill" / "summary.json", {"usage": usage})
         sys.path.insert(0, str(REPO / "scripts"))
         import allowance_guard as g
-        import yaml
-        limits = yaml.safe_load((REPO / "evals" / "budget.yml").read_text())
+        limits = g.budget_file.load_budget(REPO / "evals" / "budget.yml")
         one = g.run_cost(er / "routine-results" / "20261110T120000Z-bbbbbb", limits) * 100
         row = build.allowance(er, now)[0]
         self.assertEqual(row["runs"], 1)
@@ -348,8 +347,7 @@ class DashboardBuildTests(unittest.TestCase):
     def test_allowance_row_carries_the_guards_own_room_and_the_next_scheduled_reset(self):
         sys.path.insert(0, str(REPO / "scripts"))
         import allowance_guard as g
-        import yaml
-        limits = yaml.safe_load((REPO / "evals" / "budget.yml").read_text())
+        limits = g.budget_file.load_budget(REPO / "evals" / "budget.yml")
         er = self.tmp / "er2"
         now = datetime(2026, 11, 12, 17, 0, tzinfo=timezone.utc)
         write(er / "routine-results" / "20261110T120000Z-bbbbbb" / "x" / "with_skill" / "summary.json",
@@ -363,7 +361,7 @@ class DashboardBuildTests(unittest.TestCase):
                           loop_reserve=False)
         row = build.allowance(er, now)[0]
         self.assertAlmostEqual(row["points"], state["spent"] * 100)
-        self.assertAlmostEqual(row["room_points"], g.room(state) * 100)
+        self.assertAlmostEqual(row["room_points"], g.room(state, "eval") * 100)
         self.assertAlmostEqual(row["committed_points"], state["committed"] * 100)
         self.assertAlmostEqual(row["pending_points"], state["pending"] * 100)
         self.assertGreaterEqual(row["points"], (limits["per_run_cap"] + limits["per_run_overrun"]) * 100, "the unreadable run is charged in full")

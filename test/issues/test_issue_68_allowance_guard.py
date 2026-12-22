@@ -1388,6 +1388,18 @@ class PaceHoldTests(unittest.TestCase):
                 self.assertEqual(self.state(fires=(0, 0))["pace_probe"], plain)
                 self.assertEqual(self.excepted(fires=(0, 0))["pace_probe"], excepted)
 
+    def test_the_probe_under_the_exception_fits_the_cap(self):
+        old = NOW - guard.PACE_MAX_AGE - timedelta(minutes=5)
+        with mock.patch.object(guard, "window_start", return_value=old - timedelta(hours=1)):
+            self.metered(0.40, at=old)
+            self.assertTrue(self.excepted(fires=(0, 0))["pace_probe"])
+            # One reservation is left short by what this week's run spent.
+            state = self.excepted({**self.EXCEPTION, "weekly_cap": RESERVE}, fires=(0, 0))
+        self.assertGreater(state["spent"], 0)
+        self.assertFalse(state["pace_probe"])
+        self.assertFalse(guard.refresh(state))
+        self.assertEqual(guard.check(state, "eval"), guard.PACE_REFUSAL)
+
     def test_a_malformed_exception_is_refused(self):
         for value in ("true", "2027-01-04", '"2027-01-04T00:00:00"', "2027-01-04T00:00:00Z", "5"):
             with self.subTest(value=value), self.assertRaises(guard.budget_file.BudgetError):

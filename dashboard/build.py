@@ -129,7 +129,7 @@ def allowance(er, now):
         "account_carried_points": (st.get("account_carried") or 0.0) * 100,
         "account_reading_at": iso(found[0]) if found else None, "week_resets_at": resets,
         "week_elapsed": st["week_elapsed"], "pace_room_points": st["pace_room"] * 100,
-        "room_points": g.room(st) * 100, "committed_points": st["committed"] * 100,
+        "room_points": g.room(st, "eval") * 100, "committed_points": st["committed"] * 100,
         "pending_points": st["pending"] * 100,
         "stop_left_points": None if st["stop_left"] is None else st["stop_left"] * 100,
         "reservation_points": st["reservation"] * 100, "computed_at": iso(now),
