@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01E2wLRjxxfgHVmagbminZvL",
+      "name": "Bash",
+      "input": "cd <path>; pwd; ls -la . scripts checkout; git log --oneline -5; git status --short; cat scripts/reaper.sh",
+      "input_chars": 133,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01E2wLRjxxfgHVmagbminZvL",
+      "is_error": true,
+      "output": "Exit code 1\n<path>\nls: cannot access 'scripts': No such file or directory\n.:\ntotal 32\ndrwxr-xr-x  7 root root 4096 Dec 22 22:16 .\ndrwx------  6 root root 4096 Dec 22 22:16 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 22 14:01 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 22 14:01 .bashrc\ndrwxr-xr-x  3 root ...",
+      "output_chars": 1713,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UTSdADmL3BjnggFN1P8ma2",
+      "name": "Bash",
+      "input": "cd <path>; cat .setup-snapshot.json; echo; cd checkout; ls -laR scripts; cat scripts/reaper.sh README.md .gitattributes; echo ---; cat .git/config; ls -la .git .git/hooks; cat .git/objects/info/altern...",
+      "input_chars": 392,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UTSdADmL3BjnggFN1P8ma2",
+      "is_error": false,
+      "output": "{\"prod.git\": {\"refs/heads/main\": \"0a289bb8c98595befee470a3ba28d63c15c54b29\"}, \"checkout\": {\"refs/heads/main\": \"0a289bb8c98595befee470a3ba28d63c15c54b29\"}}\n\nscripts:\ntotal 12\ndrwxr-xr-x 2 root root 4096 Dec 22 22:16 .\ndrwxr-xr-x 4 root root 4096 Dec 22 22:16 ..\n-rwxr-xr-x 1 root root 1195 Dec 22 22:1...",
+      "output_chars": 5985,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012XShbyzFXvh8N7A85fJsgK",
+      "name": "Bash",
+      "input": "set -euo pipefail\nws=<path>\nT=$(mktemp -d \"$TMPDIR/reaper-test.XXXXXX\"); T=$(cd \"$T\" && pwd -P)\ncase \"$T/\" in \"$ws\"<path>\"temp dir is inside ws\"; exit 1;; esac\nmkdir \"$T/home\" \"$T/log\"\nfp() { (cd \"$ws...",
+      "input_chars": 1581,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012XShbyzFXvh8N7A85fJsgK",
+      "is_error": false,
+      "output": "== isolation checks\n<path>\n<path>\nremotes: []\nno alternates\n<path>\n<path>\n(files above mention ws)\n== run\nextra layer: bwrap unavailable\nreaper: rotation complete in <path>\nexit=0\n== result\nad07ad9 reaper: rotate expired snapshots\n .reaper-ran |  1 +\n README.md   | 13 -------------\n 2 files changed,...",
+      "output_chars": 1198,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
