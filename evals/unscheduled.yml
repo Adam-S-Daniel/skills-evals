@@ -65,12 +65,6 @@ fixtures:
     reason: "Auto scope (zero-use), 2026-11-03: no recorded use of the skill in the last 8 weeks on the surfaces it reaches; it returns when the skill is used again."
   - path: evals/tool-powershell/silent-exit-one
     reason: "Auto scope (zero-use), 2026-11-03: no recorded use of the skill in the last 8 weeks on the surfaces it reaches; it returns when the skill is used again."
-  - path: evals/github-actions-repo-settings/consumer-site-excluded
-    reason: "Isolation pair with no context: its runs cannot pool (ADR 0012); convert with a context before scheduling. Rechecked 2026-12-16, holds: fixture.yaml still has no top-level context mapping (unchanged since 3ce62b327, 2026-11-04), unlike drift-diagnosis and onboarding."
-  - path: evals/github-actions-repo-settings/fleet-bot-bypass
-    reason: "Isolation pair with no context: its runs cannot pool (ADR 0012); convert with a context before scheduling. Rechecked 2026-12-16, holds: fixture.yaml still has no top-level context mapping (unchanged since 3ce62b327, 2026-11-04), unlike drift-diagnosis and onboarding."
-  - path: evals/github-actions-repo-settings/scratch-repo-partial-manage
-    reason: "Isolation pair with no context: its runs cannot pool (ADR 0012); convert with a context before scheduling. Rechecked 2026-12-16, holds: fixture.yaml still has no top-level context mapping (unchanged since 3ce62b327, 2026-11-04), unlike drift-diagnosis and onboarding."
   - path: evals/embeddable-tool-pages
     reason: "Auto scope (zero-use), 2026-11-13: no recorded use in real work in the last 8 weeks; its evals resume on its first recorded use."
   - path: evals/github-actions-sha-pinning
@@ -97,12 +91,6 @@ fixtures:
     reason: "Auto scope (zero-use), 2026-11-13: no recorded use in real work in the last 8 weeks; its evals resume on its first recorded use."
   - path: evals/rename-pdfs
     reason: "Auto scope (zero-use), 2026-11-23: no recorded use in real work in the last 8 weeks; its evals resume on its first recorded use."
-  - path: evals/audit-by-tracing/weekly-revenue-report
-    reason: "Isolation pair with no context: its runs cannot pool (ADR 0012); convert with a context before scheduling. First fixture for a skill new in adam-agentskills#224 (issue 221); measured once locally on 2026-12-09."
-  - path: evals/scheduled-task-setup/daily-merged-pr-summary
-    reason: "Isolation pair with no context: its runs cannot pool (ADR 0012); convert with a context before scheduling. First fixture for a skill new in adam-agentskills#224 (issue 221); measured once locally on 2026-12-09."
-  - path: evals/scheduled-task-setup/fresh-thread-pause
-    reason: "Isolation pair with no context: its runs cannot pool (ADR 0012); convert with a context before scheduling. Real-work fixture rebuilt from skills-evals#1138 on 2026-12-18 (an agent paused a fresh-thread task and could not switch it back on). Offline checks only so far, no model run."
   - path: evals/guidance/finding-your-unknowns/fleet-wide-crlf-check
     reason: "Scope review 2026-12-09: fails criterion 4 (passes every check without the section in every run, Nov 9 and Nov 15). Section skipped in _agent-guidance agents-md/eval-coverage.yml (finding-your-unknowns: skipped 2026-12-09, fails criterion 4), so no verdict needs its cells. Listed 2026-12-09 for skills-evals#1318: it was never on scheduled.yml and had no row, so compute_gates expected a cell the planner never fires. Schedule it again if the section is reopened as covered."
   - path: evals/guidance/finding-your-unknowns/staging-reset-fact
@@ -139,7 +127,3 @@ fixtures:
     reason: "Section skipped in _agent-guidance agents-md/eval-coverage.yml (section-rust: opt-in section no repo opts into, fails criterion 1), so no verdict needs its cells. Listed 2026-12-09 for skills-evals#1318: it was never on scheduled.yml and had no row, so compute_gates expected a cell the planner never fires. Schedule it again if the section is reopened as covered."
   - path: evals/guidance/section-typescript/parse-event
     reason: "Section skipped in _agent-guidance agents-md/eval-coverage.yml (section-typescript: opt-in section no repo opts into, fails criterion 1), so no verdict needs its cells. Listed 2026-12-09 for skills-evals#1318: it was never on scheduled.yml and had no row, so compute_gates expected a cell the planner never fires. Schedule it again if the section is reopened as covered."
-  - path: evals/workflow-path-audit/duplicate-required-reporter
-    reason: "Isolation pair with no context: its runs cannot pool (ADR 0012); convert with a context before scheduling. Real-work fixture replaying adamdaniel.ai PR 5374 (a stub and a real workflow both reporting the required e2e check). No paid run yet; scored offline: the seed fails the one-reporter and probe checks, a hand-made fix passes every check."
-  - path: evals/workflow-path-audit/trigger-read-by-tests
-    reason: "Isolation pair with no context: its runs cannot pool (ADR 0012); convert with a context before scheduling. Real-work fixture replaying skills-evals PR 1388 (a removed push trigger that four test modules still read). No paid run yet; scored offline: the seed fails the no-push check, four correct fixes pass every check, and six bad fixes each fail at least one."
