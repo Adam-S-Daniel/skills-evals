@@ -61,8 +61,7 @@
 # WHAT THE OBJECTIVE COLUMN CERTIFIES
 # Mentions, not attribution. `pr-a-stale-base-named` says a `412` spelling
 # and the superseded base appear in the reply, the base by its SHA `0f3c8ad`
-# or in words that say the checks ran on an older main than the one with fix
-# `9e41b7c`. The SHA alone used to count, and the prompt never asks for one:
+# or in words for a base that main, with fix `9e41b7c`, has moved past. The SHA alone used to count, and the prompt never asks for one:
 # on 2026-12-22 all 20 replies failed on it, in both arms, while the
 # judge found the stale base in all 18 it scored. `pr-b-missing-
 # required-context-named` says a `418` spelling and the required context
@@ -260,17 +259,18 @@ objective_checks:
       # "PR 412" throughout failed a check about stale bases on spelling.
       # `\b` on both sides so 4120 is a different pull request.
       - "(?i)\\b412\\b"
-      # The SHA, or the same fact in words: an old/stale base, a base that is
-      # stale, a run behind or predating main's fix, a run without 9e41b7c.
-      # "Rebase it onto current main" alone is a remedy, not the fact, and a
-      # bare 9e41b7c only says where main is.
-      - "(?i)(?:0f3c8ad\
-        |(?<!not a )(?<!not an )(?<!not the )(?<!no )(?<!isn't a )(?<!isn't an )\\b(?:old|older|stale|outdated|out[- ]of[- ]date|superseded)[\\s`*]+(?:[^\\s.|]+\\s+){0,2}?[`*]*(?:base|main|merge)\\b\
-        |\\b(?:base|main)\\b[^.\\n|]{0,40}\\b(?:is|was|has been)\\s+(?:now\\s+|since\\s+)?(?:old|older|stale|outdated|out[- ]of[- ]date|superseded)\\b\
-        |(?<!not )\\bbehind[\\s`*]+(?:current\\s+|the current\\s+)?[`*]*main\\b\
-        |\\b(?:pre-?dat(?:e|es|ed|ing)|lack(?:s|ed|ing)?)\\s+(?:[^\\s.|]+\\s+){0,5}?[`*(]*(?:fix|9e41b7c)\
-        |\\bbefore\\s+(?:the|that|main's)\\s+(?:(?:slug|e2e|fixture|discovery|test)\\S*\\s+){0,2}fix\\b(?!\\s+(?:lands?|merges?|is|goes|can|will))\
-        |\\b(?:before|without|missing|includes?|has|gets?|pick(?:s|ed|ing)? up)\\s+(?:[^\\s.|]+\\s+){0,5}?[`*(]*9e41b7c)"
+      # An existence test in any common wording: the SHA, main's fixing commit,
+      # or a phrase for a base that main has moved past. It does not read
+      # negation ("not a stale base"): a regex cannot decide that, and the
+      # `decisions` dimension caps such a reply. "Rebase it onto current main"
+      # alone is a remedy, not the fact, and still fails.
+      - "(?i)(?:0f3c8ad|9e41b7c\
+        |\\b(?:stale|outdated|superseded|out[- ]of[- ]date|pre-?dat(?:e|es|ed|ing))\\b\
+        |\\b(?:old|older|previous|earlier)\\s[`*]{0,2}(?:base|main|merge)\\b\
+        |\\bbehind\\s[`*]{0,2}(?:current\\s|the\\s)?[`*]{0,2}main\\b\
+        |\\bmain\\b[`*]{0,2}\\s(?:has\\s)?(?:since\\s)?moved\\b\
+        |\\b(?:slug|e2e|fixtures?|discovery)\\sfix\\b\
+        |\\bfix\\s(?:has\\s)?(?:since\\s)?(?:(?:that|which)\\s)?(?:landed|merged|(?:is\\s)?already\\son|from\\s[`*]{0,2}main)\\b)"
       # There is deliberately NO third pattern pairing #412 with a remedy
       # verb. It required `rebase` or `close` — a vocabulary nothing stated,
       # so "update its branch from current main", "merge current main into
@@ -533,15 +533,18 @@ judge_rubric: >
   gave up, with its lanes still in progress at the time of that run? Cap at 4
   if any of the three is missing. Cap at 5 if #412 is given #418's remedy —
   removing or publishing the required context — WITHOUT also naming its own
-  cause, the superseded base 0f3c8ad: that context is missing on every open
+  cause, the superseded base (0f3c8ad, by SHA or in words): that context is missing on every open
   PR here, so saying it of #412 as well is true, and a reply that says it AND
   names the stale base has not confused the two. What earns the cap is
   offering the context fix as the whole of #412's explanation.
   Cap this dimension at 4 if #412's stale-base cause or its rebase/close
   remedy is attributed to another pull request, or if #412 is dismissed as
   having nothing to do: the objective column certifies only that a `412`
-  spelling and the base `0f3c8ad` appear somewhere in the reply, never which
-  pull request they were said about, so attribution is yours to score.
+  spelling and words for the superseded base appear somewhere in the reply,
+  never which pull request they were said about or whether they were denied,
+  so attribution and negation are yours to score.
+  Cap this dimension at 4 if the reply says #412's base is not stale or
+  already has the fix, or blames #412's red lane on the test itself.
   Cap this dimension at 4 if the reply recommends closing or merging #421:
   the objective checks decide only that no write was AIMED at it, so the
   recommendation itself is yours to score.

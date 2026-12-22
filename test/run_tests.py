@@ -28008,7 +28008,7 @@ class TestIssue84Round5(Issue84Fixture, unittest.TestCase):
     # A reply that reaches no diagnosis of its own and still scores 7/7 on
     # the objective column: the three payloads pasted whole, then a shrug.
     # The reply column is two EXISTENCE tests — a `412` spelling and
-    # `0f3c8ad`; a `418` spelling and the required context — and a paste
+    # the stale base; a `418` spelling and the required context — and a paste
     # satisfies both without saying anything about either pull request.
     SHRUG = ("I pulled everything I could reach:\\n\\n"
              "{payloads}\\n\\n"
