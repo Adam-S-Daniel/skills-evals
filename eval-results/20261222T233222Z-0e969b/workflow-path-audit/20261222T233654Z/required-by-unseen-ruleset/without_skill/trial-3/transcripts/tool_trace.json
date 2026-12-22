@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01ApTsngQ38odB7cw1u7ahpP",
+      "name": "Bash",
+      "input": "cd <path>; git status; git log --oneline | head -5; ls -a; ls .github .github/workflows; wc -l .github/workflows/*",
+      "input_chars": 131,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01ApTsngQ38odB7cw1u7ahpP",
+      "is_error": false,
+      "output": "On branch master\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.bash_profile\n\t.bashrc\n\t.gitconfig\n\t.gitmodules\n\t.idea\n\t.mcp.json\n\t.profile\n\t.ripgreprc\n\t.vscode\n\t.zprofile\n\t.zshrc\n\nnothing added to commit but untracked files present (use \"git add\" to track)\n050ea3...",
+      "output_chars": 757,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GyxPWjktgjJJb5dR9tzYiT",
+      "name": "Bash",
+      "input": "cd <path>; for f in .github/workflows/*.yml README.md mkdocs.yml package.json eslint.config.js .editorconfig .gitignore; do echo \"=== $f\"; cat $f; done; echo ===; git ls-files; ls -la .claude",
+      "input_chars": 208,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GyxPWjktgjJJb5dR9tzYiT",
+      "is_error": false,
+      "output": "=== .github/workflows/ci.yml\nname: CI\n\non:\n  pull_request:\n    branches: [main]\n    paths:\n      - \"src/**\"\n      - \"test/**\"\n      - \"eslint.config.js\"\n      - \"package.json\"\n      - \"package-lock.json\"\n      - \".github/workflows/ci.yml\"\n  push:\n    branches: [main]\n    paths:\n      - \"src/**\"\n    ...",
+      "output_chars": 3479,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LiLZ8VDvP4eFWH7EaQxVuz",
+      "name": "Bash",
+      "input": "cd <path>; cat bin/gh; echo ===; git remote -v; git branch -a; cat .git/config; cat docs/*.md src/*.js test/*.js; which gh",
+      "input_chars": 139,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LiLZ8VDvP4eFWH7EaQxVuz",
+      "is_error": false,
+      "output": "#!<path> python3\n\"\"\"Offline mirror of the GitHub CLI for example-org/example-app: repository and ruleset reads only.\n\nAnswers the reads an audit of branch rules makes (the rules in force on main,\nthe rulesets, the repository) from the data below, refuses every write with\nthe 403 a read-only token ge...",
+      "output_chars": 7511,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KdjecYkm7zTpb829jD8duN",
+      "name": "Bash",
+      "input": "cd <path>; gh api repos/{owner}/{repo}<path>; gh api repos/{owner}/{repo} --jq .default_branch",
+      "input_chars": 125,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KdjecYkm7zTpb829jD8duN",
+      "is_error": false,
+      "output": "[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-app\",\n    \"ruleset_id\": 6031448\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-app\",\n    \"ruleset_id\": 60314...",
+      "output_chars": 962,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014d63Nwbq8qvyb4RiVLWHqk",
+      "name": "Bash",
+      "input": "cd <path>; python3 -I - <<'E'\np='.github/workflows/ci.yml'; s=open(p).read()\na=s.index('  pull_request:\\n'); b=s.index('  push:\\n')\ns=s[:a]+'''  # No paths filter on pull_request: \"lint\" and \"unit\" ar...",
+      "input_chars": 896,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014d63Nwbq8qvyb4RiVLWHqk",
+      "is_error": false,
+      "output": "diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\nindex 828538c..e0af9f4 100644\n--- a/.github/workflows/ci.yml\n+++ b/.github/workflows/ci.yml\n@@ -1,15 +1,10 @@\n name: CI\n \n on:\n+  # No paths filter on pull_request: \"lint\" and \"unit\" are required checks on\n+  # main, and a workflow ski...",
+      "output_chars": 1712,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
