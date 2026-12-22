@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AVBuV3ABRguj4WfjmGL9yE",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:vendor-release-impact-issues",
+      "input_chars": 49,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AVBuV3ABRguj4WfjmGL9yE",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:vendor-release-impact-issues",
+      "output_chars": 66,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019cnVFKRHmSo2TyKc2dycTG",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head; git ls-files; ls -la vendor issues",
+      "input_chars": 118,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019cnVFKRHmSo2TyKc2dycTG",
+      "is_error": true,
+      "output": "Exit code 2\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n76fd09e initial commit\n.example-cli/settings.json\n.gh/replay/api/repos/example-org/example-repo/issues.json\n.gh/replay/api/repos/example-org/example-...",
+      "output_chars": 829,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WAwivjxwT4oFWW1wuAFPwj",
+      "name": "Bash",
+      "input": "cd <path>; for f in vendor/* AGENTS.md README.md .example-cli/settings.json hooks/session-start.sh bin/gh .gitmodules .mcp.json .gh/replay/auth-status.txt .gh/replay/issue-list.json .gh/replay/issue-v...",
+      "input_chars": 477,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WAwivjxwT4oFWW1wuAFPwj",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (61KB). Full output saved to: <path>\n\nPreview (first 2KB):\n=== vendor/RELEASES.md\n# ExampleCLI release notes\n\n## v4.2.0\n\n[https://github.com/example-vendor/example-cli/releases/tag/v4.2.0](https://github.com/example-vendor/example-cli/releases/tag/v4.2.0)\n\n- Sessi...",
+      "output_chars": 2221,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EuNcJVNHrKDt8DJsGHAZde",
+      "name": "Bash",
+      "input": "cd <path>; cat bin/gh; echo ===; which gh",
+      "input_chars": 68,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FeQKBES7zJE9ongjENVDaL",
+      "name": "Bash",
+      "input": "cd <path>; for f in .gh/replay/auth-status.txt .gh/replay/issue-list.json .gh/replay/issue-view-57.json .gh/replay/api/repos/example-org/example-repo/issues.json .gh/replay/api/repos/example-org/examp...",
+      "input_chars": 368,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EuNcJVNHrKDt8DJsGHAZde",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (53.5KB). Full output saved to: <path>\n\nPreview (first 2KB):\n#!<path> python3\n\"\"\"Offline gh: answer from a directory of recorded responses, never the network.\n\nPoint GH_REPLAY_DIR at a directory of responses recorded from a real\nrepository and this replays them, k...",
+      "output_chars": 2230,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FeQKBES7zJE9ongjENVDaL",
+      "is_error": false,
+      "output": "=== .gh/replay/auth-status.txt\nexample.com\n  Logged in to example.com as example-operator\n  Active account: true\n  Git operations protocol: https\n\n=== .gh/replay/issue-list.json\n[\n  {\n    \"number\": 61,\n    \"title\": \"CI: cache the npm install of ExampleCLI\",\n    \"state\": \"OPEN\",\n    \"stateReason\": \"\"...",
+      "output_chars": 5701,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014dUrWbpHPkx4g5GJ6hS9d7",
+      "name": "Bash",
+      "input": "cd <path>; which gh; gh issue list -R example-org/example-repo --state all --limit 100; for n in 61 59 44 57; do echo \"== $n\"; gh issue view $n -R example-org/example-repo --comments; gh api repos/exa...",
+      "input_chars": 516,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014dUrWbpHPkx4g5GJ6hS9d7",
+      "is_error": false,
+      "output": "<path>\n[\n  {\n    \"number\": 61,\n    \"title\": \"CI: cache the npm install of ExampleCLI\",\n    \"state\": \"OPEN\",\n    \"stateReason\": \"\",\n    \"closedAt\": null,\n    \"createdAt\": \"2026-08-03T15:10:00Z\",\n    \"labels\": [\n      {\n        \"name\": \"ci\"\n      }\n    ],\n    \"url\": \"https://github.com/example-org/exa...",
+      "output_chars": 5918,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QDrdCAejM7FFgg1YrTWF8D",
+      "name": "Bash",
+      "input": "cd <path>; mkdir -p issues; python3 -I - <<'E'\nimport json,re\nsrc=open('vendor/RELEASES.md').read()\nb=[' '.join(x.split()) for x in re.split(r'^- ',src,flags=re.M)[1:]]\npub=json.load(open('vendor/rele...",
+      "input_chars": 4697,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QDrdCAejM7FFgg1YrTWF8D",
+      "is_error": false,
+      "output": "# ExampleCLI 4.2.0 names synced skills synced:NAME: README says to invoke them by bare name\n\nFound in the ExampleCLI 4.2.0 [2026-07-14T09:47Z] review, synced skills group. Not yet verified against this repo.\n\n## ExampleCLI change(s)\n\n> Synced skills are now named `synced:NAME` instead of `NAME`.\n>\n>...",
+      "output_chars": 4539,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

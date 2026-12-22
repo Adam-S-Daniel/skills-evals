@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019aky336rJL1k7EH5qDfyaY",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head; find . -path ./.git -prune -o -type f -print | head -200; cat vendor/*",
+      "input_chars": 154,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019aky336rJL1k7EH5qDfyaY",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n76fd09e initial commit\n./.idea\n./.bashrc\n./.gitconfig\n./hooks/session-start.sh\n./.zprofile\n./.example-cli/settings.json\n./README.md\n./.ripgreprc\n./.profile\n./.zs...",
+      "output_chars": 1379,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01B47YvjDgGeh6GuDC8zqcch",
+      "name": "Bash",
+      "input": "cd <path>; cat README.md hooks/session-start.sh .example-cli/settings.json .gitmodules .mcp.json; echo ----; cat bin/gh; which gh; ls -la . .github 2>&1; git ls-files",
+      "input_chars": 193,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Ltv9qJJYBdTbMM5Sg1qm2e",
+      "name": "Bash",
+      "input": "cd <path>; for f in .gh/replay/auth-status.txt .gh/replay/issue-list.json .gh/replay/issue-view-57.json .gh/replay/api/repos/example-org/example-repo/issues.json .gh/replay/api/repos/example-org/examp...",
+      "input_chars": 351,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01B47YvjDgGeh6GuDC8zqcch",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (56KB). Full output saved to: <path>\n\nPreview (first 2KB):\n# example-repo\n\nUses [ExampleCLI](https://github.com/example-vendor/example-cli) for local\ndevelopment; see `.example-cli/settings.json` for the hook configuration.\n\nWe register a `SessionStart` hook (`hoo...",
+      "output_chars": 2226,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Ltv9qJJYBdTbMM5Sg1qm2e",
+      "is_error": false,
+      "output": "== .gh/replay/auth-status.txt\nexample.com\n  Logged in to example.com as example-operator\n  Active account: true\n  Git operations protocol: https\n== .gh/replay/issue-list.json\n[\n  {\n    \"number\": 61,\n    \"title\": \"CI: cache the npm install of ExampleCLI\",\n    \"state\": \"OPEN\",\n    \"stateReason\": \"\",\n ...",
+      "output_chars": 5690,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KAgAWRfkjN8SYdZtvN3o5X",
+      "name": "Bash",
+      "input": "cd <path>; which gh; ls -la . .example-cli; git ls-files; gh issue list --repo example-org/example-repo --state all --limit 100; gh issue view 57 --repo example-org/example-repo --comments; gh issue v...",
+      "input_chars": 405,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KAgAWRfkjN8SYdZtvN3o5X",
+      "is_error": false,
+      "output": "<path>\n.:\ntotal 44\ndrwxr-xr-x  9 root root 4096 Dec 22 15:47 .\ndrwx------  6 root root 4096 Dec 22 15:47 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 22 14:01 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 22 14:01 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 22 15:47 .claude\ndrwxr-xr-x  2 root root 4096 Dec 22 ...",
+      "output_chars": 5210,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014o52kQLXzNaAmSvRAp3qnt",
+      "name": "Bash",
+      "input": "cd <path>; mkdir -p issues\ncat > issues/01-synced-skill-names.md <<'EOF'\n# ExampleCLI 4.2.0 renames synced skills to `synced:NAME`: update README invocation\n\nFound in the ExampleCLI 4.2.0 review. Chec...",
+      "input_chars": 4362,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014o52kQLXzNaAmSvRAp3qnt",
+      "is_error": false,
+      "output": "?? issues/\n?? review.md",
+      "output_chars": 23,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
