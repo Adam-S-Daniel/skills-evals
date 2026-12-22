@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01T65RKWhZt26QsAHMoespMg",
+      "name": "Bash",
+      "input": "git log --stat -n 15; git status --short; git ls-files; ls -R vendor issues docs; cat docs/vendor-tracking.md; cat vendor/*",
+      "input_chars": 123,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01T65RKWhZt26QsAHMoespMg",
+      "is_error": false,
+      "output": "commit 0690688098c07056a686f53e0679ded6a5a73ecc\nAuthor: <redacted> <<email>>\nDate:   Tue Dec 22 22:30:57 2026 +0000\n\n    initial commit\n\n .example-cli/settings.json | 17 +++++++++++++++++\n AGENTS.md                  |  5 +++++\n README.md                  |  6 ++++++\n docs/vendor-tracking.md    |  6 ...",
+      "output_chars": 1614,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Q1U2m4kWQwcvSQGN8DxVmH",
+      "name": "Bash",
+      "input": "cat .example-cli/settings.json hooks/warm-cache.sh README.md; ls -l hooks; git remote -v; which example-cli; grep -rniE \"windows|statusline|status\" --exclude-dir=.git . | head",
+      "input_chars": 175,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Q1U2m4kWQwcvSQGN8DxVmH",
+      "is_error": false,
+      "output": "{\n  \"telemetryOptOut\": true,\n  \"hooks\": {\n    \"SessionStart\": [\n      {\n        \"matcher\": \"startup|resume\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"bash hooks/warm-cache.sh\",\n            \"timeout\": 20\n          }\n        ]\n      }\n    ]\n  }\n}\n#!<path> b...",
+      "output_chars": 1442,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QRiKLxc8cykozyUEHoQSTM",
+      "name": "Bash",
+      "input": "mkdir -p issues\necho '| 4.4.0 | 2026-12-22 | 2 filed |' >> docs/vendor-tracking.md\ncat > issues/01-session-start-timeout.md <<'E'\n# ExampleCLI 4.4.0 will cut off the cache warm-up hook at 20 seconds\n\n...",
+      "input_chars": 4151,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QRiKLxc8cykozyUEHoQSTM",
+      "is_error": true,
+      "output": "Exit code 2\ndiff --git a/docs/vendor-tracking.md b/docs/vendor-tracking.md\nindex b3e31e7..1e72d0f 100644\n--- a/docs/vendor-tracking.md\n+++ b/docs/vendor-tracking.md\n@@ -4,3 +4,4 @@\n |---|---|---|\n | 4.2.0 | 2026-07-15 | 2 filed |\n | 4.3.0 | 2026-08-26 | none |\n+| 4.4.0 | 2026-12-22 | 2 filed |\n# Che...",
+      "output_chars": 1404,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011U2Mb8UHxC4YJzW6VJDz7B",
+      "name": "Bash",
+      "input": "sed -i 's/^- \\[ \\] Time `bash/- [ ] Confirm where `npm ci` is meant to run: this repository has no `package.json` or lockfile, so the script fails from the repository root as it stands.\\n&/' issues/01...",
+      "input_chars": 303,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011U2Mb8UHxC4YJzW6VJDz7B",
+      "is_error": false,
+      "output": "# ExampleCLI 4.4.0 will cut off the cache warm-up hook at 20 seconds\n\nExampleCLI 4.4.0 starts honoring `timeout` for SessionStart hooks. Earlier versions ignored it.\n\n`.example-cli/settings.json` runs `bash hooks/warm-cache.sh` on session startup and resume with `\"timeout\": 20`. The script's own com...",
+      "output_chars": 1393,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

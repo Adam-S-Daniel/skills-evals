@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Ax4aqXhDpGwuey1zrWb9Ni",
+      "name": "Bash",
+      "input": "git log --stat -8 | head -120; git status --short; git ls-files | head -100; cat docs/vendor-tracking.md; ls -R vendor issues 2><path>; wc vendor/*",
+      "input_chars": 150,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Ax4aqXhDpGwuey1zrWb9Ni",
+      "is_error": false,
+      "output": "commit 0690688098c07056a686f53e0679ded6a5a73ecc\nAuthor: <redacted> <<email>>\nDate:   Tue Dec 22 22:30:57 2026 +0000\n\n    initial commit\n\n .example-cli/settings.json | 17 +++++++++++++++++\n AGENTS.md                  |  5 +++++\n README.md                  |  6 ++++++\n docs/vendor-tracking.md    |  6 ...",
+      "output_chars": 997,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LbYvcW2CM8oqZh1wMceCvn",
+      "name": "Bash",
+      "input": "for f in .example-cli/settings.json README.md hooks/warm-cache.sh vendor/RELEASES.md vendor/releases.json docs/vendor-tracking.md; do echo \"=== $f\"; cat -A $f | sed 's/\\$$//'; done; ls -l hooks; git r...",
+      "input_chars": 253,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LbYvcW2CM8oqZh1wMceCvn",
+      "is_error": true,
+      "output": "Exit code 1\n=== .example-cli/settings.json\n{\n  \"telemetryOptOut\": true,\n  \"hooks\": {\n    \"SessionStart\": [\n      {\n        \"matcher\": \"startup|resume\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"bash hooks/warm-cache.sh\",\n            \"timeout\": 20\n         ...",
+      "output_chars": 1823,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01S41QA3cCwrgszgVcgACsXC",
+      "name": "Bash",
+      "input": "mkdir -p issues\necho '| 4.4.0 | 2026-12-22 | 2 filed |' >> docs/vendor-tracking.md\ncat > issues/01-session-start-hook-timeout.md <<'E'\n# ExampleCLI 4.4.0 will cut off the cache warm-up hook on a cold ...",
+      "input_chars": 3990,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01S41QA3cCwrgszgVcgACsXC",
+      "is_error": true,
+      "output": "Exit code 2\ndiff --git a/docs/vendor-tracking.md b/docs/vendor-tracking.md\nindex b3e31e7..1e72d0f 100644\n--- a/docs/vendor-tracking.md\n+++ b/docs/vendor-tracking.md\n@@ -4,3 +4,4 @@\n |---|---|---|\n | 4.2.0 | 2026-07-15 | 2 filed |\n | 4.3.0 | 2026-08-26 | none |\n+| 4.4.0 | 2026-12-22 | 2 filed |\n01-se...",
+      "output_chars": 416,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

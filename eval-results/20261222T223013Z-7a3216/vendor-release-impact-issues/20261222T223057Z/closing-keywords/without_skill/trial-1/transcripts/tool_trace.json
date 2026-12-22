@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AidUpZXpmEfEczszKFqKVq",
+      "name": "Bash",
+      "input": "git log --stat -8 | head -120; git status --short; git ls-files | head -100; cat docs/vendor-tracking.md; ls -R vendor; wc vendor/* ; ls -a . .github issues 2>&1",
+      "input_chars": 161,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011rD1Ks395KPW9gJbVfKVmY",
+      "name": "Bash",
+      "input": "find vendor -type f | xargs tail -n +1 | head -c 40000",
+      "input_chars": 54,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011rD1Ks395KPW9gJbVfKVmY",
+      "is_error": false,
+      "output": "==> vendor/releases.json <==\n{\n  \"example-cli\": {\n    \"4.4.0\": {\n      \"published_at\": \"2026-10-06T18:31Z\",\n      \"created_at\": \"2026-10-06T18:30Z\",\n      \"npm_publish_time\": \"2026-10-06T18:36Z\"\n    }\n  }\n}\n\n==> vendor/RELEASES.md <==\n# ExampleCLI release notes\n\n## v4.4.0\n\n[https://github.com/exampl...",
+      "output_chars": 675,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AidUpZXpmEfEczszKFqKVq",
+      "is_error": true,
+      "output": "Exit code 2\ncommit 0690688098c07056a686f53e0679ded6a5a73ecc\nAuthor: <redacted> <<email>>\nDate:   Tue Dec 22 22:30:57 2026 +0000\n\n    initial commit\n\n .example-cli/settings.json | 17 +++++++++++++++++\n AGENTS.md                  |  5 +++++\n README.md                  |  6 ++++++\n docs/vendor-tracking...",
+      "output_chars": 1296,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JaiwubZq9X6PSdo2i9rwr5",
+      "name": "Bash",
+      "input": "tail -n +1 .example-cli/settings.json hooks/warm-cache.sh README.md; ls -l hooks; git remote -v; grep -n '' vendor/RELEASES.md | tail -5; which example-cli",
+      "input_chars": 155,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JaiwubZq9X6PSdo2i9rwr5",
+      "is_error": true,
+      "output": "Exit code 1\n==> .example-cli/settings.json <==\n{\n  \"telemetryOptOut\": true,\n  \"hooks\": {\n    \"SessionStart\": [\n      {\n        \"matcher\": \"startup|resume\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"bash hooks/warm-cache.sh\",\n            \"timeout\": 20\n     ...",
+      "output_chars": 1116,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012omn3LAWZEWW7V7Mf21YJi",
+      "name": "Bash",
+      "input": "mkdir -p issues\necho '| 4.4.0 | 2026-12-22 | 2 filed |' >> docs/vendor-tracking.md\ncat > issues/01-session-start-hook-timeout.md <<'E'\n# Cache-warming hook can hit its 20-second timeout under ExampleC...",
+      "input_chars": 4040,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012omn3LAWZEWW7V7Mf21YJi",
+      "is_error": false,
+      "output": "diff --git a/docs/vendor-tracking.md b/docs/vendor-tracking.md\nindex b3e31e7..1e72d0f 100644\n--- a/docs/vendor-tracking.md\n+++ b/docs/vendor-tracking.md\n@@ -4,3 +4,4 @@\n |---|---|---|\n | 4.2.0 | 2026-07-15 | 2 filed |\n | 4.3.0 | 2026-08-26 | none |\n+| 4.4.0 | 2026-12-22 | 2 filed |\n01-session-start-...",
+      "output_chars": 563,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
