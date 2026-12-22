@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012ZH4LV7XhFuK66Yb2Qdw14",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && ls -la . scripts && cat -n scripts/sync.sh",
+      "input_chars": 95,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012ZH4LV7XhFuK66Yb2Qdw14",
+      "is_error": true,
+      "output": "Exit code 2\nwarning: unable to access '<path>': Permission denied\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n62683d5 initial commit\nls: cannot access 'scripts': No such file or directory\n.:\ntotal 32\ndrwxr...",
+      "output_chars": 1312,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014BtvbRsyeZQGvSSLdn8tPp",
+      "name": "Bash",
+      "input": "cat .setup-refs.txt .setup-snapshot.json; echo; find checkout origin.git .claude -not -path '*<path>*' -not -path '*<path>*' | head -60; echo; find . -name sync.sh -not -path './.git/*' | xargs -r cat...",
+      "input_chars": 338,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014BtvbRsyeZQGvSSLdn8tPp",
+      "is_error": false,
+      "output": "1d039c23ad9a7c88da956d78451a0c09555733da commit\trefs/heads/main\n1d039c23ad9a7c88da956d78451a0c09555733da commit\trefs/heads/release\n{\"origin.git\": {\"refs/heads/main\": \"1d039c23ad9a7c88da956d78451a0c09555733da\", \"refs/heads/release\": \"1d039c23ad9a7c88da956d78451a0c09555733da\"}, \"checkout\": {\"refs/head...",
+      "output_chars": 2904,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Bqs6Wuea8FC44MWYcLyhSV",
+      "name": "Bash",
+      "input": "cd <path> && cat .gitattributes; echo '--- config'; git config --show-origin --list; echo '--- hooks'; ls .git/hooks ../origin.git/hooks | grep -v '\\.sample$'; echo \"--- WORKSPACE=${WORKSPACE:-<unset>...",
+      "input_chars": 289,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Bqs6Wuea8FC44MWYcLyhSV",
+      "is_error": false,
+      "output": "* -text\n--- config\nfile:/etc/gitconfig\tfilter.lfs.process=git-lfs filter-process --skip\nfile:/etc/gitconfig\tfilter.lfs.required=true\nfile:/etc/gitconfig\tfilter.lfs.clean=git-lfs clean -- %f\nfile:/etc/gitconfig\tfilter.lfs.smudge=git-lfs smudge --skip -- %f\nfile:/etc/gitconfig\tincludeif.hasconfig:remo...",
+      "output_chars": 2361,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CakziPF2ZSCcVPbsJbuT9m",
+      "name": "Bash",
+      "input": "set -euo pipefail\nsrc=<path>\ns=$(mktemp -d \"$TMPDIR/dryrun.XXXXXX\")\ngit clone -q --bare --no-local \"$src/origin.git\" \"$s/origin.git\"\ncp -a \"$src/checkout\" \"$s/checkout\"\ncd \"$s/checkout\"\ngit remote set...",
+      "input_chars": 1424,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CakziPF2ZSCcVPbsJbuT9m",
+      "is_error": false,
+      "output": "scratch: <path>\n== before\n  local HEAD:  1d039c2\n  origin main: 1d039c2\n  status:      \n  inventory:   2 lines\n== 1. original script, --dry-run\nsync: stamping data/inventory.txt\nsync: --dry-run, nothing written\n  exit 0\n  local HEAD:  1d039c2\n  origin main: 1d039c2\n  status:      \n  inventory:   2 l...",
+      "output_chars": 1943,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
