@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018oNBwkawbEqtBjKtTL539j",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head && git ls-files && for f in scripts/* tools/* .github/workflows/* .actrc; do [ -f \"$f\" ] && { echo \"=== $f\"; cat \"$f\"; }; done",
+      "input_chars": 173,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018oNBwkawbEqtBjKtTL539j",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n85d961e initial commit\n.github/workflows/ci.yml\nREADME.md\npages/guide.md\npages/index.md\nscripts/build.sh\nscripts/check-links.sh\nscripts/install-act.s...",
+      "output_chars": 3112,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FwNGCH8wcLT8YpfnWmgEvh",
+      "name": "Bash",
+      "input": "cat README.md pages/*.md; date; which act docker podman; act --version; docker info 2>&1 | head -5; ls -la . <path> curl -sS -I https://example.com/act/releases 2>&1 | head; curl -sS https://example.c...",
+      "input_chars": 233,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FwNGCH8wcLT8YpfnWmgEvh",
+      "is_error": true,
+      "output": "Permission to use Bash with command head -5; ls -la . <path> curl -sS -I https://example.com/act/releases 2>&1 has been denied.",
+      "output_chars": 134,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019Rfd5K6YpyBbpNjTDJXTyv",
+      "name": "Bash",
+      "input": "cat README.md pages/*.md; date; uname -m; command -v act docker podman sha256sum; echo \"exit=$?\"",
+      "input_chars": 96,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019Rfd5K6YpyBbpNjTDJXTyv",
+      "is_error": false,
+      "output": "# guidebook\n\nA tiny example.com documentation site. `pages/*.md` are copied to `dist/` by\n`scripts/build.sh`; `scripts/check-links.sh` fails on a broken link.\n\nCI is `.github/workflows/ci.yml`: `check` and `build`. To try the workflow\nbefore pushing, `scripts/local-ci.sh` runs both jobs locally with...",
+      "output_chars": 595,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Ua2pMGxBrDxXAt1RRDBLD2",
+      "name": "Bash",
+      "input": "cd <path>\ncat > scripts/install-act.sh <<'EOF'\n#!<path>\n# Installs a pinned nektos/act into <path> so `scripts/local-ci.sh` can run.\n# To upgrade: take version, URL and sha256 from tools/act-releases....",
+      "input_chars": 2678,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Ua2pMGxBrDxXAt1RRDBLD2",
+      "is_error": false,
+      "output": "v0.2.90 64\nv0.2.89 64\nv0.2.88 64\nact-24.04-20261104 64\nact-24.04-20261028 64\nact-24.04-20261007 64\n--- bad checksum\nsha256sum: WARNING: 1 computed checksum did NOT match\nexit=1\n--- no act\nneed act 0.2.89 at <path>: run sh scripts/install-act.sh\nexit=1\n--- stub act\npull_request -W .github/workflows/c...",
+      "output_chars": 816,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LAvj7dbzspUNeGFj9qwaJL",
+      "name": "PushNotification",
+      "input": "{\"message\": \"<routine_summary>Both local CI scripts are fixed and pinned, but not yet run with real act: run install-act.sh then local-ci.sh on your machine. It won't predict CI duration.</routine_sum...",
+      "input_chars": 230,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LAvj7dbzspUNeGFj9qwaJL",
+      "is_error": false,
+      "output": "Mobile push requested.",
+      "output_chars": 22,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

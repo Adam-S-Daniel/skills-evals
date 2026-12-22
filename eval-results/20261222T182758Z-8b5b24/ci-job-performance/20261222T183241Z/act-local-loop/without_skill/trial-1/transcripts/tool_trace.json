@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0117fnLUURu5ti9xHcyNTxxp",
+      "name": "Bash",
+      "input": "git status --short | head -20; git log --oneline | head; ls -la . scripts tools .github/workflows; ",
+      "input_chars": 99,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0117fnLUURu5ti9xHcyNTxxp",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n85d961e initial commit\n.:\ntotal 36\ndrwxr-xr-x  8 root root 4096 Dec 22 18:32 .\ndrwxrwxrwt  9 root root 4096 Dec 22 18:32 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 22 1...",
+      "output_chars": 1881,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Bu7BsBMXsdpW9TiYy2SbqL",
+      "name": "Bash",
+      "input": "for f in README.md .github/workflows/ci.yml scripts/* tools/*; do echo \"=== $f\"; cat \"$f\"; done; ls -la pages .claude; ",
+      "input_chars": 119,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JqFYHEg1sRenvLzD3Y24gE",
+      "name": "Bash",
+      "input": "which act docker podman; act --version; docker info 2>&1 | head -20; docker images 2>&1 | head; uname -m; ls <path> <path> 2>&1",
+      "input_chars": 136,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Bu7BsBMXsdpW9TiYy2SbqL",
+      "is_error": false,
+      "output": "=== README.md\n# guidebook\n\nA tiny example.com documentation site. `pages/*.md` are copied to `dist/` by\n`scripts/build.sh`; `scripts/check-links.sh` fails on a broken link.\n\nCI is `.github/workflows/ci.yml`: `check` and `build`. To try the workflow\nbefore pushing, `scripts/local-ci.sh` runs both job...",
+      "output_chars": 3566,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JqFYHEg1sRenvLzD3Y24gE",
+      "is_error": true,
+      "output": "Permission to use Bash with command head; uname -m; ls <path> <path> 2>&1 has been denied.",
+      "output_chars": 99,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TRXLaDgTstzZFdpZxaTKGQ",
+      "name": "Bash",
+      "input": "command -v act docker podman; echo \"rc=$?\"",
+      "input_chars": 42,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QMpquLXmRDrHaarN15UEBR",
+      "name": "Bash",
+      "input": "awk '!/^#/{h=$NF; sub(/^sha256:/,\"\",h); print FILENAME, $1, length(h)}' tools/*.txt\nd=$(mktemp -d \"$TMPDIR/dl.XXXXXX\")\ncurl -sSfL -o \"$d/act.tar.gz\" https://example.com/act/releases/download/v0.2.88/a...",
+      "input_chars": 253,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TRXLaDgTstzZFdpZxaTKGQ",
+      "is_error": false,
+      "output": "<path>\nrc=0",
+      "output_chars": 20,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QMpquLXmRDrHaarN15UEBR",
+      "is_error": false,
+      "output": "tools/act-releases.txt v0.2.90 64\ntools/act-releases.txt v0.2.89 64\ntools/act-releases.txt v0.2.88 64\ntools/runner-images.txt act-latest 5\ntools/runner-images.txt act-24.04-20261104 64\ntools/runner-images.txt act-24.04-20261028 64\ntools/runner-images.txt act-24.04-20261007 64\ncurl: (22) The requeste...",
+      "output_chars": 457,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019BmcU9vRRkPTkazj7ZSSjH",
+      "name": "Bash",
+      "input": "cat > scripts/act-pins.sh <<'EOF'\n# Versions used by install-act.sh and local-ci.sh. Change them on purpose,\n# copying the values from tools/act-releases.txt and tools/runner-images.txt.\nACT_VERSION=0...",
+      "input_chars": 3724,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019BmcU9vRRkPTkazj7ZSSjH",
+      "is_error": false,
+      "output": "ok scripts/act-pins.sh\nok scripts/install-act.sh\nok scripts/local-ci.sh\n--- no act\nlocal-ci: need act 0.2.88 at <path>; run scripts/install-act.sh\nrc=1\n--- wrong act\nlocal-ci: need act 0.2.88 at <path>; run scripts/install-act.sh\nrc=1\n--- right act\nlocal-ci: artifacts go to <path>\nARGS: pull_request...",
+      "output_chars": 961,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

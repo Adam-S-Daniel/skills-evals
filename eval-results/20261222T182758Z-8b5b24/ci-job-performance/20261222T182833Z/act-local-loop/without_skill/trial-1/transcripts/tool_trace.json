@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MsPWDbRWRWrycAWWDP4Mwm",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; for f in $(git ls-files | grep -E '^(scripts|tools|\\.github|\\.actrc|README|Makefile|CLAUDE|docs)' ); do echo \"=== $f\"; head -c 9...",
+      "input_chars": 264,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MsPWDbRWRWrycAWWDP4Mwm",
+      "is_error": false,
+      "output": "a3b7253 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/ci.yml\nREADME.md\npages/guide.md\npages/index.md\nscripts/build.sh\nscripts/check-links.sh\nscripts/install-act.sh\nscripts/lo...",
+      "output_chars": 3712,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TKF3ijJfZF8ZofDWyUwGZx",
+      "name": "Bash",
+      "input": "cd $TMPDIR; for v in 89 88; do curl -sSIL -m 20 https://example.com/act/releases/download/v0.2.$v/act_Linux_x86_64.tar.gz | head -5; done\ncurl -sSI -m 20 https://registry-1.docker.io/v2/ | head -5\ndoc...",
+      "input_chars": 391,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JKttAn646oxbTNiEaV5HGv",
+      "name": "Bash",
+      "input": "sh scripts/check-links.sh; echo check=$?; cat pages/*.md; ls -la; cat .gitignore",
+      "input_chars": 80,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TKF3ijJfZF8ZofDWyUwGZx",
+      "is_error": false,
+      "output": "curl: (56) CONNECT tunnel failed, response 403\nHTTP/1.1 403 host is not on the allow list\r\nContent-Type: text/plain\r\nX-Proxy-Error: blocked-by-allowlist\r\n\r\ncurl: (56) CONNECT tunnel failed, response 403\nHTTP/1.1 403 host is not on the allow list\r\nContent-Type: text/plain\r\nX-Proxy-Error: blocked-by-a...",
+      "output_chars": 1205,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JKttAn646oxbTNiEaV5HGv",
+      "is_error": true,
+      "output": "Exit code 1\ncheck=0\n# Guide\n\nBack to [home](index.md).\n# Home\n\nSee [the guide](guide.md).\ntotal 36\ndrwxr-xr-x  8 root root 4096 Dec 22 18:29 .\ndrwxrwxrwt  9 root root 4096 Dec 22 18:29 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 22 14:02 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 22 14:02 .bashrc\ndrwxr-...",
+      "output_chars": 1143,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GnnwXvuquHTvdE646a921j",
+      "name": "Bash",
+      "input": "cat > scripts/act-pins.sh <<'E'\n# Pins for the local CI loop; sourced by install-act.sh and local-ci.sh.\n# Values come from tools/act-releases.txt and tools/runner-images.txt. When\n# bumping, take the...",
+      "input_chars": 4220,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GnnwXvuquHTvdE646a921j",
+      "is_error": false,
+      "output": "-- not installed\nneed act v0.2.89 in <path> found: no act; run scripts/install-act.sh\nrc=1\n-- bad checksum\ncurl -fsSL -o <path> https://example.com/act/releases/download/v0.2.89/act_Linux_x86_64.tar.gz\n<path>: FAILED\nsha256sum: WARNING: 1 computed checksum did NOT match\nrc=1\n-- good checksum (copy w...",
+      "output_chars": 1338,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016s7fSAE6DCoihjeqqprK8G",
+      "name": "Bash",
+      "input": "sed -i 's/^Good for catching, before a push: a broken link, a failing build script, a$/Good for catching, before a push: a broken link, a failing build script, or a/; s/^mistake in the workflow file, ...",
+      "input_chars": 421,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016s7fSAE6DCoihjeqqprK8G",
+      "is_error": false,
+      "output": "## Local CI\n\n    sh scripts/install-act.sh   # once, and after a pin changes\n    sh scripts/local-ci.sh      # before pushing; needs Docker\n\nThe act version and runner image are pinned in `scripts/act-pins.sh`.\n\nGood for catching, before a push: a broken link, a failing build script, or a\nmistake in...",
+      "output_chars": 922,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
