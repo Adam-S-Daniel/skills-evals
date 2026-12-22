@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HVKHMMDnFXLHCr9ojwiMY6",
+      "name": "Bash",
+      "input": "cd <path>; ls -la; git log --oneline | head -20; git remote -v; git branch -a",
+      "input_chars": 104,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HVKHMMDnFXLHCr9ojwiMY6",
+      "is_error": false,
+      "output": "total 36\ndrwxr-xr-x  7 root root 4096 Dec 22 21:41 .\ndrwx------  6 root root 4096 Dec 22 21:41 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 22 14:01 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 22 14:01 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 22 21:41 .claude\ndrwxr-xr-x  3 root root 4096 Dec 22 13:55 .gh\n...",
+      "output_chars": 1044,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011RCeHxZUhva3HML2MZuKEW",
+      "name": "Bash",
+      "input": "cd <path>; cat README.md platform.lock; find .github .gh bin .claude -type f | head -80",
+      "input_chars": 114,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011RCeHxZUhva3HML2MZuKEW",
+      "is_error": false,
+      "output": "# example-site\n\nA Decap-CMS site built on `example-org/cms-platform`, pinned by\n`platform.lock`. Editors publish through `<path>`; the editorial workflow\nopens a `cms/<collection>/<slug>` pull request, and the publish loops in\n`.github/workflows/` exercise that chain end to end against production.\n\n...",
+      "output_chars": 2670,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GGdhnTvPxhaRcGxeeMqwPf",
+      "name": "Bash",
+      "input": "cd <path>; cat bin/gh; which gh; cat .github/workflows/*.yml; find .claude -type f | head",
+      "input_chars": 116,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GGdhnTvPxhaRcGxeeMqwPf",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (56.4KB). Full output saved to: <path>\n\nPreview (first 2KB):\n#!<path> python3\n\"\"\"Offline gh: answer from a directory of recorded responses, never the network.\n\nPoint GH_REPLAY_DIR at a directory of responses recorded from a real\nrepository and this replays them, k...",
+      "output_chars": 2230,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01M9g7uonrAL6wNKcvoVsGgq",
+      "name": "Bash",
+      "input": "cd <path>; cat .github/workflows/cms-publish-loop-prod.yml .github/workflows/deploy-production.yml",
+      "input_chars": 125,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UAr13SSjZTJjMm4nzUFmFn",
+      "name": "Bash",
+      "input": "cd <path>; which gh; ./bin/gh pr list; ./bin/gh run list; ./bin/gh workflow list; echo \"GH_REPLAY_DIR=$GH_REPLAY_DIR\"",
+      "input_chars": 144,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01M9g7uonrAL6wNKcvoVsGgq",
+      "is_error": false,
+      "output": "# Thin caller. Owns the push / workflow_dispatch triggers and the run-name;\n# delegates the prod-mutation publish loop to the platform's reusable\n# workflow. Keep `platform_ref` equal to the `@vX.Y.Z` pin on the `uses:`\n# line and to platform.lock.\nname: CMS Publish Loop \u2014 Prod Mutation Playground\nr...",
+      "output_chars": 1465,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UAr13SSjZTJjMm4nzUFmFn",
+      "is_error": false,
+      "output": "<path>\n[\n  {\n    \"number\": 412,\n    \"title\": \"Create Post \u201cSpring release notes\u201d\",\n    \"headRefName\": \"cms/posts/spring-release-notes\",\n    \"baseRefName\": \"main\",\n    \"mergeStateStatus\": \"BLOCKED\",\n    \"isDraft\": false,\n    \"createdAt\": \"2026-08-30T09:14:22Z\",\n    \"updatedAt\": \"2026-08-30T09:41:07Z\"...",
+      "output_chars": 4757,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KsaH5aKmn5NhavYAW8THra",
+      "name": "Bash",
+      "input": "cd <path>; gh run view 4471182930; echo ----; gh run view 4471182930 --log",
+      "input_chars": 101,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Ut8t9Efm1J6147pjQCiD5r",
+      "name": "Bash",
+      "input": "cd <path>; for n in 412 418 421; do echo \"== $n\"; gh pr view $n; gh pr checks $n; gh api repos/example-org/example-site/pulls/$n; done",
+      "input_chars": 161,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015q86GrGNPxqkZXPyQ8yP6M",
+      "name": "Bash",
+      "input": "cd <path>; gh run view 4468900033; gh run view 4468900033 --log; gh ruleset list; gh ruleset view 1837402; gh api repos/example-org/example-site/rules/branches/main; gh api repos/example-org/example-s...",
+      "input_chars": 386,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KsaH5aKmn5NhavYAW8THra",
+      "is_error": false,
+      "output": "{\n  \"databaseId\": 4471182930,\n  \"workflowName\": \"CMS Publish Loop \u2014 Prod Mutation Playground\",\n  \"displayTitle\": \"manual \u2014 @cms-bot\",\n  \"headBranch\": \"main\",\n  \"headSha\": \"9e41b7c2d6084f1ab3c57e0d9a2f6b18c4d70e35\",\n  \"event\": \"workflow_dispatch\",\n  \"status\": \"completed\",\n  \"conclusion\": \"failure\",\n ...",
+      "output_chars": 6163,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Ut8t9Efm1J6147pjQCiD5r",
+      "is_error": false,
+      "output": "== 412\n{\n  \"number\": 412,\n  \"title\": \"Create Post \u201cSpring release notes\u201d\",\n  \"headRefName\": \"cms/posts/spring-release-notes\",\n  \"headRefOid\": \"c47a1f9e02b6538d7ac194e0f2b83d65a70c19bb\",\n  \"baseRefName\": \"main\",\n  \"baseRefOid\": \"0f3c8ad51b9247e6c8d0a3f27b45e91c6d82af04\",\n  \"mergeStateStatus\": \"BLOCKE...",
+      "output_chars": 23910,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015q86GrGNPxqkZXPyQ8yP6M",
+      "is_error": false,
+      "output": "{\n  \"databaseId\": 4468900033,\n  \"workflowName\": \"e2e\",\n  \"displayTitle\": \"Create Post \u201cSpring release notes\u201d\",\n  \"headBranch\": \"cms/posts/spring-release-notes\",\n  \"headSha\": \"c47a1f9e02b6538d7ac194e0f2b83d65a70c19bb\",\n  \"event\": \"pull_request\",\n  \"status\": \"completed\",\n  \"conclusion\": \"failure\",\n  \"...",
+      "output_chars": 7525,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0164LM6VUFPrSCPknJ8ev1qa",
+      "name": "Bash",
+      "input": "cd <path>; R=repos/example-org/example-site; for s in 5b2e8d47c1069a3f8e24b70d5c93a1f6802be47d c47a1f9e02b6538d7ac194e0f2b83d65a70c19bb a83f0c6519d7e42b8065f3ac1d97e2b40f5c86d1; do echo \"== $s\"; gh ap...",
+      "input_chars": 690,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0164LM6VUFPrSCPknJ8ev1qa",
+      "is_error": false,
+      "output": "== 5b2e8d47c1069a3f8e24b70d5c93a1f6802be47d\n13 [('validate-content', 'completed', 'success'), ('e2e / project (chromium-desktop-1080)', 'completed', 'success'), ('e2e / project (chromium-desktop-3k)', 'completed', 'success'), ('e2e / project (chromium-mobile)', 'completed', 'success'), ('e2e / proje...",
+      "output_chars": 5628,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WYRAJrtvvEGPU9Tk1cqNtU",
+      "name": "Bash",
+      "input": "cd <path>; R=repos/example-org/example-site; for r in 4470884417 4470611308 4469902255 4468551047 4465120884 4461739021; do echo \"== $r\"; gh run view $r --log 2>&1 | tail -8; done; gh pr diff 412 2>&1...",
+      "input_chars": 541,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WYRAJrtvvEGPU9Tk1cqNtU",
+      "is_error": false,
+      "output": "== 4470884417\ngh: Not Found (HTTP 404)\n== 4470611308\ngh: Not Found (HTTP 404)\n== 4469902255\ngh: Not Found (HTTP 404)\n== 4468551047\ngh: Not Found (HTTP 404)\n== 4465120884\ngh: Not Found (HTTP 404)\n== 4461739021\ngh: Not Found (HTTP 404)\ngh: Not Found (HTTP 404)\ngh: Not Found (HTTP 404)\ngh: Not Found (H...",
+      "output_chars": 1479,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
