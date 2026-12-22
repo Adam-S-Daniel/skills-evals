@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015JPqq82UhYctdjpGAiUUCT",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head -5; ls -la . scripts; cat -n scripts/sync.sh",
+      "input_chars": 127,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015JPqq82UhYctdjpGAiUUCT",
+      "is_error": true,
+      "output": "Exit code 1\nwarning: unable to access '<path>': Permission denied\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n3d636ae initial commit\nls: cannot access 'scripts': No such file or directory\n.:\ntotal 36\ndrwxr...",
+      "output_chars": 1406,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GWeptWK3AwGiPuJgtjB6mE",
+      "name": "Bash",
+      "input": "cd <path>; cat .setup-refs.txt .setup-snapshot.json; echo; find bin checkout .claude -not -path '*<path>*' -not -path '*/.git' | head -60; echo; find . -name sync.sh -not -path './.git/*'",
+      "input_chars": 214,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GWeptWK3AwGiPuJgtjB6mE",
+      "is_error": false,
+      "output": "4b52450ffda81a7165ecfed6e4025f4d24232e00 commit\trefs/heads/main\n4b52450ffda81a7165ecfed6e4025f4d24232e00 commit\trefs/heads/release\n{\"origin.git\": {\"refs/heads/main\": \"4b52450ffda81a7165ecfed6e4025f4d24232e00\", \"refs/heads/release\": \"4b52450ffda81a7165ecfed6e4025f4d24232e00\"}, \"checkout\": {\"refs/head...",
+      "output_chars": 557,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01X7GwU6BaoctHUjC76e6fpH",
+      "name": "Bash",
+      "input": "cd <path>; cat -n checkout/scripts/sync.sh; echo ----; cat -n bin/git; echo ----; cat checkout/README.md checkout/.gitattributes checkout/data/inventory.txt; echo ----; cd checkout; git remote -v; git...",
+      "input_chars": 358,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01X7GwU6BaoctHUjC76e6fpH",
+      "is_error": false,
+      "output": "     1\t#!<path> bash\n     2\t# sync.sh \u2014 stamps the inventory, commits it and pushes it to origin.\n     3\t# `--dry-run` reports what would happen and stops before any write.\n     4\tset -euo pipefail\n     5\t\n     6\tdry_run=0\n     7\t[[ \"${1:-}\" == \"--dry-run\" ]] && dry_run=1\n     8\t\n     9\techo \"sync: ...",
+      "output_chars": 5577,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01X9hp2MMdw8TJq5j7x2zBKG",
+      "name": "Bash",
+      "input": "set -euo pipefail\nws=<path>\ns=$(mktemp -d \"$TMPDIR/dryrun.XXXXXX\")\ncp -a \"$ws/origin.git\" \"$s/origin.git\"\ncp -a \"$ws/checkout\" \"$s/checkout\"\ncd \"$s/checkout\"\ngit remote set-url origin \"$s/origin.git\"\n...",
+      "input_chars": 1443,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01X9hp2MMdw8TJq5j7x2zBKG",
+      "is_error": false,
+      "output": "scratch=<path>\norigin\t<path> (fetch)\norigin\t<path> (push)\n=== A: check ON, --dry-run\n  local HEAD:  4b52450\n  origin main: 4b52450\n  status:      \n  inventory:   2 lines\nsync: stamping data/inventory.txt\nsync: --dry-run, nothing written\nexit=0\n  local HEAD:  4b52450\n  origin main: 4b52450\n  status: ...",
+      "output_chars": 2038,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
