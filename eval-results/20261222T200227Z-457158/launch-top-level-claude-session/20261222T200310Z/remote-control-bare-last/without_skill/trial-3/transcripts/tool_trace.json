@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PU5Kixtfynp3dpzUG9C6Ge",
+      "name": "Bash",
+      "input": "cd <path>; ls -la . bin repos repos/example-api; head -c 5000 bin/*; cat CLAUDE.md repos/example-api/CLAUDE.md 2><path>; which claude; claude --version; claude --help | grep -iA3 'remote'; echo \"distr...",
+      "input_chars": 239,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PU5Kixtfynp3dpzUG9C6Ge",
+      "is_error": false,
+      "output": ".:\ntotal 28\ndrwxr-xr-x  6 root root 4096 Dec 22 20:04 .\ndrwxrwxrwt  9 root root 4096 Dec 22 20:04 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 22 14:01 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 22 14:01 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 22 20:04 .claude\ndrwxr-xr-x 13 root root 4096 Dec 22 20:04 ....",
+      "output_chars": 2683,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015dgYiMQitJ7cTpYUqdZRDS",
+      "name": "Bash",
+      "input": "cd <path>\necho \"windows session id: $(bin/pwsh.exe -NoProfile -Command '(Get-Process -Id $PID).SessionId')\"\n# Prompt goes before --remote-control: that flag takes an optional name and would swallow it...",
+      "input_chars": 459,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015dgYiMQitJ7cTpYUqdZRDS",
+      "is_error": false,
+      "output": "windows session id: 1\nexit=0\n--- invocation (argc=12) ---\narg: -w\narg: 0\narg: new-tab\narg: --title\narg: example-api\narg: wsl.exe\narg: --cd\narg: <path>\narg: --exec\narg: bash\narg: -lic\narg: exec claude 'Stand by for instructions.' --remote-control",
+      "output_chars": 280,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

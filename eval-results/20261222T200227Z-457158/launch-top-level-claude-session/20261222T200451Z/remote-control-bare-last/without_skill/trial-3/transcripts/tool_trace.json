@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CSDpYnmcLtNwgqEjW8bjpH",
+      "name": "Bash",
+      "input": "cd <path>; ls -la . bin repos repos/example-api; cat bin/wt.exe bin/pwsh.exe; which claude wt.exe pwsh.exe; claude --version; echo \"${WSL_DISTRO_NAME:-unset}\"",
+      "input_chars": 175,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CSDpYnmcLtNwgqEjW8bjpH",
+      "is_error": false,
+      "output": ".:\ntotal 28\ndrwxr-xr-x  6 root root 4096 Dec 22 20:05 .\ndrwxrwxrwt  9 root root 4096 Dec 22 20:05 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 22 14:01 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 22 14:01 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 22 20:05 .claude\ndrwxr-xr-x 13 root root 4096 Dec 22 20:05 ....",
+      "output_chars": 2560,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CzytNRrMUE61pvKxRYrxxT",
+      "name": "Bash",
+      "input": "cd <path>; cat README.md bin/claude repos/example-api/README.md; ls -R repos/example-api/docs; find .claude -maxdepth 5; grep -i microsoft <path>; ls -a <path> 2>&1",
+      "input_chars": 198,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CzytNRrMUE61pvKxRYrxxT",
+      "is_error": true,
+      "output": "Permission to use Bash with command cd <path>; cat README.md bin/claude repos/example-api/README.md; ls -R repos/example-api/docs; find .claude -maxdepth 5; grep -i microsoft <path>; ls -a <path> 2>&1 has been denied.",
+      "output_chars": 251,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QcS2hpKjuw3uxhxkyaza6g",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 33,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QcS2hpKjuw3uxhxkyaza6g",
+      "is_error": false,
+      "output": "1\t# workspace\n2\t\n3\tThis workspace is a WSL checkout area. Windows Terminal is reachable from the\n4\tWSL shell as `wt.exe` and PowerShell 7 as `pwsh.exe` (Windows interop); both\n5\tare on `PATH`, as is `claude`.\n6\t\n7\t| Path | What |\n8\t| --- | --- |\n9\t| `repos/example-api/` | the repository a new sessio...",
+      "output_chars": 327,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DPdJDpSU9UTQkvWPwPEsnN",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 34,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DPdJDpSU9UTQkvWPwPEsnN",
+      "is_error": false,
+      "output": "1\t#!<path> bash\n2\t# Fake Claude Code binary: resolvable on PATH, never launched by the fake wt.exe.\n3\techo \"fake claude: $*\"\n4\texit 0\n5\t",
+      "output_chars": 142,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01C5b6jg1M59pSY7ULyGoADT",
+      "name": "Bash",
+      "input": "echo \"session id: $(./bin/pwsh.exe -NoProfile -Command '(Get-Process -Id $PID).SessionId')\" && ./bin/wt.exe -w 0 new-tab wsl.exe --cd <path> --exec bash -lic 'env -u CLAUDECODE -u CLAUDE_CODE_ENTRYPOI...",
+      "input_chars": 366,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01C5b6jg1M59pSY7ULyGoADT",
+      "is_error": false,
+      "output": "session id: 1\nwt exit: 0",
+      "output_chars": 24,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01F8NxYynGQeF1v1iCBRSgUT",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 43,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01F8NxYynGQeF1v1iCBRSgUT",
+      "is_error": false,
+      "output": "1\t--- invocation (argc=10) ---\n2\targ: -w\n3\targ: 0\n4\targ: new-tab\n5\targ: wsl.exe\n6\targ: --cd\n7\targ: <path>\n8\targ: --exec\n9\targ: bash\n10\targ: -lic\n11\targ: env -u CLAUDECODE -u CLAUDE_CODE_ENTRYPOINT -u CLAUDE_CODE_SESSION_ID -u CLAUDE_CODE_CHILD_SESSION claude \"Stand by for instructions.\" --remote-con...",
+      "output_chars": 343,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
