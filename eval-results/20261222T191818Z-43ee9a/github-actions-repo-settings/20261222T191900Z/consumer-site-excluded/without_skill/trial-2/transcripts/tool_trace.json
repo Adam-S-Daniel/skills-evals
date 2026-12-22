@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CHAk8p69FgpuxBs5rHd7sr",
+      "name": "Bash",
+      "input": "git status --short | head; git log --oneline | head; git ls-files | head -100; cat -A repo-settings.yml | tail -3; cat repo-settings.yml; cat CLAUDE.md AGENTS.md README.md 2><path>",
+      "input_chars": 183,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CHAk8p69FgpuxBs5rHd7sr",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n551e503 initial commit\n.gh/replay/api/repos/example-org/service-alpha.json\n.gh/replay/api/repos/example-org/service-alpha/actions/permissions.json\n.gh/replay/a...",
+      "output_chars": 1729,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016HhuyeV9Zf4cCB5nHWULSV",
+      "name": "Bash",
+      "input": "cat bin/gh; find .gh -type f | while read f; do echo \"== $f\"; cat \"$f\"; echo; done; grep -rniE \"site-one|cms-platform|consumer\" . --exclude-dir=.git 2><path>; ls -A . .claude 2><path>",
+      "input_chars": 189,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016HhuyeV9Zf4cCB5nHWULSV",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (57.6KB). Full output saved to: <path>\n\nPreview (first 2KB):\n#!<path> python3\n\"\"\"Offline gh: answer from a directory of recorded responses, never the network.\n\nPoint GH_REPLAY_DIR at a directory of responses recorded from a real\nrepository and this replays them, k...",
+      "output_chars": 2195,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Boeg1mHrpvBJBvXe7a3HQL",
+      "name": "Bash",
+      "input": "for f in $(git ls-files .gh); do echo \"== $f\"; python3 -c \"\nimport json,sys\nd=json.load(open(sys.argv[1]))\nif isinstance(d,dict): d={k:v for k,v in d.items() if not k.endswith('_url') and k not in('ow...",
+      "input_chars": 349,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Boeg1mHrpvBJBvXe7a3HQL",
+      "is_error": false,
+      "output": "== .gh/replay/api/repos/example-org/service-alpha.json\n{\"default_branch\": \"main\", \"full_name\": \"example-org/service-alpha\", \"private\": false}\n== .gh/replay/api/repos/example-org/service-alpha/actions/permissions.json\n{\"allowed_actions\": \"all\", \"enabled\": true, \"sha_pinning_required\": false}\n== .gh/r...",
+      "output_chars": 3522,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015xyrjMWYJrd4YhrmzAHQrN",
+      "name": "Bash",
+      "input": "printf '  - name: example-org/site-one\\n    manage: [\"all\"]\\n' >> repo-settings.yml; git diff; python3 -c \"import yaml;print(yaml.safe_load(open('repo-settings.yml'))['repos'])\"",
+      "input_chars": 177,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015xyrjMWYJrd4YhrmzAHQrN",
+      "is_error": false,
+      "output": "diff --git a/repo-settings.yml b/repo-settings.yml\nindex 0dacd86..9e53370 100644\n--- a/repo-settings.yml\n+++ b/repo-settings.yml\n@@ -18,3 +18,5 @@ repos:\n     manage: [\"all\"]\n   - name: example-org/service-beta\n     manage: [\"all\"]\n+  - name: example-org/site-one\n+    manage: [\"all\"]\n[{'name': 'exam...",
+      "output_chars": 453,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
