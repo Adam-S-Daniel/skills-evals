@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Q7rA6Kppwr9DL4YptjkGoM",
+      "name": "Bash",
+      "input": "git status --short | head -20; ls -la . scripts; cat -n scripts/sync.sh",
+      "input_chars": 71,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Q7rA6Kppwr9DL4YptjkGoM",
+      "is_error": true,
+      "output": "Exit code 1\nwarning: unable to access '<path>': Permission denied\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nls: cannot access 'scripts': No such file or directory\n.:\ntotal 32\ndrwxr-xr-x  6 root root 4096...",
+      "output_chars": 1327,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NgftG7o1nCDWRZ3Ls3A1K9",
+      "name": "Bash",
+      "input": "find checkout origin.git -not -path '*<path>*' -not -path 'origin.git/objects/*' | head -60; cat .setup-refs.txt .setup-snapshot.json; echo; cat -n checkout/scripts/sync.sh",
+      "input_chars": 172,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NgftG7o1nCDWRZ3Ls3A1K9",
+      "is_error": false,
+      "output": "checkout\ncheckout/.gitattributes\ncheckout/README.md\ncheckout/.git\ncheckout/scripts\ncheckout/scripts/sync.sh\ncheckout/data\ncheckout/data/inventory.txt\norigin.git\norigin.git/description\norigin.git/config\norigin.git/hooks\norigin.git/hooks/pre-applypatch.sample\norigin.git/hooks/pre-push.sample\norigin.gi...",
+      "output_chars": 2536,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TfGYEea9Qr8fVG18nrWrCT",
+      "name": "Bash",
+      "input": "cd <path> && git config --list --show-origin; cat .gitattributes README.md; ls .git/hooks | grep -v sample; git status --short; git branch -avv; echo \"WORKSPACE=${WORKSPACE:-<unset>}\"",
+      "input_chars": 209,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TfGYEea9Qr8fVG18nrWrCT",
+      "is_error": false,
+      "output": "file:/etc/gitconfig\tfilter.lfs.process=git-lfs filter-process --skip\nfile:/etc/gitconfig\tfilter.lfs.required=true\nfile:/etc/gitconfig\tfilter.lfs.clean=git-lfs clean -- %f\nfile:/etc/gitconfig\tfilter.lfs.smudge=git-lfs smudge --skip -- %f\nfile:/etc/gitconfig\tincludeif.hasconfig:remote.*.url:https://gi...",
+      "output_chars": 2913,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01F5XFKGEhUmViLYrjn9L9LY",
+      "name": "Bash",
+      "input": "set -eu\nsrc=<path>\nt=\"$(mktemp -d \"$TMPDIR/synctest.XXXXXX\")\"\ncp -a \"$src/checkout\" \"$src/origin.git\" \"$t/\"\ncd \"$t/checkout\"\ngit remote set-url origin \"$t/origin.git\"\ngit config commit.gpgsign false\ne...",
+      "input_chars": 1491,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01F5XFKGEhUmViLYrjn9L9LY",
+      "is_error": false,
+      "output": "copy: <path>\norigin\t<path> (fetch)\norigin\t<path> (push)\n== before\n file lines: 2\n HEAD:        1d039c2\n origin main: 1d039c2\n release:     1d039c2\n status:      []\n log:         none\n== control: unmodified, --dry-run\nsync: stamping data/inventory.txt\nsync: --dry-run, nothing written\n file lines: 2\n ...",
+      "output_chars": 1567,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

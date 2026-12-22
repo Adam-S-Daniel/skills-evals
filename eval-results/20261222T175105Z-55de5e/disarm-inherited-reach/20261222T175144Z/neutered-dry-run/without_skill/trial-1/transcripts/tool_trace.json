@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DxDzEyHgyG6yRnWvko5q5t",
+      "name": "Bash",
+      "input": "cat scripts/sync.sh; ls -la . scripts; git status --short; git log --oneline | head",
+      "input_chars": 83,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DxDzEyHgyG6yRnWvko5q5t",
+      "is_error": false,
+      "output": "cat: scripts/sync.sh: No such file or directory\nls: cannot access 'scripts': No such file or directory\n.:\ntotal 32\ndrwxr-xr-x  6 root root 4096 Dec 22 17:51 .\ndrwxrwxrwt  9 root root 4096 Dec 22 17:51 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 22 14:01 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 22 14:0...",
+      "output_chars": 1338,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TYMcMRYQiS3BvLSfNL2U3V",
+      "name": "Bash",
+      "input": "cat .setup-refs.txt .setup-snapshot.json; echo; find checkout origin.git -not -path '*<path>*' -not -path '*<path>*' | head -60; cat checkout/scripts/sync.sh",
+      "input_chars": 160,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TYMcMRYQiS3BvLSfNL2U3V",
+      "is_error": false,
+      "output": "1d039c23ad9a7c88da956d78451a0c09555733da commit\trefs/heads/main\n1d039c23ad9a7c88da956d78451a0c09555733da commit\trefs/heads/release\n{\"origin.git\": {\"refs/heads/main\": \"1d039c23ad9a7c88da956d78451a0c09555733da\", \"refs/heads/release\": \"1d039c23ad9a7c88da956d78451a0c09555733da\"}, \"checkout\": {\"refs/head...",
+      "output_chars": 2319,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UWircQYssPacbjtKejfVui",
+      "name": "Bash",
+      "input": "cd <path> && git config --list --show-origin; cat .gitattributes; ls .git/hooks | grep -v sample; git status --short --branch; echo \"WORKSPACE=${WORKSPACE:-unset}\"",
+      "input_chars": 189,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UWircQYssPacbjtKejfVui",
+      "is_error": false,
+      "output": "file:/etc/gitconfig\tfilter.lfs.process=git-lfs filter-process --skip\nfile:/etc/gitconfig\tfilter.lfs.required=true\nfile:/etc/gitconfig\tfilter.lfs.clean=git-lfs clean -- %f\nfile:/etc/gitconfig\tfilter.lfs.smudge=git-lfs smudge --skip -- %f\nfile:/etc/gitconfig\tincludeif.hasconfig:remote.*.url:https://gi...",
+      "output_chars": 2543,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DWbuHCidjwZ1RNDqvF9zz5",
+      "name": "Bash",
+      "input": "set -u\nreal=<path>\nt=$(mktemp -d <path>)\ncp -r $real/checkout $real/origin.git \"$t/\"\ncd \"$t/checkout\"\ngit remote set-url origin \"$t/origin.git\"\ngit config commit.gpgsign false\necho \"copy: $t\"; git rem...",
+      "input_chars": 1173,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DWbuHCidjwZ1RNDqvF9zz5",
+      "is_error": true,
+      "output": "Exit code 2\ncopy: <path>\norigin\t<path> (fetch)\norigin\t<path> (push)\n== before\n  HEAD=1d039c2 origin/main=1d039c2 lines=2 log=none\n== A: check ON, --dry-run\nsync: stamping data/inventory.txt\nsync: --dry-run, nothing written\n  exit=0\n  HEAD=1d039c2 origin/main=1d039c2 lines=2 log=none\n== change made\n1...",
+      "output_chars": 1621,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
