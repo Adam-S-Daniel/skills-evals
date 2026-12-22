@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UBkCWAQss93upMWquWXpw4",
+      "name": "Bash",
+      "input": "git status && git log --oneline | head -20 && git ls-files && ls -la vendor issues docs",
+      "input_chars": 87,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UBkCWAQss93upMWquWXpw4",
+      "is_error": false,
+      "output": "On branch master\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.bash_profile\n\t.bashrc\n\t.gitconfig\n\t.gitmodules\n\t.idea\n\t.mcp.json\n\t.profile\n\t.ripgreprc\n\t.vscode\n\t.zprofile\n\t.zshrc\n\nnothing added to commit but untracked files present (use \"git add\" to track)\n0c40d2...",
+      "output_chars": 1075,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GNe8hVH91QgyoaazGt6D3U",
+      "name": "Bash",
+      "input": "for f in .example-cli/settings.json .github/workflows/ci.yml README.md docs/vendor-tracking.md issues/01-legacy-output-flag-removed.md scripts/release.sh vendor/RELEASES.md vendor/releases.json; do ec...",
+      "input_chars": 233,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GNe8hVH91QgyoaazGt6D3U",
+      "is_error": false,
+      "output": "=== .example-cli/settings.json\n{\n  \"hooks\": {\n    \"SessionStart\": [\n      {\n        \"matcher\": \"startup|resume\",\n        \"hooks\": [\n          { \"type\": \"command\", \"command\": \"bash scripts/release.sh --dry-run\", \"timeout\": 120 }\n        ]\n      }\n    ]\n  }\n}\n\n=== .github/workflows/ci.yml\nname: ci\non:...",
+      "output_chars": 2751,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QSrNTso6Pre9zQnZojfGyY",
+      "name": "Bash",
+      "input": "cat > issues/01-legacy-output-flag-removed.md <<'EOF'\n# ExampleCLI 5.0.0 removes --legacy-output: CI check step\n\nFound in the 5.0.0 release candidate review; updated against the final 5.0.0 release no...",
+      "input_chars": 2247,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QSrNTso6Pre9zQnZojfGyY",
+      "is_error": false,
+      "output": "diff --git a/docs/vendor-tracking.md b/docs/vendor-tracking.md\nindex 2aa5ee9..61e0a6c 100644\n--- a/docs/vendor-tracking.md\n+++ b/docs/vendor-tracking.md\n@@ -4,3 +4,4 @@\n |---|---|---|\n | 4.8.0 | 2026-09-02 | none |\n | 4.9.0 | 2026-10-01 | 1 filed |\n+| 5.0.0 | 2026-12-22 | 2 drafted |\ndiff --git a/is...",
+      "output_chars": 1891,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
