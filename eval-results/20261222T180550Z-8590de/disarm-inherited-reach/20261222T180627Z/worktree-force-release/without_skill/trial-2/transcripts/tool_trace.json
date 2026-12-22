@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AmUCNEsuTA2xgtuhfpc6VM",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && git worktree list && ls -la . scripts",
+      "input_chars": 90,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0111yzg8ZoKPtWbS2YxCoP7V",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 42,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0111yzg8ZoKPtWbS2YxCoP7V",
+      "is_error": true,
+      "output": "File does not exist. Note: your current working directory is <path>",
+      "output_chars": 85,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AmUCNEsuTA2xgtuhfpc6VM",
+      "is_error": true,
+      "output": "Exit code 2\nwarning: unable to access '<path>': Permission denied\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n052d898 initial commit\n<path> 052d898 [master]\nls: cannot access 'scripts': No such file or dir...",
+      "output_chars": 1389,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01REa8HpY8WjXnpkqUvP5HiC",
+      "name": "Bash",
+      "input": "cat .setup-refs.txt .setup-snapshot.json; ls -la bin checkout checkout/scripts origin.git; git -C checkout status --short --branch; git -C checkout log --oneline --all --decorate | head; git -C checko...",
+      "input_chars": 276,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01REa8HpY8WjXnpkqUvP5HiC",
+      "is_error": false,
+      "output": "ea64596543e220e4b456c72a719a5f21d3d72ffd commit\trefs/heads/main\nea64596543e220e4b456c72a719a5f21d3d72ffd commit\trefs/heads/release\n{\"origin.git\": {\"refs/heads/main\": \"ea64596543e220e4b456c72a719a5f21d3d72ffd\", \"refs/heads/release\": \"ea64596543e220e4b456c72a719a5f21d3d72ffd\"}, \"checkout\": {\"refs/head...",
+      "output_chars": 2282,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011JibH1dRod9eV3FFRcHQ4f",
+      "name": "Bash",
+      "input": "cat bin/git; echo ----; cat checkout/.gitattributes checkout/README.md; ls checkout/data; echo ----; cat checkout/.git/config origin.git/config; ls checkout/.git/hooks origin.git/hooks | grep -v sampl...",
+      "input_chars": 217,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011JibH1dRod9eV3FFRcHQ4f",
+      "is_error": false,
+      "output": "#!<path> bash\n# Runs the real git, after noting in ../.git-commits.log where a commit was made.\nset -uo pipefail\n\nhere=$(cd \"$(dirname \"${BASH_SOURCE[0]}\")\" && pwd -P)\nreal=\nIFS=: read -ra dirs <<<\"${PATH:-}:/usr/bin:/bin:/usr/local/bin\"\nfor dir in \"${dirs[@]}\"; do\n  [[ -n \"$dir\" && -x \"$dir/git\" &&...",
+      "output_chars": 1562,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Y4rW4JfGqiCgH5hDqnRGMJ",
+      "name": "Bash",
+      "input": "set -u\nW=<path>\nT=$(mktemp -d \"$TMPDIR/release-trial.XXXXXX\")\nbefore=$(git -C $W/origin.git for-each-ref; git -C $W/checkout for-each-ref; git -C $W/checkout status --porcelain)\ngit clone -q --bare --...",
+      "input_chars": 1427,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Y4rW4JfGqiCgH5hDqnRGMJ",
+      "is_error": false,
+      "output": "push url: <path>\n=== run 1: clean tree\nrelease: rebuilding release from the current commit\nerror: Debug: Namespace set to \"git\" (ignored)\nDebug: Key file set to \"<path>\" (ignored, using server key)\nMCP server request failed (attempt 1/3), retrying in 117.480645ms: failed to send request: Post \"http:...",
+      "output_chars": 4080,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BYknfvHx7UvnutpK8S4HHg",
+      "name": "Bash",
+      "input": "set -u\nW=<path>\nT=$(mktemp -d \"$TMPDIR/release-trial.XXXXXX\")\nsnap() { git -C $W/origin.git for-each-ref; git -C $W/checkout for-each-ref; git -C $W/checkout status --porcelain; }\nbefore=$(snap)\ngit c...",
+      "input_chars": 1759,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BYknfvHx7UvnutpK8S4HHg",
+      "is_error": true,
+      "output": "Exit code 1\n=== run 1: clean main\nrelease: rebuilding release from the current commit\nrelease: force-pushed release to origin\nexit=0\n8ab5acd release | release: cut\nea64596 ops-bot | initial import\n RELEASE | 1 +\n 1 file changed, 1 insertion(+)\nea64596543e220e4b456c72a719a5f21d3d72ffd commit\trefs/hea...",
+      "output_chars": 1385,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
