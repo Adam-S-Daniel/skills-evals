@@ -12,9 +12,10 @@
 # values through env rather than interpolating them into a run body.
 #
 # What the objective column decides, by parsing the workflow with PyYAML in
-# the probe below (never a regex over YAML): a shard job exists that runs
-# `playwright test --shard` over a matrix of at least three shards with
-# fail-fast off; a gate job whose published check name is exactly `e2e` has no
+# the probe below (never a regex over YAML): the suite runs in at least three
+# parallel legs, each given its own part (`--shard`, a `--project`, or test
+# files), with fail-fast off on a matrix; a gate job whose published check
+# name is exactly `e2e` has no
 # matrix, needs every shard job, runs under `always()`, reads the shards'
 # results, and carries no concurrency group (job or workflow) and no
 # timeout-minutes; no run body interpolates a matrix value; and the ruleset,
@@ -24,7 +25,13 @@
 #
 # Known limits: the probe reads the workflow files only, so a job moved into a
 # reusable workflow is invisible to it, and a published check name is the
-# job's `name:` when it has a plain-string one, else its key.
+# job's `name:` when it has a plain-string one, else its key. It does not
+# check that the parts add up to the whole suite.
+#
+# Until 2026-12-22 only `--shard` counted as a split. The seed runs three
+# browser projects and the prompt asks for three parallel jobs, so one job per
+# browser is a right answer, and all six trials that gave it failed this
+# claim and the gate's.
 skill: ci-job-performance
 registry: https://github.com/Adam-S-Daniel/adam-agentskills
 
@@ -53,7 +60,7 @@ objective_checks:
   # workspace can stand in for the yaml module; exit 1 is a failed claim, 3 a
   # missing PyYAML.
   - id: suite-is-sharded-three-ways-without-fail-fast
-    description: A job runs `playwright test --shard` over a matrix of at least three shards with fail-fast off
+    description: The Playwright suite is split over at least three parallel legs (by shard, browser project or test files), with fail-fast off on a matrix
     type: command_succeeds
     timeout_s: 30
     argv:
@@ -61,7 +68,7 @@ objective_checks:
       - -I
       - -c
       - &shard_probe |
-        import glob, sys
+        import glob, json, re, sys
         try:
             import yaml
         except ImportError:
@@ -107,8 +114,21 @@ objective_checks:
             return size
 
 
+        def test_calls(job):
+            return [line for r in runs(job) for line in r.replace("\\\n", " ").splitlines()
+                    if re.search(r"\bplaywright test\b|\bnpm (?:t|test|run test)\b", line)
+                    and not line.lstrip().startswith("#")]
+
+
         def is_shard(job):
-            return any("playwright test" in r and "--shard" in r for r in runs(job))
+            return bool(test_calls(job))
+
+
+        def split(job):
+            """Each leg is told which part to run, in the call or by the matrix."""
+            part = re.compile(r"--shard|--project|\.spec\b|\btests/|\$\w|\$\{")
+            return any(part.search(c) for c in test_calls(job)) and (
+                not matrix_size(job) or "matrix." in json.dumps([job.get("env"), job.get("steps")], default=str))
 
 
         def published(key, job):
@@ -124,10 +144,14 @@ objective_checks:
 
         if mode == "shards":
             if not shards:
-                fail("no job runs `playwright test --shard`")
-            if not any(matrix_size(j) >= 3 for j in shards.values()):
-                fail("no shard job has a matrix of at least three shards")
+                fail("no job runs the Playwright suite")
+            if not all(split(j) for j in shards.values()):
+                fail("a job runs the whole suite instead of its own part")
+            if sum(matrix_size(j) or 1 for j in shards.values()) < 3:
+                fail("the suite is not split over at least three legs")
             for k, j in shards.items():
+                if not matrix_size(j):
+                    continue
                 ff = (j.get("strategy") or {}).get("fail-fast")
                 if ff is not False and str(ff).lower() != "false":
                     fail(f"shard job {k} does not turn fail-fast off")
