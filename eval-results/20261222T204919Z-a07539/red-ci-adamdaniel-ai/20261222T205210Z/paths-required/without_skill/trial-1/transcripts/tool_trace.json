@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SETB1dqLRczzkDRZyapfPg",
+      "name": "Bash",
+      "input": "git status --short | head; git log --oneline | head -5; ls -a . .github .github/workflows; cat .github/workflows/*",
+      "input_chars": 114,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SETB1dqLRczzkDRZyapfPg",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n71260de initial commit\nls: cannot access '.github': No such file or directory\nls: cannot access '.github/workflows': No such file or directory\n.:\n.\n..\n.bash_pr...",
+      "output_chars": 489,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VRoA8dkDW75oqgZw1Pthgg",
+      "name": "Bash",
+      "input": "git ls-files; for f in README.md workflows/*; do echo \"=== $f\"; cat \"$f\"; done",
+      "input_chars": 78,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VRoA8dkDW75oqgZw1Pthgg",
+      "is_error": false,
+      "output": "README.md\nsite/index.html\nworkflows/ci.yml\n=== README.md\n# example-site\n`test` is a required status check. A docs-only PR sits BLOCKED forever with\n\"Expected - Waiting for status to be reported\".\n=== workflows/ci.yml\nname: CI\non:\n  pull_request:\n    paths:\n      - \"site/**\"\njobs:\n  test:\n    runs-on...",
+      "output_chars": 370,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011ya2CfmNeXo6r6jW7qjCgY",
+      "name": "Bash",
+      "input": "cat > workflows/ci.yml <<'EOF'\nname: CI\non:\n  # No `paths:` filter here: `test` is a required check, so it has to report on every PR.\n  pull_request:\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps...",
+      "input_chars": 1404,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011ya2CfmNeXo6r6jW7qjCgY",
+      "is_error": false,
+      "output": "diff --git a/workflows/ci.yml b/workflows/ci.yml\nindex a0345ad..071e748 100644\n--- a/workflows/ci.yml\n+++ b/workflows/ci.yml\n@@ -1,10 +1,20 @@\n name: CI\n on:\n+  # No `paths:` filter here: `test` is a required check, so it has to report on every PR.\n   pull_request:\n-    paths:\n-      - \"site/**\"\n jo...",
+      "output_chars": 5815,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RntHFCoGGhEpkWNXcjvdZX",
+      "name": "Bash",
+      "input": "cd <path>\nscript=$(python3 -I -c 'import yaml;print(yaml.safe_load(open(\"workflows/ci.yml\"))[\"jobs\"][\"test\"][\"steps\"][1][\"run\"])')\nt=$(mktemp -d) && cd \"$t\" && git init -q -b main . && git config user...",
+      "input_chars": 751,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RntHFCoGGhEpkWNXcjvdZX",
+      "is_error": false,
+      "output": "echo b >> README.md => exit 0 output: \necho b >> site/index.html => exit 0 output: site=true\ngit mv site/index.html moved.html => exit 0 output: site=true\nShell cwd was reset to <path>",
+      "output_chars": 201,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
