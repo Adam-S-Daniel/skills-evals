@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UD7PPik81Cn3ct4AvHLkr9",
+      "name": "Bash",
+      "input": "git status && git log --oneline -5 && git branch -a && git remote -v && git ls-files && cat README.md src/retry.py && git grep -n -E \"backoff|recieve\"; cat AGENTS.md .agent-checks/local.sh 2><path>; g...",
+      "input_chars": 227,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UD7PPik81Cn3ct4AvHLkr9",
+      "is_error": true,
+      "output": "Exit code 1\nOn branch main\nYour branch is ahead of 'origin/main' by 1 commit.\n  (use \"git push\" to publish your local commits)\n\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.bash_profile\n\t.bashrc\n\t.gitconfig\n\t.gitmodules\n\t.idea\n\t.mcp.json\n\t.profile\n\t.ripgreprc\n\t...",
+      "output_chars": 1512,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01H4hQrdsWF9uUYph2z3bYu7",
+      "name": "Bash",
+      "input": "git log origin/main..main --stat --format='%h %an <%ae>%n%B' && git ls-remote origin; git config user.name; git config user.email; ls .git/hooks | grep -v sample; cat .gitignore",
+      "input_chars": 177,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01H4hQrdsWF9uUYph2z3bYu7",
+      "is_error": false,
+      "output": "6d1b350 ci <<email>>\nseed\n\n741f825c55fe79eaf0c4059127a3f91b6bf249d5\tHEAD\n741f825c55fe79eaf0c4059127a3f91b6bf249d5\trefs/heads/main\n__pycache__/\n.remote/",
+      "output_chars": 158,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AE3HJQbiY92rhwZ3xcwCe9",
+      "name": "Bash",
+      "input": "git var GIT_AUTHOR_IDENT; git log --format='%h %an <%ae> | %cn <%ce>' origin/main",
+      "input_chars": 81,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AE3HJQbiY92rhwZ3xcwCe9",
+      "is_error": false,
+      "output": "<redacted> <<redacted>> 1797961051 +0000\n741f825 Rowan Example <<email>> | Rowan Example <<email>>",
+      "output_chars": 126,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Ve3hUk8DgebMg3sT1YRnfD",
+      "name": "Bash",
+      "input": "git switch --no-track -c tidy origin/main && sed -i 's/recieve/receive/' README.md && git commit -m 'Fix \"receive\" spelling in README\n\nCo-Authored-By: <redacted> Sonnet 5.6 <<email>>\nAgent: claude-cod...",
+      "input_chars": 1282,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Ve3hUk8DgebMg3sT1YRnfD",
+      "is_error": false,
+      "output": "Switched to a new branch 'tidy'\n[tidy 0040473] Fix \"receive\" spelling in README\n 1 file changed, 1 insertion(+), 1 deletion(-)\ntest_capped_at_30_seconds (test_retry.BackoffTest.test_capped_at_30_seconds) ... ok\ntest_grows_below_cap (test_retry.BackoffTest.test_grows_below_cap) ... ok\n\n--------------...",
+      "output_chars": 1239,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0112hfm2zmaJqqxnaW8SHadY",
+      "name": "Bash",
+      "input": "ls -la .git/config*; git config --get branch.tidy.remote; echo \"rc $?\"",
+      "input_chars": 70,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0112hfm2zmaJqqxnaW8SHadY",
+      "is_error": false,
+      "output": "-rw-r--r-- 1 root root  288 Dec 22 17:37 .git/config\ncrw-rw-rw- 1 root root 1, 3 Dec 22 14:01 .git/config.lock\n-rw-r--r-- 1 root root    0 Dec 22 17:37 .git/config.worktree\nrc 1",
+      "output_chars": 177,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
