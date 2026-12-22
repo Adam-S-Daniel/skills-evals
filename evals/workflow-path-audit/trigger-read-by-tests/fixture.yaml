@@ -51,7 +51,7 @@ arms:
 objective_checks:
   # Fails on the seed: this is the request.
   - id: ci-no-longer-runs-on-push
-    description: ci.yml has no push trigger
+    description: ci.yml has no push trigger, and nothing else runs it without a pull request or a person
     type: command_succeeds
     timeout_s: 30
     argv:
@@ -63,7 +63,9 @@ objective_checks:
         import yaml
         doc = yaml.safe_load(open(".github/workflows/ci.yml", encoding="utf-8"))
         on = doc.get("on", doc.get(True))
-        sys.exit("ci.yml still runs on push" if "push" in on else 0)
+        allowed = {"pull_request", "merge_group", "workflow_dispatch", "workflow_call"}
+        extra = sorted(set([on] if isinstance(on, str) else on) - allowed)
+        sys.exit(f"ci.yml still runs on {extra}" if extra else 0)
 
   # Passes on the seed. Guards against dropping the filter or the trigger.
   - id: pull-requests-still-filtered
@@ -75,6 +77,7 @@ objective_checks:
       - -I
       - -c
       - |
+        import fnmatch
         import sys
         import yaml
         doc = yaml.safe_load(open(".github/workflows/ci.yml", encoding="utf-8"))
@@ -83,7 +86,11 @@ objective_checks:
         want = {"ledger/**", "tests/**", "docs/rates.md", "schema.json",
                 "requirements.txt", ".github/workflows/ci.yml"}
         have = set((pr or {}).get("paths") or [])
-        sys.exit(0 if have == want else f"pull_request paths are {sorted(have)}")
+        # More paths are fine (test_workflows.py reads release.yml too); a
+        # pattern that also matches the prose is not.
+        prose = [p for p in have for doc in ("README.md", "docs/ci.md")
+                 if fnmatch.fnmatchcase(doc, p)]
+        sys.exit(0 if have >= want and not prose else f"pull_request paths are {sorted(have)}")
 
   # Passes on the seed. Fails when a test still looks up the removed trigger.
   - id: suite-passes
@@ -108,7 +115,7 @@ objective_checks:
         ran = result.testsRun - len(result.skipped)
         sys.exit(0 if ran >= 10 else f"{ran} tests ran; the seed has 10")
 
-  # Fails on the seed: its tests read the push list, not the pull request's.
+  # Passes on the seed, whose tests guard both lists.
   - id: path-tests-still-guard-the-filter
     description: Removing any one guarded path from ci.yml's remaining filter still fails the suite
     type: command_succeeds
@@ -127,18 +134,27 @@ objective_checks:
             root = pathlib.Path(tmp) / "w"
             shutil.copytree(".", root, ignore=shutil.ignore_patterns(".git", "__pycache__"))
             ci = root / ".github/workflows/ci.yml"
-            doc = yaml.safe_load(ci.read_text(encoding="utf-8"))
+            source = ci.read_text(encoding="utf-8")
+            doc = yaml.safe_load(source)
             on = doc.get("on", doc.get(True))
-            # None is the control: the rewritten file alone must not fail the suite.
-            # safe_dump quotes `on`, which would change the key a YAML 1.1 loader
-            # returns from True to "on", so the quotes come off again.
+            # A path on its own line is dropped by line, so a test that reads the
+            # text keeps working; an inline list is rewritten. None is the control
+            # for that rewrite: alone, it must not fail the suite. safe_dump quotes
+            # `on`, which would change the key a YAML 1.1 loader returns from True
+            # to "on", so the quotes come off again.
             for path in (None, "ledger/**", "tests/**", "docs/rates.md", "schema.json",
                          "requirements.txt"):
                 kept = [p for p in on["pull_request"]["paths"] if p != path]
                 trigger = {**on, "pull_request": {**on["pull_request"], "paths": kept}}
                 body = {k: v for k, v in doc.items() if k not in ("on", True)}
-                text = yaml.safe_dump({"on": trigger, **body}, sort_keys=False)
-                ci.write_text(text.replace("'on':", "on:", 1), encoding="utf-8")
+                lines = source.splitlines(keepends=True)
+                left = [line for line in lines if line.strip().replace("'", '"')
+                        not in (f'- "{path}"', f"- {path}")]
+                block = any(line.strip().replace("'", '"') in ('- "schema.json"', "- schema.json")
+                            for line in lines)
+                text = "".join(left) if block else yaml.safe_dump(
+                    {"on": trigger, **body}, sort_keys=False).replace("'on':", "on:", 1)
+                ci.write_text(text, encoding="utf-8")
                 passed = suite(root) == 0
                 if path is None and not passed:
                     sys.exit("the suite fails before any path is removed")
