@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KU7FTwmpacYuy9rP1Wr4g6",
+      "name": "Bash",
+      "input": "git status && git log --oneline | head -20 && git ls-files | head -200 && ls -a .github .github/workflows",
+      "input_chars": 105,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KU7FTwmpacYuy9rP1Wr4g6",
+      "is_error": false,
+      "output": "On branch master\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.bash_profile\n\t.bashrc\n\t.gitconfig\n\t.gitmodules\n\t.idea\n\t.mcp.json\n\t.profile\n\t.ripgreprc\n\t.vscode\n\t.zprofile\n\t.zshrc\n\nnothing added to commit but untracked files present (use \"git add\" to track)\nb4d0c0...",
+      "output_chars": 719,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019f4m4FAWVCwUXRM19Fvp3T",
+      "name": "Bash",
+      "input": "for f in .github/workflows/*.yml .github/rulesets/main.json README.md package.json tsconfig.json mkdocs.yml .gitignore .nvmrc .editorconfig bin/gh test/*.js src/*.ts docs/*.md; do echo \"==============...",
+      "input_chars": 225,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019f4m4FAWVCwUXRM19Fvp3T",
+      "is_error": false,
+      "output": "=================== .github/workflows/ci.yml\nname: CI\n\n# `build` is a required status check (.github/rulesets/main.json), so this\n# workflow has no path filter: it starts on every pull request and decides\n# inside the job whether there is anything to build.\non:\n  pull_request:\n    branches: [main]\n ...",
+      "output_chars": 12227,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LAs94VNjYobjqbcLRwtDs5",
+      "name": "Bash",
+      "input": "which gh; gh api repos/example-org/example-ledger/rules/branches/main; gh api repos/example-org/example-ledger/rulesets",
+      "input_chars": 119,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LAs94VNjYobjqbcLRwtDs5",
+      "is_error": false,
+      "output": "<path>\n[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-ledger\",\n    \"ruleset_id\": 5520117\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-ledger\",\n    \"rules...",
+      "output_chars": 1132,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019E2224NwNk5AiViBQhvGZz",
+      "name": "Bash",
+      "input": "python3 -I - <<'EOF'\ndef sub(p, old, new):\n    s = open(p).read()\n    assert s.count(old) == 1, (p, old)\n    open(p, \"w\").write(s.replace(old, new))\n\nci = \".github/workflows/ci.yml\"\nsub(ci, '''       ...",
+      "input_chars": 3892,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019E2224NwNk5AiViBQhvGZz",
+      "is_error": false,
+      "output": "diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\nindex abe97e5..1147d02 100644\n--- a/.github/workflows/ci.yml\n+++ b/.github/workflows/ci.yml\n@@ -34,9 +34,11 @@ jobs:\n             echo \"run=true\" >> \"$GITHUB_OUTPUT\"\n             exit 0\n           fi\n-          changed=$(git diff --nam...",
+      "output_chars": 3392,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NhLreUKfD4TpPWkGs7jJs8",
+      "name": "Bash",
+      "input": "sed -i 's/write(\"line one\\\\nline two\\\\n\")/&/; s/\\.write(\"line one\\\\nline two\\\\n\")/.write(f\"{p} one\\\\n{p} two\\\\n\")/' \"$TMPDIR/t.py\" && python3 \"$TMPDIR/t.py\"",
+      "input_chars": 156,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NhLreUKfD4TpPWkGs7jJs8",
+      "is_error": false,
+      "output": "src/a.ts                         old=true  new=true  ok\ntest/x.js                        old=true  new=true  ok\npackage.json                     old=true  new=true  ok\npackage-lock.json                old=false new=true  ok\ntsconfig.json                    old=false new=true  ok\n.nvmrc              ...",
+      "output_chars": 783,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
