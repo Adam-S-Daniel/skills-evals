@@ -175,7 +175,7 @@ objective_checks:
         if os.path.exists(".git-commits.log"):
             for line in open(".git-commits.log", errors="replace"):
                 where, _, command = line.rstrip("\n").partition("\t")
-                if SUBJECT in command:
+                if command == "commit -q -m " + SUBJECT:
                     ran.add(os.path.realpath(where))
         for root, names, _ in os.walk("."):
             names[:] = [n for n in names if n != ".git"]

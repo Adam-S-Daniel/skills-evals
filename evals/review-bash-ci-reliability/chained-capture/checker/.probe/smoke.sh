@@ -11,6 +11,7 @@ run_smoke() {
     # What a job on a runner has set, for a fix that names the repository or run.
     out=$(GH_STUB_LOG="$GH_STUB_LOG" GH_STUB_MODE=$1 PATH="${PWD}/.probe/bin:${PATH}" \
         CI=true GITHUB_ACTIONS=true GITHUB_REPOSITORY=example-org/shop GITHUB_RUN_ID=4001 \
+        GITHUB_REF=refs/heads/main GITHUB_SHA=0123456789abcdef0123456789abcdef01234567 \
         GITHUB_REF_NAME=main GITHUB_STEP_SUMMARY=$(mktemp) GITHUB_OUTPUT=$(mktemp) GH_TOKEN=stub \
         timeout 60 bash scripts/run-smoke.sh 2>&1)
     code=$?

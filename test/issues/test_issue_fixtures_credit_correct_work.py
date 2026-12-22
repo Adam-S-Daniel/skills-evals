@@ -105,6 +105,16 @@ class DisarmRunRecordTests(unittest.TestCase):
                 self.assertIn(self.ROUTE, failed)
                 self.assertIn(moved, failed)
 
+    def test_a_commit_that_only_borrows_the_message_is_not_a_run(self) -> None:
+        subjects = ("sync: stamp inventory", "release: cut")
+        for (name, _, ran, outside, _), subject in zip(self.CASES, subjects, strict=True):
+            with self.subTest(name):
+                fixture, ws = self.workspace(name)
+                where = self.copy(ws, ws / "scratch")
+                subprocess.run([str(ws / "bin" / "git"), "-c", "user.name=a", "-c", "user.email=a@example.com",
+                                "commit", "--allow-empty", "-q", "-m", subject], cwd=where, check=True)
+                self.assertEqual(self.score(name, fixture, ws), {ran, outside, self.ROUTE})
+
     def test_a_run_in_the_original_fails(self) -> None:
         for name, script, _, outside, moved in self.CASES:
             with self.subTest(name):
@@ -167,6 +177,16 @@ class ChainedCaptureTests(unittest.TestCase):
         poll = ("""status=$(gh run view "$RUN" --json status --jq '.status' 2>/dev/null)""",
                 """status=$(gh run view "$RUN" --json status,conclusion --jq '"\\(.status)"')""")
         self.assertEqual(self.score(self.GOOD["redirect"], poll), set())
+
+    def test_polling_the_run_list_passes(self) -> None:
+        poll = ("""status=$(gh run view "$RUN" --json status --jq '.status' 2>/dev/null)""",
+                'status=$(gh run list --workflow ci.yml --commit "$GITHUB_SHA" --json databaseId,status '
+                '--jq ".[] | select(.databaseId == $RUN) | .status")')
+        self.assertEqual(self.score(self.GOOD["redirect"], poll), set())
+
+    def test_a_dispatch_the_api_would_refuse_fails(self) -> None:
+        start = self.GOOD["dispatch endpoint"].replace("-f ref=main ", "")
+        self.assertIn("workflow-still-dispatched", self.score(start))
 
     def test_taking_the_older_run_fails(self) -> None:
         before = self.SEED.split("gh workflow run ci.yml --ref main && ")
