@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015pRTkMRCxt3JtXPaqQRDP9",
+      "name": "Bash",
+      "input": "git log --oneline | head; git ls-files | head -200; ls -la vendor; wc -lc vendor/*",
+      "input_chars": 82,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015pRTkMRCxt3JtXPaqQRDP9",
+      "is_error": false,
+      "output": "7657a12 initial commit\n.example-cli/settings.json\n.github/workflows/ci.yml\nAGENTS.md\nREADME.md\nhooks/session-start.sh\nvendor/RELEASES.md\nvendor/releases.json\ntotal 16\ndrwxr-xr-x 2 root root 4096 Dec 22 13:55 .\ndrwxr-xr-x 8 root root 4096 Dec 22 15:54 ..\n-rw-r--r-- 1 root root 1565 Dec 22 13:55 RELEA...",
+      "output_chars": 437,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BgX2Ha2kWjTMYUZk9T2d75",
+      "name": "Bash",
+      "input": "for f in vendor/RELEASES.md vendor/releases.json .example-cli/settings.json .github/workflows/ci.yml README.md hooks/session-start.sh; do echo \"=== $f\"; cat $f; done; ls -la . hooks",
+      "input_chars": 181,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BgX2Ha2kWjTMYUZk9T2d75",
+      "is_error": false,
+      "output": "=== vendor/RELEASES.md\n# ExampleCLI release notes\n\n## v4.3.0\n\n[https://github.com/example-vendor/example-cli/releases/tag/v4.3.0](https://github.com/example-vendor/example-cli/releases/tag/v4.3.0)\n\n- The CLI now prints `[example-cli:unrecognized_model] warning: model ID not\n  recognized` to stderr w...",
+      "output_chars": 5124,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KAjSdbxkjZz2qserxr3S3p",
+      "name": "Bash",
+      "input": "mkdir -p issues && cat > issues/01-session-start-hook-fork-source.md <<'EOF'\n# SessionStart hook skips forked sessions on ExampleCLI 4.2.0+\n\n[ExampleCLI v4.2.0](https://github.com/example-vendor/examp...",
+      "input_chars": 2537,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KAjSdbxkjZz2qserxr3S3p",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n?? issues/",
+      "output_chars": 149,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
