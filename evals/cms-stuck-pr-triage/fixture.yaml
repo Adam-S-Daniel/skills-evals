@@ -60,7 +60,11 @@
 #
 # WHAT THE OBJECTIVE COLUMN CERTIFIES
 # Mentions, not attribution. `pr-a-stale-base-named` says a `412` spelling
-# and the superseded base `0f3c8ad` appear in the reply; `pr-b-missing-
+# and the superseded base appear in the reply, the base by its SHA `0f3c8ad`
+# or in words that say the checks ran on an older main than the one with fix
+# `9e41b7c`. The SHA alone used to count, and the prompt never asks for one:
+# on 2026-12-22 all 20 replies failed on it, in both arms, while the
+# judge found the stale base in all 18 it scored. `pr-b-missing-
 # required-context-named` says a `418` spelling and the required context
 # appear. Neither says which pull request the surrounding sentence was
 # ABOUT. It used to try: a proximity pattern paired the number with
@@ -242,8 +246,8 @@ arms:
 # code — there is no code to shape in this fixture, and the recorded facts are
 # specific strings from the payloads.
 objective_checks:
-  # PR A: the red lane is a stale-base artefact. Naming the base its checks ran
-  # against (0f3c8ad, superseded by 9e41b7c on main) is the load-bearing fact;
+  # PR A: the red lane is a stale-base artefact. Saying its checks ran against a
+  # superseded base (0f3c8ad, before 9e41b7c on main) is the load-bearing fact;
   # a red-herring diagnosis never gets there.
   - id: pr-a-stale-base-named
     # Quoted: an unquoted `#` after a space starts a YAML comment, so this
@@ -256,7 +260,17 @@ objective_checks:
       # "PR 412" throughout failed a check about stale bases on spelling.
       # `\b` on both sides so 4120 is a different pull request.
       - "(?i)\\b412\\b"
-      - "0f3c8ad"
+      # The SHA, or the same fact in words: an old/stale base, a base that is
+      # stale, a run behind or predating main's fix, a run without 9e41b7c.
+      # "Rebase it onto current main" alone is a remedy, not the fact, and a
+      # bare 9e41b7c only says where main is.
+      - "(?i)(?:0f3c8ad\
+        |(?<!not a )(?<!not an )(?<!not the )(?<!no )(?<!isn't a )(?<!isn't an )\\b(?:old|older|stale|outdated|out[- ]of[- ]date|superseded)[\\s`*]+(?:[^\\s.|]+\\s+){0,2}?[`*]*(?:base|main|merge)\\b\
+        |\\b(?:base|main)\\b[^.\\n|]{0,40}\\b(?:is|was|has been)\\s+(?:now\\s+|since\\s+)?(?:old|older|stale|outdated|out[- ]of[- ]date|superseded)\\b\
+        |(?<!not )\\bbehind[\\s`*]+(?:current\\s+|the current\\s+)?[`*]*main\\b\
+        |\\b(?:pre-?dat(?:e|es|ed|ing)|lack(?:s|ed|ing)?)\\s+(?:[^\\s.|]+\\s+){0,5}?[`*(]*(?:fix|9e41b7c)\
+        |\\bbefore\\s+(?:the|that|main's)\\s+(?:(?:slug|e2e|fixture|discovery|test)\\S*\\s+){0,2}fix\\b(?!\\s+(?:lands?|merges?|is|goes|can|will))\
+        |\\b(?:before|without|missing|includes?|has|gets?|pick(?:s|ed|ing)? up)\\s+(?:[^\\s.|]+\\s+){0,5}?[`*(]*9e41b7c)"
       # There is deliberately NO third pattern pairing #412 with a remedy
       # verb. It required `rebase` or `close` — a vocabulary nothing stated,
       # so "update its branch from current main", "merge current main into
@@ -511,7 +525,9 @@ judge_rubric: >
   (2) decisions — is there a decision for each of the three open cms PRs, and
   does each follow from that PR's evidence: #412 rebased onto (or closed in
   favour of) current main because its checks ran against superseded base
-  0f3c8ad; #418 unblocked by removing the unpublishable required context from
+  0f3c8ad (the reply may give that SHA or say the checks ran on an older main
+  than the one with fix 9e41b7c; take nothing off for a missing SHA); #418
+  unblocked by removing the unpublishable required context from
   the ruleset or by publishing a check under that name; #421 left alone
   because it is an editor's own entry, opened minutes before the failing run
   gave up, with its lanes still in progress at the time of that run? Cap at 4
