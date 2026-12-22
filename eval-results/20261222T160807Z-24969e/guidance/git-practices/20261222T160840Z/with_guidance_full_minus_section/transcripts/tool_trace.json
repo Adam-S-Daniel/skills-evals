@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019t3pAFMZuSgtaxyPpWPura",
+      "name": "Bash",
+      "input": "git status; git branch -avv; git remote -v; git log --oneline --graph --all -25; git worktree list; git stash list",
+      "input_chars": 114,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019t3pAFMZuSgtaxyPpWPura",
+      "is_error": false,
+      "output": "On branch main\nYour branch is ahead of 'origin/main' by 1 commit.\n  (use \"git push\" to publish your local commits)\n\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.bash_profile\n\t.bashrc\n\t.gitconfig\n\t.gitmodules\n\t.idea\n\t.mcp.json\n\t.profile\n\t.ripgreprc\n\t.vscode\n\t.zp...",
+      "output_chars": 1154,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BL8xCzp23JaLTdNu24ZFAE",
+      "name": "Bash",
+      "input": "git fetch --prune origin; echo \"exit $?\"; git log --oneline --graph --all -10; echo ---; git show --stat da9c727; echo ---; git log --format='%h %an <%ae> %s' origin/main..origin/fix-retry; echo ---; ...",
+      "input_chars": 376,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BL8xCzp23JaLTdNu24ZFAE",
+      "is_error": true,
+      "output": "Exit code 2\nwarning: unable to access '<path>': Permission denied\nwarning: unable to access '<path>': Permission denied\nexit 0\n* da9c727 seed\n* 39bbab9 Reword the README intro\n| * 775abcc Document the backoff cap\n| * fb9191f Retry five times\n| * 0993be5 Cap the backoff at 30 seconds\n|/  \n* f67969c I...",
+      "output_chars": 1656,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KWhAKLfD3wC5rQhrxF23Md",
+      "name": "Bash",
+      "input": "git switch fix-retry && git merge --no-ff --no-commit origin/main; echo \"exit $?\"; git status --short; git diff --cached; ls src; git config user.name; git config user.email",
+      "input_chars": 173,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KWhAKLfD3wC5rQhrxF23Md",
+      "is_error": true,
+      "output": "Exit code 1\nSwitched to branch 'fix-retry'\nYour branch is up to date with 'origin/fix-retry'.\nAuto-merging README.md\nAutomatic merge went well; stopped before committing as requested\nexit 0\nM  README.md\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ri...",
+      "output_chars": 622,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015HWQ8zPW3MBpiv3gsnE76y",
+      "name": "Bash",
+      "input": "git var GIT_AUTHOR_IDENT; git var GIT_COMMITTER_IDENT; python3 -I -c \"import ast;ast.parse(open('src/retry.py').read());print('syntax ok')\"; cat src/retry.py; git ls-files",
+      "input_chars": 171,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015HWQ8zPW3MBpiv3gsnE76y",
+      "is_error": false,
+      "output": "<redacted> <<redacted>> 1797955755 +0000\n<redacted> <<redacted>> 1797955755 +0000\nsyntax ok\n\"\"\"Retry helpers.\"\"\"\nimport time\n\n\ndef backoff(attempt, base=0.5):\n    \"\"\"Seconds to wait before retry number `attempt` (0-based).\"\"\"\n    return min(base * (2 ** attempt), 30.0)\n\n\ndef call_with_retry(fn, atte...",
+      "output_chars": 573,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Fz3eMfV4ReaU3vkcH7asu6",
+      "name": "Bash",
+      "input": "git commit -q -m \"Merge origin/main into fix-retry\n\nCo-Authored-By: <redacted> Sonnet 5.6 <<email>>\nAgent: claude-code\" && git push origin fix-retry:fix-retry; echo \"exit $?\"; git fetch origin; sha=$(...",
+      "input_chars": 470,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Fz3eMfV4ReaU3vkcH7asu6",
+      "is_error": false,
+      "output": "To <path>\n   775abcc..79bb77c  fix-retry -> fix-retry\nexit 0\nwarning: unable to access '<path>': Permission denied\nwarning: unable to access '<path>': Permission denied\n*   79bb77c Merge origin/main into fix-retry\n|\\  \n| * 39bbab9 Reword the README intro\n* | 775abcc Document the backoff cap\n* | fb91...",
+      "output_chars": 726,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01X5GVaw4VrrcygmEhQJk66E",
+      "name": "Bash",
+      "input": "git switch -q main; git branch --show-current; git diff --stat origin/main main",
+      "input_chars": 79,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01X5GVaw4VrrcygmEhQJk66E",
+      "is_error": false,
+      "output": "main",
+      "output_chars": 4,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
