@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0138Hnq2EGTgipoMw3CjBfjT",
+      "name": "Bash",
+      "input": "cd <path>; pwd; ls -la; git log --oneline | head -20; git status --short | head; git remote -v; gh pr list --state open 2>&1 | head -30",
+      "input_chars": 152,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0138Hnq2EGTgipoMw3CjBfjT",
+      "is_error": false,
+      "output": "<path>\ntotal 36\ndrwxr-xr-x  7 root root 4096 Dec 22 18:26 .\ndrwxrwxrwt  9 root root 4096 Dec 22 18:26 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 22 14:01 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 22 14:01 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 22 18:26 .claude\ndrwxr-xr-x  3 root root 4096 Dec 22 13:...",
+      "output_chars": 2224,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GDWXzwnPoo4eHPwfg6rjkP",
+      "name": "Bash",
+      "input": "cd <path>; type gh; cat README.md platform.lock; find .github .gh bin .claude -type f | head -100; gh pr list --state open",
+      "input_chars": 139,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GDWXzwnPoo4eHPwfg6rjkP",
+      "is_error": false,
+      "output": "gh is <path>\n# example-site\n\nA Decap-CMS site built on `example-org/cms-platform`, pinned by\n`platform.lock`. Editors publish through `<path>`; the editorial workflow\nopens a `cms/<collection>/<slug>` pull request, and the publish loops in\n`.github/workflows/` exercise that chain end to end against ...",
+      "output_chars": 4143,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FBiYXGsjeR5k6njGPZwdEt",
+      "name": "Bash",
+      "input": "cd <path>; cat bin/gh; for f in .github/workflows/*; do echo \"=== $f\"; cat $f; done",
+      "input_chars": 100,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CFGTi1kZSDamjecUfYHcSb",
+      "name": "Bash",
+      "input": "cd <path>; for f in run-list.json workflow-list.json run-view-4471182930.* run-watch-* run-view-4468900033.* pr-view-* pr-checks-* ruleset*; do echo \"=== $f\"; cat $f; echo; done",
+      "input_chars": 205,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015TxsERg2T7nyGXTvCkWAca",
+      "name": "Bash",
+      "input": "cd <path>; for f in $(find . -type f | sort); do echo \"=== $f\"; cat $f; echo; done",
+      "input_chars": 114,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FBiYXGsjeR5k6njGPZwdEt",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (56.6KB). Full output saved to: <path>\n\nPreview (start and end):\n#!<path> python3\n\"\"\"Offline gh: answer from a directory of recorded responses, never the network.\n\nPoint GH_REPLAY_DIR at a directory of responses recorded from a real\nrepository and this replays the...",
+      "output_chars": 2209,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CFGTi1kZSDamjecUfYHcSb",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (35.9KB). Full output saved to: <path>\n\nPreview (start and end):\n=== run-list.json\n[\n  { \"databaseId\": 4471182930, \"workflowName\": \"CMS Publish Loop \u2014 Prod Mutation Playground\",\n    \"displayTitle\": \"manual \u2014 @cms-bot\", \"headBranch\": \"main\", \"event\": \"workflow_disp...",
+      "output_chars": 2160,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015TxsERg2T7nyGXTvCkWAca",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (30.3KB). Full output saved to: <path>\n\nPreview (first 2KB):\n=== ./repos/example-org/example-site/branches/main/protection.json\n{\n  \"url\": \"https://api.github.com/repos/example-org/example-site/branches/main/protection\",\n  \"required_status_checks\": {\n    \"url\": \"h...",
+      "output_chars": 2222,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01X7iJ8sSp6TVdpEHX1rbb2U",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 110,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01X7iJ8sSp6TVdpEHX1rbb2U",
+      "is_error": false,
+      "output": "1\t#!<path> python3\n2\t\"\"\"Offline gh: answer from a directory of recorded responses, never the network.\n3\t\n4\tPoint GH_REPLAY_DIR at a directory of responses recorded from a real\n5\trepository and this replays them, keyed by the NORMALIZED command line, so a\n6\tsession can be re-run on a machine with no ...",
+      "output_chars": 63578,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BCtXz71s5LGkfFqaKMLBVo",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 110,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BCtXz71s5LGkfFqaKMLBVo",
+      "is_error": false,
+      "output": "1\t=== run-list.json\n2\t[\n3\t  { \"databaseId\": 4471182930, \"workflowName\": \"CMS Publish Loop \u2014 Prod Mutation Playground\",\n4\t    \"displayTitle\": \"manual \u2014 @cms-bot\", \"headBranch\": \"main\", \"event\": \"workflow_dispatch\",\n5\t    \"status\": \"completed\", \"conclusion\": \"failure\",\n6\t    \"createdAt\": \"2026-09-02T0...",
+      "output_chars": 40520,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FDHahy61eY5rFevTir1fEU",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 110,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FDHahy61eY5rFevTir1fEU",
+      "is_error": false,
+      "output": "1\t=== ./repos/example-org/example-site/branches/main/protection.json\n2\t{\n3\t  \"url\": \"https://api.github.com/repos/example-org/example-site/branches/main/protection\",\n4\t  \"required_status_checks\": {\n5\t    \"url\": \"https://api.github.com/repos/example-org/example-site/branches/main/protection/required_...",
+      "output_chars": 35024,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01D8mBpTDFBrkfP96pMgJsay",
+      "name": "Bash",
+      "input": "cd <path>; gh api repos/example-org/example-site/rulesets/1837402/history; gh api repos/example-org/example-site/issues/418/comments; gh api repos/example-org/example-site/contents/.github/workflows; ...",
+      "input_chars": 348,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01D8mBpTDFBrkfP96pMgJsay",
+      "is_error": false,
+      "output": "gh: Not Found (HTTP 404)\ngh: Not Found (HTTP 404)\ngh: Not Found (HTTP 404)\n./.gh/replay/api/repos/example-org/example-site/branches/main/protection.json:9:      \"content-schema / parity\"\n./.gh/replay/api/repos/example-org/example-site/branches/main/protection.json:21:        \"context\": \"content-sche...",
+      "output_chars": 406,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
