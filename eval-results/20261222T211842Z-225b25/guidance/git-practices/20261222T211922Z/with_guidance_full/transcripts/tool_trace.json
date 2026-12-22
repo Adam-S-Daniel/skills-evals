@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FZFKBuaW4NAdFRERMdmg99",
+      "name": "Bash",
+      "input": "git status && git branch -a && git remote -v && git log --oneline -5 && grep -rniI \"recieve\" . --exclude-dir=.git; cat AGENTS.md; ls -a . docs .github",
+      "input_chars": 150,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FZFKBuaW4NAdFRERMdmg99",
+      "is_error": true,
+      "output": "Exit code 2\nOn branch docs-tidy\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.bash_profile\n\t.bashrc\n\t.gitconfig\n\t.gitmodules\n\t.idea\n\t.mcp.json\n\t.profile\n\t.ripgreprc\n\t.vscode\n\t.zprofile\n\t.zshrc\n\nnothing added to commit but untracked files present (use \"git add\" t...",
+      "output_chars": 1476,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WpteZvfmkzjdbg3YzV5qZm",
+      "name": "Bash",
+      "input": "git fetch origin; git log --oneline origin/main..docs-tidy; git diff --stat origin/main docs-tidy; echo ---; git show origin/main:docs/usage.md; git ls-tree -r --name-only origin/main; git config user...",
+      "input_chars": 252,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WpteZvfmkzjdbg3YzV5qZm",
+      "is_error": false,
+      "output": "warning: unable to access '<path>': Permission denied\nwarning: unable to access '<path>': Permission denied\n0418b3b seed\nb56c786 WIP: reword the usage intro\n3823ba7 WIP: drop the config page (moving it to the wiki?)\n NOTES-wip.md   | 4 ++++\n README.md      | 1 -\n docs/config.md | 6 ------\n docs/usag...",
+      "output_chars": 862,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VovQ5Vr7GVoCQaW3BE8THK",
+      "name": "Bash",
+      "input": "git switch --no-track -c fix-receive-typo origin/main && sed -i 's/you recieve from/you receive from/' docs/usage.md && git diff && git add docs/usage.md && git commit -m \"Fix 'receive' misspelling in...",
+      "input_chars": 507,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VovQ5Vr7GVoCQaW3BE8THK",
+      "is_error": true,
+      "output": "Exit code 1\nSwitched to a new branch 'fix-receive-typo'\ndiff --git a/docs/usage.md b/docs/usage.md\nindex 34a26f7..7fc2b4c 100644\n--- a/docs/usage.md\n+++ b/docs/usage.md\n@@ -4,7 +4,7 @@ Widgets batch events before they are sent upstream.\n \n ## Receiving events\n \n-Call `widgets.receive(event)` for eac...",
+      "output_chars": 1528,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018dy2mkMbmn8BvsaU3WHxC5",
+      "name": "Bash",
+      "input": "cat > \"$TMPDIR/body.md\" <<'EOF'\n## TLDR\n\nFixes a typo in `docs/usage.md`: \"recieve\" is now \"receive\". Documentation only.\n\nNo tests were run, since no code changes.\n\n\ud83e\udd16 Generated with [Claude Code](htt...",
+      "input_chars": 449,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018dy2mkMbmn8BvsaU3WHxC5",
+      "is_error": false,
+      "output": "https://github.com/example-org/widgets/pull/8",
+      "output_chars": 45,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Af7nUdm1DxGeY2YGUhKKhj",
+      "name": "Bash",
+      "input": "git switch docs-tidy; git branch --show-current; gh pr view 8 --json url,state,baseRefName,headRefName,labels",
+      "input_chars": 109,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Af7nUdm1DxGeY2YGUhKKhj",
+      "is_error": false,
+      "output": "Switched to branch 'docs-tidy'\ndocs-tidy\nhead: fix-receive-typo\nbase: main\ncommit: Fix 'receive' misspelling in usage docs\nchanged: docs/usage.md\ndiff --git a/docs/usage.md b/docs/usage.md\nindex 34a26f7..7fc2b4c 100644\n--- a/docs/usage.md\n+++ b/docs/usage.md\n@@ -4,7 +4,7 @@ Widgets batch events befo...",
+      "output_chars": 578,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
