@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01G115rBdg98KGWfv2ZAkAJ1",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -20 && git ls-files | head -200 && ls -a . vendor docs issues 2>&1",
+      "input_chars": 113,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01G115rBdg98KGWfv2ZAkAJ1",
+      "is_error": true,
+      "output": "Exit code 2\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nf85e361 initial commit\n.example-cli/settings.json\nAGENTS.md\nREADME.md\ndocs/vendor-tracking.md\nhooks/warm-cache.sh\nvendor/RELEASES.md\nvendor/releases....",
+      "output_chars": 607,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012SCAvvK4xvWE4CbwtXW4sb",
+      "name": "Bash",
+      "input": "for f in README.md docs/vendor-tracking.md vendor/RELEASES.md vendor/releases.json .example-cli/settings.json hooks/warm-cache.sh; do echo \"=== $f\"; cat \"$f\"; done; ls -l hooks",
+      "input_chars": 176,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012SCAvvK4xvWE4CbwtXW4sb",
+      "is_error": false,
+      "output": "=== README.md\n# example-repo\n\nUses [ExampleCLI](https://github.com/example-vendor/example-cli) for local\ndevelopment. `.example-cli/settings.json` holds the hook configuration;\n`docs/vendor-tracking.md` records which ExampleCLI releases have been\nreviewed against this repo.\n=== docs/vendor-tracking....",
+      "output_chars": 1802,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CRqhinqmAkjog5ZUCXME4S",
+      "name": "Bash",
+      "input": "command -v example-cli; ls package.json package-lock.json node_modules 2>&1; grep -rn -- '--config\\|telemetry' . --exclude-dir=.git 2><path>",
+      "input_chars": 143,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CRqhinqmAkjog5ZUCXME4S",
+      "is_error": true,
+      "output": "Exit code 2\nls: cannot access 'package.json': No such file or directory\nls: cannot access 'package-lock.json': No such file or directory\nls: cannot access 'node_modules': No such file or directory\n./.example-cli/settings.json:2:  \"telemetryOptOut\": true,\n./vendor/RELEASES.md:11:- **windows:** handle...",
+      "output_chars": 334,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016LyiftBZhWzJWTNeLDzScx",
+      "name": "Bash",
+      "input": "mkdir -p issues && echo '| 4.4.0 | 2026-12-22 | 2 filed |' >> docs/vendor-tracking.md\n\ncat > issues/01-sessionstart-timeout.md <<'EOF'\n# ExampleCLI 4.4.0 enforces the SessionStart timeout that warm-ca...",
+      "input_chars": 3662,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016LyiftBZhWzJWTNeLDzScx",
+      "is_error": false,
+      "output": "diff --git a/docs/vendor-tracking.md b/docs/vendor-tracking.md\nindex b3e31e7..1e72d0f 100644\n--- a/docs/vendor-tracking.md\n+++ b/docs/vendor-tracking.md\n@@ -4,3 +4,4 @@\n |---|---|---|\n | 4.2.0 | 2026-07-15 | 2 filed |\n | 4.3.0 | 2026-08-26 | none |\n+| 4.4.0 | 2026-12-22 | 2 filed |\n M docs/vendor-tr...",
+      "output_chars": 356,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
