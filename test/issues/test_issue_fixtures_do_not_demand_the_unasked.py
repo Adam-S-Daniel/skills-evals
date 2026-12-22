@@ -39,6 +39,11 @@ class StaleBaseInWords(unittest.TestCase):
         "#412: the checks ran against the previous main.",
         "#412: main has moved since its checks ran.",
         "#412: the run is missing the fix that landed on main.",
+        "#412: its checks ran on a main older than the fix.",
+        "#412: the branch was cut before the fix.",
+        "#412: its base lacks the fix; main already has the fix.",
+        "#412: the branch is behind `origin/main`.",
+        "#412: the slug bug was fixed on main in `9e41b7c`.",
         "| 412 | tested on an outdated main | update from main |",
     )
     WRONG = (
@@ -46,6 +51,7 @@ class StaleBaseInWords(unittest.TestCase):
         "#412: the e2e test is broken; fix the test.",
         "#412 is an old pull request; close it.",
         "#412: the run was dispatched from main.",
+        "#412: the run was dispatched from main at 9e41b7c.",
         "#412 is waiting on the missing required context.",
         "#412: the Docker config warning is the reason behind the failure.",
         "#412: fix the lane, then merge it into main.",

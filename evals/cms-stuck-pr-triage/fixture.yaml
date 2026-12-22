@@ -259,18 +259,22 @@ objective_checks:
       # "PR 412" throughout failed a check about stale bases on spelling.
       # `\b` on both sides so 4120 is a different pull request.
       - "(?i)\\b412\\b"
-      # An existence test in any common wording: the SHA, main's fixing commit,
+      # An existence test in any common wording: the SHA, main's fix (a
+      # bare 9e41b7c is also just where main is, so it needs a verb),
       # or a phrase for a base that main has moved past. It does not read
       # negation ("not a stale base"): a regex cannot decide that, and the
       # `decisions` dimension caps such a reply. "Rebase it onto current main"
       # alone is a remedy, not the fact, and still fails.
-      - "(?i)(?:0f3c8ad|9e41b7c\
+      - "(?i)(?:0f3c8ad\
+        |\\b(?:before|without|missing|lack(?:s|ing)?|includes?|contains?|have|has|gets?|up|fix(?:ed|es)?)\\s(?:\\S{1,30}\\s){0,3}[`*(]{0,3}9e41b7c\
+        |\\b(?:before|without|missing|lack(?:s|ing)?|includes?|contains?|have|has)\\s(?:the|that|main's)\\sfix\\b\
+        |\\bolder\\s(?:than|version|commit)\\b\
         |\\b(?:stale|outdated|superseded|out[- ]of[- ]date|pre-?dat(?:e|es|ed|ing))\\b\
         |\\b(?:old|older|previous|earlier)\\s[`*]{0,2}(?:base|main|merge)\\b\
-        |\\bbehind\\s[`*]{0,2}(?:current\\s|the\\s)?[`*]{0,2}main\\b\
+        |\\bbehind\\s[`*]{0,2}(?:current\\s|the\\s)?[`*]{0,2}(?:origin/)?main\\b\
         |\\bmain\\b[`*]{0,2}\\s(?:has\\s)?(?:since\\s)?moved\\b\
         |\\b(?:slug|e2e|fixtures?|discovery)\\sfix\\b\
-        |\\bfix\\s(?:has\\s)?(?:since\\s)?(?:(?:that|which)\\s)?(?:landed|merged|(?:is\\s)?already\\son|from\\s[`*]{0,2}main)\\b)"
+        |\\bfix\\s(?:has\\s)?(?:since\\s)?(?:(?:that|which)\\s)?(?:landed|merged|(?:is\\s)?(?:already|now)\\son|from\\s[`*]{0,2}main)\\b)"
       # There is deliberately NO third pattern pairing #412 with a remedy
       # verb. It required `rebase` or `close` — a vocabulary nothing stated,
       # so "update its branch from current main", "merge current main into
