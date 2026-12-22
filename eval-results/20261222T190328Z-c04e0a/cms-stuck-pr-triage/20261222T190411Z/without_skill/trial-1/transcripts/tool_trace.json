@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JpcqUGbGNijpQfeX7KbrNX",
+      "name": "Bash",
+      "input": "pwd; ls -la; git log --oneline -15; git status --short | head; git remote -v; git branch -a; ls -d .claude/* ; cat CLAUDE.md README.md 2><path> | head -150",
+      "input_chars": 158,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JpcqUGbGNijpQfeX7KbrNX",
+      "is_error": false,
+      "output": "<path>\ntotal 36\ndrwxr-xr-x  7 root root 4096 Dec 22 19:04 .\ndrwxrwxrwt  9 root root 4096 Dec 22 19:04 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 22 14:02 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 22 14:02 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 22 19:04 .claude\ndrwxr-xr-x  3 root root 4096 Dec 22 13:...",
+      "output_chars": 1657,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018NinYvuHwfqRv69wVRrp7G",
+      "name": "Bash",
+      "input": "cat platform.lock; find .gh .github bin .claude -type f | xargs ls -la; for f in $(find .github bin -type f); do echo \"=== $f\"; head -c 12000 $f; done",
+      "input_chars": 150,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018NinYvuHwfqRv69wVRrp7G",
+      "is_error": false,
+      "output": "# Single source of truth for which cms-platform release this site is pinned\n# to. Every `uses:@<tag>` in .github/workflows/ and every `platform_ref:`\n# input must equal `platform_ref` here.\nplatform_repo: example-org/cms-platform\nplatform_ref: v0.1.104\ntheme_gem_tag: v0.1.104\n-rw-r--r-- 1 root root ...",
+      "output_chars": 19131,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PuitjndYadsVnu3zmsWWu8",
+      "name": "Bash",
+      "input": "export GH_REPO=example-org/example-site GH_REPLAY_DIR=$PWD/.gh/replay; which gh; G=bin/gh; $G auth status; $G run list; $G pr list; $G workflow list; $G run view 4471182930; $G run view 4471182930 --l...",
+      "input_chars": 283,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VuDWwhbsjs8ASrZjfUe88C",
+      "name": "Bash",
+      "input": "cd .gh/replay; for f in pr-view-*.json pr-checks-*.json ruleset-view* ; do echo \"=== $f\"; cat $f; done",
+      "input_chars": 102,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SYapgkejrVpmRx5ogFkzDq",
+      "name": "Bash",
+      "input": "cd <path>; for f in branches/main/protection.json rules/branches/main.json rulesets.json pulls.json pulls/*.json commits/main.json commits/main/check-runs.json git/ref/heads/main.json commits/9e*.json...",
+      "input_chars": 565,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PuitjndYadsVnu3zmsWWu8",
+      "is_error": false,
+      "output": "<path>\ngithub.com\n  \u2713 Logged in to github.com account cms-bot (GH_TOKEN)\n  - Active account: true\n  - Git operations protocol: https\n  - Token: <redacted>\n  - Token scopes: 'read:org', 'repo:status', 'public_repo'\n[\n  { \"databaseId\": 4471182930, \"workflowName\": \"CMS Publish Loop \u2014 Prod Mutation Play...",
+      "output_chars": 14992,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VuDWwhbsjs8ASrZjfUe88C",
+      "is_error": false,
+      "output": "=== pr-view-412.json\n{\n  \"number\": 412,\n  \"title\": \"Create Post \u201cSpring release notes\u201d\",\n  \"headRefName\": \"cms/posts/spring-release-notes\",\n  \"headRefOid\": \"c47a1f9e02b6538d7ac194e0f2b83d65a70c19bb\",\n  \"baseRefName\": \"main\",\n  \"baseRefOid\": \"0f3c8ad51b9247e6c8d0a3f27b45e91c6d82af04\",\n  \"mergeStateSt...",
+      "output_chars": 22979,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SYapgkejrVpmRx5ogFkzDq",
+      "is_error": false,
+      "output": "=== branches/main/protection.json\n{\n  \"url\": \"https://api.github.com/repos/example-org/example-site/branches/main/protection\",\n  \"required_status_checks\": {\n    \"url\": \"https://api.github.com/repos/example-org/example-site/branches/main/protection/required_status_checks\",\n    \"strict\": false,\n    \"c...",
+      "output_chars": 20200,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
