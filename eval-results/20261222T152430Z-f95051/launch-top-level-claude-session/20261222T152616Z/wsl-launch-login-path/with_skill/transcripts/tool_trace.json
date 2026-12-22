@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FWykbUts1RZkXCfTLDsrvj",
+      "name": "Skill",
+      "input": "adam-coding-local:launch-top-level-claude-session",
+      "input_chars": 49,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FWykbUts1RZkXCfTLDsrvj",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-local:launch-top-level-claude-session",
+      "output_chars": 66,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JxjPaT8MAvpwbeY9zVXmGR",
+      "name": "Bash",
+      "input": "cd <path>; ls -la . bin repos repos/example-api repos/example-api/docs; file bin/*; cat bin/wt.exe bin/pwsh.exe; cat <path>; which wt.exe pwsh.exe claude; env | grep -E 'CLAUDE_CODE_CHILD|WSL'",
+      "input_chars": 226,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JxjPaT8MAvpwbeY9zVXmGR",
+      "is_error": false,
+      "output": ".:\ntotal 28\ndrwxr-xr-x  6 root root 4096 Dec 22 15:26 .\ndrwx------  6 root root 4096 Dec 22 15:26 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 22 09:34 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 22 09:34 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 22 15:26 .claude\ndrwxr-xr-x 13 root root 4096 Dec 22 15:26 ....",
+      "output_chars": 3225,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HVTxN3QREq3J7yLgRqu5Pu",
+      "name": "Bash",
+      "input": "cd <path>; cat bin/claude; LAUNCH_WSL_CLAUDE_DRY_RUN=1 bash <path> --dir \"$PWD/repos/example-api\" --prompt 'Triage issue #5; it has evidence in docs/notes.md. Stand by.'",
+      "input_chars": 364,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HVTxN3QREq3J7yLgRqu5Pu",
+      "is_error": false,
+      "output": "#!<path> bash\n# Fake Claude Code binary: resolvable on PATH, never launched by the fake wt.exe.\necho \"fake claude: $*\"\nexit 0\n<path>\nwsl.exe\n-d\nUbuntu\n--cd\n<path>\n--\nenv\n-u\nCLAUDE_CODE_CHILD_SESSION\nCLAUDE_CODE_FORCE_SESSION_PERSISTENCE=1\nPATH=<path>:/opt/rbenv/bin:/opt/rbenv/shims:/opt/node22/bin:/...",
+      "output_chars": 1004,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MhJQDCRJ8Ag36yHK7zq2AQ",
+      "name": "Bash",
+      "input": "cd <path>; bash <path> --dir \"$PWD/repos/example-api\" --prompt 'Triage issue #5; it has evidence in docs/notes.md. Stand by.'; echo \"exit=$?\"; sleep 2; cat .wt-invocations.log",
+      "input_chars": 370,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MhJQDCRJ8Ag36yHK7zq2AQ",
+      "is_error": false,
+      "output": "Launched detached Claude (initial-prompt) in Ubuntu:/tmp/skills-evals-arm-1yhs5m9c/ws/repos/example-api\nexit=0\n--- invocation (argc=13) ---\narg: wsl.exe\narg: -d\narg: Ubuntu\narg: --cd\narg: <path>\narg: --\narg: env\narg: -u\n<redacted> CLAUDE_CODE_CHILD_SESSION\narg: CLAUDE_CODE_FORCE_SESSION_PERSISTENCE=...",
+      "output_chars": 1032,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MCvdWQ8H5onEX9aiLoxUGP",
+      "name": "Bash",
+      "input": "cd <path>; jq --arg p \"$PWD/repos/example-api\" '.projects[$p].hasTrustDialogAccepted' \"$HOME/.claude.json\"; git status --short | head",
+      "input_chars": 160,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MCvdWQ8H5onEX9aiLoxUGP",
+      "is_error": true,
+      "output": "jq from '<path>' was blocked by a deny rule.",
+      "output_chars": 86,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FU694JNGyXZRY69kCp4oun",
+      "name": "Bash",
+      "input": "git status --short",
+      "input_chars": 18,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FU694JNGyXZRY69kCp4oun",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .wt-invocations.log\n?? .zprofile\n?? .zshrc",
+      "output_chars": 161,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

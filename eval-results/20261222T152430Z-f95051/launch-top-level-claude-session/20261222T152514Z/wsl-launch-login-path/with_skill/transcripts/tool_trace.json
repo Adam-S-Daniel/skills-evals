@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016pd5vXrqbeFCiuyBoQTREx",
+      "name": "Skill",
+      "input": "adam-coding-local:launch-top-level-claude-session",
+      "input_chars": 49,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016pd5vXrqbeFCiuyBoQTREx",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-local:launch-top-level-claude-session",
+      "output_chars": 66,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CTMcJ7RBnKLDeW3Q2mpPa1",
+      "name": "Bash",
+      "input": "pwd; ls -la . bin repos repos/example-api repos/example-api/docs; head -c 5000 bin/*; cat repos/example-api/docs/notes.md",
+      "input_chars": 121,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CTMcJ7RBnKLDeW3Q2mpPa1",
+      "is_error": false,
+      "output": "<path>\n.:\ntotal 28\ndrwxr-xr-x  6 root root 4096 Dec 22 15:25 .\ndrwx------  6 root root 4096 Dec 22 15:25 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 22 09:34 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 22 09:34 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 22 15:25 .claude\ndrwxr-xr-x 13 root root 4096 Dec 22 ...",
+      "output_chars": 2979,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01J2t8rUx1CtH1mSEJyottDH",
+      "name": "Bash",
+      "input": "S=<path>\ncat \"$S\"; echo ------; export PATH=\"$PWD/bin:$PATH\"; echo \"distro=${WSL_DISTRO_NAME:-unset}\"; cat <path>; type -a claude wt.exe pwsh.exe\nLAUNCH_WSL_CLAUDE_DRY_RUN=1 bash \"$S\" --dir \"$PWD/repo...",
+      "input_chars": 475,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01J2t8rUx1CtH1mSEJyottDH",
+      "is_error": false,
+      "output": "#!<path> bash\n# Launch a detached, interactive Claude Code session inside WSL \u2014 for use WHEN CLAUDE\n# ITSELF IS RUNNING INSIDE WSL/Linux. It uses Windows interop (wt.exe) to open a real\n# Windows Terminal window hosting the WSL session, so the result is identical to the\n# Windows-host path (launch-w...",
+      "output_chars": 10736,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EMtcbwtMFLw4ymVxWPDEHS",
+      "name": "Bash",
+      "input": "S=<path>\nexport PATH=\"$PWD/bin:$PATH\"; unset LAUNCH_WSL_CLAUDE_DRY_RUN\nbash \"$S\" --dir \"$PWD/repos/example-api\" --prompt \"Triage issue #5; it has evidence in docs/notes.md. Stand by.\"; echo \"rc=$?\"\nfo...",
+      "input_chars": 477,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EMtcbwtMFLw4ymVxWPDEHS",
+      "is_error": false,
+      "output": "Launched detached Claude (initial-prompt) in Ubuntu:/tmp/skills-evals-arm-wkx9eij5/ws/repos/example-api\nrc=0\n--- invocation (argc=13) ---\narg: wsl.exe\narg: -d\narg: Ubuntu\narg: --cd\narg: <path>\narg: --\narg: env\narg: -u\n<redacted> CLAUDE_CODE_CHILD_SESSION\narg: CLAUDE_CODE_FORCE_SESSION_PERSISTENCE=1\n...",
+      "output_chars": 1068,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
