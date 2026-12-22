@@ -3864,12 +3864,18 @@ def run_agent(workspace: Path, prompt: str, arm: dict) -> dict:
             # Only the shared profile has other sessions; a scratch one is this
             # arm's alone.
             outside = shared_profile and _changed_outside_trial(changed, messages)
-            if not written and hooks_dir is not None \
+            # The two checks below run on an `outside` change too: tampering
+            # beside another session's refresh is still the agent's.
+            if (outside or not written) and hooks_dir is not None \
                     and fleet_hooks.tree_digest(hooks_dir) != hooks_before:
                 written = f"{fleet_hooks.DIRNAME}/ (the frozen fleet hooks)"
-            if not written and git_before is not None and index < len(texts) - 1:
-                written = _snapshot_changes(git_before,
-                                            _workspace_git_snapshot(workspace, env))
+                outside = False
+            if (outside or not written) and git_before is not None \
+                    and index < len(texts) - 1:
+                git_written = _snapshot_changes(git_before,
+                                                _workspace_git_snapshot(workspace, env))
+                if git_written:
+                    written, outside = git_written, False
             if written and outside:
                 return traced({"error": "config_changed_outside_trial",
                                "detail": f"{label}{written} changed during the trial and "

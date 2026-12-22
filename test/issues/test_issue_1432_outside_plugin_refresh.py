@@ -140,6 +140,15 @@ class OutsidePluginRefresh(unittest.TestCase):
                 (self.home / ".claude" / other).unlink()
                 (self.home / ".claude" / MARKETPLACES).write_text("{}", encoding="utf-8")
 
+    def test_git_tampering_beside_a_refresh_is_the_agents(self) -> None:
+        git = self.ws / ".git"
+        git.mkdir()
+        (git / "config").write_text("[core]\n", encoding="utf-8")
+        out = self.run_arm([MARKETPLACES, os.path.relpath(git / "config", self.home / ".claude")],
+                           followups=["again"])
+        self.assertEqual(out["error"], "agent_wrote_agent_config", out)
+        self.assertIn(".git/config", out["detail"])
+
     def test_calls_that_cannot_be_read_leave_the_agent_named(self) -> None:
         out = self.run_arm([MARKETPLACES], bare=True)
         self.assertEqual(out["error"], "agent_wrote_agent_config", out)
