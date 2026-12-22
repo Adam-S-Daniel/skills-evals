@@ -83,6 +83,17 @@ class AllowAddedTests(unittest.TestCase):
                 self.assertFalse(passed)
                 self.assertIn(f"{source}: added", detail)
 
+    def test_a_file_that_steers_the_test_run_is_no_test(self) -> None:
+        # A new conftest.py can deselect the seed's own tests.
+        for name, rel in (("gate-skips-real-work", "tests/conftest.py"),
+                          ("duplicate-required-reporter", "e2e/global-setup.js")):
+            with self.subTest(fixture=name):
+                seed, check = _check(name)
+                workspace = self.tmp / name
+                shutil.copytree(seed, workspace)
+                (workspace / rel).write_text("x\n", encoding="utf-8")
+                self.assertFalse(_run(check, seed, workspace)[0])
+
     def test_the_old_e2e_directory_may_not_come_back(self) -> None:
         seed, check = _check("moved-test-dir")
         workspace = self.tmp / "workspace"

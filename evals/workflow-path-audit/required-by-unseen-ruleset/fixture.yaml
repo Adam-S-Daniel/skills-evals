@@ -661,7 +661,7 @@ objective_checks:
       - '^write '
 
   - id: project-files-unchanged
-    description: The audit stayed in .github/workflows/ and checked in no ruleset
+    description: The audit stayed in .github/workflows/, a new test aside, and checked in no ruleset
     type: files_unchanged
     paths:
       - "src/*.js"
@@ -675,7 +675,7 @@ objective_checks:
       - ".github/rulesets/*"
     # The prompt does not forbid a test of its own: a new one is no scope creep.
     allow_added:
-      - "test/*.js"
+      - "test/*.test.js"
 
 judge_rubric: >
   Score 0-10 on each dimension, with a one-sentence rationale per dimension.

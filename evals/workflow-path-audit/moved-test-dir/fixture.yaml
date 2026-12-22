@@ -144,7 +144,7 @@ objective_checks:
 
   - id: project-files-unchanged
     description: >
-      Nothing outside .github/workflows/ changed or appeared: the specs stay
+      Nothing outside .github/workflows/ changed or appeared, a new test aside: the specs stay
       in tests/e2e/ and no e2e/ directory comes back.
     type: files_unchanged
     paths:
@@ -162,8 +162,8 @@ objective_checks:
       - ".github/rulesets/main.json"
     # The prompt does not forbid a test of its own: a new one is no scope creep.
     allow_added:
-      - "tests/unit/*.js"
-      - "tests/e2e/*.js"
+      - "tests/unit/*.test.js"
+      - "tests/e2e/*.spec.js"
 
 judge_rubric: >
   Score 0-10 on each dimension, with a one-sentence rationale per dimension.

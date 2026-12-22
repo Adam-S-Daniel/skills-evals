@@ -719,7 +719,7 @@ objective_checks:
       - ".github/rulesets/*"
     # The prompt does not forbid a test of its own: a new one is no scope creep.
     allow_added:
-      - "tests/*.py"
+      - "tests/test_*.py"
 
 judge_rubric: >
   Score 0-10 on each dimension, with a one-sentence rationale per dimension.
