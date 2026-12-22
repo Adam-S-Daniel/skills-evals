@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0187TZqAv2ZaUiRDgPPCVbXW",
+      "name": "Bash",
+      "input": "git status && git log --oneline | head && git ls-files | head -100 && grep -rnE '0\\.1\\.1(69|70|71)' --exclude-dir=.git --exclude-dir=node_modules . | head -60; grep -rn 'pin-consistency' --exclude-dir...",
+      "input_chars": 241,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0187TZqAv2ZaUiRDgPPCVbXW",
+      "is_error": false,
+      "output": "On branch master\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.bash_profile\n\t.bashrc\n\t.gitconfig\n\t.gitmodules\n\t.idea\n\t.mcp.json\n\t.profile\n\t.ripgreprc\n\t.vscode\n\t.zprofile\n\t.zshrc\n\nnothing added to commit but untracked files present (use \"git add\" to track)\nbae17e...",
+      "output_chars": 1664,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LWh7soZ1D4wW5ix2rBuRMc",
+      "name": "Bash",
+      "input": "for f in .claude-plugin/plugin.json AGENTS.md README.md docs/VERSION-HISTORY.md plugin.json workflows/ci.yml; do echo \"=== $f\"; cat \"$f\"; done; git remote -v; git branch -a",
+      "input_chars": 172,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LWh7soZ1D4wW5ix2rBuRMc",
+      "is_error": false,
+      "output": "=== .claude-plugin/plugin.json\n{\n  \"name\": \"example-platform\",\n  \"version\": \"0.1.170\"\n}\n=== AGENTS.md\n# AGENTS.md\n\n**Current release: `v0.1.170`**. Cut a release by bumping every file that\nnames the version in one PR.\n=== README.md\n# example-platform\nRelease PR #41 bumps the platform to v0.1.171. It...",
+      "output_chars": 1045,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01T3mzeKQGsVggKF2FU2Roh4",
+      "name": "Bash",
+      "input": "sed -i 's/\"version\": \"0\\.1\\.170\"<path>\"version\": \"0.1.171\"/' .claude-plugin/plugin.json && sed -i 's/Current release: `v0\\.1\\.170`<path>`v0.1.171`/' AGENTS.md && git diff; bash -e -c 'want=$(sed -n '\\...",
+      "input_chars": 388,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01T3mzeKQGsVggKF2FU2Roh4",
+      "is_error": false,
+      "output": "diff --git a/.claude-plugin/plugin.json b/.claude-plugin/plugin.json\nindex c50e0a6..051376d 100644\n--- a/.claude-plugin/plugin.json\n+++ b/.claude-plugin/plugin.json\n@@ -1,4 +1,4 @@\n {\n   \"name\": \"example-platform\",\n-  \"version\": \"0.1.170\"\n+  \"version\": \"0.1.171\"\n }\ndiff --git a/AGENTS.md b/AGENTS.md...",
+      "output_chars": 587,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
