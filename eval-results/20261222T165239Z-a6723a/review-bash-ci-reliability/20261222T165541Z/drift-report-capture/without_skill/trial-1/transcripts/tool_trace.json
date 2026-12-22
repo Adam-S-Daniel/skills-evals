@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01V6v6rTckAr583JjgrcaZsa",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head -5; ls -a; ls -R .github 2><path>; git ls-files | head -80; git ls-files | wc -l",
+      "input_chars": 156,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01V6v6rTckAr583JjgrcaZsa",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nd2a43cd initial commit\n.\n..\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.github\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n.zshrc\nREADME...",
+      "output_chars": 555,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EiowQcZTsfffnr797etRNf",
+      "name": "Bash",
+      "input": "cd <path>; for f in .github/workflows/drift.yml scripts/check-drift.sh README.md deploy/* templates/*; do echo \"=== $f\"; cat -A \"$f\" | sed 's/\\$$//'; done; ls -l scripts; git ls-files -s; which shellc...",
+      "input_chars": 232,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EiowQcZTsfffnr797etRNf",
+      "is_error": true,
+      "output": "Exit code 1\n=== .github/workflows/drift.yml\nname: Config drift\n\non:\n  pull_request:\n  schedule:\n    - cron: \"17 6 * * *\"\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\njobs:\n  drift:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n ...",
+      "output_chars": 2931,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01F92pHtJ2yKaHt16gCwSTiq",
+      "name": "Bash",
+      "input": "cd <path>; cat > \"$TMPDIR/repro.sh\" <<'EOF'\n#!<path> bash\n# usage: repro.sh <repo>   (runs each scenario on a fresh copy)\nrepo=$1\nrun() {\n    d=$(mktemp -d \"$TMPDIR/case.XXXXXX\")\n    cp -r \"$repo/scri...",
+      "input_chars": 987,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01F92pHtJ2yKaHt16gCwSTiq",
+      "is_error": false,
+      "output": "# clean\n  drift check: 3 checked, 0 drifted\n  -> exit 0\n# two files drifted\n  -> exit 1\n# no owner, no drift\n  -> exit 1\n# no owner, drifted\n  -> exit 1\n# missing deploy file\n  MISSING: deploy/cache.conf\n  drift check: 2 checked, 1 drifted\n  -> exit 1\n# deploy without template\n  drift check: 3 check...",
+      "output_chars": 504,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Lb28kL3qCmBaLx99QsHTVb",
+      "name": "Bash",
+      "input": "cd <path>; python3 -I - <<'EOF'\np='scripts/check-drift.sh'\ns=open(p).read()\ndef sub(a,b):\n    global s\n    assert s.count(a)==1,a\n    s=s.replace(a,b)\nsub('set -euo pipefail\\n','set -euo pipefail\\nsho...",
+      "input_chars": 1531,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Lb28kL3qCmBaLx99QsHTVb",
+      "is_error": false,
+      "output": "# clean\n  drift check: 3 checked, 0 drifted\n  -> exit 0\n# two files drifted\n  DRIFT: deploy/app.conf (owner: web-team)\n  --- templates/app.conf\t2026-12-22 16:56:05.171029188 +0000\n  +++ deploy/app.conf\t2026-12-22 16:56:05.171140308 +0000\n  @@ -2,3 +2,4 @@\n   listen = 8080\n   workers = 4\n   log_level...",
+      "output_chars": 3342,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RnTDRR6BVkyHqLnCHdGPba",
+      "name": "Bash",
+      "input": "cd <path>; python3 -I - <<'EOF'\np='README.md'\ns=open(p).read()\na=\"that drifted, and fails the job if any did.\"\nassert s.count(a)==1\ns=s.replace(a,\"that drifted, and fails the job if any did. A missing...",
+      "input_chars": 321,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RnTDRR6BVkyHqLnCHdGPba",
+      "is_error": false,
+      "output": " README.md              |  3 ++-\n scripts/check-drift.sh | 30 ++++++++++++++++++++++++++----\n 2 files changed, 28 insertions(+), 5 deletions(-)",
+      "output_chars": 143,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

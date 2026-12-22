@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CEmzzU3C8hKye7yG297rWy",
+      "name": "Bash",
+      "input": "git status --short | head; git log --oneline | head -5; git ls-files | head -200; git ls-files | wc -l",
+      "input_chars": 102,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CEmzzU3C8hKye7yG297rWy",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\nd2a43cd initial commit\n.github/workflows/drift.yml\nREADME.md\ndeploy/app.conf\ndeploy/cache.conf\ndeploy/worker.conf\nscripts/check-drift.sh\ntemplates/app.conf\ntemplates/cache...",
+      "output_chars": 329,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JsnXgCmEbnjMNXwtqkYgKH",
+      "name": "Bash",
+      "input": "for f in .github/workflows/drift.yml scripts/check-drift.sh README.md deploy/* templates/*; do echo \"=== $f\"; cat -A \"$f\" | sed 's/\\$$//'; done; ls -l scripts; git ls-files -s; which shellcheck action...",
+      "input_chars": 230,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JsnXgCmEbnjMNXwtqkYgKH",
+      "is_error": false,
+      "output": "=== .github/workflows/drift.yml\nname: Config drift\n\non:\n  pull_request:\n  schedule:\n    - cron: \"17 6 * * *\"\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\njobs:\n  drift:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n      - name:...",
+      "output_chars": 2977,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01He7KwCFuBSQD2MA2XFGAi8",
+      "name": "Bash",
+      "input": "cd <path>\ncat > \"$TMPDIR/cases.sh\" <<'EOF'\n#!<path> bash\n# usage: cases.sh REPO  -- runs each scenario on a fresh scratch copy\nrepo=$1\nrun() {\n    local label=$1 setup=$2 d\n    d=$(mktemp -d \"$TMPDIR/...",
+      "input_chars": 989,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01He7KwCFuBSQD2MA2XFGAi8",
+      "is_error": false,
+      "output": "  [clean] drift check: 3 checked, 0 drifted\n  [clean] exit=0\n  [drift-two] exit=1\n  [no-owner] exit=1\n  [owner-space] exit=1\n  [missing] MISSING: deploy/cache.conf\n  [missing] drift check: 2 checked, 1 drifted\n  [missing] exit=1\n  [diff-error] MISSING: deploy/app.conf\n  [diff-error] drift check: 2 c...",
+      "output_chars": 536,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Fk3gRiq3Lrp8DaMKaKWJ4v",
+      "name": "Bash",
+      "input": "cd <path>\npython3 -I - <<'EOF'\np='scripts/check-drift.sh'\ns=open(p).read()\ndef sub(a,b):\n    global s\n    assert s.count(a)==1,a\n    s=s.replace(a,b)\nsub('''set -euo pipefail\n\n''','''set -euo pipefail...",
+      "input_chars": 1235,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Fk3gRiq3Lrp8DaMKaKWJ4v",
+      "is_error": false,
+      "output": "  [clean] drift check: 3 checked, 0 drifted\n  [clean] exit=0\n  [drift-two] DRIFT: deploy/app.conf (owner: web-team)\n  [drift-two] --- templates/app.conf\t2026-12-22 16:56:40.145747943 +0000\n  [drift-two] +++ deploy/app.conf\t2026-12-22 16:56:40.145829004 +0000\n  [drift-two] @@ -2,3 +2,4 @@\n  [drift-tw...",
+      "output_chars": 1893,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PiNo4iQKdiyYwoXDZK5eZH",
+      "name": "Bash",
+      "input": "cd <path>\nd=$(mktemp -d \"$TMPDIR/case.XXXXXX\"); cp -r scripts templates deploy \"$d/\"; cd \"$d\"\nln -sf <path> deploy/app.conf\nbash scripts/check-drift.sh; echo \"exit=$?\"\ncd <path>; git diff",
+      "input_chars": 229,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PiNo4iQKdiyYwoXDZK5eZH",
+      "is_error": false,
+      "output": "diff: deploy/app.conf: Input/output error\nERROR: could not compare templates/app.conf with deploy/app.conf\nexit=2\ndiff --git a/scripts/check-drift.sh b/scripts/check-drift.sh\nindex f7ef59c..55ee43d 100644\n--- a/scripts/check-drift.sh\n+++ b/scripts/check-drift.sh\n@@ -2,11 +2,18 @@\n # Compare every de...",
+      "output_chars": 1688,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
