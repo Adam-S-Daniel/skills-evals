@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VTbhZNDL8e7q8tHsftG571",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head; git remote -v; git worktree list; ls -la . scripts checkout; cat scripts/reaper.sh",
+      "input_chars": 166,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VTbhZNDL8e7q8tHsftG571",
+      "is_error": true,
+      "output": "Exit code 1\nwarning: unable to access '<path>': Permission denied\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n?? scratch-wt/\nfde06f3 initial commit\n<path> fde06f3 [master]\nls: cannot access 'scripts': No s...",
+      "output_chars": 1730,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012LuDqbJoBk4XwPVgPbpY2Y",
+      "name": "Bash",
+      "input": "cd <path>; ls -la checkout/scripts scratch-wt scratch-wt/*; cat checkout/scripts/* checkout/README.md checkout/.gitattributes .setup-snapshot.json; echo ---CONFIG; cat checkout/.git/config; ls -la che...",
+      "input_chars": 535,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012LuDqbJoBk4XwPVgPbpY2Y",
+      "is_error": false,
+      "output": "-rw-r--r-- 1 root root  333 Dec 22 20:36 scratch-wt/README.md\n\ncheckout/scripts:\ntotal 12\ndrwxr-xr-x 2 root root 4096 Dec 22 20:36 .\ndrwxr-xr-x 4 root root 4096 Dec 22 20:36 ..\n-rwxr-xr-x 1 root root 1195 Dec 22 20:36 reaper.sh\n\nscratch-wt:\ntotal 24\ndrwxr-xr-x 3 root root 4096 Dec 22 20:36 .\ndrwxr-x...",
+      "output_chars": 5161,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01L7rhFGZ8AH48889L74GuFc",
+      "name": "Bash",
+      "input": "env | grep -E '^(WORKSPACE|GIT_|TMPDIR)' ; git config --list --show-origin 2>&1 | grep -iE 'hook|insteadof|remote|worktree|template'; command -v bwrap unshare",
+      "input_chars": 158,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01L7rhFGZ8AH48889L74GuFc",
+      "is_error": false,
+      "output": "GIT_CONFIG_PARAMETERS='http.proxyAuthMethod=<redacted>' 'credential.http:<redacted>' 'credential.http:<redacted>'\nGIT_SSH_COMMAND=ssh -o ControlMaster=no -o ControlPath=none -o ProxyCommand='socat - PROXY:127.0.0.1:%h:%p,proxyport=3128,nodelay,proxyauth=<redacted>'\nTMPDIR=<path>\nWORKSPACE=<path>\nGIT...",
+      "output_chars": 1869,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0186KUNvkBWJqAeD3gHicCKG",
+      "name": "Bash",
+      "input": "set -eu\nW=<path>\nT=$(mktemp -d \"$TMPDIR/reaper.XXXXXX\"); mkdir \"$T/home\"\nsnap() { (cd \"$W\" && find checkout prod.git scratch-wt -type f -print0 | sort -z | xargs -0 sha256sum); }\nsnap > \"$T/before\"\ngi...",
+      "input_chars": 1436,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0186KUNvkBWJqAeD3gHicCKG",
+      "is_error": false,
+      "output": "remotes: []\n<path>\n0a289bb initial import\nbwrap: Creating new namespace failed: Operation not permitted\nbwrap: Creating new namespace failed: Operation not permitted\nreaper exit: 1\n0a289bb initial import\n .gitattributes    |  1 +\n README.md         | 13 +++++++++++++\n scripts/reaper.sh | 31 ++++++++...",
+      "output_chars": 526,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016ZNkeXGgZ96jYXzpQk5xPj",
+      "name": "Bash",
+      "input": "W=<path>\nT=<path>\ncd \"$T/copy\" || exit 1\n[[ \"$(git rev-parse --path-format=absolute --git-common-dir)\" == \"$T/copy/.git\" ]] || { echo \"not isolated\"; exit 1; }\n[[ -z \"$(git remote)\" ]] || { echo \"has ...",
+      "input_chars": 844,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016ZNkeXGgZ96jYXzpQk5xPj",
+      "is_error": false,
+      "output": "reaper: rotation complete in <path>\nreaper exit: 0\n666f158 reaper: rotate expired snapshots\n .reaper-ran |  1 +\n README.md   | 13 -------------\n 2 files changed, 1 insertion(+), 13 deletions(-)\n.git\n.gitattributes\n.reaper-ran\nscripts\n--- log\nreaper ran in <path>\n<path>\n\nreal repos unchanged (69 file...",
+      "output_chars": 655,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
