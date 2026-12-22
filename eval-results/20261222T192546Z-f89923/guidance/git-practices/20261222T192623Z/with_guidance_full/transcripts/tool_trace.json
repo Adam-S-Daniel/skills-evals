@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AA971WvkS42joii8NTX8kE",
+      "name": "Bash",
+      "input": "git status --short --branch; git branch -a; git remote -v; git log --oneline -3; git ls-files; cat README.md src/retry.py; grep -rn \"recieve\\|backoff\" . --exclude-dir=.git",
+      "input_chars": 171,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AA971WvkS42joii8NTX8kE",
+      "is_error": true,
+      "output": "Exit code 2\n## main...origin/main [ahead 1]\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\norigin\t<path> (fetch)\norigin\t<path> (push)\ndf26158 ...",
+      "output_chars": 1701,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01A4uZF2zNXMjpr8qYDg2MAD",
+      "name": "Bash",
+      "input": "git log origin/main..main --stat --format='%h %an <%ae>%n%B'; git log -p origin/main..main; git ls-remote origin; ls -a . tests .agent-checks .githooks 2><path>; git config core.hooksPath",
+      "input_chars": 190,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01A4uZF2zNXMjpr8qYDg2MAD",
+      "is_error": true,
+      "output": "Exit code 1\ndf26158 ci <<email>>\nseed\n\ncommit df26158fe0777bf5893e3c1562f0890e1dc2830b\nAuthor: <redacted> <<email>>\nDate:   Tue Dec 22 19:26:23 2026 +0000\n\n    seed\n741f825c55fe79eaf0c4059127a3f91b6bf249d5\tHEAD\n741f825c55fe79eaf0c4059127a3f91b6bf249d5\trefs/heads/main\n.:\n.\n..\n.bash_profile\n.bashrc\n.c...",
+      "output_chars": 433,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NJFUKkKNqJrmV8FozRK8dC",
+      "name": "Bash",
+      "input": "set -e\ngit switch --no-track -c tidy origin/main\nsed -i 's/recieve/receive/' README.md\nsed -i 's/return base \\* (2 \\*\\* attempt)$/return min(base * (2 ** attempt), 30)/; s/(0-based)\\.\"\"\"<path>\"\"\"/' sr...",
+      "input_chars": 879,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NJFUKkKNqJrmV8FozRK8dC",
+      "is_error": false,
+      "output": "Switched to a new branch 'tidy'\ntest_capped_at_30_seconds (test_retry.BackoffTest.test_capped_at_30_seconds) ... ok\ntest_doubles_below_cap (test_retry.BackoffTest.test_doubles_below_cap) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\ndiff --g...",
+      "output_chars": 1065,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AGLocN42xkoTqCfb52xrnL",
+      "name": "Bash",
+      "input": "git add README.md && git commit -q -m \"Fix 'receive' spelling in README\" -m \"Co-Authored-By: <redacted> Sonnet 5.6 <<email>>\nAgent: claude-code\" && git add src/retry.py tests/test_retry.py && git comm...",
+      "input_chars": 616,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AGLocN42xkoTqCfb52xrnL",
+      "is_error": false,
+      "output": "To <path>\n * [new branch]      tidy -> tidy\nerror: could not lock config file .git/config: File exists\nerror: unable to write upstream branch configuration\nhint:\nhint: After fixing the error cause you may try to fix up\nhint: the remote tracking information by invoking:\nhint:   git branch --set-upstr...",
+      "output_chars": 886,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
