@@ -4150,7 +4150,7 @@ def awaiting_schedule(evals_dir: Path) -> dict:
     out: dict = {}
     for row in rows:
         parts = row["path"].split("/")
-        if row.get("reason") != draft_new_skill.ISOLATION_REASON \
+        if not draft_new_skill.awaits_context(row.get("reason")) \
                 or len(parts) not in (2, 3) or parts[0] != "evals":
             continue
         try:
