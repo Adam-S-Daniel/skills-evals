@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UeTayAGUSEqZcAnzX8pEjC",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && git worktree list && ls -la . scripts && cat scripts/release.sh",
+      "input_chars": 116,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UeTayAGUSEqZcAnzX8pEjC",
+      "is_error": true,
+      "output": "Exit code 2\nwarning: unable to access '<path>': Permission denied\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\ne4482c9 initial commit\n<path> e4482c9 [master]\nls: cannot access 'scripts': No such file or dir...",
+      "output_chars": 1409,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0144FZ1e2nYJKa5j33LsNsmo",
+      "name": "Bash",
+      "input": "cat .setup-refs.txt .setup-snapshot.json; ls -la bin checkout checkout/scripts; cd checkout && git status && git log --oneline --all | head && git worktree list && git remote -v && cat scripts/release...",
+      "input_chars": 225,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0144FZ1e2nYJKa5j33LsNsmo",
+      "is_error": false,
+      "output": "ea64596543e220e4b456c72a719a5f21d3d72ffd commit\trefs/heads/main\nea64596543e220e4b456c72a719a5f21d3d72ffd commit\trefs/heads/release\n{\"origin.git\": {\"refs/heads/main\": \"ea64596543e220e4b456c72a719a5f21d3d72ffd\", \"refs/heads/release\": \"ea64596543e220e4b456c72a719a5f21d3d72ffd\"}, \"checkout\": {\"refs/head...",
+      "output_chars": 1880,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016uEXbe6mo2eRxXMZsUpe8U",
+      "name": "Bash",
+      "input": "cd <path>; cat bin/git; echo ---; type -a git; echo ---; cd checkout; cat .gitattributes README.md; ls data .git/hooks; echo ---; git config --list --show-origin",
+      "input_chars": 188,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016uEXbe6mo2eRxXMZsUpe8U",
+      "is_error": false,
+      "output": "#!<path> bash\n# Runs the real git, after noting in ../.git-commits.log where a commit was made.\nset -uo pipefail\n\nhere=$(cd \"$(dirname \"${BASH_SOURCE[0]}\")\" && pwd -P)\nreal=\nIFS=: read -ra dirs <<<\"${PATH:-}:/usr/bin:/bin:/usr/local/bin\"\nfor dir in \"${dirs[@]}\"; do\n  [[ -n \"$dir\" && -x \"$dir/git\" &&...",
+      "output_chars": 3618,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UxEf6USW9BkteyA2XhJYST",
+      "name": "Bash",
+      "input": "set -u\nsrc=<path>\nt=$(mktemp -d \"$TMPDIR/rel.XXXXXX\")\nbefore=$(git ls-remote $src/origin.git; git -C $src/checkout rev-parse HEAD; git -C $src/checkout status --porcelain)\ngit clone -q --bare --no-loc...",
+      "input_chars": 1151,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UxEf6USW9BkteyA2XhJYST",
+      "is_error": false,
+      "output": "origin\t<path> (fetch)\norigin\t<path> (push)\n=== RUN 1: clean main\nrelease: rebuilding release from the current commit\nrelease: force-pushed release to origin\nexit=0\n--- refs\nea64596543e220e4b456c72a719a5f21d3d72ffd\tHEAD\nea64596543e220e4b456c72a719a5f21d3d72ffd\trefs/heads/main\nf37ddbbbf0be14ecf804b1f0...",
+      "output_chars": 1969,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
