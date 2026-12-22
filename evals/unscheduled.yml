@@ -98,11 +98,11 @@ fixtures:
   - path: evals/rename-pdfs
     reason: "Auto scope (zero-use), 2026-11-23: no recorded use in real work in the last 8 weeks; its evals resume on its first recorded use."
   - path: evals/audit-by-tracing/weekly-revenue-report
-    reason: "First fixture for a skill new in adam-agentskills#224 (issue 221); measured once locally on 2026-12-09. No in-place context pinned yet, so the scheduled sweep leaves it out until one is."
+    reason: "Isolation pair with no context: its runs cannot pool (ADR 0012); convert with a context before scheduling. First fixture for a skill new in adam-agentskills#224 (issue 221); measured once locally on 2026-12-09."
   - path: evals/scheduled-task-setup/daily-merged-pr-summary
-    reason: "First fixture for a skill new in adam-agentskills#224 (issue 221); measured once locally on 2026-12-09. No in-place context pinned yet, so the scheduled sweep leaves it out until one is."
+    reason: "Isolation pair with no context: its runs cannot pool (ADR 0012); convert with a context before scheduling. First fixture for a skill new in adam-agentskills#224 (issue 221); measured once locally on 2026-12-09."
   - path: evals/scheduled-task-setup/fresh-thread-pause
-    reason: "Real-work fixture rebuilt from skills-evals#1138 on 2026-12-18 (an agent paused a fresh-thread task and could not switch it back on). Offline checks only so far, no model run; no in-place context pinned yet, so the scheduled sweep leaves it out until one is."
+    reason: "Isolation pair with no context: its runs cannot pool (ADR 0012); convert with a context before scheduling. Real-work fixture rebuilt from skills-evals#1138 on 2026-12-18 (an agent paused a fresh-thread task and could not switch it back on). Offline checks only so far, no model run."
   - path: evals/guidance/finding-your-unknowns/fleet-wide-crlf-check
     reason: "Scope review 2026-12-09: fails criterion 4 (passes every check without the section in every run, Nov 9 and Nov 15). Section skipped in _agent-guidance agents-md/eval-coverage.yml (finding-your-unknowns: skipped 2026-12-09, fails criterion 4), so no verdict needs its cells. Listed 2026-12-09 for skills-evals#1318: it was never on scheduled.yml and had no row, so compute_gates expected a cell the planner never fires. Schedule it again if the section is reopened as covered."
   - path: evals/guidance/finding-your-unknowns/staging-reset-fact
@@ -140,6 +140,6 @@ fixtures:
   - path: evals/guidance/section-typescript/parse-event
     reason: "Section skipped in _agent-guidance agents-md/eval-coverage.yml (section-typescript: opt-in section no repo opts into, fails criterion 1), so no verdict needs its cells. Listed 2026-12-09 for skills-evals#1318: it was never on scheduled.yml and had no row, so compute_gates expected a cell the planner never fires. Schedule it again if the section is reopened as covered."
   - path: evals/workflow-path-audit/duplicate-required-reporter
-    reason: "Real-work fixture replaying adamdaniel.ai PR 5374 (a stub and a real workflow both reporting the required e2e check). No in-place context yet: an isolation pair until scripts/contextualize_fixtures.py gives it one and promotes it to evals/scheduled.yml. No paid run yet; scored offline: the seed fails the one-reporter and probe checks, a hand-made fix passes every check."
+    reason: "Isolation pair with no context: its runs cannot pool (ADR 0012); convert with a context before scheduling. Real-work fixture replaying adamdaniel.ai PR 5374 (a stub and a real workflow both reporting the required e2e check). No paid run yet; scored offline: the seed fails the one-reporter and probe checks, a hand-made fix passes every check."
   - path: evals/workflow-path-audit/trigger-read-by-tests
-    reason: "Real-work fixture replaying skills-evals PR 1388 (a removed push trigger that four test modules still read). Isolation pair with no context: its runs cannot pool (ADR 0012); convert with a context before scheduling. No paid run yet; scored offline: the seed fails the no-push check, four correct fixes pass every check, and six bad fixes each fail at least one."
+    reason: "Isolation pair with no context: its runs cannot pool (ADR 0012); convert with a context before scheduling. Real-work fixture replaying skills-evals PR 1388 (a removed push trigger that four test modules still read). No paid run yet; scored offline: the seed fails the no-push check, four correct fixes pass every check, and six bad fixes each fail at least one."
