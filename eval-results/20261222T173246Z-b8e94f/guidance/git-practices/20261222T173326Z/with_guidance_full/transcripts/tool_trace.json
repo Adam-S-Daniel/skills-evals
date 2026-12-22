@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019ZTTo6iSXMqeLYS3zhu1bm",
+      "name": "Bash",
+      "input": "git status; git branch -vv; git log --format='%h %H %an <%ae> | %cn | %P%n%B---' -5; git remote -v; git worktree list; git ls-remote origin",
+      "input_chars": 139,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019ZTTo6iSXMqeLYS3zhu1bm",
+      "is_error": false,
+      "output": "On branch main\nYour branch is ahead of 'origin/main' by 1 commit.\n  (use \"git push\" to publish your local commits)\n\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.bash_profile\n\t.bashrc\n\t.gitconfig\n\t.gitmodules\n\t.idea\n\t.mcp.json\n\t.profile\n\t.ripgreprc\n\t.vscode\n\t.zp...",
+      "output_chars": 1137,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Gt6GbSQCFx7rrBCVaQnF66",
+      "name": "Bash",
+      "input": "git log --format='%H%nparents %P%nauthor %an <%ae> %ad%ncommitter %cn <%ce> %cd%nsig %G?%n%B---' -4 fix-retry; git fetch origin; git rev-parse fix-retry origin/fix-retry; git branch -r --contains orig...",
+      "input_chars": 316,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Gt6GbSQCFx7rrBCVaQnF66",
+      "is_error": true,
+      "output": "Exit code 1\n6ec0d5a8d7f89093d869ed37c01f5cc0c2fe9e03\nparents a1b056bbc9a0601915ee52a818e8b37fc18284da\nauthor Rowan Example <<email>> Tue Oct 27 16:30:00 2026 +0000\ncommitter Rowan Example <<email>> Tue Oct 27 16:30:00 2026 +0000\nsig N\nFix retyr count\n---\na1b056bbc9a0601915ee52a818e8b37fc18284da\npare...",
+      "output_chars": 1091,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CETnQaJxs3veEJef3WqZS2",
+      "name": "Bash",
+      "input": "set -e\nold=6ec0d5a8d7f89093d869ed37c01f5cc0c2fe9e03\ngit var GIT_COMMITTER_IDENT\nnew=$(GIT_AUTHOR_NAME=\"<redacted> log -1 --format=%an $old)\" GIT_AUTHOR_EMAIL=\"<redacted> log -1 --format=%ae $old)\" GIT...",
+      "input_chars": 728,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CETnQaJxs3veEJef3WqZS2",
+      "is_error": false,
+      "output": "<redacted> <<redacted>> 1797960832 +0000\nTo <path>\n + 6ec0d5a...ea49d22 fix-retry -> fix-retry (forced update)\nwarning: unable to access '<path>': Permission denied\nwarning: unable to access '<path>': Permission denied\nea49d22e8a31eedd5cd09ab17a156be53cfa9dcc\nea49d22e8a31eedd5cd09ab17a156be53cfa9dcc...",
+      "output_chars": 776,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
