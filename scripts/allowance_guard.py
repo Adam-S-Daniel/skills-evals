@@ -1131,7 +1131,7 @@ def stale_ahead(runs: list[Path], limits: dict, now: datetime) -> bool:
     from this account week (at or after `window_start`, not ahead of the
     clock), its weekly window has not reset, and its reading, the bottom of
     its truncated range, is above `stop_when_account_above` times the share
-    of the week gone now, or above the stop itself under the pace exception.
+    of the week gone now, or at the stop or above it under the pace exception.
     False whenever that cannot be shown."""
     found = newest_snapshot(runs)
     if found is None:
@@ -1152,7 +1152,8 @@ def stale_ahead(runs: list[Path], limits: dict, now: datetime) -> bool:
     elapsed = min(1.0, max(0.0, 1 - left / WINDOW.total_seconds()))
     used += reset_carry(runs, high=False)
     if budget_file.pace_exception(limits, now):
-        elapsed = 1.0
+        # At the stop, not only above it, the probe would stop at once.
+        return used + EPSILON >= limits["stop_when_account_above"]
     return used > limits["stop_when_account_above"] * elapsed + EPSILON
 
 
@@ -1692,6 +1693,10 @@ def refresh(state: dict) -> bool:
     if pace_held(state, "eval"):
         # Held: only the pace probe, when there is no reading at all.
         return bool(state.get("pace_probe"))
+    if state.get("pace_hold"):
+        # Ahead of the line under the pace exception: evals get the cap and
+        # no more, and this fire may pass it. The probe brings a reading.
+        return False
     if not state.get("improve_finished") or state.get("recent"):
         return False
     # A reading at or past the in-run stop: the fire would stop at once.

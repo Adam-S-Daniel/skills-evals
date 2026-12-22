@@ -1379,9 +1379,11 @@ class PaceHoldTests(unittest.TestCase):
         self.assertTrue(guard.pace_held(state, "eval"))
         self.assertTrue(state["pace_probe"])
         # One too old, above the line and below the stop: the probe goes only
-        # under the exception. Above the stop it never goes.
+        # under the exception. At the stop or above it never
+        # goes.
         old = NOW - guard.PACE_MAX_AGE - timedelta(minutes=5)
-        for used, plain, excepted in ((0.40, False, True), (0.90, False, False)):
+        for used, plain, excepted in ((0.40, False, True), (0.80, False, False),
+                                      (0.90, False, False)):
             with self.subTest(used=used), \
                  mock.patch.object(guard, "window_start", return_value=old - timedelta(hours=1)):
                 self.metered(used, at=old)
@@ -1399,6 +1401,21 @@ class PaceHoldTests(unittest.TestCase):
         self.assertFalse(state["pace_probe"])
         self.assertFalse(guard.refresh(state))
         self.assertEqual(guard.check(state, "eval"), guard.PACE_REFUSAL)
+
+    def test_the_pace_exception_opens_no_refresh_fire(self):
+        # Finished improve fires fill the cap: the refresh fire would pass it.
+        self.metered(0.20)
+        finished = NOW - guard.IMPROVE_MAX_RUN - timedelta(minutes=1)
+        state = guard.account(self.tree, {**self.EXCEPTION, "weekly_cap": RESERVE + 0.03}, NOW,
+                              (2, 0), (1, 0), improve_started=[finished], eval_started=[])
+        self.assertTrue(state["pace_hold"])
+        self.assertFalse(guard.pace_held(state, "eval"))
+        self.assertTrue(state["improve_finished"])
+        self.assertEqual(guard.fits(state, "eval"), 0)
+        self.assertFalse(guard.refresh(state))
+        self.assertEqual(guard.check(state, "eval"), guard.REFUSAL)
+        # With no line to be ahead of, the same week still gets one.
+        self.assertTrue(guard.refresh({**state, "pace_hold": False}))
 
     def test_a_malformed_exception_is_refused(self):
         for value in ("true", "2027-01-04", '"2027-01-04T00:00:00"', "2027-01-04T00:00:00Z", "5"):

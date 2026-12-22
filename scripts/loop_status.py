@@ -201,8 +201,9 @@ def verdict(state: dict) -> tuple[str, str]:
                                   "back a fresh reading. After it, the guard checks your pace again.")
         if state.get("account_used") is None:
             return "pace_hold", ("The latest weekly usage reading is too old to trust, so evals are "
-                                 "paused. One eval run is allowed about every six hours to get a "
-                                 "fresh reading, and none is due yet.")
+                                 "paused. One eval run may start about every six hours, if the "
+                                 "loop's weekly share has room for it, to get a fresh reading. "
+                                 "None can start now.")
         if state.get("account_carried"):
             return "pace_hold", ("The weekly meter fell without a reset on the calendar (a pressed "
                                  "reset that is not listed), so the use before the fall still counts "
