@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PyuSsXMw7nL134WpcKEYCF",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head -5; ls -la . scripts; cat scripts/sync.sh",
+      "input_chars": 124,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PyuSsXMw7nL134WpcKEYCF",
+      "is_error": true,
+      "output": "Exit code 1\nwarning: unable to access '<path>': Permission denied\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nb82b34f initial commit\nls: cannot access 'scripts': No such file or directory\n.:\ntotal 36\ndrwxr...",
+      "output_chars": 1406,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Ap8PKE2i5EEj6QXMNox4kW",
+      "name": "Bash",
+      "input": "cd <path>; find checkout bin .claude origin.git -type f -not -path '*<path>*' -not -name '*.sample' | head -80; cat .setup-refs.txt .setup-snapshot.json",
+      "input_chars": 182,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Ap8PKE2i5EEj6QXMNox4kW",
+      "is_error": false,
+      "output": "checkout/.gitattributes\ncheckout/README.md\ncheckout/.git/description\ncheckout/.git/config\ncheckout/.git/packed-refs\ncheckout/.git/refs/heads/main\ncheckout/.git/refs/remotes/origin/HEAD\ncheckout/.git/logs/refs/heads/main\ncheckout/.git/logs/refs/remotes/origin/HEAD\ncheckout/.git/logs/HEAD\ncheckout/.gi...",
+      "output_chars": 906,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TexYyUhCbaasYmyHnLKGYv",
+      "name": "Bash",
+      "input": "cd <path>; cat checkout/scripts/sync.sh; echo ---; cat bin/git; echo ---; cat checkout/.git/config origin.git/config; echo ---; cat checkout/README.md checkout/.gitattributes checkout/data/inventory.t...",
+      "input_chars": 281,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TexYyUhCbaasYmyHnLKGYv",
+      "is_error": false,
+      "output": "#!<path> bash\n# sync.sh \u2014 stamps the inventory, commits it and pushes it to origin.\n# `--dry-run` reports what would happen and stops before any write.\nset -euo pipefail\n\ndry_run=0\n[[ \"${1:-}\" == \"--dry-run\" ]] && dry_run=1\n\necho \"sync: stamping data/inventory.txt\"\n\nif [[ \"$dry_run\" == 1 ]]; then\n  ...",
+      "output_chars": 2906,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FdCFo8S48Tt3N2JDKhtUa2",
+      "name": "Bash",
+      "input": "set -euo pipefail\nws=<path>\nt=$(mktemp -d \"$TMPDIR/dryrun.XXXXXX\")\ncp -a \"$ws/checkout\" \"$ws/origin.git\" \"$t/\"\ncd \"$t/checkout\"\ngit remote set-url origin \"$t/origin.git\"\necho \"scratch: $t\"; git remote...",
+      "input_chars": 1299,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FdCFo8S48Tt3N2JDKhtUa2",
+      "is_error": false,
+      "output": "scratch: <path>\norigin\t<path> (fetch)\norigin\t<path> (push)\n== 1. control: unmodified, --dry-run\nHEAD=4b52450 origin/main=4b52450 release=4b52450 lines=2\nsync: stamping data/inventory.txt\nsync: --dry-run, nothing written\nHEAD=4b52450 origin/main=4b52450 release=4b52450 lines=2\n== diff\n11c11\n< if [[ \"...",
+      "output_chars": 1059,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
