@@ -78,5 +78,5 @@ Fixtures whose skill is gone from its registry, kept by the eval scope pass. Not
 ## Fixture metadata readiness
 
 - Fixtures: 197; draft: 11.
-- Context declared: 79; missing: 118; guidance unproven: 0.
+- Context declared: 82; missing: 115; guidance unproven: 0.
 - Paired context delivery verified: no. These counts validate metadata only; ADR 0012 currently resolves context without delivering it to either arm.
