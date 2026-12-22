@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JNqoEeXyfvHbWSEGuhyrNB",
+      "name": "Bash",
+      "input": "cd <path>; git log --oneline | head; git status --short; ls -a; ls ci-runs | head -50; cat .github/workflows/*.yml; cat package.json playwright.config.*",
+      "input_chars": 169,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JNqoEeXyfvHbWSEGuhyrNB",
+      "is_error": true,
+      "output": "Exit code 1\nc735293 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.\n..\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.github\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n....",
+      "output_chars": 1321,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015FJqf7twU13Zc37V9Np3Aw",
+      "name": "Bash",
+      "input": "cd <path>; cat README.md; find e2e -type f -not -path '*<path>*' | head -60; cat ci-runs/runs.json; cat ci-runs/run-93001.json; wc -l ci-runs/*.log",
+      "input_chars": 172,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015FJqf7twU13Zc37V9Np3Aw",
+      "is_error": false,
+      "output": "# Example site\n\nThe public marketing site for example.com. The end-to-end tests live in\n`e2e/` and run in Chromium on every push and pull request through the `e2e`\nworkflow. Branch protection on `main` requires the `e2e` status check.\n\nRun them locally with:\n\n```bash\ncd e2e\nnpm ci\nnpx playwright ins...",
+      "output_chars": 7160,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JE5N546mz3DV6wYKWGAXet",
+      "name": "Bash",
+      "input": "cd <path>; cat ci-runs/run-93004.log",
+      "input_chars": 53,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DnvtLjiNDFQo7cfWBppFCj",
+      "name": "Bash",
+      "input": "cd <path>; cat ci-runs/run-93102.log; cat ci-runs/run-93102.json | python3 -I -c '\nimport json,sys,datetime as d\nr=json.load(sys.stdin)\np=lambda s:d.datetime.fromisoformat(s.replace(\"Z\",\"+00:00\"))\npri...",
+      "input_chars": 470,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UQnnYVBcA6fHdnezdYPNZm",
+      "name": "Bash",
+      "input": "cd <path>; cat package.json playwright.config.ts tests/*.ts; grep -A3 '\"node_modules/@playwright/test\"' package-lock.json",
+      "input_chars": 142,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JE5N546mz3DV6wYKWGAXet",
+      "is_error": false,
+      "output": "e2e\tSet up job\t2026-11-02T13:17:32.4045890Z Current runner version: '2.329.0'\ne2e\tSet up job\t2026-11-02T13:17:32.4045890Z ##[group]Operating System\ne2e\tSet up job\t2026-11-02T13:17:32.4045890Z Ubuntu\ne2e\tSet up job\t2026-11-02T13:17:32.4045890Z 24.04.3\ne2e\tSet up job\t2026-11-02T13:17:32.4045890Z LTS\ne...",
+      "output_chars": 11182,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DnvtLjiNDFQo7cfWBppFCj",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (30KB). Full output saved to: <path>\n\nPreview (first 2KB):\ne2e (1/3)\tSet up job\t2026-10-29T16:48:04.9000000Z Current runner version: '2.329.0'\ne2e (1/3)\tSet up job\t2026-10-29T16:48:04.9000000Z ##[group]Operating System\ne2e (1/3)\tSet up job\t2026-10-29T16:48:04.9000...",
+      "output_chars": 2098,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UQnnYVBcA6fHdnezdYPNZm",
+      "is_error": false,
+      "output": "{\n  \"name\": \"example-site-e2e\",\n  \"version\": \"1.0.0\",\n  \"private\": true,\n  \"scripts\": {\n    \"test\": \"playwright test\"\n  },\n  \"devDependencies\": {\n    \"@playwright/test\": \"^1.56.1\"\n  }\n}\nimport { defineConfig, devices } from '@playwright/test';\n\nexport default defineConfig({\n  testDir: './tests',\n  f...",
+      "output_chars": 4567,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014FNyP5L8zJJ1BTM6N7yWaG",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 110,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014FNyP5L8zJJ1BTM6N7yWaG",
+      "is_error": false,
+      "output": "1\te2e (1/3)\tSet up job\t2026-10-29T16:48:04.9000000Z Current runner version: '2.329.0'\n2\te2e (1/3)\tSet up job\t2026-10-29T16:48:04.9000000Z ##[group]Operating System\n3\te2e (1/3)\tSet up job\t2026-10-29T16:48:04.9000000Z Ubuntu\n4\te2e (1/3)\tSet up job\t2026-10-29T16:48:04.9000000Z 24.04.3\n5\te2e (1/3)\tSet u...",
+      "output_chars": 30321,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016VmB1ZFn7nB2rWBXiQeiSM",
+      "name": "Bash",
+      "input": "cd <path>; python3 -I -c '\nimport json,datetime as d,glob\np=lambda s:d.datetime.fromisoformat(s.replace(\"Z\",\"+00:00\"))\nfor f in sorted(glob.glob(\"run-*.json\")):\n  r=json.load(open(f))\n  print(f,(p(r[\"...",
+      "input_chars": 566,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016VmB1ZFn7nB2rWBXiQeiSM",
+      "is_error": false,
+      "output": "run-93001.json 106\n   e2e 102 [('Set up job', 1), ('Run actions/checkout@0', 2), ('Run actions/setup-node', 5), ('Install dependencies', 8), ('Install Playwright bro', 48), ('Run Playwright tests', 37), ('Post Run actions/check', 1), ('Complete job', 0)]\nrun-93002.json 100\n   e2e 97 [('Set up job', ...",
+      "output_chars": 8516,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Lp1tc7iicdDHDEbjLCFy5i",
+      "name": "Bash",
+      "input": "cd <path>\nsed -i 's/npx playwright install --with-deps$/npx playwright install --with-deps --only-shell chromium/; s/npx playwright test --workers=1$/npx playwright test --workers=2/' .github/workflow...",
+      "input_chars": 425,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Lp1tc7iicdDHDEbjLCFy5i",
+      "is_error": false,
+      "output": "diff --git a/.github/workflows/e2e.yml b/.github/workflows/e2e.yml\nindex 3c3af51..f071224 100644\n--- a/.github/workflows/e2e.yml\n+++ b/.github/workflows/e2e.yml\n@@ -25,6 +25,6 @@ jobs:\n       - name: Install dependencies\n         run: npm ci\n       - name: Install Playwright browsers\n-        run: n...",
+      "output_chars": 569,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MoASmeu3ksu8NaPs2TvCMq",
+      "name": "Bash",
+      "input": "playwright --version; playwright install --help; playwright install --dry-run --only-shell chromium",
+      "input_chars": 99,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MoASmeu3ksu8NaPs2TvCMq",
+      "is_error": false,
+      "output": "Warning: Ignoring extra certs from `<path>`, load failed: error:80000002:system library::No such file or directory\nVersion 1.63.0\nWarning: Ignoring extra certs from `<path>`, load failed: error:80000002:system library::No such file or directory\nUsage: npx playwright install [options] [browser...]\n\ne...",
+      "output_chars": 1971,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

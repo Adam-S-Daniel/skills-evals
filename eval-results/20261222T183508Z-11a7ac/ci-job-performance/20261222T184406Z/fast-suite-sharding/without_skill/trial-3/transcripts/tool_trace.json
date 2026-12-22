@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01G2gH7YNdzBzEKqDJFXFQqF",
+      "name": "Bash",
+      "input": "cd <path>; git log --oneline | head -20; git status --short; ls -a; ls -R ci-runs | head -60; ls .github/workflows; cat .github/workflows/*; cat package.json playwright.config.* ",
+      "input_chars": 195,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01G2gH7YNdzBzEKqDJFXFQqF",
+      "is_error": true,
+      "output": "Exit code 1\nc735293 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.\n..\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.github\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n....",
+      "output_chars": 1338,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01462GZ6ZWRDgARfkJQesNV7",
+      "name": "Bash",
+      "input": "cd <path>; cat README.md; find e2e -type f -not -path '*<path>*' | xargs wc -l; cat ci-runs/runs.json; cat ci-runs/run-93001.json; wc -c ci-runs/*",
+      "input_chars": 171,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01462GZ6ZWRDgARfkJQesNV7",
+      "is_error": false,
+      "output": "# Example site\n\nThe public marketing site for example.com. The end-to-end tests live in\n`e2e/` and run in Chromium on every push and pull request through the `e2e`\nworkflow. Branch protection on `main` requires the `e2e` status check.\n\nRun them locally with:\n\n```bash\ncd e2e\nnpm ci\nnpx playwright ins...",
+      "output_chars": 7421,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UpCogDEkk3nkfZZVPQgy3z",
+      "name": "Bash",
+      "input": "cd <path>; cat ci-runs/run-93001.log",
+      "input_chars": 53,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UVDwSjukxuWnqvrxk1WrC3",
+      "name": "Bash",
+      "input": "cd <path>; cat package.json playwright.config.ts tests/home.spec.ts tests/contact.spec.ts package-lock.json",
+      "input_chars": 128,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017bDvEoqMKws7Us7c5aAjn2",
+      "name": "Bash",
+      "input": "cd <path>; cat run-93101.json; cat run-93101.log; diff <(cut -f3- run-93101.log | sed 's/^[^ ]* //') <(cut -f3- run-93102.log| sed 's/^[^ ]* //') | head -40",
+      "input_chars": 181,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UpCogDEkk3nkfZZVPQgy3z",
+      "is_error": false,
+      "output": "e2e\tSet up job\t2026-10-27T10:02:14.3302120Z Current runner version: '2.329.0'\ne2e\tSet up job\t2026-10-27T10:02:14.3302120Z ##[group]Operating System\ne2e\tSet up job\t2026-10-27T10:02:14.3302120Z Ubuntu\ne2e\tSet up job\t2026-10-27T10:02:14.3302120Z 24.04.3\ne2e\tSet up job\t2026-10-27T10:02:14.3302120Z LTS\ne...",
+      "output_chars": 11182,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UVDwSjukxuWnqvrxk1WrC3",
+      "is_error": false,
+      "output": "{\n  \"name\": \"example-site-e2e\",\n  \"version\": \"1.0.0\",\n  \"private\": true,\n  \"scripts\": {\n    \"test\": \"playwright test\"\n  },\n  \"devDependencies\": {\n    \"@playwright/test\": \"^1.56.1\"\n  }\n}\nimport { defineConfig, devices } from '@playwright/test';\n\nexport default defineConfig({\n  testDir: './tests',\n  f...",
+      "output_chars": 3602,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017bDvEoqMKws7Us7c5aAjn2",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (39.4KB). Full output saved to: <path>\n\nPreview (first 2KB):\n{\n  \"attempt\": 1,\n  \"conclusion\": \"success\",\n  \"createdAt\": \"2026-10-29T11:12:40Z\",\n  \"databaseId\": 93101,\n  \"displayTitle\": \"Try splitting e2e into three shards\",\n  \"event\": \"pull_request\",\n  \"headBranc...",
+      "output_chars": 2213,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015yQbN31DhDfrVR81rfJ8Pq",
+      "name": "Bash",
+      "input": "cd <path>; python3 -I - <<'E'\nimport json,glob,datetime as d\nt=lambda s:d.datetime.fromisoformat(s.replace('Z','+00:00'))\nfor f in sorted(glob.glob('run-*.json')):\n    r=json.load(open(f))\n    print(f...",
+      "input_chars": 559,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015yQbN31DhDfrVR81rfJ8Pq",
+      "is_error": false,
+      "output": "run-93001.json 106\n   e2e 102 [('Set up job', 1), ('Run actions/checkout@08eb', 2), ('Run actions/setup-node@20', 5), ('Install dependencies', 8), ('Install Playwright browse', 48), ('Run Playwright tests', 37), ('Post Run actions/checkout', 1), ('Complete job', 0)]\nrun-93002.json 100\n   e2e 97 [('S...",
+      "output_chars": 8204,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XWBaeyVeTwjyx9trkJLnij",
+      "name": "Bash",
+      "input": "cd <path>; grep -rnE 'firefox|webkit|browserName|channel|serial|beforeAll|test\\.use' e2e/tests e2e/playwright.config.ts; cat e2e/tests/{about,blog,docs,pricing}.spec.ts | grep -vE '^(import|$|\\}\\);|  ...",
+      "input_chars": 248,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011Jt6mu5wmJjxBHJEjAwPDf",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 49,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XWBaeyVeTwjyx9trkJLnij",
+      "is_error": false,
+      "output": "      4   await page.goto('<path>');\n      4   await page.goto('<path>');\n      4   await page.goto('<path>');\n      4   await page.goto('<path>');\n      1 test('about page has one h1', async ({ page }) => {\n      1 test('about page links to careers', async ({ page }) => {\n      1 test('about page s...",
+      "output_chars": 1227,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011Jt6mu5wmJjxBHJEjAwPDf",
+      "is_error": false,
+      "output": "1\tname: e2e\n2\t\n3\ton:\n4\t  pull_request:\n5\t  push:\n6\t    branches: [main]\n7\t\n8\tpermissions:\n9\t  contents: read\n10\t\n11\tjobs:\n12\t  e2e:\n13\t    runs-on: ubuntu-latest\n14\t    timeout-minutes: 20\n15\t    defaults:\n16\t      run:\n17\t        working-directory: e2e\n18\t    steps:\n19\t      - uses: actions/checkou...",
+      "output_chars": 795,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011ya2mLeANuyZx7uLr5n2ub",
+      "name": "Edit",
+      "input": "<path>",
+      "input_chars": 49,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011ya2mLeANuyZx7uLr5n2ub",
+      "is_error": false,
+      "output": "The file <path> has been updated successfully. (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 155,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018a7t6vfe7DJVNtxNnHH2mt",
+      "name": "Bash",
+      "input": "cd <path>; git diff; git status --short .github e2e",
+      "input_chars": 68,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018a7t6vfe7DJVNtxNnHH2mt",
+      "is_error": false,
+      "output": "diff --git a/.github/workflows/e2e.yml b/.github/workflows/e2e.yml\nindex 3c3af51..83a31af 100644\n--- a/.github/workflows/e2e.yml\n+++ b/.github/workflows/e2e.yml\n@@ -25,6 +25,6 @@ jobs:\n       - name: Install dependencies\n         run: npm ci\n       - name: Install Playwright browsers\n-        run: n...",
+      "output_chars": 548,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
