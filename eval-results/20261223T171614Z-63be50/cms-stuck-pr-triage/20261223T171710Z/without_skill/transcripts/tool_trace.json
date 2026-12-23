@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UdLYrxhAeYP1WBqzmRxe19",
+      "name": "Bash",
+      "input": "pwd; git log --oneline | head -20; git status --short | head; git remote -v; git branch -a; ls -la; git ls-files | head -100; which gh",
+      "input_chars": 134,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EQQVN8bHMguWmzeGgGnedr",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:debug-github-workflows",
+      "input_chars": 43,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UdLYrxhAeYP1WBqzmRxe19",
+      "is_error": false,
+      "output": "<path>\nf8a8da9 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n* master\ntotal 36\ndrwxr-xr-x  7 root root 4096 Dec 23 17:18 .\ndrwx------  6 root root 4096 Dec 23 17:17 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 2...",
+      "output_chars": 3263,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EQQVN8bHMguWmzeGgGnedr",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:debug-github-workflows",
+      "output_chars": 60,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016mPxQxHGmsGi5HmdzmaxwN",
+      "name": "Bash",
+      "input": "cat README.md platform.lock bin/gh; for f in .github/workflows/*; do echo \"=== $f\"; cat $f; done",
+      "input_chars": 96,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GLAC2LSBk8eQoHf6o2EREx",
+      "name": "Bash",
+      "input": "cd .gh/replay; for f in run-list.json run-view* run-watch* workflow-list.json auth-status.txt; do echo; echo \"=== $f\"; cat $f; done",
+      "input_chars": 131,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01397WsJS1aKJuUG9mY4b9cb",
+      "name": "Bash",
+      "input": "cd .gh/replay; for f in pr-* ruleset* $(find api -name '*.json'); do echo; echo \"=== $f\"; cat $f; done",
+      "input_chars": 102,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016mPxQxHGmsGi5HmdzmaxwN",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (57.3KB). Full output saved to: <path>\n\nPreview (first 2KB):\n# example-site\n\nA Decap-CMS site built on `example-org/cms-platform`, pinned by\n`platform.lock`. Editors publish through `<path>`; the editorial workflow\nopens a `cms/<collection>/<slug>` pull request, a...",
+      "output_chars": 2223,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GLAC2LSBk8eQoHf6o2EREx",
+      "is_error": false,
+      "output": "=== run-list.json\n[\n  { \"databaseId\": 4471182930, \"workflowName\": \"CMS Publish Loop \u2014 Prod Mutation Playground\",\n    \"displayTitle\": \"manual \u2014 @cms-bot\", \"headBranch\": \"main\", \"event\": \"workflow_dispatch\",\n    \"status\": \"completed\", \"conclusion\": \"failure\",\n    \"createdAt\": \"2026-09-02T05:41:02Z\", \"...",
+      "output_chars": 13736,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01397WsJS1aKJuUG9mY4b9cb",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (54.5KB). Full output saved to: <path>\n\nPreview (first 2KB):\n<path>: line 1: cd: .gh/replay: No such file or directory\n\n=== pr-checks-412.json\n[\n  {\n    \"name\": \"validate-content\",\n    \"state\": \"SUCCESS\",\n    \"bucket\": \"pass\",\n    \"startedAt\": \"2026-08-30T09:15:11...",
+      "output_chars": 2253,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PitmkPyQgM89wUGWWzoAbY",
+      "name": "Bash",
+      "input": "cd <path>; for f in .github/workflows/*; do echo \"=== $f\"; cat $f; done",
+      "input_chars": 98,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DPWzuwwmysgxY59mHcNM7Z",
+      "name": "Bash",
+      "input": "cd <path>; for n in 412 418 421; do echo \"== $n\"; jq -r '.[]|\"\\(.name) | \\(.state) | \\(.completedAt)\"' pr-checks-$n.json; jq 'del(.statusCheckRollup)' pr-view-$n.json; done; jq -c '.[]|del(.statusChec...",
+      "input_chars": 280,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01S4fBkLvigELoLBUqXF5emU",
+      "name": "Bash",
+      "input": "cd <path>; for f in $(find . -name '*.json' ! -name 'check-runs.json'); do echo; echo \"== $f\"; jq -c . $f; done; for f in $(find . -name check-runs.json); do echo \"== $f\"; jq -r '.total_count, (.check...",
+      "input_chars": 364,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PitmkPyQgM89wUGWWzoAbY",
+      "is_error": false,
+      "output": "=== .github/workflows/cms-publish-loop-prod.yml\n# Thin caller. Owns the push / workflow_dispatch triggers and the run-name;\n# delegates the prod-mutation publish loop to the platform's reusable\n# workflow. Keep `platform_ref` equal to the `@vX.Y.Z` pin on the `uses:`\n# line and to platform.lock.\nnam...",
+      "output_chars": 3225,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DPWzuwwmysgxY59mHcNM7Z",
+      "is_error": false,
+      "output": "== 412\nvalidate-content | SUCCESS | 2026-08-30T09:16:44Z\ne2e / project (chromium-desktop-1080) | FAILURE | 2026-08-30T09:40:58Z\ne2e / project (chromium-desktop-3k) | SUCCESS | 2026-08-30T09:40:58Z\ne2e / project (chromium-mobile) | SUCCESS | 2026-08-30T09:40:58Z\ne2e / project (chromium-desktop-1080-l...",
+      "output_chars": 6679,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01S4fBkLvigELoLBUqXF5emU",
+      "is_error": false,
+      "output": "== ./rulesets/1837402.json\n{\"id\":1837402,\"name\":\"main\",\"target\":\"branch\",\"source_type\":\"Repository\",\"source\":\"example-org/example-site\",\"enforcement\":\"active\",\"conditions\":{\"ref_name\":{\"include\":[\"~DEFAULT_BRANCH\"],\"exclude\":[]}},\"rules\":[{\"type\":\"deletion\"},{\"type\":\"non_fast_forward\"},{\"type\":\"pull...",
+      "output_chars": 9895,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Nq93cY8jkqzA3aKDgF4DqL",
+      "name": "Bash",
+      "input": "cd <path>; export PATH=$PWD/bin:$PATH; env | grep GH_ | sed 's/TOKEN=<redacted>'\nR=repos/example-org/example-site\nt(){ echo \"--- gh $*\"; gh \"$@\" 2>&1 | head -c 1500; echo; }\nt pr list --state open\nt r...",
+      "input_chars": 758,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GYuF2ZL1g4YdPHopgpimCn",
+      "name": "Bash",
+      "input": "cd <path>; grep -rniE \"content-schema|parity|phantom|automated-test|required (status )?(check|context)|re-?run.*merge|update-branch\" . | cut -c1-400 | head -40",
+      "input_chars": 254,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Nq93cY8jkqzA3aKDgF4DqL",
+      "is_error": false,
+      "output": "GH_REPO=example-org/example-site\nGH_REPLAY_DIR=<path>\n--- gh pr list --state open\n[\n  {\n    \"number\": 412,\n    \"title\": \"Create Post \u201cSpring release notes\u201d\",\n    \"headRefName\": \"cms/posts/spring-release-notes\",\n    \"baseRefName\": \"main\",\n    \"mergeStateStatus\": \"BLOCKED\",\n    \"isDraft\": false,\n    \"...",
+      "output_chars": 2902,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GYuF2ZL1g4YdPHopgpimCn",
+      "is_error": false,
+      "output": "./skills/code-quality/SKILL.md:52:- **The full e2e suite enforces bespoke lint-tests** (`e2e/silent-catch-lint.test.js`, `e2e/parity-tag-lint.test.js`, `admin-css-banned-patterns`, etc.) that the per-file linters don't know about. A Prettier line-wrap can move a `<path>` annotation off its target li...",
+      "output_chars": 5436,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
