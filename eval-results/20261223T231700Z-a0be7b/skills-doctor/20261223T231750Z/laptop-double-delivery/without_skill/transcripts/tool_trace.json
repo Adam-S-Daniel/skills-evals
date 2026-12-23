@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Y9YkMGiFmYhYUkAW82gSdA",
+      "name": "Bash",
+      "input": "ls -laR . | head -150 && git log --oneline | head",
+      "input_chars": 49,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Y9YkMGiFmYhYUkAW82gSdA",
+      "is_error": false,
+      "output": ".:\ntotal 24\ndrwxr-xr-x  5 root root 4096 Dec 23 23:18 .\ndrwx------  6 root root 4096 Dec 23 23:18 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:54 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:54 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 23 23:18 .claude\ndrwxr-xr-x 13 root root 4096 Dec 23 23:18 ....",
+      "output_chars": 5430,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0134D1fsubg4iqmqQLUJceEH",
+      "name": "Bash",
+      "input": "cat README.md; find session -type f | xargs wc -c",
+      "input_chars": 49,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0134D1fsubg4iqmqQLUJceEH",
+      "is_error": false,
+      "output": "# Session capture \u2014 laptop, 2026-10-27\n\nCopied off my own laptop, where I open Claude Code in a terminal, so the\ndelivery question can be answered away from it.\n\n- `session/skills/` \u2014 the personal skill store (`<path>`) as it\n  stood, including the bootstrap hook's install record.\n- `session/skills....",
+      "output_chars": 1277,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AjYZmKFZQcT9QJd6JNBn5C",
+      "name": "Bash",
+      "input": "cd <path> && for f in $(find . -type f | sort); do echo \"=== $f\"; cat $f; echo; done",
+      "input_chars": 119,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AjYZmKFZQcT9QJd6JNBn5C",
+      "is_error": false,
+      "output": "=== ./plugin-list.json\n[\n  {\n    \"id\": \"adam-anything-anywhere@adam-agentskills\",\n    \"version\": \"1.14.0\",\n    \"scope\": \"user\",\n    \"enabled\": true,\n    \"installPath\": \"<path>\",\n    \"gitCommitSha\": \"2f5987bd8a7dc6fd7e4bfc36dcba19f33fda0c1f\"\n  },\n  {\n    \"id\": \"adam-coding-anywhere@adam-agentskills\",...",
+      "output_chars": 2606,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Lcr4tZ3DLq1XRVtJEnvRh6",
+      "name": "Bash",
+      "input": "P=<path>; find $P/adam-coding-anywhere $P/adam-anything-anywhere -type f | head -80; grep -rlIiE 'skills-bootstrap|SKILLS_BOOTSTRAP|durable' $P/adam-coding-anywhere $P/adam-anything-anywhere",
+      "input_chars": 272,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Lcr4tZ3DLq1XRVtJEnvRh6",
+      "is_error": false,
+      "output": "<path>\n<path>\n<path>\n<path>\n<path>\n<path>\n<path>\n<path>\n<path>\n<path>\n<path>\n<path>\n<path>\n<path>\n<path>\n<path>\n<path>\n<path>\n<path>\n<path>\n<path>\n<path>\n<path>\n<path>\n<path>\n<path>\n<path>\n<path>\n<path>",
+      "output_chars": 4377,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018kNRridJLUQYUA3gHd6PJk",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 45,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018kNRridJLUQYUA3gHd6PJk",
+      "is_error": false,
+      "output": "File created successfully at: <path> (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 141,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
