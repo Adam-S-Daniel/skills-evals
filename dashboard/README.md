@@ -101,9 +101,27 @@ Steps 0, 4 and 6 to 12 run after them in one Sonnet subagent, which reads those 
 1. **Threads.** Note the current time, call `list_threads` with no `since` or `state` filter and
    follow `next_cursor` through every page, then run
    `python3 -I dashboard/refresh/threads_from_transcripts.py --since <the time you noted>`. It reads
-   those results from the session's transcripts and rebuilds `inputs/threads.json` (never a
-   patch: `thread_id`, `title`, `state`, `last_activity_at`, `resolved`, `session_id`), and stops
-   when a page is missing. Never retype the listing.
+   those results from the session's transcripts and rebuilds `inputs/threads.json` (never a patch
+   when the session has transcripts: `thread_id`,
+   `title`, `state`, `last_activity_at`, `resolved`, `session_id`), and stops
+   when a page is missing. Never retype the full listing.
+
+   **No transcripts.** Some containers save no session transcripts (first seen 2026-12-23, when
+   that run stopped here). Check before paging: when
+   `grep -rl --include='*.jsonl' '"tool_use"' ~/.claude/projects` prints nothing (such a session can
+   still hold a one-line file with no tool calls), do this instead, and do not look for transcripts anywhere else:
+   - `python3 -I dashboard/refresh/threads_from_transcripts.py --window` prints a time. Call
+     `list_threads` with `since` set to it and `limit: 100`, every page, and note its `total`.
+     It returns every thread active or resolved after that time, so rows it leaves out are unchanged.
+   - Two workers do this separately, at the same time, neither seeing the other's file: make that
+     call and write its rows, all of them and only them, as a JSON list with the six fields above,
+     each value copied from the answer (`resolved` is `null` when the row has none), one to
+     `$REFRESH_WORK/threads_changed_1.json`, the other to `threads_changed_2.json`.
+   - Call `list_threads` with `limit: 1` and no filter for the full listing's `total`, then run
+     `python3 -I dashboard/refresh/threads_from_transcripts.py --changed "$REFRESH_WORK/threads_changed_1.json" "$REFRESH_WORK/threads_changed_2.json" --listed <the first total> --total <the second>`.
+     It writes nothing unless both counts match and the two copies are identical (a working
+     thread's activity time may differ by up to 10 minutes). When they differ, or a thread
+     started between the calls, both workers copy again; never edit one copy to match the other.
    For each new thread, `get_session` it and add its branch suffix to `inputs/thread_branches.json`.
 2. **Owner messages (ledger).** Read `inputs/owner_messages_read.json` `read_through` and
    `chat_cursor`. Note the current time, then:
@@ -295,11 +313,14 @@ Steps 0, 4 and 6 to 12 run after them in one Sonnet subagent, which reads those 
    only its timestamps and pace moved. Never skip `refresh`: it changes every run, and the page's
    "refresh did not land" banner reads it.
    For each changed file, run Artifact `publish` with the dashboard's `url`, `asset: true` and
-   `file_path`, one file per call. Then run one ArtifactData `batch` of `update` writes on
-   `datasets/<id>`, pinned with `if_version` (read the versions with ArtifactData `list` on
+   `file_path`, one file per call. Then run
+   `python3 -I dashboard/refresh/dataset_docs.py --out <folder> --at <now, UTC> '{"<id>": "/_blob/<id>", ...}'`
+   with the uploaded files' urls: it writes one update per `file` dataset, uploaded or not, with
+   its title, description, schedule and freshness limit from `page/datasets.json`. Send them all as
+   `update` writes on `datasets/<id>` in one call (ArtifactData `batch`, or `db_write_files` with
+   each file's path), never typing the fields yourself, pinned with `if_version` (read the versions with ArtifactData `list` on
    collection `datasets` only; never list `files`, whose `index.html` doc carries the whole page,
-   254k characters on 2026-11-19, which every later call then re-reads), that sets
-   `source: {kind: "file", url: "/_blob/<id>", name}` and `updated: {at, by}`. Delete any
+   254k characters on 2026-11-19, which every later call then re-reads). Delete any
    `datasets/<id>` doc that `page/datasets.json` no longer names.
    On `PAGE-CHANGED`, build the page in `explorer/` (`npm ci && npm run build`), smoke-test it with
    `python3 dashboard/smoke/mk.py dashboard/page/index.html <ds> <work> && node dashboard/smoke/run.js <work>`

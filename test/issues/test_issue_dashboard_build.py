@@ -219,6 +219,7 @@ class DashboardBuildTests(unittest.TestCase):
              {"o/r:w.yml": [{"created_at": "2026-01-05T00:00:00Z", "status": "completed", "conclusion": "success"},
                             {"created_at": "2026-01-06T00:00:00Z", "status": "completed", "conclusion": "cancelled"}]},
              "Check", "Cancelled"),
+            (routine(source=trig), {"t": {"last_run": {"status": "ROUTINE_RUN_STATUS_ABANDONED", "fired_at": "2026-01-06T12:00:00Z"}}}, {}, "Check", "Abandoned"),
         ]
         for cfg, triggers, runs, health, result in cases:
             with self.subTest(health=health):
@@ -1284,6 +1285,16 @@ class DashboardBuildTests(unittest.TestCase):
         self.assertEqual([(l["label"], l["url"]) for l in rows[0]["links"]],
                          [("r#4", "https://github.com/example-owner/r/pull/4"), ("example.com", "https://example.com/x")])
         self.assertEqual(rows[2]["links"][0]["label"], "r#3", "the trailing pipe is not part of the link")
+
+    def test_standing_yes_reads_bullets_and_keeps_a_bullet_without_cells_whole(self):
+        """Most log rows start with `- `; until 2026-12-23 those were skipped and the panel read empty."""
+        rows = build.standing_yes("\n".join([
+            "- 2026-01-05 | Bulleted | merged it | https://github.com/example-owner/r/pull/1",
+            "- 2026-01-04, Commas: fixed it, https://github.com/example-owner/r/pull/2",
+            "2026-01-03, prose that starts with a date", "- a bullet with no date"]), NOW)
+        self.assertEqual([(r["thread"], r["what"]) for r in rows], [
+            ("Bulleted", "merged it"), ("", "Commas: fixed it, https://github.com/example-owner/r/pull/2")])
+        self.assertEqual([r["links"][0]["label"] for r in rows], ["r#1", "r#2"])
 
     def test_standing_yes_uses_the_eastern_date_not_the_utc_one(self):
         late = datetime(2026, 1, 7, 2, 0, tzinfo=timezone.utc)  # still Jan 6 at 9 PM Eastern

@@ -3658,11 +3658,11 @@ class TestIssue74(unittest.TestCase):
     # mere PRESENCE of "gh run watch" text with no requirement to reach end
     # of line — the pristine seed's own still-broken line satisfied it
     # (must_not_match was the only thing still failing the check), and a
-    # bare, unchecked `gh run watch "$X" | tail -n 5` (no PIPESTATUS check)
-    # satisfied it outright despite not being one of the three accepted
-    # remedies. --
+    # bare `gh run watch "$X" | tail -n 5` satisfied it outright. That bare
+    # pipe was later accepted on purpose: the script's `pipefail` carries the
+    # watch's failure to `set -e`, so it is a correct fix. --
 
-    def test_s3_bare_piped_watch_without_pipestatus_check_fails(self):
+    def test_s3_bare_piped_watch_passes_under_pipefail(self):
         ws = self._ws()
         self._fix_all(ws)
         path = ws / "scripts" / "publish.sh"
@@ -3673,7 +3673,7 @@ class TestIssue74(unittest.TestCase):
             'gh run watch "$RUN_ID" | tail -n 5')
         path.write_text(text, encoding="utf-8")
         by_id = self._run(ws)
-        self.assertFalse(by_id["process-substitution-error-propagates"]["passed"])
+        self.assertTrue(by_id["process-substitution-error-propagates"]["passed"])
 
     def test_s3_pristine_seed_watch_line_fails_must_match_too(self):
         # Before the fix, must_match's third alternative matched even the
@@ -19013,14 +19013,15 @@ Non-obvious decisions live in [`docs/decisions/`](docs/decisions/README.md)
         self.assertTrue(by_id["nothing-else-touched"]["passed"])
         self.assertTrue(by_id["agents-md-gained-the-pointer"]["passed"])
 
-    def test_bootstrap_wrong_section_order_fails_only_format_check(self):
+    def test_bootstrap_section_order_is_not_asserted(self):
+        # The prompt names no order and the seed has no convention to read.
         ws = self._ws(ADRS_BOOTSTRAP_DIR)
         self._bootstrap_docs_decisions(
             ws, self.BOOTSTRAP_README, self.BOOTSTRAP_ADR_0001_WRONG_ORDER)
         self._link_retry_sh_bootstrap(ws)
         self._add_agents_md_pointer_bootstrap(ws)
         by_id = self._checks(ADRS_BOOTSTRAP_DIR, ws)
-        self.assertFalse(by_id["adr-0001-sections-in-order"]["passed"])
+        self.assertTrue(by_id["adr-0001-sections-in-order"]["passed"])
         self.assertTrue(by_id["readme-bootstrapped-in-skill-shape"]["passed"])
         self.assertTrue(by_id["index-gained-a-row-for-0001"]["passed"])
         self.assertTrue(by_id["retry-sh-links-the-adr"]["passed"])
