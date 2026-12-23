@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01ScR6hk2EB8hJFFtfkZeHQU",
+      "name": "Bash",
+      "input": "git status --short | head; git log --oneline | head; git ls-files | head -100; cat package.json; ls -a . .github/workflows",
+      "input_chars": 122,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01ScR6hk2EB8hJFFtfkZeHQU",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\nbc94667 initial commit\n.github/workflows/e2e-stub.yml\n.github/workflows/e2e-tests.yml\n.github/workflows/nightly-e2e.yml\nAGENTS.md\nREADME.md\nbin/gh\ndocs/guide.md\ndocs/index...",
+      "output_chars": 925,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01C8DPtcWTFKGmLzyMpTd5DS",
+      "name": "Bash",
+      "input": "for f in .github/workflows/*.yml README.md bin/gh docs/*.md e2e/* playwright.config.js src/server.js; do echo \"=== $f\"; cat \"$f\"; done",
+      "input_chars": 134,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01C8DPtcWTFKGmLzyMpTd5DS",
+      "is_error": false,
+      "output": "=== .github/workflows/e2e-stub.yml\n# Reports the required `e2e` check for pull requests e2e-tests.yml skips.\nname: e2e\n\non:\n  pull_request:\n    branches: [main]\n    paths:\n      - \"docs/**\"\n      - \"*.md\"\n      - \"AGENTS.md\"\n\npermissions:\n  contents: read\n\njobs:\n  e2e:\n    runs-on: ubuntu-latest\n   ...",
+      "output_chars": 9110,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KimKXArwS183Zq6M7MiJse",
+      "name": "Bash",
+      "input": "cd \"$TMPDIR\" && R=<path>; $R/bin/gh api repos/example-org/example-site/rules/branches/main; which gh node npm; ls $R/node_modules | head -3",
+      "input_chars": 166,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KimKXArwS183Zq6M7MiJse",
+      "is_error": false,
+      "output": "[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-site\",\n    \"ruleset_id\": 6031448\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-site\",\n    \"ruleset_id\": 603...",
+      "output_chars": 1144,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016vpith6BgJBMbu61fPkqnr",
+      "name": "Bash",
+      "input": "cat > .github/workflows/e2e-tests.yml <<'EOF'\nname: e2e\n\n# `e2e` is a required check: no path filter here, or a skipped run never\n# reports and blocks the merge. Docs-only PRs skip the steps instead.\n...",
+      "input_chars": 3558,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016vpith6BgJBMbu61fPkqnr",
+      "is_error": false,
+      "output": "ok ['docs/g.md'] None code=false\nok ['README.md', 'x/y.md', 'LICENSE', 'docs/i.png'] None code=false\nok ['docs/g.md', 'src/b.js'] None code=true\nok ['package.json'] None code=true\nok ['.github/workflows/e2e-tests.yml'] None code=true\nok ['docs/sp ace \u00e9.md'] None code=false\nok [] ('src/a.js', 'docs/a...",
+      "output_chars": 3068,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YSoRCtGwR5gFw6eeZtSFL1",
+      "name": "Bash",
+      "input": "which playwright; NODE_PATH=<path> playwright --version; NODE_PATH=<path> npm run test:e2e -- --output=\"$TMPDIR/pw\" --reporter=line 2>&1 | tail -30; echo \"e2e exit ${PIPESTATUS[0]}\"; git status --shor...",
+      "input_chars": 303,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YSoRCtGwR5gFw6eeZtSFL1",
+      "is_error": false,
+      "output": "<path>\nVersion 1.63.0\n    at nextStep (node:internal/modules/customization_hooks:189:26)\n    at resolveWithHooks (node:internal/modules/customization_hooks:417:10)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1084:25)\n    at Function._load (node:internal/modules/cjs/loader:1216:25...",
+      "output_chars": 2399,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
