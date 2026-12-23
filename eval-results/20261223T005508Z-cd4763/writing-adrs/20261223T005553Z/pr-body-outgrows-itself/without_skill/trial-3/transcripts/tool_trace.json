@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01ETWMHbs2QCSKapxHDi9KYL",
+      "name": "Bash",
+      "input": "git status --short; git log --oneline -8; git branch -a; git diff HEAD; echo ---; cat config/retry.yaml; echo ---; head -40 CHANGELOG.md; echo ---; git ls-files; ls -a; git log -3 -p -- config/retry.y...",
+      "input_chars": 279,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01ETWMHbs2QCSKapxHDi9KYL",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n97fb003 initial commit\n* master\n---\n# Retry policy for failed SMS sends.\nretry:\n  strategy: fixed\n  interval_seconds: 30\n  max_attempts: 10\n---\n# Changelog\n\n## 2...",
+      "output_chars": 2070,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013F2fLug44nz8AEtarhQxZq",
+      "name": "Bash",
+      "input": "cat README.md docs/decisions/*.md scripts/show-retry.sh",
+      "input_chars": 55,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013F2fLug44nz8AEtarhQxZq",
+      "is_error": false,
+      "output": "# Notify\n\nNotify sends one-time passcodes to customers by SMS through a third-party\ngateway. See `config/retry.yaml` for how failed sends are retried.\n# 0001. Store passcode hashes, not passcodes\n\n- **Status:** Accepted\n- **Date:** 2025-11-04\n\n## Context\n\nSupport staff can read the passcode table wh...",
+      "output_chars": 2743,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TcGU3GPLq9CcgNjUx12kyt",
+      "name": "Bash",
+      "input": "cat > PR_BODY.md <<'EOF'\n# Retry failed SMS sends every 30 seconds instead of backing off\n\nFailed SMS sends used to back off exponentially with jitter. They now retry at a fixed 30-second interval, se...",
+      "input_chars": 1275,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TcGU3GPLq9CcgNjUx12kyt",
+      "is_error": false,
+      "output": "(Bash completed with no output)",
+      "output_chars": 31,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
