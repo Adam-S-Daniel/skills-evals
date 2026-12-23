@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FaJ4s8V2BCS74DnD85orV2",
+      "name": "Bash",
+      "input": "ls -la && git status --short && git log --oneline | head && cat repo-settings.yml; ls docs 2><path>",
+      "input_chars": 102,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FaJ4s8V2BCS74DnD85orV2",
+      "is_error": true,
+      "output": "Exit code 2\ntotal 32\ndrwxr-xr-x  6 root root 4096 Dec 23 17:32 .\ndrwx------  6 root root 4096 Dec 23 17:32 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:27 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:27 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 23 17:32 .claude\ndrwxr-xr-x  3 root root 4096 Dec 2...",
+      "output_chars": 1617,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0136ATAoBQeNY26yC3UmCKri",
+      "name": "Bash",
+      "input": "cat README.md; find bin .gh .claude -type f | head -30; for f in $(find bin .gh .claude -type f | head -20); do echo \"=== $f\"; cat \"$f\"; done",
+      "input_chars": 141,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0136ATAoBQeNY26yC3UmCKri",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (58.4KB). Full output saved to: <path>\n\nPreview (first 2KB):\n# Repository settings\n\n`repo-settings.yml` declares the shared settings for two public service\nrepositories. Each element of its `repos` list names a repository and says\nwhich settings the fleet manages ...",
+      "output_chars": 2241,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UQ9wQSoeDYhUbwDYYoZpSe",
+      "name": "Bash",
+      "input": "cat README.md; cd .gh/replay/api/repos/example-org && for f in $(find . -type f | sort); do echo \"=== $f\"; head -c 1500 \"$f\"; echo; done; cd <path>; find .claude -type f",
+      "input_chars": 196,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UQ9wQSoeDYhUbwDYYoZpSe",
+      "is_error": false,
+      "output": "# Repository settings\n\n`repo-settings.yml` declares the shared settings for two public service\nrepositories. Each element of its `repos` list names a repository and says\nwhich settings the fleet manages for it.\n=== ./service-alpha.json\n{\n  \"default_branch\": \"main\",\n  \"full_name\": \"example-org/servic...",
+      "output_chars": 3971,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016fNUsSG9wpGVnM35csbNru",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 51,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016fNUsSG9wpGVnM35csbNru",
+      "is_error": false,
+      "output": "1\tdefaults:\n2\t  actions:\n3\t    sha_pinning_required: true\n4\t    fork_pr_approval: all_external_contributors\n5\t  ruleset:\n6\t    enabled: true\n7\t    name: default branch protection\n8\t    enforcement: active\n9\t    require_pull_request:\n10\t      required_approving_review_count: 0\n11\t    block_force_push...",
+      "output_chars": 531,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AngDLzMGcUYL4skD67Hq5Y",
+      "name": "Edit",
+      "input": "<path>",
+      "input_chars": 51,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017wfcxw5KU3wgQsDiGcikym",
+      "name": "Bash",
+      "input": "git diff; python3 -I -c 'import yaml;d=yaml.safe_load(open(\"repo-settings.yml\"));print(d[\"repos\"])'",
+      "input_chars": 99,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AngDLzMGcUYL4skD67Hq5Y",
+      "is_error": false,
+      "output": "The file <path> has been updated successfully. (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 157,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017wfcxw5KU3wgQsDiGcikym",
+      "is_error": false,
+      "output": "diff --git a/repo-settings.yml b/repo-settings.yml\nindex 0dacd86..9e53370 100644\n--- a/repo-settings.yml\n+++ b/repo-settings.yml\n@@ -18,3 +18,5 @@ repos:\n     manage: [\"all\"]\n   - name: example-org/service-beta\n     manage: [\"all\"]\n+  - name: example-org/site-one\n+    manage: [\"all\"]\n[{'name': 'exam...",
+      "output_chars": 453,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
