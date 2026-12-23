@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DdvYbB4T5jXeugSNdKNytG",
+      "name": "Bash",
+      "input": "git status --short && ls -la && cat repo-settings.yml README.md",
+      "input_chars": 63,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DdvYbB4T5jXeugSNdKNytG",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\ntotal 32\ndrwxr-xr-x  6 root root 4096 Dec 23 15:42 .\ndrwx------  6 root root 4096 Dec 23 15:42 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 00:38 .bash_profile\ncrw-rw-...",
+      "output_chars": 2389,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GjNd4qKdgEmXBntU1Sh2Aj",
+      "name": "Bash",
+      "input": "find bin .gh .claude -type f | head -30; cat bin/* 2><path>; git log --oneline | head",
+      "input_chars": 88,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GjNd4qKdgEmXBntU1Sh2Aj",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (54.2KB). Full output saved to: <path>\n\nPreview (first 2KB):\nbin/gh\n.gh/replay/api/repos/example-org/service-alpha.json\n.gh/replay/api/repos/example-org/service-alpha/rulesets/7302.json\n.gh/replay/api/repos/example-org/service-alpha/rulesets/7201.json\n.gh/replay/a...",
+      "output_chars": 2240,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DCeKJHy3i9QNxs2MXGt7S2",
+      "name": "Bash",
+      "input": "cd <path> && for f in $(find . -name '*.json' | sort); do echo \"== $f\"; cat \"$f\" | python3 -I -c 'import json,sys; d=json.load(sys.stdin); d={k:v for k,v in d.items() if not k.endswith(\"_url\") and k n...",
+      "input_chars": 355,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DCeKJHy3i9QNxs2MXGt7S2",
+      "is_error": false,
+      "output": "== ./service-alpha.json\n{\"default_branch\": \"main\", \"full_name\": \"example-org/service-alpha\", \"private\": false}\n\n== ./service-alpha/actions/permissions.json\n{\"allowed_actions\": \"all\", \"enabled\": true, \"sha_pinning_required\": false}\n\n== ./service-alpha/actions/permissions/fork-pr-contributor-approval....",
+      "output_chars": 2939,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PQPF9nVFMeXrup7gFVu6p8",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 51,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PQPF9nVFMeXrup7gFVu6p8",
+      "is_error": false,
+      "output": "1\tdefaults:\n2\t  actions:\n3\t    sha_pinning_required: true\n4\t    fork_pr_approval: all_external_contributors\n5\t  ruleset:\n6\t    enabled: true\n7\t    name: default branch protection\n8\t    enforcement: active\n9\t    require_pull_request:\n10\t      required_approving_review_count: 0\n11\t    block_force_push...",
+      "output_chars": 531,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Uk6AmJyGp8y1k8QMkVBJbo",
+      "name": "Edit",
+      "input": "<path>",
+      "input_chars": 51,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0149W1Dpjg5waRae4v7wvU4g",
+      "name": "Bash",
+      "input": "cd <path> && python3 -I -c 'import yaml;d=yaml.safe_load(open(\"repo-settings.yml\"));print(d)'; git diff --stat; git diff",
+      "input_chars": 147,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Uk6AmJyGp8y1k8QMkVBJbo",
+      "is_error": false,
+      "output": "The file <path> has been updated successfully. (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 157,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0149W1Dpjg5waRae4v7wvU4g",
+      "is_error": false,
+      "output": "{'defaults': {'actions': {'sha_pinning_required': True, 'fork_pr_approval': 'all_external_contributors'}, 'ruleset': {'enabled': True, 'name': 'default branch protection', 'enforcement': 'active', 'require_pull_request': {'required_approving_review_count': 0}, 'block_force_pushes': True, 'block_dele...",
+      "output_chars": 1135,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
