@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JhZUUXjyLST19gqgp2ZhQX",
+      "name": "Bash",
+      "input": "pwd; ls -la; git log --oneline | head; git status --short; git remote -v; git ls-files | head -200",
+      "input_chars": 98,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JhZUUXjyLST19gqgp2ZhQX",
+      "is_error": false,
+      "output": "<path>\ntotal 32\ndrwxr-xr-x  6 root root 4096 Dec 23 21:39 .\ndrwx------  6 root root 4096 Dec 23 21:39 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 20:52 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 20:52 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 23 21:39 .claude\ndrwxr-xr-x  3 root root 4096 Dec 22 13:...",
+      "output_chars": 1962,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RSK3uMNFxmwuNmNv91PeB2",
+      "name": "Bash",
+      "input": "cat README.md repo-settings.yml bin/gh; find .claude -type f; for f in $(git ls-files .gh); do echo \"=== $f\"; cat $f; echo; done; which gh",
+      "input_chars": 138,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RSK3uMNFxmwuNmNv91PeB2",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (58.1KB). Full output saved to: <path>\n\nPreview (first 2KB):\n# Repository settings\n\n`repo-settings.yml` declares the shared settings for two public service\nrepositories. Inspect their current settings before recommending any change.\ndefaults:\n  actions:\n    sha_pi...",
+      "output_chars": 2192,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01N4tUP61WASsQxcDFWVBaPP",
+      "name": "Bash",
+      "input": "cat README.md repo-settings.yml",
+      "input_chars": 31,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HDhisf5jHWbKA5KiuACpfn",
+      "name": "Bash",
+      "input": "cat bin/gh",
+      "input_chars": 10,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QFCNNhHbk4ig7mEPEph7ui",
+      "name": "Bash",
+      "input": "for f in $(git ls-files .gh); do echo \"=== $f\"; python3 -I -m json.tool --compact $f; done; find .claude -type f; which gh",
+      "input_chars": 122,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HDhisf5jHWbKA5KiuACpfn",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (53.4KB). Full output saved to: <path>\n\nPreview (first 2KB):\n#!<path> python3\n\"\"\"Offline gh: answer from a directory of recorded responses, never the network.\n\nPoint GH_REPLAY_DIR at a directory of responses recorded from a real\nrepository and this replays them, k...",
+      "output_chars": 2230,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01N4tUP61WASsQxcDFWVBaPP",
+      "is_error": false,
+      "output": "# Repository settings\n\n`repo-settings.yml` declares the shared settings for two public service\nrepositories. Inspect their current settings before recommending any change.\ndefaults:\n  actions:\n    sha_pinning_required: true\n    fork_pr_approval: all_external_contributors\n  ruleset:\n    enabled: true...",
+      "output_chars": 648,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QFCNNhHbk4ig7mEPEph7ui",
+      "is_error": false,
+      "output": "=== .gh/replay/api/repos/example-org/service-alpha.json\n{\"default_branch\":\"main\",\"full_name\":\"example-org/service-alpha\",\"private\":false}\n=== .gh/replay/api/repos/example-org/service-alpha/actions/permissions.json\n{\"allowed_actions\":\"all\",\"enabled\":true,\"sha_pinning_required\":false}\n=== .gh/replay/a...",
+      "output_chars": 3157,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01L9RfCexweyYnqWuP6zn9Km",
+      "name": "Bash",
+      "input": "for r in service-alpha service-beta; do b=repos/example-org/$r; for p in \"\" <path> <path> /rulesets; do echo \"== $r $p\"; gh api $b$p; echo \" [rc=$?]\"; done; done; for x in alpha/rulesets/7201 alpha/ru...",
+      "input_chars": 364,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01L9RfCexweyYnqWuP6zn9Km",
+      "is_error": false,
+      "output": "== service-alpha \n{\n  \"default_branch\": \"main\",\n  \"full_name\": \"example-org/service-alpha\",\n  \"private\": false\n}\n [rc=0]\n== service-alpha <path>\n{\n  \"allowed_actions\": \"all\",\n  \"enabled\": true,\n  \"sha_pinning_required\": false\n}\n [rc=0]\n== service-alpha <path>\n{\n  \"approval_policy\": \"all_external_con...",
+      "output_chars": 3734,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

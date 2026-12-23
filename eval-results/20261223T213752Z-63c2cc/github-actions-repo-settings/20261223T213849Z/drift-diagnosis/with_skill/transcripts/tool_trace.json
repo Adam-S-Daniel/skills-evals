@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XcT8PbVyhg4VdnbXDBxNSp",
+      "name": "Bash",
+      "input": "cd <path>; ls -la; git log --oneline | head; git remote -v; find . -path ./.git -prune -o -type f -print | head -100",
+      "input_chars": 143,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XcT8PbVyhg4VdnbXDBxNSp",
+      "is_error": false,
+      "output": "total 32\ndrwxr-xr-x  6 root root 4096 Dec 23 21:38 .\ndrwx------  6 root root 4096 Dec 23 21:38 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 20:52 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 20:52 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 23 21:38 .claude\ndrwxr-xr-x  3 root root 4096 Dec 22 13:55 .gh\n...",
+      "output_chars": 1945,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019U6sHuniUhK65g6cHC6Tt1",
+      "name": "Bash",
+      "input": "cd <path>; cat README.md repo-settings.yml bin/gh; for f in $(find .gh .claude -type f | sort); do echo \"=== $f\"; cat $f; echo; done",
+      "input_chars": 159,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019U6sHuniUhK65g6cHC6Tt1",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (58.1KB). Full output saved to: <path>\n\nPreview (first 2KB):\n# Repository settings\n\n`repo-settings.yml` declares the shared settings for two public service\nrepositories. Inspect their current settings before recommending any change.\ndefaults:\n  actions:\n    sha_pi...",
+      "output_chars": 2192,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Pi48rd9pcNvLS9Yw6AebFu",
+      "name": "Bash",
+      "input": "cd <path>; cat bin/gh",
+      "input_chars": 48,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TRxoKH8CsgtjoaLmU4xv4f",
+      "name": "Bash",
+      "input": "cd <path>; find .gh .claude -type f | sort; for f in $(find .gh -type f | sort); do echo \"=== $f\"; cat $f; echo; done; which gh; echo $GH_REPLAY_DIR",
+      "input_chars": 175,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JdCQupfFGkRKoJrTWWwLTa",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:github-actions-repo-settings",
+      "input_chars": 49,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Pi48rd9pcNvLS9Yw6AebFu",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (53.4KB). Full output saved to: <path>\n\nPreview (first 2KB):\n#!<path> python3\n\"\"\"Offline gh: answer from a directory of recorded responses, never the network.\n\nPoint GH_REPLAY_DIR at a directory of responses recorded from a real\nrepository and this replays them, k...",
+      "output_chars": 2230,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TRxoKH8CsgtjoaLmU4xv4f",
+      "is_error": false,
+      "output": ".gh/replay/api/repos/example-org/service-alpha.json\n.gh/replay/api/repos/example-org/service-alpha/actions/permissions.json\n.gh/replay/api/repos/example-org/service-alpha/actions/permissions/fork-pr-contributor-approval.json\n.gh/replay/api/repos/example-org/service-alpha/rulesets.json\n.gh/replay/api...",
+      "output_chars": 4953,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JdCQupfFGkRKoJrTWWwLTa",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:github-actions-repo-settings",
+      "output_chars": 66,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016RLELpz6uFUbzaqAEYVsx1",
+      "name": "Bash",
+      "input": "cd <path>; for r in service-alpha service-beta; do R=repos/example-org/$r; echo \"## $r\"; for p in $R $R/actions/permissions $R/actions/permissions/fork-pr-contributor-approval $R/rulesets; do echo \"--...",
+      "input_chars": 395,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016RLELpz6uFUbzaqAEYVsx1",
+      "is_error": false,
+      "output": "## service-alpha\n-- repos/example-org/service-alpha\n{\n  \"default_branch\": \"main\",\n  \"full_name\": \"example-org/service-alpha\",\n  \"private\": false\n}\n [exit 0]\n-- repos/example-org/service-alpha/actions/permissions\n{\n  \"allowed_actions\": \"all\",\n  \"enabled\": true,\n  \"sha_pinning_required\": false\n}\n [exi...",
+      "output_chars": 3384,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01F5ZXfcyBjwSHKBL5TYuzTV",
+      "name": "Bash",
+      "input": "cd <path>; for p in service-alpha/rulesets/7201 service-alpha/rulesets/7302 service-beta/rulesets/7202; do echo \"-- $p\"; gh api repos/example-org/$p; echo \" [exit $?]\"; done",
+      "input_chars": 200,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01F5ZXfcyBjwSHKBL5TYuzTV",
+      "is_error": false,
+      "output": "-- service-alpha/rulesets/7201\n{\n  \"bypass_actors\": [\n    {\n      \"actor_id\": 5,\n      \"actor_type\": \"RepositoryRole\",\n      \"bypass_mode\": \"always\"\n    }\n  ],\n  \"conditions\": {\n    \"ref_name\": {\n      \"exclude\": [],\n      \"include\": [\n        \"~DEFAULT_BRANCH\"\n      ]\n    }\n  },\n  \"enforcement\": \"a...",
+      "output_chars": 2598,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
