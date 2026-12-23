@@ -547,6 +547,15 @@ class DashboardBuildTests(unittest.TestCase):
                 row = build.run_stream({"workflow_runs": [wf("u", "2026-01-06T12:00:00Z", status, conclusion)]}, NOW)[0]
                 self.assertEqual(row["key"], "u")
                 self.assertEqual(row["state"], want)
+        # A cancellation the loop expects is named and is no problem; the rest stay Cancelled.
+        ended = wf("a", "2026-01-06T12:00:00Z", conclusion="cancelled", end="2026-01-06T12:10:00Z")
+        newer = wf("b", "2026-01-06T12:09:58Z", conclusion="cancelled", end="2026-01-06T12:20:00Z")
+        fire = {**wf("f", "2026-01-06T12:00:00Z", conclusion="cancelled"), "refused": True,
+                "repo": "Adam-S-Daniel/skills-evals", "path": ".github/workflows/routine-eval-fire.yml"}
+        states = {r["key"]: r["state"] for r in build.run_stream({"workflow_runs": [ended, newer, fire]}, NOW)}
+        self.assertEqual(states, {"a": build.CANCEL_STATE["replaced"], "b": "Cancelled",
+                                  "f": build.CANCEL_STATE["refused"]})
+        self.assertFalse(set(build.CANCEL_STATE.values()) & set(build.PROBLEM_STATES))
         dump = {
             "workflow_names": {"o/skills-evals:.github/workflows/eval.yml": "Real eval"},
             "workflow_runs": [

@@ -382,6 +382,8 @@ CONCLUSION_STATE = {"success": "Succeeded", "failure": "Failed", "timed_out": "F
 ROUTINE_STATE = {"SUCCEEDED": "Succeeded", "FAILED": "Failed", "PENDING": "Running", "RUNNING": "Running"}
 STREAM_DAYS = 7
 STREAM_CAP = 500
+#: A cancellation the loop expects (loop_activity.cancel_reason) is not a problem.
+CANCEL_STATE = {"replaced": "Replaced by a newer run", "refused": "Held back (eval limit or pause)"}
 PROBLEM_STATES = ("Failed", "Cancelled", "Needs approval")
 
 
@@ -403,7 +405,8 @@ def run_stream(dump, now):
             continue
         if w.get("status") == "completed":
             c = w.get("conclusion") or ""
-            state = CONCLUSION_STATE.get(c, c.replace("_", " ").capitalize() or "Done")
+            why = loop_activity.cancel_reason(w, dump["workflow_runs"], w.get("refused") is True)
+            state = CANCEL_STATE.get(why) or CONCLUSION_STATE.get(c, c.replace("_", " ").capitalize() or "Done")
             start, end = parse(w.get("created_at")), parse(w.get("updated_at"))
             dur = int((end - start).total_seconds()) if start and end else None
         else:

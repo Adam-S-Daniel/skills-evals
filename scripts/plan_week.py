@@ -4602,6 +4602,19 @@ def require_guidance_parser(guidance_dir: Path | None) -> None:
         raise PlanError(GUIDANCE_PARSER_MISSING) from None
 
 
+def plan_room(state: dict) -> float:
+    """The points a sweep may plan: the guard's room, or none when the guard
+    would refuse even one eval fire. It reserves each fire in full, so a room
+    under one reservation still admits a cheap cell at its historical cost,
+    and every sweep then fires it only to be refused (2026-12-23: 11 refused
+    fires of one cell in four hours, 1.0 points left against 1.1 reserved).
+    An improve fire is planned in that room only when its own charge fits."""
+    room = guard.room(state, "eval")
+    if guard.fits(state, "eval") < 1 and room + guard.EPSILON < state["improve_charge"]:
+        return min(room, 0.0)
+    return room
+
+
 def gather(args, now: datetime) -> dict:
     import compute_gates
     require_guidance_parser(args.guidance)
@@ -4649,7 +4662,7 @@ def gather(args, now: datetime) -> dict:
         print(f"{held} private cells held")  # a count only: no name in the log
     return {"policy": gates_doc["policy"], "reservation": state["reservation"],
             "overrun": limits["per_run_overrun"], "improve_charge": state["improve_charge"],
-            "room": guard.room(state, "eval"),
+            "room": plan_room(state),
             # What allowance_guard.improve_cap reads, for build_plan's walk.
             "improve_state": {key: state[key] for key in (
                 "cap", "improve_charge", "improve_by_kind", "improve_in_flight",

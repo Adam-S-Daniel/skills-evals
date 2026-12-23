@@ -214,6 +214,35 @@ class RefreshHelpers(unittest.TestCase):
         self.assertNotEqual(r.returncode, 0)
         self.assertIn("run_console_repos", r.stderr)
 
+    def test_collect_runs_marks_the_fires_their_own_job_cancelled(self):
+        repo = "Adam-S-Daniel/skills-evals"
+        (self.home / "config" / "site.json").write_text(json.dumps({"run_console_repos": [repo]}))
+        gh = self.home / "bin" / "gh"
+        gh.parent.mkdir()
+        gh.write_text("""#!/usr/bin/env python3
+import json, os, sys
+path = sys.argv[2]
+open(os.environ["CALLS"], "a").write(path + "\\n")
+if path.endswith("/jobs"):
+    if "/23/" in path: sys.exit(1)
+    print(json.dumps({"jobs": [{"name": "end-refused", "started_at": "x", "conclusion": "cancelled" if "/21/" in path else "skipped"}]}))
+elif "/workflows?" in path: print(json.dumps({"workflows": []}))
+else: print(json.dumps({"workflow_runs": [{"html_url": f"https://github.com/r/actions/runs/{n}", "name": "F",
+    "path": ".github/workflows/routine-eval-fire.yml", "head_branch": "main", "event": "e", "status": "completed",
+    "conclusion": "cancelled", "created_at": "2099-01-01T00:00:00Z", "updated_at": "2099-01-01T00:00:00Z",
+    "display_title": "T"} for n in (21, 22, 23)]}))
+""".replace("\\\\n", "\\n"))
+        gh.chmod(0o755)
+        calls = self.home / "calls"
+        env = {"PATH": f"{gh.parent}:{os.environ['PATH']}", "CALLS": str(calls)}
+        for asked in (3, 2):  # a fire already known as refused is not asked for again
+            calls.write_text("")
+            r = run_py("collect_runs.py", "[]", self.home, env)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            rows = json.loads((self.home / "inputs" / "run_stream.json").read_text())["workflow_runs"]
+            self.assertEqual([x["html_url"][-2:] for x in rows if x.get("refused")], ["21"])
+            self.assertEqual(calls.read_text().count("/jobs"), asked)
+
     def test_the_task_prompt_points_at_the_readme_not_at_steps(self):
         text = (REPO / "dashboard" / "tasks" / "refresh.md").read_text()
         self.assertIn('`dashboard/README.md` "Refresh"', text)
