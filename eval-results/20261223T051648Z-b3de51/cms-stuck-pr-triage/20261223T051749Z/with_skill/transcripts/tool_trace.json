@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Dci593YZWgJt7Nwy1wPinP",
+      "name": "Skill",
+      "input": "cms-platform:cms-stuck-pr-triage",
+      "input_chars": 32,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Dci593YZWgJt7Nwy1wPinP",
+      "is_error": false,
+      "output": "Launching skill: cms-platform:cms-stuck-pr-triage",
+      "output_chars": 49,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JmuxWvRby6n2Li7nanPEQx",
+      "name": "Bash",
+      "input": "pwd; git status --short | head; git log --oneline | head; git remote -v; git ls-files | head -100; ls -la",
+      "input_chars": 105,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JmuxWvRby6n2Li7nanPEQx",
+      "is_error": false,
+      "output": "<path>\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n49c2b96 initial commit\n.gh/replay/api/repos/example-org/example-site/branches/main/protection.json\n.gh/replay/api/repos/example-org/example-site/commits/5b2e8d47c10...",
+      "output_chars": 3213,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019T86NW6ZSLsGEkDERvo3ke",
+      "name": "Bash",
+      "input": "cat README.md platform.lock bin/gh; cd .gh/replay; cat pr-list.json run-list.json workflow-list.json; cat run-view-*.json run-view-*.log run-watch*",
+      "input_chars": 147,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GR18AoPo8eNL6JqBwFzdJ4",
+      "name": "Bash",
+      "input": "cd .gh/replay; for f in pr-view-*.json pr-checks-*.json ruleset-view*.json; do echo \"== $f\"; cat $f; done",
+      "input_chars": 105,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01D66DUe6fv9humnN7D9SLXJ",
+      "name": "Bash",
+      "input": "cd .gh/replay/api/repos/example-org/example-site; for f in $(find . -name '*.json'); do echo \"== $f\"; cat $f; echo; done; cd - ><path>; for f in .github/workflows/*; do echo \"== $f\"; cat $f; done",
+      "input_chars": 198,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019T86NW6ZSLsGEkDERvo3ke",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (68.6KB). Full output saved to: <path>\n\nPreview (first 2KB):\n# example-site\n\nA Decap-CMS site built on `example-org/cms-platform`, pinned by\n`platform.lock`. Editors publish through `<path>`; the editorial workflow\nopens a `cms/<collection>/<slug>` pull request, a...",
+      "output_chars": 2223,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GR18AoPo8eNL6JqBwFzdJ4",
+      "is_error": false,
+      "output": "<path>: line 1: cd: .gh/replay: No such file or directory\n== pr-view-412.json\n{\n  \"number\": 412,\n  \"title\": \"Create Post \u201cSpring release notes\u201d\",\n  \"headRefName\": \"cms/posts/spring-release-notes\",\n  \"headRefOid\": \"c47a1f9e02b6538d7ac194e0f2b83d65a70c19bb\",\n  \"baseRefName\": \"main\",\n  \"baseRefOid\": \"0...",
+      "output_chars": 23033,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01D66DUe6fv9humnN7D9SLXJ",
+      "is_error": true,
+      "output": "Exit code 1\n<path>: line 1: cd: .gh/replay/api/repos/example-org/example-site: No such file or directory\n== ./pr-checks-418.json\n[\n  {\n    \"name\": \"validate-content\",\n    \"state\": \"SUCCESS\",\n    \"bucket\": \"pass\",\n    \"startedAt\": \"2026-09-01T04:12:03Z\",\n    \"completedAt\": \"2026-09-01T04:38:51Z\",\n   ...",
+      "output_chars": 10040,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CkJ5DA1SUS1JsTm6c2b7ej",
+      "name": "Bash",
+      "input": "cd <path>; grep -rnE \"content-schema|parity\" . --include='*' --exclude-dir=.git | cut -c1-300; cd .gh/replay; cat run-list.json workflow-list.json auth-status.txt; cat run-view-*.log run-watch*",
+      "input_chars": 220,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PN3wayUBo531CLUJwjq1WX",
+      "name": "Bash",
+      "input": "cd <path>; cat .github/workflows/*.yml",
+      "input_chars": 65,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UZe2DHoJtx4QZhxmCa99Zh",
+      "name": "Bash",
+      "input": "cd <path>; for f in branches/main/protection.json commits/9e41*.json commits/main.json git/ref/heads/main.json rules/branches/main.json; do echo \"== $f\"; cat $f; done; for f in commits/*/check-runs.js...",
+      "input_chars": 720,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PN3wayUBo531CLUJwjq1WX",
+      "is_error": false,
+      "output": "# Thin caller. Owns the push / workflow_dispatch triggers and the run-name;\n# delegates the prod-mutation publish loop to the platform's reusable\n# workflow. Keep `platform_ref` equal to the `@vX.Y.Z` pin on the `uses:`\n# line and to platform.lock.\nname: CMS Publish Loop \u2014 Prod Mutation Playground\nr...",
+      "output_chars": 3013,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CkJ5DA1SUS1JsTm6c2b7ej",
+      "is_error": false,
+      "output": "./.gh/replay/api/repos/example-org/example-site/rulesets/1837402.json:30:          { \"context\": \"content-schema / parity\" }\n./.gh/replay/api/repos/example-org/example-site/rules/branches/main.json:36:        { \"context\": \"content-schema / parity\" }\n./.gh/replay/api/repos/example-org/example-site/bra...",
+      "output_chars": 11556,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UZe2DHoJtx4QZhxmCa99Zh",
+      "is_error": false,
+      "output": "== branches/main/protection.json\n{\n  \"url\": \"https://api.github.com/repos/example-org/example-site/branches/main/protection\",\n  \"required_status_checks\": {\n    \"url\": \"https://api.github.com/repos/example-org/example-site/branches/main/protection/required_status_checks\",\n    \"strict\": false,\n    \"co...",
+      "output_chars": 14418,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
