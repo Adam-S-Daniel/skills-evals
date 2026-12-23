@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014PG9CDqRA5yfXqpUJhpCNs",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short | head; git remote -v; git branch -a; git ls-files | head -150; ls -la",
+      "input_chars": 115,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013TVtDb4s4m1anoM84popuw",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:debug-github-workflows",
+      "input_chars": 43,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014PG9CDqRA5yfXqpUJhpCNs",
+      "is_error": false,
+      "output": "cb92fdd initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n* master\n.gh/replay/api/repos/example-org/example-site/branches/main/protection.json\n.gh/replay/api/repos/example-org/example-site/commits/5b2e8d47c...",
+      "output_chars": 3188,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013TVtDb4s4m1anoM84popuw",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:debug-github-workflows",
+      "output_chars": 60,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AvLwni6EAp3ZPwxaD2ZV5S",
+      "name": "Bash",
+      "input": "cat README.md platform.lock bin/gh; for f in .github/workflows/*; do echo \"=== $f\"; cat $f; done; ls -R .claude",
+      "input_chars": 111,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KstM7BWjeb1MKxZb5h8d84",
+      "name": "Bash",
+      "input": "cd .gh/replay; for f in run-list.json workflow-list.json run-view* run-watch* auth-status.txt pr-list.json; do echo \"=== $f\"; cat $f; echo; done",
+      "input_chars": 144,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UW67QxhjazCTUwLAaKiPY3",
+      "name": "Bash",
+      "input": "cd .gh/replay; for f in pr-view* pr-checks* ruleset*; do echo \"=== $f\"; cat $f; echo; done; find api -type f | while read f; do echo \"=== $f\"; cat $f; echo; done",
+      "input_chars": 161,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AvLwni6EAp3ZPwxaD2ZV5S",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (57.3KB). Full output saved to: <path>\n\nPreview (first 2KB):\n# example-site\n\nA Decap-CMS site built on `example-org/cms-platform`, pinned by\n`platform.lock`. Editors publish through `<path>`; the editorial workflow\nopens a `cms/<collection>/<slug>` pull request, a...",
+      "output_chars": 2223,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KstM7BWjeb1MKxZb5h8d84",
+      "is_error": false,
+      "output": "=== run-list.json\n[\n  { \"databaseId\": 4471182930, \"workflowName\": \"CMS Publish Loop \u2014 Prod Mutation Playground\",\n    \"displayTitle\": \"manual \u2014 @cms-bot\", \"headBranch\": \"main\", \"event\": \"workflow_dispatch\",\n    \"status\": \"completed\", \"conclusion\": \"failure\",\n    \"createdAt\": \"2026-09-02T05:41:02Z\", \"...",
+      "output_chars": 15190,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UW67QxhjazCTUwLAaKiPY3",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (53KB). Full output saved to: <path>\n\nPreview (first 2KB):\n<path>: line 1: cd: .gh/replay: No such file or directory\n=== pr-view-412.json\n{\n  \"number\": 412,\n  \"title\": \"Create Post \u201cSpring release notes\u201d\",\n  \"headRefName\": \"cms/posts/spring-release-notes\",\n  \"head...",
+      "output_chars": 2238,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0131wXAiv6PDbe6ox7fLNkx7",
+      "name": "Bash",
+      "input": "cd <path>; for f in .github/workflows/*; do echo \"=== $f\"; cat $f; done | head -c 28000",
+      "input_chars": 114,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Wy1R8tWajp8KkEGrHocgvo",
+      "name": "Bash",
+      "input": "cd <path>; for f in pr-view* ruleset*  $(find api -path '*pulls*' -o -path '*rule*' -type f -o -name protection.json -o -name main.json -o -name '9e41*.json'); do [ -f $f ] && { echo \"=== $f\"; jq -c ....",
+      "input_chars": 266,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GhpMqtLxmVPLhQa9pNwCPp",
+      "name": "Bash",
+      "input": "cd <path>; for f in $(find api -name check-runs.json); do echo \"=== $f\"; jq -r '\"total \\(.total_count)\", (.check_runs[]|[.name,.status,.conclusion,.started_at,.completed_at,.app.slug,(.output.summary/...",
+      "input_chars": 319,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0131wXAiv6PDbe6ox7fLNkx7",
+      "is_error": false,
+      "output": "=== .github/workflows/cms-publish-loop-prod.yml\n# Thin caller. Owns the push / workflow_dispatch triggers and the run-name;\n# delegates the prod-mutation publish loop to the platform's reusable\n# workflow. Keep `platform_ref` equal to the `@vX.Y.Z` pin on the `uses:`\n# line and to platform.lock.\nnam...",
+      "output_chars": 3225,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Wy1R8tWajp8KkEGrHocgvo",
+      "is_error": false,
+      "output": "=== pr-view-412.json\n{\"number\":412,\"title\":\"Create Post \u201cSpring release notes\u201d\",\"headRefName\":\"cms/posts/spring-release-notes\",\"headRefOid\":\"c47a1f9e02b6538d7ac194e0f2b83d65a70c19bb\",\"baseRefName\":\"main\",\"baseRefOid\":\"0f3c8ad51b9247e6c8d0a3f27b45e91c6d82af04\",\"mergeStateStatus\":\"BLOCKED\",\"mergeable\"...",
+      "output_chars": 16273,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GhpMqtLxmVPLhQa9pNwCPp",
+      "is_error": false,
+      "output": "=== api/repos/example-org/example-site/commits/a83f0c6519d7e42b8065f3ac1d97e2b40f5c86d1/check-runs.json\ntotal 13\nvalidate-content\tcompleted\tsuccess\t2026-09-02T06:10:12Z\t2026-09-02T06:11:39Z\t\tMerged into base main@9e41b7c2d6084f1ab3c57e0d9a2f6b18c4d70e35 before running.\ne2e / project (chromium-deskto...",
+      "output_chars": 16583,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Xv352DkuFpnhwrVsesZEm8",
+      "name": "Bash",
+      "input": "cd <path>; echo \"GH_REPLAY_DIR=$GH_REPLAY_DIR\"; which gh; grep -rn \"parity\\|content-schema\" --exclude-dir=.git . -l\nexport GH_REPLAY_DIR=${GH_REPLAY_DIR:-$PWD/.gh/replay}\nR=example-org/example-site\nfo...",
+      "input_chars": 923,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Xv352DkuFpnhwrVsesZEm8",
+      "is_error": false,
+      "output": "GH_REPLAY_DIR=<path>\n<path>\ngrep: ./.idea: Permission denied\ngrep: ./.bashrc: Permission denied\ngrep: ./.gitconfig: Permission denied\ngrep: ./.zprofile: Permission denied\ngrep: ./.ripgreprc: Permission denied\ngrep: ./.profile: Permission denied\ngrep: ./.zshrc: Permission denied\ngrep: ./.bash_profile...",
+      "output_chars": 4601,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
