@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012LEnspWBRpR3Rf4zfQ4YN3",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:vendor-release-impact-issues",
+      "input_chars": 49,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012LEnspWBRpR3Rf4zfQ4YN3",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:vendor-release-impact-issues",
+      "output_chars": 66,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KJhuoyQs97xoCTnGGzhHqq",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head && git ls-files && cat vendor/* docs/vendor-tracking.md issues/*",
+      "input_chars": 111,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KJhuoyQs97xoCTnGGzhHqq",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\ned60762 initial commit\n.example-cli/settings.json\n.github/workflows/ci.yml\nAGENTS.md\nREADME.md\ndocs/vendor-tracking.md\nissues/01-legacy-output-flag-removed.md\nsc...",
+      "output_chars": 2016,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Fs6PvhxJw3xShYEhZLrwUf",
+      "name": "Bash",
+      "input": "for f in .example-cli/settings.json .github/workflows/ci.yml README.md scripts/release.sh AGENTS.md; do echo \"=== $f\"; cat -A \"$f\" | sed 's/\\$$//'; done; cat -A vendor/RELEASES.md | grep -c '\\^M'; gre...",
+      "input_chars": 310,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Fs6PvhxJw3xShYEhZLrwUf",
+      "is_error": true,
+      "output": "Exit code 2\n=== .example-cli/settings.json\n{\n  \"hooks\": {\n    \"SessionStart\": [\n      {\n        \"matcher\": \"startup|resume\",\n        \"hooks\": [\n          { \"type\": \"command\", \"command\": \"bash scripts/release.sh --dry-run\", \"timeout\": 120 }\n        ]\n      }\n    ]\n  }\n}\n=== .github/workflows/ci.yml\nn...",
+      "output_chars": 2167,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PYZG66B9Xcer4Fw49qYHoH",
+      "name": "Bash",
+      "input": "cat > \"$TMPDIR/gen.py\" <<'EOF'\nimport json, re, pathlib\nnotes = pathlib.Path('vendor/RELEASES.md').read_text()\nbullets = [l[2:] for l in notes.splitlines() if l.startswith('- ')]\npub = json.load(open(...",
+      "input_chars": 3717,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PYZG66B9Xcer4Fw49qYHoH",
+      "is_error": false,
+      "output": "0 Removed the `--legacy-output` flag from `example-cli check`; use `--format text` instead. (#2210) @mira-ortiz\n1 Renamed `EXAMPLE_CLI_CACHE_DIR` to `EXAMPLE_CLI_HOME`; the old name is now ignored. (#2231) @dev-lan\n2 **windows:** handle UNC paths in `--config` (#2188)\n3 Fixed a crash on empty config...",
+      "output_chars": 6529,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
