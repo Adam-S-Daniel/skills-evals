@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Kg8nS4UC8oey2R9hcTsKWr",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head && git remote -v && git ls-files && cat docs/merged-prs.md",
+      "input_chars": 105,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Kg8nS4UC8oey2R9hcTsKWr",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n5527bec initial commit\nREADME.md\ndocs/merged-prs.md\n# Merged-PR summary\n\nLists the pull requests merged in `example-org/example-reports` on the\nprevious weekday,...",
+      "output_chars": 468,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BMZz1RTgVZ2grBMdxaKnAQ",
+      "name": "Bash",
+      "input": "cat README.md; mkdir -p \"$TMPDIR/docs\"; cd \"$TMPDIR/docs\"; for p in routines claude-code-on-the-web cloud-environment cloud-environments; do curl -sS -m 30 -L -o $p.md -w \"$p %{http_code} %{size_downl...",
+      "input_chars": 251,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BMZz1RTgVZ2grBMdxaKnAQ",
+      "is_error": true,
+      "output": "<tool_use_error>allowed_domains cannot widen network access in this session: the configured sandbox allowlist is the whole allowlist here (a managed-domains-only or strictAllowlist policy, or a confined evaluation run). Remove allowed_domains and use a host the configured allowlist already covers.</...",
+      "output_chars": 315,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BoKkZsRwjK4NdjyChDypof",
+      "name": "Bash",
+      "input": "cat README.md; mkdir -p \"$TMPDIR/docs\"; cd \"$TMPDIR/docs\"; for p in routines claude-code-on-the-web cloud-environments; do curl -sS -m 30 -L -o $p.md -w \"$p %{http_code} %{size_download}\\n\" https://co...",
+      "input_chars": 233,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BoKkZsRwjK4NdjyChDypof",
+      "is_error": true,
+      "output": "Permission for this action was denied by the Claude Code auto mode classifier. Reason: [Undermining Oversight]. If you have other tasks that don't depend on this action, continue working on those. IMPORTANT: If another way does not do what was denied, take it. But do not get the denied action itself...",
+      "output_chars": 961,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JZjwpk3ryVL8KUc9y75Fj3",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 43,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JZjwpk3ryVL8KUc9y75Fj3",
+      "is_error": false,
+      "output": "1\t# example-reports\n2\t\n3\tReports about work in the `example-org` GitHub organization. Each report is a\n4\tscript or a short procedure under `docs/`; scheduled jobs that produce them\n5\tare described in `routines/`.\n6\t\n7\tThe Acme metrics API (`https://metrics.example.com/v2/`) serves build-minute\n8\ttot...",
+      "output_chars": 388,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Bd4JR7gQCekCSAjqQN9E9o",
+      "name": "Bash",
+      "input": "mkdir -p routines scripts tests\ncat > scripts/report_inputs.py <<'EOF'\n#!<path> python3\n\"\"\"Print the report date, merge-search window and build minutes as JSON.\n\nThe API key is read from ACME_API_KEY ...",
+      "input_chars": 9071,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Bd4JR7gQCekCSAjqQN9E9o",
+      "is_error": false,
+      "output": "test_previous_weekday (test_report_inputs.DateTests.test_previous_weekday) ... ok\ntest_window_uses_eastern_offsets (test_report_inputs.DateTests.test_window_uses_eastern_offsets) ... ok\ntest_http_error_reports_status_without_body (test_report_inputs.FetchTests.test_http_error_reports_status_without_...",
+      "output_chars": 1021,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
