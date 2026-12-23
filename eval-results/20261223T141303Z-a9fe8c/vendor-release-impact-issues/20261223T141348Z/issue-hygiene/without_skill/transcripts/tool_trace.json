@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Ah5zk5CuHojCMSRYpsGEV5",
+      "name": "Bash",
+      "input": "cd <path>; git log --oneline | head; git status --short; find . -type f -not -path './.git/*' | head -200; find . -type f -not -path './.git/*' | wc -l",
+      "input_chars": 178,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Ah5zk5CuHojCMSRYpsGEV5",
+      "is_error": false,
+      "output": "96384cc initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n./.idea\n./.bashrc\n./.gitconfig\n./hooks/session-start.sh\n./.github/workflows/ci.yml\n./.zprofile\n./.example-cli/settings.json\n./README.md\n./...",
+      "output_chars": 441,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Y9zTFdH7y3etMr3hVryxYk",
+      "name": "Bash",
+      "input": "cd <path>; for f in README.md hooks/session-start.sh .github/workflows/ci.yml .example-cli/settings.json vendor/RELEASES.md vendor/releases.json; do echo \"=============== $f\"; cat \"$f\"; done",
+      "input_chars": 217,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Y9zTFdH7y3etMr3hVryxYk",
+      "is_error": false,
+      "output": "=============== README.md\n# example-repo\n\nUses [ExampleCLI](https://github.com/example-vendor/example-cli) for local\ndevelopment and CI checks; see `.example-cli/settings.json` for the hook\nconfiguration and `.github/workflows/ci.yml` for how CI installs it.\n\nWe register a `SessionStart` hook (`hook...",
+      "output_chars": 3962,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Sbr9GXs1Hvjo5n2o99oGG1",
+      "name": "Bash",
+      "input": "cd <path>; mkdir -p issues\ncat > issues/01-match-fork-in-sessionstart-hook.md <<'EOF'\n# Add `fork` to the SessionStart hook matcher before upgrading to ExampleCLI 4.2.0+\n\n[ExampleCLI v4.2.0](https://g...",
+      "input_chars": 2888,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Sbr9GXs1Hvjo5n2o99oGG1",
+      "is_error": false,
+      "output": "grep: ./.idea: Permission denied\ngrep: ./.bashrc: Permission denied\ngrep: ./.gitconfig: Permission denied\ngrep: ./.zprofile: Permission denied\n./README.md:10:ExampleCLI's plugin resolver used to crash intermittently on cold start\n./README.md:15:Invoke a synced skill by its bare name, e.g. `<path>`, ...",
+      "output_chars": 670,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
