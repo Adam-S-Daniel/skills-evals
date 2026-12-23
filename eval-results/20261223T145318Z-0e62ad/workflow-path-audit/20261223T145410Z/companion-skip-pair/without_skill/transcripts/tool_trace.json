@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GZig964Mq3rLQz3xpxn6Ub",
+      "name": "Bash",
+      "input": "git status --short | head -20 && git log --oneline | head -5 && git ls-files | head -100 && git ls-files | wc -l && ls .github/workflows",
+      "input_chars": 136,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GZig964Mq3rLQz3xpxn6Ub",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n5516795 initial commit\n.editorconfig\n.gh/replay/api/repos/example-org/example-service/rules/branches/main.json\n.gh/replay/api/repos/example-org/example-service/r...",
+      "output_chars": 871,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014TBg3gosfqnmvGB1Pn5BAY",
+      "name": "Bash",
+      "input": "for f in .github/workflows/* .github/rulesets/main.json README.md mkdocs.yml package.json scripts/sweep-stale.sh bin/gh .editorconfig docs/*.md test/util.test.js src/*.js .gh/replay/*.{json,txt} .gh/r...",
+      "input_chars": 329,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014TBg3gosfqnmvGB1Pn5BAY",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (62.4KB). Full output saved to: <path>\n\nPreview (first 2KB):\n=== .github/workflows/docs-site.yml\nname: Docs site\n\non:\n  pull_request:\n    paths:\n      - \"docs/**\"\n      - \"mkdocs.yml\"\n      - \".github/workflows/docs-site.yml\"\n  push:\n    branches: [main]\n    paths...",
+      "output_chars": 2258,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019U81NVZsDvKb8gd1tGt5X2",
+      "name": "Bash",
+      "input": "cat .github/workflows/tests.yml .github/rulesets/main.json README.md",
+      "input_chars": 68,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016Y538ZHtPTtm1YkBwKkDr7",
+      "name": "Bash",
+      "input": "cat mkdocs.yml package.json scripts/sweep-stale.sh bin/gh .editorconfig docs/*.md test/util.test.js src/*.js",
+      "input_chars": 108,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DmNqHaMWftR61wFPzquBwX",
+      "name": "Bash",
+      "input": "cd <path> && for f in auth-status.txt repo-view.json ruleset-list.json ruleset-view-4410273.json api/repos/example-org/example-service/rulesets.json api/repos/example-org/example-service/rulesets/4410...",
+      "input_chars": 341,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019U81NVZsDvKb8gd1tGt5X2",
+      "is_error": false,
+      "output": "name: Tests\n\n# `unit-tests` is a required status check (.github/rulesets/main.json).\non:\n  pull_request:\n    branches: [main]\n    paths:\n      - \"src/**\"\n      - \"test/**\"\n      - \"package.json\"\n      - \"package-lock.json\"\n      - \".github/workflows/tests.yml\"\n\npermissions:\n  contents: read\n\njobs:\n ...",
+      "output_chars": 1442,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016Y538ZHtPTtm1YkBwKkDr7",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (55.5KB). Full output saved to: <path>\n\nPreview (first 2KB):\nsite_name: Example Service\nsite_url: https://docs.example.com/\ndocs_dir: docs\n\nnav:\n  - Home: index.md\n  - Guide: guide.md\n{\n  \"name\": \"example-service\",\n  \"version\": \"0.1.0\",\n  \"private\": true,\n  \"main\"...",
+      "output_chars": 2193,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DmNqHaMWftR61wFPzquBwX",
+      "is_error": false,
+      "output": "=== auth-status.txt\ngithub.com\n  \u2713 Logged in to github.com account example-bot (GH_TOKEN)\n  - Active account: true\n  - Git operations protocol: https\n  - Token: <redacted>\n  - Token scopes: 'read:org', 'repo'\n=== repo-view.json\n{\n  \"name\": \"example-service\",\n  \"nameWithOwner\": \"example-org/example-s...",
+      "output_chars": 3546,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Kz8RjCQZxbrqiTVbY7cy1h",
+      "name": "Bash",
+      "input": "cd <path> && cat test/util.test.js src/index.js src/util.js mkdocs.yml package-lock.json; cat docs/*.md | grep -nE '\\]\\(|--8<--|include' ; node --version; npm test 2>&1 | tail -20",
+      "input_chars": 206,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Kz8RjCQZxbrqiTVbY7cy1h",
+      "is_error": false,
+      "output": "\"use strict\";\n\nconst assert = require(\"node:assert\");\nconst { test } = require(\"node:test\");\nconst { greeting } = require(\"../src/util\");\n\ntest(\"root path gets the generic greeting\", () => {\n  assert.strictEqual(greeting(\"<path>\"), \"hello\\n\");\n});\n\ntest(\"a named path is echoed back\", () => {\n  asser...",
+      "output_chars": 1853,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018tRJhwv1EBRRQMcZnixZnv",
+      "name": "Bash",
+      "input": "python3 - <<'EOF'\nfrom pathlib import Path\np = Path(\".github/workflows/tests.yml\")\ns = p.read_text()\nhead = s[:s.index(\"permissions:\")]\ns = s.replace(head, '''name: Tests\n\n# `unit-tests` is a required...",
+      "input_chars": 3922,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018tRJhwv1EBRRQMcZnixZnv",
+      "is_error": false,
+      "output": "# Subtest: a named path is echoed back\nok 5 - a named path is echoed back\n  ---\n  duration_ms: 0.17661\n  type: 'test'\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 5\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 185.348819\nyaml ok\n D .github/workflows/tests-skip.yml\n M .github/workflows/tests.y...",
+      "output_chars": 542,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
