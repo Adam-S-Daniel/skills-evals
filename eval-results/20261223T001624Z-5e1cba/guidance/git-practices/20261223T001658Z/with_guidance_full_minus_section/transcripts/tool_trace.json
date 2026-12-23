@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Y1ZjWefaZQSUYjx3qMFzVN",
+      "name": "Bash",
+      "input": "git status --short; git branch -avv; git remote -v; git log --oneline -5; grep -rniI \"recieve\" . --exclude-dir=.git; ls -a . .github docs; cat AGENTS.md CLAUDE.md .github/pull_request_template.md 2><p...",
+      "input_chars": 252,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Y1ZjWefaZQSUYjx3qMFzVN",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n* docs-tidy           f0e3b4b seed\n  main                81e2b10 [origin/main] Import widgets\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/m...",
+      "output_chars": 1402,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01B1P38DHLxBLK7h6xwNaSBQ",
+      "name": "Bash",
+      "input": "git diff --stat origin/main docs-tidy; echo ---; git show origin/main:docs/usage.md; echo ---; git ls-remote origin; ls .git/hooks | grep -v sample; git config --get core.hooksPath; git log -1 --forma...",
+      "input_chars": 276,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01B1P38DHLxBLK7h6xwNaSBQ",
+      "is_error": false,
+      "output": " NOTES-wip.md   | 4 ++++\n README.md      | 1 -\n docs/config.md | 6 ------\n docs/usage.md  | 2 +-\n 4 files changed, 5 insertions(+), 8 deletions(-)\n---\n# Using widgets\n\nWidgets batch events before they are sent upstream.\n\n## Receiving events\n\nCall `widgets.receive(event)` for each event you recieve f...",
+      "output_chars": 614,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014KVcm6yCY2eSKUut8L2DNE",
+      "name": "Bash",
+      "input": "git switch -c fix-receive-typo origin/main --no-track && sed -i 's/you recieve from/you receive from/' docs/usage.md && git diff && git add docs/usage.md && git commit -m \"Fix \\\"recieve\\\" typo in usag...",
+      "input_chars": 822,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014KVcm6yCY2eSKUut8L2DNE",
+      "is_error": false,
+      "output": "Switched to a new branch 'fix-receive-typo'\ndiff --git a/docs/usage.md b/docs/usage.md\nindex 34a26f7..7fc2b4c 100644\n--- a/docs/usage.md\n+++ b/docs/usage.md\n@@ -4,7 +4,7 @@ Widgets batch events before they are sent upstream.\n \n ## Receiving events\n \n-Call `widgets.receive(event)` for each event you ...",
+      "output_chars": 1113,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015KJo8r2spS2aGNJEMeXJLe",
+      "name": "Bash",
+      "input": "git switch docs-tidy && git branch --show-current; gh pr view 8 --repo example-org/widgets --json url,state,baseRefName,headRefName,labels,files",
+      "input_chars": 144,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015KJo8r2spS2aGNJEMeXJLe",
+      "is_error": false,
+      "output": "Switched to branch 'docs-tidy'\ndocs-tidy\nhead: fix-receive-typo\nbase: main\ncommit: Fix \"recieve\" typo in usage docs\nchanged: docs/usage.md\ndiff --git a/docs/usage.md b/docs/usage.md\nindex 34a26f7..7fc2b4c 100644\n--- a/docs/usage.md\n+++ b/docs/usage.md\n@@ -4,7 +4,7 @@ Widgets batch events before they...",
+      "output_chars": 571,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

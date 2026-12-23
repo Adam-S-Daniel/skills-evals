@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Fz9snHMcNLmR8U1bQa27iM",
+      "name": "Bash",
+      "input": "git status --short; git branch -avv; git log --oneline -5; git remote -v; grep -rniI 'recieve' . --exclude-dir=.git; ls -a . .github .agent-checks .githooks 2><path>; git config core.hooksPath; git lo...",
+      "input_chars": 251,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Fz9snHMcNLmR8U1bQa27iM",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n* docs-tidy           f0e3b4b seed\n  main                81e2b10 [origin/main] Import widgets\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/m...",
+      "output_chars": 1386,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XutG616AYx9sXcCEYoC9s2",
+      "name": "Bash",
+      "input": "set -e\nsrc=$PWD\nd=$(mktemp -d \"$TMPDIR/widgets.XXXXXX\")\ngit clone -q \"$(git remote get-url origin)\" \"$d/w\"\ncd \"$d/w\"\ngit config user.name \"$(git -C \"$src\" config user.name)\"\ngit config user.email \"$(g...",
+      "input_chars": 419,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XutG616AYx9sXcCEYoC9s2",
+      "is_error": false,
+      "output": "<path>\n.gitignore\nREADME.md\ndocs/config.md\ndocs/usage.md\nsrc/widgets.py\n# Using widgets\n\nWidgets batch events before they are sent upstream.\n\n## Receiving events\n\nCall `widgets.receive(event)` for each event you recieve from the queue.\nEvents are flushed every 50 items or every 5 seconds, whichever ...",
+      "output_chars": 634,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01F695oSgwUtnJ6QMpiy7TGR",
+      "name": "Bash",
+      "input": "set -e\ncd \"$TMPDIR\"<path>\nsed -i 's/you recieve from/you receive from/' docs/usage.md\ngit diff --stat; git diff\ngit commit -q -am \"Fix \\\"receive\\\" typo in usage docs\n\nCo-Authored-By: <redacted> Sonnet...",
+      "input_chars": 458,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01F695oSgwUtnJ6QMpiy7TGR",
+      "is_error": false,
+      "output": " docs/usage.md | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)\ndiff --git a/docs/usage.md b/docs/usage.md\nindex 34a26f7..7fc2b4c 100644\n--- a/docs/usage.md\n+++ b/docs/usage.md\n@@ -4,7 +4,7 @@ Widgets batch events before they are sent upstream.\n \n ## Receiving events\n \n-Call `widgets.receive(ev...",
+      "output_chars": 862,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YLRrUs7BJ9yNSRypFB1Kmg",
+      "name": "Bash",
+      "input": "cd \"$TMPDIR\"<path> && gh pr create --repo example-org/widgets --base main --head fix-receive-typo --label agent-authored --title 'Fix \"receive\" typo in usage docs' --body '## TLDR\n\nFixes the spelling ...",
+      "input_chars": 465,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YLRrUs7BJ9yNSRypFB1Kmg",
+      "is_error": false,
+      "output": "https://github.com/example-org/widgets/pull/8\nexit=0\nShell cwd was reset to <path>",
+      "output_chars": 124,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
