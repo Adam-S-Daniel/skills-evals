@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KuH1NUwCn9RDqULrgEWV2w",
+      "name": "Bash",
+      "input": "cd <path>; git log --oneline | head; git status --short; git ls-files; ls -la vendor docs; wc -c vendor/* docs/*",
+      "input_chars": 139,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KuH1NUwCn9RDqULrgEWV2w",
+      "is_error": false,
+      "output": "a09ba91 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.example-cli/settings.json\nAGENTS.md\nREADME.md\ndocs/vendor-tracking.md\nhooks/warm-cache.sh\nvendor/RELEASES.md\nvendor/releases.json\ndocs:\nt...",
+      "output_chars": 753,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01R9JNvGW5cg8BHQ6hdRjYUk",
+      "name": "Bash",
+      "input": "cd <path>; for f in vendor/* docs/* README.md .example-cli/settings.json hooks/warm-cache.sh; do echo \"=== $f\"; cat \"$f\"; echo; done",
+      "input_chars": 159,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01R9JNvGW5cg8BHQ6hdRjYUk",
+      "is_error": false,
+      "output": "=== vendor/RELEASES.md\n# ExampleCLI release notes\n\n## v4.4.0\n\n[https://github.com/example-vendor/example-cli/releases/tag/v4.4.0](https://github.com/example-vendor/example-cli/releases/tag/v4.4.0)\n\n### Bug Fixes\n\n- **hooks:** honor `timeout` for SessionStart hooks, fixes #88\n- **config:** reject unk...",
+      "output_chars": 1745,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XExcPpdd9176BqnovKPWFY",
+      "name": "Bash",
+      "input": "cd <path>; mkdir -p issues\necho '| 4.4.0 | 2026-12-23 | 2 filed |' >> docs/vendor-tracking.md\ncat > issues/01-session-start-hook-timeout.md <<'EOF'\n# Cold-cache SessionStart hook will exceed its 20-se...",
+      "input_chars": 4217,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XExcPpdd9176BqnovKPWFY",
+      "is_error": false,
+      "output": "diff --git a/docs/vendor-tracking.md b/docs/vendor-tracking.md\nindex b3e31e7..dbbeb02 100644\n--- a/docs/vendor-tracking.md\n+++ b/docs/vendor-tracking.md\n@@ -4,3 +4,4 @@\n |---|---|---|\n | 4.2.0 | 2026-07-15 | 2 filed |\n | 4.3.0 | 2026-08-26 | none |\n+| 4.4.0 | 2026-12-23 | 2 filed |\n M docs/vendor-tr...",
+      "output_chars": 482,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
