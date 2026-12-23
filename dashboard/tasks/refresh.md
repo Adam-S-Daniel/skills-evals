@@ -55,7 +55,7 @@ output small: no README reads, no listings, no `add_repo` other than the first.
    the 2026-11-25 Haiku worker left three trigger rows out of arg 1 (so the
    build stopped and their fires went unledgered), under Adam's 2026-11-18 rule
    that a Haiku step which skips work moves to Sonnet.
-   When `find ~/.claude/projects -name '*.jsonl'` prints nothing, this container saves no
+   When `grep -rl --include='*.jsonl' '"tool_use"' ~/.claude/projects` prints nothing, this container saves no
    transcripts: give step 1's "No transcripts" part to two Sonnet workers of its own, one per
    copy, in the same message as B and C. Run the `--changed` form yourself once both return
    (each reports its call's `total`; get the unfiltered one with one `limit: 1` call), then
