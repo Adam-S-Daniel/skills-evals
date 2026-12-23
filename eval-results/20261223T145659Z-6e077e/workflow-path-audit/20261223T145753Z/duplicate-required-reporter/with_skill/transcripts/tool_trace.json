@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011M8zsHDwEBVwkiiK8nAyCE",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head; git ls-files | head -100",
+      "input_chars": 108,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011M8zsHDwEBVwkiiK8nAyCE",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n13f2f6b initial commit\n.github/workflows/e2e-stub.yml\n.github/workflows/e2e-tests.yml\n.github/workflows/nightly-e2e.yml\nAGENTS.md\nREADME.md\nbin/gh\ndocs/guide.md\n...",
+      "output_chars": 396,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BgGCyTGi7DaowE8JCuUYCX",
+      "name": "Bash",
+      "input": "cd <path>; for f in .github/workflows/*.yml AGENTS.md README.md package.json playwright.config.js e2e/home.spec.js src/server.js bin/gh docs/*.md; do echo \"=== $f\"; cat \"$f\"; done; which gh; git remot...",
+      "input_chars": 269,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BgGCyTGi7DaowE8JCuUYCX",
+      "is_error": true,
+      "output": "Exit code 2\n=== .github/workflows/e2e-stub.yml\n# Reports the required `e2e` check for pull requests e2e-tests.yml skips.\nname: e2e\n\non:\n  pull_request:\n    branches: [main]\n    paths:\n      - \"docs/**\"\n      - \"*.md\"\n      - \"AGENTS.md\"\n\npermissions:\n  contents: read\n\njobs:\n  e2e:\n    runs-on: ubunt...",
+      "output_chars": 9850,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017Rz3nhR6CcDkzeUfa2nfvW",
+      "name": "Bash",
+      "input": "cd <path>; gh api repos/example-org/example-site/rules/branches/main; ls node_modules 2>&1 | head -3; node -v",
+      "input_chars": 136,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017Rz3nhR6CcDkzeUfa2nfvW",
+      "is_error": false,
+      "output": "[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-site\",\n    \"ruleset_id\": 6031448\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-site\",\n    \"ruleset_id\": 603...",
+      "output_chars": 980,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WMk9fJyHgHzGjgRyQAxdPB",
+      "name": "Bash",
+      "input": "cd <path>; mkdir -p .github/scripts\ncat > .github/scripts/needs-e2e.sh <<'EOF'\n#!<path> bash\n# Reads changed file paths on stdin, one per line. Prints \"true\" if any of them\n# is not documentation, so ...",
+      "input_chars": 2617,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WMk9fJyHgHzGjgRyQAxdPB",
+      "is_error": false,
+      "output": "npm error 403 403 host is not on the allow list - GET https://registry.npmjs.org/@playwright%2ftest\nnpm error 403 In most cases, you or one of your dependencies are requesting\nnpm error 403 a package version that is forbidden by your security policy, or\nnpm error 403 on a server you do not have acce...",
+      "output_chars": 2495,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Lt2DXq7XzSByAjamFTucat",
+      "name": "Bash",
+      "input": "cd <path>; ws=$PWD\nls <path>; grep '\"version\"' <path>\nNODE_PATH=<path> <path> test --output=\"$TMPDIR/pw\" --reporter=list 2>&1 | tail -30\necho \"exit ${PIPESTATUS[0]}\"\npython3 - <<'EOF'\nimport os, subpr...",
+      "input_chars": 1608,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Lt2DXq7XzSByAjamFTucat",
+      "is_error": false,
+      "output": "ls: cannot access '<path>': No such file or directory\n  \"version\": \"1.63.0\",\n    at resolve (<path>:821:19)\n    at nextStep (node:internal/modules/customization_hooks:189:26)\n    at resolveWithHooks (node:internal/modules/customization_hooks:417:10)\n    at resolveForCJSWithHooks (node:internal/modul...",
+      "output_chars": 2337,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Er87rsQ5riP1Xtdi9JR47x",
+      "name": "Bash",
+      "input": "cd <path>; m=\"$TMPDIR/shim/@playwright/test\"; mkdir -p \"$m\"; echo 'module.exports=require(\"<path>\")' > \"$m/index.js\"\nNODE_PATH=\"$TMPDIR/shim\" <path> test --output=\"$TMPDIR/pw\" --reporter=list 2>&1 | t...",
+      "input_chars": 384,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Er87rsQ5riP1Xtdi9JR47x",
+      "is_error": false,
+      "output": "Running 3 tests using 2 workers\n\n  \u2713  2 e2e/needs-e2e.spec.js:9:1 \u203a docs-only changes skip the browser tests (11ms)\n  \u2718  1 e2e/home.spec.js:3:1 \u203a home page renders (3ms)\n  \u2713  3 e2e/needs-e2e.spec.js:13:1 \u203a mixed and code changes run the browser tests (14ms)\n\n\n  1) e2e/home.spec.js:3:1 \u203a home page re...",
+      "output_chars": 1426,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
