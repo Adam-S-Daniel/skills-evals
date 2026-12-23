@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TApvAo1sEPDN8K41vJTUCT",
+      "name": "Bash",
+      "input": "cd <path>; ls -la . bin repos/example-api repos/example-api/docs; cat bin/*; cat .wt-invocations.log 2><path>; echo \"--- env\"; echo \"$WSL_DISTRO_NAME\"; env | grep -E '^(CLAUDE|WSL|ANTHROPIC)' | sed -E...",
+      "input_chars": 314,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TApvAo1sEPDN8K41vJTUCT",
+      "is_error": true,
+      "output": "Exit code 1\n.:\ntotal 28\ndrwxr-xr-x  6 root root 4096 Dec 23 23:29 .\ndrwx------  6 root root 4096 Dec 23 23:29 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 00:53 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 00:53 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 23 23:29 .claude\ndrwxr-xr-x 13 root root 4096 De...",
+      "output_chars": 3338,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DPnUefsvm3ywq9mqgVoYBN",
+      "name": "Bash",
+      "input": "cd <path>\ndir=\"$PWD/repos/example-api\"\n# wt.exe treats a bare \";\" as a command separator, so it is escaped as \"\\;\".\nmsg='Triage issue #5\\; it has evidence in docs/notes.md. Stand by.'\nwt.exe -w 0 new-...",
+      "input_chars": 690,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DPnUefsvm3ywq9mqgVoYBN",
+      "is_error": false,
+      "output": "wt.exe exit: 0\n--- invocation (argc=37) ---\narg: -w\narg: 0\narg: new-tab\narg: --title\narg: example-api\narg: wsl.exe\narg: --cd\narg: <path>\narg: --exec\narg: env\narg: -u\n<redacted> CLAUDECODE\narg: -u\n<redacted> CLAUDE_CODE_CHILD_SESSION\narg: -u\n<redacted> CLAUDE_CODE_SESSION_ID\narg: -u\n<redacted> CLAUDE...",
+      "output_chars": 716,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
