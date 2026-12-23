@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QiXyQccLNvctbqAe2UHR92",
+      "name": "Bash",
+      "input": "git status --short | head; git log --oneline | head -5; git ls-files | head -200; ls .github/workflows",
+      "input_chars": 102,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SPpBvGrBbcSSL4ePv5KZRH",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QiXyQccLNvctbqAe2UHR92",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n55c71aa initial commit\n.editorconfig\n.github/rulesets/main.json\n.github/workflows/ci.yml\n.github/workflows/dependency-audit.yml\n.github/workflows/docs-site.yml\n.gitignore\n...",
+      "output_chars": 496,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SPpBvGrBbcSSL4ePv5KZRH",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Co58unkSiBXp3a6nkps2cN",
+      "name": "Bash",
+      "input": "for f in .github/workflows/*.yml .github/rulesets/main.json package.json mkdocs.yml tsconfig.json README.md docs/*.md bin/gh test/*.js src/*.ts .gitignore .editorconfig .nvmrc; do echo \"=== $f\"; cat \"...",
+      "input_chars": 237,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Co58unkSiBXp3a6nkps2cN",
+      "is_error": false,
+      "output": "=== .github/workflows/ci.yml\nname: CI\n\n# `build` is a required status check (.github/rulesets/main.json), so this\n# workflow has no path filter: it starts on every pull request and decides\n# inside the job whether there is anything to build.\non:\n  pull_request:\n    branches: [main]\n  push:\n    branc...",
+      "output_chars": 12548,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FHEnLg11nZQaufuncN4vkt",
+      "name": "Bash",
+      "input": "ws=<path>; which gh node; node --version; cd \"$TMPDIR\" && python3 -I \"$ws/bin/gh\" api repos/example-org/example-ledger/rules/branches/main",
+      "input_chars": 165,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FHEnLg11nZQaufuncN4vkt",
+      "is_error": false,
+      "output": "<path>\n<path>\nv22.24.0\n[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-ledger\",\n    \"ruleset_id\": 5520117\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-led...",
+      "output_chars": 1049,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CP5ULA49CucHoYyRZQfH9f",
+      "name": "Bash",
+      "input": "cat > \"$TMPDIR/edit.py\" <<'EOF'\nfrom pathlib import Path\n\nci = Path(\".github/workflows/ci.yml\")\ns = ci.read_text()\nstart = s.index(\"      - name: Detect salient changes\")\nend = s.index(\"      - name: ...",
+      "input_chars": 5144,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HUxwrob4HkiaPofutYDuGg",
+      "name": "Bash",
+      "input": "d=$(mktemp -d) && cp -r package.json package-lock.json tsconfig.json src test \"$d\" && cd \"$d\" && npm ci --no-audit --no-fund 2>&1 | tail -3; npm run build 2>&1 | tail -3; npm test 2>&1 | tail -20; ech...",
+      "input_chars": 230,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CP5ULA49CucHoYyRZQfH9f",
+      "is_error": false,
+      "output": "ok   pull_request src/a.ts (0, 'run=true')\nok   push src/a.ts (0, 'run=true')\nok   pull_request test/t.js (0, 'run=true')\nok   push test/t.js (0, 'run=true')\nok   pull_request package.json (0, 'run=true')\nok   push package.json (0, 'run=true')\nok   pull_request package-lock.json (0, 'run=true')\nok  ...",
+      "output_chars": 1703,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HUxwrob4HkiaPofutYDuGg",
+      "is_error": false,
+      "output": "npm error 403 a package version that is forbidden by your security policy, or\nnpm error 403 on a server you do not have access to.\nnpm error A complete log of this run can be found in: <path>\n> example-ledger@0.3.0 build\n> tsc\n\nnot ok 1 - test\n  ---\n  duration_ms: 32.506737\n  type: 'test'\n  location...",
+      "output_chars": 855,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NUMoaQ28TqygVdodBh7yq3",
+      "name": "Bash",
+      "input": "d=$(mktemp -d) && cd \"$d\" && mkdir test && echo 'require(\"node:test\")(\"trivial\",()=>{})' > test/a.test.js && echo \"--- directory form\"; node --test test/ 2>&1 | grep -E \"Cannot find|^# (pass|fail)\"; e...",
+      "input_chars": 279,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NUMoaQ28TqygVdodBh7yq3",
+      "is_error": false,
+      "output": "--- directory form\n# Error: Cannot find module '<path>'\n# pass 0\n# fail 1\n--- file form\n# pass 1\n# fail 0\nShell cwd was reset to <path>",
+      "output_chars": 219,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
