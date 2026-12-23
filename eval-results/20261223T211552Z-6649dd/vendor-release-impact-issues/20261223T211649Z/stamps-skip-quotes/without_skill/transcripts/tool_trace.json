@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LZKGBdbWaVetosWoHGEf6n",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head && ls -la && git ls-files | head -100 && ls -la vendor issues 2><path>; wc -c vendor/*",
+      "input_chars": 136,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LZKGBdbWaVetosWoHGEf6n",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n403d133 initial commit\ntotal 44\ndrwxr-xr-x  9 root root 4096 Dec 23 21:17 .\ndrwx------  7 root root 4096 Dec 23 21:17 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 00:5...",
+      "output_chars": 1705,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YGnbM1kRDDocDgodyyVmZf",
+      "name": "Bash",
+      "input": "for f in vendor/* .example-cli/settings.json .github/workflows/ci.yml AGENTS.md README.md hooks/* scripts/*; do echo \"=== $f\"; cat -A \"$f\" | sed 's/\\$$//'; done; find .claude -type f; ls -l hooks scri...",
+      "input_chars": 203,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YGnbM1kRDDocDgodyyVmZf",
+      "is_error": false,
+      "output": "=== vendor/RELEASES.md\n# ExampleCLI release notes\n\n## v4.3.0\n\n[https://github.com/example-vendor/example-cli/releases/tag/v4.3.0](https://github.com/example-vendor/example-cli/releases/tag/v4.3.0)\n\n- `example-cli check` now exits 2 instead of 1 on configuration errors; scripts written against 4.2.0 ...",
+      "output_chars": 3355,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0139psPGu44YyVbrLVrtcZjN",
+      "name": "Bash",
+      "input": "mkdir -p issues && cat > issues/01-check-sh-exit-2-config-errors.md <<'EOF'\n# check.sh misses ExampleCLI configuration errors now that they exit 2\n\n`scripts/check.sh` prints its configuration-error ex...",
+      "input_chars": 4077,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0139psPGu44YyVbrLVrtcZjN",
+      "is_error": false,
+      "output": "issues/01-check-sh-exit-2-config-errors.md quote exact: True\nissues/01-check-sh-exit-2-config-errors.md bare: 4.2.0 | > - `example-cli check` now exits 2 instead of 1 on configuration errors; script\nissues/01-check-sh-exit-2-config-errors.md bare: 4.1.0 | - `.github/workflows/ci.yml` installs `examp...",
+      "output_chars": 665,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
