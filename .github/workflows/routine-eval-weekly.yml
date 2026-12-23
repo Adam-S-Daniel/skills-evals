@@ -35,7 +35,8 @@ name: Weekly routine evals
 #   plans nothing (fail closed). When nothing fits, `count` is 0 and the
 #   dispatch job is skipped.
 # * Dispatch: one leg at a time (`max-parallel: 1`). Each leg waits until
-#   fewer than MAX_IN_FLIGHT fires are in flight (`plan_week.py wait-slot`), fires,
+#   fewer than MAX_IN_FLIGHT fires are in flight (`plan_week.py wait-slot`;
+#   improve fires count apart while `improve_fires` is open), fires,
 #   then waits 200 seconds before the next leg (the routine's fire limit).
 #   All legs share 25 minutes of waiting, counted from the sweep's first
 #   fire (from the plan until there is one; Adam, 2026-12-14, #1376); a leg
@@ -477,6 +478,7 @@ jobs:
           HOLDOUT: ${{ matrix.holdout }}
           TRIGGER_ONLY: ${{ matrix.trigger_only }}
           TRIM_DESCRIPTION: ${{ matrix.trim_description }}
+          REPEATS: ${{ matrix.repeats }}
         run: python3 scripts/plan_week.py validate-fire
       # A leg whose fixture was unscheduled after the plan exits 0 with
       # fire=false and skips the rest. A cap still full when the sweep's
@@ -489,7 +491,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           SWEEP_STARTED: ${{ needs.plan.outputs.sweep_started }}
-        run: python3 scripts/plan_week.py wait-slot --max-wait 1500 --sweep-started "$SWEEP_STARTED"
+          MODE: ${{ matrix.mode }}
+        run: python3 scripts/plan_week.py wait-slot --max-wait 1500 --sweep-started "$SWEEP_STARTED" --mode "$MODE"
       - name: Dispatch the validated fire
         if: steps.valid.outputs.fire == 'true' && steps.slot.outputs.open == 'true'
         env:
@@ -504,6 +507,7 @@ jobs:
           HOLDOUT: ${{ matrix.holdout }}
           TRIGGER_ONLY: ${{ matrix.trigger_only }}
           TRIM_DESCRIPTION: ${{ matrix.trim_description }}
+          REPEATS: ${{ matrix.repeats }}
         run: |
           set -euo pipefail
           case "$MODE" in
@@ -528,7 +532,10 @@ jobs:
               esac
               fields=(--raw-field mode=eval --raw-field "fixture=$FIXTURE"
                       --raw-field "model=$MODEL" --raw-field "arms=$ARMS"
-                      --raw-field "trials=$trials") ;;
+                      --raw-field "trials=$trials")
+              if [ "${REPEATS:-1}" != 1 ]; then
+                fields+=(--raw-field "repeats=$REPEATS")
+              fi ;;
             improve)
               # A trigger-only fire (the trigger lane, #662) and a description
               # trim (#687) send no holdout; validate-fire refused one that
