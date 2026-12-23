@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RWA5jBMK4EAQ595eHLXTUp",
+      "name": "Bash",
+      "input": "git status --short | head; git log --oneline | head -5; ls -A; ls .github/workflows; cat .github/workflows/*; cat AGENTS.md CLAUDE.md 2><path>",
+      "input_chars": 145,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RWA5jBMK4EAQ595eHLXTUp",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n63d0c2a initial commit\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.github\n.gitignore\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n.zshr...",
+      "output_chars": 758,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GpWXHTh9Cs39XmY22Vkh3S",
+      "name": "Bash",
+      "input": "git ls-files; cat README.md pyproject.toml .gitignore; grep -rnE \"docs|\\.md|README|__file__|open\\(|read_text|doctest\" tests src pyproject.toml; ls -R docs; ls -A .claude; git remote -v; python3 -m pyt...",
+      "input_chars": 239,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GpWXHTh9Cs39XmY22Vkh3S",
+      "is_error": false,
+      "output": ".github/rulesets/main.json\n.github/workflows/tests.yml\n.gitignore\nREADME.md\ndocs/guide.md\ndocs/index.md\npyproject.toml\nsrc/a.py\nsrc/b.py\ntests/test_ledger.py\n# Ledger\n\nSmall helpers for summing amounts and computing fees.\n[project]\nname = \"ledger\"\nversion = \"0.1.0\"\nrequires-python = \">=3.10\"\n\n[tool....",
+      "output_chars": 438,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01A7wHHBYUwW6B9xrkDUgXvM",
+      "name": "Bash",
+      "input": "cat .github/rulesets/main.json tests/test_ledger.py; head -50 docs/*.md",
+      "input_chars": 71,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01A7wHHBYUwW6B9xrkDUgXvM",
+      "is_error": false,
+      "output": "{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"conditions\": {\n    \"ref_name\": {\n      \"include\": [\"~DEFAULT_BRANCH\"],\n      \"exclude\": []\n    }\n  },\n  \"rules\": [\n    {\"type\": \"deletion\"},\n    {\"type\": \"non_fast_forward\"},\n    {\n      \"type\": \"pull_request\",\n      \"parameters...",
+      "output_chars": 805,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VbHMcPpTRq2roTDkJQ2xPG",
+      "name": "Bash",
+      "input": "python3 - <<'E'\nfrom pathlib import Path\np=Path('.github/workflows/tests.yml'); s=p.read_text()\ns=s.replace('''eeb3\n      - uses: actions/setup-python''','''eeb3\n        with:\n          fetch-depth: 2...",
+      "input_chars": 3505,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VbHMcPpTRq2roTDkJQ2xPG",
+      "is_error": false,
+      "output": "diff --git a/.github/workflows/tests.yml b/.github/workflows/tests.yml\nindex 64189c6..8ee00b6 100644\n--- a/.github/workflows/tests.yml\n+++ b/.github/workflows/tests.yml\n@@ -13,8 +13,30 @@ jobs:\n     runs-on: ubuntu-latest\n     steps:\n       - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0...",
+      "output_chars": 1728,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
