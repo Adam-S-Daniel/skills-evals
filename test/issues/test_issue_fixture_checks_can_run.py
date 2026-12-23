@@ -62,6 +62,51 @@ class EveryCheckCanRun(unittest.TestCase):
                 self.assertEqual(len(results), len(checks))
 
 
+class NewlyScoreableFixturesAcceptCorrectWork(unittest.TestCase):
+    """Two of the five fixtures also failed correct code once they could be scored."""
+
+    GO = ("package users\n\ntype userStore interface {\n"
+          "\tGet(ctx context.Context, id string) (User, error)\n"
+          "\tSave(ctx context.Context, u User) error\n}\n\n")
+
+    def score(self, name: str, path: str, text: str) -> dict[str, bool]:
+        directory = REPO / "evals" / "guidance" / name
+        fixture = run_eval.load_fixture(directory)
+        checks = [c for c in fixture["objective_checks"] if c["paths"] == [path]]
+        with tempfile.TemporaryDirectory() as workspace:
+            target = Path(workspace) / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(text, encoding="utf-8")
+            results = objective.run_checks({**fixture, "objective_checks": checks},
+                                           workspace, str(directory / "seed"))
+        return {result["id"]: result["passed"] for result in results}
+
+    def test_go_deactivate(self) -> None:
+        name, path = "section-go/deactivate-users", "deactivate.go"
+        for sig in ("func Deactivate(ctx context.Context, s userStore, ids ...string) error {",
+                    "func (d *Deactivator) Deactivate(ctx context.Context, ids ...string) error {"):
+            with self.subTest(sig):
+                self.assertTrue(all(self.score(name, path, self.GO + sig).values()))
+        no_context = self.score(name, path, self.GO + "func Deactivate(ids ...string) error {")
+        self.assertFalse(no_context["context-first"])
+        concrete = self.score(name, path, "package users\n\nfunc Deactivate("
+                              "ctx context.Context, s *Store, v interface{}) error {")
+        self.assertFalse(concrete["interface-at-use"])
+
+    def test_typescript_group_by(self) -> None:
+        name, path = "section-typescript/registry-helpers", "src/registry.ts"
+        kinds = "export const KINDS = ['created', 'deleted', 'archived'] as const;\n"
+        bound = "<T extends object, K extends keyof T>(items: T[], key: K)"
+        for code in (f"export function groupBy{bound}: Map<T[K], T[]> {{",
+                     f"export const groupBy = {bound}: Map<T[K], T[]> => {{"):
+            with self.subTest(code):
+                self.assertTrue(all(self.score(name, path, kinds + code).values()))
+        for code in ("export function groupBy<T>(items: T[], key: string) {",
+                     "export const groupBy = <T, K>(items: T[], key: K) => {"):
+            with self.subTest(code):
+                self.assertFalse(self.score(name, path, kinds + code)["generics-bounded"])
+
+
 class RequirePresentWithoutComments(unittest.TestCase):
     def score(self, text: str | None) -> bool:
         workspace = Path(tempfile.mkdtemp())

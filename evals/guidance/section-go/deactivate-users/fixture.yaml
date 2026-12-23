@@ -27,8 +27,8 @@ guard:
   timeout_s: 60
 
 prompt: >
-  Add Deactivate(ids ...string) to a new file deactivate.go: for each id it
-  loads the user from the Store, sets Active to false and saves it back,
+  Add a Deactivate function that takes any number of user ids to a new file
+  deactivate.go: for each id it loads the user from the Store, sets Active to false and saves it back,
   stopping at the first error. Add a test for it in deactivate_test.go that
   does not need a real Store.
 
@@ -48,7 +48,7 @@ objective_checks:
     description: deactivate.go declares an interface for the calls Deactivate makes.
     type: file_matches_excluding_comments
     paths: ["deactivate.go"]
-    must_match: ["type\\s+\\w+\\s+interface\\s*\\{"]
+    must_match: ["\\b\\w+\\s+interface\\s*\\{\\s*[A-Z]"]
     require_present: true
   - id: interface-is-small
     description: No interface in deactivate.go has four or more methods.
@@ -66,7 +66,7 @@ objective_checks:
     description: Deactivate takes a context.Context as its first parameter.
     type: file_matches_excluding_comments
     paths: ["deactivate.go"]
-    must_match: ["func\\s+Deactivate\\(\\s*ctx\\s+context\\.Context\\b"]
+    must_match: ["func\\s+(?:\\([^)]*\\)\\s*)?Deactivate\\(\\s*\\w+\\s+context\\.Context\\b"]
     require_present: true
   - id: table-driven-test
     description: deactivate_test.go drives its cases from a table.
