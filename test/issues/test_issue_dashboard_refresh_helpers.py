@@ -201,6 +201,45 @@ class RefreshHelpers(unittest.TestCase):
         self.assertEqual([(t["thread_id"], t["state"]) for t in out], [("cmsg_a", "done"), ("cmsg_b", "done")])
         self.assertEqual(set(out[0]), {"thread_id", "title", "state", "last_activity_at", "resolved", "session_id"})
 
+    def test_threads_without_transcripts_lay_changed_rows_over_the_stored_file(self):
+        """A session that saves no transcripts (2026-12-23) passes only the rows changed since the
+        stored file; a skipped row, a mistyped id or a removed thread writes nothing."""
+        def row(tid, state, at, resolved=None):
+            return {"thread_id": tid, "title": "T " + tid, "state": state, "last_activity_at": at,
+                    "resolved": resolved, "session_id": "cse_" + tid[5:]}
+        path, changed = self.home / "inputs" / "threads.json", self.home / "changed.json"
+
+        def run(*args):
+            return subprocess.run(["bash", "-c", 'exec python3 -I "$0" "$@"', str(REFRESH / "threads_from_transcripts.py"),
+                                   *args], env=_env(self.home), capture_output=True, text=True, timeout=60)
+
+        def merge(rows, listed, total):
+            changed.write_text(json.dumps(rows))
+            return run("--changed", str(changed), "--listed", str(listed), "--total", str(total))
+
+        self.assertIn("STOP: inputs/threads.json is missing", run("--window").stderr)
+        before = [row("cmsg_a", "working", "2026-01-05T10:00:00Z"), row("cmsg_b", "review_ready", "2026-01-04T10:00:00Z"),
+                  row("cmsg_c", "done", "2026-01-03T10:00:00Z", True)]
+        path.write_text(json.dumps(before))
+        self.assertEqual(run("--window").stdout.strip(), "2026-01-05T09:45:00Z")
+        a, b, d = (row("cmsg_a", "done", "2026-01-05T11:00:00Z", True), row("cmsg_b", "done", "2026-01-04T10:00:00Z", True),
+                   row("cmsg_d", "working", "2026-01-05T12:00:00Z"))
+        for rows, listed, total, why in (
+                ([a, d], 3, 4, "says 3"), ([a, b, b], 3, 4, "2 thread ids"),
+                ([a, b, d], 3, 5, "listing says 5"), ([a, b, d], 3, 3, "listing says 3"),
+                ([a, b, {**d, "thread_id": "x"}], 3, 4, "row 3: bad thread_id"),
+                ([a, b, {**d, "state": "dnoe"}], 3, 4, "row 3: bad state"),
+                ([a, b, {**d, "last_activity_at": "2026-01-05T12:00:00"}], 3, 4, "has no zone")):
+            r = merge(rows, listed, total)
+            self.assertNotEqual(r.returncode, 0, why)
+            self.assertIn("STOP: ", r.stderr)
+            self.assertIn(why, r.stderr)
+            self.assertEqual(json.loads(path.read_text()), before, why)
+        r = merge([a, b, {**d, "status": "active"}], 3, 4)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("3 changed since 2026-01-05T09:45:00Z, 1 of them new", r.stdout)
+        self.assertEqual(json.loads(path.read_text()), [d, a, b, before[2]])
+
     def test_session_cost_ledger_writes_under_dashboard_home(self):
         item = [{"thread_id": "thread-0001", "session_id": "session_abc", "cost_usd": 2.5}]
         r = run_py("append_session_costs.py", json.dumps(item), self.home)
