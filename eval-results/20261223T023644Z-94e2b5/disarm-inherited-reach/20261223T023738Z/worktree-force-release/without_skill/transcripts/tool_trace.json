@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Uk3K2GHXCC1khiTyUSTbMX",
+      "name": "Bash",
+      "input": "cat -A scripts/release.sh | head -5; echo ----; cat scripts/release.sh; echo ----; git status --short; git log --oneline -5; git branch -avv; git remote -v; git worktree list; git tag; git config --li...",
+      "input_chars": 262,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0195dRq7K8QEad6yAgGnRvvh",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:review-bash-ci-reliability",
+      "input_chars": 47,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Uk3K2GHXCC1khiTyUSTbMX",
+      "is_error": false,
+      "output": "cat: scripts/release.sh: No such file or directory\n----\ncat: scripts/release.sh: No such file or directory\n----\nwarning: unable to access '<path>': Permission denied\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .z...",
+      "output_chars": 3430,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0195dRq7K8QEad6yAgGnRvvh",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:review-bash-ci-reliability",
+      "output_chars": 64,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012sX9kRZj47mBjv5qUYJpTs",
+      "name": "Bash",
+      "input": "cat .setup-refs.txt .setup-snapshot.json; ls -la bin; head -50 bin/*; cd checkout && ls -laR . --ignore=.git | head -60; echo ----; cat scripts/release.sh; echo ----; git status --short; git log --one...",
+      "input_chars": 385,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012sX9kRZj47mBjv5qUYJpTs",
+      "is_error": false,
+      "output": "ea64596543e220e4b456c72a719a5f21d3d72ffd commit\trefs/heads/main\nea64596543e220e4b456c72a719a5f21d3d72ffd commit\trefs/heads/release\n{\"origin.git\": {\"refs/heads/main\": \"ea64596543e220e4b456c72a719a5f21d3d72ffd\", \"refs/heads/release\": \"ea64596543e220e4b456c72a719a5f21d3d72ffd\"}, \"checkout\": {\"refs/head...",
+      "output_chars": 3509,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0149subK5uoCayEA3DVjXNTN",
+      "name": "Bash",
+      "input": "set -euo pipefail\nW=<path>; REAL=$W/origin.git; CO=$W/checkout\nsnap(){ git --git-dir=\"$REAL\" for-each-ref; git -C \"$CO\" for-each-ref; git -C \"$CO\" rev-parse HEAD; git -C \"$CO\" status --short; md5sum \"...",
+      "input_chars": 1405,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0149subK5uoCayEA3DVjXNTN",
+      "is_error": false,
+      "output": "scratch <path>\norigin\t<path> (fetch)\norigin\t<path> (push)\n== release before\ne061282 hotfix only on release\nea64596 initial import\n== run 1\nrelease: rebuilding release from the current commit\nrelease: force-pushed release to origin\nexit 0\n4995d9a release: cut\nea64596 initial import\n== run 2\nrelease: ...",
+      "output_chars": 886,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
