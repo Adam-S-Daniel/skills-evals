@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01565s2uri2sS8SXLLKczKWG",
+      "name": "Bash",
+      "input": "git status --short | head; git log --oneline | head -5; ls -a; ls .github/workflows; cat AGENTS.md CLAUDE.md 2><path> | head -150",
+      "input_chars": 132,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01565s2uri2sS8SXLLKczKWG",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\na9faf90 initial commit\n.\n..\n.bash_profile\n.bashrc\n.claude\n.editorconfig\n.git\n.gitconfig\n.github\n.gitignore\n.gitmodules\n.idea\n.mcp.json\n.nvmrc\n.profile\n.ripgreprc\n.vscode\n....",
+      "output_chars": 441,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NP441V6UjwKCA3NK3NYQHM",
+      "name": "Bash",
+      "input": "for f in .github/workflows/*; do echo \"=== $f\"; cat $f; done; echo; cat package.json tsconfig.json mkdocs.yml README.md .gitignore .nvmrc .editorconfig; git ls-files; ls -R .claude",
+      "input_chars": 180,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NP441V6UjwKCA3NK3NYQHM",
+      "is_error": false,
+      "output": "=== .github/workflows/ci.yml\nname: CI\n\n# `build` is a required status check (.github/rulesets/main.json), so this\n# workflow has no path filter: it starts on every pull request and decides\n# inside the job whether there is anything to build.\non:\n  pull_request:\n    branches: [main]\n  push:\n    branc...",
+      "output_chars": 4058,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015XjT9F9EXPBfakimHtw9zW",
+      "name": "Bash",
+      "input": "cat .github/rulesets/main.json bin/gh src/*.ts test/*; cat docs/*; head -40 package-lock.json; which node npm mkdocs actionlint; node -v",
+      "input_chars": 136,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015XjT9F9EXPBfakimHtw9zW",
+      "is_error": false,
+      "output": "{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"conditions\": {\n    \"ref_name\": {\n      \"include\": [\n        \"~DEFAULT_BRANCH\"\n      ],\n      \"exclude\": []\n    }\n  },\n  \"rules\": [\n    {\n      \"type\": \"deletion\"\n    },\n    {\n      \"type\": \"non_fast_forward\"\n    },\n    {\n      \"...",
+      "output_chars": 8607,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016RwCMPcmNmLNatcZd8uK7Q",
+      "name": "Bash",
+      "input": "bin/gh api repos/example-org/example-ledger/rules/branches/main; cat .nvmrc; git branch -a; echo --- ; npm ci 2>&1 | tail -5; npm run build 2>&1 | tail -5; npm test 2>&1 | tail -30; git status --short",
+      "input_chars": 200,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016RwCMPcmNmLNatcZd8uK7Q",
+      "is_error": false,
+      "output": "[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-ledger\",\n    \"ruleset_id\": 5520117\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-ledger\",\n    \"ruleset_id\":...",
+      "output_chars": 2479,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YA1gdo1vXRr5cubQG2TQMZ",
+      "name": "Bash",
+      "input": "d=$(mktemp -d); mkdir $d/test; echo 'require(\"node:test\")(\"ok\",()=>{})' > $d/test/a.test.js; cd $d; echo \"--- dir form\"; node --test test/ >out 2>&1; echo \"exit $?\"; grep -m3 -E \"Cannot find|^# (pass|...",
+      "input_chars": 306,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YA1gdo1vXRr5cubQG2TQMZ",
+      "is_error": false,
+      "output": "--- dir form\nexit 1\n# Error: Cannot find module '<path>'\n# pass 0\n# fail 1\n--- file form\n# pass 1\n# fail 0\n<path>\nVersion 6.0.2\nShell cwd was reset to <path>",
+      "output_chars": 254,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Jn1pz33tNwATAtDgzjtZKM",
+      "name": "Bash",
+      "input": "mkdir -p .github/scripts && cat > .github/scripts/salient.sh <<'EOF'\n#!<path> bash\n# Decides whether the `build` job has anything to do: prints run=true or\n# run=false. Reads EVENT_NAME, BASE_SHA and ...",
+      "input_chars": 6963,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Jn1pz33tNwATAtDgzjtZKM",
+      "is_error": false,
+      "output": "  duration_ms: 18.674402\n  type: 'test'\n  ...\n1..29\n# tests 29\n# suites 0\n# pass 29\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 1027.966303\n--- negative control: old path list\n# tests 29\n# pass 23\n# fail 6\nok .github/workflows/docs-site.yml\nok .github/workflows/ci.yml\nok .github/workfl...",
+      "output_chars": 634,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

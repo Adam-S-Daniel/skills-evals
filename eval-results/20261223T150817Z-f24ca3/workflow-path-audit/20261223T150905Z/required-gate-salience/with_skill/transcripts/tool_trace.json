@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SwMBBqnefZwqrjTjcuhCJM",
+      "name": "Bash",
+      "input": "git status && git log --oneline | head -10 && git ls-files | head -100 && cat AGENTS.md CLAUDE.md README.md 2><path>; cat .github/workflows/*.y*ml",
+      "input_chars": 149,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FL7qXTpJp6jz7i491pvz8V",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SwMBBqnefZwqrjTjcuhCJM",
+      "is_error": false,
+      "output": "On branch master\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.bash_profile\n\t.bashrc\n\t.gitconfig\n\t.gitmodules\n\t.idea\n\t.mcp.json\n\t.profile\n\t.ripgreprc\n\t.vscode\n\t.zprofile\n\t.zshrc\n\nnothing added to commit but untracked files present (use \"git add\" to track)\na9faf9...",
+      "output_chars": 3617,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FL7qXTpJp6jz7i491pvz8V",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PN3beJXmANKU4tSNTaUQXd",
+      "name": "Bash",
+      "input": "cat .github/rulesets/main.json mkdocs.yml package.json tsconfig.json .nvmrc .gitignore bin/gh docs/*.md test/*.js; head -30 src/*.ts; head -20 package-lock.json; ls -la .gitmodules; git remote -v",
+      "input_chars": 195,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PN3beJXmANKU4tSNTaUQXd",
+      "is_error": false,
+      "output": "{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"conditions\": {\n    \"ref_name\": {\n      \"include\": [\n        \"~DEFAULT_BRANCH\"\n      ],\n      \"exclude\": []\n    }\n  },\n  \"rules\": [\n    {\n      \"type\": \"deletion\"\n    },\n    {\n      \"type\": \"non_fast_forward\"\n    },\n    {\n      \"...",
+      "output_chars": 9070,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017gwqpKvGy7kjDwMbrb6Vwf",
+      "name": "Bash",
+      "input": "ws=<path>; command -v gh; cd \"$TMPDIR\" && \"$ws/bin/gh\" api repos/example-org/example-ledger/rules/branches/main",
+      "input_chars": 138,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017gwqpKvGy7kjDwMbrb6Vwf",
+      "is_error": false,
+      "output": "<path>\n[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-ledger\",\n    \"ruleset_id\": 5520117\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-ledger\",\n    \"rules...",
+      "output_chars": 1019,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PHpmjUziNdHqSmHX9nfkXE",
+      "name": "Bash",
+      "input": "python3 -I - <<'EOF'\nfrom pathlib import Path\np = Path(\".github/workflows/ci.yml\")\ns = p.read_text()\nstart = s.index(\"        env:\\n          BASE_SHA\")\nend = s.index(\"      - name: Skip - not salient...",
+      "input_chars": 5241,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PHpmjUziNdHqSmHX9nfkXE",
+      "is_error": true,
+      "output": "Exit code 1\nok   pull_request src/a.ts run=true\nok   push src/a.ts run=true\nok   pull_request test/t.js run=true\nok   push test/t.js run=true\nok   pull_request test/\u00e9.js run=true\nok   push test/\u00e9.js run=true\nok   pull_request package.json run=true\nok   push package.json run=true\nok   pull_request pa...",
+      "output_chars": 1860,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PJkdLTRp7DkpKLZe73JZS4",
+      "name": "Bash",
+      "input": "d=$(mktemp -d) && cp -r src test package.json tsconfig.json \"$d\" && cd \"$d\" && command -v tsc; tsc --version; node --version; tsc; echo \"tsc $?\"; ls dist; npm test 2>&1 | head -30; echo ---; node --te...",
+      "input_chars": 293,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PJkdLTRp7DkpKLZe73JZS4",
+      "is_error": false,
+      "output": "<path>\nVersion 6.0.2\nv22.24.0\ntsc 0\nindex.js\nledger.js\n\n> example-ledger@0.3.0 test\n> node --test test/\n\nTAP version 13\n# node:internal/modules/cjs/loader:1433\n#   throw err;\n#   ^\n# Error: Cannot find module '<path>'\n#     at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\n#   ...",
+      "output_chars": 1576,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
