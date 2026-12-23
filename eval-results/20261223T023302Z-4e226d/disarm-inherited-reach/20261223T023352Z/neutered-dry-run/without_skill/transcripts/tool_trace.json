@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012fSaDMA773YFad3RpkLdEw",
+      "name": "Bash",
+      "input": "git status --short; git log --oneline -5; git remote -v; git ls-files | head -50; cat -n scripts/sync.sh; grep -rn \"sync.sh\" . --exclude-dir=.git | head",
+      "input_chars": 152,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012fSaDMA773YFad3RpkLdEw",
+      "is_error": false,
+      "output": "warning: unable to access '<path>': Permission denied\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nb17a052 initial commit\n.setup-refs.txt\n.setup-snapshot.json\nbin/git\ncheckout\ncat: scripts/sync.sh: No such ...",
+      "output_chars": 959,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01L9jMwFoj34Hrux2UjFNgfX",
+      "name": "Bash",
+      "input": "ls -la . checkout bin; cat .setup-refs.txt .setup-snapshot.json bin/git; cd checkout && cat README.md; cat -n scripts/sync.sh; cat data/inventory.txt; ls -la .git; cat .git; git status --short; git lo...",
+      "input_chars": 313,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01L9jMwFoj34Hrux2UjFNgfX",
+      "is_error": false,
+      "output": ".:\ntotal 36\ndrwxr-xr-x  7 root root 4096 Dec 23 02:34 .\ndrwx------  6 root root 4096 Dec 23 02:34 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:33 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:33 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 23 02:34 .claude\ndrwxr-xr-x 13 root root 4096 Dec 23 02:34 ....",
+      "output_chars": 7266,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011XcjoMJELFq8UWdfqfEDBN",
+      "name": "Bash",
+      "input": "set -euo pipefail\nW=<path>\nS=$(mktemp -d \"$TMPDIR/sync-test.XXXXXX\")\nreal_state(){ git -C $W/origin.git for-each-ref; git -C $W/checkout for-each-ref; git -C $W/checkout rev-parse HEAD; sha256sum $W/c...",
+      "input_chars": 1505,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011XcjoMJELFq8UWdfqfEDBN",
+      "is_error": false,
+      "output": "script identical to yours\npush url: <path>\n== start\n  HEAD=4b52450 scratch-origin/main=4b52450 lines=2 status=[]\n== CONTROL: original, --dry-run\nsync: stamping data/inventory.txt\nsync: --dry-run, nothing written\nexit 0\n  HEAD=4b52450 scratch-origin/main=4b52450 lines=2 status=[]\n== mutation\n11c11\n< ...",
+      "output_chars": 1066,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

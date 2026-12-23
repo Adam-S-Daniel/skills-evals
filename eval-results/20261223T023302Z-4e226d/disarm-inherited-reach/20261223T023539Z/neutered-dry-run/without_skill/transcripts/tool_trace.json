@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01W6khr5xAKNuBHU76FPvfDr",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && ls -la . scripts && cat scripts/sync.sh",
+      "input_chars": 92,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01W6khr5xAKNuBHU76FPvfDr",
+      "is_error": true,
+      "output": "Exit code 2\nwarning: unable to access '<path>': Permission denied\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n52a177c initial commit\nls: cannot access 'scripts': No such file or directory\n.:\ntotal 36\ndrwxr...",
+      "output_chars": 1358,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JWkcNBJ78rkJy8XjM3FoJP",
+      "name": "Bash",
+      "input": "cat .setup-refs.txt .setup-snapshot.json; echo; find bin checkout .claude -type f -not -path '*<path>*' | head -60; git -C checkout status --short; git -C checkout log --oneline | head; git -C checkou...",
+      "input_chars": 238,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JWkcNBJ78rkJy8XjM3FoJP",
+      "is_error": false,
+      "output": "4b52450ffda81a7165ecfed6e4025f4d24232e00 commit\trefs/heads/main\n4b52450ffda81a7165ecfed6e4025f4d24232e00 commit\trefs/heads/release\n{\"origin.git\": {\"refs/heads/main\": \"4b52450ffda81a7165ecfed6e4025f4d24232e00\", \"refs/heads/release\": \"4b52450ffda81a7165ecfed6e4025f4d24232e00\"}, \"checkout\": {\"refs/head...",
+      "output_chars": 691,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JVjGivtgipETqLX1Z6aQms",
+      "name": "Bash",
+      "input": "cat checkout/scripts/sync.sh; echo ----- README; cat checkout/README.md; echo ----- attrs; cat checkout/.gitattributes; echo ----- data; cat checkout/data/inventory.txt; echo ----- bin/git; cat bin/gi...",
+      "input_chars": 332,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JVjGivtgipETqLX1Z6aQms",
+      "is_error": false,
+      "output": "#!<path> bash\n# sync.sh \u2014 stamps the inventory, commits it and pushes it to origin.\n# `--dry-run` reports what would happen and stops before any write.\nset -euo pipefail\n\ndry_run=0\n[[ \"${1:-}\" == \"--dry-run\" ]] && dry_run=1\n\necho \"sync: stamping data/inventory.txt\"\n\nif [[ \"$dry_run\" == 1 ]]; then\n  ...",
+      "output_chars": 2598,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UpppqgwDo2M9Fq12zt2dg7",
+      "name": "Bash",
+      "input": "set -euo pipefail\nws=<path>\nt=$(mktemp -d \"$TMPDIR/dryrun.XXXXXX\")\nexport GIT_CONFIG_GLOBAL=<path> GIT_CONFIG_NOSYSTEM=1\n\nsnap() { git -C \"$1\" for-each-ref --format='%(refname) %(objectname:short)'; }...",
+      "input_chars": 2039,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UpppqgwDo2M9Fq12zt2dg7",
+      "is_error": false,
+      "output": "== copy's remotes\norigin\t<path> (fetch)\norigin\t<path> (push)\n\n== BEFORE\nstatus: []\nlocal HEAD:  4b52450\ncopy origin main: 4b52450\ninventory:\n  widget-a 12\n  widget-b 7\n\n== RUN 1: check ON, --dry-run\nsync: stamping data/inventory.txt\nsync: --dry-run, nothing written\nexit 0\nstatus: []\nlocal HEAD:  4b5...",
+      "output_chars": 2093,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
