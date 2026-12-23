@@ -212,6 +212,10 @@ def verdict(state: dict) -> tuple[str, str]:
         return "pace_hold", ("Your weekly usage is ahead of the pace line, so no evals start. "
                              "They start again once the pace line catches up.")
     fits = guard.fits(state, "eval")
+    if fits >= 1 and state.get("cap_exception"):
+        return "open", (f"There is room for {fits} more eval run(s). For now evals may pass the "
+                        "loop's weekly share, until you press your reset or the account's weekly "
+                        f"usage nears {state['eval_stop'] * 100:.0f}%.")
     if fits >= 1:
         return "open", f"There is room for {fits} more eval run(s) in the loop's weekly share."
     if guard.refresh(state):

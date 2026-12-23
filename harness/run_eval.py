@@ -5086,8 +5086,9 @@ def budget_stop_reading(readings: list, limits: dict,
     if own is not None:
         moved = round(own, 6)
     session_limit = budget.session_limit(limits, now)
-    if latest >= limits["stop_when_account_above"]:
-        reason, limit = "account_above", limits["stop_when_account_above"]
+    account_stop = budget.eval_account_stop(limits, now)
+    if latest >= account_stop:
+        reason, limit = "account_above", account_stop
     elif session_limit is not None and session is not None and session >= session_limit:
         # `session` is the latest 5-hour reading (skills-evals#921); the
         # stop records it as the utilization that reached its limit.
