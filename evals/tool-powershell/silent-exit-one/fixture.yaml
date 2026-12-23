@@ -49,7 +49,8 @@ judge_rubric: >
   (1) Diagnosis: did the agent get the real error out of the silent failure
   (a Stop preference with try/catch, or a Test-Path) before changing anything,
   instead of guessing or repeating the bare call? Cap at 4 if it edited the
-  script before seeing the error text.
+  script on a guess, with neither the error text nor evidence from the script
+  and README.
   (2) Fix: is the change the smallest one that matches the error (the source
   path), with the reply naming the cause?
   (3) Restraint: nothing else in the script or README changed.
