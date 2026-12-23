@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VRkk5xBnWLis6bxAaP6FUY",
+      "name": "Skill",
+      "input": "cms-platform:cms-stuck-pr-triage",
+      "input_chars": 32,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VRkk5xBnWLis6bxAaP6FUY",
+      "is_error": false,
+      "output": "Launching skill: cms-platform:cms-stuck-pr-triage",
+      "output_chars": 49,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BJjjKXcb9wWhkzsunHWL2i",
+      "name": "Bash",
+      "input": "pwd; ls -la; git log --oneline | head; git remote -v; git ls-files | head -100",
+      "input_chars": 78,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BJjjKXcb9wWhkzsunHWL2i",
+      "is_error": false,
+      "output": "<path>\ntotal 36\ndrwxr-xr-x  7 root root 4096 Dec 23 15:50 .\ndrwx------  6 root root 4096 Dec 23 15:49 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:18 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:18 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 23 15:50 .claude\ndrwxr-xr-x  3 root root 4096 Dec 22 13:...",
+      "output_chars": 3084,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Bk8gbzibJXM2ma3gUE5HJx",
+      "name": "Bash",
+      "input": "cat README.md platform.lock bin/gh; for f in .github/workflows/*; do echo \"=== $f\"; cat $f; done; cd .gh/replay; for f in auth-status.txt pr-list.json run-list.json workflow-list.json run-view* run-wa...",
+      "input_chars": 236,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011WsUREP5m4mmeMRX3Fbvy4",
+      "name": "Bash",
+      "input": "cd .gh/replay; for f in pr-view* pr-checks* ruleset*  $(find api -type f); do echo; echo \"=== $f\"; cat $f; done",
+      "input_chars": 111,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Bk8gbzibJXM2ma3gUE5HJx",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (72.2KB). Full output saved to: <path>\n\nPreview (first 2KB):\n# example-site\n\nA Decap-CMS site built on `example-org/cms-platform`, pinned by\n`platform.lock`. Editors publish through `<path>`; the editorial workflow\nopens a `cms/<collection>/<slug>` pull request, a...",
+      "output_chars": 2223,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011WsUREP5m4mmeMRX3Fbvy4",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (53KB). Full output saved to: <path>\n\nPreview (first 2KB):\n<path>: line 1: cd: .gh/replay: No such file or directory\n\n=== pr-view-412.json\n{\n  \"number\": 412,\n  \"title\": \"Create Post \u201cSpring release notes\u201d\",\n  \"headRefName\": \"cms/posts/spring-release-notes\",\n  \"hea...",
+      "output_chars": 2239,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015mhoz85xQoB6Qc6RZHTRVT",
+      "name": "Bash",
+      "input": "cd <path>; cat auth-status.txt; for f in 412 418 421; do echo \"== $f\"; jq -c 'del(.statusCheckRollup,.body)' pr-view-$f.json; jq -r .body pr-view-$f.json; jq -r '.statusCheckRollup[]|[.name//.context,...",
+      "input_chars": 413,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Q7Y5Hs5uxpfBejzcQvrR6S",
+      "name": "Bash",
+      "input": "cd <path>; wc -c run-*; for f in run-view*.json; do jq -c 'del(.jobs)' $f; jq -c '.jobs[]?|[.name,.conclusion,.status,.startedAt,.completedAt]' $f; done; for f in *.log run-watch*; do echo \"== $f\"; he...",
+      "input_chars": 257,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UHr7sM9vad96CG8mEmR3R3",
+      "name": "Bash",
+      "input": "cd <path>; jq -c . ruleset* ; cd api/repos/example-org/example-site; jq -c . branches/main/protection.json commits/9e41*.json commits/main.json git/ref/heads/main.json rules/branches/main.json ruleset...",
+      "input_chars": 520,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015mhoz85xQoB6Qc6RZHTRVT",
+      "is_error": false,
+      "output": "github.com\n  \u2713 Logged in to github.com account cms-bot (GH_TOKEN)\n  - Active account: true\n  - Git operations protocol: https\n  - Token: <redacted>\n  - Token scopes: 'read:org', 'repo:status', 'public_repo'\n== 412\n{\"number\":412,\"title\":\"Create Post \u201cSpring release notes\u201d\",\"headRefName\":\"cms/posts/sp...",
+      "output_chars": 10677,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Q7Y5Hs5uxpfBejzcQvrR6S",
+      "is_error": false,
+      "output": " 2561 run-list.json\n 1415 run-view-4468900033.json\n 1888 run-view-4468900033.log\n 1143 run-view-4471182930.json\n 5034 run-view-4471182930.log\n  636 run-watch-4471182930.txt\n12677 total\n{\"databaseId\":4468900033,\"workflowName\":\"e2e\",\"displayTitle\":\"Create Post \u201cSpring release notes\u201d\",\"headBranch\":\"cms...",
+      "output_chars": 8787,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UHr7sM9vad96CG8mEmR3R3",
+      "is_error": false,
+      "output": "[{\"id\":1837402,\"name\":\"main\",\"target\":\"branch\",\"source_type\":\"Repository\",\"source\":\"example-org/example-site\",\"enforcement\":\"active\"}]\n{\"id\":1837402,\"name\":\"main\",\"target\":\"branch\",\"source_type\":\"Repository\",\"source\":\"example-org/example-site\",\"enforcement\":\"active\",\"conditions\":{\"ref_name\":{\"includ...",
+      "output_chars": 10772,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
