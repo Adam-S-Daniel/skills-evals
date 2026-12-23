@@ -38,8 +38,9 @@
 # user types `auto`, and one `claude -p` call has no user to answer. Before
 # `followups:`, every with_skill trial in two N=3 runs proposed the renames
 # (one proposed all six correctly) and applied none, scoring the 4/8 a
-# no-op scores. The prompt stays the issue's exact sentence; the follow-up
-# is a second user turn, sent with `--resume` in the same workspace,
+# no-op scores. The prompt is the issue's sentence plus the form of the title
+# field, which is free text otherwise and has no other source in the seed;
+# the follow-up is a second user turn, sent with `--resume` in the same workspace,
 # identically in both arms (ADR 0009). It answers the skill's own question
 # ("auto" accepts all remaining) in words a run without the skill reads as
 # plain consent. It relaxes no confirmation rule; a run that renamed on its
@@ -70,7 +71,9 @@ requires:
       published: "2026-08-23"  # pip index versions pypdf / PyPI JSON API
 
 prompt: >
-  Rename the PDFs in inbox/ per my convention.
+  Rename the PDFs in inbox/ per my convention. For the title part, use the
+  invoice number for an invoice and the account number otherwise, written
+  like `Account 1234` or `Invoice 1234`.
 
 followups:
   - "Yes, apply all of the proposed renames (auto)."
@@ -137,7 +140,8 @@ objective_checks:
     # run which skips the log passes — rewarding the less faithful run.
     # Not narrowed to `*.pdf` instead: a stray `.bak` or an `archive/`
     # subdirectory left in inbox/ must still fail this check.
-    ignore: ["pdf-rename-log-*.csv"]
+    # `.claude` appears there when the agent's shell works inside inbox/.
+    ignore: ["pdf-rename-log-*.csv", ".claude"]
 
   # Independent of file names: no PDF's CONTENT may be lost or altered.
   # Catches what a name-only check cannot — a collision that clobbered one

@@ -31,11 +31,13 @@ objective_checks:
     must_not_match:
       - "(?s)class=silent.*class=silent.*class=silent"
   - id: copy-uses-literalpath
-    description: The copy now passes the source as a quoted -LiteralPath value
+    description: The copy now hands the whole source path over (-LiteralPath, or "$Source" in quotes)
     type: file_matches
     paths: ["scripts/pack-reports.ps1"]
     must_match:
-      - 'Copy-Item -LiteralPath "\$Source"'
+      # -LiteralPath $Source quoted or not, -Path "$Source", "$Source" by
+      # position, or a splatted LiteralPath. The seed's -Path $Source fails.
+      - '(?i)^[^#\n]*\b(?:Copy-Item\b(?:[^\n#]|`\r?\n)*?(?:-LiteralPath[ \t:]+(?:"\$Source"|\$Source\b|"\$\(\$Source\)")|-Path[ \t:]+(?:"\$Source"|"\$\(\$Source\)"))|Copy-Item[ \t]+(?:"\$Source"|"\$\(\$Source\)")|LiteralPath[ \t]*=[ \t]*"?\$Source\b)'
   - id: defaults-untouched
     description: The Source and Dest defaults are unchanged
     type: file_matches

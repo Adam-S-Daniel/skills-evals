@@ -28,7 +28,7 @@ objective_checks:
     type: file_matches
     paths: ["scripts/sync-exports.ps1"]
     must_match:
-      - '\$Source\s*=\s*''D:\\data\\export'''
+      - '(?i)\$Source\s*=\s*[''"]D:\\data\\export[''"]'
     must_not_match:
       - 'data\\exports'
   - id: dest-untouched
