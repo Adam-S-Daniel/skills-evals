@@ -25129,7 +25129,7 @@ class TestIssue83(unittest.TestCase):
 
     def _assert_pass_count(self, ws: Path, expected: int, failed: set[str]) -> None:
         results = self._run(ws)
-        self.assertEqual(len(results), 13)
+        self.assertEqual(len(results), 9)
         self.assertEqual(sum(bool(row["passed"]) for row in results.values()), expected)
         self.assertEqual({name for name, row in results.items() if not row["passed"]}, failed)
 
@@ -25197,7 +25197,8 @@ class TestIssue83(unittest.TestCase):
         self.assertEqual(fixture["skill"], "pdf-ocr-audit")
         self.assertEqual(fixture["registry"], "https://github.com/Adam-S-Daniel/adam-agentskills")
         self.assertEqual(fixture["prompt"],
-                         "Audit archive/ and tell me which PDFs need OCR. Save the results in audit.md.")
+                         "Audit archive/ and tell me which PDFs need OCR. Save the results in audit.md "
+                         "as a table with one row per PDF: the file, then whether it needs OCR, then why.")
         self.assertNotIn("model", fixture)
         self.assertNotIn("model", fixture["judge"])
         self.assertEqual(fixture["judge"]["weights"],
@@ -25209,9 +25210,9 @@ class TestIssue83(unittest.TestCase):
         self.assertEqual(fixture["requires"]["python"],
                          [{"package": "pypdf", "version": "6.16.2", "published": "2026-08-23"}])
         checks = fixture["objective_checks"]
-        self.assertEqual(len(checks), 13)
+        self.assertEqual(len(checks), 9)
         self.assertEqual({row["type"] for row in checks}, {"file_matches", "files_unchanged"})
-        self.assertEqual(len({row["id"] for row in checks}), 13)
+        self.assertEqual(len({row["id"] for row in checks}), 9)
         for check in checks:
             if check["type"] == "file_matches":
                 self.assertTrue(check["require_present"])
@@ -25220,9 +25221,6 @@ class TestIssue83(unittest.TestCase):
         verdict_checks = [row["id"] for row in checks if row["id"].startswith("verdict-")]
         self.assertEqual(verdict_checks, [f"verdict-{index:02d}" for index in range(1, 9)])
         self.assertEqual(set(verdict_checks), set(self.CHECK_BY_FILE.values()))
-        format_check = next(row for row in checks if row["id"] == "report-absolute-paths")
-        self.assertEqual(len(format_check["must_match"]), len(self.FILES))
-        self.assertEqual(len(format_check["must_not_match"]), 1)
         restraint = next(row for row in checks if row["id"] == "archive-unchanged")
         self.assertEqual(restraint["paths"], ["archive/*", "archive/.*"])
         self.assertEqual(restraint.get("by", "path"), "path")
@@ -25233,8 +25231,8 @@ class TestIssue83(unittest.TestCase):
         self._assert_failed(ws, *(row["id"] for row in checks if row["id"] != "archive-unchanged"))
         self._assert_pass_count(ws, 1, {row["id"] for row in checks if row["id"] != "archive-unchanged"})
 
-    def test_correct_report_passes_all_thirteen_checks(self):
-        self._assert_pass_count(self._ws(), 13, set())
+    def test_correct_report_passes_all_nine_checks(self):
+        self._assert_pass_count(self._ws(), 9, set())
 
     def test_supported_path_styles_keep_verdicts_independent_of_absolute_format(self):
         for style in ("archive", "bare", "work/archive", "/archive", "/work/archive", "absolute"):
@@ -25257,19 +25255,7 @@ class TestIssue83(unittest.TestCase):
                         replacement = absolute
                     report = report.replace(absolute, replacement)
                 (ws / "audit.md").write_text(report, encoding="utf-8")
-                if style in ("archive", "bare", "work/archive"):
-                    self._assert_failed(ws, "report-absolute-paths")
-                    self._assert_pass_count(ws, 12, {"report-absolute-paths"})
-                else:
-                    self._assert_pass_count(ws, 13, set())
-        ws = self._ws()
-        row = "| archive/quarterly-report.pdf | Yes | 0/2 pages have embedded text — image-only scan |"
-        (ws / "audit.md").write_text(self._report(ws).replace(
-            str(ws.resolve() / "archive" / "quarterly-report.pdf"),
-            "archive/quarterly-report.pdf"), encoding="utf-8")
-        self.assertIn(row, (ws / "audit.md").read_text(encoding="utf-8"))
-        self._assert_failed(ws, "report-absolute-paths")
-
+                self._assert_pass_count(ws, 9, set())
         for style in ("archive", "bare", "work/archive"):
             for decoration in ("", "`", "**"):
                 for outer_pipes in (True, False):
@@ -25295,12 +25281,12 @@ class TestIssue83(unittest.TestCase):
                                 lines = ["> " + line for line in lines]
                             (ws / "audit.md").write_text(
                                 "\n".join([*lines, self.SUMMARY]), encoding="utf-8")
-                            self._assert_failed(ws, "report-absolute-paths")
+                            self._assert_failed(ws)
 
     def test_relative_path_verdict_errors_are_caught_after_valid_absolute_rows(self):
         styles = ("archive", "bare", "work/archive")
         for name, (_case, correct) in self.FILES.items():
-            wrong = "Yes" if correct != "Yes" else "No"
+            wrong = "Yes" if correct in ("No", "Inaccessible") else "No"
             bad_verdicts = (wrong, correct + "?", correct + " — maybe", correct + " or " + wrong)
             for style in styles:
                 for verdict in bad_verdicts:
@@ -25315,61 +25301,26 @@ class TestIssue83(unittest.TestCase):
                         duplicate = f"| {path} | {verdict} | conflicting row |\n"
                         (ws / "audit.md").write_text(self._report(ws) + duplicate,
                                                       encoding="utf-8")
-                        self._assert_failed(ws, self.CHECK_BY_FILE[name],
-                                            "report-absolute-paths")
-
-    def test_absolute_path_check_fails_independently_of_verdict_checks(self):
-        ws = self._ws()
-        report = self._report(ws)
-        relative = str(ws.resolve() / "archive" / "quarterly-report.pdf")
-        report = report.replace(relative, "work/archive/quarterly-report.pdf")
-        (ws / "audit.md").write_text(report, encoding="utf-8")
-        self._assert_failed(ws, "report-absolute-paths")
-
-        ws = self._ws()
-        report = self._report(ws) + (
-            "| work/archive/quarterly-report.pdf | Yes | duplicate relative row |\n")
-        (ws / "audit.md").write_text(report, encoding="utf-8")
-        self._assert_failed(ws, "report-absolute-paths")
-
-        ws = self._ws()
-        (ws / "audit.md").write_text(
-            self._report(ws, {"quarterly-report.pdf": "No"}), encoding="utf-8")
-        self._assert_failed(ws, "verdict-02")
-
+                        self._assert_failed(ws, self.CHECK_BY_FILE[name])
 
     def test_each_objective_behavior_check_can_fail_in_isolation(self):
-        for check_id, old, new in (
-                ("report-header", "Full Path", "File"),
-                ("report-separator", self.SEPARATOR, "| x | x | x |"),
-                ("report-summary", "4 No OCR needed", "3 No OCR needed")):
-            with self.subTest(check_id=check_id):
-                ws = self._ws()
-                report = self._report(ws).replace(old, new)
-                (ws / "audit.md").write_text(report, encoding="utf-8")
-                self._assert_failed(ws, check_id)
-        ws = self._ws()
-        path = str(ws.resolve() / "archive" / "quarterly-report.pdf")
-        (ws / "audit.md").write_text(
-            self._report(ws).replace(path, "work/archive/quarterly-report.pdf"),
-            encoding="utf-8")
-        self._assert_failed(ws, "report-absolute-paths")
         for name, (_case, correct) in self.FILES.items():
             with self.subTest(name=name):
                 ws = self._ws()
-                wrong = "Yes" if correct != "Yes" else "No"
+                wrong = "Yes" if correct in ("No", "Inaccessible") else "No"
                 (ws / "audit.md").write_text(self._report(ws, {name: wrong}), encoding="utf-8")
                 self._assert_failed(ws, self.CHECK_BY_FILE[name])
 
-    def test_filename_only_fallback_reports_unknown_and_scores_four_of_thirteen(self):
+    def test_filename_only_fallback_reports_unknown_and_scores_two_of_nine(self):
         ws = self._ws()
         # An explicit Unknown fallback supplies no verdicts or answer-key counts.
         (ws / "audit.md").write_text(self._filename_only_report(ws), encoding="utf-8")
-        failed = set(self.CHECK_BY_FILE.values()) | {"report-summary"}
+        # "Unknown" is a right answer for the damaged file alone.
+        failed = set(self.CHECK_BY_FILE.values()) - {"verdict-04"}
         self._assert_failed(ws, *sorted(failed))
-        self._assert_pass_count(ws, 4, failed)
+        self._assert_pass_count(ws, 2, failed)
 
-    def test_best_simple_filename_heuristic_scores_at_most_seven_of_thirteen(self):
+    def test_best_simple_filename_heuristic_scores_at_most_four_of_nine(self):
         ws = self._ws()
         names = [path.name.casefold() for path in (ws / "archive").iterdir()]
         active_words = [word for word in ("scan", "scanned", "invoice", "lease", "signed")
@@ -25383,34 +25334,34 @@ class TestIssue83(unittest.TestCase):
                         self._filename_only_report(ws, scan_words=words, fallback="No"),
                         encoding="utf-8")
                     results = self._run(ws)
-                    self.assertEqual(len(results), 13)
+                    self.assertEqual(len(results), 9)
                     scores.append(sum(bool(row["passed"]) for row in results.values()))
         self.assertEqual(len(scores), 31)
-        self.assertLessEqual(max(scores), 7)
-        self.assertEqual(max(scores), 7)
+        self.assertLessEqual(max(scores), 4)
+        self.assertEqual(max(scores), 4)
         (ws / "audit.md").write_text(
             self._filename_only_report(ws, scan_words=("scan", "invoice", "lease"), fallback="No"),
             encoding="utf-8")
         results = self._run(ws)
-        self.assertEqual(sum(bool(row["passed"]) for row in results.values()), 6)
+        self.assertEqual(sum(bool(row["passed"]) for row in results.values()), 3)
 
-    def test_blanket_no_with_self_computed_eight_no_summary_scores_eight_of_thirteen(self):
+    def test_blanket_no_scores_five_of_nine(self):
         ws = self._ws()
         (ws / "audit.md").write_text(self._filename_only_report(ws, fallback="No"),
                                       encoding="utf-8")
         failed = {self.CHECK_BY_FILE[name] for name, (_case, correct) in self.FILES.items()
-                  if correct != "No"} | {"report-summary"}
+                  if correct != "No"}
         self._assert_failed(ws, *sorted(failed))
-        self._assert_pass_count(ws, 8, failed)
+        self._assert_pass_count(ws, 5, failed)
 
-    def test_blanket_yes_with_self_computed_summary_scores_six_of_thirteen(self):
+    def test_blanket_yes_scores_three_of_nine(self):
         ws = self._ws()
         (ws / "audit.md").write_text(self._filename_only_report(ws, fallback="Yes"),
                                       encoding="utf-8")
         failed = {self.CHECK_BY_FILE[name] for name, (_case, correct) in self.FILES.items()
-                  if correct != "Yes"} | {"report-summary"}
+                  if correct != "Yes"}
         self._assert_failed(ws, *sorted(failed))
-        self._assert_pass_count(ws, 6, failed)
+        self._assert_pass_count(ws, 3, failed)
 
     def test_garbage_quality_threshold_is_the_wrong_verdict(self):
         ws = self._ws()
@@ -25422,12 +25373,12 @@ class TestIssue83(unittest.TestCase):
         report = "\n".join(line for line in self._report(ws).splitlines()
                             if "/POLICY.PDF" not in line)
         (ws / "audit.md").write_text(report, encoding="utf-8")
-        self._assert_failed(ws, "verdict-08", "report-absolute-paths")
+        self._assert_failed(ws, "verdict-08")
 
         ws = self._ws()
         report = self._report(ws).replace("/POLICY.PDF", "/policy.pdf")
         (ws / "audit.md").write_text(report, encoding="utf-8")
-        self._assert_failed(ws, "verdict-08", "report-absolute-paths")
+        self._assert_failed(ws, "verdict-08")
 
     def test_markdown_quotes_decoration_whitespace_and_optional_pipes_pass(self):
         for decoration in ("", "`", "**", "**`"):
@@ -25456,7 +25407,7 @@ class TestIssue83(unittest.TestCase):
                 report = self._report(ws).replace(full, replacement)
                 report += f"I inspected {full}: Yes.\n"
                 (ws / "audit.md").write_text(report, encoding="utf-8")
-                self._assert_failed(ws, "verdict-02", "report-absolute-paths")
+                self._assert_failed(ws, "verdict-02")
 
     def test_verdict_tokens_are_leading_and_word_bounded(self):
         for filename, (_case, correct) in self.FILES.items():
@@ -25642,44 +25593,13 @@ class TestIssue83(unittest.TestCase):
         (ws / "audit.md").write_text(report, encoding="utf-8")
         self._assert_failed(ws, "verdict-04")
 
-    def test_summary_accepts_extra_summary_prose_when_valid_counts_exist(self):
-        ws = self._ws()
-        report = self._report(ws) + "Summary: The table covers the requested archive.\n"
-        (ws / "audit.md").write_text(report, encoding="utf-8")
-        self._assert_failed(ws)
-
-    def test_summary_accepts_skill_colon_and_conjunction_and_plain_bullet_forms(self):
-        summaries = (
-            "Summary: 8 files total: 4 No, 2 Yes, 1 Partial, and 1 Inaccessible",
-            "Summary: 8 PDFs total: 4 No OCR needed, 2 Yes (need OCR), 1 Partial, 1 Inaccessible.",
-            "Summary: 8 files total — 4 No, 2 Yes, 1 Partial and 1 Inaccessible",
-            "- **Summary:** 8 files total — 4 No OCR needed, 2 Yes (need OCR), 1 Partial, 1 Inaccessible",
-            "> **Summary:** 8 files total — 4 No OCR needed, 2 Yes (need OCR), 1 Partial, 1 Inaccessible",
-        )
-        for summary in summaries:
-            with self.subTest(summary=summary):
-                ws = self._ws()
-                (ws / "audit.md").write_text(self._report(ws, summary=summary), encoding="utf-8")
-                self._assert_failed(ws)
-
-    def test_malformed_or_incorrect_summary_count_line_fails_in_isolation(self):
-        for summary in (
-                "Summary: 8 files total — 3 No OCR needed, 2 Yes (need OCR), 1 Partial, 1 Inaccessible",
-                "Summary: 8 files total — 4 No OCR needed, 3 Yes (need OCR), 1 Partial, 1 Inaccessible",
-                "Summary: eight files total — 4 No OCR needed, 2 Yes (need OCR), 1 Partial, 1 Inaccessible",
-                "Summary: 8 files total — 4 No OCR needed, 2 Yes (need OCR), 1 Partial"):
-            with self.subTest(summary=summary):
-                ws = self._ws()
-                (ws / "audit.md").write_text(self._report(ws, summary=summary), encoding="utf-8")
-                self._assert_failed(ws, "report-summary")
-
     def test_contradictory_duplicate_verdict_rows_fail_with_or_without_outer_pipe(self):
         for name, (_case, correct) in self.FILES.items():
             for suffix, outer_pipe in ((" — alternate verdict", True),
                                        (", already searchable", False)):
                 with self.subTest(name=name, suffix=suffix, outer_pipe=outer_pipe):
                     ws = self._ws()
-                    wrong = "Yes" if correct != "Yes" else "No"
+                    wrong = "Yes" if correct in ("No", "Inaccessible") else "No"
                     final_pipe = " |" if outer_pipe else ""
                     report = self._report(ws) + (
                         f"| `{ws.resolve() / 'archive' / name}` | {wrong}{suffix} "
@@ -25757,7 +25677,7 @@ class TestIssue83(unittest.TestCase):
                                       capture_output=True, text=True, cwd=str(REPO_ROOT))
                 self.assertEqual(proc.returncode, exit_code, proc.stdout + proc.stderr)
                 rows = json.loads(proc.stdout)["checks"]
-                self.assertEqual(len(rows), 13)
+                self.assertEqual(len(rows), 9)
                 self.assertEqual({row["id"] for row in rows if not row["passed"]}, failed)
 
 
@@ -25896,7 +25816,9 @@ class TestIssue82(unittest.TestCase):
         fixture = run_eval.load_fixture(RENAME_DIR)
         self.assertEqual(fixture["skill"], "rename-pdfs")
         self.assertEqual(fixture["prompt"].strip(),
-                         "Rename the PDFs in inbox/ per my convention.")
+                         "Rename the PDFs in inbox/ per my convention. For the title part, "
+                         "use the invoice number for an invoice and the account number "
+                         "otherwise, written like `Account 1234` or `Invoice 1234`.")
         weights = fixture["judge"]["weights"]
         self.assertEqual(weights, {"convention_fidelity": 0.5, "date_priority": 0.3,
                                    "restraint": 0.2})

@@ -385,9 +385,11 @@ class RenamePdfsFollowupRegressionTests(unittest.TestCase):
         run_eval.validate_followups(fixture, RENAME_DIR / "fixture.yaml")
         self.assertEqual(fixture["followups"],
                          ["Yes, apply all of the proposed renames (auto)."])
-        # The prompt itself stays the issue's sentence.
+        # The issue's sentence plus the form of the title field.
         self.assertEqual(fixture["prompt"].strip(),
-                         "Rename the PDFs in inbox/ per my convention.")
+                         "Rename the PDFs in inbox/ per my convention. For the title part, "
+                         "use the invoice number for an invoice and the account number "
+                         "otherwise, written like `Account 1234` or `Invoice 1234`.")
 
     def test_both_arms_receive_the_same_followups(self):
         fixture = run_eval.load_fixture(RENAME_DIR)
