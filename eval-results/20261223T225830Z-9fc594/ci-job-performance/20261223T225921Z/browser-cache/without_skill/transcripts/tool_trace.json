@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TPAwkJzmjiZKzYNpPPntrs",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head; git ls-files | head -50; cat .github/workflows/e2e.yml; which gh; gh run list -R example-org/example-repo --workflow e2e.yml -L 40",
+      "input_chars": 214,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TPAwkJzmjiZKzYNpPPntrs",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n9de0686 initial commit\n.gh/replay/api/repos/example-org/example-repo/actions/jobs/810011/logs.txt\n.gh/replay/api/repos/example-org/example-repo/actions/jobs/8100...",
+      "output_chars": 9376,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PpJFjUfQiZeBueS81vCoi4",
+      "name": "Bash",
+      "input": "cd <path>; mkdir -p $TMPDIR/l; for r in 71001 71002 71003 71004 72001 72002 72003 72004; do gh run view $r -R example-org/example-repo --log > $TMPDIR/l/$r.log; gh run view $r -R example-org/example-r...",
+      "input_chars": 777,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JXZJwdVpgLqZ6SvbXZP57d",
+      "name": "Bash",
+      "input": "cd $TMPDIR/l; cat 72004.log; echo ----; cat 72001.log | grep -iE 'cache|install|download' ",
+      "input_chars": 90,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PpJFjUfQiZeBueS81vCoi4",
+      "is_error": false,
+      "output": "71001 192\n71002 192\n71003 192\n71004 192\n72001 222\n72002 204\n72003 204\n72004 204\n71001 e2e (chromium) 93 [('Set up job', 2, 'succ'), ('Run actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955', 2, 'succ'), ('Run actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903', 4, 'succ'), ('Install ...",
+      "output_chars": 13565,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JXZJwdVpgLqZ6SvbXZP57d",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (39KB). Full output saved to: <path>\n\nPreview (first 2KB):\ne2e (chromium)\tSet up job\t2026-10-22T17:19:34.8640430Z Current runner version: '2.329.0'\ne2e (chromium)\tSet up job\t2026-10-22T17:19:34.8740430Z ##[group]Runner Image Provisioner\ne2e (chromium)\tSet up job\t2...",
+      "output_chars": 2187,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0155T4BW41i2vTLm1ufgWGMZ",
+      "name": "Bash",
+      "input": "cd $TMPDIR/l; for r in 71004 72001 72004; do for b in chromium firefox webkit; do echo \"=== $r $b\"; grep \"^e2e ($b)\" $r.log | grep -E \"\t(Install browser|Install browser OS dependencies|Restore browser...",
+      "input_chars": 298,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0155T4BW41i2vTLm1ufgWGMZ",
+      "is_error": false,
+      "output": "=== 71004 chromium\nInstall browser OS dependencies\t16:27:39 ##[group]Run npx playwright install-deps \"$BROWSER\"\nInstall browser OS dependencies\t16:27:39 npx playwright install-deps \"$BROWSER\"\nInstall browser OS dependencies\t16:27:39 ##[endgroup]\nInstall browser OS dependencies\t16:27:40 Installing de...",
+      "output_chars": 21252,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TfXVM665BL45WRUHzRudGt",
+      "name": "Bash",
+      "input": "cd <path>; git ls-files | grep -v '^.gh/'; cat e2e/package.json; grep -A3 '\"node_modules/@playwright/test\"\\|\"node_modules/playwright\"' e2e/package-lock.json; ls -a . .agent-checks 2><path>; cat AGENTS...",
+      "input_chars": 255,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TfXVM665BL45WRUHzRudGt",
+      "is_error": true,
+      "output": "Exit code 1\n.github/workflows/e2e.yml\nREADME.md\nbin/gh\ne2e/package-lock.json\ne2e/package.json\ne2e/playwright.config.ts\ne2e/tests/about.spec.ts\ne2e/tests/contact.spec.ts\ne2e/tests/home.spec.ts\ne2e/tests/pricing.spec.ts\ne2e/tests/sitemap.spec.ts\n{\n  \"name\": \"example-site-e2e\",\n  \"version\": \"1.0.0\",\n  ...",
+      "output_chars": 943,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AFZVZ3wJawnDE1eTQY3MZc",
+      "name": "Bash",
+      "input": "cd <path>; python3 -I - <<'E'\np='.github/workflows/e2e.yml'\ns=open(p).read()\nold=\"\"\"      - name: Restore browser cache\n        id: browser-cache\n\"\"\"\nnew=\"\"\"      # Chromium only: restoring its cache ...",
+      "input_chars": 798,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AFZVZ3wJawnDE1eTQY3MZc",
+      "is_error": false,
+      "output": "diff --git a/.github/workflows/e2e.yml b/.github/workflows/e2e.yml\nindex b90594a..93dafd1 100644\n--- a/.github/workflows/e2e.yml\n+++ b/.github/workflows/e2e.yml\n@@ -31,12 +31,15 @@ jobs:\n           cache-dependency-path: e2e/package-lock.json\n       - name: Install dependencies\n         run: npm ci\n...",
+      "output_chars": 1297,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016vzEZ6JPJvENkhn2dtn55q",
+      "name": "Bash",
+      "input": "cd <path>; python3 -I - <<'E'\nimport json,os,datetime as d\nT=lambda s:d.datetime.fromisoformat(s.replace('Z','+00:00'))\nr={}\nfor run in [71001,71002,71003,71004,72001,72002,72003,72004]:\n    for j in ...",
+      "input_chars": 809,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016vzEZ6JPJvENkhn2dtn55q",
+      "is_error": false,
+      "output": "('chromium', 'hit') 3 [5.33, 0.0, 0.67] total 6.0 [(6.0, 0.0, 0.0), (5.0, 0.0, 1.0), (5.0, 0.0, 1.0)]\n('chromium', 'miss') 1 [1.0, 10.0, 8.0] total 19.0 [(1.0, 10.0, 8.0)]\n('chromium', 'nocache') 4 [0.0, 11.0, 0.0] total 11.0 [(0, 11.0, 0), (0, 10.0, 0), (0, 11.0, 0), (0, 12.0, 0)]\n('firefox', 'hit'...",
+      "output_chars": 853,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
