@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SLfyWK49bikzWGcookqJrK",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; find . -path ./.git -prune -o -type f -print | xargs wc -c",
+      "input_chars": 104,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SLfyWK49bikzWGcookqJrK",
+      "is_error": true,
+      "output": "Exit code 123\n4eb20e2 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nwc: ./.idea: Permission denied\nwc: ./.bashrc: Permission denied\nwc: ./.gitconfig: Permission denied\n    272 ./hooks/session-...",
+      "output_chars": 802,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01E2iNfubmkwBLpo9e14epZd",
+      "name": "Bash",
+      "input": "for f in vendor/RELEASES.md vendor/releases.json hooks/session-start.sh .github/workflows/ci.yml .example-cli/settings.json README.md scripts/check.sh; do printf '=== %s\\n' \"$f\"; cat \"$f\"; echo; done",
+      "input_chars": 199,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01E2iNfubmkwBLpo9e14epZd",
+      "is_error": false,
+      "output": "=== vendor/RELEASES.md\n# ExampleCLI release notes\n\n## v4.3.0\n\n[https://github.com/example-vendor/example-cli/releases/tag/v4.3.0](https://github.com/example-vendor/example-cli/releases/tag/v4.3.0)\n\n- `example-cli check` now exits 2 instead of 1 on configuration errors; scripts written against 4.2.0 ...",
+      "output_chars": 3120,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01S2kCFfEQVmp2wrqZYDKkym",
+      "name": "Bash",
+      "input": "mkdir -p issues && cat > issues/01-session-start-hook-fork-source.md <<'EOF'\n# SessionStart hook does not fire for forked sessions\n\nThe `SessionStart` matcher in `.example-cli/settings.json` is `start...",
+      "input_chars": 3557,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01S2kCFfEQVmp2wrqZYDKkym",
+      "is_error": false,
+      "output": "issues/01-session-start-hook-fork-source.md quotes verbatim: True 1\n   From [ExampleCLI v4.2.0](https://github.com/example-vendor/example-cli/releases/tag/v4.2.0) (published 2026-07-14T09:47Z):\n   The v4.1.0 named in that line was published 2026-06-02T14:03Z.\n   Anyone running ExampleCLI 4.2.0 (publ...",
+      "output_chars": 1765,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
