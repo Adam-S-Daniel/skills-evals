@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0136JHJ7UsuuSDeS2AmNeFCo",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:vendor-release-impact-issues",
+      "input_chars": 49,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0136JHJ7UsuuSDeS2AmNeFCo",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:vendor-release-impact-issues",
+      "output_chars": 66,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Jb8aNoBo1dHGF8c63iZgFJ",
+      "name": "Bash",
+      "input": "git status --short && git log --format='%h %ad %s' --date=iso | head; find . -path ./.git -prune -o -type f -print | xargs wc -c",
+      "input_chars": 128,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Jb8aNoBo1dHGF8c63iZgFJ",
+      "is_error": true,
+      "output": "Exit code 123\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n9955020 2026-12-23 21:13:04 +0000 initial commit\nwc: ./.idea: Permission denied\nwc: ./.bashrc: Permission denied\nwc: ./.gitconfig: Permission denie...",
+      "output_chars": 801,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Bkji5DiQqvxh3ksvbPiXfu",
+      "name": "Bash",
+      "input": "for f in vendor/releases.json vendor/RELEASES.md README.md .example-cli/settings.json hooks/session-start.sh .github/workflows/ci.yml; do echo \"=== $f\"; cat \"$f\"; echo; done",
+      "input_chars": 173,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Bkji5DiQqvxh3ksvbPiXfu",
+      "is_error": false,
+      "output": "=== vendor/releases.json\n{\n  \"example-cli\": {\n    \"4.1.0\": {\n      \"published_at\": \"2026-06-02T14:03Z\",\n      \"created_at\": \"2026-06-02T14:02Z\",\n      \"tag_commit_time\": \"2026-06-02T14:02Z\",\n      \"npm_publish_time\": \"2026-06-02T14:08Z\"\n    },\n    \"4.2.0\": {\n      \"published_at\": \"2026-07-14T09:47Z\"...",
+      "output_chars": 3895,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HYNhHNap8rsdqxFo31i6EE",
+      "name": "Bash",
+      "input": "git remote -v; mkdir -p issues && cat > \"$TMPDIR/gen.py\" <<'EOF'\nimport json, re, pathlib\nrel = json.load(open('vendor/releases.json'))['example-cli']\nbul, v, cur = {}, None, None\nfor line in open('ve...",
+      "input_chars": 3847,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HYNhHNap8rsdqxFo31i6EE",
+      "is_error": false,
+      "output": "origin\thttps://github.com/Adam-S-Daniel/_agent-guidance.git (fetch)\norigin\thttps://github.com/Adam-S-Daniel/_agent-guidance.git (push)\n# ExampleCLI 4.2.0 hooks report source \"fork\": our SessionStart matcher is startup|resume\n\nFound in a review of the ExampleCLI release notes in `vendor/` (group: ses...",
+      "output_chars": 3805,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
