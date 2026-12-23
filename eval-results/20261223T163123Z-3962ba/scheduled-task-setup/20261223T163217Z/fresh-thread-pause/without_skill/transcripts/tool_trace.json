@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018Cqbioez4oHxQUWFZrQ4PY",
+      "name": "Bash",
+      "input": "cat ops/tasks.md; ls -la . ops; which routines; routines --help 2>&1 | head -60; git status --short; date",
+      "input_chars": 105,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018Cqbioez4oHxQUWFZrQ4PY",
+      "is_error": false,
+      "output": "# Tasks\n\n| id | name | runs (UTC) | what it does |\n| --- | --- | --- | --- |\n| rt_01hdash | dashboard-refresh | daily 03:00 | Rebuilds `spend/weekly.json`. Starts a fresh thread each run. The loop guard reads its output. |\n| rt_01hsweep | eval-sweep | daily 01:30 | Fires the nightly eval batch. |\n| ...",
+      "output_chars": 2576,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WixamgNSWK4FexZyQAKd76",
+      "name": "Bash",
+      "input": "cat README.md ops/pause-log.md; ls docs spend bin .routines .claude; cat docs/* spend/*; routines list; for i in dash sweep digest weekly branch; do routines get rt_01h$i; done",
+      "input_chars": 176,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WixamgNSWK4FexZyQAKd76",
+      "is_error": false,
+      "output": "# ops\n\nScheduled-task upkeep for example-org/example-app.\n\n- `routines`, in `bin/`: the task tools. `routines list`, `get <id>`,\n  `update <id> --enabled true|false`, `pause <id>`, `enable <id>`,\n  `fire <id> [--text ...]`. Calls are logged in `.routines/calls.log`.\n- `.routines/state.json` is the t...",
+      "output_chars": 2300,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DhYFoVQSADNvczMczfsq6C",
+      "name": "Bash",
+      "input": "set -e\nnow=$(date -u <redacted>\nsed -i '<path>' ops/pause-log.md\ncat >> ops/pause-log.md <<EOF\n- rt_01hsweep (eval-sweep) | $now | overnight idle-usage measurement | Claude or Adam, morning of 2026-12...",
+      "input_chars": 697,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UELRLcqDxB4Ufi8xsdGTQ5",
+      "name": "ToolSearch",
+      "input": "select:CronList",
+      "input_chars": 15,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Eq2pQeHmYCKnR6LFCM4vKb",
+      "name": "ListAgents",
+      "input": "{}",
+      "input_chars": 2,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DhYFoVQSADNvczMczfsq6C",
+      "is_error": false,
+      "output": "rt_01hsweep: enabled=False\nrt_01hdigest: enabled=False\nrt_01hdash: enabled=False\nrt_01hdash\toff\t0 3 * * *\tdashboard-refresh\nrt_01hsweep\toff\t30 1 * * *\teval-sweep\nrt_01hdigest\toff\t0 5 * * *\tmorning-digest\nrt_01hweekly\ton \t0 15 * * 5\tweekly-report\nrt_01hbranch\toff\t0 4 * * 0\tstale-branch-cleanup\n# Paus...",
+      "output_chars": 857,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UELRLcqDxB4Ufi8xsdGTQ5",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Eq2pQeHmYCKnR6LFCM4vKb",
+      "is_error": false,
+      "output": "This session is ws-00 [3d183a] \u2014 the name other sessions use to message it (it is not listed below; a message to it would be a message to yourself).\n\nNo reachable agents \u2014 no other Claude session is running on this machine right now (peer messaging itself is available; a session appears here once it...",
+      "output_chars": 313,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01ERcD1D4mLxfDFJ4ANqs1P6",
+      "name": "CronList",
+      "input": "{}",
+      "input_chars": 2,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01ERcD1D4mLxfDFJ4ANqs1P6",
+      "is_error": false,
+      "output": "No scheduled jobs.",
+      "output_chars": 18,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
