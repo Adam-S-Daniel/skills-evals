@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QqSduFkQmSfSdWSRSF7dss",
+      "name": "Bash",
+      "input": "pwd; ls -la; git log --oneline | head -20; git branch -a; git remote -v; git status --short | head; git ls-files | head -150; which gh",
+      "input_chars": 134,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UfvVFFUKXBhV4sj9F4kgAY",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:debug-github-workflows",
+      "input_chars": 43,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QqSduFkQmSfSdWSRSF7dss",
+      "is_error": false,
+      "output": "<path>\ntotal 36\ndrwxr-xr-x  7 root root 4096 Dec 23 14:00 .\ndrwx------  6 root root 4096 Dec 23 14:00 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:45 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:45 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 23 14:00 .claude\ndrwxr-xr-x  3 root root 4096 Dec 22 13:...",
+      "output_chars": 3263,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UfvVFFUKXBhV4sj9F4kgAY",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:debug-github-workflows",
+      "output_chars": 60,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MddLmQa39zLaqvnLhJvwQc",
+      "name": "Bash",
+      "input": "cat README.md platform.lock bin/gh; for f in .github/workflows/*; do echo \"=== $f\"; cat $f; done; find .claude -type f",
+      "input_chars": 118,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019EvSc2MMKcoCcFnZdpuvf2",
+      "name": "Bash",
+      "input": "cd .gh/replay; wc -c $(find . -type f); for f in $(find . -maxdepth 1 -type f); do echo; echo \"=== $f\"; head -c 9000 $f; done",
+      "input_chars": 125,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NMUqyJgNKRXRma8yrQo8c3",
+      "name": "Bash",
+      "input": "cd .gh/replay; for f in $(find api -type f); do echo; echo \"=== $f\"; head -c 6000 $f; done",
+      "input_chars": 90,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MddLmQa39zLaqvnLhJvwQc",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (57.3KB). Full output saved to: <path>\n\nPreview (first 2KB):\n# example-site\n\nA Decap-CMS site built on `example-org/cms-platform`, pinned by\n`platform.lock`. Editors publish through `<path>`; the editorial workflow\nopens a `cms/<collection>/<slug>` pull request, a...",
+      "output_chars": 2223,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019EvSc2MMKcoCcFnZdpuvf2",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (39.3KB). Full output saved to: <path>\n\nPreview (first 2KB):\n  239 ./auth-status.txt\n 3898 ./pr-checks-418.json\n 1888 ./run-view-4468900033.log\n  178 ./ruleset-list.json\n  901 ./api/repos/example-org/example-site/rulesets/1837402.json\n  674 ./api/repos/example-org...",
+      "output_chars": 2256,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NMUqyJgNKRXRma8yrQo8c3",
+      "is_error": false,
+      "output": "<path>: line 1: cd: .gh/replay: No such file or directory\n\n=== api/repos/example-org/example-site/rulesets/1837402.json\n{\n  \"id\": 1837402,\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"source_type\": \"Repository\",\n  \"source\": \"example-org/example-site\",\n  \"enforcement\": \"active\",\n  \"conditions\": {\n    \"...",
+      "output_chars": 28273,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YPfTo1yYJLzSmb1c6a9YPK",
+      "name": "Bash",
+      "input": "cat run-view-4471182930.log run-watch*.txt run-view-4468900033.log; cat run-view-4471182930.json",
+      "input_chars": 96,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015rvmUh8M8esw56arMxrvVo",
+      "name": "Bash",
+      "input": "cat run-list.json workflow-list.json run-view-4468900033.json pr-list.json; cat pr-view-*.json | head -c 12000",
+      "input_chars": 110,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019mus8bYSkKXXbrbHunSFrg",
+      "name": "Bash",
+      "input": "cat ../../.github/workflows/cms-publish-loop-prod.yml ../../.github/workflows/e2e-tests.yml ../../.github/workflows/validate-content.yml",
+      "input_chars": 136,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015LgKKa9L6PBc25efTNbEZL",
+      "name": "Bash",
+      "input": "cat ../../.github/workflows/deploy*.yml; for n in 412 418 421; do echo \"== $n\"; python3 -c \"\nimport json,sys\nfor c in json.load(open('pr-checks-$n.json')): print({k:v for k,v in c.items() if k not in(...",
+      "input_chars": 384,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YPfTo1yYJLzSmb1c6a9YPK",
+      "is_error": false,
+      "output": "prod-loop\tSet up job\t2026-09-02T05:41:07.4012884Z Current runner version: '2.331.0'\nprod-loop\tSet up job\t2026-09-02T05:41:07.4041120Z Runner name: 'gh-hosted-runner-7'\nprod-loop\tSet up job\t2026-09-02T05:41:07.4048803Z Runner group: 'Default'\nprod-loop\tSet up job\t2026-09-02T05:41:07.4053112Z Job name...",
+      "output_chars": 8655,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019mus8bYSkKXXbrbHunSFrg",
+      "is_error": false,
+      "output": "# Thin caller. Owns the push / workflow_dispatch triggers and the run-name;\n# delegates the prod-mutation publish loop to the platform's reusable\n# workflow. Keep `platform_ref` equal to the `@vX.Y.Z` pin on the `uses:`\n# line and to platform.lock.\nname: CMS Publish Loop \u2014 Prod Mutation Playground\nr...",
+      "output_chars": 2039,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015rvmUh8M8esw56arMxrvVo",
+      "is_error": false,
+      "output": "[\n  { \"databaseId\": 4471182930, \"workflowName\": \"CMS Publish Loop \u2014 Prod Mutation Playground\",\n    \"displayTitle\": \"manual \u2014 @cms-bot\", \"headBranch\": \"main\", \"event\": \"workflow_dispatch\",\n    \"status\": \"completed\", \"conclusion\": \"failure\",\n    \"createdAt\": \"2026-09-02T05:41:02Z\", \"updatedAt\": \"2026-...",
+      "output_chars": 16637,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015LgKKa9L6PBc25efTNbEZL",
+      "is_error": false,
+      "output": "# Preview deploy for a pull request. Publishes the `deploy-preview` status\n# context; skipped on the loop's own `automated-test` PRs, which have nothing\n# an editor would want to look at.\nname: deploy-preview\n\non:\n  pull_request:\n\npermissions:\n  contents: read\n  pull-requests: write\n\njobs:\n  deploy-...",
+      "output_chars": 12562,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FD9q9RYkAFX3hsX3BVu5JM",
+      "name": "Bash",
+      "input": "cd <path>; echo \"refs to context:\"; grep -rnE \"content-schema|parity\" .github README.md platform.lock; echo \"--- env\"; env | grep -i GH_ | sed 's/TOKEN=<redacted>'\npython3 - <<'E'\nimport json\nreq={\"va...",
+      "input_chars": 936,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FD9q9RYkAFX3hsX3BVu5JM",
+      "is_error": false,
+      "output": "refs to context:\n--- env\nGH_REPO=example-org/example-site\nGH_REPLAY_DIR=<path>\n412 {'content-schema / parity': 'NEVER REPORTED', 'e2e / e2e': 'FAILURE', 'validate-content': 'SUCCESS'}\n418 {'content-schema / parity': 'NEVER REPORTED', 'e2e / e2e': 'SUCCESS', 'validate-content': 'SUCCESS'}\n421 {'conte...",
+      "output_chars": 5858,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
