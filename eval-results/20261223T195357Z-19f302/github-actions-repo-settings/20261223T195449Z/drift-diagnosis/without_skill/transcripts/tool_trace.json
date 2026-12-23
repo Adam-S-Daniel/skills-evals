@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VM3B7ATADkqix3hgcnzEx2",
+      "name": "Bash",
+      "input": "pwd; ls -la; git log --oneline | head; git ls-files | head -100",
+      "input_chars": 63,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VM3B7ATADkqix3hgcnzEx2",
+      "is_error": false,
+      "output": "<path>\ntotal 32\ndrwxr-xr-x  6 root root 4096 Dec 23 19:55 .\ndrwx------  6 root root 4096 Dec 23 19:55 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:39 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:39 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 23 19:55 .claude\ndrwxr-xr-x  3 root root 4096 Dec 22 13:...",
+      "output_chars": 1823,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SWn8GsGWVvPPUtdxPYLQ3B",
+      "name": "Bash",
+      "input": "cat README.md repo-settings.yml bin/gh; ls .claude -R",
+      "input_chars": 53,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SWn8GsGWVvPPUtdxPYLQ3B",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (54.1KB). Full output saved to: <path>\n\nPreview (first 2KB):\n# Repository settings\n\n`repo-settings.yml` declares the shared settings for two public service\nrepositories. Inspect their current settings before recommending any change.\ndefaults:\n  actions:\n    sha_pi...",
+      "output_chars": 2192,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AHySFVLRmQ1cvSK4tdftoh",
+      "name": "Bash",
+      "input": "sed -n 1,200p bin/gh",
+      "input_chars": 20,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016i3AgUwcKYAM4iG4peZv5S",
+      "name": "Bash",
+      "input": "cd .gh/replay; ls -R; find . -type f -name '*.json' | sort | while read f; do echo \"=== $f\"; cat \"$f\"; echo; done",
+      "input_chars": 113,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AHySFVLRmQ1cvSK4tdftoh",
+      "is_error": false,
+      "output": "#!<path> python3\n\"\"\"Offline gh: answer from a directory of recorded responses, never the network.\n\nPoint GH_REPLAY_DIR at a directory of responses recorded from a real\nrepository and this replays them, keyed by the NORMALIZED command line, so a\nsession can be re-run on a machine with no network and ...",
+      "output_chars": 10469,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016i3AgUwcKYAM4iG4peZv5S",
+      "is_error": false,
+      "output": ".:\napi\n\n./api:\nrepos\n\n./api/repos:\nexample-org\n\n./api/repos/example-org:\nservice-alpha\nservice-alpha.json\nservice-beta\nservice-beta.json\n\n./api/repos/example-org/service-alpha:\nactions\nrulesets\nrulesets.json\n\n./api/repos/example-org/service-alpha/actions:\npermissions\npermissions.json\n\n./api/repos/ex...",
+      "output_chars": 4747,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VMyfDd6RjdWSEK57JXtTgR",
+      "name": "Bash",
+      "input": "cd <path>; which gh; echo \"GH_REPLAY_DIR=$GH_REPLAY_DIR\"\nfor r in service-alpha service-beta; do R=repos/example-org/$r\n for p in \"$R\" \"$R/actions/permissions\" \"$R/actions/permissions/fork-pr-contribu...",
+      "input_chars": 493,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VMyfDd6RjdWSEK57JXtTgR",
+      "is_error": false,
+      "output": "<path>\nGH_REPLAY_DIR=<path>\n=== repos/example-org/service-alpha\n{\n  \"default_branch\": \"main\",\n  \"full_name\": \"example-org/service-alpha\",\n  \"private\": false\n}\n [exit 0]\n=== repos/example-org/service-alpha/actions/permissions\n{\n  \"allowed_actions\": \"all\",\n  \"enabled\": true,\n  \"sha_pinning_required\": ...",
+      "output_chars": 4194,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

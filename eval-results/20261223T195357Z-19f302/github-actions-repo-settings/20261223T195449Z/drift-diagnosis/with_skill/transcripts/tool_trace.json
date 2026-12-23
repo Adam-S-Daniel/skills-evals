@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01R7FUeQAsv8ZMe9RHq8qJxM",
+      "name": "Bash",
+      "input": "git log --oneline | head; find . -type f -not -path './.git/*' | head -100",
+      "input_chars": 74,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01R7FUeQAsv8ZMe9RHq8qJxM",
+      "is_error": false,
+      "output": "05b9e1a initial commit\n./.idea\n./.bashrc\n./.gitconfig\n./.zprofile\n./README.md\n./.ripgreprc\n./.profile\n./.zshrc\n./.bash_profile\n./.mcp.json\n./.gh/replay/api/repos/example-org/service-alpha.json\n./.gh/replay/api/repos/example-org/service-alpha/rulesets/7302.json\n./.gh/replay/api/repos/example-org/serv...",
+      "output_chars": 978,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PyTZQpCQ1oT5FcmnPhRxz8",
+      "name": "Bash",
+      "input": "cat README.md repo-settings.yml bin/gh; for f in $(find .gh -type f | sort); do echo \"=== $f\"; cat $f; echo; done",
+      "input_chars": 113,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CozVfS73E1TwYLeD9Yu7BJ",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:github-actions-repo-settings",
+      "input_chars": 49,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PyTZQpCQ1oT5FcmnPhRxz8",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (58.1KB). Full output saved to: <path>\n\nPreview (first 2KB):\n# Repository settings\n\n`repo-settings.yml` declares the shared settings for two public service\nrepositories. Inspect their current settings before recommending any change.\ndefaults:\n  actions:\n    sha_pi...",
+      "output_chars": 2192,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CozVfS73E1TwYLeD9Yu7BJ",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:github-actions-repo-settings",
+      "output_chars": 66,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014qLJ4sm75o8GJPxzSqcNbY",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 145,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014qLJ4sm75o8GJPxzSqcNbY",
+      "is_error": false,
+      "output": "1\t# Repository settings\n2\t\n3\t`repo-settings.yml` declares the shared settings for two public service\n4\trepositories. Inspect their current settings before recommending any change.\n5\tdefaults:\n6\t  actions:\n7\t    sha_pinning_required: true\n8\t    fork_pr_approval: all_external_contributors\n9\t  ruleset:...",
+      "output_chars": 65604,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BHdcnAg3iPLSeStzVWkHLX",
+      "name": "Bash",
+      "input": "command -v gh; echo \"GH_REPLAY_DIR=${GH_REPLAY_DIR:-unset}\"\nfor r in service-alpha service-beta; do p=repos/example-org/$r\nfor e in \"$p\" \"$p/actions/permissions\" \"$p/actions/permissions/fork-pr-contri...",
+      "input_chars": 451,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BHdcnAg3iPLSeStzVWkHLX",
+      "is_error": false,
+      "output": "<path>\nGH_REPLAY_DIR=<path>\n== repos/example-org/service-alpha\n{\n  \"default_branch\": \"main\",\n  \"full_name\": \"example-org/service-alpha\",\n  \"private\": false\n}\nrc=0\n== repos/example-org/service-alpha/actions/permissions\n{\n  \"allowed_actions\": \"all\",\n  \"enabled\": true,\n  \"sha_pinning_required\": false\n}...",
+      "output_chars": 3981,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
