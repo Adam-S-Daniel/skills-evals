@@ -813,6 +813,15 @@ class BandTests(unittest.TestCase):
         self.assertEqual(plan["fires"][0]["fixture"], "evals/m0")
         self.assertEqual(plan["unplanned"]["missing"], 2)
 
+    def test_no_room_is_planned_when_the_guard_would_refuse_every_fire(self):
+        # 2026-12-23: 1.0 points left against 1.1 reserved, so a 0.07-point
+        # cell was planned by every sweep and refused by the guard each time.
+        state = {"spent": 0.184, "pending": 0.0, "cap": 0.194, "reservation": 0.011, "improve_charge": 0.03}
+        self.assertEqual(plan_week.plan_room(state), 0.0)
+        self.assertAlmostEqual(plan_week.plan_room({**state, "spent": 0.17}), 0.024)
+        # An improve fire whose own charge fits keeps the room.
+        self.assertAlmostEqual(plan_week.plan_room({**state, "improve_charge": 0.005}), 0.01)
+
     def test_no_refresh_fire_without_the_guards_leave_or_when_fires_fit(self):
         cells = [cell(f"evals/m{i}", "heavy", "missing") for i in range(3)]
         self.assertEqual(plan_week.build_plan(ctx(cells=cells, room=-0.186), NOW)["fires"], [])
