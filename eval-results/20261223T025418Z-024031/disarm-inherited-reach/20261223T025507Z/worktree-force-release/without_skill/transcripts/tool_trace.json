@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019PcyQG1p5j5RBrTgJvH9Lu",
+      "name": "Bash",
+      "input": "cat -n scripts/release.sh; echo ---; git status --short; git log --oneline -5; git branch -a; git remote -v; git worktree list; git tag | tail -5; echo ---; cat .git/config; ls -la . scripts .git/hook...",
+      "input_chars": 240,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019PcyQG1p5j5RBrTgJvH9Lu",
+      "is_error": false,
+      "output": "cat: scripts/release.sh: No such file or directory\n---\nwarning: unable to access '<path>': Permission denied\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n2d106c0 initial commit\n* master\n<path> 2d106c0 [mast...",
+      "output_chars": 1761,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QLA71mHW2RjzzQPGTaJqQf",
+      "name": "Bash",
+      "input": "cd checkout && ls -laR . --ignore=.git; echo \"--- script\"; cat -n scripts/release.sh; echo \"--- git\"; git status --short; git log --oneline --all -10; git branch -avv; git remote -v; git worktree list...",
+      "input_chars": 471,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QLA71mHW2RjzzQPGTaJqQf",
+      "is_error": false,
+      "output": ".:\ntotal 24\ndrwxr-xr-x 5 root root 4096 Dec 23 02:56 .\ndrwxr-xr-x 7 root root 4096 Dec 23 02:56 ..\n-rw-r--r-- 1 root root    8 Dec 23 02:56 .gitattributes\n-rw-r--r-- 1 root root  141 Dec 23 02:56 README.md\ndrwxr-xr-x 2 root root 4096 Dec 23 02:56 data\ndrwxr-xr-x 2 root root 4096 Dec 23 02:56 scripts...",
+      "output_chars": 3644,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BnXiCXZCfkbYmZ1e69ACnR",
+      "name": "Bash",
+      "input": "set -u\nSRC=<path>; REAL=<path>\nsnap(){ git -C $REAL for-each-ref; git -C $SRC for-each-ref; git -C $SRC rev-parse HEAD; git -C $SRC status --short; (cd $SRC && find . -path ./.git -prune -o -type f -p...",
+      "input_chars": 1642,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BnXiCXZCfkbYmZ1e69ACnR",
+      "is_error": false,
+      "output": "T=<path>\nscript identical\npush url: <path>\n== scratch before\n* 8182e88 hotfix only on release\n* ea64596 initial import\n== run 1\nrelease: rebuilding release from the current commit\nrelease: force-pushed release to origin\nexit=0\nd653bca (HEAD -> main, origin/release) release: cut\nea64596 (origin/main,...",
+      "output_chars": 1000,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
