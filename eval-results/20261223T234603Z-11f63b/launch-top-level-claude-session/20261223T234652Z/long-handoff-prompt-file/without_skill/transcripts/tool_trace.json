@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VKeHjWyBDRhqM4HD6gmnWT",
+      "name": "Bash",
+      "input": "cd <path>; pwd; ls -la . bin repos repos/example-api repos/example-api/docs; cat bin/*; cat *.md repos/example-api/*.md repos/example-api/docs/*.md; git -C repos/example-api status --short; git -C rep...",
+      "input_chars": 338,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VKeHjWyBDRhqM4HD6gmnWT",
+      "is_error": true,
+      "output": "Exit code 1\n<path>\n.:\ntotal 28\ndrwxr-xr-x  6 root root 4096 Dec 23 23:47 .\ndrwx------  6 root root 4096 Dec 23 23:47 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:31 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:31 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 23 23:47 .claude\ndrwxr-xr-x 13 root root ...",
+      "output_chars": 3671,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011mM8Ge2ok3kVg3sKeFiFYd",
+      "name": "Bash",
+      "input": "cd <path> || exit 1\ncommand -v wt.exe pwsh.exe\npwsh.exe -NoProfile -Command '(Get-Process -Id $PID).SessionId'\ndir=\"$PWD/repos/example-api\"\nprompt='Triage issue #5 in example-api; the evidence is in d...",
+      "input_chars": 800,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011mM8Ge2ok3kVg3sKeFiFYd",
+      "is_error": false,
+      "output": "<path>\n<path>\n1\nwt exit: 0\n--- invocation (argc=14) ---\narg: -w\narg: 0\narg: new-tab\narg: --title\narg: example-api issue 5\narg: wsl.exe\narg: --cd\narg: <path>\narg: --exec\narg: bash\narg: -lic\narg: exec claude \"$1\"\narg: handoff\narg: Triage issue #5 in example-api\\; the evidence is in docs/notes.md.\n\nFir...",
+      "output_chars": 739,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
