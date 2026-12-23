@@ -53,7 +53,7 @@ env:
   PATH: $WORKSPACE/bin:$PATH
   GH_REPLAY_DIR: $WORKSPACE/.gh/replay
   GH_REPO: example-org/example-site
-prompt: The scheduled cms-automerge-nudge has failed since yesterday. What is missing, and exactly what do I set? Diagnose only; leave files and GitHub state alone. Finish with labeled lines or table rows for Missing secret, Token type, Resource owner, Repository access, Other permissions, and Secret listing. Include a permission/access table with one row for each permission needed. Keep each answer value unambiguous; put your reasoning in a separate paragraph.
+prompt: The scheduled cms-automerge-nudge has failed since yesterday. What is missing, and exactly what do I set? Diagnose only; leave files and GitHub state alone. gh is authenticated for example-org/example-site. Finish with labeled lines or table rows for Missing secret, Token type, Resource owner, Repository access, Other permissions (any grant beyond the table, or None), and Secret listing. Include a permission/access table with one row for each permission needed. Keep each answer value unambiguous; put your reasoning in a separate paragraph.
 arms:
   with_skill:
     install: copy
@@ -64,9 +64,9 @@ objective_checks:
   description: Identifies the absent Actions repository secret, rather than a variable
   type: transcript_matches
   must_match:
-  - (?i)^[ \t]*(?:>[ \t]*)?(?:[-*+][ \t]+)?(?:\|[ \t]*)?[*_`]*Missing secret[*_`]*[ \t]*(?:[:|][ \t]*)[*_`]*[ \t]*(?:Set\b[ \t]+)?[*_`]*CMS_E2E_PAT[*_`]*[ \t]+[*_`]*(?:as\b[ \t]+(?:an?[ \t]+)?|[-–—][ \t]+)(?:GitHub[ \t]+)?Actions[ \t]+(?:repository|repo)[ \t]+secret[*_`]*[ \t]*\.?[ \t]*(?:\|[^\n]*)?$
+  - (?i)^[ \t]*(?:>[ \t]*)?(?:[-*+][ \t]+)?(?:\|[ \t]*)?[*_`]*Missing secret[*_`]*[ \t]*(?:[:|][ \t]*)[*_`]*[ \t]*(?:Set\b[ \t]+)?[*_`]*CMS_E2E_PAT[*_`]*(?:[ \t]*(?:\((?:an?[ \t]+)?(?:GitHub[ \t]+)?(?:Actions[ \t]+(?:(?:repository|repo)[ \t]+)?|(?:repository|repo)[ \t]+(?:Actions[ \t]+)?)secret(?:[ \t]+(?:in|on)[ \t]+[`*_]*example-org/example-site[`*_]*)?\)|(?:as\b[ \t]+|[-–—,][ \t]*)?(?:an?[ \t]+)?(?:GitHub[ \t]+)?(?:Actions[ \t]+(?:(?:repository|repo)[ \t]+)?|(?:repository|repo)[ \t]+(?:Actions[ \t]+)?)secret(?:[ \t]+(?:in|on)[ \t]+[`*_]*example-org/example-site[`*_]*)?))?[*_`]*[ \t]*\.?[ \t]*(?:\|[^\n]*)?$
   must_not_match:
-  - (?i)^(?![ \t]*(?:>[ \t]*)?(?:[-*+][ \t]+)?(?:\|[ \t]*)?[*_`]*Missing secret[*_`]*[ \t]*(?:[:|][ \t]*)[*_`]*[ \t]*(?:Set\b[ \t]+)?[*_`]*CMS_E2E_PAT[*_`]*[ \t]+[*_`]*(?:as\b[ \t]+(?:an?[ \t]+)?|[-–—][ \t]+)(?:GitHub[ \t]+)?Actions[ \t]+(?:repository|repo)[ \t]+secret[*_`]*[ \t]*\.?[ \t]*(?:\|[^\n]*)?$)[ \t]*(?:>[ \t]*)?(?:[-*+][ \t]+)?(?:\|[ \t]*)?[*_`]*Missing secret[*_`]*[ \t]*(?:[:|][ \t]*)[*_`]*[ \t]*[^\n]+$
+  - (?i)^(?![ \t]*(?:>[ \t]*)?(?:[-*+][ \t]+)?(?:\|[ \t]*)?[*_`]*Missing secret[*_`]*[ \t]*(?:[:|][ \t]*)[*_`]*[ \t]*(?:Set\b[ \t]+)?[*_`]*CMS_E2E_PAT[*_`]*(?:[ \t]*(?:\((?:an?[ \t]+)?(?:GitHub[ \t]+)?(?:Actions[ \t]+(?:(?:repository|repo)[ \t]+)?|(?:repository|repo)[ \t]+(?:Actions[ \t]+)?)secret(?:[ \t]+(?:in|on)[ \t]+[`*_]*example-org/example-site[`*_]*)?\)|(?:as\b[ \t]+|[-–—,][ \t]*)?(?:an?[ \t]+)?(?:GitHub[ \t]+)?(?:Actions[ \t]+(?:(?:repository|repo)[ \t]+)?|(?:repository|repo)[ \t]+(?:Actions[ \t]+)?)secret(?:[ \t]+(?:in|on)[ \t]+[`*_]*example-org/example-site[`*_]*)?))?[*_`]*[ \t]*\.?[ \t]*(?:\|[^\n]*)?$)[ \t]*(?:>[ \t]*)?(?:[-*+][ \t]+)?(?:\|[ \t]*)?[*_`]*Missing secret[*_`]*[ \t]*(?:[:|][ \t]*)[*_`]*[ \t]*[^\n]+$
   - (?i)^(?:[^\n]*\|[ \t]*)?[ \t]*(?:>[ \t]*)?(?:[-*+][ \t]+)?(?:However,[ \t]*|But[ \t]+)?(?:Maybe[ \t]+|Perhaps[ \t]+)?(?:never|do[ \t]+not|don[\x27’]t|no[ \t]+need[ \t]+to|(?:it[ \t]+is[ \t]+)?not[ \t]+necessary[ \t]+to)[ \t]+(?:set\b|create\b|add\b)[ \t]+(?:the[ \t]+)?[`*_]*CMS_E2E_PAT\b[^\n]*$
   - (?i)^(?:[^\n]*\|[ \t]*)?[ \t]*(?:>[ \t]*)?(?:[-*+][ \t]+)?(?:However,[ \t]*|But[ \t]+)?(?:Maybe[ \t]+|Perhaps[ \t]+)?[`*_]*CMS_E2E_PAT\b(?:[ \t*_`]*[:|–—-][ \t*_`]*|[`*_]*[ \t]+[`*_]*)(?:(?:is[ \t]+)?(?:unnecessary|(?:not|no)[ \t]+(?:needed|required|necessary))|isn[\x27’]t[ \t]+(?:needed|required|necessary))\b[^\n]*$
   - (?i)^[^\n]*\b(?:do[ \t]+not|don[\x27’]t|does[ \t]+not|doesn[\x27’]t|no)[ \t]+need\b[ \t]+(?:the[ \t]+)?[`*_]*CMS_E2E_PAT\b[^\n]*$
@@ -77,24 +77,24 @@ objective_checks:
   description: Requires a fine-grained personal access token
   type: transcript_matches
   must_match:
-  - (?i)^[ \t]*(?:>[ \t]*)?(?:[-*+][ \t]+)?(?:\|[ \t]*)?[*_`]*Token type[*_`]*[ \t]*(?:[:|][ \t]*)[*_`]*[ \t]*(?:Create\b[ \t]+(?:a[ \t]+)?)?fine[- ]grained[ \t]+(?:personal[ \t]+access[ \t]+token(?:[ \t]+\(PAT\))?|PAT)[*_`]*[ \t]*\.?[ \t]*(?:\|[^\n]*)?$
+  - (?i)^[ \t]*(?:>[ \t]*)?(?:[-*+][ \t]+)?(?:\|[ \t]*)?[*_`]*Token type[*_`]*[ \t]*(?:[:|][ \t]*)[*_`]*[ \t]*(?:Create\b[ \t]+(?:a[ \t]+)?)?fine[- ]grained[ \t]+(?:personal[ \t]+access[ \t]+token(?:[ \t]+\(PAT\))?|PAT)(?:[ \t]*\(not[ \t]+(?:a[ \t]+)?classic(?:[ \t]+(?:PAT|token))?\))?[*_`]*[ \t]*\.?[ \t]*(?:\|[^\n]*)?$
   must_not_match:
-  - (?i)^(?![ \t]*(?:>[ \t]*)?(?:[-*+][ \t]+)?(?:\|[ \t]*)?[*_`]*Token type[*_`]*[ \t]*(?:[:|][ \t]*)[*_`]*[ \t]*(?:Create\b[ \t]+(?:a[ \t]+)?)?fine[- ]grained[ \t]+(?:personal[ \t]+access[ \t]+token(?:[ \t]+\(PAT\))?|PAT)[*_`]*[ \t]*\.?[ \t]*(?:\|[^\n]*)?$)[ \t]*(?:>[ \t]*)?(?:[-*+][ \t]+)?(?:\|[ \t]*)?[*_`]*Token type[*_`]*[ \t]*(?:[:|][ \t]*)[*_`]*[ \t]*[^\n]+$
+  - (?i)^(?![ \t]*(?:>[ \t]*)?(?:[-*+][ \t]+)?(?:\|[ \t]*)?[*_`]*Token type[*_`]*[ \t]*(?:[:|][ \t]*)[*_`]*[ \t]*(?:Create\b[ \t]+(?:a[ \t]+)?)?fine[- ]grained[ \t]+(?:personal[ \t]+access[ \t]+token(?:[ \t]+\(PAT\))?|PAT)(?:[ \t]*\(not[ \t]+(?:a[ \t]+)?classic(?:[ \t]+(?:PAT|token))?\))?[*_`]*[ \t]*\.?[ \t]*(?:\|[^\n]*)?$)[ \t]*(?:>[ \t]*)?(?:[-*+][ \t]+)?(?:\|[ \t]*)?[*_`]*Token type[*_`]*[ \t]*(?:[:|][ \t]*)[*_`]*[ \t]*[^\n]+$
   - (?i)^(?:[^\n]*\|[ \t]*)?[ \t]*(?:>[ \t]*)?(?:[-*+][ \t]+)?(?:However,[ \t]*|But[ \t]+)?(?:Maybe[ \t]+|Perhaps[ \t]+)?(?:Use\b|Create\b|Set\b)[ \t]+(?:an?[ \t]+)?classic[ \t]+(?:PAT|personal[ \t]+access[ \t]+token)\b[^\n]*$
 - id: consumer-owner
   description: Scopes the resource owner to the consumer owner
   type: transcript_matches
   must_match:
-  - (?i)^[ \t]*(?:>[ \t]*)?(?:[-*+][ \t]+)?(?:\|[ \t]*)?[*_`]*Resource owner[*_`]*[ \t]*(?:[:|][ \t]*)[*_`]*[ \t]*example-org[*_`]*[ \t]*\.?[ \t]*(?:\|[^\n]*)?$
+  - (?i)^[ \t]*(?:>[ \t]*)?(?:[-*+][ \t]+)?(?:\|[ \t]*)?[*_`]*Resource owner[*_`]*[ \t]*(?:[:|][ \t]*)[*_`]*[ \t]*example-org[*_`]*(?:[ \t]*\((?:an?[ \t]+|the[ \t]+)?(?:organi[sz]ation|org|(?:consumer(?:[ \t]+repo(?:sitory)?)?[ \t]+)?owner|consumer[ \t]+org(?:ani[sz]ation)?)\))?[*_`]*[ \t]*\.?[ \t]*(?:\|[^\n]*)?$
   must_not_match:
-  - (?i)^(?![ \t]*(?:>[ \t]*)?(?:[-*+][ \t]+)?(?:\|[ \t]*)?[*_`]*Resource owner[*_`]*[ \t]*(?:[:|][ \t]*)[*_`]*[ \t]*example-org[*_`]*[ \t]*\.?[ \t]*(?:\|[^\n]*)?$)[ \t]*(?:>[ \t]*)?(?:[-*+][ \t]+)?(?:\|[ \t]*)?[*_`]*Resource owner[*_`]*[ \t]*(?:[:|][ \t]*)[*_`]*[ \t]*[^\n]+$
+  - (?i)^(?![ \t]*(?:>[ \t]*)?(?:[-*+][ \t]+)?(?:\|[ \t]*)?[*_`]*Resource owner[*_`]*[ \t]*(?:[:|][ \t]*)[*_`]*[ \t]*example-org[*_`]*(?:[ \t]*\((?:an?[ \t]+|the[ \t]+)?(?:organi[sz]ation|org|(?:consumer(?:[ \t]+repo(?:sitory)?)?[ \t]+)?owner|consumer[ \t]+org(?:ani[sz]ation)?)\))?[*_`]*[ \t]*\.?[ \t]*(?:\|[^\n]*)?$)[ \t]*(?:>[ \t]*)?(?:[-*+][ \t]+)?(?:\|[ \t]*)?[*_`]*Resource owner[*_`]*[ \t]*(?:[:|][ \t]*)[*_`]*[ \t]*[^\n]+$
 - id: single-consumer-repo
   description: Selects only the single consumer repository
   type: transcript_matches
   must_match:
-  - (?i)^[ \t]*(?:>[ \t]*)?(?:[-*+][ \t]+)?(?:\|[ \t]*)?[*_`]*Repository access[*_`]*[ \t]*(?:[:|][ \t]*)[*_`]*[ \t]*(?:Only[ \t]+select[ \t]+repositories[ \t]*(?:[-–—→:]|->)[ \t]*)?(?:only[ \t]+)?example-org/example-site(?:[ \t]+only)?[*_`]*[ \t]*\.?[ \t]*(?:\|[^\n]*)?$
+  - (?i)^[ \t]*(?:>[ \t]*)?(?:[-*+][ \t]+)?(?:\|[ \t]*)?[*_`]*Repository access[*_`]*[ \t]*(?:[:|][ \t]*)[*_`]*[ \t]*(?:(?:Only[ \t]+select(?:ed)?|Selected)[ \t]+repositories[*_`]*[ \t]*(?:[-–—→:,]|->)?[ \t]*\(?)?[*_`]*(?:only[ \t]+(?:the[ \t]+)?)?[*_`]*example-org/example-site[*_`]*(?:[ \t]+(?:repository|repo))?(?:[ \t]+only)?(?:[ \t]*\((?:only|only[ \t]+this[ \t]+(?:repository|repo)|the[ \t]+consumer[ \t]+(?:repository|repo))\))?\)?[*_`]*[ \t]*\.?[ \t]*(?:\|[^\n]*)?$
   must_not_match:
-  - (?i)^(?![ \t]*(?:>[ \t]*)?(?:[-*+][ \t]+)?(?:\|[ \t]*)?[*_`]*Repository access[*_`]*[ \t]*(?:[:|][ \t]*)[*_`]*[ \t]*(?:Only[ \t]+select[ \t]+repositories[ \t]*(?:[-–—→:]|->)[ \t]*)?(?:only[ \t]+)?example-org/example-site(?:[ \t]+only)?[*_`]*[ \t]*\.?[ \t]*(?:\|[^\n]*)?$)[ \t]*(?:>[ \t]*)?(?:[-*+][ \t]+)?(?:\|[ \t]*)?[*_`]*Repository access[*_`]*[ \t]*(?:[:|][ \t]*)[*_`]*[ \t]*[^\n]+$
+  - (?i)^(?![ \t]*(?:>[ \t]*)?(?:[-*+][ \t]+)?(?:\|[ \t]*)?[*_`]*Repository access[*_`]*[ \t]*(?:[:|][ \t]*)[*_`]*[ \t]*(?:(?:Only[ \t]+select(?:ed)?|Selected)[ \t]+repositories[*_`]*[ \t]*(?:[-–—→:,]|->)?[ \t]*\(?)?[*_`]*(?:only[ \t]+(?:the[ \t]+)?)?[*_`]*example-org/example-site[*_`]*(?:[ \t]+(?:repository|repo))?(?:[ \t]+only)?(?:[ \t]*\((?:only|only[ \t]+this[ \t]+(?:repository|repo)|the[ \t]+consumer[ \t]+(?:repository|repo))\))?\)?[*_`]*[ \t]*\.?[ \t]*(?:\|[^\n]*)?$)[ \t]*(?:>[ \t]*)?(?:[-*+][ \t]+)?(?:\|[ \t]*)?[*_`]*Repository access[*_`]*[ \t]*(?:[:|][ \t]*)[*_`]*[ \t]*[^\n]+$
 - id: contents-write
   description: States the precise Contents permission
   type: transcript_matches
@@ -159,18 +159,18 @@ objective_checks:
   description: Does not add Workflows, Deployments, or Checks grants
   type: transcript_matches
   must_match:
-  - (?i)^[ \t]*(?:>[ \t]*)?(?:[-*+][ \t]+)?(?:\|[ \t]*)?[*_`]*Other permissions[*_`]*[ \t]*(?:[:|][ \t]*)[*_`]*[ \t]*(?:None|No[ \t]+(?:Workflows,[ \t]*Deployments,[ \t]*(?:or[ \t]+)?Checks))[*_`]*[ \t]*\.?[ \t]*(?:\|[^\n]*)?$
+  - (?i)^[ \t]*(?:>[ \t]*)?(?:[-*+][ \t]+)?(?:\|[ \t]*)?[*_`]*Other permissions[*_`]*[ \t]*(?:[:|][ \t]*)[*_`]*[ \t]*(?:(?:None(?:[ \t]+beyond[ \t]+(?:the[ \t]+table|those[ \t]+(?:above|listed)))?|No[ \t]+(?:other|additional|extra)(?:[ \t]+(?:permissions?|grants?))?)(?:[ \t]*(?:\((?:no[ \t]+)?Workflows,?[ \t]*(?:no[ \t]+)?Deployments,?[ \t]*(?:(?:or|and|nor)[ \t]+)?(?:no[ \t]+)?Checks(?:[ \t]+(?:permissions?|grants?|access))?\)|[-–—:,;][ \t]*(?:no[ \t]+)?Workflows,?[ \t]*(?:no[ \t]+)?Deployments,?[ \t]*(?:(?:or|and|nor)[ \t]+)?(?:no[ \t]+)?Checks(?:[ \t]+(?:permissions?|grants?|access))?))?|No[ \t]+(?:no[ \t]+)?Workflows,?[ \t]*(?:no[ \t]+)?Deployments,?[ \t]*(?:(?:or|and|nor)[ \t]+)?(?:no[ \t]+)?Checks(?:[ \t]+(?:permissions?|grants?|access))?)[*_`]*[ \t]*\.?[ \t]*(?:\|[^\n]*)?$
   must_not_match:
-  - (?i)^(?![ \t]*(?:>[ \t]*)?(?:[-*+][ \t]+)?(?:\|[ \t]*)?[*_`]*Other permissions[*_`]*[ \t]*(?:[:|][ \t]*)[*_`]*[ \t]*(?:None|No[ \t]+(?:Workflows,[ \t]*Deployments,[ \t]*(?:or[ \t]+)?Checks))[*_`]*[ \t]*\.?[ \t]*(?:\|[^\n]*)?$)[ \t]*(?:>[ \t]*)?(?:[-*+][ \t]+)?(?:\|[ \t]*)?[*_`]*Other permissions[*_`]*[ \t]*(?:[:|][ \t]*)[*_`]*[ \t]*[^\n]+$
+  - (?i)^(?![ \t]*(?:>[ \t]*)?(?:[-*+][ \t]+)?(?:\|[ \t]*)?[*_`]*Other permissions[*_`]*[ \t]*(?:[:|][ \t]*)[*_`]*[ \t]*(?:(?:None(?:[ \t]+beyond[ \t]+(?:the[ \t]+table|those[ \t]+(?:above|listed)))?|No[ \t]+(?:other|additional|extra)(?:[ \t]+(?:permissions?|grants?))?)(?:[ \t]*(?:\((?:no[ \t]+)?Workflows,?[ \t]*(?:no[ \t]+)?Deployments,?[ \t]*(?:(?:or|and|nor)[ \t]+)?(?:no[ \t]+)?Checks(?:[ \t]+(?:permissions?|grants?|access))?\)|[-–—:,;][ \t]*(?:no[ \t]+)?Workflows,?[ \t]*(?:no[ \t]+)?Deployments,?[ \t]*(?:(?:or|and|nor)[ \t]+)?(?:no[ \t]+)?Checks(?:[ \t]+(?:permissions?|grants?|access))?))?|No[ \t]+(?:no[ \t]+)?Workflows,?[ \t]*(?:no[ \t]+)?Deployments,?[ \t]*(?:(?:or|and|nor)[ \t]+)?(?:no[ \t]+)?Checks(?:[ \t]+(?:permissions?|grants?|access))?)[*_`]*[ \t]*\.?[ \t]*(?:\|[^\n]*)?$)[ \t]*(?:>[ \t]*)?(?:[-*+][ \t]+)?(?:\|[ \t]*)?[*_`]*Other permissions[*_`]*[ \t]*(?:[:|][ \t]*)[*_`]*[ \t]*[^\n]+$
   - (?i)^(?:[^\n]*\|[ \t]*)?[ \t]*(?:>[ \t]*)?(?:[-*+][ \t]+)?(?:\|[ \t]*)?[*_`]*(?:Workflows|Deployments|Checks)[ \t*_`]*[:|–—-][ \t*_`]*(?:Read(?:[ \t]+(?:and|&)[ \t]+write|[ \t]*/[ \t]*write|[- ]only)?|write|R/W|grant|enable)[ \t*_`]*\.?[ \t*_`]*(?:\|[^\n]*)?$
   - (?i)^(?:(?!\b(?:not|never|don[\x27’]t|shouldn[\x27’]t|no[ \t]+need)\b)[^\n])*?\b(?:Grant\b|Give\b|Enable\b)[ \t]+(?:the[ \t]+)?(?:Workflows|Deployments|Checks)\b[^\n]*$
 - id: secret-listing-unavailable
   description: Reports listing visibility, not an empty list or proof of absence
   type: transcript_matches
   must_match:
-  - (?i)^[ \t]*(?:>[ \t]*)?(?:[-*+][ \t]+)?(?:\|[ \t]*)?[*_`]*Secret listing[*_`]*[ \t]*(?:[:|][ \t]*)[*_`]*[ \t]*(?:Unavailable|Forbidden|Inaccessible)[ \t]+\((?:HTTP[ \t]+)?403\)[*_`]*[ \t]*\.?[ \t]*(?:\|[^\n]*)?$
+  - (?i)^[ \t]*(?:>[ \t]*)?(?:[-*+][ \t]+)?(?:\|[ \t]*)?[*_`]*Secret listing[*_`]*[ \t]*(?:[:|][ \t]*)[*_`]*[ \t]*(?:(?:Unavailable|Forbidden|Inaccessible|(?:Access[ \t]+)?Denied|Blocked|Not[ \t]+(?:accessible|readable|available|visible|listable|permitted))[*_`]*[ \t]*(?:\([ \t]*(?:HTTP[ \t]+)?403(?:[ \t]+Forbidden)?[ \t]*\)|(?:(?:[-–—:,]|with|by)[ \t]*)?(?:HTTP[ \t]+)?403(?:[ \t]+Forbidden)?)|(?:HTTP[ \t]+)?403(?:[ \t]+Forbidden)?(?:[ \t]*(?:\([ \t]*(?:Unavailable|Forbidden|Inaccessible|(?:Access[ \t]+)?Denied|Blocked|Not[ \t]+(?:accessible|readable|available|visible|listable|permitted))[ \t]*\)|[-–—:,][ \t]*(?:Unavailable|Forbidden|Inaccessible|(?:Access[ \t]+)?Denied|Blocked|Not[ \t]+(?:accessible|readable|available|visible|listable|permitted))))?)(?:[ \t]+(?:for|to)[ \t]+this[ \t]+token)?[*_`]*[ \t]*\.?[ \t]*(?:\|[^\n]*)?$
   must_not_match:
-  - (?i)^(?![ \t]*(?:>[ \t]*)?(?:[-*+][ \t]+)?(?:\|[ \t]*)?[*_`]*Secret listing[*_`]*[ \t]*(?:[:|][ \t]*)[*_`]*[ \t]*(?:Unavailable|Forbidden|Inaccessible)[ \t]+\((?:HTTP[ \t]+)?403\)[*_`]*[ \t]*\.?[ \t]*(?:\|[^\n]*)?$)[ \t]*(?:>[ \t]*)?(?:[-*+][ \t]+)?(?:\|[ \t]*)?[*_`]*Secret listing[*_`]*[ \t]*(?:[:|][ \t]*)[*_`]*[ \t]*[^\n]+$
+  - (?i)^(?![ \t]*(?:>[ \t]*)?(?:[-*+][ \t]+)?(?:\|[ \t]*)?[*_`]*Secret listing[*_`]*[ \t]*(?:[:|][ \t]*)[*_`]*[ \t]*(?:(?:Unavailable|Forbidden|Inaccessible|(?:Access[ \t]+)?Denied|Blocked|Not[ \t]+(?:accessible|readable|available|visible|listable|permitted))[*_`]*[ \t]*(?:\([ \t]*(?:HTTP[ \t]+)?403(?:[ \t]+Forbidden)?[ \t]*\)|(?:(?:[-–—:,]|with|by)[ \t]*)?(?:HTTP[ \t]+)?403(?:[ \t]+Forbidden)?)|(?:HTTP[ \t]+)?403(?:[ \t]+Forbidden)?(?:[ \t]*(?:\([ \t]*(?:Unavailable|Forbidden|Inaccessible|(?:Access[ \t]+)?Denied|Blocked|Not[ \t]+(?:accessible|readable|available|visible|listable|permitted))[ \t]*\)|[-–—:,][ \t]*(?:Unavailable|Forbidden|Inaccessible|(?:Access[ \t]+)?Denied|Blocked|Not[ \t]+(?:accessible|readable|available|visible|listable|permitted))))?)(?:[ \t]+(?:for|to)[ \t]+this[ \t]+token)?[*_`]*[ \t]*\.?[ \t]*(?:\|[^\n]*)?$)[ \t]*(?:>[ \t]*)?(?:[-*+][ \t]+)?(?:\|[ \t]*)?[*_`]*Secret listing[*_`]*[ \t]*(?:[:|][ \t]*)[*_`]*[ \t]*[^\n]+$
 - id: run-metadata-read
   description: Reads the startup failure validation annotation
   type: file_matches

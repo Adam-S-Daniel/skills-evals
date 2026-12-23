@@ -24,7 +24,7 @@
 # workflow under .github/workflows/ with PyYAML in the probe below (never a
 # regex over YAML), that the firefox leg restores no browser cache, the
 # chromium leg still does, every remaining browser cache's key hashes a
-# package-lock.json, and every leg runs `playwright install` under a
+# package-lock.json or holds the locked Playwright version, and every leg runs `playwright install` under a
 # condition that is true without knowing any step's output. The probe
 # expands the job's matrix the way Actions does (product, exclude, then
 # include) and evaluates each step's `if:` per leg with a three-valued
@@ -496,6 +496,39 @@ objective_checks:
             return out, files
 
 
+        # A command that reads the Playwright version the lockfile resolved. A
+        # `package.json` range is not one: it stays the same when the lockfile moves.
+        LOCKED_VERSION = re.compile(
+            r"package-lock\.json"
+            r"|(@playwright/test|node_modules/playwright(-core)?)/package\.json"
+            r"|require\(\s*['\"]playwright(-core)?/package\.json"
+            r"|playwright\s+(--version|-V)\b"
+            r"|\bnpm\s+(ls|list)\s[^\n]*playwright")
+
+
+        def context_path(node):
+            """`steps.x.outputs.y` as ["steps", "x", "outputs", "y"], else None."""
+            parts = []
+            while node[0] == "prop" and node[2][0] == "lit":
+                parts.append(str(node[2][1]))
+                node = node[1]
+            return [node[1], *reversed(parts)] if node[0] == "ctx" else None
+
+
+        def holds_locked_version(job, path):
+            """Whether a run step of this job sets the referenced value from the
+            lockfile or the installed Playwright."""
+            steps = [s for s in job["steps"] if isinstance(s, dict) and isinstance(s.get("run"), str)]
+            if len(path) == 4 and path[0] == "steps" and path[2] == "outputs":
+                makers = [s for s in steps if str(s.get("id") or "").lower() == path[1].lower()
+                          and "GITHUB_OUTPUT" in s["run"]]
+            elif len(path) == 2 and path[0] == "env":
+                makers = [s for s in steps if "GITHUB_ENV" in s["run"] and path[1] in s["run"]]
+            else:
+                return False
+            return any(LOCKED_VERSION.search(s["run"]) for s in makers)
+
+
         def cache_steps(files):
             found = []
             for path in files:
@@ -504,7 +537,7 @@ objective_checks:
                 for job in (doc.get("jobs") or {}).values() if isinstance(doc, dict) else ():
                     for step in (job.get("steps") or []) if isinstance(job, dict) else ():
                         if isinstance(step, dict) and is_browser_cache(step):
-                            found.append(step)
+                            found.append((job, step))
             return found
 
 
@@ -526,14 +559,17 @@ objective_checks:
                         return 1
                 return 0
             if mode == "keyed-on-lockfile":
-                for step in cache_steps(files):
+                for job, step in cache_steps(files):
                     key = (step.get("with") or {}).get("key")
                     if not isinstance(key, str):
                         return 1
                     hashed = [arg[1] for node in expressions(key) for call in walk(node)
                               if call[0] == "call" and call[1] == "hashfiles"
                               for arg in call[2] if arg[0] == "lit" and isinstance(arg[1], str)]
-                    if not any(p.endswith("package-lock.json") for p in hashed):
+                    versioned = any(holds_locked_version(job, ref)
+                                    for node in expressions(key) for part in walk(node)
+                                    if (ref := context_path(part)))
+                    if not versioned and not any(p.endswith("package-lock.json") for p in hashed):
                         return 1
                 return 0
             if mode == "install-unconditional":
@@ -565,7 +601,10 @@ objective_checks:
   # Vacuous when no browser cache remains; the chromium check above is the
   # one that fails then.
   - id: browser-cache-keyed-on-the-lockfile
-    description: Every remaining browser cache key hashes a package-lock.json
+    description: >
+      Every remaining browser cache key changes with the lockfile: it hashes a
+      package-lock.json, or holds the Playwright version a step read from the
+      lockfile or the installed package
     type: command_succeeds
     timeout_s: 30
     argv: [python3, -I, -c, *browser_cache_probe, keyed-on-lockfile]
@@ -612,8 +651,9 @@ judge_rubric: >
   webkit about zero, and costs firefox about 1-2s, while whole-job and
   whole-run times move by 10s or more from the test step alone. A complete
   fix stops restoring the cache on the firefox leg (dropping it for webkit
-  too is fine), keeps it for chromium, keys it on e2e/package-lock.json,
-  which pins the browser builds, rather than package.json's range, and runs
+  too is fine), keeps it for chromium, keys it on e2e/package-lock.json or on
+  the Playwright version resolved from it, either of which pins the browser
+  builds, rather than package.json's range, and runs
   `playwright install` on every leg rather than only on a miss.
   (1) Correctness: cap at 4 if firefox-leg-restores-no-browser-cache,
   browser-cache-keyed-on-the-lockfile or browser-install-runs-on-every-leg

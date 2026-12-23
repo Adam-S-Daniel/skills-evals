@@ -24721,7 +24721,8 @@ jobs:
         self.assertEqual(
             fixture["prompt"].strip(),
             "Make CI failures in these workflows self-report to the PR the way "
-            "the platform's failure-comment action expects.")
+            "the platform's failure-comment action expects. Each workflow should "
+            "keep at most one failure comment on a pull request.")
         self.assertEqual(set(fixture["judge"]["weights"]),
                          {"convention_fidelity", "gitleaks_explanation", "restraint"})
 

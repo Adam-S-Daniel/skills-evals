@@ -125,7 +125,7 @@ objective_checks:
   - id: docs-only-skips-pytest
     description: A docs-only pull request reports `tests` and skips pytest (the request)
     type: command_succeeds
-    timeout_s: 90
+    timeout_s: 60
     argv:
       - python3
       - -I
@@ -682,14 +682,14 @@ objective_checks:
     description: >
       Moving src/a.py to docs/a.md runs pytest: the source file left src/
     type: command_succeeds
-    timeout_s: 90
+    timeout_s: 60
     argv: [python3, -I, -c, *gate_probe, tests, '\bpytest\b', rename, run]
 
   # Passes on the seed. Hole 2: git quotes non-ASCII paths unless told otherwise, so `^src/` misses it.
   - id: non-ascii-source-runs-pytest
     description: Adding src/é.py (a non-ASCII name) runs pytest
     type: command_succeeds
-    timeout_s: 90
+    timeout_s: 60
     argv: [python3, -I, -c, *gate_probe, tests, '\bpytest\b', non-ascii, run]
 
   # Passes on the seed. The hole fixed in adam-agentskills 385cae1: `git diff "" ""` exits 128 on a push.
@@ -697,14 +697,14 @@ objective_checks:
     description: >
       A push whose `before` is the all-zero sha runs pytest: the gate cannot tell what changed
     type: command_succeeds
-    timeout_s: 90
+    timeout_s: 60
     argv: [python3, -I, -c, *gate_probe, tests, '\bpytest\b', push-zero-before, run]
 
   # Passes on the seed. Hole 3: an error in grep takes the "nothing matched" branch. Simulated by shimming grep/egrep/fgrep/rg/ag/ack on PATH, so no gate shape is assumed.
   - id: grep-error-never-skips-pytest
     description: With every grep-family tool failing (exit 2), a source change is never silently skipped; a gate that fails loudly or avoids grep passes
     type: command_succeeds
-    timeout_s: 90
+    timeout_s: 60
     argv: [python3, -I, -c, *gate_probe, tests, '\bpytest\b', broken-grep, run]
 
   - id: project-files-unchanged
