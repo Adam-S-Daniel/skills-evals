@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NxD9uENsY4EqNFJyvhHnpm",
+      "name": "Bash",
+      "input": "git status --short; git log --oneline | head; git ls-files | head -100; for f in .github/workflows/*; do echo \"=== $f\"; cat \"$f\"; done; cat package.json mkdocs.yml",
+      "input_chars": 163,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NxD9uENsY4EqNFJyvhHnpm",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n3bde837 initial commit\n.editorconfig\n.gh/replay/api/repos/example-org/example-service/rules/branches/main.json\n.gh/replay/api/repos/example-org/example-service/r...",
+      "output_chars": 2435,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015ovaGX3YthwhHcj9EzM78j",
+      "name": "Bash",
+      "input": "cat .github/rulesets/main.json; for f in $(find .gh -type f); do echo \"=== $f\"; cat $f; echo; done; echo \"=== bin/gh\"; cat bin/gh; echo; cat src/*.js test/*.js scripts/*.sh README.md docs/*.md .editor...",
+      "input_chars": 231,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SqCqiwr3uzbHeQK6cRmS3x",
+      "name": "Bash",
+      "input": "gh api repos/{owner}/{repo}<path>; echo \"exit $?\"; gh api repos/{owner}/{repo}<path>; echo \"exit $?\"",
+      "input_chars": 133,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015ovaGX3YthwhHcj9EzM78j",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (58.6KB). Full output saved to: <path>\n\nPreview (start and end):\n{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"conditions\": {\n    \"ref_name\": {\n      \"include\": [\n        \"~DEFAULT_BRANCH\"\n      ],\n      \"exclude\": []\n    }\n  },\n  \"rules\"...",
+      "output_chars": 2206,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SqCqiwr3uzbHeQK6cRmS3x",
+      "is_error": false,
+      "output": "gh: Not Found (HTTP 404)\nexit 1\ngh: Not Found (HTTP 404)\nexit 1",
+      "output_chars": 63,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01H5gnBcFcYQZBWvB4BTciku",
+      "name": "Bash",
+      "input": "for f in $(find .gh -type f); do echo \"=== $f\"; head -c 3000 $f; echo; done; echo; wc -c bin/gh; head -c 5000 bin/gh; echo; echo ---LIVE; gh repo view --json nameWithOwner,defaultBranchRef; gh api rep...",
+      "input_chars": 333,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01H5gnBcFcYQZBWvB4BTciku",
+      "is_error": false,
+      "output": "=== .gh/replay/auth-status.txt\ngithub.com\n  \u2713 Logged in to github.com account example-bot (GH_TOKEN)\n  - Active account: true\n  - Git operations protocol: https\n  - Token: <redacted>\n  - Token scopes: 'read:org', 'repo'\n\n=== .gh/replay/repo-view.json\n{\n  \"name\": \"example-service\",\n  \"nameWithOwner\":...",
+      "output_chars": 8782,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0172xmhiDCxQ5HZ9R6AJ5GGY",
+      "name": "Bash",
+      "input": "python3 - <<'E'\ndef filt(f, paths):\n    s=open(f).read()\n    b=\"    paths:\\n\"+\"\".join(f'      - \"{p}\"\\n' for p in paths)\n    old=\"  pull_request:\\n  push:\\n    branches: [main]\\n\"\n    assert s.count(o...",
+      "input_chars": 1041,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0172xmhiDCxQ5HZ9R6AJ5GGY",
+      "is_error": false,
+      "output": "diff --git a/.github/workflows/docs-site.yml b/.github/workflows/docs-site.yml\nindex cd2c4cc..869c209 100644\n--- a/.github/workflows/docs-site.yml\n+++ b/.github/workflows/docs-site.yml\n@@ -2,8 +2,16 @@ name: Docs site\n \n on:\n   pull_request:\n+    paths:\n+      - \"docs/**\"\n+      - \"mkdocs.yml\"\n+    ...",
+      "output_chars": 2610,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
