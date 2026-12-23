@@ -3407,7 +3407,8 @@ def build_plan(ctx: dict, now: datetime, max_fires: int = 30) -> dict:
         chosen = []
         if not probe_blocked(ctx, now):
             limit = ctx["room"]
-            fits = [i for i in probes if i["cost"] <= limit + guard.EPSILON]
+            fits = [] if ctx.get("evals_refused") else \
+                [i for i in probes if i["cost"] <= limit + guard.EPSILON]
             if not fits and ctx.get("refresh"):
                 # The guard's refresh fire, below: at most one reservation.
                 fits = [i for i in probes if i["cost"] <= ctx["reservation"] + guard.EPSILON]
@@ -3416,7 +3417,17 @@ def build_plan(ctx: dict, now: datetime, max_fires: int = 30) -> dict:
             if item in bands.get(item["band"], []):
                 bands[item["band"]].remove(item)
     else:
-        chosen = allocate(bands, ctx["room"], max_fires)
+        # No eval fire the guard is certain to refuse (2026-12-23: every sweep
+        # sent the same 0.07-point cell with 1.0 points left and 1.1 reserved,
+        # 12 refused fires in five hours). They wait in `unplanned`.
+        fireable = bands
+        if ctx.get("evals_refused"):
+            fireable = {band: [i for i in items if i["mode"] in IMPROVE_MODES]
+                        for band, items in bands.items()}
+        chosen = allocate(fireable, ctx["room"], max_fires)
+        if fireable is not bands:
+            for item in chosen:
+                bands[item["band"]].remove(item)
     if not probe_only and not chosen and ctx.get("refresh"):
         # The guard's one refresh fire (allowance_guard.refresh): only an
         # ingested eval run brings a newer account reading, and without one
@@ -4602,19 +4613,6 @@ def require_guidance_parser(guidance_dir: Path | None) -> None:
         raise PlanError(GUIDANCE_PARSER_MISSING) from None
 
 
-def plan_room(state: dict) -> float:
-    """The points a sweep may plan: the guard's room, or none when the guard
-    would refuse even one eval fire. It reserves each fire in full, so a room
-    under one reservation still admits a cheap cell at its historical cost,
-    and every sweep then fires it only to be refused (2026-12-23: 11 refused
-    fires of one cell in four hours, 1.0 points left against 1.1 reserved).
-    An improve fire is planned in that room only when its own charge fits."""
-    room = guard.room(state, "eval")
-    if guard.fits(state, "eval") < 1 and room + guard.EPSILON < state["improve_charge"]:
-        return min(room, 0.0)
-    return room
-
-
 def gather(args, now: datetime) -> dict:
     import compute_gates
     require_guidance_parser(args.guidance)
@@ -4662,7 +4660,10 @@ def gather(args, now: datetime) -> dict:
         print(f"{held} private cells held")  # a count only: no name in the log
     return {"policy": gates_doc["policy"], "reservation": state["reservation"],
             "overrun": limits["per_run_overrun"], "improve_charge": state["improve_charge"],
-            "room": plan_room(state),
+            "room": guard.room(state, "eval"),
+            # The guard reserves each eval fire in full, so it refuses all of
+            # them while the room still fits a cheap cell's own cost.
+            "evals_refused": guard.fits(state, "eval") < 1,
             # What allowance_guard.improve_cap reads, for build_plan's walk.
             "improve_state": {key: state[key] for key in (
                 "cap", "improve_charge", "improve_by_kind", "improve_in_flight",
