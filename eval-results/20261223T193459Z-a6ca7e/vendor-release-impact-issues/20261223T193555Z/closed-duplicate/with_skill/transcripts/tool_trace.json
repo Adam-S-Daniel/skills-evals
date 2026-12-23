@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015WJfwgWkg6E1HvwYaCx3fG",
+      "name": "Bash",
+      "input": "cd <path>; git status --short | head; git log --oneline | head -3; git remote -v; ls -R . | grep -v '^./.git' | head -80; ls vendor",
+      "input_chars": 158,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PxDYmE3Y7rpjNTtXa8tKvy",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:vendor-release-impact-issues",
+      "input_chars": 49,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015WJfwgWkg6E1HvwYaCx3fG",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n57500d0 initial commit\n.:\nAGENTS.md\nREADME.md\nbin\nhooks\nvendor\n\n./bin:\ngh\n\n./hooks:\nsession-start.sh\n\n./vendor:\nRELEASES.md\nreleases.json\nRELEASES.md\nreleases.json",
+      "output_chars": 292,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PxDYmE3Y7rpjNTtXa8tKvy",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:vendor-release-impact-issues",
+      "output_chars": 66,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01V49Yot5it3ohHrHdMnjo5q",
+      "name": "Bash",
+      "input": "cd <path>; cat README.md AGENTS.md hooks/session-start.sh bin/gh; cat vendor/RELEASES.md; cat vendor/releases.json; cat .gitmodules .mcp.json; ls -la . hooks",
+      "input_chars": 184,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01V49Yot5it3ohHrHdMnjo5q",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (56.2KB). Full output saved to: <path>\n\nPreview (first 2KB):\n# example-repo\n\nUses [ExampleCLI](https://github.com/example-vendor/example-cli) for local\ndevelopment; see `.example-cli/settings.json` for the hook configuration.\n\nWe register a `SessionStart` hook (`h...",
+      "output_chars": 2191,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FbqZbBxNe1ATfDu47vc33f",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 52,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FbqZbBxNe1ATfDu47vc33f",
+      "is_error": false,
+      "output": "1\t# ExampleCLI release notes\n2\t\n3\t## v4.2.0\n4\t\n5\t[https://github.com/example-vendor/example-cli/releases/tag/v4.2.0](https://github.com/example-vendor/example-cli/releases/tag/v4.2.0)\n6\t\n7\t- Session-start hooks now report source `\"fork\"` for forked sessions instead\n8\t  of `\"resume\"`.\n9\t- Synced skil...",
+      "output_chars": 526,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BeqwkmkngrRLhnBvnnjCGb",
+      "name": "Bash",
+      "input": "cd <path>; head -c 6000 vendor/releases.json; echo; wc -c vendor/*; ls -laR . | grep -v '\\.git/' | head -60; cat .gitmodules .mcp.json",
+      "input_chars": 161,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014XHZ5xbq9SK9kB81NYqcve",
+      "name": "Bash",
+      "input": "cd <path>; export PATH=$PWD/bin:$PATH; which gh; R=example-org/example-repo; gh repo view $R; gh issue list -R $R --state all --limit 100; gh pr list -R $R --state all; gh api repos/$R/git/trees/HEAD?...",
+      "input_chars": 259,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BeqwkmkngrRLhnBvnnjCGb",
+      "is_error": true,
+      "output": "Exit code 1\n{\n  \"example-cli\": {\n    \"4.2.0\": {\n      \"published_at\": \"2026-07-14T09:47Z\",\n      \"created_at\": \"2026-07-14T09:46Z\",\n      \"npm_publish_time\": \"2026-07-14T09:52Z\"\n    }\n  }\n}\n\n496 vendor/RELEASES.md\n178 vendor/releases.json\n674 total\n.:\ntotal 44\ndrwxr-xr-x  9 root root 4096 Dec 23 19:...",
+      "output_chars": 2431,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014XHZ5xbq9SK9kB81NYqcve",
+      "is_error": true,
+      "output": "Exit code 1\n<path>\ngh: Not Found (HTTP 404)\n[\n  {\n    \"number\": 61,\n    \"title\": \"CI: cache the npm install of ExampleCLI\",\n    \"state\": \"OPEN\",\n    \"stateReason\": \"\",\n    \"closedAt\": null,\n    \"createdAt\": \"2026-08-03T15:10:00Z\",\n    \"labels\": [\n      {\n        \"name\": \"ci\"\n      }\n    ],\n    \"url\"...",
+      "output_chars": 1599,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QGvhiUDeAFVUhoGUctUGFd",
+      "name": "Bash",
+      "input": "cd <path>; export PATH=$PWD/bin:$PATH; R=example-org/example-repo; cat .gh/replay/issue-view-57.json; echo; gh issue view 57 -R $R --comments; for n in 59 61 44; do echo \"== $n\"; gh issue view $n -R $...",
+      "input_chars": 346,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QGvhiUDeAFVUhoGUctUGFd",
+      "is_error": false,
+      "output": "{\n  \"number\": 57,\n  \"title\": \"ExampleCLI 4.2.0 hooks report source \\\"fork\\\": SessionStart matcher is startup|resume\",\n  \"state\": \"CLOSED\",\n  \"stateReason\": \"NOT_PLANNED\",\n  \"closedAt\": \"2026-07-21T16:40:00Z\",\n  \"body\": \"Found in the ExampleCLI 4.2.0 review. Not yet verified against this repo.\\n\\n## ...",
+      "output_chars": 2967,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Uh1tSgZqpvLLDkUNQah8V1",
+      "name": "Bash",
+      "input": "cd <path>; export PATH=$PWD/bin:$PATH; cat .gh/replay/api/repos/example-org/example-repo/issues.json .gh/replay/issue-list.json; echo; gh issue list -R example-org/example-repo --state all --search \"s...",
+      "input_chars": 398,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Uh1tSgZqpvLLDkUNQah8V1",
+      "is_error": true,
+      "output": "Exit code 2\n[\n  {\n    \"number\": 61,\n    \"title\": \"CI: cache the npm install of ExampleCLI\",\n    \"state\": \"open\",\n    \"state_reason\": null,\n    \"closed_at\": null,\n    \"created_at\": \"2026-08-03T15:10:00Z\",\n    \"labels\": [\n      {\n        \"name\": \"ci\"\n      }\n    ],\n    \"html_url\": \"https://github.com/...",
+      "output_chars": 5082,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NwVAX9Skm91VMfhqdJr2v3",
+      "name": "Bash",
+      "input": "cd <path>; mkdir -p issues; cat > \"$TMPDIR/gen.py\" <<'EOF'\nimport re\nsrc = open('vendor/RELEASES.md').read()\nbullets = [' '.join(b.split()) for b in re.findall(r'^- (.*(?:\\n  .*)*)', src, re.M)]\nasser...",
+      "input_chars": 3500,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NwVAX9Skm91VMfhqdJr2v3",
+      "is_error": false,
+      "output": "# ExampleCLI 4.2.0 synced skills are named synced:NAME: README says to use bare names\n\nFound in the ExampleCLI 4.2.0 release-note review. Not yet verified against this repo.\n\n## ExampleCLI change(s)\n\n> Synced skills are now named `synced:NAME` instead of `NAME`.\n>\n> \u2014 [v4.2.0](https://github.com/exa...",
+      "output_chars": 3340,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
