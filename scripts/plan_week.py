@@ -4716,9 +4716,10 @@ def under_cap_exception(ctx: dict, state: dict) -> dict:
     """`ctx` while evals may pass the weekly cap (allowance_guard.py, "Cap
     exception"), else `ctx` itself. The batch rations that cap, so meanwhile
     it holds no subject back; its open record stays and applies again after.
-    `room` is then an eval fire's alone: an improve fire keeps the cap, so
+    That holds with no usable reading too, or the pace probe that brings one
+    could find no batch cell to run. `room` is then an eval fire's alone: an improve fire keeps the cap, so
     one the cap refuses is held as the pace hold holds it."""
-    if not state.get("cap_exception"):
+    if not state.get("cap_window"):
         return ctx
     print("batch: not applied while evals may pass the weekly cap")
     held = state["pace_hold"] or guard.room(state) + guard.EPSILON < state["improve_charge"]

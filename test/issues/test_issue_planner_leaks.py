@@ -307,13 +307,13 @@ class CapExceptionTests(unittest.TestCase):
     no subject back, and an improve fire still keeps the cap."""
 
     def state(self, **over):
-        return {"cap_exception": True, "pace_hold": False, "improve_charge": 0.02,
+        return {"cap_window": True, "pace_hold": False, "improve_charge": 0.02,
                 "spent": 0.18, "pending": 0.0, "cap": 0.19, "bound": None, **over}
 
     def test_the_batch_is_set_aside_only_while_the_exception_is_open(self):
         ctx = {"batch_policy": {"start": NOW}, "previous_batch": {"number": 3},
                "improve_state": {"cap": 0.19, "pace_hold": False}}
-        self.assertIs(plan_week.under_cap_exception(ctx, self.state(cap_exception=False)), ctx)
+        self.assertIs(plan_week.under_cap_exception(ctx, self.state(cap_window=False)), ctx)
         out = plan_week.under_cap_exception(ctx, self.state())
         self.assertIsNone(plan_week.batch_state(out, NOW))
         self.assertEqual(out["previous_batch"], {"number": 3})

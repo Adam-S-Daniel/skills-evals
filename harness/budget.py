@@ -332,11 +332,9 @@ def cap_exception(budget: dict, now: datetime | None) -> bool:
 def eval_account_stop(budget: dict, now: datetime | None) -> float:
     """The account reading past which no eval starts at `now`: the cap
     exception's while it is open, else `stop_when_account_above`."""
-    stop = budget["stop_when_account_above"]
     if cap_exception(budget, now):
-        # Never lower: an owner override's copy raises the plain stop.
-        return max(stop, budget[CAP_EXCEPTION]["stop_when_account_above"])
-    return stop
+        return budget[CAP_EXCEPTION]["stop_when_account_above"]
+    return budget["stop_when_account_above"]
 
 
 def load_budget(path: Path | None = None) -> dict:

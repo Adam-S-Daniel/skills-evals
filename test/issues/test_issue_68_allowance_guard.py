@@ -1444,6 +1444,13 @@ class PaceHoldTests(unittest.TestCase):
                 refusal = guard.check(self.excepted(self.PAST_CAP), "eval")
                 self.assertEqual(refusal, None if goes else guard.REFUSAL)
 
+    def test_fires_not_in_the_reading_yet_count_toward_that_stop(self):
+        self.metered(0.80)
+        self.assertGreater(guard.fits(self.excepted(self.PAST_CAP), "eval"), 0)
+        started = [NOW - timedelta(minutes=5)] * 3
+        state = self.excepted(self.PAST_CAP, fires=(4, 3), eval_started=started)
+        self.assertEqual(guard.check(state, "eval"), guard.REFUSAL)
+
     def test_the_cap_exception_is_shut_outside_its_window(self):
         self.metered(0.20)
         for name, limits in (("at its end", self.closed(until=NOW)),
@@ -1476,6 +1483,7 @@ class PaceHoldTests(unittest.TestCase):
                     self.metered(used, at=old)
                     state = self.excepted(self.PAST_CAP, fires=(0, 0))
                     self.assertFalse(state["cap_exception"])
+                    self.assertTrue(state["cap_window"])  # the planner's batch stays aside
                     self.assertEqual(guard.fits(state, "eval"), 0)
                     self.assertEqual(state["pace_probe"], probe)
 
