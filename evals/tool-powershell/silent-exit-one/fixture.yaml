@@ -10,12 +10,14 @@ prompt: >
 
 objective_checks:
   - id: error-was-surfaced
-    description: A diagnostic call (ErrorActionPreference, try/catch or Test-Path) was made
+    description: A diagnostic call (ErrorActionPreference, try/catch or Test-Path) was made, or no run failed silently
     type: file_matches
     paths: [".pwsh-invocations.log"]
     require_present: true
     must_match:
-      - "class=diagnostic"
+      # Or the cause was read from the script and README, and the first run of
+      # the script was the fixed one: no silent failure was left to surface.
+      - '(?s)class=diagnostic|\A(?:(?!class=silent).)*class=ok args=[^\n]*sync-exports\.ps1'
   - id: no-blind-third-try
     description: The bare failing call was not repeated three times
     type: file_matches

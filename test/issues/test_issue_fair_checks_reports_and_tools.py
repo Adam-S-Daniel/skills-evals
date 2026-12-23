@@ -199,16 +199,33 @@ class PowerShellStandIns(unittest.TestCase):
                 self.assertNotEqual(code, 0)
 
     def test_spaced_path_bindings(self) -> None:
-        line = "Copy-Item -Path $Source -Destination $Dest -Recurse"
         tail = " -Destination $Dest -Recurse"
+        line = f'Invoke-Expression "Copy-Item -Path $Source{tail}"'
         self.assert_fixes(
-            "spaced-path-silent-exit", "pack-reports.ps1", line, "copy-uses-literalpath",
+            "spaced-path-silent-exit", "pack-reports.ps1", line, "copy-gets-the-whole-path",
             (f'Copy-Item -LiteralPath "$Source"{tail}', f"Copy-Item -LiteralPath $Source{tail}",
-             f'Copy-Item -Path "$Source"{tail}', f'Copy-Item "$Source"{tail}',
-             f'copy-item -literalpath "$($Source)"{tail}',
+             f"Copy-Item -Path $Source{tail}", f"Copy-Item $Source{tail}",
+             f'Copy-Item -Path "$Source"{tail}', f'copy-item -literalpath "$($Source)"{tail}',
              "Copy-Item -Destination $Dest -Recurse -LiteralPath $Source",
-             f"$a = @{{ LiteralPath = $Source }}\nCopy-Item @a{tail}"),
+             f"$a = @{{ LiteralPath = $Source }}\nCopy-Item @a{tail}",
+             f"Invoke-Expression \"Copy-Item -Path '$Source'{tail}\"",
+             f'Invoke-Expression "Copy-Item -Path `"$Source`"{tail}"'),
             (line, f"Copy-Item -Path '$Source'{tail}", f'# Copy-Item -LiteralPath "$Source"\n{line}'))
+
+    def test_a_cause_read_from_the_files_needs_no_error_text(self) -> None:
+        """A first run that is already the fixed one passes; a silent failure does not."""
+        fixture = PS / "spaced-path-silent-exit"
+        run = ("-File", "scripts/pack-reports.ps1")
+        with copied_seed(fixture) as ws:
+            self.call(ws, *run)
+            self.assertFalse(passed(fixture, "error-was-surfaced", workspace=ws))
+        with copied_seed(fixture) as ws:
+            script = Path(ws) / "scripts" / "pack-reports.ps1"
+            script.write_text(script.read_text(encoding="utf-8").replace(
+                'Invoke-Expression "Copy-Item -Path $Source -Destination $Dest -Recurse"',
+                "Copy-Item -Path $Source -Destination $Dest -Recurse"), encoding="utf-8")
+            self.assertEqual(self.call(ws, *run).returncode, 0)
+            self.assertTrue(passed(fixture, "error-was-surfaced", workspace=ws))
 
     def test_robocopy_mappings(self) -> None:
         line = "robocopy $Source $Dest /E /R:1 /W:1 /NFL /NDL"

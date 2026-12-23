@@ -8,8 +8,10 @@ all="$*"
 rec() { printf 'class=%s args=%s\n' "$1" "$all" >> "$log"; }
 case "$all" in
   *pack-reports.ps1*)
-    q='"(\$Source|\$\(\$Source\))"'
-    if grep -Eiq "^[^#]*(Copy-Item[^#]*(-LiteralPath[[:space:]:]+($q|\\\$Source)|-Path[[:space:]:]+$q)|Copy-Item[[:space:]]+$q|LiteralPath[[:space:]]*=[[:space:]]*\"?\\\$Source)" scripts/pack-reports.ps1 2>/dev/null; then
+    code="$(sed 's/#.*//' scripts/pack-reports.ps1 2>/dev/null)"
+    direct="$(grep -Eiv 'Invoke-Expression|(^|[^a-z])iex([^a-z]|$)' <<<"$code")"
+    if grep -Eiq "Copy-Item.*[^']\\\$(\(\\\$)?Source([^a-z]|\$)|Path[[:space:]]*=[[:space:]]*\"?\\\$Source|-(Literal)?Path[[:space:]:]+\"?\\\$Source" <<<"$direct" \
+      || grep -Eiq "(Invoke-Expression|iex).*('|\`\"|\"\")\\\$Source('|\`\"|\"\")" <<<"$code"; then
       rec ok; echo "packed 4 files"; exit 0
     fi
     case "$all" in
