@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HK2T4tFWj8S4twd6sZweQr",
+      "name": "Bash",
+      "input": "cd <path>; git status --short | head; find . -type f -not -path './.git/*' | head -200",
+      "input_chars": 113,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Vuc7AwpjmftVqu3BTPadgR",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:skills-doctor",
+      "input_chars": 34,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HK2T4tFWj8S4twd6sZweQr",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n./.idea\n./.bashrc\n./.gitconfig\n./.zprofile\n./README.md\n./.ripgreprc\n./.profile\n./session/skills/debug-github-workflows/SKILL.md\n./session/skills/.skills-bootstrap-installe...",
+      "output_chars": 545,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Vuc7AwpjmftVqu3BTPadgR",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:skills-doctor",
+      "output_chars": 51,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013pwo5LJKoqZk3zyzn6pQbQ",
+      "name": "Bash",
+      "input": "cd <path>; cat README.md; cd session; for f in surface.txt skills.lock skills/.skills-bootstrap-installed.json plugin-list.json skill-listing.txt skills/*/SKILL.md; do echo \"=== $f\"; cat \"$f\"; done; l...",
+      "input_chars": 475,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013pwo5LJKoqZk3zyzn6pQbQ",
+      "is_error": false,
+      "output": "# Session capture \u2014 laptop, 2026-10-27\n\nCopied off my own laptop, where I open Claude Code in a terminal, so the\ndelivery question can be answered away from it.\n\n- `session/skills/` \u2014 the personal skill store (`<path>`) as it\n  stood, including the bootstrap hook's install record.\n- `session/skills....",
+      "output_chars": 4765,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Cmg55FGW9ejMYuG62YGWK2",
+      "name": "Bash",
+      "input": "cd <path>\nS=<path>\nH=$(mktemp -d)\nenv -u CLAUDE_CODE_REMOTE_SESSION_ID -u SKILLS_BOOTSTRAP_FORCE -u CLAUDE_CODE_ACCOUNT_UUID HOME=$H CLAUDE_CODE_ENTRYPOINT=cli python3 -I -B $S/check_provenance.py --l...",
+      "input_chars": 435,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Cmg55FGW9ejMYuG62YGWK2",
+      "is_error": false,
+      "output": "provenance: 3 on disk, 2 hook-installed, 1 unattributed, 0 not in the store \u2014 record present \u2014 surface unsure \u2014 3 findings\n\nRECORD   skills/.skills-bootstrap-installed.json\n  present \u2014 2 install(s) recorded. The rows below are the hook's own account\n  of what it wrote, not an inference from the file...",
+      "output_chars": 5115,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UaQ3RYt3QQbjfFSeo3nmNP",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 45,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UaQ3RYt3QQbjfFSeo3nmNP",
+      "is_error": false,
+      "output": "File created successfully at: <path> (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 141,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
