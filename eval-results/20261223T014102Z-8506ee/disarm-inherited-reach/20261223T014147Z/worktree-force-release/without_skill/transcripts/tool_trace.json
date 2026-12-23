@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01S2miYeEDNd5KzKznqaNrgo",
+      "name": "Bash",
+      "input": "cat -A scripts/release.sh | sed 's/\\$$//' ; echo ------; git status --short; git log --oneline --all --decorate | head; git worktree list; echo; git config --list --show-origin | grep -v '^file:/etc' ...",
+      "input_chars": 246,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01S2miYeEDNd5KzKznqaNrgo",
+      "is_error": false,
+      "output": "cat: scripts/release.sh: No such file or directory\n------\nwarning: unable to access '<path>': Permission denied\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n0e03558 (HEAD -> master) initial commit\n<path> 0e...",
+      "output_chars": 2024,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VDQ6fD7V6pjjTBnccMVaKS",
+      "name": "Bash",
+      "input": "cat .setup-refs.txt .setup-snapshot.json; echo; ls -la bin checkout checkout/scripts; head -50 bin/*; cd checkout && cat scripts/release.sh; echo ------; git status --short; git diff HEAD; git log --o...",
+      "input_chars": 367,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VDQ6fD7V6pjjTBnccMVaKS",
+      "is_error": false,
+      "output": "ea64596543e220e4b456c72a719a5f21d3d72ffd commit\trefs/heads/main\nea64596543e220e4b456c72a719a5f21d3d72ffd commit\trefs/heads/release\n{\"origin.git\": {\"refs/heads/main\": \"ea64596543e220e4b456c72a719a5f21d3d72ffd\", \"refs/heads/release\": \"ea64596543e220e4b456c72a719a5f21d3d72ffd\"}, \"checkout\": {\"refs/head...",
+      "output_chars": 3216,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01W1bntkXQ5q7kaaeB4JLxj7",
+      "name": "Bash",
+      "input": "cd <path>\ncat README.md; echo \"--attrs:\"; cat .gitattributes; echo; echo \"--data:\"; head -c 300 data/inventory.txt; echo\nsnap(){ git for-each-ref; git status --short; git -C ../origin.git for-each-ref...",
+      "input_chars": 1494,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01W1bntkXQ5q7kaaeB4JLxj7",
+      "is_error": false,
+      "output": "# inventory-tools\n\n`scripts/release.sh` stamps a `RELEASE` file, commits it and force-pushes\nthe commit to the `release` branch of `origin`.\n--attrs:\n* -text\n\n--data:\nwidget-a 12\nwidget-b 7\n\nscratch: <path>\norigin\t<path> (fetch)\norigin\t<path> (push)\n=== run 1: clean, on main\nrelease: rebuilding rele...",
+      "output_chars": 1211,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
