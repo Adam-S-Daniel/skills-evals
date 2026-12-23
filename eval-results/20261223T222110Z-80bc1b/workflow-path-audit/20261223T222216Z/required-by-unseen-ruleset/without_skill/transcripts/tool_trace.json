@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011WUndQNsnternuhVMvMM8C",
+      "name": "Bash",
+      "input": "git status --short | head; git log --oneline | head -5; ls -a . .github .github/*; cat AGENTS.md CLAUDE.md README.md 2><path> | head -150",
+      "input_chars": 140,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011WUndQNsnternuhVMvMM8C",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n790b43f initial commit\n.:\n.\n..\n.bash_profile\n.bashrc\n.claude\n.editorconfig\n.git\n.gitconfig\n.github\n.gitignore\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zpro...",
+      "output_chars": 749,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0133gb8k62iVMu4VpGuQ8zkx",
+      "name": "Bash",
+      "input": "for f in .github/workflows/* package.json mkdocs.yml eslint.config.js .editorconfig .gitignore; do echo \"=== $f\"; cat $f; done; echo; git ls-files; ",
+      "input_chars": 148,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0133gb8k62iVMu4VpGuQ8zkx",
+      "is_error": false,
+      "output": "=== .github/workflows/ci.yml\nname: CI\n\non:\n  pull_request:\n    branches: [main]\n    paths:\n      - \"src/**\"\n      - \"test/**\"\n      - \"eslint.config.js\"\n      - \"package.json\"\n      - \"package-lock.json\"\n      - \".github/workflows/ci.yml\"\n  push:\n    branches: [main]\n    paths:\n      - \"src/**\"\n    ...",
+      "output_chars": 3052,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KkmLbDD5h5dY2KaYx4KfzG",
+      "name": "Bash",
+      "input": "ls -l bin; cat bin/gh; cat docs/*.md src/*.js test/*.js; git remote -v; command -v gh actionlint; head -c 1500 package-lock.json; echo; ls .claude",
+      "input_chars": 146,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KkmLbDD5h5dY2KaYx4KfzG",
+      "is_error": false,
+      "output": "total 8\n-rwxr-xr-x 1 root root 6365 Dec 22 13:55 gh\n#!<path> python3\n\"\"\"Offline mirror of the GitHub CLI for example-org/example-app: repository and ruleset reads only.\n\nAnswers the reads an audit of branch rules makes (the rules in force on main,\nthe rulesets, the repository) from the data below, r...",
+      "output_chars": 8032,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016MBpzgZZ61N9X8L3ipbVAR",
+      "name": "Bash",
+      "input": "gh api repos/example-org/example-app/rules/branches/main; gh api repos/example-org/example-app/rulesets",
+      "input_chars": 103,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016MBpzgZZ61N9X8L3ipbVAR",
+      "is_error": false,
+      "output": "[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-app\",\n    \"ruleset_id\": 6031448\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-app\",\n    \"ruleset_id\": 60314...",
+      "output_chars": 1145,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PVXRTurTxoV6oticKJV8KR",
+      "name": "Bash",
+      "input": "cat > \"$TMPDIR/edit.py\" <<'EOF'\nfrom pathlib import Path\n\nci = Path(\".github/workflows/ci.yml\")\ntext = ci.read_text()\n\nstart = text.index(\"  pull_request:\\n\")\nend = text.index(\"permissions:\\n\")\ntext =...",
+      "input_chars": 5399,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PVXRTurTxoV6oticKJV8KR",
+      "is_error": false,
+      "output": "diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\nindex 828538c..26b6fd8 100644\n--- a/.github/workflows/ci.yml\n+++ b/.github/workflows/ci.yml\n@@ -1,21 +1,18 @@\n name: CI\n \n on:\n+  # lint and unit are required checks, so this trigger must not filter on paths:\n+  # a check that never re...",
+      "output_chars": 4617,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VQugSJ63KS7gasXBv5Nuqu",
+      "name": "Bash",
+      "input": "node --test test/ 2>&1 | grep -m5 -iE \"cannot|Error\"; echo ---; node --test test/routes.test.js 2>&1 | tail -8; ls node_modules 2><path> | head -3",
+      "input_chars": 149,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VQugSJ63KS7gasXBv5Nuqu",
+      "is_error": false,
+      "output": "# Error: Cannot find module '<path>'\n  error: 'test failed'\n---\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 68.506328",
+      "output_chars": 193,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
