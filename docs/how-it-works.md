@@ -250,7 +250,10 @@ the Loop worker still wait. The key is a date, so the exception ends by itself.
 2026-12-23): inside its window an eval fire is bounded only by the account's
 weekly meter, at the block's own stop, and not by the weekly cap. A pressed
 reset ends it at once, listed in `evals/account-week.yml` or only seen in the
-meter, and so does its `until`. Every other mode keeps the cap.
+meter, and so does its `until`. With `improve_fires: true` in the block
+(Adam, later the same day) improve and guidance-improve fires get the same
+bound, with no pace hold and no improve cap, and `hold` lets the Loop worker
+fire. Every other mode keeps the cap.
 
 The hold does not leave evals nothing when the owner's own use passes the
 stop over a week. It compares the reading with a line that rises through the
@@ -772,7 +775,12 @@ Every plan while down lists a `routine-down` item (no fixture names), and
 the step summary says `Routine down: probe only`; with no schedulable
 cell at all the plan is not held. The
 dispatch job fires one leg at a time, waits while three fires are in flight,
-and spaces fires a minute apart; improve fires go last.
+and spaces fires a minute apart; improve fires go last. While
+`improve_fires` is open they go first, up to three a plan, in three slots of
+their own. While evals may run ahead of the pace line, one eval fire can run
+its cell up to three times (`repeats`), because the routine's hourly start
+limit, not usage, is what holds the sweep back; each repeat is its own paired
+run, and none starts that would not finish inside the fire's usual time.
 
 ### The trigger lane
 
