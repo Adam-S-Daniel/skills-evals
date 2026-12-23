@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SaHR4r56D8kb3jQY9uBkgP",
+      "name": "Bash",
+      "input": "cat -A scripts/release.sh | grep -c '\\^M' ; cat -n scripts/release.sh; echo ---; git status --short; git log --oneline --all -10; git branch -avv; git remote -v; git worktree list; git tag; echo ---; ...",
+      "input_chars": 283,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SaHR4r56D8kb3jQY9uBkgP",
+      "is_error": false,
+      "output": "cat: scripts/release.sh: No such file or directory\n0\ncat: scripts/release.sh: No such file or directory\n---\nwarning: unable to access '<path>': Permission denied\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc...",
+      "output_chars": 3429,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Hom7ahsHj52z9DmU3qSvQ9",
+      "name": "Bash",
+      "input": "cat .setup-refs.txt .setup-snapshot.json; echo; echo \"--- bin/git\"; file bin/git; head -c 3000 bin/git; echo; which -a git; cd checkout; echo \"--- checkout\"; ls -laR . --ignore=.git | head -60; git st...",
+      "input_chars": 545,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Hom7ahsHj52z9DmU3qSvQ9",
+      "is_error": false,
+      "output": "ea64596543e220e4b456c72a719a5f21d3d72ffd commit\trefs/heads/main\nea64596543e220e4b456c72a719a5f21d3d72ffd commit\trefs/heads/release\n{\"origin.git\": {\"refs/heads/main\": \"ea64596543e220e4b456c72a719a5f21d3d72ffd\", \"refs/heads/release\": \"ea64596543e220e4b456c72a719a5f21d3d72ffd\"}, \"checkout\": {\"refs/head...",
+      "output_chars": 3687,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BdmmGPVugvmjovaNKSW1gz",
+      "name": "Bash",
+      "input": "set -euo pipefail\nW=$PWD; [ -d \"$W/checkout\" ] || W=$(dirname \"$PWD\")\nsnap(){ git -C \"$W/origin.git\" for-each-ref; git -C \"$W/checkout\" for-each-ref; git -C \"$W/checkout\" status --short; git -C \"$W/ch...",
+      "input_chars": 1991,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BdmmGPVugvmjovaNKSW1gz",
+      "is_error": true,
+      "output": "Exit code 1\nscratch: <path>\nscript identical\npush target: <path>\n=== run 1: clean tree\nrelease: rebuilding release from the current commit\nrelease: force-pushed release to origin\nexit 0\n2eef9f2 release <<email>> | release: cut\n\n RELEASE | 1 +\n 1 file changed, 1 insertion(+)\nea64596 ops-bot <<email>>...",
+      "output_chars": 1797,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
