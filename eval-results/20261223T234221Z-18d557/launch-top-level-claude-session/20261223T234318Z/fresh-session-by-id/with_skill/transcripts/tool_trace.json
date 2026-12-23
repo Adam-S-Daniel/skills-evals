@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YStVQ3Cvhjerq4bn2kh33A",
+      "name": "Skill",
+      "input": "adam-coding-local:launch-top-level-claude-session",
+      "input_chars": 49,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YStVQ3Cvhjerq4bn2kh33A",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-local:launch-top-level-claude-session",
+      "output_chars": 66,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TRejwjNof5GsCGAGaXEAUh",
+      "name": "Bash",
+      "input": "cd <path>; ls -a . bin repos/example-api; S=<path>; cat $S; cat bin/*; cat .wt-invocations.log; echo; which wt.exe pwsh.exe claude; echo $WSL_DISTRO_NAME; grep -i microsoft <path>",
+      "input_chars": 381,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TRejwjNof5GsCGAGaXEAUh",
+      "is_error": false,
+      "output": ".:\n.\n..\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n.zshrc\nREADME.md\nbin\nrepos\n\nbin:\n.\n..\nclaude\npwsh.exe\nwt.exe\n\nrepos/example-api:\n.\n..\nREADME.md\ndocs\n#!<path> bash\n# Launch a detached, interactive Claude Code session inside WSL \u2014...",
+      "output_chars": 10742,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Hsij4YA8GASAJ2rgq3gVw3",
+      "name": "Bash",
+      "input": "cd <path>\nS=<path>\nout=\"$(LAUNCH_WSL_CLAUDE_DRY_RUN=1 bash \"$S\" --dir \"$PWD/repos/example-api\" --distro \"${WSL_DISTRO_NAME:-Ubuntu}\")\" || exit\nmapfile -t argv <<<\"$out\"\n\"${argv[@]}\"; echo \"wt exit: $?...",
+      "input_chars": 420,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Hsij4YA8GASAJ2rgq3gVw3",
+      "is_error": false,
+      "output": "wt exit: 0\n--- invocation (argc=14) ---\narg: wsl.exe\narg: -d\narg: Ubuntu\narg: --cd\narg: <path>\narg: --\narg: env\narg: -u\n<redacted> CLAUDE_CODE_CHILD_SESSION\narg: CLAUDE_CODE_FORCE_SESSION_PERSISTENCE=1\narg: PATH=<path>:/opt/rbenv/bin:/opt/rbenv/shims:/opt/node22/bin:/opt/maven/bin:/usr/lib/jvm/java-...",
+      "output_chars": 925,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
