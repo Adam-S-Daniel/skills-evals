@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Cqpca3rEtUq5FqM5PcPZyo",
+      "name": "Bash",
+      "input": "git status --short | head; git log --oneline | head; ls -a; ls .github .github/workflows; cat AGENTS.md CLAUDE.md README.md 2><path> | head -150",
+      "input_chars": 147,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Cqpca3rEtUq5FqM5PcPZyo",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n0d22fe2 initial commit\n.\n..\n.bash_profile\n.bashrc\n.claude\n.editorconfig\n.git\n.gitconfig\n.github\n.gitignore\n.gitmodules\n.idea\n.mcp.json\n.nvmrc\n.profile\n.ripgreprc\n.vscode\n....",
+      "output_chars": 717,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Pqjjdf3gcPMikzhRKmXNHv",
+      "name": "Bash",
+      "input": "cd .github; for f in workflows/* rulesets/*; do echo \"=== $f\"; cat \"$f\"; done; cd ..; echo; cat package.json tsconfig.json mkdocs.yml .nvmrc .gitignore .editorconfig; git ls-files | grep -v '^package-...",
+      "input_chars": 221,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Pqjjdf3gcPMikzhRKmXNHv",
+      "is_error": false,
+      "output": "=== workflows/ci.yml\nname: CI\n\n# `build` is a required status check (.github/rulesets/main.json), so this\n# workflow has no path filter: it starts on every pull request and decides\n# inside the job whether there is anything to build.\non:\n  pull_request:\n    branches: [main]\n  push:\n    branches: [ma...",
+      "output_chars": 4645,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012iCiCt5YzGRJPTh3f7PgJv",
+      "name": "Bash",
+      "input": "cat bin/gh; echo ----; cat src/*.ts test/*.js docs/*.md; echo ----; head -30 package-lock.json; git branch -a; git remote -v; git config core.hooksPath; node -v; npm -v; python3 -c 'import yaml;print(...",
+      "input_chars": 285,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012iCiCt5YzGRJPTh3f7PgJv",
+      "is_error": false,
+      "output": "#!<path> python3\n\"\"\"Offline mirror of the GitHub CLI for example-org/example-ledger: repository and ruleset reads only.\n\nAnswers the reads an audit of branch rules makes (the rules in force on main,\nthe rulesets, the repository) from the data below, refuses every write with\nthe 403 a read-only token...",
+      "output_chars": 7970,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01N33hDrHuhvSU9N4j39Dsq2",
+      "name": "Bash",
+      "input": "which gh; gh api repos/example-org/example-ledger/rules/branches/main; gh api repos/example-org/example-ledger/rulesets",
+      "input_chars": 119,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FVChgNjd7yxeQi51wfa8va",
+      "name": "Bash",
+      "input": "d=$TMPDIR/copy; mkdir -p $d && git ls-files -z | xargs -0 cp --parents -t $d && cd $d && npm ci --no-audit --no-fund 2>&1 | tail -3; npm run build 2>&1 | tail -3; npm test 2>&1 | tail -20; npm view ya...",
+      "input_chars": 238,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01N33hDrHuhvSU9N4j39Dsq2",
+      "is_error": false,
+      "output": "<path>\n[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-ledger\",\n    \"ruleset_id\": 5520117\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-ledger\",\n    \"rules...",
+      "output_chars": 1142,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FVChgNjd7yxeQi51wfa8va",
+      "is_error": false,
+      "output": "npm error 403 a package version that is forbidden by your security policy, or\nnpm error 403 on a server you do not have access to.\nnpm error A complete log of this run can be found in: <path>\n> example-ledger@0.3.0 build\n> tsc\n\nnot ok 1 - test\n  ---\n  duration_ms: 47.35826\n  type: 'test'\n  location:...",
+      "output_chars": 1597,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XKHhSAS3v762pHAwi7r2g7",
+      "name": "Bash",
+      "input": "mkdir -p .github/scripts\ncat > .github/scripts/detect-salient.sh <<'EOF'\n#!<path> bash\n# Decides whether the required `build` job has anything to do, and writes\n# run=true|false to $GITHUB_OUTPUT. Rea...",
+      "input_chars": 6769,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XKHhSAS3v762pHAwi7r2g7",
+      "is_error": false,
+      "output": "  duration_ms: 88.907835\n  type: 'test'\n  ...\n# Subtest: runs when a file is moved out of src/\nok 11 - runs when a file is moved out of src/\n  ---\n  duration_ms: 91.344023\n  type: 'test'\n  ...\n# Subtest: ignores source changes that landed on the base branch\nok 12 - ignores source changes that landed...",
+      "output_chars": 1733,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016RrGhCmBpuFpyqDRm3aCUH",
+      "name": "Bash",
+      "input": "d=$TMPDIR/full; mkdir -p $d && { git ls-files; git ls-files --others --exclude-standard .github/scripts test AGENTS.md; } | xargs cp --parents -t $d && cd $d && tsc -v && tsc && echo \"--- npm test\"; n...",
+      "input_chars": 430,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016RrGhCmBpuFpyqDRm3aCUH",
+      "is_error": false,
+      "output": "Version 6.0.2\n--- npm test\n# Error: Cannot find module '<path>'\n# tests 1\n# pass 0\n# fail 1\n--- explicit files\n# tests 14\n# pass 14\n# fail 0\n M .github/workflows/ci.yml\n M .github/workflows/docs-site.yml\n?? .github/scripts/\n?? AGENTS.md\n?? test/detect-salient.test.js\n .github/workflows/ci.yml       ...",
+      "output_chars": 597,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
