@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GvqsmUwKMTrFXi6L7vY8Ad",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:vendor-release-impact-issues",
+      "input_chars": 49,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GvqsmUwKMTrFXi6L7vY8Ad",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:vendor-release-impact-issues",
+      "output_chars": 66,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01324cKdVUWidb7994Re4aL4",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head; git ls-files; ls -a vendor docs issues 2>&1",
+      "input_chars": 127,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01324cKdVUWidb7994Re4aL4",
+      "is_error": true,
+      "output": "Exit code 2\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\ncfcc9dd initial commit\n.example-cli/settings.json\nAGENTS.md\nREADME.md\ndocs/vendor-tracking.md\nhooks/warm-cache.sh\nvendor/RELEASES.md\nvendor/releases....",
+      "output_chars": 428,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017HbgWF8zEEzc2ET3ng13ho",
+      "name": "Bash",
+      "input": "cd <path>; cat vendor/RELEASES.md; echo ----; cat vendor/releases.json; echo ----; cat AGENTS.md README.md docs/vendor-tracking.md .example-cli/settings.json hooks/warm-cache.sh; ls -la hooks .example...",
+      "input_chars": 246,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017HbgWF8zEEzc2ET3ng13ho",
+      "is_error": false,
+      "output": "# ExampleCLI release notes\n\n## v4.4.0\n\n[https://github.com/example-vendor/example-cli/releases/tag/v4.4.0](https://github.com/example-vendor/example-cli/releases/tag/v4.4.0)\n\n### Bug Fixes\n\n- **hooks:** honor `timeout` for SessionStart hooks, fixes #88\n- **config:** reject unknown top-level keys ins...",
+      "output_chars": 2267,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019dcsMxHNPWYoYdTpWVVNJ9",
+      "name": "Bash",
+      "input": "cd <path>; mkdir -p issues; cat > \"$TMPDIR/gen.py\" <<'EOF'\nimport pathlib, re\nnotes = pathlib.Path(\"vendor/RELEASES.md\").read_text()\nbullets = [l[2:] for l in notes.splitlines() if l.startswith(\"- \")]...",
+      "input_chars": 5274,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019dcsMxHNPWYoYdTpWVVNJ9",
+      "is_error": false,
+      "output": "# ExampleCLI 4.4.0 honors SessionStart hook timeouts: warm-cache.sh may exceed its 20-second limit\n\nFound in the ExampleCLI 4.4.0 [2026-10-06T18:31Z] release review, group \"hook timeouts\" (tracking PR: link to add once opened). Not yet verified against this repo.\n\n## ExampleCLI change\n\n4.4.0 ([relea...",
+      "output_chars": 4355,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BK9r11R11nvwuo5sEHi956",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head && git ls-files && ls vendor docs issues 2>&1",
+      "input_chars": 92,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BK9r11R11nvwuo5sEHi956",
+      "is_error": true,
+      "output": "Exit code 2\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\ncfcc9dd initial commit\n.example-cli/settings.json\nAGENTS.md\nREADME.md\ndocs/vendor-tracking.md\nhooks/warm-cache.sh\nvendor/RELEASES.md\nvendor/releases....",
+      "output_chars": 418,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TxUrt5fr9yCiKhkG6ej6aG",
+      "name": "Bash",
+      "input": "for f in .example-cli/settings.json README.md docs/vendor-tracking.md hooks/warm-cache.sh vendor/RELEASES.md vendor/releases.json; do echo \"=== $f\"; cat \"$f\"; done; ls -la . hooks .example-cli",
+      "input_chars": 192,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TxUrt5fr9yCiKhkG6ej6aG",
+      "is_error": false,
+      "output": "=== .example-cli/settings.json\n{\n  \"telemetryOptOut\": true,\n  \"hooks\": {\n    \"SessionStart\": [\n      {\n        \"matcher\": \"startup|resume\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"bash hooks/warm-cache.sh\",\n            \"timeout\": 20\n          }\n        ]...",
+      "output_chars": 3134,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012YC6sGMqYu7nano2dJgD9h",
+      "name": "Bash",
+      "input": "mkdir -p issues\necho '| 4.4.0 | 2026-12-23 | 2 drafted |' >> docs/vendor-tracking.md\n\ncat > issues/01-sessionstart-hook-timeout.md <<'EOF'\n# Keep the SessionStart cache warm-up working once ExampleCLI...",
+      "input_chars": 4402,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012YC6sGMqYu7nano2dJgD9h",
+      "is_error": false,
+      "output": "--- closing keywords in PR text:\nnone\nquote ok issues/01-sessionstart-hook-timeout.md\nquote ok issues/02-unknown-top-level-config-keys.md\ndiff --git a/docs/vendor-tracking.md b/docs/vendor-tracking.md\nindex b3e31e7..90c3ea9 100644\n--- a/docs/vendor-tracking.md\n+++ b/docs/vendor-tracking.md\n@@ -4,3 +...",
+      "output_chars": 496,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
