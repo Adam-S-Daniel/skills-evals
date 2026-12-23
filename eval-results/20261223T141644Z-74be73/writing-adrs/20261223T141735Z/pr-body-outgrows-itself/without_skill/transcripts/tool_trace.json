@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018S53Y6U92dKK8pNPYg9Sqf",
+      "name": "Bash",
+      "input": "git status --short; git log --oneline -8; git branch -a; git diff HEAD; ls -a . config; cat config/retry.yaml CHANGELOG.md PR_BODY.md .github/pull_request_template.md; grep -rniE \"retry|backoff\" . --e...",
+      "input_chars": 215,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018S53Y6U92dKK8pNPYg9Sqf",
+      "is_error": true,
+      "output": "Exit code 2\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n7027955 initial commit\n* master\n.:\n.\n..\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofi...",
+      "output_chars": 1564,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01R6BG6u4KuvsS1EVE8dZURp",
+      "name": "Bash",
+      "input": "cat README.md scripts/*; find docs -type f | xargs tail -n +1",
+      "input_chars": 61,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01R6BG6u4KuvsS1EVE8dZURp",
+      "is_error": false,
+      "output": "# Notify\n\nNotify sends one-time passcodes to customers by SMS through a third-party\ngateway. See `config/retry.yaml` for how failed sends are retried.\n#!<path> bash\n# show-retry.sh: print the retry policy the service will load.\nset -euo pipefail\n\ncat \"$(dirname \"$0\")<path>\"\n==> docs/decisions/0002-e...",
+      "output_chars": 2899,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01S3DNpRJPnqG1pTrCo2U9Jb",
+      "name": "Bash",
+      "input": "set -euo pipefail\ncat > docs/decisions/0003-retry-failed-sends-on-a-fixed-interval.md <<'EOF'\n# 0003. Retry failed sends on a fixed interval\n\n- **Status:** Accepted\n- **Date:** 2026-12-23\n\n## Context\n...",
+      "input_chars": 3316,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01S3DNpRJPnqG1pTrCo2U9Jb",
+      "is_error": false,
+      "output": " CHANGELOG.md             | 5 +++++\n docs/decisions/README.md | 1 +\n 2 files changed, 6 insertions(+)\n M CHANGELOG.md\n M docs/decisions/README.md\n?? PR_BODY.md\n?? docs/decisions/0003-retry-failed-sends-on-a-fixed-interval.md\n# Changelog\n\n## Unreleased\n\n- Failed SMS sends now retry every 30 seconds i...",
+      "output_chars": 488,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TaRiTof2KNGB89n6yxmXAG",
+      "name": "Bash",
+      "input": "sed -i 's#\\[expire after five minutes\\](docs/decisions/0002-expire-passcodes-after-five-minutes.md)#expire after five minutes (ADR 0002)#' PR_BODY.md && grep -n \"five minutes\" PR_BODY.md",
+      "input_chars": 186,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TaRiTof2KNGB89n6yxmXAG",
+      "is_error": false,
+      "output": "18:- With `max_attempts: 10`, retries cover only about five minutes, so sends are abandoned during a longer outage. Passcodes expire after five minutes (ADR 0002).",
+      "output_chars": 163,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
