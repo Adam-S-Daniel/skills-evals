@@ -4658,7 +4658,8 @@ def gather(args, now: datetime) -> dict:
     held = sum(1 for c in cells if c["hold_reason"] == HOLD_PRIVATE)
     if held:
         print(f"{held} private cells held")  # a count only: no name in the log
-    return {"policy": gates_doc["policy"], "reservation": state["reservation"],
+    return under_cap_exception({
+            "policy": gates_doc["policy"], "reservation": state["reservation"],
             "overrun": limits["per_run_overrun"], "improve_charge": state["improve_charge"],
             "room": guard.room(state, "eval"),
             # The guard reserves each eval fire in full, so it refuses all of
@@ -4708,7 +4709,21 @@ def gather(args, now: datetime) -> dict:
             "skill_edit_lessons": lesson_evidence.skill_evidence(args.lessons, "skill-edit"),
             # THE BATCH: only with --batch-policy (the weekly workflow's).
             **batch_inputs(args, registries, limits, now, state["cap"]),
-            "private_skills": private_skills(evals_dir)}
+            "private_skills": private_skills(evals_dir)}, state)
+
+
+def under_cap_exception(ctx: dict, state: dict) -> dict:
+    """`ctx` while evals may pass the weekly cap (allowance_guard.py, "Cap
+    exception"), else `ctx` itself. The batch rations that cap, so meanwhile
+    it holds no subject back; its open record stays and applies again after.
+    `room` is then an eval fire's alone: an improve fire keeps the cap, so
+    one the cap refuses is held as the pace hold holds it."""
+    if not state.get("cap_exception"):
+        return ctx
+    print("batch: not applied while evals may pass the weekly cap")
+    held = state["pace_hold"] or guard.room(state) + guard.EPSILON < state["improve_charge"]
+    return {**ctx, "batch_policy": None,
+            "improve_state": {**ctx["improve_state"], "pace_hold": held}}
 
 
 def batch_inputs(args, registries: dict, limits: dict, now: datetime,

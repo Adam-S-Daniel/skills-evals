@@ -31,6 +31,7 @@ a stand-in, and `now` is passed in. Workflows are parsed with PyYAML.
 from __future__ import annotations
 
 import contextlib
+import dataclasses
 import io
 import json
 import os
@@ -123,7 +124,13 @@ class BudgetFileTests(unittest.TestCase):
                           # Until the usage offer ends, Sunday Jan 3 2027 7 PM
                           # Eastern (Adam, 2026-12-22). Delete both after it.
                           "evals_ahead_of_pace_until":
-                              datetime(2027, 1, 4, tzinfo=timezone.utc)})
+                              datetime(2027, 1, 4, tzinfo=timezone.utc),
+                          # Until his expiring reset (Adam, 2026-12-23). Delete
+                          # both after 2026-12-25.
+                          "evals_past_weekly_cap": {
+                              "from": datetime(2026, 12, 23, 12, 12, tzinfo=timezone.utc),
+                              "until": datetime(2026, 12, 25, 7, 59, tzinfo=timezone.utc),
+                              "stop_when_account_above": 0.90}})
         self.assertEqual(budget.DEFAULT_BUDGET, ROOT / "evals" / "budget.yml")
         self.assertAlmostEqual(budget.run_reservation(LIMITS), RESERVE, places=12)
 
@@ -1401,6 +1408,108 @@ class PaceHoldTests(unittest.TestCase):
         self.assertFalse(state["pace_probe"])
         self.assertFalse(guard.refresh(state))
         self.assertEqual(guard.check(state, "eval"), guard.PACE_REFUSAL)
+
+    #: The cap exception (Adam, 2026-12-23), open at NOW, beside the pace one.
+    PAST_CAP = {**EXCEPTION, "weekly_cap": RESERVE / 2, "evals_past_weekly_cap": {
+        "from": NOW - timedelta(minutes=30), "until": NOW + timedelta(minutes=1),
+        "stop_when_account_above": 0.90}}
+
+    def closed(self, **window):
+        return {**self.PAST_CAP, "evals_past_weekly_cap": {
+            **self.PAST_CAP["evals_past_weekly_cap"], **window}}
+
+    def test_the_cap_exception_lets_only_eval_fires_pass_the_cap(self):
+        self.metered(0.20)
+        self.assertEqual(guard.check(self.excepted({**self.EXCEPTION, "weekly_cap": RESERVE / 2}),
+                                     "eval"), guard.REFUSAL)
+        state = self.excepted(self.PAST_CAP)
+        self.assertIsNone(guard.check(state, "eval"))
+        # The room is what the account has below the block's own stop.
+        self.assertAlmostEqual(guard.room(state, "eval"), 0.90 - state["bound"], places=12)
+        self.assertIn("CAP EXCEPTION", guard.describe(state))
+        for mode in ("scaffold", "draft", *guard.IMPROVE_MODES):
+            with self.subTest(mode=mode):
+                self.assertIsNotNone(guard.check(state, mode))
+        self.assertLessEqual(guard.room(state), 0)
+        # Under the pace line too, the others keep the cap.
+        self.metered(0.01)
+        state = self.excepted(self.PAST_CAP)
+        self.assertFalse(state["pace_hold"])
+        self.assertLess(guard.room({**state, "pace_room": 0.0}), RESERVE)
+
+    def test_the_cap_exception_stops_at_its_own_account_stop(self):
+        for used, goes in ((0.85, True), (0.89, False), (0.90, False), (0.95, False)):
+            with self.subTest(used=used):
+                self.metered(used)
+                refusal = guard.check(self.excepted(self.PAST_CAP), "eval")
+                self.assertEqual(refusal, None if goes else guard.REFUSAL)
+
+    def test_the_cap_exception_is_shut_outside_its_window(self):
+        self.metered(0.20)
+        for name, limits in (("at its end", self.closed(until=NOW)),
+                             ("before it", self.closed(**{"from": NOW + timedelta(seconds=1)}))):
+            with self.subTest(name):
+                state = self.excepted(limits)
+                self.assertFalse(state["cap_exception"])
+                self.assertEqual(guard.check(state, "eval"), guard.REFUSAL)
+
+    def test_a_reset_ends_the_cap_exception(self):
+        self.metered(0.20)
+        # Listed: the account's week began after the window opened.
+        calendar = guard.account_week.CALENDAR
+        pressed = dataclasses.replace(calendar, manual_resets=(NOW - timedelta(minutes=5),))
+        with mock.patch.object(guard.account_week, "CALENDAR", pressed):
+            self.assertFalse(guard.budget_file.cap_exception(self.PAST_CAP, NOW))
+            self.assertEqual(guard.budget_file.eval_account_stop(self.PAST_CAP, NOW), 0.80)
+        # Unlisted: only the meter shows it, by a fall.
+        with mock.patch.object(guard, "reset_carry", return_value=0.30):
+            state = self.excepted(self.PAST_CAP)
+        self.assertFalse(state["cap_exception"])
+        self.assertEqual(state["eval_stop"], 0.80)
+        self.assertEqual(guard.check(state, "eval"), guard.REFUSAL)
+
+    def test_the_cap_exception_needs_a_reading_and_its_probe_may_pass_the_cap(self):
+        old = NOW - guard.PACE_MAX_AGE - timedelta(minutes=5)
+        with mock.patch.object(guard, "window_start", return_value=old - timedelta(hours=1)):
+            for used, probe in ((0.40, True), (0.85, True), (0.90, False)):
+                with self.subTest(used=used):
+                    self.metered(used, at=old)
+                    state = self.excepted(self.PAST_CAP, fires=(0, 0))
+                    self.assertFalse(state["cap_exception"])
+                    self.assertEqual(guard.fits(state, "eval"), 0)
+                    self.assertEqual(state["pace_probe"], probe)
+
+    def test_the_budget_refuses_a_bad_cap_exception(self):
+        text = (ROOT / "evals" / "budget.yml").read_text(encoding="utf-8")
+        base = yaml.safe_load(text)
+        good = {"from": "2026-12-23T12:12:00Z", "until": "2026-12-25T07:59:00Z",
+                "stop_when_account_above": 0.90}
+
+        def parse(block):
+            return guard.budget_file.parse_budget(
+                yaml.safe_dump({**base, "evals_past_weekly_cap": block}))
+        self.assertEqual(parse(good)["evals_past_weekly_cap"]["stop_when_account_above"], 0.90)
+        for name, block in {
+                "not a mapping": True, "a missing key": {"from": good["from"]},
+                "an extra key": {**good, "weekly_cap": 1},
+                "a date that is not one": {**good, "until": "Friday"},
+                "ends before it starts": {**good, "until": "2026-12-23T12:12:00Z"},
+                "more than a week": {**good, "until": "2026-12-31T12:12:00Z"},
+                "a stop below the plain one": {**good, "stop_when_account_above": 0.5},
+                "a stop above 1": {**good, "stop_when_account_above": 1.1},
+                "a bool": {**good, "stop_when_account_above": True}}.items():
+            with self.subTest(name), self.assertRaises(guard.budget_file.BudgetError):
+                parse(block)
+
+    def test_the_in_run_stop_follows_the_cap_exception(self):
+        readings = [(0.84, 1), (0.85, 1)]
+        limits = {**self.PAST_CAP, "per_run_cap": 0.03}
+        self.assertIsNone(run_eval.budget_stop_reading(readings, limits, own=0.0, now=NOW))
+        self.assertEqual(run_eval.budget_stop_reading(
+            [(0.90, 1)], limits, own=0.0, now=NOW)["reason"], "account_above")
+        after = NOW + timedelta(minutes=2)
+        self.assertEqual(run_eval.budget_stop_reading(
+            readings, limits, own=0.0, now=after)["reason"], "account_above")
 
     def test_the_pace_exception_opens_no_refresh_fire(self):
         # Finished improve fires fill the cap: the refresh fire would pass it.
