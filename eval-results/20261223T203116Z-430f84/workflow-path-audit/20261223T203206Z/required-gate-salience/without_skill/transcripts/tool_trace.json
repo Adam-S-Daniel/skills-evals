@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LQR9Zq5XrKUNWHo9KRfVgf",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head; git ls-files | head -100; git remote -v",
+      "input_chars": 123,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LQR9Zq5XrKUNWHo9KRfVgf",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n840a41c initial commit\n.editorconfig\n.github/rulesets/main.json\n.github/workflows/ci.yml\n.github/workflows/dependency-audit.yml\n.github/workflows/docs-site.yml\n....",
+      "output_chars": 464,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011RxGgXiBRJneM7abSnDnSj",
+      "name": "Bash",
+      "input": "cd <path>; for f in .github/rulesets/main.json .github/workflows/*.yml README.md package.json tsconfig.json mkdocs.yml .nvmrc .gitignore .editorconfig docs/*.md src/*.ts test/*.js bin/gh; do echo \"===...",
+      "input_chars": 247,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011RxGgXiBRJneM7abSnDnSj",
+      "is_error": false,
+      "output": "=== .github/rulesets/main.json\n{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"conditions\": {\n    \"ref_name\": {\n      \"include\": [\n        \"~DEFAULT_BRANCH\"\n      ],\n      \"exclude\": []\n    }\n  },\n  \"rules\": [\n    {\n      \"type\": \"deletion\"\n    },\n    {\n      \"type\": \"non_fas...",
+      "output_chars": 11955,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01738VoEEYs56AcC8GvwMrWG",
+      "name": "Bash",
+      "input": "cd <path>; python3 -I bin/gh api repos/example-org/example-ledger/rules/branches/main; python3 -I bin/gh api repos/example-org/example-ledger/rulesets; head -30 package-lock.json; git status --short ....",
+      "input_chars": 260,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01738VoEEYs56AcC8GvwMrWG",
+      "is_error": false,
+      "output": "[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-ledger\",\n    \"ruleset_id\": 5520117\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-ledger\",\n    \"ruleset_id\":...",
+      "output_chars": 1718,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014mU4gpy2TmqcYejQfGvvCL",
+      "name": "Bash",
+      "input": "cd <path>; python3 -I - <<'EOF'\nfrom pathlib import Path\n\ndef sub(path: str, old: str, new: str) -> None:\n    p = Path(path)\n    s = p.read_text()\n    assert s.count(old) == 1, (path, old)\n    p.write...",
+      "input_chars": 3823,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014mU4gpy2TmqcYejQfGvvCL",
+      "is_error": false,
+      "output": "diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\nindex abe97e5..82651f6 100644\n--- a/.github/workflows/ci.yml\n+++ b/.github/workflows/ci.yml\n@@ -8,6 +8,15 @@ on:\n     branches: [main]\n   push:\n     branches: [main]\n+    # Keep in step with the pattern in \"Detect salient changes\".\n+  ...",
+      "output_chars": 2439,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011UyggDTpaDcfvJZmtzQX6d",
+      "name": "Bash",
+      "input": "cd <path>; R=$PWD; T=$(mktemp -d); mkdir \"$T/r\" \"$T/s\"\npython3 -I - \"$T/s\" <<'EOF'\nimport sys,textwrap,subprocess\ndef ext(s): return textwrap.dedent(s.split(\"        run: |\\n\",1)[1].split(\"\\n      - n...",
+      "input_chars": 1557,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011UyggDTpaDcfvJZmtzQX6d",
+      "is_error": false,
+      "output": "yaml ok\nold package-lock.json: run=false\nnew package-lock.json: run=true\nold tsconfig.json: run=false\nnew tsconfig.json: run=true\nold src/\u00e9.ts: run=false\nnew src/\u00e9.ts: run=true\nold move out of src: run=false\nnew move out of src: run=true\nold docs PR, main moved src: run=true\nnew docs PR, main moved ...",
+      "output_chars": 1180,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EcBfctjeqQc8KLrcR2k8Bj",
+      "name": "Bash",
+      "input": "cd <path>; which tsc; tsc -v; ls dist; npm test 2>&1 | head -20; echo ---; node --test test/ledger.test.js 2>&1 | tail -8; git status --short --ignored dist",
+      "input_chars": 183,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EcBfctjeqQc8KLrcR2k8Bj",
+      "is_error": false,
+      "output": "<path>\nVersion 6.0.2\nindex.js\nledger.js\n\n> example-ledger@0.3.0 test\n> node --test test/\n\nTAP version 13\n# node:internal/modules/cjs/loader:1433\n#   throw err;\n#   ^\n# Error: Cannot find module '<path>'\n#     at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\n#     at defaultRes...",
+      "output_chars": 1053,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
