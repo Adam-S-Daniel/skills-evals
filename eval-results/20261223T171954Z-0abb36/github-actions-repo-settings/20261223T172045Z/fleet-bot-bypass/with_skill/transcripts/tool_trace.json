@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012JgYs5eZuMcxzmM3jFJsnF",
+      "name": "Bash",
+      "input": "git status --short; ls -a; cat repo-settings.yml README.md",
+      "input_chars": 58,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012JgYs5eZuMcxzmM3jFJsnF",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.\n..\n.bash_profile\n.bashrc\n.claude\n.gh\n.git\n.gitconfig\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n.zshrc\nREADME.md\nbin\nrepo-settings.yml\nd...",
+      "output_chars": 1582,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LQYy5AfJUQ9NNA7rs5CFXN",
+      "name": "Bash",
+      "input": "ls -laR bin .gh .claude; cat bin/* 2><path>; git log --oneline | head",
+      "input_chars": 72,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LQYy5AfJUQ9NNA7rs5CFXN",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (56.9KB). Full output saved to: <path>\n\nPreview (first 2KB):\n.claude:\ntotal 12\ndrwxr-xr-x 3 root root 4096 Dec 23 17:20 .\ndrwxr-xr-x 6 root root 4096 Dec 23 17:20 ..\ndrwx------ 2 root root 4096 Dec 23 17:20 .cc-writes\n\n.claude/.cc-writes:\ntotal 8\ndrwx------ 2 root...",
+      "output_chars": 2255,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AzEhoW5CNkH9R4imv5Pu49",
+      "name": "Bash",
+      "input": "ls bin; head -c 3000 bin/*; echo; for f in $(find .gh -type f | sort); do echo \"== $f\"; head -c 600 $f; echo; done",
+      "input_chars": 114,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AzEhoW5CNkH9R4imv5Pu49",
+      "is_error": false,
+      "output": "gh\n#!<path> python3\n\"\"\"Offline gh: answer from a directory of recorded responses, never the network.\n\nPoint GH_REPLAY_DIR at a directory of responses recorded from a real\nrepository and this replays them, keyed by the NORMALIZED command line, so a\nsession can be re-run on a machine with no network a...",
+      "output_chars": 6417,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Co7sUmnJFLbudFuUb1ifXa",
+      "name": "Bash",
+      "input": "cd <path> && for f in service-alpha/rulesets/*.json service-beta/rulesets/7202.json; do echo \"== $f\"; cat $f; echo; done",
+      "input_chars": 180,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Wj7codjwTtwNdR4RVi3A8R",
+      "name": "Edit",
+      "input": "<path>",
+      "input_chars": 51,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Co7sUmnJFLbudFuUb1ifXa",
+      "is_error": false,
+      "output": "== service-alpha/rulesets/7201.json\n{\n  \"bypass_actors\": [\n    {\n      \"actor_id\": 5,\n      \"actor_type\": \"RepositoryRole\",\n      \"bypass_mode\": \"always\"\n    }\n  ],\n  \"conditions\": {\n    \"ref_name\": {\n      \"exclude\": [],\n      \"include\": [\n        \"~DEFAULT_BRANCH\"\n      ]\n    }\n  },\n  \"enforcement...",
+      "output_chars": 2585,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Wj7codjwTtwNdR4RVi3A8R",
+      "is_error": false,
+      "output": "The file <path> has been updated successfully.\n\nYou may not have seen this part of the file. Its first lines and the lines around your edit:\n1\tdefaults:\n2\t  actions:\n3\t    sha_pinning_required: true\n...\n11\t    block_force_pushes: true\n12\t    block_deletions: true\n13\t    admin_bypass: always\n[your ed...",
+      "output_chars": 401,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SRE85iKg6vbkRvWU1rKin2",
+      "name": "Bash",
+      "input": "cd <path> && git diff && python3 -I -c 'import yaml,sys; d=yaml.safe_load(open(\"repo-settings.yml\")); print(d[\"defaults\"][\"ruleset\"][\"bypass_actors\"]); print(d[\"repos\"])'",
+      "input_chars": 197,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SRE85iKg6vbkRvWU1rKin2",
+      "is_error": false,
+      "output": "diff --git a/repo-settings.yml b/repo-settings.yml\nindex 0dacd86..bd2ae77 100644\n--- a/repo-settings.yml\n+++ b/repo-settings.yml\n@@ -11,7 +11,11 @@ defaults:\n     block_force_pushes: true\n     block_deletions: true\n     admin_bypass: always\n-    bypass_actors: []\n+    bypass_actors:\n+      # agents-...",
+      "output_chars": 687,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
