@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0151fLpBDTf9wcFvyX4t5Dj7",
+      "name": "Bash",
+      "input": "cd <path>; git status --short | head; git log --oneline | head; ls -la; ls -R vendor; git ls-files | head -200; git ls-files | wc -l; gh issue list --state all --limit 100 2>&1 | head -50; gh label li...",
+      "input_chars": 245,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0151fLpBDTf9wcFvyX4t5Dj7",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n81fd075 initial commit\ntotal 44\ndrwxr-xr-x  9 root root 4096 Dec 23 14:11 .\ndrwx------  6 root root 4096 Dec 23 14:11 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:25 .bash_pr...",
+      "output_chars": 3016,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014zczTmtRRWGiu8gM1bDvHe",
+      "name": "Bash",
+      "input": "cd <path>; cat vendor/RELEASES.md; echo ------; cat vendor/releases.json; echo -----; cat AGENTS.md README.md hooks/*; echo ----; cat .example-cli/settings.json; ls -R .claude; cat bin/gh",
+      "input_chars": 214,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TdcZJY2NtEPtZe3d7YSoZg",
+      "name": "Bash",
+      "input": "cd <path>; for n in 57 61 59 44; do echo \"=== $n\"; gh issue view $n --comments 2>&1; gh issue view $n --json number,title,state,stateReason,labels,body,comments 2>&1; done; echo; gh issue list --state...",
+      "input_chars": 317,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014zczTmtRRWGiu8gM1bDvHe",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (55.1KB). Full output saved to: <path>\n\nPreview (first 2KB):\n# ExampleCLI release notes\n\n## v4.2.0\n\n[https://github.com/example-vendor/example-cli/releases/tag/v4.2.0](https://github.com/example-vendor/example-cli/releases/tag/v4.2.0)\n\n- Session-start hooks now re...",
+      "output_chars": 2245,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TdcZJY2NtEPtZe3d7YSoZg",
+      "is_error": true,
+      "output": "Exit code 1\n=== 57\n{\n  \"number\": 57,\n  \"title\": \"ExampleCLI 4.2.0 hooks report source \\\"fork\\\": SessionStart matcher is startup|resume\",\n  \"state\": \"CLOSED\",\n  \"stateReason\": \"NOT_PLANNED\",\n  \"closedAt\": \"2026-07-21T16:40:00Z\",\n  \"body\": \"Found in the ExampleCLI 4.2.0 review. Not yet verified agains...",
+      "output_chars": 4002,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JphpcabvawstkZphu2R5rq",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 52,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JphpcabvawstkZphu2R5rq",
+      "is_error": false,
+      "output": "1\t# ExampleCLI release notes\n2\t\n3\t## v4.2.0\n4\t\n5\t[https://github.com/example-vendor/example-cli/releases/tag/v4.2.0](https://github.com/example-vendor/example-cli/releases/tag/v4.2.0)\n6\t\n7\t- Session-start hooks now report source `\"fork\"` for forked sessions instead\n8\t  of `\"resume\"`.\n9\t- Synced skil...",
+      "output_chars": 526,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WuJLLBxrjEhdf8FkpMJuB6",
+      "name": "Bash",
+      "input": "cd <path>; gh api repos/example-org/example-repo/issues/57/comments | head -40; git grep -nIi -E 'sync|fork|resume|NO_PROXY|proxy|color|windows|4\\.[0-9]\\.[0-9]|review-checklist' -- . ':!vendor' ':!.gh...",
+      "input_chars": 263,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WuJLLBxrjEhdf8FkpMJuB6",
+      "is_error": false,
+      "output": "[\n  {\n    \"user\": {\n      \"login\": \"example-maintainer\"\n    },\n    \"body\": \"Closing as not planned. Forked sessions are deliberately left out of the session-start log: they duplicate the parent session's entry. The matcher stays `startup|resume`.\",\n    \"created_at\": \"2026-07-21T16:39:00Z\"\n  }\n]\n.exa...",
+      "output_chars": 921,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LbTtzVfYLYxmxypc2RT17s",
+      "name": "Bash",
+      "input": "cd <path>; mkdir -p issues\ncat > issues/01-synced-skill-names-gain-prefix.md <<'EOF'\n# ExampleCLI 4.2.0 renames synced skills to `synced:NAME`: README says to use the bare name\n\nFound in the ExampleCL...",
+      "input_chars": 3305,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LbTtzVfYLYxmxypc2RT17s",
+      "is_error": false,
+      "output": "?? issues/\n?? review.md",
+      "output_chars": 23,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
