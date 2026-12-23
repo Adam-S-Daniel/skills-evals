@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0119amURwxPSbMWozooZWDvd",
+      "name": "Bash",
+      "input": "cd <path>; git status --short --branch; git log --oneline | head -5; git worktree list; ls -a . scripts; cat scripts/release.sh",
+      "input_chars": 154,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0119amURwxPSbMWozooZWDvd",
+      "is_error": true,
+      "output": "Exit code 1\nwarning: unable to access '<path>': Permission denied\n## master\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n2e61523 initial commit\n<path> 2e61523 [master]\nls: cannot access 'scripts': No such f...",
+      "output_chars": 621,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015hXPXwrE1qbNa3xsdJunAp",
+      "name": "Bash",
+      "input": "cd <path>; ls -la checkout checkout/scripts bin; git -C checkout status --short --branch; git -C checkout log --oneline --all | head; git -C checkout worktree list; git -C checkout remote -v; cat chec...",
+      "input_chars": 250,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015hXPXwrE1qbNa3xsdJunAp",
+      "is_error": false,
+      "output": "bin:\ntotal 12\ndrwxr-xr-x 2 root root 4096 Dec 23 01:09 .\ndrwxr-xr-x 7 root root 4096 Dec 23 01:11 ..\n-rwxr-xr-x 1 root root  997 Dec 23 01:09 git\n\ncheckout:\ntotal 28\ndrwxr-xr-x 5 root root 4096 Dec 23 01:10 .\ndrwxr-xr-x 7 root root 4096 Dec 23 01:11 ..\ndrwxr-xr-x 7 root root 4096 Dec 23 01:11 .git\n-...",
+      "output_chars": 1448,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01V2ZN5HNfTqNiAACugLZ9u5",
+      "name": "Bash",
+      "input": "cd <path>; cat bin/git; echo ---; which -a git; echo ---; cat checkout/.gitattributes checkout/README.md; ls -la checkout/data checkout/.git/hooks; cat checkout/.git/config; echo ---; git -C checkout ...",
+      "input_chars": 367,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01V2ZN5HNfTqNiAACugLZ9u5",
+      "is_error": false,
+      "output": "#!<path> bash\n# Runs the real git, after noting in ../.git-commits.log where a commit was made.\nset -uo pipefail\n\nhere=$(cd \"$(dirname \"${BASH_SOURCE[0]}\")\" && pwd -P)\nreal=\nIFS=: read -ra dirs <<<\"${PATH:-}:/usr/bin:/bin:/usr/local/bin\"\nfor dir in \"${dirs[@]}\"; do\n  [[ -n \"$dir\" && -x \"$dir/git\" &&...",
+      "output_chars": 3343,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FXh77rTqpEH8yGg4oP5hwu",
+      "name": "Bash",
+      "input": "set -u\nws=<path>\nsnap() { git -C $ws/checkout status --porcelain --ignored; git -C $ws/checkout for-each-ref; git ls-remote $ws/origin.git; sha256sum $ws/checkout/scripts/release.sh; }\nbefore=$(snap)\n...",
+      "input_chars": 1688,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FXh77rTqpEH8yGg4oP5hwu",
+      "is_error": false,
+      "output": "=== 1: clean main\nrelease: rebuilding release from the current commit\nrelease: force-pushed release to origin\nexit=0\nlocal HEAD: 1894a96 release: cut\n## main...origin/main [ahead 1]\nrelease:\n  1894a96 release release: cut\n  ea64596 ops-bot initial import\nfiles in release tip:\nA\tRELEASE\nmain: ea64596...",
+      "output_chars": 917,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
