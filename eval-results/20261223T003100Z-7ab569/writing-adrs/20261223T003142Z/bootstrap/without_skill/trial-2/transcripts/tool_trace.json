@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FzTAoSLAyVqcXLjRjXjNsx",
+      "name": "Bash",
+      "input": "git log --stat -n 15; git status --short; git ls-files; cat CHANGELOG.md scripts/retry.sh; grep -rniE 'retry|retries|backoff|decision|adr' . --exclude-dir=.git | head -60",
+      "input_chars": 170,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FzTAoSLAyVqcXLjRjXjNsx",
+      "is_error": false,
+      "output": "commit 264cd9f2595e68515b3e0b455992edb65dfde499\nAuthor: <redacted> <<email>>\nDate:   Wed Dec 23 00:31:42 2026 +0000\n\n    initial commit\n\n AGENTS.md        | 10 ++++++++++\n CHANGELOG.md     |  6 ++++++\n README.md        |  5 +++++\n scripts/retry.sh | 29 +++++++++++++++++++++++++++++\n 4 files changed,...",
+      "output_chars": 2771,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DGENwu8MsDAbs1QTDbvUJq",
+      "name": "Bash",
+      "input": "sed -i '11s/.*/# (1s, 2s, 4s, 8s between attempts, 15s of waiting in total) bounds the damage\\n# either way./' scripts/retry.sh && bash -n scripts/retry.sh && git diff -- scripts/retry.sh",
+      "input_chars": 187,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DGENwu8MsDAbs1QTDbvUJq",
+      "is_error": false,
+      "output": "diff --git a/scripts/retry.sh b/scripts/retry.sh\nindex 07493bc..f96ccd5 100755\n--- a/scripts/retry.sh\n+++ b/scripts/retry.sh\n@@ -8,7 +8,8 @@\n # the same runaway-retry failure again, just slower. Failing fast with no\n # retry at all was ruled out too - it would turn every transient blip into a\n # cus...",
+      "output_chars": 558,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
