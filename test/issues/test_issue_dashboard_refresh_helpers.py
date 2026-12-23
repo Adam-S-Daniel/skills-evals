@@ -207,15 +207,16 @@ class RefreshHelpers(unittest.TestCase):
         def row(tid, state, at, resolved=None):
             return {"thread_id": tid, "title": "T " + tid, "state": state, "last_activity_at": at,
                     "resolved": resolved, "session_id": "cse_" + tid[5:]}
-        path, changed = self.home / "inputs" / "threads.json", self.home / "changed.json"
+        path, copies = self.home / "inputs" / "threads.json", [self.home / "c1.json", self.home / "c2.json"]
 
         def run(*args):
             return subprocess.run(["bash", "-c", 'exec python3 -I "$0" "$@"', str(REFRESH / "threads_from_transcripts.py"),
                                    *args], env=_env(self.home), capture_output=True, text=True, timeout=60)
 
-        def merge(rows, listed, total):
-            changed.write_text(json.dumps(rows))
-            return run("--changed", str(changed), "--listed", str(listed), "--total", str(total))
+        def merge(rows, listed, total, second=None):
+            for f, r in zip(copies, (rows, second or rows)):
+                f.write_text(json.dumps(r))
+            return run("--changed", *map(str, copies), "--listed", str(listed), "--total", str(total))
 
         self.assertIn("STOP: inputs/threads.json is missing", run("--window").stderr)
         before = [row("cmsg_a", "working", "2026-01-05T10:00:00Z"), row("cmsg_b", "review_ready", "2026-01-04T10:00:00Z"),
@@ -235,10 +236,19 @@ class RefreshHelpers(unittest.TestCase):
             self.assertIn("STOP: ", r.stderr)
             self.assertIn(why, r.stderr)
             self.assertEqual(json.loads(path.read_text()), before, why)
-        r = merge([a, b, {**d, "status": "active"}], 3, 4)
+        for change in ({"title": "T cmsg_e"}, {"state": "blocked"}, {"session_id": "cse_e"}, {"resolved": True},
+                       {"last_activity_at": "2026-01-05T12:11:00Z"}):
+            r = merge([a, b, d], 3, 4, [a, b, {**d, **change}])
+            self.assertIn(f"STOP: the two copies differ on cmsg_d ({next(iter(change))})", r.stderr)
+            self.assertEqual(json.loads(path.read_text()), before)
+        r = merge([a, b, d], 3, 4, [{**a, "last_activity_at": "2026-01-05T11:01:00Z"}, b, d])
+        self.assertIn("differ on cmsg_a (last_activity_at)", r.stderr)  # only a working thread's time may move
+        self.assertIn("same file twice", run("--changed", str(copies[0]), str(copies[0]), "--listed", "3", "--total", "4").stderr)
+        d2 = {**d, "last_activity_at": "2026-01-05T12:04:00Z"}
+        r = merge([a, b, {**d, "status": "active"}], 3, 4, [d2, b, a])
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("3 changed since 2026-01-05T09:45:00Z, 1 of them new", r.stdout)
-        self.assertEqual(json.loads(path.read_text()), [d, a, b, before[2]])
+        self.assertEqual(json.loads(path.read_text()), [d2, a, b, before[2]])
 
     def test_session_cost_ledger_writes_under_dashboard_home(self):
         item = [{"thread_id": "thread-0001", "session_id": "session_abc", "cost_usd": 2.5}]

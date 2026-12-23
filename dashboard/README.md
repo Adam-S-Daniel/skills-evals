@@ -101,7 +101,8 @@ Steps 0, 4 and 6 to 12 run after them in one Sonnet subagent, which reads those 
 1. **Threads.** Note the current time, call `list_threads` with no `since` or `state` filter and
    follow `next_cursor` through every page, then run
    `python3 -I dashboard/refresh/threads_from_transcripts.py --since <the time you noted>`. It reads
-   those results from the session's transcripts and rebuilds `inputs/threads.json` (`thread_id`,
+   those results from the session's transcripts and rebuilds `inputs/threads.json` (never a patch
+   when the session has transcripts: `thread_id`,
    `title`, `state`, `last_activity_at`, `resolved`, `session_id`), and stops
    when a page is missing. Never retype the full listing.
 
@@ -111,13 +112,15 @@ Steps 0, 4 and 6 to 12 run after them in one Sonnet subagent, which reads those 
    - `python3 -I dashboard/refresh/threads_from_transcripts.py --window` prints a time. Call
      `list_threads` with `since` set to it and `limit: 100`, every page, and note its `total`.
      It returns every thread active or resolved after that time, so rows it leaves out are unchanged.
-   - Write those rows, all of them and only them, as a JSON list with the six fields above to
-     `$REFRESH_WORK/threads_changed.json`, each value copied from the answer (`resolved` is `null`
-     when the row has none).
+   - Two workers do this separately, at the same time, neither seeing the other's file: make that
+     call and write its rows, all of them and only them, as a JSON list with the six fields above,
+     each value copied from the answer (`resolved` is `null` when the row has none), one to
+     `$REFRESH_WORK/threads_changed_1.json`, the other to `threads_changed_2.json`.
    - Call `list_threads` with `limit: 1` and no filter for the full listing's `total`, then run
-     `python3 -I dashboard/refresh/threads_from_transcripts.py --changed "$REFRESH_WORK/threads_changed.json" --listed <the first total> --total <the second>`.
-     It writes nothing unless both counts match. When a thread started between the two calls,
-     do both again.
+     `python3 -I dashboard/refresh/threads_from_transcripts.py --changed "$REFRESH_WORK/threads_changed_1.json" "$REFRESH_WORK/threads_changed_2.json" --listed <the first total> --total <the second>`.
+     It writes nothing unless both counts match and the two copies are identical (a working
+     thread's activity time may differ by up to 10 minutes). When they differ, or a thread
+     started between the calls, both workers copy again; never edit one copy to match the other.
    For each new thread, `get_session` it and add its branch suffix to `inputs/thread_branches.json`.
 2. **Owner messages (ledger).** Read `inputs/owner_messages_read.json` `read_through` and
    `chat_cursor`. Note the current time, then:

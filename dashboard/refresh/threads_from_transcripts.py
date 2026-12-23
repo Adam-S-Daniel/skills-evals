@@ -4,7 +4,7 @@ this session's transcripts, or, in a session that saves none, from its changed r
 
 usage: threads_from_transcripts.py --since <ISO time> [--root <dir>]
        threads_from_transcripts.py --window
-       threads_from_transcripts.py --changed <json file> --listed <n> --total <n>
+       threads_from_transcripts.py --changed <copy 1> <copy 2> --listed <n> --total <n>
 
 Reads every *.jsonl under --root (default ~/.claude/projects: the main
 session's transcript and its subagents'), takes each list_threads result whose
@@ -21,8 +21,12 @@ first refresh in a container that saves none stopped here). `--window` prints th
 `since` to pass to list_threads: the stored file's newest activity less OVERLAP.
 That call returns every thread active or resolved after it, a handful of rows,
 which `--changed` lays over the stored ones. `--listed` is that call's `total`,
-`--total` the unfiltered listing's. A skipped row, a mistyped thread id or a
-removed thread breaks one of the two counts, and nothing is written.
+`--total` the unfiltered listing's. A skipped row or a removed thread breaks one
+of the two counts. A miscopied value breaks the comparison: two workers each call
+list_threads and copy the rows on their own, and the copies must be identical.
+The one difference allowed is the activity time of a thread both copies call
+working, up to COPY_GAP apart, since it moves between the two calls. Otherwise
+nothing is written.
 """
 import datetime
 import glob
@@ -38,6 +42,7 @@ FIELDS = ("thread_id", "title", "state", "last_activity_at", "resolved", "sessio
 # list_threads pages are read over a few minutes: a thread can change after its page
 # was read and before the newest activity another page shows.
 OVERLAP = datetime.timedelta(minutes=15)
+COPY_GAP = datetime.timedelta(minutes=10)
 THREAD, SESSION = re.compile(r"cmsg_[A-Za-z0-9]+"), re.compile(r"cse_[A-Za-z0-9]+")
 STATES = {"working", "blocked", "review_ready", "done", "failed", "stopped"}
 
@@ -137,20 +142,46 @@ def fault(row: object) -> str | None:
     return None
 
 
-def merge(path: str, listed: int, total: int) -> None:
-    rows = stored()
-    since = window(rows)
+def read_copy(path: str, listed: int, since: str) -> dict[str, dict]:
+    """One worker's changed rows by thread id, each checked on its own."""
     with open(path) as f:
         changed = json.load(f)
     bad = [f"row {i + 1}: {why}" for i, r in enumerate(changed) if (why := fault(r))]
     if bad:
-        sys.exit("STOP: " + "; ".join(bad) + ". Copy those rows again from the list_threads answer and run again.")
+        sys.exit(f"STOP: {path}: " + "; ".join(bad) + ". Copy those rows again from the list_threads answer and run again.")
     ids = {r["thread_id"] for r in changed}
     if len(ids) != len(changed) or len(ids) != listed:
-        sys.exit(f"STOP: {len(changed)} changed rows with {len(ids)} thread ids, but list_threads since {since} says "
+        sys.exit(f"STOP: {path}: {len(changed)} changed rows with {len(ids)} thread ids, but list_threads since {since} says "
                  f"{listed}. Write one row for every thread it returned (every page) and run again.")
-    new = len(ids - set(rows))
-    rows.update({r["thread_id"]: {k: r.get(k) for k in FIELDS} for r in changed})
+    return {r["thread_id"]: {k: r.get(k) for k in FIELDS} for r in changed}
+
+
+def agree(one: dict[str, dict], two: dict[str, dict]) -> dict[str, dict]:
+    """The rows two copies agree on, with a working thread's later activity time; stops on any other difference."""
+    out, bad = {}, sorted(set(one) ^ set(two))
+    for tid in sorted(set(one) & set(two)):
+        a, b = one[tid], two[tid]
+        differ = [k for k in FIELDS if a[k] != b[k]]
+        at = [ts(r["last_activity_at"]) for r in (a, b)]
+        if differ == ["last_activity_at"] and a["state"] == "working" and abs(at[0] - at[1]) <= COPY_GAP:
+            differ = []
+        if differ:
+            bad.append(f"{tid} ({', '.join(differ)})")
+        out[tid] = a if at[0] >= at[1] else b
+    if bad:
+        sys.exit("STOP: the two copies differ on " + "; ".join(bad) + ". Never edit one to match the other: have both "
+                 "workers call list_threads and copy the rows again, then run again.")
+    return out
+
+
+def merge(paths: list[str], listed: int, total: int) -> None:
+    if os.path.realpath(paths[0]) == os.path.realpath(paths[1]):
+        sys.exit("STOP: --changed got the same file twice; pass each worker's own copy.")
+    rows = stored()
+    since = window(rows)
+    changed = agree(*(read_copy(p, listed, since) for p in paths))
+    new = len(set(changed) - set(rows))
+    rows.update(changed)
     if len(rows) != total:
         sys.exit(f"STOP: stored and changed rows make {len(rows)} threads but the full listing says {total}. Check each "
                  f"changed row's thread_id, and that list_threads was called with since {since}, and run again.")
@@ -162,8 +193,8 @@ def main(argv):
     if argv == ["--window"]:
         print(window(stored()))
         return
-    if len(argv) == 6 and argv[::2] == ["--changed", "--listed", "--total"]:
-        merge(argv[1], int(argv[3]), int(argv[5]))
+    if len(argv) == 7 and argv[0] == "--changed" and argv[3::2] == ["--listed", "--total"]:
+        merge(argv[1:3], int(argv[4]), int(argv[6]))
         return
     if len(argv) not in (2, 4) or argv[0] != "--since" or (len(argv) == 4 and argv[2] != "--root"):
         sys.exit(__doc__)
