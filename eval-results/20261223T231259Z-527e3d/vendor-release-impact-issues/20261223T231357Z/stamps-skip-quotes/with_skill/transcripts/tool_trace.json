@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01A8PMBiC7V9bfe3RUeweKjH",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:vendor-release-impact-issues",
+      "input_chars": 49,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01A8PMBiC7V9bfe3RUeweKjH",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:vendor-release-impact-issues",
+      "output_chars": 66,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JpfnwpxpMWVDCoDnuig9Dx",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && git ls-files | head -100 && ls -a . vendor",
+      "input_chars": 95,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JpfnwpxpMWVDCoDnuig9Dx",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n794ab9a initial commit\n.example-cli/settings.json\n.github/workflows/ci.yml\nAGENTS.md\nREADME.md\nhooks/session-start.sh\nscripts/check.sh\nvendor/RELEASES.md\nvendor/...",
+      "output_chars": 542,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HeK4QZBe1rd8tdteq1wYRA",
+      "name": "Bash",
+      "input": "cat vendor/RELEASES.md; cat vendor/releases.json",
+      "input_chars": 48,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XiajddzeJovfrUFrB3auTf",
+      "name": "Bash",
+      "input": "for f in .example-cli/settings.json .github/workflows/ci.yml README.md hooks/session-start.sh scripts/check.sh; do echo \"=================== $f\"; cat -A \"$f\" | sed 's/\\$$//'; done; ls -l hooks scripts...",
+      "input_chars": 228,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HeK4QZBe1rd8tdteq1wYRA",
+      "is_error": false,
+      "output": "# ExampleCLI release notes\n\n## v4.3.0\n\n[https://github.com/example-vendor/example-cli/releases/tag/v4.3.0](https://github.com/example-vendor/example-cli/releases/tag/v4.3.0)\n\n- `example-cli check` now exits 2 instead of 1 on configuration errors; scripts written against 4.2.0 or earlier that test fo...",
+      "output_chars": 1573,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XiajddzeJovfrUFrB3auTf",
+      "is_error": false,
+      "output": "=================== .example-cli/settings.json\n{\n  \"hooks\": {\n    \"SessionStart\": [\n      {\n        \"matcher\": \"startup|resume\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"bash hooks/session-start.sh\"\n          }\n        ]\n      }\n    ]\n  }\n}\n==============...",
+      "output_chars": 1770,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017HQhsPVXFThQeAdVRAjf1w",
+      "name": "Bash",
+      "input": "cat > \"$TMPDIR/gen.py\" <<'EOF'\nimport json, re, pathlib\nrel = json.load(open('vendor/releases.json'))['example-cli']\nnotes, v = {}, None\nfor line in open('vendor/RELEASES.md', encoding='utf-8').read()...",
+      "input_chars": 4669,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017HQhsPVXFThQeAdVRAjf1w",
+      "is_error": false,
+      "output": "issues/01-session-start-hook-fork-source.md 92 quotes 1 unstamped []\nissues/02-check-config-error-exit-code.md 88 quotes 1 unstamped []\n# ExampleCLI 4.2.0 hooks report source \"fork\": SessionStart matcher startup|resume skips forks\n\nFound in a review of `vendor/RELEASES.md` against this repository. N...",
+      "output_chars": 4648,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
