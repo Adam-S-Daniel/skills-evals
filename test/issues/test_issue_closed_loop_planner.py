@@ -813,14 +813,26 @@ class BandTests(unittest.TestCase):
         self.assertEqual(plan["fires"][0]["fixture"], "evals/m0")
         self.assertEqual(plan["unplanned"]["missing"], 2)
 
-    def test_no_room_is_planned_when_the_guard_would_refuse_every_fire(self):
+    def test_no_eval_is_planned_while_the_guard_refuses_every_one(self):
         # 2026-12-23: 1.0 points left against 1.1 reserved, so a 0.07-point
         # cell was planned by every sweep and refused by the guard each time.
-        state = {"spent": 0.184, "pending": 0.0, "cap": 0.194, "reservation": 0.011, "improve_charge": 0.03}
-        self.assertEqual(plan_week.plan_room(state), 0.0)
-        self.assertAlmostEqual(plan_week.plan_room({**state, "spent": 0.17}), 0.024)
-        # An improve fire whose own charge fits keeps the room.
-        self.assertAlmostEqual(plan_week.plan_room({**state, "improve_charge": 0.005}), 0.01)
+        cells = [cell(f"evals/m{i}", "heavy", "missing") for i in range(3)] \
+            + [cell("evals/s0/x", "light", "benefit", runs=9, skill="gone")]
+        over = {"cells": cells, "removal_prs": ["gone"], "room": 0.30, "skills": {"writing-adrs": skill()}}
+        self.assertIn("eval", [f["mode"] for f in plan_week.build_plan(ctx(**over), NOW)["fires"]])
+        plan = plan_week.build_plan(ctx(**over, evals_refused=True), NOW)
+        # An improve fire has its own charge, which the guard checks apart.
+        self.assertEqual([f["mode"] for f in plan["fires"]], ["improve"])
+        self.assertEqual((plan["unplanned"]["missing"], plan["unplanned"]["safety"], plan["unplanned"]["improve"]),
+                         (3, 1, 0))
+        # The guard's own refresh fire still goes, and so does nothing else.
+        plan = plan_week.build_plan(ctx(cells=cells, room=0.001, evals_refused=True, refresh=True), NOW)
+        self.assertEqual([f["mode"] for f in plan["fires"]], ["eval"])
+        # The circuit breaker's probe is an eval fire too.
+        down = {**over, "routine_down": NOW - timedelta(hours=1)}
+        self.assertEqual(len(plan_week.build_plan(ctx(**down), NOW)["fires"]), 1)
+        plan = plan_week.build_plan(ctx(**down, evals_refused=True), NOW)
+        self.assertEqual((plan["probe_only"], plan["fires"]), (True, []))
 
     def test_no_refresh_fire_without_the_guards_leave_or_when_fires_fit(self):
         cells = [cell(f"evals/m{i}", "heavy", "missing") for i in range(3)]
