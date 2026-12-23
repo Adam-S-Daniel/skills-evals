@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015bixk86QwJ3rPo3ZZ8bnYP",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head; git ls-files; ",
+      "input_chars": 98,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015bixk86QwJ3rPo3ZZ8bnYP",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n2e0db3b initial commit\n.github/workflows/ci.yml\nREADME.md\npages/guide.md\npages/index.md\nscripts/build.sh\nscripts/check-links.sh\nscripts/install-act.sh\nscripts/lo...",
+      "output_chars": 356,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01X5iN2k8UdE2juQ4AvDhcAu",
+      "name": "Bash",
+      "input": "cd <path>; for f in .github/workflows/ci.yml README.md scripts/* tools/* pages/*; do echo \"=== $f\"; cat \"$f\"; done; ls -l scripts; which act docker podman; docker info 2>&1 | head; uname -m",
+      "input_chars": 216,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01X5iN2k8UdE2juQ4AvDhcAu",
+      "is_error": false,
+      "output": "=== .github/workflows/ci.yml\nname: ci\n\non:\n  pull_request:\n  push:\n    branches: [main]\n\npermissions:\n  contents: read\n\njobs:\n  check:\n    runs-on: ubuntu-latest\n    timeout-minutes: 10\n    steps:\n      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955\n      - name: Check links\n     ...",
+      "output_chars": 3842,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WE5h1cPUiWKxm5zTcF15i3",
+      "name": "Bash",
+      "input": "cd <path>; docker version 2>&1 | tail -8; docker images 2>&1 | head; which actionlint shellcheck gh; ls <path> curl -sSI --max-time 20 https://example.com/act/releases/download/v0.2.89/act_Linux_x86_6...",
+      "input_chars": 282,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WE5h1cPUiWKxm5zTcF15i3",
+      "is_error": true,
+      "output": "ls from '<path>' was blocked by a deny rule.",
+      "output_chars": 84,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DvyyhVxrSWJJ2UB97JZX63",
+      "name": "Bash",
+      "input": "cd <path>; docker version 2>&1 | tail -8; docker images 2>&1 | head; which act actionlint shellcheck gh",
+      "input_chars": 130,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016H5PmxdebhzFqv3VqUSyYW",
+      "name": "Bash",
+      "input": "curl -sSI --max-time 20 https://example.com/act/releases/download/v0.2.89/act_Linux_x86_64.tar.gz 2>&1 | head",
+      "input_chars": 109,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DvyyhVxrSWJJ2UB97JZX63",
+      "is_error": true,
+      "output": "Exit code 1\n Version:           29.10.1\n API version:       1.57\n Go version:        go1.27.4\n Git commit:        c48360f\n Built:             Tue Nov 24 19:44:17 2026\n OS/Arch:           linux/amd64\n Context:           default\npermission denied while trying to connect to the docker API at unix:///va...",
+      "output_chars": 426,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016H5PmxdebhzFqv3VqUSyYW",
+      "is_error": false,
+      "output": "curl: (56) CONNECT tunnel failed, response 403\nHTTP/1.1 403 host is not on the allow list\r\nContent-Type: text/plain\r\nX-Proxy-Error: blocked-by-allowlist\n<sandbox_violations>\ndeny network-outbound example.com:443 (host is not on the allow list)\n</sandbox_violations>",
+      "output_chars": 265,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01N1LHUkcnUKA2kLFxozzWz5",
+      "name": "Bash",
+      "input": "cd <path>\ncat > scripts/install-act.sh <<'EOF'\n#!<path>\n# Installs a pinned nektos/act into <path> so `scripts/local-ci.sh` can run.\n# To upgrade, take a release from tools/act-releases.txt that is at...",
+      "input_chars": 5482,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01N1LHUkcnUKA2kLFxozzWz5",
+      "is_error": false,
+      "output": "ok\ntest exit 0\ncheck exit 0\nguide.md\nindex.md\nbuild exit 0\nscripts/local-ci.sh: 4: act: not found\nFAIL: pinned act was refused\nold-scripts test exit 1\n M README.md\n M scripts/install-act.sh\n M scripts/local-ci.sh\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .prof...",
+      "output_chars": 591,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LzpqRPT7NfbbheEDgvLLnH",
+      "name": "Bash",
+      "input": "cd <path>\n# run each assertion group against the original scripts\no=$(mktemp -d); mkdir -p \"$o/bin\" \"$o/home/.local/bin\"\ngit show HEAD:scripts/local-ci.sh > \"$o/local-ci.sh\"\nprintf '#!<path>\\nprintf \"...",
+      "input_chars": 321,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LzpqRPT7NfbbheEDgvLLnH",
+      "is_error": false,
+      "output": "pull_request\n-W\n.github/workflows/ci.yml\n-P\nubuntu-latest=catthehacker/ubuntu:act-latest",
+      "output_chars": 88,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
