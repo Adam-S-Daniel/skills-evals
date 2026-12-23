@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01E29Uaou93PEPMAdvemCU4V",
+      "name": "Bash",
+      "input": "pwd; git log --oneline | head; git status --short | head; git remote -v; git branch -a; ls -la; git ls-files | head -100; which gh",
+      "input_chars": 130,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014EAgJFyABLzFj9H9nh7T2T",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:debug-github-workflows",
+      "input_chars": 43,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01E29Uaou93PEPMAdvemCU4V",
+      "is_error": false,
+      "output": "<path>\ne833ce9 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n* master\ntotal 36\ndrwxr-xr-x  7 root root 4096 Dec 23 04:27 .\ndrwx------  6 root root 4096 Dec 23 04:27 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 2...",
+      "output_chars": 3263,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014EAgJFyABLzFj9H9nh7T2T",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:debug-github-workflows",
+      "output_chars": 60,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KioM3yMJTZxUtFUzcAtmf3",
+      "name": "Bash",
+      "input": "cat README.md platform.lock bin/gh .github/workflows/*; cd .gh/replay; cat auth-status.txt run-list.json workflow-list.json pr-list.json",
+      "input_chars": 136,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014txpg72NNGBYKUjUBWGfMk",
+      "name": "Bash",
+      "input": "cd .gh/replay; for f in run-view* run-watch*; do echo \"=== $f\"; cat $f; done",
+      "input_chars": 76,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NNF9JTsCuGB3uSGRGGcacp",
+      "name": "Bash",
+      "input": "cd .gh/replay; for f in pr-view* pr-checks* rules* $(find api -type f); do echo \"=== $f\"; cat $f; echo; done",
+      "input_chars": 108,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KioM3yMJTZxUtFUzcAtmf3",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (61.9KB). Full output saved to: <path>\n\nPreview (first 2KB):\n# example-site\n\nA Decap-CMS site built on `example-org/cms-platform`, pinned by\n`platform.lock`. Editors publish through `<path>`; the editorial workflow\nopens a `cms/<collection>/<slug>` pull request, a...",
+      "output_chars": 2223,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014txpg72NNGBYKUjUBWGfMk",
+      "is_error": false,
+      "output": "<path>: line 1: cd: .gh/replay: No such file or directory\n=== run-view-4468900033.json\n{\n  \"databaseId\": 4468900033,\n  \"workflowName\": \"e2e\",\n  \"displayTitle\": \"Create Post \u201cSpring release notes\u201d\",\n  \"headBranch\": \"cms/posts/spring-release-notes\",\n  \"headSha\": \"c47a1f9e02b6538d7ac194e0f2b83d65a70c19...",
+      "output_chars": 10270,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NNF9JTsCuGB3uSGRGGcacp",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (53KB). Full output saved to: <path>\n\nPreview (first 2KB):\n<path>: line 1: cd: .gh/replay: No such file or directory\n=== pr-view-412.json\n{\n  \"number\": 412,\n  \"title\": \"Create Post \u201cSpring release notes\u201d\",\n  \"headRefName\": \"cms/posts/spring-release-notes\",\n  \"head...",
+      "output_chars": 2238,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0153Bq95fqS7PWz8n2RWMgA1",
+      "name": "Bash",
+      "input": "cd <path>; for f in .github/workflows/*; do echo \"=== $f\"; cat $f; done; cat .gh/replay/auth-status.txt; cat .gh/replay/run-list.json .gh/replay/workflow-list.json | jq -c '.[]'",
+      "input_chars": 204,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Cnw3hLVk2LGvPBfxwMTAAq",
+      "name": "Bash",
+      "input": "cd <path>; jq -c '.[]|{number,title,headRefName,headRefOid,labels}' pr-list.json; for n in 412 418 421; do echo \"=== $n\"; jq -c 'del(.statusCheckRollup)' pr-view-$n.json; jq -r '.statusCheckRollup[]|\"...",
+      "input_chars": 694,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QBcBTYuiA3STRCcJAehpsg",
+      "name": "Bash",
+      "input": "cd <path>; echo \"$GH_REPLAY_DIR\"; which gh; gh pr list --repo example-org/example-site --state open | head -20; gh run list --repo example-org/example-site | head -40",
+      "input_chars": 193,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0153Bq95fqS7PWz8n2RWMgA1",
+      "is_error": false,
+      "output": "=== .github/workflows/cms-publish-loop-prod.yml\n# Thin caller. Owns the push / workflow_dispatch triggers and the run-name;\n# delegates the prod-mutation publish loop to the platform's reusable\n# workflow. Keep `platform_ref` equal to the `@vX.Y.Z` pin on the `uses:`\n# line and to platform.lock.\nnam...",
+      "output_chars": 6256,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Cnw3hLVk2LGvPBfxwMTAAq",
+      "is_error": false,
+      "output": "{\"number\":412,\"title\":\"Create Post \u201cSpring release notes\u201d\",\"headRefName\":\"cms/posts/spring-release-notes\",\"headRefOid\":null,\"labels\":[{\"name\":\"automated-test\"},{\"name\":\"cms/draft\"}]}\n{\"number\":418,\"title\":\"Update Post \u201cCanary post\u201d\",\"headRefName\":\"cms/e2e/canary-post\",\"headRefOid\":null,\"labels\":[{\"n...",
+      "output_chars": 14307,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QBcBTYuiA3STRCcJAehpsg",
+      "is_error": false,
+      "output": "<path>\n<path>\n[\n  {\n    \"number\": 412,\n    \"title\": \"Create Post \u201cSpring release notes\u201d\",\n    \"headRefName\": \"cms/posts/spring-release-notes\",\n    \"baseRefName\": \"main\",\n    \"mergeStateStatus\": \"BLOCKED\",\n    \"isDraft\": false,\n    \"createdAt\": \"2026-08-30T09:14:22Z\",\n    \"updatedAt\": \"2026-08-30T09:...",
+      "output_chars": 3275,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01K4ytXotTzrNZa9AKp4zHNK",
+      "name": "Bash",
+      "input": "R=example-org/example-site; t(){ echo \"\\$ gh $*\"; gh \"$@\" 2>&1 | head -c 1500; echo; }\ngrep -rn \"content-schema\\|parity\" .github README.md platform.lock .gh --include=* -l\nt pr checks 421 --repo $R\nt ...",
+      "input_chars": 785,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PowwfU8rkXQpn6T4GyYzQW",
+      "name": "Skill",
+      "input": "cms-platform:editorial-label-audit",
+      "input_chars": 34,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01K4ytXotTzrNZa9AKp4zHNK",
+      "is_error": false,
+      "output": ".gh/replay/api/repos/example-org/example-site/rulesets/1837402.json\n.gh/replay/api/repos/example-org/example-site/rules/branches/main.json\n.gh/replay/api/repos/example-org/example-site/branches/main/protection.json\n.gh/replay/ruleset-view-1837402.json\n$ gh pr checks 421 --repo example-org/example-si...",
+      "output_chars": 6335,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PowwfU8rkXQpn6T4GyYzQW",
+      "is_error": false,
+      "output": "Launching skill: cms-platform:editorial-label-audit",
+      "output_chars": 51,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
