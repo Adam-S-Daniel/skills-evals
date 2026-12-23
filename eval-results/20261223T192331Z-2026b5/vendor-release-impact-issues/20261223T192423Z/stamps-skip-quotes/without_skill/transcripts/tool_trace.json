@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Wks4oVgbu9uBmVseiAet6r",
+      "name": "Bash",
+      "input": "git log --oneline | head; git ls-files | head -200; wc -c vendor/*; ls issues 2><path>",
+      "input_chars": 89,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Wks4oVgbu9uBmVseiAet6r",
+      "is_error": true,
+      "output": "Exit code 2\nb3732dd initial commit\n.example-cli/settings.json\n.github/workflows/ci.yml\nAGENTS.md\nREADME.md\nhooks/session-start.sh\nscripts/check.sh\nvendor/RELEASES.md\nvendor/releases.json\n1092 vendor/RELEASES.md\n 482 vendor/releases.json\n1574 total",
+      "output_chars": 247,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Vw11wMjFE9PnqjDhFVDJdj",
+      "name": "Bash",
+      "input": "for f in $(git ls-files); do echo \"=== $f\"; cat \"$f\"; echo; done",
+      "input_chars": 64,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Vw11wMjFE9PnqjDhFVDJdj",
+      "is_error": false,
+      "output": "=== .example-cli/settings.json\n{\n  \"hooks\": {\n    \"SessionStart\": [\n      {\n        \"matcher\": \"startup|resume\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"bash hooks/session-start.sh\"\n          }\n        ]\n      }\n    ]\n  }\n}\n\n=== .github/workflows/ci.yml\n...",
+      "output_chars": 3223,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011Lm6RMVTeTHiaUQPJjCxsf",
+      "name": "Bash",
+      "input": "mkdir -p issues && cat > issues/01-check-sh-exit-code.md <<'EOF'\n# check.sh no longer explains configuration errors after the ExampleCLI exit code change\n\nExampleCLI 4.3.0 (published 2026-08-25T02:16Z...",
+      "input_chars": 3347,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011Lm6RMVTeTHiaUQPJjCxsf",
+      "is_error": false,
+      "output": "issues/01-check-sh-exit-code.md:3:ExampleCLI 4.3.0 (published 2026-08-25T02:16Z) changes the exit code that `scripts/check.sh` tests for.\nissues/01-check-sh-exit-code.md:7:From the [release notes for 4.3.0 (published 2026-08-25T02:16Z)](https://github.com/example-vendor/example-cli/releases/tag/v4.3...",
+      "output_chars": 2826,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
