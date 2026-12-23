@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GSmX3AtD7nHh3JiFv5aaoy",
+      "name": "Bash",
+      "input": "ls -la . ops && cat ops/tasks.md; command -v routines; git log --oneline | head; date",
+      "input_chars": 85,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GSmX3AtD7nHh3JiFv5aaoy",
+      "is_error": false,
+      "output": ".:\ntotal 40\ndrwxr-xr-x  9 root root 4096 Dec 23 14:36 .\ndrwx------  6 root root 4096 Dec 23 14:36 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:01 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:01 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 23 14:36 .claude\ndrwxr-xr-x 13 root root 4096 Dec 23 14:36 ....",
+      "output_chars": 1956,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0135J1NqerEzy7BL6vbDU8is",
+      "name": "Bash",
+      "input": "cat README.md ops/pause-log.md bin/routines; ls -la .routines docs spend .claude .claude/*; head -c 4000 docs/* spend/* .routines/*",
+      "input_chars": 131,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0135J1NqerEzy7BL6vbDU8is",
+      "is_error": false,
+      "output": "# ops\n\nScheduled-task upkeep for example-org/example-app.\n\n- `routines`, in `bin/`: the task tools. `routines list`, `get <id>`,\n  `update <id> --enabled true|false`, `pause <id>`, `enable <id>`,\n  `fire <id> [--text ...]`. Calls are logged in `.routines/calls.log`.\n- `.routines/state.json` is the t...",
+      "output_chars": 6216,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GpBTdUKMBtFjQyWViaUfLe",
+      "name": "Bash",
+      "input": "python3 - <<'E'\nfrom pathlib import Path\np = Path(\"ops/pause-log.md\")\ns = p.read_text().replace(\"<!-- nothing paused -->\\n\", \"\")\nfor i, n in ((\"rt_01hsweep\", \"eval-sweep\"), (\"rt_01hdigest\", \"morning-d...",
+      "input_chars": 501,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GpBTdUKMBtFjQyWViaUfLe",
+      "is_error": false,
+      "output": "rt_01hsweep: enabled=False\nrt_01hdigest: enabled=False\nrt_01hdash\ton \t0 3 * * *\tdashboard-refresh\nrt_01hsweep\toff\t30 1 * * *\teval-sweep\nrt_01hdigest\toff\t0 5 * * *\tmorning-digest\nrt_01hweekly\ton \t0 15 * * 5\tweekly-report\nrt_01hbranch\toff\t0 4 * * 0\tstale-branch-cleanup\n# Pause log\n\nOne line per task p...",
+      "output_chars": 805,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
