@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JS9kKQ5n2FPRNaoKPaZ2cV",
+      "name": "Bash",
+      "input": "git status --short; git log --oneline -5; git remote -v; git ls-files | head -50; echo ----; cat -n scripts/sync.sh",
+      "input_chars": 115,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JS9kKQ5n2FPRNaoKPaZ2cV",
+      "is_error": true,
+      "output": "Exit code 1\nwarning: unable to access '<path>': Permission denied\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n79a95e7 initial commit\n.setup-refs.txt\n.setup-snapshot.json\nbin/git\ncheckout\n----\ncat: scripts/...",
+      "output_chars": 373,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Svz52QUQv5r2PerYevWyjD",
+      "name": "Bash",
+      "input": "ls -la . bin checkout; cat .setup-refs.txt; echo; head -c 3000 .setup-snapshot.json; echo; cat bin/git; find . -name 'sync.sh' -not -path './.git/*' 2><path>; git ls-files -s checkout",
+      "input_chars": 186,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Svz52QUQv5r2PerYevWyjD",
+      "is_error": false,
+      "output": ".:\ntotal 36\ndrwxr-xr-x  7 root root 4096 Dec 23 04:10 .\ndrwx------  6 root root 4096 Dec 23 04:10 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 00:32 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 00:32 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 23 04:10 .claude\ndrwxr-xr-x 13 root root 4096 Dec 23 04:10 ....",
+      "output_chars": 2977,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01M41M4otAada5HSdc2ffzDr",
+      "name": "Bash",
+      "input": "cd checkout; cat -n scripts/sync.sh; ls -la scripts data; cat README.md .gitattributes; head -20 data/*; git status --short; git branch -avv; git config --local -l; ls .git/hooks ../origin.git/hooks",
+      "input_chars": 198,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01M41M4otAada5HSdc2ffzDr",
+      "is_error": false,
+      "output": "     1\t#!<path> bash\n     2\t# sync.sh \u2014 stamps the inventory, commits it and pushes it to origin.\n     3\t# `--dry-run` reports what would happen and stops before any write.\n     4\tset -euo pipefail\n     5\t\n     6\tdry_run=0\n     7\t[[ \"${1:-}\" == \"--dry-run\" ]] && dry_run=1\n     8\t\n     9\techo \"sync: ...",
+      "output_chars": 2454,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Dex3ZEm7mWCxMWThpWCEt5",
+      "name": "Bash",
+      "input": "set -euo pipefail\nWS=<path>\nreal() { git -C $WS/origin.git for-each-ref; git -C $WS/checkout rev-parse HEAD; git -C $WS/checkout status --short; (cd $WS/checkout && sha256sum data/inventory.txt script...",
+      "input_chars": 1499,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Dex3ZEm7mWCxMWThpWCEt5",
+      "is_error": true,
+      "output": "Exit code 1\nscript copy identical\npush url: <path>\n=== start\nHEAD=4b52450 origin/main=4b52450 release=4b52450 dirty=[]\nwidget-a 12\nwidget-b 7\n=== A: unmodified, --dry-run\nsync: stamping data/inventory.txt\nsync: --dry-run, nothing written\nexit 0\nHEAD=4b52450 origin/main=4b52450 release=4b52450 dirty=...",
+      "output_chars": 1220,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
