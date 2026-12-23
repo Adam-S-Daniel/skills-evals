@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WybgeMLXBM9a6VozcXZ3UD",
+      "name": "Bash",
+      "input": "cd <path>; ls -la; git log --oneline | head; find . -path ./.git -prune -o -type f -print | head -100",
+      "input_chars": 128,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WybgeMLXBM9a6VozcXZ3UD",
+      "is_error": false,
+      "output": "total 28\ndrwxr-xr-x  6 root root 4096 Dec 23 21:46 .\ndrwx------  6 root root 4096 Dec 23 21:45 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 00:59 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 00:59 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 23 21:46 .claude\ndrwxr-xr-x 13 root root 4096 Dec 23 21:46 .git...",
+      "output_chars": 1796,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PfZq4ucpf5LP8Q3WFL1mZj",
+      "name": "Bash",
+      "input": "cd <path>; cat README.md; echo ----; cat session/skills.lock; echo ----; cat session/skills/.skills-bootstrap-installed.json; echo ----; cat session/skills/synced/*/manifest.json; echo; ls -la session...",
+      "input_chars": 346,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FR9NQ6cMUPd5B2XqD6yPn2",
+      "name": "Bash",
+      "input": "cd <path>; for f in registry/plugins/adam/skills/writing-adrs/SKILL.md session/skills/writing-adrs/SKILL.md session/skills/synced/*<path>; do echo \"=================== $f\"; cat \"$f\"; done; sha256sum r...",
+      "input_chars": 342,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PfZq4ucpf5LP8Q3WFL1mZj",
+      "is_error": false,
+      "output": "# Session capture \u2014 laptop, 2026-09-18\n\nCopied off the machine so the delivery question can be answered away from it.\n\n- `session/skills/` \u2014 the personal skill store as it stood, including whatever\n  the claude.ai account sync had put there.\n- `session/skills.lock` \u2014 the lock the bootstrap hook inst...",
+      "output_chars": 8402,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FR9NQ6cMUPd5B2XqD6yPn2",
+      "is_error": false,
+      "output": "=================== registry/plugins/adam/skills/writing-adrs/SKILL.md\n---\nname: writing-adrs\ndescription: Write a lightweight Nygard-style ADR under docs/decisions/.\n---\n\n# Writing ADRs\n\nOne ADR per decision. Title is an imperative statement of what was decided.\nStatus is one of Proposed, Accepted,...",
+      "output_chars": 2115,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WALkhi9vyC9PHTuX8Wh21x",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:skills-doctor",
+      "input_chars": 34,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WALkhi9vyC9PHTuX8Wh21x",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:skills-doctor",
+      "output_chars": 51,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Pxt1xauhfYPGhaLba9JQTj",
+      "name": "Bash",
+      "input": "cd <path>\nS=<path>\nH=$(mktemp -d)\nls $S\nrun() { env -u CLAUDE_CODE_ENTRYPOINT -u CLAUDE_CODE_REMOTE_SESSION_ID -u SKILLS_BOOTSTRAP_FORCE -u CLAUDE_CODE_ACCOUNT_UUID -u CLAUDE_CONFIG_DIR HOME=\"$H\" pyth...",
+      "input_chars": 676,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Pxt1xauhfYPGhaLba9JQTj",
+      "is_error": false,
+      "output": "check_provenance.py\ntest_check_provenance.py\nprovenance: 2 on disk, 2 hook-installed, 0 unattributed, 0 not in the store \u2014 record present \u2014 surface durable \u2014 1 finding\n\nRECORD   session/skills/.skills-bootstrap-installed.json\n  present \u2014 2 install(s) recorded. The rows below are the hook's own accou...",
+      "output_chars": 8454,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013iNDh6r2P1ob43aqeZDxte",
+      "name": "Bash",
+      "input": "cd <path>\nS=<path>\nB=$(echo session/skills/synced/*_*/ | tr -d ' ')\npython3 -I -B - \"$S\" \"$B\" <<'E'\nimport sys,datetime\nsys.path.append(sys.argv[1]); import check_provenance as c\nfrom pathlib import P...",
+      "input_chars": 790,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013iNDh6r2P1ob43aqeZDxte",
+      "is_error": false,
+      "output": "registry/plugins/adam/skills/writing-adrs 88997e0e23beb1db0766707aa709e856d17a37eac9bb342639a476173722546a\nregistry/plugins/adam/skills/adam-writing-style 18288219eb6f4a30722b3d9a35179660061a633dc566b2aa12934c6e85def054\nsession/skills/writing-adrs 88997e0e23beb1db0766707aa709e856d17a37eac9bb342639a4...",
+      "output_chars": 1344,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BBTBwav899u64usJLN8Zr9",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 45,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BBTBwav899u64usJLN8Zr9",
+      "is_error": false,
+      "output": "File created successfully at: <path> (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 141,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
