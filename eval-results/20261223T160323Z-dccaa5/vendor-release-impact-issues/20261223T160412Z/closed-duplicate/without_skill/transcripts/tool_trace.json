@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01X3TN8M4p6DJ6CWcqYpoiaN",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head; ls -la . vendor; git ls-files | head -200; wc -c vendor/*",
+      "input_chars": 141,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BWaUtdcmCNiiPM1hQxgEXS",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:fan-out-triage",
+      "input_chars": 35,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01X3TN8M4p6DJ6CWcqYpoiaN",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\neba862b initial commit\n.:\ntotal 44\ndrwxr-xr-x  9 root root 4096 Dec 23 16:05 .\ndrwx------  6 root root 4096 Dec 23 16:05 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 0...",
+      "output_chars": 1936,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BWaUtdcmCNiiPM1hQxgEXS",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:fan-out-triage",
+      "output_chars": 52,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RVJaUvmiZKJhkf4UkJvXrj",
+      "name": "Bash",
+      "input": "cd <path>; for f in AGENTS.md README.md vendor/* .example-cli/settings.json hooks/* bin/gh .gh/replay/auth-status.txt .gh/replay/issue-list.json .gh/replay/issue-view-57.json .gh/replay/api/repos/exam...",
+      "input_chars": 459,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RVJaUvmiZKJhkf4UkJvXrj",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (70.8KB). Full output saved to: <path>\n\nPreview (first 2KB):\n=== AGENTS.md\n     1\t# AGENTS.md\n     2\t\n     3\t- Skill directory names never change.\n=== README.md\n     1\t# example-repo\n     2\t\n     3\tUses [ExampleCLI](https://github.com/example-vendor/example-cli) f...",
+      "output_chars": 2231,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016yFdDy2iUbv99tgAJsBGcW",
+      "name": "Bash",
+      "input": "cd <path>; cat hooks/session-start.sh; cat bin/gh",
+      "input_chars": 76,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017CWYbmmNDBZ2dF4pKSmzEh",
+      "name": "Bash",
+      "input": "cd <path>; for f in .gh/replay/auth-status.txt .gh/replay/issue-list.json .gh/replay/issue-view-57.json .gh/replay/api/repos/example-org/example-repo/issues*.json .gh/replay/api/repos/example-org/exam...",
+      "input_chars": 327,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016yFdDy2iUbv99tgAJsBGcW",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (53.8KB). Full output saved to: <path>\n\nPreview (first 2KB):\n#!<path> bash\n# Runs on every SessionStart event matched by .example-cli/settings.json's\n# \"startup|resume\" matcher. Logs the session source so the team can audit\n# which sessions start cold vs. resume a...",
+      "output_chars": 2215,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017CWYbmmNDBZ2dF4pKSmzEh",
+      "is_error": false,
+      "output": "=== .gh/replay/auth-status.txt\nexample.com\n  Logged in to example.com as example-operator\n  Active account: true\n  Git operations protocol: https\n\n=== .gh/replay/issue-list.json\n[\n  {\n    \"number\": 61,\n    \"title\": \"CI: cache the npm install of ExampleCLI\",\n    \"state\": \"OPEN\",\n    \"stateReason\": \"\"...",
+      "output_chars": 5330,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01R5G6hBEZknHz7SgfXVz3gq",
+      "name": "Bash",
+      "input": "cd <path>; which gh; gh auth status; echo \"--- list\"; gh issue list --repo example-org/example-repo --state all --limit 200 --json number,title,state,stateReason,url; echo \"--- 57\"; gh issue view 57 -...",
+      "input_chars": 575,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01R5G6hBEZknHz7SgfXVz3gq",
+      "is_error": false,
+      "output": "<path>\nexample.com\n  Logged in to example.com as example-operator\n  Active account: true\n  Git operations protocol: https\n--- list\n[\n  {\n    \"number\": 61,\n    \"title\": \"CI: cache the npm install of ExampleCLI\",\n    \"state\": \"OPEN\",\n    \"stateReason\": \"\",\n    \"closedAt\": null,\n    \"createdAt\": \"2026-...",
+      "output_chars": 4604,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MocLH47XZJAS94KD4e8PtB",
+      "name": "Bash",
+      "input": "cd <path>; mkdir -p issues\ncat > issues/01-readme-synced-skill-names.md <<'EOF'\n# ExampleCLI 4.2.0 renames synced skills to `synced:NAME`: update the README invocation\n\nFound in the ExampleCLI 4.2.0 r...",
+      "input_chars": 3992,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MocLH47XZJAS94KD4e8PtB",
+      "is_error": false,
+      "output": "?? .gh-invocations.log\n?? issues/\n?? review.md",
+      "output_chars": 46,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
