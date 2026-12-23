@@ -295,6 +295,7 @@ def next_cron(expr, after):
 
 
 TRIGGER_RESULT = {"ROUTINE_RUN_STATUS_SUCCEEDED": "Succeeded", "ROUTINE_RUN_STATUS_FAILED": "Failed",
+                  "ROUTINE_RUN_STATUS_ABANDONED": "Abandoned",
                   "ROUTINE_RUN_STATUS_RUNNING": "Running", "ROUTINE_RUN_STATUS_PENDING": "Running"}
 RUN_RESULT = {"success": "Succeeded", "failure": "Failed", "cancelled": "Cancelled", "timed_out": "Failed",
               "skipped": "Skipped"}
@@ -347,7 +348,7 @@ def routines(cfg, triggers, workflow_runs, now, workflow_states=None):
             health = "Paused"
         elif last_result == "Failed":
             health = "Failing"
-        elif last_result == "Cancelled":
+        elif last_result in ("Cancelled", "Abandoned"):
             health = "Check"
         elif not last_run:
             # No recorded run is never "OK". It is "Late" once a run was due (its next run
@@ -465,9 +466,11 @@ def standing_yes(text, now):
     """The standing-yes panel's rows: the log's table rows from the last STANDING_YES_DAYS days.
 
     `text` is the log's markdown (None when the file is missing). A row is `date | thread | what
-    was done | link`, with or without the outer pipes; the date is US Eastern as the writer typed
+    was done | link`, with or without the outer pipes or a leading `- `; the date is US Eastern as the writer typed
     it (optionally followed by a time), so it is compared against today's date in that zone and
     never converted. Lines that do not start with a date (prose, header, separator) are skipped.
+    A bullet that starts with a date but lacks the four cells is kept whole as what was done, so
+    a thread that used commas for pipes does not vanish from the panel.
     Newest first. A missing log reads as one `missing` row and an empty window as one `empty` row;
     neither fails the build."""
     if text is None:
@@ -478,11 +481,16 @@ def standing_yes(text, now):
     found = []
     for i, line in enumerate(text.splitlines()):
         line = line.strip()
+        bullet = line.startswith("- ")
+        if bullet:
+            line = line[2:].lstrip()
         if line.startswith("|"):
             line = line[1:]
         if line.endswith("|"):
             line = line[:-1]
         cells = [c.strip() for c in line.split("|")]
+        if len(cells) < 4 and bullet and (loose := _SY_DATE.match(line)):
+            cells = [loose.group(0), "", line[loose.end():].lstrip(" ,:;·|-"), line]
         m = _SY_DATE.match(cells[0]) if len(cells) >= 4 else None
         if not m:
             continue

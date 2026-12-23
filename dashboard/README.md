@@ -107,8 +107,9 @@ Steps 0, 4 and 6 to 12 run after them in one Sonnet subagent, which reads those 
    when a page is missing. Never retype the full listing.
 
    **No transcripts.** Some containers save no session transcripts (first seen 2026-12-23, when
-   that run stopped here). Check before paging: when `find ~/.claude/projects -name '*.jsonl'`
-   prints nothing, do this instead, and do not look for transcripts anywhere else:
+   that run stopped here). Check before paging: when
+   `grep -rl --include='*.jsonl' '"tool_use"' ~/.claude/projects` prints nothing (such a session can
+   still hold a one-line file with no tool calls), do this instead, and do not look for transcripts anywhere else:
    - `python3 -I dashboard/refresh/threads_from_transcripts.py --window` prints a time. Call
      `list_threads` with `since` set to it and `limit: 100`, every page, and note its `total`.
      It returns every thread active or resolved after that time, so rows it leaves out are unchanged.
