@@ -214,6 +214,8 @@ class Run:
     start_limit_s: int = 0
     #: Which run of its model this is, from 1; past 1 it is a repeat.
     repeat: int = 1
+    #: The seconds it was given, less than RUN_STOP_S for a late repeat.
+    timeout_s: float = RUN_STOP_S
     #: Why a repeat did not start, or None.
     skipped: str | None = None
 
@@ -945,6 +947,7 @@ def fire(args, runner, clock, wall, sleep, python, err) -> tuple[list[str], str]
             before = summary_paths(results)
             run.log = logs / f"run-eval-{index + 1}.log"
             run.started = True
+            run.timeout_s = timeout
             began = clock()
             run.code = runner.run_eval(run.argv, cwd=checkout, timeout=timeout,
                                        log=run.log)
@@ -992,7 +995,7 @@ def run_lines(run: Run, fixture: Fixture) -> list[str]:
         if run.argv:
             return [f"{label}: not started (past the {run.start_limit_s // 60}-minute limit)"]
         return [f"{label}: not started"]
-    exit_text = (f"stopped at the {RUN_STOP_S // 60}-minute hard stop"
+    exit_text = (f"stopped at the {run.timeout_s // 60:.0f}-minute hard stop"
                  if run.code is None else f"exit {run.code}")
     docs = arm_docs(run.summaries)
     arms = ", ".join(arm_result(doc) for doc in docs) or "no arm summary"

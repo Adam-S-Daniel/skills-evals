@@ -475,7 +475,8 @@ not). `--ranking-out` gets the ranking alone (public-safe: skill names and
 section ids), which the weekly workflow uploads as the `improve-ranking`
 artifact. $GITHUB_OUTPUT gets `matrix=`
 (the fires, improve and guidance-improve fires last so a long improve run
-never holds up the evals behind it; every leg carries `section`, empty but
+never holds up the evals behind it, or first while the improve exception
+gives them slots of their own; every leg carries `section`, empty but
 for a guidance-improve leg, `trigger_only`, the string "true" for a
 trigger-only improve leg and "false" otherwise, and `trim_description`, the
 same for a description trim) and `count=`. The log and job summary carry numbers and
@@ -505,8 +506,8 @@ PAIR_MODEL_RE).
 
 REPEATS (Adam, 2026-12-23: "Get improvements and running evals
 accelerated"). The routine starts about 20 sessions an hour whatever each one
-does, so while evals may run ahead of the pace line (`evals_ahead_of_pace_until`,
-the holiday usage offer) one fire runs its cell up to MAX_REPEATS times
+does, so while evals may pass the weekly cap (`evals_past_weekly_cap`: the
+account's own meter bounds them, and each run reads it before new work) one fire runs its cell up to MAX_REPEATS times
 (`fire_repeats`): never more than the cell still needs before it is projected
 to decide, nor than its cap leaves. Each repeat is an ordinary paired run
 with its own timestamp, which the gates count as its own pair. A repeat never
@@ -3337,10 +3338,13 @@ def pair_fires(chosen: list, roster: list | None) -> list:
         if len(pair) < 2 or chosen[pair[0]]["model"] == chosen[pair[1]]["model"]:
             continue
         cells = [chosen[p] for p in pair]
+        repeats = min(c.get("repeats", 1) for c in cells)
+        # A cell cut to the pair's repeats costs that share of its own.
+        cells = [{**c, "cost": c["cost"] * repeats / c.get("repeats", 1)} for c in cells]
         first = min(pair)
         out[first] = {**chosen[first], "model": ",".join(c["model"] for c in cells),
                       "cost": sum(c["cost"] for c in cells),
-                      "repeats": min(c.get("repeats", 1) for c in cells),
+                      "repeats": repeats,
                       "cells": [{"model": c["model"], "band": c["band"], "cost": c["cost"]}
                                 for c in cells]}
         out[max(pair)] = None
@@ -4729,8 +4733,8 @@ def gather(args, now: datetime) -> dict:
             "improve_state": {key: state[key] for key in (
                 "cap", "improve_charge", "improve_by_kind", "improve_in_flight",
                 "pace_hold", "improve_exception")},
-            # REPEATS: while evals may run ahead of the pace line.
-            "repeats": state["pace_exception"],
+            # REPEATS: only while the account's own meter alone bounds evals.
+            "repeats": state["cap_exception"],
             # One eval fire may go only to bring a newer reading.
             "refresh": guard.fits(state, "eval") < 1 and guard.refresh(state),
             "points_per_usd": points_per_usd(args.results_tree, gates_doc, limits,
@@ -5113,14 +5117,18 @@ def first_fire(runs: list, sweep_started: datetime) -> datetime | None:
 
 def own_slots(mode: str, now: datetime | None = None) -> bool | None:
     """`wait_slot`'s `improve` for a waiting fire of `mode`: whether it is an
-    improve fire while the improve exception is open at `now`, else None,
-    for one cap over every fire. An unreadable budget is one cap too: the
-    guard refuses that fire anyway."""
+    improve fire while the improve exception's fires may be in flight at
+    `now`, else None, for one cap over every fire. That is its window plus
+    IMPROVE_FLIGHT, whether or not a reset ended it early: its last fires
+    would otherwise hold every slot and stop the evals behind them. An
+    unreadable budget is one cap too: the guard refuses that fire anyway."""
+    now = now or datetime.now(timezone.utc)
     try:
-        limits = guard.budget_file.load_budget()
+        window = guard.budget_file.load_budget().get(guard.budget_file.CAP_EXCEPTION)
     except guard.budget_file.BudgetError:
         return None
-    if not guard.budget_file.improve_exception(limits, now or datetime.now(timezone.utc)):
+    if not window or not window[guard.budget_file.CAP_EXCEPTION_IMPROVE] \
+            or not window["from"] <= now < window["until"] + IMPROVE_FLIGHT:
         return None
     return mode in IMPROVE_MODES
 

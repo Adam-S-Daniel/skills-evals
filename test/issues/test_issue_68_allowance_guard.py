@@ -1728,7 +1728,7 @@ class PaceHoldTests(unittest.TestCase):
         cases = (("open", 0.20, block, 0.0, "false"),
                  ("no improve_fires", 0.20, {**block, "improve_fires": False}, 0.0, "true"),
                  ("over", 0.20, {**block, "until": NOW}, 0.0, "true"),
-                 ("at its stop", 0.90, block, 0.0, "true"),
+                 ("at the plain stop", 0.80, block, 0.0, "true"),
                  ("an unlisted reset", 0.20, block, 0.30, "true"))
         for name, used, window, carry, expected in cases:
             self.metered(used)

@@ -99,12 +99,12 @@ stop_when_account_above: 0.80
 # the 2x ends Jan 3". Usage counts half toward the weekly limit until then.
 # Only the pace line is lifted, and only for eval fires: `weekly_cap` and
 # `stop_when_account_above` hold as before, and the loop's other jobs still
-# wait for the line. It ends by itself; delete it any time after
+# wait for the line, but for `improve_fires` below. It ends by itself; delete it any time after
 # (scripts/allowance_guard.py, "Pace exception").
 evals_ahead_of_pace_until: "2027-01-04T00:00:00Z"
 
 # Adam, 2026-12-23: "Resume evals until I reset on the 24th or usage gets past
-# 90%". Inside this window eval fires, and no other job, may pass `weekly_cap`;
+# 90%". Inside this window eval fires (and `improve_fires`, below) may pass `weekly_cap`;
 # the account's own weekly meter alone bounds them, at the stop below in place
 # of `stop_when_account_above`, and the two-week batch holds no subject back
 # (it rations the cap). It ends by itself at the first of: `until`

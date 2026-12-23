@@ -296,7 +296,8 @@ other mode keeps the cap and the plain stop throughout, unless the block says
 `improve_fires: true` (Adam, 2026-12-23: "Get improvements and running evals
 accelerated"): then an improve or guidance-improve fire has the same bound,
 with no pace hold and no improve cap, and `hold` lets the Loop worker fire
-while a reading under the block's stop is in hand.
+while a reading under the plain account stop is in hand (it counts no fire in
+flight, so it does not use the block's own).
 
 No probe when an old reading already settles it (2026-11-21: a probe fired
 with the account at 83%, above the 80% stop, and spent a full Opus arm and a
@@ -754,14 +755,30 @@ def all_runs(tree: Path) -> list[Path]:
             and run_dir.is_dir()]
 
 
+def repeat_rounds(run_dir: Path) -> int:
+    """How many times one ingested fire ran its models (`repeats`,
+    scripts/routine_eval.py): the most timestamps any one set of models has
+    in it, at least 1. A pair fire's two models are one round."""
+    stamps: dict = {}
+    for path in _summary_paths(run_dir):
+        summary = _load_summary(path)
+        if isinstance(summary, dict) and isinstance(summary.get("models_used"), list):
+            key = json.dumps(sorted(map(str, summary["models_used"])))
+            stamps.setdefault(key, set()).add(str(summary.get("timestamp")))
+    return max(map(len, stamps.values()), default=1)
+
+
 def eval_fire_cost(tree: Path, limits: dict, table_id: str | None = None) -> float:
     """The mean measured cost of one ingested eval run, any age, at most one
     reservation; the reservation when no run is measured. A forward-looking
     figure: every run is priced at `table_id`, the current table without it,
-    so the mean compares runs of different weeks at one table."""
+    so the mean compares runs of different weeks at one table. A fire that
+    repeated its models counts as its cost per round (`repeat_rounds`):
+    IMPROVE_FIRE_UNITS was measured against fires of one round."""
     reserve = budget_file.run_reservation(limits)
-    costs = [cost for cost in (measured_cost(run_dir, limits, table_id)
-                               for run_dir in all_runs(tree))
+    costs = [cost / repeat_rounds(run_dir)
+             for run_dir, cost in ((run_dir, measured_cost(run_dir, limits, table_id))
+                                   for run_dir in all_runs(tree))
              if cost is not None]
     if not costs:
         return reserve
@@ -899,8 +916,8 @@ def match_fires(fires: list[dict], records: list[dict]) -> list[tuple]:
 
 def eval_run_dollars(tree: Path) -> float | None:
     """The mean dollars of an ingested eval run, any age: each run_eval
-    invocation's `usage.cost_estimate.usd` summed per run, over the runs whose
-    every invocation carries one; None when there is none."""
+    invocation's `usage.cost_estimate.usd` summed per run and divided by its
+    `repeat_rounds`, as `eval_fire_cost` is, over the runs whose every invocation carries one; None when there is none."""
     totals = []
     for run_dir in all_runs(tree):
         blocks = {}
@@ -918,7 +935,7 @@ def eval_run_dollars(tree: Path) -> float | None:
             u.get("cost_estimate"), dict) else None for u in blocks.values()]
         if all(isinstance(d, (int, float)) and not isinstance(d, bool)
                and math.isfinite(d) and d >= 0 for d in dollars):
-            totals.append(sum(dollars))
+            totals.append(sum(dollars) / repeat_rounds(run_dir))
     return sum(totals) / len(totals) if totals else None
 
 
@@ -1675,7 +1692,9 @@ def describe(state: dict) -> str:
                  f"used {used}")
     if state.get("pace_hold"):
         line += (("; PACE HOLD: no fire goes" if pace_held(state, "eval") else
-                  "; PACE HOLD: only eval fires go (evals_ahead_of_pace_until)")
+                  "; PACE HOLD: only eval "
+                  + ("and improve " if state.get("improve_exception") else "")
+                  + "fires go (evals_ahead_of_pace_until)")
                  + (" but one pace probe, to bring a reading"
                     if state.get("pace_probe") else ""))
     if state.get("cap_exception"):
@@ -1959,10 +1978,12 @@ def main(argv: list[str] | None = None, now: datetime | None = None,
             print(f"::error::allowance guard: {exc}; refusing")
             return 1
         # No usable reading holds too (fail safe); the eval lane's pace probe
-        # brings one.
+        # brings one. This command counts no fire in flight, so under the
+        # improve exception it stops at the plain account stop, below the
+        # exception's own.
         held = ahead_of_pace(used, elapsed, limits)
         if held and used is not None and budget_file.improve_exception(limits, now) \
-                and not reset_carry(runs) and used < budget_file.eval_account_stop(limits, now):
+                and not reset_carry(runs) and used < limits["stop_when_account_above"]:
             held = False
         print(f"pace_hold={'true' if held else 'false'}")
         return 0
