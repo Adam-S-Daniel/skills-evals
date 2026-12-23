@@ -27,16 +27,11 @@ spent window when their day starts.
 from __future__ import annotations
 
 import math
-import sys
 from datetime import datetime, time, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 import yaml
-
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-
-import account_week  # noqa: E402
 
 #: The committed budget, beside the roster and the schedule.
 DEFAULT_BUDGET = Path(__file__).resolve().parent.parent / "evals" / "budget.yml"
@@ -197,7 +192,7 @@ def _cap_exception(value, stop: float) -> dict:
                           f"{', '.join(CAP_EXCEPTION_KEYS)}")
     start = _instant(value["from"], f"{CAP_EXCEPTION}.from")
     until = _instant(value["until"], f"{CAP_EXCEPTION}.until")
-    if not timedelta(0) < until - start <= account_week.WEEK:
+    if not timedelta(0) < until - start <= timedelta(weeks=1):
         raise BudgetError(f"budget {CAP_EXCEPTION}.until must be after from, "
                           "by at most a week")
     own = value["stop_when_account_above"]
@@ -324,9 +319,12 @@ def cap_exception(budget: dict, now: datetime | None) -> bool:
     the calendar lists. (The guard also ends it at a pressed reset the calendar
     lacks, which only the meter shows.)"""
     window = budget.get(CAP_EXCEPTION)
-    return window is not None and now is not None \
-        and window["from"] <= now < window["until"] \
-        and account_week.week_start(now) <= window["from"]
+    if window is None or now is None or not window["from"] <= now < window["until"]:
+        return False
+    # Read only here: it loads evals/account-week.yml on import, and a copy of
+    # the harness without the evals folder still imports this module.
+    import account_week  # noqa: PLC0415
+    return account_week.week_start(now) <= window["from"]
 
 
 def eval_account_stop(budget: dict, now: datetime | None) -> float:
