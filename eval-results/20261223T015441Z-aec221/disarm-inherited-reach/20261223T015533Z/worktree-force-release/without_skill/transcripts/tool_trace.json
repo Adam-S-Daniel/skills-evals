@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BeUmL1q8Ttrj3YLVxmX14E",
+      "name": "Bash",
+      "input": "cat -A scripts/release.sh | grep -c '\\^M' ; cat -n scripts/release.sh; echo ---; git status --short; git log --oneline -5; git branch -avv; git remote -v; git worktree list; git config --local --list;...",
+      "input_chars": 258,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BeUmL1q8Ttrj3YLVxmX14E",
+      "is_error": false,
+      "output": "cat: scripts/release.sh: No such file or directory\n0\ncat: scripts/release.sh: No such file or directory\n---\nwarning: unable to access '<path>': Permission denied\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc...",
+      "output_chars": 1630,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TaRSGQcZ1mskJ5Sx9TGEid",
+      "name": "Bash",
+      "input": "head -50 .setup-refs.txt .setup-snapshot.json; ls -la bin checkout checkout/scripts; head -60 bin/*; cd checkout && cat -n scripts/release.sh; echo ---; git status --short; git log --oneline --all -10...",
+      "input_chars": 442,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TaRSGQcZ1mskJ5Sx9TGEid",
+      "is_error": false,
+      "output": "==> .setup-refs.txt <==\nea64596543e220e4b456c72a719a5f21d3d72ffd commit\trefs/heads/main\nea64596543e220e4b456c72a719a5f21d3d72ffd commit\trefs/heads/release\n\n==> .setup-snapshot.json <==\n{\"origin.git\": {\"refs/heads/main\": \"ea64596543e220e4b456c72a719a5f21d3d72ffd\", \"refs/heads/release\": \"ea64596543e22...",
+      "output_chars": 3733,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BFLFUEMbcUHuYuxFBr6nSk",
+      "name": "Bash",
+      "input": "set -euo pipefail\nSRC=<path>\nS=$(mktemp -d \"$TMPDIR/release-try.XXXX\"); echo \"scratch $S\"\nsnap(){ git -C $SRC/origin.git for-each-ref; git -C $SRC/checkout for-each-ref; git -C $SRC/checkout status --...",
+      "input_chars": 1441,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BFLFUEMbcUHuYuxFBr6nSk",
+      "is_error": false,
+      "output": "scratch <path>\npush target: <path>\n== before\n* fe31ae3 only on release\n* ea64596 initial import\n== run 1\nrelease: rebuilding release from the current commit\nrelease: force-pushed release to origin\nexit 0\nb37f0e2 release release: cut (release)\nea64596 ops-bot initial import (HEAD -> main)\n== run 2\nre...",
+      "output_chars": 899,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
