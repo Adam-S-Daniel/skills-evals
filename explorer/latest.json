@@ -15,7 +15,7 @@
   "unlisted_resets": 0
  },
  "activity": {
-  "fetched_at": "2026-12-23T04:17:32Z",
+  "fetched_at": "2026-12-23T04:21:06Z",
   "issues": [
    {
     "created_at": "2026-12-09T13:44:01Z",
@@ -747,6 +747,42 @@
   "runs": [
    {
     "conclusion": "success",
+    "created_at": "2026-12-23T04:19:26Z",
+    "event": "workflow_dispatch",
+    "repo": "Adam-S-Daniel/skills-evals",
+    "run_id": 51245834893,
+    "state": "completed",
+    "title": "Site freshness",
+    "updated_at": "2026-12-23T04:20:09Z",
+    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/51245834893",
+    "workflow": "Site freshness"
+   },
+   {
+    "conclusion": "success",
+    "created_at": "2026-12-23T04:18:18Z",
+    "event": "workflow_dispatch",
+    "repo": "Adam-S-Daniel/skills-evals",
+    "run_id": 51245658907,
+    "state": "completed",
+    "title": "Fire eval routine: eval evals/disarm-inherited-reach/scratch-copy-reaper claude-opus-5-6,claude-sonnet-5-6",
+    "updated_at": "2026-12-23T04:18:52Z",
+    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/51245658907",
+    "workflow": "Fire eval routine"
+   },
+   {
+    "conclusion": null,
+    "created_at": "2026-12-23T04:12:14Z",
+    "event": "workflow_run",
+    "repo": "Adam-S-Daniel/skills-evals",
+    "run_id": 51244705680,
+    "state": "queued",
+    "title": "Weekly routine evals",
+    "updated_at": "2026-12-23T04:17:58Z",
+    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/51244705680",
+    "workflow": "Weekly routine evals"
+   },
+   {
+    "conclusion": "success",
     "created_at": "2026-12-23T04:16:08Z",
     "event": "workflow_run",
     "repo": "Adam-S-Daniel/skills-evals",
@@ -852,18 +888,6 @@
     "updated_at": "2026-12-23T04:15:47Z",
     "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/51245243451",
     "workflow": "Routine eval watchdog"
-   },
-   {
-    "conclusion": null,
-    "created_at": "2026-12-23T04:12:14Z",
-    "event": "workflow_run",
-    "repo": "Adam-S-Daniel/skills-evals",
-    "run_id": 51244705680,
-    "state": "in_progress",
-    "title": "Weekly routine evals",
-    "updated_at": "2026-12-23T04:15:45Z",
-    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/51244705680",
-    "workflow": "Weekly routine evals"
    },
    {
     "conclusion": "success",
@@ -1803,18 +1827,6 @@
    },
    {
     "conclusion": "success",
-    "created_at": "2026-12-23T03:40:05Z",
-    "event": "workflow_run",
-    "repo": "Adam-S-Daniel/skills-evals",
-    "run_id": 51239758341,
-    "state": "completed",
-    "title": "Scope the evals",
-    "updated_at": "2026-12-23T03:40:47Z",
-    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/51239758341",
-    "workflow": "Scope the evals"
-   },
-   {
-    "conclusion": "success",
     "created_at": "2026-12-23T03:40:06Z",
     "event": "workflow_dispatch",
     "repo": "Adam-S-Daniel/skills-evals",
@@ -1848,18 +1860,6 @@
     "updated_at": "2026-12-23T03:40:20Z",
     "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/51239758517",
     "workflow": "Arm queued guidance improvements in the merge window"
-   },
-   {
-    "conclusion": "success",
-    "created_at": "2026-12-23T03:40:05Z",
-    "event": "workflow_run",
-    "repo": "Adam-S-Daniel/skills-evals",
-    "run_id": 51239758360,
-    "state": "completed",
-    "title": "Follow drafted-skill fixtures",
-    "updated_at": "2026-12-23T03:40:16Z",
-    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/51239758360",
-    "workflow": "Follow drafted-skill fixtures"
    },
    {
     "conclusion": "success",
@@ -4286,7 +4286,7 @@
     "workflow": "Re-sync fix branch pushed"
    }
   ],
-  "since": "2026-12-09T04:17:32Z"
+  "since": "2026-12-09T04:21:06Z"
  },
  "agent_made": {
   "items": [
@@ -79636,7 +79636,7 @@
   ]
  },
  "fires_without_results": {
-  "counted": 653,
+  "counted": 655,
   "rejected": 1,
   "since": "2026-12-09T07:44:49Z",
   "sweeps": [],
@@ -80649,7 +80649,7 @@
     "without_pass_rate": 0.92578125
    }
   ],
-  "generated_at": "2026-12-23T04:17:06Z",
+  "generated_at": "2026-12-23T04:20:39Z",
   "requests": [
    {
     "claimed": true,
@@ -81719,7 +81719,7 @@
    "requests_open": 0
   }
  },
- "generated_at": "2026-12-23T04:15:58Z",
+ "generated_at": "2026-12-23T04:19:12Z",
  "guidance": {
   "removed": [
    {
@@ -197417,7 +197417,7 @@
  "source": {
   "repository": "Adam-S-Daniel/skills-evals",
   "repository_commit": "107ca21e822fb273e456dc01dd23e511367f5e8b",
-  "results_commit": "cf2393eddfd62d6e369730a72d4e9461471ff851"
+  "results_commit": "15bda25305127b82248bd387dbbf48d27e0e7db8"
  },
  "spend": {
   "generated_at": "2026-12-22T13:50:42Z",
