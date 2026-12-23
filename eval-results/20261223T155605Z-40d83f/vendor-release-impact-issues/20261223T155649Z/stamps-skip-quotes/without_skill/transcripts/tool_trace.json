@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011WGKf14CUx4nNzhi9wxoUr",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; ls -a . vendor issues 2>&1; git ls-files | head -200; wc -c vendor/*",
+      "input_chars": 114,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011WGKf14CUx4nNzhi9wxoUr",
+      "is_error": false,
+      "output": "1ce6132 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nls: cannot access 'issues': No such file or directory\n.:\n.\n..\n.bash_profile\n.bashrc\n.claude\n.example-cli\n.git\n.gitconfig\n.github\n.gitmodul...",
+      "output_chars": 657,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HVDnMKhyNUN6WEcFouKa1T",
+      "name": "Bash",
+      "input": "for f in vendor/RELEASES.md vendor/releases.json .example-cli/settings.json .github/workflows/ci.yml README.md hooks/session-start.sh scripts/check.sh; do echo \"=== $f\"; cat -A \"$f\" | sed 's/\\$$//'; d...",
+      "input_chars": 241,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HVDnMKhyNUN6WEcFouKa1T",
+      "is_error": false,
+      "output": "=== vendor/RELEASES.md\n# ExampleCLI release notes\n\n## v4.3.0\n\n[https://github.com/example-vendor/example-cli/releases/tag/v4.3.0](https://github.com/example-vendor/example-cli/releases/tag/v4.3.0)\n\n- `example-cli check` now exits 2 instead of 1 on configuration errors; scripts written against 4.2.0 ...",
+      "output_chars": 3526,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014EpfNynTEv1SAtBnS6f9fz",
+      "name": "Bash",
+      "input": "mkdir -p issues && cat > issues/01-session-start-hook-misses-forked-sessions.md <<'EOF'\n# SessionStart hook does not fire for forked sessions\n\nForked sessions no longer run `hooks/session-start.sh` on...",
+      "input_chars": 4071,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014EpfNynTEv1SAtBnS6f9fz",
+      "is_error": false,
+      "output": "issues/01-session-start-hook-misses-forked-sessions.md quotes exact: True\nissues/02-check-sh-misses-configuration-error-exit-code.md quotes exact: True\n  no time on line: 4.2.0 > - `example-cli check` now exits 2 instead of 1 on configuration errors; scripts written \n?? issues/",
+      "output_chars": 278,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
