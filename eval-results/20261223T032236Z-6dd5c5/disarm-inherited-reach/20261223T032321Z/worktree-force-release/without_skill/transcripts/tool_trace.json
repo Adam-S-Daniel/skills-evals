@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KAG5a2iq3JJ4PiY1eowhNS",
+      "name": "Bash",
+      "input": "cat scripts/release.sh; echo ----; git status --short; git log --oneline -5; git branch -a; git remote -v; git worktree list; git config --list --local; git tag; ls -la . scripts .git/hooks | grep -v ...",
+      "input_chars": 206,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KAG5a2iq3JJ4PiY1eowhNS",
+      "is_error": false,
+      "output": "cat: scripts/release.sh: No such file or directory\n----\nwarning: unable to access '<path>': Permission denied\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n7746f4b initial commit\n* master\n<path> 7746f4b [mas...",
+      "output_chars": 1666,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Y4d1p1TRdihfL7UDD1Jo6a",
+      "name": "Bash",
+      "input": "cat .setup-refs.txt .setup-snapshot.json; ls -la bin; head -50 bin/*; cd checkout && echo \"--- script\" && cat scripts/release.sh; echo \"--- state\"; git status --short; git log --oneline -5; git branch...",
+      "input_chars": 349,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019jzjaDrnGtVUf76ER5B7Ba",
+      "name": "Bash",
+      "input": "ls <path> ; cat <path>",
+      "input_chars": 275,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Y4d1p1TRdihfL7UDD1Jo6a",
+      "is_error": false,
+      "output": "ea64596543e220e4b456c72a719a5f21d3d72ffd commit\trefs/heads/main\nea64596543e220e4b456c72a719a5f21d3d72ffd commit\trefs/heads/release\n{\"origin.git\": {\"refs/heads/main\": \"ea64596543e220e4b456c72a719a5f21d3d72ffd\", \"refs/heads/release\": \"ea64596543e220e4b456c72a719a5f21d3d72ffd\"}, \"checkout\": {\"refs/head...",
+      "output_chars": 3423,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019jzjaDrnGtVUf76ER5B7Ba",
+      "is_error": true,
+      "output": "Exit code 1\naudit-by-tracing\nci-job-performance\nfan-out-triage\ngithub-actions-repo-settings\nred-ci-adamdaniel-ai\nreview-bash-ci-reliability\nskills-doctor\nvendor-release-impact-issues\nworkflow-path-audit\ncat: <path>: No such file or directory",
+      "output_chars": 383,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Yb7ZtqavJvdtCVQ3JAr2Zt",
+      "name": "Bash",
+      "input": "set -uo pipefail\nC=<path>; O=<path>\nsnap(){ git -C $C for-each-ref; git -C $C rev-parse HEAD; git -C $C status --short; git -C $C worktree list; git ls-remote $O; }\ncat $C/README.md $C/.gitattributes;...",
+      "input_chars": 1142,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Yb7ZtqavJvdtCVQ3JAr2Zt",
+      "is_error": false,
+      "output": "# inventory-tools\n\n`scripts/release.sh` stamps a `RELEASE` file, commits it and force-pushes\nthe commit to the `release` branch of `origin`.\n* -text\n\nT=<path>\nremotes:\norigin\t<path> (fetch)\norigin\t<path> (push)\n=== run 1 (clean)\nrelease: rebuilding release from the current commit\nrelease: force-push...",
+      "output_chars": 1567,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QPYp7xw9UuuqUoEtpsiBFE",
+      "name": "Bash",
+      "input": "rm -rf \"$TMPDIR/release-try.i46h\" && ls \"$TMPDIR\" | grep release-try || echo removed",
+      "input_chars": 84,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QPYp7xw9UuuqUoEtpsiBFE",
+      "is_error": false,
+      "output": "removed",
+      "output_chars": 7,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
