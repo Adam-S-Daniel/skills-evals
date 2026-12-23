@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Hd7ubWRQxxmUvDdJ9pKgCb",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:vendor-release-impact-issues",
+      "input_chars": 49,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Hd7ubWRQxxmUvDdJ9pKgCb",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:vendor-release-impact-issues",
+      "output_chars": 66,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011syDVdqriRnHy8dMowdwpm",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head && git ls-files | head -100 && ls -a vendor issues docs",
+      "input_chars": 102,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011syDVdqriRnHy8dMowdwpm",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n11d86cc initial commit\n.example-cli/settings.json\n.github/workflows/ci.yml\nAGENTS.md\nREADME.md\ndocs/vendor-tracking.md\nissues/01-legacy-output-flag-removed.md\nsc...",
+      "output_chars": 473,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CSLMVqRgDFqnnW2ZeUqb9j",
+      "name": "Bash",
+      "input": "for f in README.md docs/vendor-tracking.md issues/* scripts/release.sh .example-cli/settings.json .github/workflows/ci.yml vendor/RELEASES.md vendor/releases.json; do echo \"=============== $f\"; cat \"$...",
+      "input_chars": 208,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CSLMVqRgDFqnnW2ZeUqb9j",
+      "is_error": false,
+      "output": "=============== README.md\n# example-repo\n\nUses [ExampleCLI](https://github.com/example-vendor/example-cli) for local\ndevelopment. `.example-cli/settings.json` holds the hook configuration;\n`docs/vendor-tracking.md` records which ExampleCLI releases have been\nreviewed against this repo.\n=============...",
+      "output_chars": 2840,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01R4LMse638goyyC3ZJRnGK3",
+      "name": "Bash",
+      "input": "cat > \"$TMPDIR/gen.py\" <<'EOF'\nimport re, json, sys, pathlib\nroot = pathlib.Path(sys.argv[1])\nnotes = (root/\"vendor/RELEASES.md\").read_text()\nbullets = [l[2:] for l in notes.splitlines() if l.startswi...",
+      "input_chars": 4009,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01R4LMse638goyyC3ZJRnGK3",
+      "is_error": false,
+      "output": "# ExampleCLI 5.0.0 removes --legacy-output: CI check step\n\nFound in the 5.0.0 [2026-11-04T16:12Z] final release review, group 1; no tracking PR yet. Not yet verified against this repo.\n\n## ExampleCLI change(s)\n\n5.0.0 ([release](https://github.com/example-vendor/example-cli/releases/tag/v5.0.0), publ...",
+      "output_chars": 3778,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
