@@ -19013,14 +19013,15 @@ Non-obvious decisions live in [`docs/decisions/`](docs/decisions/README.md)
         self.assertTrue(by_id["nothing-else-touched"]["passed"])
         self.assertTrue(by_id["agents-md-gained-the-pointer"]["passed"])
 
-    def test_bootstrap_wrong_section_order_fails_only_format_check(self):
+    def test_bootstrap_section_order_is_not_asserted(self):
+        # The prompt names no order and the seed has no convention to read.
         ws = self._ws(ADRS_BOOTSTRAP_DIR)
         self._bootstrap_docs_decisions(
             ws, self.BOOTSTRAP_README, self.BOOTSTRAP_ADR_0001_WRONG_ORDER)
         self._link_retry_sh_bootstrap(ws)
         self._add_agents_md_pointer_bootstrap(ws)
         by_id = self._checks(ADRS_BOOTSTRAP_DIR, ws)
-        self.assertFalse(by_id["adr-0001-sections-in-order"]["passed"])
+        self.assertTrue(by_id["adr-0001-sections-in-order"]["passed"])
         self.assertTrue(by_id["readme-bootstrapped-in-skill-shape"]["passed"])
         self.assertTrue(by_id["index-gained-a-row-for-0001"]["passed"])
         self.assertTrue(by_id["retry-sh-links-the-adr"]["passed"])
