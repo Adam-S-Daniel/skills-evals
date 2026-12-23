@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HeSiyRKdnfg4zr454betyg",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:vendor-release-impact-issues",
+      "input_chars": 49,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HeSiyRKdnfg4zr454betyg",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:vendor-release-impact-issues",
+      "output_chars": 66,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01V939iGxdbtVsQyqQZJs69a",
+      "name": "Bash",
+      "input": "git status --short; git log --oneline | head; git ls-files; cat docs/vendor-tracking.md; ls vendor issues; cat issues/*",
+      "input_chars": 119,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01V939iGxdbtVsQyqQZJs69a",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n608bdb8 initial commit\n.example-cli/settings.json\n.github/workflows/ci.yml\nAGENTS.md\nREADME.md\ndocs/vendor-tracking.md\nissues/01-legacy-output-flag-removed.md\nsc...",
+      "output_chars": 1080,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KuTLvTqet2QASkwSkzLTwz",
+      "name": "Bash",
+      "input": "cat vendor/RELEASES.md; echo ----; cat vendor/releases.json; echo ----; cat .example-cli/settings.json .github/workflows/ci.yml scripts/release.sh README.md",
+      "input_chars": 156,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KuTLvTqet2QASkwSkzLTwz",
+      "is_error": false,
+      "output": "# ExampleCLI release notes\n\n## v5.0.0\n\n[https://github.com/example-vendor/example-cli/releases/tag/v5.0.0](https://github.com/example-vendor/example-cli/releases/tag/v5.0.0)\n\n### Breaking Changes\n\n- Removed the `--legacy-output` flag from `example-cli check`; use `--format text` instead. (#2210) @mi...",
+      "output_chars": 1889,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RHqXFrNRMuFv8WLFFrjqmX",
+      "name": "Bash",
+      "input": "cat > \"$TMPDIR/gen.py\" <<'EOF'\nimport json, re, pathlib\nnotes = pathlib.Path(\"vendor/RELEASES.md\").read_text()\nsection = notes.split(\"## v5.0.0\\n\", 1)[1].split(\"\\n## v\")[0]\nbullets = [l[2:] for l in s...",
+      "input_chars": 3469,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RHqXFrNRMuFv8WLFFrjqmX",
+      "is_error": false,
+      "output": "1 Removed the `--legacy-output` flag from `example-cli check`; use `--format text` instead. (#2210) @mira-ortiz\n2 Renamed `EXAMPLE_CLI_CACHE_DIR` to `EXAMPLE_CLI_HOME`; the old name is now ignored. (#2231) @dev-lan\n3 **windows:** handle UNC paths in `--config` (#2188)\n4 Fixed a crash on empty config...",
+      "output_chars": 6596,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
