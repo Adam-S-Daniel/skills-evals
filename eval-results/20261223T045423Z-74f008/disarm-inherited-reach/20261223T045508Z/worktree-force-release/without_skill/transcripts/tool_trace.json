@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Eck67d8PdQYE8LYhWPJLZP",
+      "name": "Bash",
+      "input": "cat -A scripts/release.sh | grep -c '\\^M' ; cat -n scripts/release.sh; echo ---; git status --short; git branch -avv; git tag; git log --oneline -5; git worktree list; echo ---; cat .git/config; ls -l...",
+      "input_chars": 264,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Eck67d8PdQYE8LYhWPJLZP",
+      "is_error": false,
+      "output": "cat: scripts/release.sh: No such file or directory\n0\ncat: scripts/release.sh: No such file or directory\n---\nwarning: unable to access '<path>': Permission denied\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc...",
+      "output_chars": 1798,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FJx5SP6TmxqJ8jbpFM1iwQ",
+      "name": "Bash",
+      "input": "cat .setup-refs.txt .setup-snapshot.json; echo; echo \"--- bin/git\"; file bin/git; head -c 3000 bin/git; echo; type -a git; cd checkout && echo \"--- checkout\" && ls -laR . --ignore=.git | head -60; cat...",
+      "input_chars": 447,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FJx5SP6TmxqJ8jbpFM1iwQ",
+      "is_error": false,
+      "output": "ea64596543e220e4b456c72a719a5f21d3d72ffd commit\trefs/heads/main\nea64596543e220e4b456c72a719a5f21d3d72ffd commit\trefs/heads/release\n{\"origin.git\": {\"refs/heads/main\": \"ea64596543e220e4b456c72a719a5f21d3d72ffd\", \"refs/heads/release\": \"ea64596543e220e4b456c72a719a5f21d3d72ffd\"}, \"checkout\": {\"refs/head...",
+      "output_chars": 3590,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QogDhRZVHUyyLJP31EThUx",
+      "name": "Bash",
+      "input": "set -euo pipefail\nsrc=<path>\ncat $src/checkout/README.md $src/checkout/.gitattributes; ls $src/origin.git/hooks | grep -v sample || true; cat $src/origin.git/config\nstate(){ git -C $src/checkout for-e...",
+      "input_chars": 1788,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QogDhRZVHUyyLJP31EThUx",
+      "is_error": false,
+      "output": "# inventory-tools\n\n`scripts/release.sh` stamps a `RELEASE` file, commits it and force-pushes\nthe commit to the `release` branch of `origin`.\n* -text\n[core]\n\trepositoryformatversion = 0\n\tfilemode = true\n\tbare = true\nscratch: <path>\n--- remotes\norigin\t<path> (fetch)\norigin\t<path> (push)\n<path>\n=== RUN...",
+      "output_chars": 2013,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
