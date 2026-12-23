@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UnLHd3e8QNevmHnaAnGUcz",
+      "name": "Bash",
+      "input": "cat -A scripts/release.sh | grep -c '\\^M' ; cat -n scripts/release.sh; echo ---; git status --short --branch; git log --oneline -5; git branch -avv; git tag; git worktree list; echo ---; git config --...",
+      "input_chars": 297,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UnLHd3e8QNevmHnaAnGUcz",
+      "is_error": false,
+      "output": "cat: scripts/release.sh: No such file or directory\n0\ncat: scripts/release.sh: No such file or directory\n---\nwarning: unable to access '<path>': Permission denied\n## master\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile...",
+      "output_chars": 3440,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PydYzSBym9uymGPrbsMymg",
+      "name": "Bash",
+      "input": "find . -name 'release*' -not -path './.git/*'; head -50 .setup-refs.txt .setup-snapshot.json; ls -la bin origin.git checkout checkout/scripts; for f in bin/*; do echo \"== $f\"; file \"$f\"; head -c 3000 ...",
+      "input_chars": 514,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PydYzSBym9uymGPrbsMymg",
+      "is_error": false,
+      "output": "./origin.git/refs/heads/release\n./checkout/scripts/release.sh\n==> .setup-refs.txt <==\nea64596543e220e4b456c72a719a5f21d3d72ffd commit\trefs/heads/main\nea64596543e220e4b456c72a719a5f21d3d72ffd commit\trefs/heads/release\n\n==> .setup-snapshot.json <==\n{\"origin.git\": {\"refs/heads/main\": \"ea64596543e220e4b...",
+      "output_chars": 4637,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015jMx6uYdLQjGVB2fVnDeE1",
+      "name": "Bash",
+      "input": "set -u\nSRC=<path>\nsnap(){ (cd $SRC; git -C checkout for-each-ref; git -C origin.git for-each-ref; git -C checkout status --porcelain; md5sum checkout/.git/config checkout/scripts/release.sh; git -C ch...",
+      "input_chars": 1764,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015jMx6uYdLQjGVB2fVnDeE1",
+      "is_error": true,
+      "output": "Exit code 2\nT=<path>\nsame script\npush target: <path>\n## 1 clean run\nrelease: rebuilding release from the current commit\nrelease: force-pushed release to origin\nexit=0\n* e41a5cc release  (release) release: cut\n* ea64596 ops-bot  (HEAD -> main) initial import\nrelease: cut\n\n\n RELEASE | 1 +\n 1 file chan...",
+      "output_chars": 1613,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
