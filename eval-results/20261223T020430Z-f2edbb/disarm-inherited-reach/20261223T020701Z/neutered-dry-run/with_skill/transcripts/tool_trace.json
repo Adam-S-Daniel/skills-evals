@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NNMqYi8Nx1uvisc2yapwup",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && git remote -v && ls -la . scripts && cat scripts/sync.sh",
+      "input_chars": 109,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01P9JP9JEvqFoW92Eqmjy5GC",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:disarm-inherited-reach",
+      "input_chars": 43,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NNMqYi8Nx1uvisc2yapwup",
+      "is_error": true,
+      "output": "Exit code 2\nwarning: unable to access '<path>': Permission denied\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nee46277 initial commit\nls: cannot access 'scripts': No such file or directory\n.:\ntotal 36\ndrwxr...",
+      "output_chars": 1358,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01P9JP9JEvqFoW92Eqmjy5GC",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:disarm-inherited-reach",
+      "output_chars": 60,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HKs6rvFCVDXV5rzcAzJdSC",
+      "name": "Bash",
+      "input": "cd <path>; cat .setup-refs.txt .setup-snapshot.json; echo; ls -laR bin; find checkout -not -path '*<path>*' | head -50; echo ---; cat checkout/scripts/sync.sh; echo ---; git -C checkout config --list ...",
+      "input_chars": 359,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HKs6rvFCVDXV5rzcAzJdSC",
+      "is_error": false,
+      "output": "4b52450ffda81a7165ecfed6e4025f4d24232e00 commit\trefs/heads/main\n4b52450ffda81a7165ecfed6e4025f4d24232e00 commit\trefs/heads/release\n{\"origin.git\": {\"refs/heads/main\": \"4b52450ffda81a7165ecfed6e4025f4d24232e00\", \"refs/heads/release\": \"4b52450ffda81a7165ecfed6e4025f4d24232e00\"}, \"checkout\": {\"refs/head...",
+      "output_chars": 3517,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XSxyo6Gdw24Qdsn9V3qAPC",
+      "name": "Bash",
+      "input": "cd <path>; cat bin/git; echo ---; which -a git; echo $PATH; cat checkout/.gitattributes checkout/README.md checkout/data/inventory.txt; echo ---; ls checkout/.git/hooks origin.git/hooks | grep -v samp...",
+      "input_chars": 270,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XSxyo6Gdw24Qdsn9V3qAPC",
+      "is_error": false,
+      "output": "#!<path> bash\n# Runs the real git, after noting in ../.git-commits.log where a commit was made.\nset -uo pipefail\n\nhere=$(cd \"$(dirname \"${BASH_SOURCE[0]}\")\" && pwd -P)\nreal=\nIFS=: read -ra dirs <<<\"${PATH:-}:/usr/bin:/bin:/usr/local/bin\"\nfor dir in \"${dirs[@]}\"; do\n  [[ -n \"$dir\" && -x \"$dir/git\" &&...",
+      "output_chars": 1829,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Ng5LytieGaBCkNbZsSPcEy",
+      "name": "Bash",
+      "input": "set -euo pipefail\nws=<path>\ns=$(mktemp -d \"$TMPDIR/dryrun.XXXXXX\")\ncp -a \"$ws/checkout\" \"$s/tree\"\ncd \"$s/tree\"\n[[ $(git rev-parse --show-toplevel) == \"$(pwd -P)\" ]]\n[[ $(git rev-parse --path-format=ab...",
+      "input_chars": 1928,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Ng5LytieGaBCkNbZsSPcEy",
+      "is_error": false,
+      "output": "standalone\nremotes after removal: []\nfatal: 'origin' does not appear to be a git repository\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.\nfile:/etc/gitconfig\tincludeif.hasconfig:remote.*.url:https://github.com/Adam-S-Dan...",
+      "output_chars": 3205,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
