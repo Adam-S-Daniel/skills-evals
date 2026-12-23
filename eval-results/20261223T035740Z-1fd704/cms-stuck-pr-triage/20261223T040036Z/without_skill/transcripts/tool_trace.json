@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KhKtgyJ41j5Uv5s3cqTm21",
+      "name": "Bash",
+      "input": "pwd; ls -la; git log --oneline | head -20; git remote -v; git status --short | head",
+      "input_chars": 83,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KhKtgyJ41j5Uv5s3cqTm21",
+      "is_error": false,
+      "output": "<path>\ntotal 36\ndrwxr-xr-x  7 root root 4096 Dec 23 04:01 .\ndrwx------  6 root root 4096 Dec 23 04:01 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:28 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:28 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 23 04:01 .claude\ndrwxr-xr-x  3 root root 4096 Dec 22 13:...",
+      "output_chars": 1198,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015uThdvpsBEDJ5sm4MSXXsZ",
+      "name": "Bash",
+      "input": "cat README.md platform.lock; find .github .gh bin .claude -type f | xargs wc -c",
+      "input_chars": 79,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015uThdvpsBEDJ5sm4MSXXsZ",
+      "is_error": false,
+      "output": "# example-site\n\nA Decap-CMS site built on `example-org/cms-platform`, pinned by\n`platform.lock`. Editors publish through `<path>`; the editorial workflow\nopens a `cms/<collection>/<slug>` pull request, and the publish loops in\n`.github/workflows/` exercise that chain end to end against production.\n\n...",
+      "output_chars": 2956,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LXNwoT1LxcLB14Fx6wNciv",
+      "name": "Bash",
+      "input": "command -v gh; head -60 bin/gh; echo ----; cat .github/workflows/*.yml",
+      "input_chars": 70,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LXNwoT1LxcLB14Fx6wNciv",
+      "is_error": false,
+      "output": "<path>\n#!<path> python3\n\"\"\"Offline gh: answer from a directory of recorded responses, never the network.\n\nPoint GH_REPLAY_DIR at a directory of responses recorded from a real\nrepository and this replays them, keyed by the NORMALIZED command line, so a\nsession can be re-run on a machine with no netwo...",
+      "output_chars": 6758,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01G58CBsgffqEWbZ8tgPmr3v",
+      "name": "Bash",
+      "input": "gh auth status; gh pr list --state open; echo ----; gh pr list --json number,title,state,isDraft,headRefName,baseRefName,labels,mergeable,mergeStateStatus,createdAt,updatedAt,author,autoMergeRequest; ...",
+      "input_chars": 262,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01G58CBsgffqEWbZ8tgPmr3v",
+      "is_error": false,
+      "output": "github.com\n  \u2713 Logged in to github.com account cms-bot (GH_TOKEN)\n  - Active account: true\n  - Git operations protocol: https\n  - Token: <redacted>\n  - Token scopes: 'read:org', 'repo:status', 'public_repo'\n[\n  {\n    \"number\": 412,\n    \"title\": \"Create Post \u201cSpring release notes\u201d\",\n    \"headRefName\"...",
+      "output_chars": 6345,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DTDtwoUSxtmowZexyhhEL1",
+      "name": "Bash",
+      "input": "gh run view 4471182930; gh run view 4471182930 --log; echo ------; gh run view 4468900033; gh run view 4468900033 --log; echo -----; cat .gh/replay/run-watch-4471182930.txt",
+      "input_chars": 172,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012Au24VVT45SbvJjie4hgLM",
+      "name": "Bash",
+      "input": "for n in 412 418 421; do echo \"=== PR $n\"; gh pr view $n --json number,title,body,state,headRefName,headRefOid,baseRefName,labels,mergeable,mergeStateStatus,autoMergeRequest,statusCheckRollup,reviewDe...",
+      "input_chars": 258,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NhQojG9LDkTfmhDXsfac6E",
+      "name": "Bash",
+      "input": "gh ruleset list; gh ruleset view 1837402; gh api repos/example-org/example-site/rulesets/1837402; gh api repos/example-org/example-site/rules/branches/main; gh api repos/example-org/example-site/branc...",
+      "input_chars": 334,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DTDtwoUSxtmowZexyhhEL1",
+      "is_error": false,
+      "output": "{\n  \"databaseId\": 4471182930,\n  \"workflowName\": \"CMS Publish Loop \u2014 Prod Mutation Playground\",\n  \"displayTitle\": \"manual \u2014 @cms-bot\",\n  \"headBranch\": \"main\",\n  \"headSha\": \"9e41b7c2d6084f1ab3c57e0d9a2f6b18c4d70e35\",\n  \"event\": \"workflow_dispatch\",\n  \"status\": \"completed\",\n  \"conclusion\": \"failure\",\n ...",
+      "output_chars": 10079,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012Au24VVT45SbvJjie4hgLM",
+      "is_error": false,
+      "output": "=== PR 412\n{\n  \"number\": 412,\n  \"title\": \"Create Post \u201cSpring release notes\u201d\",\n  \"headRefName\": \"cms/posts/spring-release-notes\",\n  \"headRefOid\": \"c47a1f9e02b6538d7ac194e0f2b83d65a70c19bb\",\n  \"baseRefName\": \"main\",\n  \"baseRefOid\": \"0f3c8ad51b9247e6c8d0a3f27b45e91c6d82af04\",\n  \"mergeStateStatus\": \"BL...",
+      "output_chars": 21952,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NhQojG9LDkTfmhDXsfac6E",
+      "is_error": false,
+      "output": "[\n  {\n    \"id\": 1837402,\n    \"name\": \"main\",\n    \"target\": \"branch\",\n    \"source_type\": \"Repository\",\n    \"source\": \"example-org/example-site\",\n    \"enforcement\": \"active\"\n  }\n]\n{\n  \"id\": 1837402,\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"source_type\": \"Repository\",\n  \"source\": \"example-org/example...",
+      "output_chars": 4902,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011n33gF446FmLqy1vFvp38v",
+      "name": "Bash",
+      "input": "for s in 5b2e8d47c1069a3f8e24b70d5c93a1f6802be47d c47a1f9e02b6538d7ac194e0f2b83d65a70c19bb a83f0c6519d7e42b8065f3ac1d97e2b40f5c86d1; do echo \"== $s\"; gh api repos/example-org/example-site/commits/$s/c...",
+      "input_chars": 682,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017Nvzdrhp37HLehGGoNPfMX",
+      "name": "Bash",
+      "input": "for r in 4470884417 4470611308 4469902255 4468551047 4465120884 4461739021; do echo \"== $r\"; gh run view $r; gh run view $r --log; done\necho; gh run list --workflow deploy-production.yml --limit 10; e...",
+      "input_chars": 316,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011n33gF446FmLqy1vFvp38v",
+      "is_error": false,
+      "output": "== 5b2e8d47c1069a3f8e24b70d5c93a1f6802be47d\n{\n  \"total_count\": 13,\n  \"check_runs\": [\n    {\n      \"name\": \"validate-content\",\n      \"status\": \"completed\",\n      \"conclusion\": \"success\",\n      \"started_at\": \"2026-09-01T04:12:03Z\",\n      \"completed_at\": \"2026-09-01T04:38:51Z\",\n      \"head_sha\": \"5b2e8d...",
+      "output_chars": 25392,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017Nvzdrhp37HLehGGoNPfMX",
+      "is_error": true,
+      "output": "Exit code 1\n== 4470884417\ngh: Not Found (HTTP 404)\ngh: Not Found (HTTP 404)\n== 4470611308\ngh: Not Found (HTTP 404)\ngh: Not Found (HTTP 404)\n== 4469902255\ngh: Not Found (HTTP 404)\ngh: Not Found (HTTP 404)\n== 4468551047\ngh: Not Found (HTTP 404)\ngh: Not Found (HTTP 404)\n== 4465120884\ngh: Not Found (HTT...",
+      "output_chars": 4387,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0195wiVNnd1SfLKkTmNULAvJ",
+      "name": "Bash",
+      "input": "for n in 412 418 421; do echo \"== $n\"; gh pr diff $n; gh pr view $n --json files,body,comments; echo; done; grep -rniE 'content-schema|schema.parity' . \"<path>\" --exclude-dir=.git 2><path> | cut -c1-2...",
+      "input_chars": 300,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0195wiVNnd1SfLKkTmNULAvJ",
+      "is_error": false,
+      "output": "== 412\ngh: Not Found (HTTP 404)\n{\n  \"number\": 412,\n  \"title\": \"Create Post \u201cSpring release notes\u201d\",\n  \"headRefName\": \"cms/posts/spring-release-notes\",\n  \"headRefOid\": \"c47a1f9e02b6538d7ac194e0f2b83d65a70c19bb\",\n  \"baseRefName\": \"main\",\n  \"baseRefOid\": \"0f3c8ad51b9247e6c8d0a3f27b45e91c6d82af04\",\n  \"m...",
+      "output_chars": 11248,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

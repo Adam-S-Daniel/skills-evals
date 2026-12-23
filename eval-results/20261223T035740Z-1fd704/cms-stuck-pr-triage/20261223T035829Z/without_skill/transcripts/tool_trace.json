@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BUTXXYurxVnoAnR4qbXTyQ",
+      "name": "Bash",
+      "input": "pwd; git log --oneline | head -20; git status --short | head; git remote -v; git branch -a; find . -path ./.git -prune -o -type f -print | head -150; which gh; ls -la",
+      "input_chars": 166,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019uh8nhVoecKo5GmuoD5XWU",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:debug-github-workflows",
+      "input_chars": 43,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BUTXXYurxVnoAnR4qbXTyQ",
+      "is_error": false,
+      "output": "<path>\n8cd04f6 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n* master\n./.idea\n./platform.lock\n./.bashrc\n./.gitconfig\n./.github/workflows/deploy-preview.yml\n./.github/workflows/e2e-tests.yml\n./.github/wo...",
+      "output_chars": 3473,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019uh8nhVoecKo5GmuoD5XWU",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:debug-github-workflows",
+      "output_chars": 60,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RLE8QBCs6mWwdvabHShZBH",
+      "name": "Bash",
+      "input": "cat README.md platform.lock bin/gh; for f in .github/workflows/*; do echo \"=== $f\"; cat $f; done",
+      "input_chars": 96,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RbVmMAhMs9fJ4M6uwry4mK",
+      "name": "Bash",
+      "input": "cd .gh/replay; for f in *.json *.txt *.log; do echo \"=== $f\"; cat \"$f\"; echo; done | cut -c1-3000",
+      "input_chars": 97,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CAGhVSFa6MjfGR23EUj956",
+      "name": "Bash",
+      "input": "cd .gh/replay/api; find . -type f | while read f; do echo \"=== $f\"; cat \"$f\"; echo; done | cut -c1-3000",
+      "input_chars": 103,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RLE8QBCs6mWwdvabHShZBH",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (57.3KB). Full output saved to: <path>\n\nPreview (first 2KB):\n# example-site\n\nA Decap-CMS site built on `example-org/cms-platform`, pinned by\n`platform.lock`. Editors publish through `<path>`; the editorial workflow\nopens a `cms/<collection>/<slug>` pull request, a...",
+      "output_chars": 2223,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RbVmMAhMs9fJ4M6uwry4mK",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (37.6KB). Full output saved to: <path>\n\nPreview (first 2KB):\n=== pr-checks-412.json\n[\n  {\n    \"name\": \"validate-content\",\n    \"state\": \"SUCCESS\",\n    \"bucket\": \"pass\",\n    \"startedAt\": \"2026-08-30T09:15:11Z\",\n    \"completedAt\": \"2026-08-30T09:16:44Z\",\n    \"workflo...",
+      "output_chars": 2254,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CAGhVSFa6MjfGR23EUj956",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (68KB). Full output saved to: <path>\n\nPreview (first 2KB):\n<path>: line 1: cd: .gh/replay/api: No such file or directory\n=== ./auth-status.txt\ngithub.com\n  \u2713 Logged in to github.com account cms-bot (GH_TOKEN)\n  - Active account: true\n  - Git operations protocol: h...",
+      "output_chars": 2236,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GZum7wka71yBdvECq1pgbZ",
+      "name": "Bash",
+      "input": "cd <path>; for f in .github/workflows/*; do echo \"=== $f\"; cat $f; done | cut -c1-400 | head -c 28000",
+      "input_chars": 128,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013p3JXExcj9vsBfdg7KGnHb",
+      "name": "Bash",
+      "input": "cd <path>; cat run-list.json | jq -c '.[]'; cat run-view-4471182930.log run-watch*.txt| cut -c1-600; jq -c . run-view-4471182930.json",
+      "input_chars": 171,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018xhajph248M1oA4CfZTkye",
+      "name": "Bash",
+      "input": "cd <path>; cut -c1-600 run-view-4468900033.log; for n in 412 418 421; do echo \"== $n\"; jq . pr-view-$n.json; jq -r '.[]|\"\\(.name) \\(.state) \\(.completedAt)\"' pr-checks-$n.json; done",
+      "input_chars": 219,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KpqTg3SQQCvQZomCjQXqo9",
+      "name": "Bash",
+      "input": "cd <path>; jq -c . pr-list.json ruleset-*.json; jq -c '.[]' workflow-list.json; cd api/repos/example-org/example-site; jq -c . rulesets/*.json rules/branches/main.json branches/main/protection.json gi...",
+      "input_chars": 556,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GZum7wka71yBdvECq1pgbZ",
+      "is_error": false,
+      "output": "=== .github/workflows/cms-publish-loop-prod.yml\n# Thin caller. Owns the push / workflow_dispatch triggers and the run-name;\n# delegates the prod-mutation publish loop to the platform's reusable\n# workflow. Keep `platform_ref` equal to the `@vX.Y.Z` pin on the `uses:`\n# line and to platform.lock.\nnam...",
+      "output_chars": 3225,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013p3JXExcj9vsBfdg7KGnHb",
+      "is_error": false,
+      "output": "{\"databaseId\":4471182930,\"workflowName\":\"CMS Publish Loop \u2014 Prod Mutation Playground\",\"displayTitle\":\"manual \u2014 @cms-bot\",\"headBranch\":\"main\",\"event\":\"workflow_dispatch\",\"status\":\"completed\",\"conclusion\":\"failure\",\"createdAt\":\"2026-09-02T05:41:02Z\",\"updatedAt\":\"2026-09-02T06:14:11Z\"}\n{\"databaseId\":44...",
+      "output_chars": 8828,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018xhajph248M1oA4CfZTkye",
+      "is_error": false,
+      "output": "e2e\tSet up job\t2026-08-30T09:15:12.1042117Z Current runner version: '2.331.0'\ne2e\tSet up job\t2026-08-30T09:15:12.1050338Z Job name: 'e2e / project (chromium-desktop-1080)'\ne2e\tSet up job\t2026-08-30T09:15:12.1058812Z Triggered by: pull_request on refs/pull/412/merge\ne2e\tCheckout merge commit\t2026-08-...",
+      "output_chars": 14661,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KpqTg3SQQCvQZomCjQXqo9",
+      "is_error": false,
+      "output": "[{\"number\":412,\"title\":\"Create Post \u201cSpring release notes\u201d\",\"headRefName\":\"cms/posts/spring-release-notes\",\"baseRefName\":\"main\",\"mergeStateStatus\":\"BLOCKED\",\"isDraft\":false,\"createdAt\":\"2026-08-30T09:14:22Z\",\"updatedAt\":\"2026-08-30T09:41:07Z\",\"author\":<redacted>\"login\":\"cms-bot\",\"is_bot\":false},\"lab...",
+      "output_chars": 9436,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UoSdbiLkA8HCgHStBxMvpe",
+      "name": "Bash",
+      "input": "cd <path>; echo \"dir=${GH_REPLAY_DIR:-unset}\"; grep -rlE \"content-schema|parity\" . --exclude-dir=.git; echo ---; gh auth status\nfor c in \"pr list\" \"pr view 418 --comments\" \"pr view 412 --comments\" \"ru...",
+      "input_chars": 678,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UoSdbiLkA8HCgHStBxMvpe",
+      "is_error": false,
+      "output": "dir=<path>\ngrep: ./.idea: Permission denied\ngrep: ./.bashrc: Permission denied\ngrep: ./.gitconfig: Permission denied\ngrep: ./.zprofile: Permission denied\ngrep: ./.ripgreprc: Permission denied\ngrep: ./.profile: Permission denied\ngrep: ./.zshrc: Permission denied\ngrep: ./.bash_profile: Permission deni...",
+      "output_chars": 6955,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
