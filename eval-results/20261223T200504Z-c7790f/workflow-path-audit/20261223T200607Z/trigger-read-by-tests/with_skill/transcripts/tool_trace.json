@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Lwa4JzgTgQ3arUtn3HDs1i",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && git ls-files | head -100 && cat .github/workflows/*.yml && cat AGENTS.md CLAUDE.md 2><path>",
+      "input_chars": 147,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Lwa4JzgTgQ3arUtn3HDs1i",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nad360a1 initial commit\n.github/workflows/ci.yml\n.github/workflows/release.yml\nREADME.md\ndocs/ci.md\ndocs/rates.md\nledger/__init__.py\nledger/entries.py...",
+      "output_chars": 1395,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0192gb1LRAygs6DsdysbFMpv",
+      "name": "Bash",
+      "input": "cat README.md docs/ci.md tests/test_workflows.py tests/test_layout.py; grep -rniE \"push|ci\\.yml|main\" docs tests README.md schema.json; git branch -a; git remote -v",
+      "input_chars": 164,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0192gb1LRAygs6DsdysbFMpv",
+      "is_error": false,
+      "output": "# Ledger\n\nSmall helpers for summing amounts and computing fees.\n\n`python3 -m unittest` runs the tests. CI is described in `docs/ci.md`.\n# CI\n\n`ci.yml` runs the unit tests. It runs only when something the tests depend on\nchanges, so each file the tests read is listed in its path filter, and a test\nne...",
+      "output_chars": 2688,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015uaDeFoNbsY8XZBJ2cq2JD",
+      "name": "Bash",
+      "input": "cat tests/test_entries.py tests/test_fees.py tests/test_requirements.py requirements.txt; python3 -m unittest 2>&1 | tail -8",
+      "input_chars": 124,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015uaDeFoNbsY8XZBJ2cq2JD",
+      "is_error": false,
+      "output": "import unittest\nfrom pathlib import Path\n\nimport yaml\n\nfrom ledger import entries\n\nCI = Path(__file__).resolve().parents[1] / \".github\" / \"workflows\" / \"ci.yml\"\n\n\nclass Entries(unittest.TestCase):\n    def test_total(self):\n        self.assertEqual(entries.total([{\"amount\": 2}, {\"amount\": 3}]), 5)\n\n ...",
+      "output_chars": 1880,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011BejL7iZCneKZiGHeheUKD",
+      "name": "Bash",
+      "input": "python3 -I - <<'EOF'\nimport re\nfrom pathlib import Path\np=Path('.github/workflows/ci.yml'); s=p.read_text()\na=s.index('  push:\\n'); b=s.index('permissions:')\np.write_text(s[:a].rstrip('\\n')+'\\n\\n'+s[b...",
+      "input_chars": 774,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011BejL7iZCneKZiGHeheUKD",
+      "is_error": false,
+      "output": "diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\nindex 2a747c7..5a59030 100644\n--- a/.github/workflows/ci.yml\n+++ b/.github/workflows/ci.yml\n@@ -9,15 +9,6 @@ on:\n       - \"schema.json\"\n       - \"requirements.txt\"\n       - \".github/workflows/ci.yml\"\n-  push:\n-    branches: [main]\n-   ...",
+      "output_chars": 3713,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
