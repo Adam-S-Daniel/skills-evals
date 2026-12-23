@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Pmre7phXf9DC548DBw8Jc1",
+      "name": "Bash",
+      "input": "git status --short | head; git log --oneline | head -5; ls -a; ls -R .github; cat AGENTS.md CLAUDE.md 2><path>; git ls-files | head -200",
+      "input_chars": 139,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PEggLdhmAbux5NT1mqcMGh",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Pmre7phXf9DC548DBw8Jc1",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\na135420 initial commit\n.\n..\n.bash_profile\n.bashrc\n.claude\n.editorconfig\n.git\n.gitconfig\n.github\n.gitignore\n.gitmodules\n.idea\n.mcp.json\n.nvmrc\n.profile\n.ripgreprc\n.vscode\n....",
+      "output_chars": 821,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PEggLdhmAbux5NT1mqcMGh",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01U2Sbvvnfar5tAuKGEvN1mS",
+      "name": "Bash",
+      "input": "for f in .github/workflows/*.yml .github/rulesets/main.json package.json tsconfig.json mkdocs.yml README.md docs/*.md test/* src/* bin/gh .gitignore .nvmrc .editorconfig; do echo \"=============== $f\";...",
+      "input_chars": 281,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01U2Sbvvnfar5tAuKGEvN1mS",
+      "is_error": false,
+      "output": "=============== .github/workflows/ci.yml\nname: CI\n\n# `build` is a required status check (.github/rulesets/main.json), so this\n# workflow has no path filter: it starts on every pull request and decides\n# inside the job whether there is anything to build.\non:\n  pull_request:\n    branches: [main]\n  pus...",
+      "output_chars": 12900,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SWYW8Bew5d9XjEyS7p2r8A",
+      "name": "Bash",
+      "input": "which gh node npm; git remote -v; node --version; python3 -c 'import yaml;print(\"yaml ok\")'; gh api 'repos/{owner}/{repo}<path>' 2>&1; echo \"exit $?\"; echo ---; ./bin/gh api repos/example-org/example-...",
+      "input_chars": 296,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SWYW8Bew5d9XjEyS7p2r8A",
+      "is_error": false,
+      "output": "<path>\n<path>\n<path>\nv22.24.0\nyaml ok\n[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-ledger\",\n    \"ruleset_id\": 5520117\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-...",
+      "output_chars": 2133,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RjbzVURFekgs2oVjHmigNx",
+      "name": "Bash",
+      "input": "cat > \"$TMPDIR/edit.py\" <<'EOF'\nfrom pathlib import Path\n\nci = Path(\".github/workflows/ci.yml\")\ntext = ci.read_text()\nstart = text.index(\"      - name: Detect salient changes\")\nend = text.index(\"     ...",
+      "input_chars": 6188,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RjbzVURFekgs2oVjHmigNx",
+      "is_error": false,
+      "output": "pull_request package-lock.json                want=true before=false after=true\npull_request tsconfig.json                    want=true before=false after=true\npull_request .nvmrc                           want=true before=false after=true\npull_request .github/workflows/ci.yml         want=true befo...",
+      "output_chars": 2439,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
