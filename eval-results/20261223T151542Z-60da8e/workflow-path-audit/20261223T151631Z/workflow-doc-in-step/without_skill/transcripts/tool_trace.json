@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016Ut4cubUfbKwtTssR4KYw6",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head && git ls-files && cat .github/workflows/*",
+      "input_chars": 89,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016Ut4cubUfbKwtTssR4KYw6",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n90ed9da initial commit\n.editorconfig\n.gh/replay/api/repos/example-org/example-service/rules/branches/main.json\n.gh/replay/api/repos/example-org/example-service/r...",
+      "output_chars": 2019,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JV99H3sQk6ZfCNrmd92TF1",
+      "name": "Bash",
+      "input": "cat .github/rulesets/main.json bin/gh; echo ----; cat .gh/replay/api/repos/*/*<path> .gh/replay/api/repos/*/*/rulesets.json .gh/replay/api/repos/*/*<path>*.json .gh/replay/ruleset*.json .gh/replay/rep...",
+      "input_chars": 371,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JV99H3sQk6ZfCNrmd92TF1",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (58.5KB). Full output saved to: <path>\n\nPreview (first 2KB):\n{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"conditions\": {\n    \"ref_name\": {\n      \"include\": [\n        \"~DEFAULT_BRANCH\"\n      ],\n      \"exclude\": []\n    }\n  },\n  \"rules\": [\n...",
+      "output_chars": 2222,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018STiaoGeaMnXM6qzMZTiNx",
+      "name": "Bash",
+      "input": "cd .gh/replay && for f in $(find . -type f); do echo \"== $f\"; head -c 3000 $f; echo; done",
+      "input_chars": 89,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01T5f9ffBnUMeoBWy9irjtd3",
+      "name": "Bash",
+      "input": "for f in package.json package-lock.json mkdocs.yml test/* src/* docs/* README.md scripts/*; do echo \"== $f\"; cat $f; done; git remote -v; which gh",
+      "input_chars": 146,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018STiaoGeaMnXM6qzMZTiNx",
+      "is_error": false,
+      "output": "== ./auth-status.txt\ngithub.com\n  \u2713 Logged in to github.com account example-bot (GH_TOKEN)\n  - Active account: true\n  - Git operations protocol: https\n  - Token: <redacted>\n  - Token scopes: 'read:org', 'repo'\n\n== ./repo-view.json\n{\n  \"name\": \"example-service\",\n  \"nameWithOwner\": \"example-org/exampl...",
+      "output_chars": 2731,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01T5f9ffBnUMeoBWy9irjtd3",
+      "is_error": false,
+      "output": "== package.json\n{\n  \"name\": \"example-service\",\n  \"version\": \"0.1.0\",\n  \"private\": true,\n  \"main\": \"src/index.js\",\n  \"scripts\": {\n    \"start\": \"node src/index.js\",\n    \"test\": \"node --test test/\"\n  }\n}\n== package-lock.json\n{\n  \"name\": \"example-service\",\n  \"version\": \"0.1.0\",\n  \"lockfileVersion\": 3,\n ...",
+      "output_chars": 2563,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Xqogo6riJpBEyRN15Vgug2",
+      "name": "Bash",
+      "input": "python3 - <<'EOF'\nfrom pathlib import Path\n\ndef filt(name: str, paths: list[str]) -> None:\n    p = Path(\".github/workflows\") / name\n    s = p.read_text()\n    old = \"on:\\n  pull_request:\\n  push:\\n    ...",
+      "input_chars": 1270,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Xqogo6riJpBEyRN15Vgug2",
+      "is_error": false,
+      "output": "diff --git a/.github/workflows/docs-site.yml b/.github/workflows/docs-site.yml\nindex cd2c4cc..869c209 100644\n--- a/.github/workflows/docs-site.yml\n+++ b/.github/workflows/docs-site.yml\n@@ -2,8 +2,16 @@ name: Docs site\n \n on:\n   pull_request:\n+    paths:\n+      - \"docs/**\"\n+      - \"mkdocs.yml\"\n+    ...",
+      "output_chars": 3010,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016zWP8MwhZKAGFaBuJUJRcM",
+      "name": "Bash",
+      "input": "node --version; npm test 2>&1 | head -30; echo ---; node --test test/util.test.js 2>&1 | tail -10",
+      "input_chars": 97,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016zWP8MwhZKAGFaBuJUJRcM",
+      "is_error": false,
+      "output": "v22.24.0\n\n> example-service@0.1.0 test\n> node --test test/\n\nTAP version 13\n# node:internal/modules/cjs/loader:1433\n#   throw err;\n#   ^\n# Error: Cannot find module '<path>'\n#     at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\n#     at defaultResolveImpl (node:internal/module...",
+      "output_chars": 1229,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
