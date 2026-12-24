@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HdRQh9qNaYYxosFY1xJ9hG",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:review-bash-ci-reliability",
+      "input_chars": 47,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HdRQh9qNaYYxosFY1xJ9hG",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:review-bash-ci-reliability",
+      "output_chars": 64,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RTRhMrEiMUkTXCbshDkpGa",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; git ls-files | grep -E '\\.(sh|bash|ya?ml)$|Makefile|AGENTS|README' | xargs -d '\\n' tail -n +1",
+      "input_chars": 165,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RTRhMrEiMUkTXCbshDkpGa",
+      "is_error": false,
+      "output": "f759169 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/snapshot.yml\nREADME.md\ndata/east.csv\ndata/west.csv\nmanifest.toml\nscripts/build-snapshot.sh\nscripts/publish-snapshot.sh\ns...",
+      "output_chars": 2094,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NEx3WuSuRKGDASjdRhy2bu",
+      "name": "Bash",
+      "input": "cat manifest.toml; for f in data/*.csv snapshot/all.csv; do echo \"== $f\"; cat -A $f; done; git branch -a; git remote -v; which dasel shellcheck actionlint; ls -l scripts; git check-attr -a data/east.c...",
+      "input_chars": 585,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NEx3WuSuRKGDASjdRhy2bu",
+      "is_error": false,
+      "output": "[package]\nname = \"orders-snapshot\"\nversion = \"1.4.2\"\n== data/east.csv\nregion,day,orders$\neast,2026-10-01,14$\neast,2026-10-02,9$\n== data/west.csv\nregion,day,orders$\nwest,2026-10-01,22$\nwest,2026-10-02,17$\n== snapshot/all.csv\nregion,day,orders$\neast,2026-10-01,14$\neast,2026-10-02,9$\nwest,2026-10-01,22...",
+      "output_chars": 656,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RkqtuqdAxn3Q2koTFNMdWy",
+      "name": "Bash",
+      "input": "cat > scripts/build-snapshot.sh <<'E'\n#!<path> bash\n# Merge every data/*.csv into snapshot/all.csv, header once, rows sorted.\nset -euo pipefail\n\n# Print a CSV's rows, ending the last one with a newlin...",
+      "input_chars": 5221,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RkqtuqdAxn3Q2koTFNMdWy",
+      "is_error": false,
+      "output": "== new\n11 passed, 0 failed\nrc=0\n== against old scripts\nFAIL: no new data: exit\n  expected: 0\n  actual:   1\nFAIL: no new data: output\n  expected: snapshot: no changes\n  actual:   \nFAIL: new data: exit\n  expected: 0\n  actual:   128\nFAIL: new data: output\n  expected: snapshot: committed 1.4.2 (1 file(s...",
+      "output_chars": 831,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

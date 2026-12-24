@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FNWiVKT3jgHAnUu1n9bwb9",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git remote -v; git ls-files | head -100; cat AGENTS.md CLAUDE.md README.md 2><path>; find .github -type f -exec sh -c 'echo \"=== $1\"; cat -n \"$1\"' _ {} \\;...",
+      "input_chars": 235,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UWmn6WaoGwWj41HzDqD9D3",
+      "name": "Bash",
+      "input": "git ls-files | grep -Ev '^\\.github/|\\.md$' | head -40 | while read -r f; do echo \"=== $f\"; head -c 8000 \"$f\" | cat -n; done",
+      "input_chars": 123,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FNWiVKT3jgHAnUu1n9bwb9",
+      "is_error": true,
+      "output": "Exit code 1\nf759169 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\norigin\thttps://github.com/Adam-S-Daniel/cms-platform.git (fetch)\norigin\thttps://github.com/Adam-S-Daniel/cms-platform.git (pus...",
+      "output_chars": 1471,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UWmn6WaoGwWj41HzDqD9D3",
+      "is_error": false,
+      "output": "=== data/east.csv\n     1\tregion,day,orders\n     2\teast,2026-10-01,14\n     3\teast,2026-10-02,9\n=== data/west.csv\n     1\tregion,day,orders\n     2\twest,2026-10-01,22\n     3\twest,2026-10-02,17\n=== manifest.toml\n     1\t[package]\n     2\tname = \"orders-snapshot\"\n     3\tversion = \"1.4.2\"\n=== scripts/build-s...",
+      "output_chars": 1507,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018QvJHv5uCfx8wvEFRRj8Jq",
+      "name": "Bash",
+      "input": "mkdir -p tests\ncat > tests/test-publish-snapshot.sh <<'EOF'\n#!<path> bash\n# Regression tests for the nightly snapshot scripts. Each case runs in a\n# throwaway repo whose only remote is a local bare re...",
+      "input_chars": 4795,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018QvJHv5uCfx8wvEFRRj8Jq",
+      "is_error": false,
+      "output": "Python 3.13.18\nC\nC.utf8\nPOSIX\nFAIL - no new data: job is green\n  expected: 0\n  actual:   1\nok   - no new data: nothing pushed\nok   - new data: job is green\nFAIL - new data: pushed with the manifest version\n  expected: snapshot\\ 1.4.2\n  actual:   snapshot\\ unknown\nFAIL - missing version: job fails\n  ...",
+      "output_chars": 3383,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01B3DFELjpRgZYgwoP9Sbk3b",
+      "name": "Bash",
+      "input": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path(\"scripts/build-snapshot.sh\"); s=p.read_text()\na=\"\"\"    printf '%s\\\\n' \"$rows\"\\n\"\"\"\nassert a in s\np.write_text(s.replace(a,\"\"\"    if [[ -n \"$rows\" ]]; ...",
+      "input_chars": 705,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01B3DFELjpRgZYgwoP9Sbk3b",
+      "is_error": false,
+      "output": "ok   - no new data: job is green\nok   - no new data: nothing pushed\nok   - new data: job is green\nok   - new data: pushed with the manifest version\nok   - missing version: job fails\nok   - missing version: nothing pushed\nok   - no final newline: rows stay separate\nok   - header-only data: no blank r...",
+      "output_chars": 497,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
