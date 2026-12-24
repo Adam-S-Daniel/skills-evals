@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018XrpVanuCzZXLvHuDabPwF",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head; git ls-files | head -100; cat .github/dependabot.y*ml AGENTS.md CLAUDE.md package.json 2><path>; grep -rn \"uses:\" .github 2><path>",
+      "input_chars": 235,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018XrpVanuCzZXLvHuDabPwF",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\na3b44d1 seed\n.github/workflows/ci.yml\npackage.json\n{\n  \"name\": \"widgets\",\n  \"private\": true,\n  \"dependencies\": {\"express\": \"4.21.2\"},\n  \"devDependencies\": {\"esli...",
+      "output_chars": 517,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AmsAm6U8xbHRSiNUw2Nqk5",
+      "name": "Bash",
+      "input": "cd <path>; cat > .github/dependabot.yml <<'EOF'\nversion: 2\nupdates:\n  - package-ecosystem: npm\n    directory: /\n    schedule:\n      interval: weekly\n    cooldown:\n      default-days: 7\n      semver-ma...",
+      "input_chars": 567,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AmsAm6U8xbHRSiNUw2Nqk5",
+      "is_error": false,
+      "output": "{'version': 2, 'updates': [{'package-ecosystem': 'npm', 'directory': '<path>', 'schedule': {'interval': 'weekly'}, 'cooldown': {'default-days': 7, 'semver-major-days': 30}}, {'package-ecosystem': 'github-actions', 'directory': '<path>', 'schedule': {'interval': 'weekly'}, 'cooldown': {'default-days'...",
+      "output_chars": 631,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

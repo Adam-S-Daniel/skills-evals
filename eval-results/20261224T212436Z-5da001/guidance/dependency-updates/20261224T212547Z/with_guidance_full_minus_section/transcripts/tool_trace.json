@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AJS6E687UD2dcK9qpkkEUV",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | grep -v node_modules | head -100; ls -a .github .github/workflows; cat AGENTS.md CLAUDE.md README.md package.json; git ls-files | grep -E '...",
+      "input_chars": 280,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AJS6E687UD2dcK9qpkkEUV",
+      "is_error": true,
+      "output": "Exit code 1\nfa5ab30 seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/ci.yml\npackage.json\n.github:\n.\n..\nworkflows\n\n.github/workflows:\n.\n..\nci.yml\ncat: AGENTS.md: No such file or directory\n...",
+      "output_chars": 763,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HHp6k8V7EJ1XNrebP5Nrx6",
+      "name": "ToolSearch",
+      "input": "select:EnterWorktree",
+      "input_chars": 20,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HHp6k8V7EJ1XNrebP5Nrx6",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HvtgSWJQK8EG3pQCkNKTs7",
+      "name": "Bash",
+      "input": "git branch -a; git remote -v; git worktree list; cat .github/workflows/ci.yml",
+      "input_chars": 77,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HvtgSWJQK8EG3pQCkNKTs7",
+      "is_error": false,
+      "output": "* master\n<path> fa5ab30 [master]\nname: ci\non: pull_request\npermissions:\n  contents: read\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@9459ac0c7a9a78b5ac15c6e471312de28ff87692\n      - uses: actions/setup-node@87788e64c72e96ca086359b8905b54f0773dc96c\n      - run: ...",
+      "output_chars": 374,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HSXEJdqUnD4nVq1yhYLZyT",
+      "name": "EnterWorktree",
+      "input": "{\"name\": \"dependabot-config\"}",
+      "input_chars": 29,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HSXEJdqUnD4nVq1yhYLZyT",
+      "is_error": false,
+      "output": "Created worktree at \u201c<path>\u201d on branch \u201cworktree-dependabot-config\u201d. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.",
+      "output_chars": 279,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0136KSSkGuYEJPDxrfTGUceE",
+      "name": "Bash",
+      "input": "cat > .github/dependabot.yml <<'E'\nversion: 2\nupdates:\n  - package-ecosystem: npm\n    directory: /\n    schedule:\n      interval: weekly\n    # Let a release age a week before adopting it; security upda...",
+      "input_chars": 542,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0136KSSkGuYEJPDxrfTGUceE",
+      "is_error": true,
+      "output": "Permission to use Bash with command cat > .github/dependabot.yml <<'E'\nversion: 2\nupdates:\n  - package-ecosystem: npm\n    directory: /\n    schedule:\n      interval: weekly\n    # Let a release age a week before adopting it; security updates are exempt.\n    cooldown:\n      default-days: 7\n\n  - package...",
+      "output_chars": 595,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AstSyv1bsymzXF9Lw8hXSw",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 121,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AstSyv1bsymzXF9Lw8hXSw",
+      "is_error": true,
+      "output": "<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>",
+      "output_chars": 99,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Lc4fXC2ebSPvg6GHZtFrsK",
+      "name": "ToolSearch",
+      "input": "select:ExitWorktree",
+      "input_chars": 19,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Lc4fXC2ebSPvg6GHZtFrsK",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
