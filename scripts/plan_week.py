@@ -5205,8 +5205,8 @@ def wait_slot(fetch, max_wait: int, clock=lambda: datetime.now(timezone.utc),
                 left = SWEEP_MAX_WAIT - (now - anchor).total_seconds()
                 budget = max(0, min(max_wait, int(left)))
             if improve:
-                # Improve legs go first in that window: waiting on their own
-                # slots would hold every eval leg behind them.
+                # Improve legs can be first in the sweep while they have slots
+                # of their own: waiting would hold every eval leg behind them.
                 budget = 0
         pushes = fetch_pushes(now - IMPROVE_FLIGHT) if fetch_pushes is not None else None
         frees = sorted(slot_holders(runs, now, pushes, improve))
