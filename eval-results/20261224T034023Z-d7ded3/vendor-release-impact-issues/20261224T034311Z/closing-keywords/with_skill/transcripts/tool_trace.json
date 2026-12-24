@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Piq51iXjoie86UG6cg5gcS",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:vendor-release-impact-issues",
+      "input_chars": 49,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Piq51iXjoie86UG6cg5gcS",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:vendor-release-impact-issues",
+      "output_chars": 66,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WhjfAopQV2BZjyYWzzSt8q",
+      "name": "Bash",
+      "input": "git status --short; git log --oneline | head; ls -a . vendor docs issues; ",
+      "input_chars": 74,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WhjfAopQV2BZjyYWzzSt8q",
+      "is_error": true,
+      "output": "Exit code 2\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\na966f1d initial commit\nls: cannot access 'issues': No such file or directory\n.:\n.\n..\n.bash_profile\n.bashrc\n.claude\n.example-cli\n.git\n.gitconfig\n.gitm...",
+      "output_chars": 476,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01G6Ea2NQVt5ctDFdizoiJat",
+      "name": "Bash",
+      "input": "cat README.md docs/vendor-tracking.md vendor/RELEASES.md; cat vendor/releases.json; find .claude hooks .example-cli -type f; ",
+      "input_chars": 125,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01G6Ea2NQVt5ctDFdizoiJat",
+      "is_error": false,
+      "output": "# example-repo\n\nUses [ExampleCLI](https://github.com/example-vendor/example-cli) for local\ndevelopment. `.example-cli/settings.json` holds the hook configuration;\n`docs/vendor-tracking.md` records which ExampleCLI releases have been\nreviewed against this repo.\n# ExampleCLI release reviews\n\n| Version...",
+      "output_chars": 1065,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012VBsjthdAga2d2PEsfjtVA",
+      "name": "Bash",
+      "input": "cat .example-cli/settings.json hooks/warm-cache.sh; cat .claude/settings*.json; grep -rniE 'example-?cli|--config|statusline|status.line' --exclude-dir=.git --exclude-dir=vendor . 2><path>; cat .gitmo...",
+      "input_chars": 208,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012VBsjthdAga2d2PEsfjtVA",
+      "is_error": true,
+      "output": "Exit code 1\n{\n  \"telemetryOptOut\": true,\n  \"hooks\": {\n    \"SessionStart\": [\n      {\n        \"matcher\": \"startup|resume\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"bash hooks/warm-cache.sh\",\n            \"timeout\": 20\n          }\n        ]\n      }\n    ]\n  }\n...",
+      "output_chars": 1184,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MC2EYJphEeJBpVZKK9ywna",
+      "name": "Bash",
+      "input": "mkdir -p issues && cat > \"$TMPDIR/gen.py\" <<'EOF'\nimport pathlib\nP = pathlib.Path\nnotes = P(\"vendor/RELEASES.md\").read_text().splitlines()\ndef line(start):\n    m = [l for l in notes if l.startswith(st...",
+      "input_chars": 5207,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MC2EYJphEeJBpVZKK9ywna",
+      "is_error": false,
+      "output": "# ExampleCLI 4.4.0 honors SessionStart hook timeout: cache warm-up may be cut off at 20s\n\nFound in the ExampleCLI 4.4.0 [2026-10-06T18:31Z] release review, group \"SessionStart timeout\", tracking PR: link pending. Not yet verified against this repo.\n\n## ExampleCLI change\n\n[v4.4.0](https://github.com/...",
+      "output_chars": 4320,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

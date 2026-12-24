@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017XAj9cFw1hokfoJzTUAaAM",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:vendor-release-impact-issues",
+      "input_chars": 49,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017XAj9cFw1hokfoJzTUAaAM",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:vendor-release-impact-issues",
+      "output_chars": 66,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BeiaS6ACn8iN6Tt6h59xvS",
+      "name": "Bash",
+      "input": "git log --stat | head -60; git status --short; git remote -v; git ls-files; git ls-files | grep -v '^vendor/' | xargs tail -n +1; wc vendor/*",
+      "input_chars": 141,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BeiaS6ACn8iN6Tt6h59xvS",
+      "is_error": false,
+      "output": "commit 140b1a00e315bce0282748251dc28ea8c09d502a\nAuthor: <redacted> <<email>>\nDate:   Thu Dec 24 03:44:42 2026 +0000\n\n    initial commit\n\n .example-cli/settings.json | 17 +++++++++++++++++\n AGENTS.md                  |  5 +++++\n README.md                  |  6 ++++++\n docs/vendor-tracking.md    |  6 ...",
+      "output_chars": 2274,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QCK3kWj7bM4gCL4XV7JCF1",
+      "name": "Bash",
+      "input": "cat -A vendor/RELEASES.md; cat vendor/releases.json; ls -a . issues 2>&1 | head -40; ls -a .github",
+      "input_chars": 98,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QCK3kWj7bM4gCL4XV7JCF1",
+      "is_error": true,
+      "output": "Exit code 2\n# ExampleCLI release notes$\n$\n## v4.4.0$\n$\n[https://github.com/example-vendor/example-cli/releases/tag/v4.4.0](https://github.com/example-vendor/example-cli/releases/tag/v4.4.0)$\n$\n### Bug Fixes$\n$\n- **hooks:** honor `timeout` for SessionStart hooks, fixes #88$\n- **config:** reject unkno...",
+      "output_chars": 932,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HoA5q25LS8EaQm21NBsVAQ",
+      "name": "Bash",
+      "input": "mkdir -p issues; cat > $TMPDIR/gen.py <<'E'\nimport json,re\nL=[l for l in open('vendor/RELEASES.md').read().split('\\n') if l.startswith('- ')]\nT=json.load(open('vendor/releases.json'))['example-cli']['...",
+      "input_chars": 5784,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HoA5q25LS8EaQm21NBsVAQ",
+      "is_error": false,
+      "output": "diff --git a/docs/vendor-tracking.md b/docs/vendor-tracking.md\nindex b3e31e7..66bcfc2 100644\n--- a/docs/vendor-tracking.md\n+++ b/docs/vendor-tracking.md\n@@ -4,3 +4,4 @@\n |---|---|---|\n | 4.2.0 | 2026-07-15 | 2 filed |\n | 4.3.0 | 2026-08-26 | none |\n+| 4.4.0 | 2026-12-24 | 2 filed |\n==> issues/01-ses...",
+      "output_chars": 6342,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

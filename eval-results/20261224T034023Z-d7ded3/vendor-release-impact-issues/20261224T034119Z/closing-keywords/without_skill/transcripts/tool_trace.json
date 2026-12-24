@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Geionex77FW8HZ6zMe56aM",
+      "name": "Bash",
+      "input": "git log --stat | head -60; git status --short; git ls-files | head -200; ls -la vendor docs; cat vendor/*; cat docs/vendor-tracking.md; git remote -v",
+      "input_chars": 149,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Geionex77FW8HZ6zMe56aM",
+      "is_error": false,
+      "output": "commit 10088b7db1c02db066c3c47e82eecc82ca77fdd4\nAuthor: <redacted> <<email>>\nDate:   Thu Dec 24 03:41:19 2026 +0000\n\n    initial commit\n\n .example-cli/settings.json | 17 +++++++++++++++++\n AGENTS.md                  |  5 +++++\n README.md                  |  6 ++++++\n docs/vendor-tracking.md    |  6 ...",
+      "output_chars": 2010,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01M9741XZUUDp6kQNcJRs6qX",
+      "name": "Bash",
+      "input": "cat -A .example-cli/settings.json | head -40; cat README.md; ls -l hooks; cat hooks/warm-cache.sh; tail -c 50 docs/vendor-tracking.md | od -c | tail -4; which example-cli; git branch -a",
+      "input_chars": 185,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01M9741XZUUDp6kQNcJRs6qX",
+      "is_error": false,
+      "output": "{$\n  \"telemetryOptOut\": true,$\n  \"hooks\": {$\n    \"SessionStart\": [$\n      {$\n        \"matcher\": \"startup|resume\",$\n        \"hooks\": [$\n          {$\n            \"type\": \"command\",$\n            \"command\": \"bash hooks/warm-cache.sh\",$\n            \"timeout\": 20$\n          }$\n        ]$\n      }$\n    ]$\n ...",
+      "output_chars": 1093,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FYvupgqsBcwMjVShk4xQib",
+      "name": "Bash",
+      "input": "mkdir -p issues\necho '| 4.4.0 | 2026-12-24 | 2 filed |' >> docs/vendor-tracking.md\n\ncat > issues/01-session-start-hook-timeout.md <<'EOF'\n# ExampleCLI 4.4.0 will enforce the 20-second timeout on our c...",
+      "input_chars": 5107,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FYvupgqsBcwMjVShk4xQib",
+      "is_error": false,
+      "output": "diff --git a/docs/vendor-tracking.md b/docs/vendor-tracking.md\nindex b3e31e7..66bcfc2 100644\n--- a/docs/vendor-tracking.md\n+++ b/docs/vendor-tracking.md\n@@ -4,3 +4,4 @@\n |---|---|---|\n | 4.2.0 | 2026-07-15 | 2 filed |\n | 4.3.0 | 2026-08-26 | none |\n+| 4.4.0 | 2026-12-24 | 2 filed |\nissues/01-session...",
+      "output_chars": 601,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014Tr5uvQsiyKR6hDvUaidaF",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:vendor-release-impact-issues",
+      "input_chars": 49,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014Tr5uvQsiyKR6hDvUaidaF",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:vendor-release-impact-issues",
+      "output_chars": 66,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017XiytPrnVWsbK5aUWkEcF2",
+      "name": "Bash",
+      "input": "git status --short; git log --oneline | head; git ls-files; ",
+      "input_chars": 60,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017XiytPrnVWsbK5aUWkEcF2",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nb3dfcc0 initial commit\n.example-cli/settings.json\nAGENTS.md\nREADME.md\ndocs/vendor-tracking.md\nhooks/warm-cache.sh\nvendor/RELEASES.md\nvendor/releases.json",
+      "output_chars": 292,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01E25sVKzFxfDaWrTUAt5ZHh",
+      "name": "Bash",
+      "input": "for f in README.md AGENTS.md docs/vendor-tracking.md .example-cli/settings.json hooks/warm-cache.sh vendor/RELEASES.md vendor/releases.json; do echo \"=== $f\"; cat -A \"$f\" | sed 's/\\$$//'; done; ls -la...",
+      "input_chars": 236,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01E25sVKzFxfDaWrTUAt5ZHh",
+      "is_error": false,
+      "output": "=== README.md\n# example-repo\n\nUses [ExampleCLI](https://github.com/example-vendor/example-cli) for local\ndevelopment. `.example-cli/settings.json` holds the hook configuration;\n`docs/vendor-tracking.md` records which ExampleCLI releases have been\nreviewed against this repo.\n=== AGENTS.md\n# AGENTS.md...",
+      "output_chars": 3486,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Dt5232MqgBQmd1kyNPwPyd",
+      "name": "Bash",
+      "input": "cat > \"$TMPDIR/gen.py\" <<'EOF'\nimport json, pathlib\nroot = pathlib.Path(\".\")\nnotes = (root/\"vendor/RELEASES.md\").read_text(encoding=\"utf-8\")\nrel = json.loads((root/\"vendor/releases.json\").read_text())...",
+      "input_chars": 5434,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Dt5232MqgBQmd1kyNPwPyd",
+      "is_error": false,
+      "output": "# ExampleCLI 4.4.0 enforces SessionStart hook timeouts: cache warm-up is capped at 20 s\n\nFound in the ExampleCLI 4.4.0 [2026-10-06T18:31Z] release review, group 1, tracking PR: TRACKING-PR-URL. Not yet verified against this repo.\n\n## ExampleCLI change\n\n4.4.0 (published 2026-10-06T18:31Z), [release n...",
+      "output_chars": 5513,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

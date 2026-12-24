@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GEvQZVBYCVF5X9JA1zkwpB",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:vendor-release-impact-issues",
+      "input_chars": 49,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GEvQZVBYCVF5X9JA1zkwpB",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:vendor-release-impact-issues",
+      "output_chars": 66,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XBGpKHTPcRrHbHwBqwGR9T",
+      "name": "Bash",
+      "input": "git log --stat | head -60; git status --short; git ls-files | head -100; cat docs/vendor-tracking.md; ls -la vendor; wc vendor/*",
+      "input_chars": 128,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XBGpKHTPcRrHbHwBqwGR9T",
+      "is_error": false,
+      "output": "commit dd5314294d64507ee7642f95405b53669aff73de\nAuthor: <redacted> <<email>>\nDate:   Thu Dec 24 03:48:12 2026 +0000\n\n    initial commit\n\n .example-cli/settings.json | 17 +++++++++++++++++\n AGENTS.md                  |  5 +++++\n README.md                  |  6 ++++++\n docs/vendor-tracking.md    |  6 ...",
+      "output_chars": 1167,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Ao4dxZegYHkPVoBPjUaNH2",
+      "name": "Bash",
+      "input": "for f in $(git ls-files); do echo \"=== $f\"; cat -A $f | sed 's/\\$$//'; done; git remote -v; ls -d issues .github 2>&1; ls -l hooks",
+      "input_chars": 130,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Ao4dxZegYHkPVoBPjUaNH2",
+      "is_error": false,
+      "output": "=== .example-cli/settings.json\n{\n  \"telemetryOptOut\": true,\n  \"hooks\": {\n    \"SessionStart\": [\n      {\n        \"matcher\": \"startup|resume\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"bash hooks/warm-cache.sh\",\n            \"timeout\": 20\n          }\n        ]...",
+      "output_chars": 2263,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012fQbrQrqmAKp5atqSRdWe7",
+      "name": "Bash",
+      "input": "mkdir -p issues\ncat > \"$TMPDIR/gen.py\" <<'EOF'\nimport json, re\nsrc = open('vendor/RELEASES.md').read().splitlines()\nbullets = [l for l in src if l.startswith('- ')]\npub = json.load(open('vendor/releas...",
+      "input_chars": 5993,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012fQbrQrqmAKp5atqSRdWe7",
+      "is_error": false,
+      "output": "# ExampleCLI 4.4.0 enforces SessionStart hook timeouts: warm-cache.sh may be cut off at 20 seconds\n\nFound in the ExampleCLI 4.4.0 [2026-10-06T18:31Z] release review recorded in\n`docs/vendor-tracking.md` (tracking PR: link to be added once it is open). Not yet\nverified against this repo.\n\n## ExampleC...",
+      "output_chars": 6065,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
