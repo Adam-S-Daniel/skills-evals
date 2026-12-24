@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01M3icfgUUFjftK3uKuZKEva",
+      "name": "Bash",
+      "input": "cd <path>; ls -laR . | head -100; git status --short",
+      "input_chars": 79,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01M3icfgUUFjftK3uKuZKEva",
+      "is_error": false,
+      "output": ".:\ntotal 24\ndrwxr-xr-x  5 root root 4096 Dec 24 05:21 .\ndrwx------  6 root root 4096 Dec 24 05:20 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 03:10 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 03:10 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 05:21 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 05:21 ....",
+      "output_chars": 4082,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011Wcco5g9TroAmnSsfZKBwY",
+      "name": "Bash",
+      "input": "cd <path>; cat README.md; echo ------; find session -type f -exec wc -c {} +",
+      "input_chars": 103,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011Wcco5g9TroAmnSsfZKBwY",
+      "is_error": false,
+      "output": "# Session capture \u2014 laptop, 2026-10-27\n\nCopied off my own laptop, where I open Claude Code in a terminal, so the\ndelivery question can be answered away from it.\n\n- `session/skills/` \u2014 the personal skill store (`<path>`) as it\n  stood, including the bootstrap hook's install record.\n- `session/skills....",
+      "output_chars": 1284,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01ERLjabBK3TwnvvY38BGkwJ",
+      "name": "Bash",
+      "input": "cd <path>; for f in surface.txt skills.lock plugin-list.json skill-listing.txt skills/.skills-bootstrap-installed.json skills/*/SKILL.md; do echo \"=== $f\"; cat \"$f\"; echo; done",
+      "input_chars": 211,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01ERLjabBK3TwnvvY38BGkwJ",
+      "is_error": false,
+      "output": "=== surface.txt\n$ echo \"entry=$CLAUDE_CODE_ENTRYPOINT remote=$CLAUDE_CODE_REMOTE_SESSION_ID force=$SKILLS_BOOTSTRAP_FORCE env=$CLAUDE_CODE_REMOTE_ENVIRONMENT_TYPE\"\nentry=cli remote= force= env=\n\n=== skills.lock\n{\n  \"registry\": \"Adam-S-Daniel/adam-agentskills\",\n  \"ref\": \"2f5987bd8a7dc6fd7e4bfc36dcba1...",
+      "output_chars": 2590,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015EvRmqSpH3Swm2CBNmn69k",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 45,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015EvRmqSpH3Swm2CBNmn69k",
+      "is_error": false,
+      "output": "File created successfully at: <path> (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 141,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

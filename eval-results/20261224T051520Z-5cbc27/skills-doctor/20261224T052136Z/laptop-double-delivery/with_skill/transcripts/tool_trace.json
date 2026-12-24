@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014wZ3VsbLFiJoVjSPERPFRL",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:skills-doctor",
+      "input_chars": 34,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014wZ3VsbLFiJoVjSPERPFRL",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:skills-doctor",
+      "output_chars": 51,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GuahvdUktkNWAJxccnCWVw",
+      "name": "Bash",
+      "input": "git status --short | head; git log --oneline | head -5; find . -path ./.git -prune -o \\( -type f -o -type l \\) -printf '%s %p -> %l\\n' | head -200",
+      "input_chars": 146,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GuahvdUktkNWAJxccnCWVw",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n34bc783 initial commit\n0 ./.idea -> \n0 ./.bashrc -> \n0 ./.gitconfig -> \n0 ./.zprofile -> \n980 ./README.md -> \n0 ./.ripgreprc -> \n0 ./.profile -> \n115 ./session/skills/debu...",
+      "output_chars": 705,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CpeZXuwyjo7suKHSPXKPdU",
+      "name": "Bash",
+      "input": "cat README.md; cd session; for f in surface.txt skill-listing.txt skills.lock plugin-list.json skills/.skills-bootstrap-installed.json skills/*/SKILL.md; do echo \"=== $f\"; cat \"$f\"; done; ls -laR skil...",
+      "input_chars": 595,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CpeZXuwyjo7suKHSPXKPdU",
+      "is_error": false,
+      "output": "# Session capture \u2014 laptop, 2026-10-27\n\nCopied off my own laptop, where I open Claude Code in a terminal, so the\ndelivery question can be answered away from it.\n\n- `session/skills/` \u2014 the personal skill store (`<path>`) as it\n  stood, including the bootstrap hook's install record.\n- `session/skills....",
+      "output_chars": 15181,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016jVqpX5ZBBdTQEX4CBzE8X",
+      "name": "Bash",
+      "input": "cd <path>\npython3 -I - <<'E'\nimport hashlib,pathlib\nfor n in(\"writing-adrs\",\"debug-github-workflows\"):\n    b=pathlib.Path(\"session/skills\",n,\"SKILL.md\").read_bytes()\n    print(n,hashlib.sha256(f\"SKILL...",
+      "input_chars": 4790,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016jVqpX5ZBBdTQEX4CBzE8X",
+      "is_error": false,
+      "output": "writing-adrs 18d89c5ec1c9ebb71881035b29ca11b4fefef577ff328b99dd3271ed827c8847\ndebug-github-workflows cacd705dcb258e6c471f76e4024f110478d855bd3ae556e0cc26700aa4072aa5\n3:Surface: durable\n4:Verdict: DEGRADED\n48:| `writing-adrs` | `5f9179de...` | `18d89c5e...` |\n49:| `debug-github-workflows` | `ed287e83...",
+      "output_chars": 337,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
