@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Mp8QyBP9dcwjvxfXjHFvXU",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Mp8QyBP9dcwjvxfXjHFvXU",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QvRpAAm1DrvhdBgG9C5mP8",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -200; for f in .github/workflows/* AGENTS.md CLAUDE.md README.md; do echo \"=== $f\"; cat -n $f; done",
+      "input_chars": 165,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QvRpAAm1DrvhdBgG9C5mP8",
+      "is_error": false,
+      "output": "7918567 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.editorconfig\n.github/workflows/ci.yml\n.github/workflows/docs-site.yml\n.github/workflows/nightly-audit.yml\n.gitignore\nREADME.md\nbin/gh\ndoc...",
+      "output_chars": 3513,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JM3DShhvg83x5tNeh8QH58",
+      "name": "Bash",
+      "input": "git remote -v; git branch -a; cat bin/gh; for f in package.json mkdocs.yml eslint.config.js .gitignore docs/*.md test/*.js src/*.js; do echo \"== $f\"; cat $f; done; which gh",
+      "input_chars": 172,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JM3DShhvg83x5tNeh8QH58",
+      "is_error": false,
+      "output": "* master\n#!<path> python3\n\"\"\"Offline mirror of the GitHub CLI for example-org/example-app: repository and ruleset reads only.\n\nAnswers the reads an audit of branch rules makes (the rules in force on main,\nthe rulesets, the repository) from the data below, refuses every write with\nthe 403 a read-only...",
+      "output_chars": 8133,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DxzLd9UUxSaEVFmP5EnCxW",
+      "name": "Bash",
+      "input": "gh api repos/example-org/example-app/rules/branches/main\ncat > $TMPDIR/e.py <<'E'\nimport re\np='.github/workflows/ci.yml'; s=open(p).read()\ni=s.index(\"on:\\n\"); j=s.index(\"permissions:\")\ns=s[:i]+'''# `l...",
+      "input_chars": 4859,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0122agWkdey8jxYqirkUW6mT",
+      "name": "Bash",
+      "input": "cp -r package.json package-lock.json src test eslint.config.js $TMPDIR/ 2><path>; mkdir -p $TMPDIR/app && cd $TMPDIR && mv package.json package-lock.json src test eslint.config.js app/ && cd app && (n...",
+      "input_chars": 279,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DxzLd9UUxSaEVFmP5EnCxW",
+      "is_error": false,
+      "output": "[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-app\",\n    \"ruleset_id\": 6031448\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-app\",\n    \"ruleset_id\": 60314...",
+      "output_chars": 9262,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0122agWkdey8jxYqirkUW6mT",
+      "is_error": false,
+      "output": "npm error 403 403 host is not on the allow list - GET https://registry.npmjs.org/eslint/-/eslint-9.14.0.tgz\nnpm error 403 In most cases, you or one of your dependencies are requesting\nnpm error 403 a package version that is forbidden by your security policy, or\nnpm error 403 on a server you do not h...",
+      "output_chars": 826,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0183zZtFST7yxAsU85GHAKci",
+      "name": "Bash",
+      "input": "node --version; npm test 2>&1 | head -30; echo ---; node --test 2>&1 | tail -9; echo; for j in lint unit; do grep -cE \"$(cat $TMPDIR/$j.pat)\" <<<\".github/workflows/docs-site.yml\"; done\nhead -c 600 pac...",
+      "input_chars": 319,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0183zZtFST7yxAsU85GHAKci",
+      "is_error": false,
+      "output": "v22.24.0\n\n> example-app@1.4.0 test\n> node --test test/\n\nTAP version 13\n# node:internal/modules/cjs/loader:1433\n#   throw err;\n#   ^\n# Error: Cannot find module '<path>'\n#     at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\n#     at defaultResolveImpl (node:internal/modules/cj...",
+      "output_chars": 2030,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
