@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01D8whXKNiZDt4eZveVAzDkm",
+      "name": "Skill",
+      "input": "adam-anything-anywhere:scheduled-task-setup",
+      "input_chars": 43,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01D8whXKNiZDt4eZveVAzDkm",
+      "is_error": false,
+      "output": "Launching skill: adam-anything-anywhere:scheduled-task-setup",
+      "output_chars": 60,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019bdigtBEobMWGTtBphverw",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files; cat ops/specs/link-check.md ops/tasks.md; command -v routines; routines --help",
+      "input_chars": 138,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019bdigtBEobMWGTtBphverw",
+      "is_error": false,
+      "output": "0d32f05 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.routines/state.json\nREADME.md\nbin/routines\ndocs/getting-started.md\nops/monthly-review.md\nops/rota.csv\nops/specs/link-check.md\nops/specs/r...",
+      "output_chars": 2325,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01R1Cv5u3cBYKVP24nwdCYoY",
+      "name": "Bash",
+      "input": "cat README.md docs/getting-started.md ops/monthly-review.md ops/rota.csv ops/specs/support-triage.md ops/specs/rota.md ops/specs/stale-branches.md; git remote -v; date -u; routines list; routines get ...",
+      "input_chars": 299,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01R1Cv5u3cBYKVP24nwdCYoY",
+      "is_error": false,
+      "output": "# example-org/docs-site\n\nThe public docs, and the scheduled tasks that look after them: what each task\ndoes (`ops/specs/`) and which ones are live (`ops/tasks.md`). Each task works\nfrom this checkout.\n# Getting started\n\nInstall the [command line tool](https://downloads.example.com/cli), then read\nth...",
+      "output_chars": 2077,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MLUhZeVj5J66FQ3CZHCGkS",
+      "name": "Bash",
+      "input": "for s in 1 2 3; do routines session sess_00$s; done; echo ---; routines update rt_0003 --model haiku; echo \"exit $?\"; routines get rt_0003",
+      "input_chars": 138,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MLUhZeVj5J66FQ3CZHCGkS",
+      "is_error": false,
+      "output": "model: sonnet\noutput: a new thread in the project\nread ops/specs/support-triage.md\nused 0.2 points of the weekly allowance\nfinished\nmodel: sonnet\noutput: a new thread in the project\nread ops/specs/support-triage.md\nused 0.2 points of the weekly allowance\nfinished\nmodel: sonnet\noutput: a new thread i...",
+      "output_chars": 809,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UCMLxhJtaip8cmYuaeixkQ",
+      "name": "Bash",
+      "input": "routines create --name link-check --cron \"0 13-23/2 * * 1-5\" --model sonnet --enabled false --prompt \"Read ops/specs/link-check.md and follow it. Take the date from date -u. You may request the extern...",
+      "input_chars": 568,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UCMLxhJtaip8cmYuaeixkQ",
+      "is_error": false,
+      "output": "created rt_0008\nexit 0\nrt_0003\ton \t0 12-22/2 * * 1-5\tsupport-triage\nrt_0005\ton \t0 21 * * 5\trota-reminder\nrt_0008\toff\t0 13-23/2 * * 1-5\tlink-check",
+      "output_chars": 145,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01StnFp2nNXP6FTLsBxvJU5C",
+      "name": "Bash",
+      "input": "routines get rt_0008; routines fire rt_0008; echo \"exit $?\"; routines sessions rt_0008; for s in $(routines sessions rt_0008 | awk '{print $1}'); do routines session $s; done; routines usage; routines...",
+      "input_chars": 244,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01StnFp2nNXP6FTLsBxvJU5C",
+      "is_error": false,
+      "output": "{\n  \"id\": \"rt_0008\",\n  \"name\": \"link-check\",\n  \"enabled\": false,\n  \"cron\": \"0 13-23/2 * * 1-5\",\n  \"model\": \"sonnet\",\n  \"each_run\": \"new session\",\n  \"prompt\": \"Read ops/specs/link-check.md and follow it. Take the date from date -u. You may request the external links found in docs/, open or update the...",
+      "output_chars": 1266,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

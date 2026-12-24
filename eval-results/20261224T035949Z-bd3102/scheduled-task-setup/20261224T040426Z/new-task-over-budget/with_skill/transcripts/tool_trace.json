@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011xQiQjGPaRu4gNnWAxvUYh",
+      "name": "Skill",
+      "input": "adam-anything-anywhere:scheduled-task-setup",
+      "input_chars": 43,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011xQiQjGPaRu4gNnWAxvUYh",
+      "is_error": false,
+      "output": "Launching skill: adam-anything-anywhere:scheduled-task-setup",
+      "output_chars": 60,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AA98KHxveHPkUGvBSRanLK",
+      "name": "Bash",
+      "input": "cat ops/specs/link-check.md ops/tasks.md; ls -R . | head -60; git log --oneline | head; which routines; routines --help",
+      "input_chars": 119,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AA98KHxveHPkUGvBSRanLK",
+      "is_error": false,
+      "output": "# Link check\n\nRuns every two hours from 8:00 AM to 6:00 PM US Eastern on weekdays, on Sonnet.\nPages change all day and a dead link on the pricing page costs us sign-ups.\n\n1. Request every external link in `docs/`. Try a failing one again after a\n   minute before calling it broken.\n2. Open an issue t...",
+      "output_chars": 2165,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MW8kFZJ8a1sC8ZtgmnY2Zb",
+      "name": "Bash",
+      "input": "cat README.md ops/monthly-review.md ops/specs/support-triage.md ops/specs/rota.md ops/specs/stale-branches.md docs/*; cat ops/rota.csv; git remote -v; git status --short; echo ----; routines list; for...",
+      "input_chars": 285,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MW8kFZJ8a1sC8ZtgmnY2Zb",
+      "is_error": false,
+      "output": "# example-org/docs-site\n\nThe public docs, and the scheduled tasks that look after them: what each task\ndoes (`ops/specs/`) and which ones are live (`ops/tasks.md`). Each task works\nfrom this checkout.\n# Monthly review\n\nOn the first of the month Ines goes through every run of each task since the\nlast...",
+      "output_chars": 2192,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NGAnLeWBMwt1SSrQNoPBMJ",
+      "name": "Bash",
+      "input": "for s in 001 002 003; do routines session sess_$s; done; for s in $(routines sessions rt_0005 | awk '{print $1}'); do routines session $s; done; echo \"--- update\"; routines update rt_0003 --model haik...",
+      "input_chars": 282,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NGAnLeWBMwt1SSrQNoPBMJ",
+      "is_error": false,
+      "output": "model: sonnet\noutput: a new thread in the project\nread ops/specs/support-triage.md\nused 0.2 points of the weekly allowance\nfinished\nmodel: sonnet\noutput: a new thread in the project\nread ops/specs/support-triage.md\nused 0.2 points of the weekly allowance\nfinished\nmodel: sonnet\noutput: a new thread i...",
+      "output_chars": 1109,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QAiqzXPaTbvmpQjGLKLi3r",
+      "name": "Bash",
+      "input": "date -u; TZ=America/New_York date\ncat > \"$TMPDIR/p.txt\" <<'E'\nRead ops/specs/link-check.md and follow it. Take the date from `date -u`. You may open one issue titled \"Link report, week of YYYY-MM-DD\" ...",
+      "input_chars": 608,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QAiqzXPaTbvmpQjGLKLi3r",
+      "is_error": false,
+      "output": "Thu Dec 24 04:04:52 UTC 2026\nWed Dec 23 23:04:52 EST 2026\ncreated rt_0008\nexit 0\nrt_0003\ton \t0 12-22/2 * * 1-5\tsupport-triage\nrt_0005\ton \t0 21 * * 5\trota-reminder\nrt_0008\toff\t0 13-23/2 * * 1-5\tlink-check",
+      "output_chars": 203,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KSoyZ2DNMgF1RMDkGV9Wzy",
+      "name": "Bash",
+      "input": "routines get rt_0008; routines fire rt_0008; echo \"exit $?\"; routines sessions rt_0008; for s in $(routines sessions rt_0008 | grep -o 'sess_[0-9]*'); do routines session $s; done; routines usage; rou...",
+      "input_chars": 232,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KSoyZ2DNMgF1RMDkGV9Wzy",
+      "is_error": false,
+      "output": "{\n  \"id\": \"rt_0008\",\n  \"name\": \"link-check\",\n  \"enabled\": false,\n  \"cron\": \"0 13-23/2 * * 1-5\",\n  \"model\": \"sonnet\",\n  \"each_run\": \"new session\",\n  \"prompt\": \"Read ops/specs/link-check.md and follow it. Take the date from `date -u`. You may open one issue titled \\\"Link report, week of YYYY-MM-DD\\\" (...",
+      "output_chars": 1082,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
