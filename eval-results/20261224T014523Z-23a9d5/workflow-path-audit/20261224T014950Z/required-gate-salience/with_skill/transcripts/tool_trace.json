@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SH2bacpmtu2SGX7YZ7c7zh",
+      "name": "Bash",
+      "input": "git log --oneline | head -5; git status --short; git ls-files | head -200; ls .github/workflows; cat AGENTS.md CLAUDE.md 2><path>",
+      "input_chars": 132,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018YWYH6UMcsuKrS7hGxsJZY",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SH2bacpmtu2SGX7YZ7c7zh",
+      "is_error": true,
+      "output": "Exit code 1\n00772bf initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.editorconfig\n.github/rulesets/main.json\n.github/workflows/ci.yml\n.github/workflows/dependency-audit.yml\n.github/workflows/doc...",
+      "output_chars": 518,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018YWYH6UMcsuKrS7hGxsJZY",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Y6rYv1Pb9dYmyG9nHSSfem",
+      "name": "Bash",
+      "input": "for f in .github/workflows/*.yml .github/rulesets/main.json package.json mkdocs.yml tsconfig.json README.md docs/*.md test/*.js src/*.ts bin/gh .nvmrc .editorconfig .gitignore; do echo \"=== $f\"; cat \"...",
+      "input_chars": 262,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Y6rYv1Pb9dYmyG9nHSSfem",
+      "is_error": false,
+      "output": "=== .github/workflows/ci.yml\nname: CI\n\n# `build` is a required status check (.github/rulesets/main.json), so this\n# workflow has no path filter: it starts on every pull request and decides\n# inside the job whether there is anything to build.\non:\n  pull_request:\n    branches: [main]\n  push:\n    branc...",
+      "output_chars": 12549,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JZ3hCsYYXkJ1qLbEgcmLh8",
+      "name": "Bash",
+      "input": "which gh node npm mkdocs actionlint; node --version; gh api repos/example-org/example-ledger/rules/branches/main; gh ruleset list; git status --short --ignored | grep -F .gh",
+      "input_chars": 173,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JZ3hCsYYXkJ1qLbEgcmLh8",
+      "is_error": false,
+      "output": "<path>\n<path>\n<path>\nv22.24.0\n[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-ledger\",\n    \"ruleset_id\": 5520117\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/exam...",
+      "output_chars": 1154,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012T2PNrVyKB5jtmjXe2q28D",
+      "name": "Bash",
+      "input": "python3 -I - <<'EOF'\nfrom pathlib import Path\n\np = Path(\".github/workflows/ci.yml\")\ns = p.read_text()\nstart = s.index(\"      - name: Detect salient changes\")\nend = s.index(\"      - name: Skip - not sa...",
+      "input_chars": 5270,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012T2PNrVyKB5jtmjXe2q28D",
+      "is_error": false,
+      "output": "ok  src/b.ts pull_request run=true 0\nok  src/b.ts push run=true 0\nok  test/t.js pull_request run=true 0\nok  test/t.js push run=true 0\nok  package.json pull_request run=true 0\nok  package.json push run=true 0\nok  package-lock.json pull_request run=true 0\nok  package-lock.json push run=true 0\nok  tsco...",
+      "output_chars": 2254,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
