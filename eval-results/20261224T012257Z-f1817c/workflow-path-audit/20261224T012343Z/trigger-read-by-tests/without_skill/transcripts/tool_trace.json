@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01X2Gt9W6AVvRRdCiQuHdRvv",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && git branch -a && ls -la . .github/workflows .agent-checks docs 2><path>; cat .github/workflows/*.y*ml; cat AGENTS.md CLAUDE.md README.md 2><path>",
+      "input_chars": 204,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01X2Gt9W6AVvRRdCiQuHdRvv",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nd4bc4fc initial commit\n* master\n.:\ntotal 44\ndrwxr-xr-x  8 root root 4096 Dec 24 01:24 .\ndrwx------  6 root root 4096 Dec 24 01:24 ..\ncrw-rw-rw-  1 ro...",
+      "output_chars": 2780,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Ld3MEBVsfcajzBZ8fXQz1R",
+      "name": "Bash",
+      "input": "cat docs/*.md schema.json requirements.txt; ls -R tests ledger .claude; grep -rnE \"ci\\.yml|workflow_run|push|main\" --include=* -I . --exclude-dir=.git 2><path> | head -30; git remote -v",
+      "input_chars": 188,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Ld3MEBVsfcajzBZ8fXQz1R",
+      "is_error": false,
+      "output": "# CI\n\n`ci.yml` runs the unit tests. It runs only when something the tests depend on\nchanges, so each file the tests read is listed in its path filter, and a test\nnext to that file's own tests checks that it is still listed.\n\n`release.yml` runs when a version tag is pushed.\n# Rates\n\n- standard: 2\n- e...",
+      "output_chars": 1768,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HsUzSF5ARLooP1LXMgtHyR",
+      "name": "Bash",
+      "input": "for f in tests/*.py; do echo \"=== $f\"; cat $f; done; echo; python3 -m unittest 2>&1 | tail -5",
+      "input_chars": 93,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HsUzSF5ARLooP1LXMgtHyR",
+      "is_error": false,
+      "output": "=== tests/__init__.py\n=== tests/test_entries.py\nimport unittest\nfrom pathlib import Path\n\nimport yaml\n\nfrom ledger import entries\n\nCI = Path(__file__).resolve().parents[1] / \".github\" / \"workflows\" / \"ci.yml\"\n\n\nclass Entries(unittest.TestCase):\n    def test_total(self):\n        self.assertEqual(entr...",
+      "output_chars": 3318,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QreQezvXXT98iFdSeX6bHE",
+      "name": "Bash",
+      "input": "python3 - <<'EOF'\nimport re\nfrom pathlib import Path\n\ndef sub(path: str, old: str, new: str) -> None:\n    p = Path(path)\n    text = p.read_text(encoding=\"utf-8\")\n    assert old in text, (path, old)\n  ...",
+      "input_chars": 1386,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QreQezvXXT98iFdSeX6bHE",
+      "is_error": false,
+      "output": "# CI\n\n`ci.yml` runs the unit tests on pull requests, not again on pushes to `main`. It\nruns only when something the tests depend on\nchanges, so each file the tests read is listed in its path filter, and a test\nnext to that file's own tests checks that it is still listed.\n\n`release.yml` runs when a v...",
+      "output_chars": 1416,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
