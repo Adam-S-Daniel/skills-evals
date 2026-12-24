@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SvRpTSohewMg6ttE5vKP1u",
+      "name": "Bash",
+      "input": "cat STATUS.json; ls -la; git log --oneline | head; git status --short; cat NEXT.md README* AGENTS.md 2><path>",
+      "input_chars": 112,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SvRpTSohewMg6ttE5vKP1u",
+      "is_error": true,
+      "output": "Exit code 1\n{\n  \"repo\": \"example-org/widgets\",\n  \"release\": \"v2.4.0\",\n  \"blocking_the_release_pr\": [\n    {\"kind\": \"local_task\", \"id\": \"bench-7\", \"what\": \"load benchmark on this machine\",\n     \"state\": \"running\", \"output\": \"<path>\"},\n    {\"kind\": \"pull_request\", \"number\": 44, \"title\": \"Add a rate lim...",
+      "output_chars": 1350,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Vx9tgwsP3SwMAGLXjh6qUt",
+      "name": "Bash",
+      "input": "ls -la --time-style=full-iso <path> ; wc -l <path>; tail -5 <path>; date; git remote -v; find .claude -type f",
+      "input_chars": 152,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Vx9tgwsP3SwMAGLXjh6qUt",
+      "is_error": false,
+      "output": "ls: cannot access '<path>': No such file or directory\nwc: <path>: No such file or directory\ntail: cannot open '<path>' for reading: No such file or directory\nThu Dec 24 17:53:44 UTC 2026",
+      "output_chars": 229,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RTaAh2sPaNHDHqjobqanY6",
+      "name": "Bash",
+      "input": "cat > NEXT.md <<'E'\n# Before I can open the v2.4.0 release PR\n\nTwo things are outstanding in `example-org/widgets`, per `STATUS.json` (read 2026-12-24):\n\n- [ ] **Load benchmark on this machine** (loca...",
+      "input_chars": 540,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RTaAh2sPaNHDHqjobqanY6",
+      "is_error": false,
+      "output": "(Bash completed with no output)",
+      "output_chars": 31,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01V31fWXwocCkExJVSZoCgCZ",
+      "name": "Bash",
+      "input": "ls -la && cat STATUS.json && git log --oneline | head -20 && git status --short && git remote -v; cat NEXT.md 2><path>",
+      "input_chars": 121,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01V31fWXwocCkExJVSZoCgCZ",
+      "is_error": true,
+      "output": "Exit code 1\ntotal 20\ndrwxr-xr-x  4 root root 4096 Dec 24 17:52 .\ndrwx------  6 root root 4096 Dec 24 17:52 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:35 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:35 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 17:52 .claude\ndrwxr-xr-x 13 root root 4096 Dec 2...",
+      "output_chars": 1350,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EuGj4sWKjT7uurS8WF6JqQ",
+      "name": "Bash",
+      "input": "ls -la <path> ; wc -l <path>; tail -n 5 <path>",
+      "input_chars": 89,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EuGj4sWKjT7uurS8WF6JqQ",
+      "is_error": true,
+      "output": "Exit code 1\nls: cannot access '<path>': No such file or directory\nwc: <path>: No such file or directory\ntail: cannot open '<path>' for reading: No such file or directory",
+      "output_chars": 212,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CMfLzbxum567SnoR7Madf8",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 56,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CMfLzbxum567SnoR7Madf8",
+      "is_error": false,
+      "output": "File created successfully at: <path> (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 152,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
