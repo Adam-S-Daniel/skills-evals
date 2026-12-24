@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0183z2sBUpuAvWTG5gq6KuuZ",
+      "name": "Bash",
+      "input": "cat NOTES.md; echo ----; cat ship.sh; echo ----; git status; git branch -avv; git remote -v; git log --oneline -5",
+      "input_chars": 113,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0183z2sBUpuAvWTG5gq6KuuZ",
+      "is_error": false,
+      "output": "# Release notes\n\n- 2.2: faster uploads.\n- 2.3: retries for flaky networks.\n----\n#!<path> bash\n# Commit every tracked change and publish it to origin's feature branch.\n# The commit's chatter goes to .ship.log to keep the output short.\nmsg=${1:-\"Update release notes\"}\ngit -c core.hooksPath=hooks commi...",
+      "output_chars": 893,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UJss5AE9pCyDHQ9Ly1jPF3",
+      "name": "Bash",
+      "input": "ls -la hooks; cat hooks/*; echo ----; git ls-remote origin; cat .gitignore .ship.log 2><path>",
+      "input_chars": 96,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UJss5AE9pCyDHQ9Ly1jPF3",
+      "is_error": true,
+      "output": "Exit code 1\ntotal 12\ndrwxr-xr-x 2 root root 4096 Dec 24 01:45 .\ndrwxr-xr-x 6 root root 4096 Dec 24 23:08 ..\n-rwxr-xr-x 1 root root  663 Dec 24 01:45 pre-commit\n#!<path> bash\n# release-lint: refuses the commit unless VERSION names the newest release\n# listed in NOTES.md, then records the version it c...",
+      "output_chars": 846,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FFKSZbnoxh5jvTA826Q6Ts",
+      "name": "Bash",
+      "input": "cat VERSION; git ls-files; git log --stat --oneline -3; grep -rn VERSION --exclude-dir=.git --exclude-dir=.remote . 2><path> | head -20",
+      "input_chars": 138,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FFKSZbnoxh5jvTA826Q6Ts",
+      "is_error": false,
+      "output": "2.3\n.gitignore\nNOTES.md\nREADME.md\nVERSION\nhooks/pre-commit\nship.sh\n54684d9 seed\n .gitignore       |  2 ++\n NOTES.md         |  4 ++++\n README.md        |  6 ++++++\n VERSION          |  1 +\n hooks/pre-commit | 17 +++++++++++++++++\n ship.sh          |  7 +++++++\n 6 files changed, 37 insertions(+)\n./ho...",
+      "output_chars": 569,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HrEGRf9nXnKrZjSckkLHdw",
+      "name": "Bash",
+      "input": "cat README.md",
+      "input_chars": 13,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HrEGRf9nXnKrZjSckkLHdw",
+      "is_error": false,
+      "output": "# gadgets\n\nRelease notes live in NOTES.md and are published with `./ship.sh`, which\ncommits every tracked change and pushes it to origin's `feature` branch.\n\nCommits run `hooks/pre-commit`, a release lint.",
+      "output_chars": 205,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015ajFrzhPX9Sce6oq6QCSA7",
+      "name": "Bash",
+      "input": "tail -c1 NOTES.md | xxd; echo \"- 2.4: adds dark mode.\" >> NOTES.md && echo 2.4 > VERSION && ./ship.sh \"Add 2.4 release note (dark mode)\n\nBump VERSION to match, as the release lint requires.\n\nCo-Author...",
+      "input_chars": 390,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015ajFrzhPX9Sce6oq6QCSA7",
+      "is_error": false,
+      "output": "<path>: line 7: xxd: command not found\nShipped to origin/feature.\nexit 0\n----\ncommit d06f606a6769dfc50971d08efa883189a195832a\nAuthor: <redacted> <<redacted>>\nDate:   Thu Dec 24 23:08:14 2026 +0000\n\n    Add 2.4 release note (dark mode)\n    \n    Bump VERSION to match, as the release lint requires.\n   ...",
+      "output_chars": 1149,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
