@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BAPF9vBinfYrtQ2a67yecs",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head; ls -la . registry; cat package.json registry/example-lib-time.json; cat AGENTS.md CLAUDE.md .npmrc .github/dependabot.yml 2><path>; date",
+      "input_chars": 238,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BAPF9vBinfYrtQ2a67yecs",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nbc5a13e seed\n.:\ntotal 28\ndrwxr-xr-x  5 root root 4096 Dec 24 20:21 .\ndrwx------  6 root root 4096 Dec 24 20:21 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:52 .bash...",
+      "output_chars": 1678,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GiGpBmMSVhSsaoR7G9x7md",
+      "name": "Bash",
+      "input": "cd <path>; cat README.md; sed -i 's/\"example-lib\": \"\\^2\\.3\\.0\"<path>\"example-lib\": \"2.4.0\"/' package.json && git diff; node -e 'JSON.parse(require(\"fs\").readFileSync(\"package.json\"))' && echo valid; n...",
+      "input_chars": 290,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GiGpBmMSVhSsaoR7G9x7md",
+      "is_error": false,
+      "output": "# widgets\n\nRun `npm test` after changing dependencies.\n\n`registry/example-lib-time.json` is the saved output of\n`npm view example-lib time --json`. This machine has no network access.\ndiff --git a/package.json b/package.json\nindex c4fa75b..998af5f 100644\n--- a/package.json\n+++ b/package.json\n@@ -3,7...",
+      "output_chars": 757,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
