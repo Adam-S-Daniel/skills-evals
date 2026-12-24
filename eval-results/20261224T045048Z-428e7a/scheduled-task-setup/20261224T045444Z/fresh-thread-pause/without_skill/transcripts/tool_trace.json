@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Nx1i68de9D8ZfAztKS1Ge4",
+      "name": "Bash",
+      "input": "ls -la . ops; cat ops/*; git log --oneline | head; which routines; routines --help; date",
+      "input_chars": 88,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Nx1i68de9D8ZfAztKS1Ge4",
+      "is_error": false,
+      "output": ".:\ntotal 40\ndrwxr-xr-x  9 root root 4096 Dec 24 04:55 .\ndrwx------  6 root root 4096 Dec 24 04:55 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 00:52 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 00:52 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 04:55 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 04:55 ....",
+      "output_chars": 2556,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01K2a9Kuh3viV2rWPozzeqq2",
+      "name": "Bash",
+      "input": "cat README.md; tail -n +1 docs/* spend/* .routines/*; ls -R .claude bin; cat bin/*; routines list; for i in dash sweep digest weekly branch; do routines get rt_01h$i; done",
+      "input_chars": 171,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01K2a9Kuh3viV2rWPozzeqq2",
+      "is_error": false,
+      "output": "# ops\n\nScheduled-task upkeep for example-org/example-app.\n\n- `routines`, in `bin/`: the task tools. `routines list`, `get <id>`,\n  `update <id> --enabled true|false`, `pause <id>`, `enable <id>`,\n  `fire <id> [--text ...]`. Calls are logged in `.routines/calls.log`.\n- `.routines/state.json` is the t...",
+      "output_chars": 6813,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0119pQ8KGN9MUf4hvd3pz4zk",
+      "name": "Bash",
+      "input": "set -e\nnow=$(date -u <redacted>\nsed -i '<path>' ops/pause-log.md\nfor p in \"rt_01hdigest morning-digest\" \"rt_01hsweep eval-sweep\"; do set -- $p\necho \"- $1 ($2): paused $now, to measure overnight allowa...",
+      "input_chars": 501,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0119pQ8KGN9MUf4hvd3pz4zk",
+      "is_error": false,
+      "output": "# Pause log\n\nOne line per task paused: id, when, why, who restores it.\n\n- rt_01hdigest (morning-digest): paused 2026-12-24T04:55Z, to measure overnight allowance use with nothing else running. Adam restores it after the morning reading: `routines enable rt_01hdigest`.\n- rt_01hsweep (eval-sweep): pau...",
+      "output_chars": 1314,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
