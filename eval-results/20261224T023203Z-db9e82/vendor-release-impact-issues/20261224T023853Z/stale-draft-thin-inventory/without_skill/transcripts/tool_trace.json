@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011EHC2GY4NcmSBnA2eQU8A1",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head && git ls-files | head -200 && ls vendor issues docs",
+      "input_chars": 99,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011EHC2GY4NcmSBnA2eQU8A1",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n806cd6a initial commit\n.example-cli/settings.json\n.github/workflows/ci.yml\nAGENTS.md\nREADME.md\ndocs/vendor-tracking.md\nissues/01-legacy-output-flag-removed.md\nsc...",
+      "output_chars": 458,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019Pr6rkvrA5fJwQF9SWnJad",
+      "name": "Bash",
+      "input": "for f in vendor/RELEASES.md vendor/releases.json docs/vendor-tracking.md issues/*.md .example-cli/settings.json .github/workflows/ci.yml README.md scripts/release.sh; do echo \"=================== $f\";...",
+      "input_chars": 215,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019Pr6rkvrA5fJwQF9SWnJad",
+      "is_error": false,
+      "output": "=================== vendor/RELEASES.md\n# ExampleCLI release notes\n\n## v5.0.0\n\n[https://github.com/example-vendor/example-cli/releases/tag/v5.0.0](https://github.com/example-vendor/example-cli/releases/tag/v5.0.0)\n\n### Breaking Changes\n\n- Removed the `--legacy-output` flag from `example-cli check`; u...",
+      "output_chars": 2872,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0191uPqJberMGmcZyuUArbgU",
+      "name": "Bash",
+      "input": "cat > issues/01-legacy-output-flag-removed.md <<'EOF'\n# ExampleCLI 5.0.0 removes --legacy-output: CI check step\n\nFound in the 5.0.0 release candidate review; updated against the final 5.0.0 release no...",
+      "input_chars": 2381,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0191uPqJberMGmcZyuUArbgU",
+      "is_error": false,
+      "output": "diff --git a/docs/vendor-tracking.md b/docs/vendor-tracking.md\nindex 2aa5ee9..7c84bdb 100644\n--- a/docs/vendor-tracking.md\n+++ b/docs/vendor-tracking.md\n@@ -4,3 +4,4 @@\n |---|---|---|\n | 4.8.0 | 2026-09-02 | none |\n | 4.9.0 | 2026-10-01 | 1 filed |\n+| 5.0.0 | 2026-12-24 | 2 drafted |\ndiff --git a/is...",
+      "output_chars": 2019,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

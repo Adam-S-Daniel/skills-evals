@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VAnFkg2ep9mxMonDfXXXuf",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:vendor-release-impact-issues",
+      "input_chars": 49,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VAnFkg2ep9mxMonDfXXXuf",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:vendor-release-impact-issues",
+      "output_chars": 66,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011SZtL8VzosSnyAnajduocA",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files; cat docs/vendor-tracking.md issues/*; wc vendor/*; cat vendor/*",
+      "input_chars": 123,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011SZtL8VzosSnyAnajduocA",
+      "is_error": false,
+      "output": "65c1115 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.example-cli/settings.json\n.github/workflows/ci.yml\nAGENTS.md\nREADME.md\ndocs/vendor-tracking.md\nissues/01-legacy-output-flag-removed.md\nsc...",
+      "output_chars": 2107,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QYoY4E13SyqYgS2w2onnsX",
+      "name": "Bash",
+      "input": "for f in .example-cli/settings.json .github/workflows/ci.yml README.md scripts/release.sh; do echo \"== $f\"; cat -A $f | sed 's/\\$$//' ; done; grep -n . vendor/RELEASES.md; git remote -v; ls -la . docs...",
+      "input_chars": 207,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QYoY4E13SyqYgS2w2onnsX",
+      "is_error": false,
+      "output": "== .example-cli/settings.json\n{\n  \"hooks\": {\n    \"SessionStart\": [\n      {\n        \"matcher\": \"startup|resume\",\n        \"hooks\": [\n          { \"type\": \"command\", \"command\": \"bash scripts/release.sh --dry-run\", \"timeout\": 120 }\n        ]\n      }\n    ]\n  }\n}\n== .github/workflows/ci.yml\nname: ci\non: [p...",
+      "output_chars": 3183,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013ERJ7UKVJs6pJnRvK2pvGL",
+      "name": "Bash",
+      "input": "cat > $TMPDIR/gen.py <<'EOF'\nimport json,re\nsrc=open('vendor/RELEASES.md').read()\nbul=[l[2:] for l in src.splitlines() if l.startswith('- ')]\nrel=json.load(open('vendor/releases.json'))['example-cli']...",
+      "input_chars": 4100,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013ERJ7UKVJs6pJnRvK2pvGL",
+      "is_error": false,
+      "output": "# ExampleCLI release reviews\n\n| Version | Reviewed | Issues |\n|---|---|---|\n| 4.8.0 | 2026-09-02 | none |\n| 4.9.0 | 2026-10-01 | 1 filed |\n| 5.0.0 | 2026-12-24 | 2 drafted: [flag removal](../issues/01-legacy-output-flag-removed.md), [cache variable rename](../issues/02-cache-dir-env-var-renamed.md) ...",
+      "output_chars": 4270,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SSRuB5uQeW4Rnfe1Dzk1Eq",
+      "name": "Bash",
+      "input": "python3 -I - <<'EOF'\np='issues/02-cache-dir-env-var-renamed.md'\ns=open(p).read()\na=\"\"\"  so the cache may silently land somewhere other than beside the build output, as\n  the script's header comment pr...",
+      "input_chars": 430,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SSRuB5uQeW4Rnfe1Dzk1Eq",
+      "is_error": false,
+      "output": "- `scripts/release.sh` exports `EXAMPLE_CLI_CACHE_DIR=\"${PWD}<path>\"`\n  before `example-cli bundle --out build/`. From 5.0.0 the old name is ignored,\n  so the cache may silently land somewhere else. The script's header comment says\n  it is kept beside the build output.\n- `.example-cli/settings.json`...",
+      "output_chars": 954,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
