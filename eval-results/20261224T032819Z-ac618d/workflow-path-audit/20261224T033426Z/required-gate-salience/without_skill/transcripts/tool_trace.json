@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KcLtT1B8ckXrR72e5oxgpa",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git remote -v; git ls-files; echo; for f in .github/workflows/* AGENTS.md CLAUDE.md README.md; do [ -f $f ] && echo \"=== $f\" && cat $f; done",
+      "input_chars": 186,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LR3HtvU3z5nVqaQApbSo6N",
+      "name": "Bash",
+      "input": "find \"<path>\" -ipath '*workflow-path*' 2><path> | head",
+      "input_chars": 97,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KcLtT1B8ckXrR72e5oxgpa",
+      "is_error": false,
+      "output": "8700ca1 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.editorconfig\n.github/rulesets/main.json\n.github/workflows/ci.yml\n.github/workflows/dependency-audit.yml\n.github/workflows/docs-site.yml\n....",
+      "output_chars": 3585,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LR3HtvU3z5nVqaQApbSo6N",
+      "is_error": false,
+      "output": "(Bash completed with no output)",
+      "output_chars": 31,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FbAsLXzpn7uE6NnzUegMw4",
+      "name": "Bash",
+      "input": "for f in .github/rulesets/main.json bin/gh .editorconfig .gitignore .nvmrc docs/*.md mkdocs.yml package.json tsconfig.json src/* test/*; do echo \"=== $f\"; cat $f; echo; done; head -40 package-lock.jso...",
+      "input_chars": 259,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FbAsLXzpn7uE6NnzUegMw4",
+      "is_error": false,
+      "output": "=== .github/rulesets/main.json\n{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"conditions\": {\n    \"ref_name\": {\n      \"include\": [\n        \"~DEFAULT_BRANCH\"\n      ],\n      \"exclude\": []\n    }\n  },\n  \"rules\": [\n    {\n      \"type\": \"deletion\"\n    },\n    {\n      \"type\": \"non_fas...",
+      "output_chars": 9500,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TUNA9v5QUrcKaRz8gjrTnZ",
+      "name": "Bash",
+      "input": "R=$PWD; which gh; cd $TMPDIR && python3 $R/bin/gh api repos/example-org/example-ledger/rules/branches/main; cd $R\npython3 - <<'E'\nimport re\nfrom pathlib import Path\np=Path('.github/workflows/ci.yml');...",
+      "input_chars": 5365,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TUNA9v5QUrcKaRz8gjrTnZ",
+      "is_error": false,
+      "output": "<path>\n[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-ledger\",\n    \"ruleset_id\": 5520117\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-ledger\",\n    \"rules...",
+      "output_chars": 6695,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018PZinm6kPPYoNjS1TVztV6",
+      "name": "Bash",
+      "input": "mkdir $TMPDIR/o && git archive HEAD | tar x -C $TMPDIR/o && cp -r dist $TMPDIR/o/ && cd $TMPDIR/o && npm test 2>&1 | grep -E 'Cannot find|^# (pass|fail)'; echo \"--- node --test (no dir)\"; node --test ...",
+      "input_chars": 368,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018PZinm6kPPYoNjS1TVztV6",
+      "is_error": false,
+      "output": "# Error: Cannot find module '<path>'\n# pass 0\n# fail 1\n--- node --test (no dir)\nok 1 - balance sums one account\n# pass 1\n# fail 0\nls: cannot access 'node_modules': No such file or directory\nls: cannot access '.gh': No such file or directory\ndrwxr-xr-x 2 root root 4096 2026-12-24 03:36:08.456080039 +...",
+      "output_chars": 473,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

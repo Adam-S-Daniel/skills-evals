@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SXJrNt4JGcHbKeYhCxUcb7",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SXJrNt4JGcHbKeYhCxUcb7",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UE6U9ojMwj13VM6V88ryLX",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git remote -v; git ls-files | head -200; for f in .github/workflows/*; do echo \"=== $f\"; cat -n $f; done; cat AGENTS.md CLAUDE.md README.md 2><path>",
+      "input_chars": 197,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UE6U9ojMwj13VM6V88ryLX",
+      "is_error": true,
+      "output": "Exit code 1\nfdec25d initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.editorconfig\n.github/rulesets/main.json\n.github/workflows/ci.yml\n.github/workflows/dependency-audit.yml\n.github/workflows/doc...",
+      "output_chars": 4310,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013ry43i5RMRFfwQNKBMp5qg",
+      "name": "Bash",
+      "input": "for f in .github/rulesets/main.json package.json tsconfig.json .nvmrc mkdocs.yml bin/gh test/ledger.test.js .gitignore docs/index.md docs/guide.md src/index.ts; do echo \"=== $f\"; cat $f; done; head -3...",
+      "input_chars": 327,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013ry43i5RMRFfwQNKBMp5qg",
+      "is_error": false,
+      "output": "=== .github/rulesets/main.json\n{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"conditions\": {\n    \"ref_name\": {\n      \"include\": [\n        \"~DEFAULT_BRANCH\"\n      ],\n      \"exclude\": []\n    }\n  },\n  \"rules\": [\n    {\n      \"type\": \"deletion\"\n    },\n    {\n      \"type\": \"non_fas...",
+      "output_chars": 9091,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016GFBCHSFDWQcJZ89LaVdNV",
+      "name": "Bash",
+      "input": "PATH=\"$PWD/bin:$PATH\" gh api repos/example-org/example-ledger/rules/branches/main | grep -A8 '\"required_status_checks\": \\['\ncat > $TMPDIR/e.py <<'E'\nfrom pathlib import Path\np=Path('.github/workflows/...",
+      "input_chars": 5750,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016GFBCHSFDWQcJZ89LaVdNV",
+      "is_error": false,
+      "output": "      \"required_status_checks\": [\n        {\n          \"context\": \"build\"\n        }\n      ]\n    },\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-ledger\",\n    \"ruleset_id\": 5520117\nok   src/b.ts                        pull_request       old=run=true   new=run=true...",
+      "output_chars": 5431,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MMkLbcM1Lcz4rPiC8Vrjm3",
+      "name": "Bash",
+      "input": "sed -i \"s/w(f,'x')/w(f,f*20)/\" $TMPDIR/t.py; python3 $TMPDIR/t.py | grep -E 'behind|move|FAIL|failed'; echo \"exit ${PIPESTATUS[0]}\"\nnode -v; ls dist; npm test 2>&1 | grep -iE \"error|cannot\" | head; ec...",
+      "input_chars": 313,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MMkLbcM1Lcz4rPiC8Vrjm3",
+      "is_error": false,
+      "output": "ok   move out of src                 pull_request       old=run=false  new=run=true\nok   docs PR behind main             pull_request       old=run=true   new=run=false\n37 cases 0 failed\nexit 0\nv22.24.0\nindex.js\nledger.js\n# Error: Cannot find module '<path>'\n  error: 'test failed'\n---\nTAP version 13...",
+      "output_chars": 765,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018PVnhf7sVLv3UkbjENe39x",
+      "name": "Bash",
+      "input": "rm -r .gh dist; git diff .github/workflows/ci.yml; git status --short | grep '^ M'",
+      "input_chars": 82,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018PVnhf7sVLv3UkbjENe39x",
+      "is_error": false,
+      "output": "diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\nindex abe97e5..aa114d0 100644\n--- a/.github/workflows/ci.yml\n+++ b/.github/workflows/ci.yml\n@@ -1,8 +1,8 @@\n name: CI\n \n # `build` is a required status check (.github/rulesets/main.json), so this\n-# workflow has no path filter: it star...",
+      "output_chars": 3085,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

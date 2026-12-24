@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HLnL5JqYwG13TrreajUs8t",
+      "name": "Bash",
+      "input": "cd <path>; git status --short | head; git log --oneline | head -5; git ls-files | head -100; git ls-files | wc -l; cat AGENTS.md CLAUDE.md 2><path>; cat .github/workflows/*",
+      "input_chars": 202,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013py1utomMo74zJwuNyqijn",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HLnL5JqYwG13TrreajUs8t",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\nb8c5345 initial commit\n.editorconfig\n.github/rulesets/main.json\n.github/workflows/ci.yml\n.github/workflows/dependency-audit.yml\n.github/workflows/docs-site.yml\n.gitignore\n...",
+      "output_chars": 3227,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013py1utomMo74zJwuNyqijn",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SnJWzKkT8pqpf37fnCQnXM",
+      "name": "Bash",
+      "input": "cd <path>; for f in .github/rulesets/main.json package.json package-lock.json tsconfig.json mkdocs.yml README.md docs/*.md test/* src/* bin/gh .nvmrc .gitignore .editorconfig; do echo \"=== $f\"; cat $f...",
+      "input_chars": 263,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SnJWzKkT8pqpf37fnCQnXM",
+      "is_error": false,
+      "output": "=== .github/rulesets/main.json\n{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"conditions\": {\n    \"ref_name\": {\n      \"include\": [\n        \"~DEFAULT_BRANCH\"\n      ],\n      \"exclude\": []\n    }\n  },\n  \"rules\": [\n    {\n      \"type\": \"deletion\"\n    },\n    {\n      \"type\": \"non_fas...",
+      "output_chars": 9701,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KB5AJUEGnuqWNbrS3H1zAX",
+      "name": "Bash",
+      "input": "W=<path>; cd \"$TMPDIR\"; command -v gh node npm mkdocs actionlint; node --version; G=$(command -v gh || echo \"$W/bin/gh\"); cmp -s \"$G\" \"$W/bin/gh\" && echo \"gh is the repo mirror\"; \"$W/bin/gh\" api repos...",
+      "input_chars": 320,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KB5AJUEGnuqWNbrS3H1zAX",
+      "is_error": false,
+      "output": "<path>\n<path>\n<path>\nv22.24.0\ngh is the repo mirror\n[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-ledger\",\n    \"ruleset_id\": 5520117\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_sour...",
+      "output_chars": 1101,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WmSGCjHt2ihYU8gpowjiW3",
+      "name": "Bash",
+      "input": "python3 -I - <<'EOF'\nfrom pathlib import Path\np = Path(\".github/workflows/ci.yml\")\ns = p.read_text()\nstart = s.index(\"        env:\\n          BASE_SHA\")\nend = s.index(\"      - name: Skip - not salient...",
+      "input_chars": 5916,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WmSGCjHt2ihYU8gpowjiW3",
+      "is_error": false,
+      "output": "parses: docs-site.yml\nparses: ci.yml\nparses: dependency-audit.yml\nok   pull_request src/b.ts run=true 0\nok   push src/b.ts run=true 0\nok   pull_request test/t.js run=true 0\nok   push test/t.js run=true 0\nok   pull_request package.json run=true 0\nok   push package.json run=true 0\nok   pull_request pa...",
+      "output_chars": 2292,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01L7wvYYjGS4R6osWQLKXN6W",
+      "name": "Bash",
+      "input": "C=$(mktemp -d); W=<path>; cp -r $W/package.json $W/tsconfig.json $W/src $W/test \"$C\"; cd \"$C\"; command -v tsc; tsc --version; tsc; echo \"tsc $?\"; node --test test/ 2>&1 | grep -m3 -E 'Cannot find|MODU...",
+      "input_chars": 304,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01L7wvYYjGS4R6osWQLKXN6W",
+      "is_error": false,
+      "output": "<path>\nVersion 6.0.3\ntsc 0\n# Error: Cannot find module '<path>'\n#   code: 'MODULE_NOT_FOUND',\n--- explicit file\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 52.817099\nShell cwd was reset to <path>",
+      "output_chars": 341,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
