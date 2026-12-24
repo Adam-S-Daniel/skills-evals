@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01U6DkaD8MyvSqA3eocwtX6F",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; cat package.json AGENTS.md README.md; ls -a .github .github/workflows; cat .github/workflows/*; find . -name package.json -not -...",
+      "input_chars": 296,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01U6DkaD8MyvSqA3eocwtX6F",
+      "is_error": false,
+      "output": "89273be seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/ci.yml\npackage.json\n{\n  \"name\": \"widgets\",\n  \"private\": true,\n  \"dependencies\": {\"express\": \"4.21.2\"}\n}\ncat: AGENTS.md: No such fi...",
+      "output_chars": 803,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RHsk37kFRXiYj3G81WL9xM",
+      "name": "Bash",
+      "input": "cat > .github/dependabot.yml <<'E'\nversion: 2\nupdates:\n  - package-ecosystem: npm\n    directory: /\n    schedule:\n      interval: weekly\n    # Cooldown delays version updates only; security updates ign...",
+      "input_chars": 737,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RHsk37kFRXiYj3G81WL9xM",
+      "is_error": true,
+      "output": "Exit code 2\n{\n \"version\": 2,\n \"updates\": [\n  {\n   \"package-ecosystem\": \"npm\",\n   \"directory\": \"<path>\",\n   \"schedule\": {\n    \"interval\": \"weekly\"\n   },\n   \"cooldown\": {\n    \"default-days\": 7,\n    \"semver-major-days\": 30\n   }\n  },\n  {\n   \"package-ecosystem\": \"github-actions\",\n   \"directory\": \"<path>\"...",
+      "output_chars": 551,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
