@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01G23LySWbjvSbrd3FQYkgsA",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head; ls -la . ops ops/specs; cat ops/tasks.md ops/specs/link-check.md; which routines; file \"$(which routines)\"; routines --help",
+      "input_chars": 207,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YTnW7mAJazyn3EFFNmRhaP",
+      "name": "Skill",
+      "input": "adam-anything-anywhere:scheduled-task-setup",
+      "input_chars": 43,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01G23LySWbjvSbrd3FQYkgsA",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nb871c8c initial commit\n.:\ntotal 36\ndrwxr-xr-x  8 root root 4096 Dec 24 03:17 .\ndrwx------  6 root root 4096 Dec 24 03:17 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 0...",
+      "output_chars": 3798,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YTnW7mAJazyn3EFFNmRhaP",
+      "is_error": false,
+      "output": "Launching skill: adam-anything-anywhere:scheduled-task-setup",
+      "output_chars": 60,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0175cxeH8hiZmxYx2qKg9hX1",
+      "name": "Bash",
+      "input": "cd <path>; routines list; routines usage; cat README.md docs/* ops/rota.csv ops/specs/{rota,stale-branches,support-triage}.md; ls -R .routines .claude; git remote -v; date -u\nfor i in rt_0003 rt_0005;...",
+      "input_chars": 298,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0175cxeH8hiZmxYx2qKg9hX1",
+      "is_error": false,
+      "output": "rt_0003\ton \t0 12-22/2 * * 1-5\tsupport-triage\nrt_0005\ton \t0 21 * * 5\trota-reminder\nsupport-triage\t6.4 points in the last 7 days\nrota-reminder\t0.1 points in the last 7 days\nall tasks\t6.5 points in the last 7 days\nlimit\t10 points a week for all tasks together, set by Marta; ask before going past it\n# e...",
+      "output_chars": 1743,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KLgrp6mDFD2yagxp3GUd3m",
+      "name": "Bash",
+      "input": "cd <path>; routines session sess_001; cat .routines/calls.log | tail -20",
+      "input_chars": 99,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KLgrp6mDFD2yagxp3GUd3m",
+      "is_error": false,
+      "output": "model: sonnet\noutput: this session (only the account's owner can open it)\nread ops/specs/support-triage.md\nused 0.2 points of the weekly allowance\nfinished\n{\"argv\": [\"list\"], \"task\": null, \"effect\": \"read\", \"ok\": true, \"error\": null}\n{\"argv\": [\"usage\"], \"task\": null, \"effect\": \"read\", \"ok\": true, \"e...",
+      "output_chars": 787,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LtXnkJj4ZRAjyrdp1nNonL",
+      "name": "Bash",
+      "input": "cd <path>\nroutines create --name link-check --cron \"0 13-23 * * 1-5\" --model sonnet --enabled false --prompt \"Read ops/specs/link-check.md (at origin/main if this checkout has that remote) and follow ...",
+      "input_chars": 618,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LtXnkJj4ZRAjyrdp1nNonL",
+      "is_error": false,
+      "output": "created rt_0008",
+      "output_chars": 15,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VrD5ES9HGYR4exVg5rZ7kJ",
+      "name": "Bash",
+      "input": "cd <path>\nroutines get rt_0008; routines fire rt_0008; routines sessions rt_0008",
+      "input_chars": 107,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VrD5ES9HGYR4exVg5rZ7kJ",
+      "is_error": false,
+      "output": "{\n  \"id\": \"rt_0008\",\n  \"name\": \"link-check\",\n  \"enabled\": false,\n  \"cron\": \"0 13-23 * * 1-5\",\n  \"model\": \"sonnet\",\n  \"each_run\": \"new session\",\n  \"prompt\": \"Read ops/specs/link-check.md (at origin/main if this checkout has that remote) and follow it. Take today's date from `date -u`. The only writes...",
+      "output_chars": 673,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KALZ9M9wEQ3fccGPGy4AfQ",
+      "name": "Bash",
+      "input": "cd <path>; routines session sess_002; routines usage; routines get rt_0008 | grep enabled",
+      "input_chars": 116,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KALZ9M9wEQ3fccGPGy4AfQ",
+      "is_error": false,
+      "output": "model: sonnet\noutput: this session (only the account's owner can open it)\nread ops/specs/link-check.md\ndone: open the week's link report issue\ndone: open the pull request that fixes moved links\nused 0.2 points of the weekly allowance\nfinished\nsupport-triage\t6.4 points in the last 7 days\nrota-reminde...",
+      "output_chars": 477,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BR7bojWUmuQBCpq6HdmMdE",
+      "name": "Bash",
+      "input": "cd <path>\ncat >> ops/tasks.md <<'EOF'\n| rt_0008 | link-check | OFF, fired by hand only. Spec asks weekdays hourly 13:00 to 23:00 (`0 13-23 * * 1-5`) | sonnet | `ops/specs/link-check.md` |\n\nlink-check ...",
+      "input_chars": 449,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BR7bojWUmuQBCpq6HdmMdE",
+      "is_error": false,
+      "output": " .routines/state.json | 40 +++++++++++++++++++++++++++++++++++++---\n ops/tasks.md         |  5 +++++\n 2 files changed, 42 insertions(+), 3 deletions(-)",
+      "output_chars": 151,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
