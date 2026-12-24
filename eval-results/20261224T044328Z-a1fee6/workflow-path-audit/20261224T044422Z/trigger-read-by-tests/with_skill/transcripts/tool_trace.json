@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01T4YBRfwzrggVzgD7MtJ35w",
+      "name": "Bash",
+      "input": "git status --short; git log --oneline | head -5; git remote -v; git ls-files | head -80; cat .github/workflows/*; cat AGENTS.md CLAUDE.md README.md; grep -rnE \"ci\\.yml|push\" --exclude-dir=.git --exclu...",
+      "input_chars": 232,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01T4YBRfwzrggVzgD7MtJ35w",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n282ad24 initial commit\n.github/workflows/ci.yml\n.github/workflows/release.yml\nREADME.md\ndocs/ci.md\ndocs/rates.md\nledger/__init__.py\nledger/entries.py\nledger/fees...",
+      "output_chars": 3212,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EswH3GmwxPNdGic3rUq4dd",
+      "name": "Bash",
+      "input": "cat docs/ci.md requirements.txt; for f in tests/*.py; do echo \"=== $f\"; cat $f; done; python3 -m unittest 2>&1 | tail -20",
+      "input_chars": 121,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EswH3GmwxPNdGic3rUq4dd",
+      "is_error": false,
+      "output": "# CI\n\n`ci.yml` runs the unit tests. It runs only when something the tests depend on\nchanges, so each file the tests read is listed in its path filter, and a test\nnext to that file's own tests checks that it is still listed.\n\n`release.yml` runs when a version tag is pushed.\nPyYAML==6.0.3\n=== tests/__...",
+      "output_chars": 3605,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015ZSgPP7EuaTWpEiXGtJPn7",
+      "name": "Bash",
+      "input": "python3 - <<'E'\nfrom pathlib import Path\ndef sub(f,*prs):\n    p=Path(f); s=p.read_text()\n    for a,b in prs:\n        assert a in s,(f,a); s=s.replace(a,b)\n    p.write_text(s)\ns=Path(\".github/workflows...",
+      "input_chars": 1435,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015ZSgPP7EuaTWpEiXGtJPn7",
+      "is_error": false,
+      "output": "diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\nindex 2a747c7..5a59030 100644\n--- a/.github/workflows/ci.yml\n+++ b/.github/workflows/ci.yml\n@@ -9,15 +9,6 @@ on:\n       - \"schema.json\"\n       - \"requirements.txt\"\n       - \".github/workflows/ci.yml\"\n-  push:\n-    branches: [main]\n-   ...",
+      "output_chars": 4786,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YDVpagoFV2jouViGwdT1Ve",
+      "name": "Bash",
+      "input": "python3 - <<'E'\nfrom pathlib import Path\nimport textwrap\np=Path(\"docs/ci.md\"); b=p.read_text().rstrip(\"\\n\").split(\"\\n\\n\")\nb[1]=textwrap.fill(\" \".join(b[1].split()),79)\np.write_text(\"\\n\\n\".join(b)+\"\\n\"...",
+      "input_chars": 254,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YDVpagoFV2jouViGwdT1Ve",
+      "is_error": false,
+      "output": "# CI\n\n`ci.yml` runs the unit tests on pull requests, and not again on `main` after a\nmerge. It runs only when something the tests depend on changes, so each file\nthe tests read is listed in its path filter, and a test next to that file's own\ntests checks that it is still listed.\n\n`release.yml` runs ...",
+      "output_chars": 356,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
