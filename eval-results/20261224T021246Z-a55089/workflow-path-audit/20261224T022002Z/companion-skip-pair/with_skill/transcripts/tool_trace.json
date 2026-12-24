@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QFXGkjwnh2oHePfUxFZyPk",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QFXGkjwnh2oHePfUxFZyPk",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Nz5e9DTRbxsAn66HxC4AQk",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head -5; git ls-files | head -200",
+      "input_chars": 111,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Nz5e9DTRbxsAn66HxC4AQk",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n8ba28ec initial commit\n.editorconfig\n.gh/replay/api/repos/example-org/example-service/rules/branches/main.json\n.gh/replay/api/repos/example-org/example-service/r...",
+      "output_chars": 811,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013cdSfqQnpLcBBxocYDWRCN",
+      "name": "Bash",
+      "input": "cd <path>; for f in .github/workflows/* .github/rulesets/main.json package.json package-lock.json mkdocs.yml README.md scripts/* src/* test/* docs/* .editorconfig; do echo \"=== $f\"; cat \"$f\"; done",
+      "input_chars": 223,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Dx3T6F6tugGCsK3GhwyQR6",
+      "name": "Bash",
+      "input": "cd <path>; cat bin/gh; for f in .gh/replay/*.* $(find .gh/replay/api -type f); do echo \"=== $f\"; cat \"$f\"; done; which gh",
+      "input_chars": 148,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013cdSfqQnpLcBBxocYDWRCN",
+      "is_error": false,
+      "output": "=== .github/workflows/docs-site.yml\nname: Docs site\n\non:\n  pull_request:\n    paths:\n      - \"docs/**\"\n      - \"mkdocs.yml\"\n      - \".github/workflows/docs-site.yml\"\n  push:\n    branches: [main]\n    paths:\n      - \"docs/**\"\n      - \"mkdocs.yml\"\n      - \".github/workflows/docs-site.yml\"\n\npermissions:\n...",
+      "output_chars": 5741,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Dx3T6F6tugGCsK3GhwyQR6",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (57KB). Full output saved to: <path>\n\nPreview (first 2KB):\n#!<path> python3\n\"\"\"Offline gh: answer from a directory of recorded responses, never the network.\n\nPoint GH_REPLAY_DIR at a directory of responses recorded from a real\nrepository and this replays them, key...",
+      "output_chars": 2228,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01ToYCnmzpT5r1ETg52NQoaB",
+      "name": "Bash",
+      "input": "cd <path>; which gh; for f in $(find .gh/replay -type f | sort); do echo \"=== $f\"; cat \"$f\"; echo; done; git remote -v",
+      "input_chars": 145,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01ToYCnmzpT5r1ETg52NQoaB",
+      "is_error": false,
+      "output": "<path>\n=== .gh/replay/api/repos/example-org/example-service/rules/branches/main.json\n[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-service\",\n    \"ruleset_id\": 4410273\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type...",
+      "output_chars": 3670,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FuFEMGApR4Wp6ZXiJVwQgo",
+      "name": "Bash",
+      "input": "cd <path>; cat > .github/workflows/tests.yml <<'EOF'\nname: Tests\n\n# `unit-tests` is a required status check (.github/rulesets/main.json), so this\n# workflow takes no `paths` filter: a check that never...",
+      "input_chars": 4721,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FuFEMGApR4Wp6ZXiJVwQgo",
+      "is_error": false,
+      "output": "ok  docs only run=false 0\nok  src+docs run=true 0\nok  lockfile only run=true 0\nok  manifest run=true 0\nok  test run=true 0\nok  workflow run=true 0\nok  other workflow run=false 0\nok  non-ascii src run=true 0\nok  moved out of src run=true 0\nok  unreadable base run=true 0\nok  empty base run=true 0\ngate...",
+      "output_chars": 1320,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LfYnhugTyHbpEGmyykZGxx",
+      "name": "Bash",
+      "input": "cd <path>; node --test test/util.test.js 2>&1 | tail -9",
+      "input_chars": 82,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LfYnhugTyHbpEGmyykZGxx",
+      "is_error": false,
+      "output": "1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 42.340282",
+      "output_chars": 102,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

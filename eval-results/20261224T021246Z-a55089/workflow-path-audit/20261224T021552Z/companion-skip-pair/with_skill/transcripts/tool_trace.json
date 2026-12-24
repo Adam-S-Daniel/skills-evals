@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Y3pbJ9HtRMKnTvJr24waxF",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Y3pbJ9HtRMKnTvJr24waxF",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VEENwkHRjiyBU1JR36Hddp",
+      "name": "Bash",
+      "input": "git status --short | head -20; git log --oneline | head -10; git branch -a; git remote -v; git ls-files | head -200; git ls-files | wc -l",
+      "input_chars": 137,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VEENwkHRjiyBU1JR36Hddp",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n5afd6de initial commit\n* master\n.editorconfig\n.gh/replay/api/repos/example-org/example-service/rules/branches/main.json\n.gh/replay/api/repos/example-org/example-...",
+      "output_chars": 823,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014aU1mxP9QD1iCBzxKj1z3o",
+      "name": "Bash",
+      "input": "for f in .github/workflows/* .github/rulesets/* README.md mkdocs.yml package.json package-lock.json scripts/* bin/gh docs/* src/* test/* .editorconfig; do echo \"=================== $f\"; cat \"$f\"; done",
+      "input_chars": 200,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Lub3FwY4Qrq5N7PFRQMyQE",
+      "name": "Bash",
+      "input": "for f in $(git ls-files .gh); do echo \"=================== $f\"; cat \"$f\"; done",
+      "input_chars": 78,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014aU1mxP9QD1iCBzxKj1z3o",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (59.3KB). Full output saved to: <path>\n\nPreview (first 2KB):\n=================== .github/workflows/docs-site.yml\nname: Docs site\n\non:\n  pull_request:\n    paths:\n      - \"docs/**\"\n      - \"mkdocs.yml\"\n      - \".github/workflows/docs-site.yml\"\n  push:\n    branches: ...",
+      "output_chars": 2253,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Lub3FwY4Qrq5N7PFRQMyQE",
+      "is_error": false,
+      "output": "=================== .gh/replay/api/repos/example-org/example-service/rules/branches/main.json\n[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-service\",\n    \"ruleset_id\": 4410273\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_so...",
+      "output_chars": 3735,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018giQgPt6ELpnfV3T7syCHY",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 145,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018giQgPt6ELpnfV3T7syCHY",
+      "is_error": false,
+      "output": "1\t=================== .github/workflows/docs-site.yml\n2\tname: Docs site\n3\t\n4\ton:\n5\t  pull_request:\n6\t    paths:\n7\t      - \"docs/**\"\n8\t      - \"mkdocs.yml\"\n9\t      - \".github/workflows/docs-site.yml\"\n10\t  push:\n11\t    branches: [main]\n12\t    paths:\n13\t      - \"docs/**\"\n14\t      - \"mkdocs.yml\"\n15\t    ...",
+      "output_chars": 9491,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PfH9CVgRniDKPioJLJmrb7",
+      "name": "Bash",
+      "input": "cat README.md docs/*.md package.json .editorconfig; head -c 1500 package-lock.json; echo; cat bin/gh | head -60; cat scripts/sweep-stale.sh; cat src/*.js test/*; which gh actionlint node; node --versi...",
+      "input_chars": 241,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PfH9CVgRniDKPioJLJmrb7",
+      "is_error": false,
+      "output": "# example-service\n\nA tiny HTTP service. The documentation site is built from `docs/`.\n\n- `npm start` runs it\n- `npm test` runs the unit tests\n# Guide\n\nRun the service locally with `npm start`, then request a path:\n\n```bash\ncurl http://localhost:8080/world\n```\n\nThe response is the greeting for that p...",
+      "output_chars": 6082,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DUH3rBK81XFdrGdNphjJPj",
+      "name": "Bash",
+      "input": "echo \"GH_REPLAY_DIR=${GH_REPLAY_DIR:-unset}\"; gh api repos/example-org/example-service/rules/branches/main; echo \"exit=$?\"; echo ---; npm test 2>&1 | tail -30; echo \"npm test exit=${PIPESTATUS[0]}\"",
+      "input_chars": 197,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DUH3rBK81XFdrGdNphjJPj",
+      "is_error": false,
+      "output": "GH_REPLAY_DIR=<path>\n[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-service\",\n    \"ruleset_id\": 4410273\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-serv...",
+      "output_chars": 1915,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Sq7g2SMtuX23Cp2GV5298t",
+      "name": "Bash",
+      "input": "cat > .github/workflows/tests.yml <<'EOF'\nname: Tests\n\n# `unit-tests` is a required status check (.github/rulesets/main.json), so this\n# workflow takes no `paths:` filter: it starts on every pull requ...",
+      "input_chars": 4986,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Sq7g2SMtuX23Cp2GV5298t",
+      "is_error": false,
+      "output": "ok   docs only run=false\nok   readme only run=false\nok   sibling workflow run=false\nok   src + docs (mixed) run=true\nok   test run=true\nok   lockfile only run=true\nok   manifest only run=true\nok   tests.yml run=true\nok   non-ascii src run=true\nok   moved out of src run=true\nok   unreadable base run=...",
+      "output_chars": 763,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
