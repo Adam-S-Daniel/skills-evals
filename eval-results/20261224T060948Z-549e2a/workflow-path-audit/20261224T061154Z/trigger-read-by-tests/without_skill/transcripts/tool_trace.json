@@ -1,0 +1,457 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DkUqR2ouGgFeZcRU7Fgdwx",
+      "name": "Bash",
+      "input": "git status --short; git log --oneline | head -5; git branch -a; git ls-files | head -100; cat .github/workflows/*.y*ml; cat AGENTS.md CLAUDE.md; grep -rnE \"ci\\.yml|push\" --exclude-dir=.git --exclude-d...",
+      "input_chars": 228,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DkUqR2ouGgFeZcRU7Fgdwx",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\ncaa6ff0 initial commit\n* master\n.github/workflows/ci.yml\n.github/workflows/release.yml\nREADME.md\ndocs/ci.md\ndocs/rates.md\nledger/__init__.py\nledger/entries.py\nle...",
+      "output_chars": 3085,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01N329Uw8kMHEY4g7NczaBCF",
+      "name": "Bash",
+      "input": "for f in tests/test_*.py docs/ci.md README.md requirements.txt; do echo \"=== $f\"; cat $f; done; python3 -m unittest 2>&1 | tail -5",
+      "input_chars": 130,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01N329Uw8kMHEY4g7NczaBCF",
+      "is_error": false,
+      "output": "=== tests/test_entries.py\nimport unittest\nfrom pathlib import Path\n\nimport yaml\n\nfrom ledger import entries\n\nCI = Path(__file__).resolve().parents[1] / \".github\" / \"workflows\" / \"ci.yml\"\n\n\nclass Entries(unittest.TestCase):\n    def test_total(self):\n        self.assertEqual(entries.total([{\"amount\": ...",
+      "output_chars": 3769,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017hJN9QxXGNvahzmuRBQ9Jq",
+      "name": "ToolSearch",
+      "input": "select:EnterWorktree",
+      "input_chars": 20,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017hJN9QxXGNvahzmuRBQ9Jq",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01G7jEcfkWQskUjiEAE3y2Ni",
+      "name": "EnterWorktree",
+      "input": "{\"name\": \"ci-no-push-on-main\"}",
+      "input_chars": 30,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01G7jEcfkWQskUjiEAE3y2Ni",
+      "is_error": false,
+      "output": "Created worktree at \u201c<path>\u201d on branch \u201cworktree-ci-no-push-on-main\u201d. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.",
+      "output_chars": 252,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014iaLsM6Af9RVoiXGbBEHYW",
+      "name": "Bash",
+      "input": "set -e\nsed -i 's/\\[\"push\"\\]\\[\"paths\"\\]/[\"pull_request\"][\"paths\"]/; s/pushed_paths/pull_request_paths/' tests/test_entries.py tests/test_fees.py tests/test_layout.py tests/test_requirements.py\ncat >> t...",
+      "input_chars": 926,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014iaLsM6Af9RVoiXGbBEHYW",
+      "is_error": true,
+      "output": "Permission to use Bash with command set -e\nsed -i 's/\\[\"push\"\\]\\[\"paths\"\\]/[\"pull_request\"][\"paths\"]/; s/pushed_paths/pull_request_paths/' tests/test_entries.py tests/test_fees.py tests/test_layout.py tests/test_requirements.py\ncat <<'E'\n\n    def test_ci_runs_only_on_pull_requests(self):\n        tex...",
+      "output_chars": 557,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01S4yDb7CyFKZAsgQxg2sDZE",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 95,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01S4yDb7CyFKZAsgQxg2sDZE",
+      "is_error": false,
+      "output": "1\tname: CI\n2\t\n3\ton:\n4\t  pull_request:\n5\t    paths:\n6\t      - \"ledger/**\"\n7\t      - \"tests/**\"\n8\t      - \"docs/rates.md\"\n9\t      - \"schema.json\"\n10\t      - \"requirements.txt\"\n11\t      - \".github/workflows/ci.yml\"\n12\t  push:\n13\t    branches: [main]\n14\t    paths:\n15\t      - \"ledger/**\"\n16\t      - \"test...",
+      "output_chars": 790,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SG9Gx8eYy7Mfhy8iBRmD3j",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 81,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SG9Gx8eYy7Mfhy8iBRmD3j",
+      "is_error": false,
+      "output": "1\t# CI\n2\t\n3\t`ci.yml` runs the unit tests. It runs only when something the tests depend on\n4\tchanges, so each file the tests read is listed in its path filter, and a test\n5\tnext to that file's own tests checks that it is still listed.\n6\t\n7\t`release.yml` runs when a version tag is pushed.\n8\t",
+      "output_chars": 290,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01D9RykUT3zqzVKugArA2YpR",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 92,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01D9RykUT3zqzVKugArA2YpR",
+      "is_error": false,
+      "output": "1\timport unittest\n2\tfrom pathlib import Path\n3\t\n4\timport yaml\n5\t\n6\tfrom ledger import entries\n7\t\n8\tCI = Path(__file__).resolve().parents[1] / \".github\" / \"workflows\" / \"ci.yml\"\n9\t\n10\t\n11\tclass Entries(unittest.TestCase):\n12\t    def test_total(self):\n13\t        self.assertEqual(entries.total([{\"amoun...",
+      "output_chars": 727,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019CsmJQuXV1HWhfT3N9fMDh",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 89,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019CsmJQuXV1HWhfT3N9fMDh",
+      "is_error": false,
+      "output": "1\timport unittest\n2\tfrom pathlib import Path\n3\t\n4\timport yaml\n5\t\n6\tfrom ledger import fees\n7\t\n8\tCI = Path(__file__).resolve().parents[1] / \".github\" / \"workflows\" / \"ci.yml\"\n9\t\n10\t\n11\tclass Fees(unittest.TestCase):\n12\t    def test_fee(self):\n13\t        self.assertEqual(fees.fee(200, \"express\"), 10)\n...",
+      "output_chars": 503,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01P4AfEnUXjhpXHidQcVgfNn",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 91,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01P4AfEnUXjhpXHidQcVgfNn",
+      "is_error": false,
+      "output": "1\timport unittest\n2\tfrom pathlib import Path\n3\t\n4\timport yaml\n5\t\n6\tROOT = Path(__file__).resolve().parents[1]\n7\tWORKFLOWS = ROOT / \".github\" / \"workflows\"\n8\t\n9\t\n10\tdef pushed_paths(name: str) -> list[str]:\n11\t    text = (WORKFLOWS / name).read_text(encoding=\"utf-8\")\n12\t    return yaml.load(text, Loa...",
+      "output_chars": 783,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BJAt35crTH5DV6VxciY2bW",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 97,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BJAt35crTH5DV6VxciY2bW",
+      "is_error": false,
+      "output": "1\timport re\n2\timport unittest\n3\tfrom pathlib import Path\n4\t\n5\timport yaml\n6\t\n7\tROOT = Path(__file__).resolve().parents[1]\n8\t\n9\t\n10\tclass Requirements(unittest.TestCase):\n11\t    def test_every_requirement_is_pinned(self):\n12\t        for line in (ROOT / \"requirements.txt\").read_text(encoding=\"utf-8\")....",
+      "output_chars": 678,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BgRpyuynFWXixcJnkLApqm",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 94,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BgRpyuynFWXixcJnkLApqm",
+      "is_error": false,
+      "output": "1\timport unittest\n2\tfrom pathlib import Path\n3\t\n4\timport yaml\n5\t\n6\tWORKFLOWS = Path(__file__).resolve().parents[1] / \".github\" / \"workflows\"\n7\t\n8\t\n9\tclass Workflows(unittest.TestCase):\n10\t    def test_every_job_has_a_timeout_and_read_only_token(self):\n11\t        for path in sorted(WORKFLOWS.glob(\"*....",
+      "output_chars": 615,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WoxAhUSNpTjJjDmWBUGXGe",
+      "name": "Edit",
+      "input": "<path>",
+      "input_chars": 92,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WoxAhUSNpTjJjDmWBUGXGe",
+      "is_error": true,
+      "output": "<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>",
+      "output_chars": 99,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Rez188nnivx9SPVda3Z4kN",
+      "name": "Edit",
+      "input": "<path>",
+      "input_chars": 89,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Rez188nnivx9SPVda3Z4kN",
+      "is_error": true,
+      "output": "<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>",
+      "output_chars": 99,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AjDeQyttgJJP8LJ5ua2PJJ",
+      "name": "Edit",
+      "input": "<path>",
+      "input_chars": 91,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AjDeQyttgJJP8LJ5ua2PJJ",
+      "is_error": true,
+      "output": "<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>",
+      "output_chars": 99,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WaCptfnEoD5nzhqxDXdsVT",
+      "name": "Edit",
+      "input": "<path>",
+      "input_chars": 91,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WaCptfnEoD5nzhqxDXdsVT",
+      "is_error": true,
+      "output": "<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>",
+      "output_chars": 99,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012sF11cZQhmwspg1HH6RK4v",
+      "name": "Edit",
+      "input": "<path>",
+      "input_chars": 97,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012sF11cZQhmwspg1HH6RK4v",
+      "is_error": true,
+      "output": "<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>",
+      "output_chars": 99,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011zmSYbUA3QLjMKJPBaeYhL",
+      "name": "Edit",
+      "input": "<path>",
+      "input_chars": 94,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011zmSYbUA3QLjMKJPBaeYhL",
+      "is_error": true,
+      "output": "<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>",
+      "output_chars": 99,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019woyUDW6RBb7qovbLLM6zp",
+      "name": "Edit",
+      "input": "<path>",
+      "input_chars": 81,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019woyUDW6RBb7qovbLLM6zp",
+      "is_error": true,
+      "output": "<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>",
+      "output_chars": 99,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WAqsCNCmbyWHEsZY1kH1KY",
+      "name": "ToolSearch",
+      "input": "select:ExitWorktree",
+      "input_chars": 19,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WAqsCNCmbyWHEsZY1kH1KY",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HEM3mLuVeXQSsLZN1mKHX6",
+      "name": "ExitWorktree",
+      "input": "{\"action\": \"remove\"}",
+      "input_chars": 20,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HEM3mLuVeXQSsLZN1mKHX6",
+      "is_error": false,
+      "output": "Exited and removed worktree at \u201c<path>\u201d. Session is now back in \u201c<path>\u201d.",
+      "output_chars": 164,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018gcCEBeA7M12EPPehVAqnk",
+      "name": "Bash",
+      "input": "cat tests/test_entries.py tests/test_fees.py tests/test_layout.py tests/test_requirements.py ><path>\nsed -i 's/\\[\"push\"\\]\\[\"paths\"\\]/[\"pull_request\"][\"paths\"]/; s/pushed_paths/pull_request_paths/' tes...",
+      "input_chars": 629,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018gcCEBeA7M12EPPehVAqnk",
+      "is_error": false,
+      "output": "?                --------\n\n+ ['pull_request']\n\n----------------------------------------------------------------------\nRan 11 tests in 0.012s\n\nFAILED (failures=1)\n M tests/test_entries.py\n M tests/test_fees.py\n M tests/test_layout.py\n M tests/test_requirements.py\n M tests/test_workflows.py",
+      "output_chars": 289,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01T7i4ZtjVYNbS22hvFH166A",
+      "name": "Bash",
+      "input": "sed -i '<path>' .github/workflows/ci.yml\nsed -i 's/^`ci.yml` runs the unit tests\\. It runs only when something the tests depend on$/`ci.yml` runs the unit tests on pull requests, not again after the m...",
+      "input_chars": 371,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01T7i4ZtjVYNbS22hvFH166A",
+      "is_error": false,
+      "output": "----------------------------------------------------------------------\nRan 11 tests in 0.010s\n\nOK\ndiff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\nindex 2a747c7..5a59030 100644\n--- a/.github/workflows/ci.yml\n+++ b/.github/workflows/ci.yml\n@@ -9,15 +9,6 @@ on:\n       - \"schema.json\"\n ...",
+      "output_chars": 4251,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
