@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012kJJ6z8pvS6Wr2FyZczypG",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git remote -v; git ls-files | head -200; echo; for f in .github/workflows/*; do echo \"=== $f\"; cat -n \"$f\"; done; cat AGENTS.md CLAUDE.md README.md 2><pat...",
+      "input_chars": 205,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0178dYqBmZHkocr4pxWzZK5G",
+      "name": "Bash",
+      "input": "find <path> -path '*workflow-path*' 2><path>; ls <path> 2>&1",
+      "input_chars": 255,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012kJJ6z8pvS6Wr2FyZczypG",
+      "is_error": true,
+      "output": "Exit code 1\n5d31b3d initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.editorconfig\n.gh/replay/api/repos/example-org/example-service/rules/branches/main.json\n.gh/replay/api/repos/example-org/examp...",
+      "output_chars": 4036,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0178dYqBmZHkocr4pxWzZK5G",
+      "is_error": false,
+      "output": "audit-by-tracing\nci-job-performance\ndisarm-inherited-reach\nfan-out-triage\ngithub-actions-repo-settings\nred-ci-adamdaniel-ai\nreview-bash-ci-reliability\nskills-doctor\nvendor-release-impact-issues",
+      "output_chars": 193,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014PAzrBJ226ATe1KPSYRULn",
+      "name": "Bash",
+      "input": "for f in .github/rulesets/main.json .gh/replay/*.* .gh/replay/api/repos/example-org/example-service/rules/branches/main.json .gh/replay/api/repos/example-org/example-service/rulesets.json .gh/replay/a...",
+      "input_chars": 444,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014PAzrBJ226ATe1KPSYRULn",
+      "is_error": true,
+      "output": "Exit code 1\n=== .github/rulesets/main.json\n{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"conditions\": {\n    \"ref_name\": {\n      \"include\": [\n        \"~DEFAULT_BRANCH\"\n      ],\n      \"exclude\": []\n    }\n  },\n  \"rules\": [\n    {\n      \"type\": \"deletion\"\n    },\n    {\n      \"typ...",
+      "output_chars": 10040,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01URTUdKsPdmqqaFnTGxyhSD",
+      "name": "Bash",
+      "input": "for f in package.json package-lock.json src/* test/* mkdocs.yml docs/* scripts/* .editorconfig; do echo \"=== $f\"; cat \"$f\"; done; node --version; npm test 2>&1 | tail -15; which actionlint mkdocs gh; ...",
+      "input_chars": 224,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Ji9bKJ2x7Z1w6EcVmeUoWq",
+      "name": "Bash",
+      "input": "gh api repos/example-org/example-service/rules/branches/main | head -c 1500; git branch -a",
+      "input_chars": 90,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01URTUdKsPdmqqaFnTGxyhSD",
+      "is_error": false,
+      "output": "=== package.json\n{\n  \"name\": \"example-service\",\n  \"version\": \"0.1.0\",\n  \"private\": true,\n  \"main\": \"src/index.js\",\n  \"scripts\": {\n    \"start\": \"node src/index.js\",\n    \"test\": \"node --test test/\"\n  }\n}\n=== package-lock.json\n{\n  \"name\": \"example-service\",\n  \"version\": \"0.1.0\",\n  \"lockfileVersion\": 3,...",
+      "output_chars": 2865,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Ji9bKJ2x7Z1w6EcVmeUoWq",
+      "is_error": false,
+      "output": "[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-service\",\n    \"ruleset_id\": 4410273\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-service\",\n    \"ruleset_id...",
+      "output_chars": 939,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01McF8DnrTNcm99byW4fdRkb",
+      "name": "Bash",
+      "input": "node --test test/ 2>&1 | head -30; echo ----; node --test 2>&1 | grep -E '^# (tests|pass|fail)'",
+      "input_chars": 95,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MnVsqB7ZHLhZmLEzsNn8HF",
+      "name": "Bash",
+      "input": "cat > .github/workflows/tests.yml <<'EOF'\nname: Tests\n\n# `unit-tests` is a required status check (.github/rulesets/main.json), so this\n# trigger has no `paths` filter: a filtered-out workflow never re...",
+      "input_chars": 4984,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01McF8DnrTNcm99byW4fdRkb",
+      "is_error": false,
+      "output": "TAP version 13\n# node:internal/modules/cjs/loader:1433\n#   throw err;\n#   ^\n# Error: Cannot find module '<path>'\n#     at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\n#     at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)\n#     at resolveForCJSWithHooks (node:...",
+      "output_chars": 1017,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MnVsqB7ZHLhZmLEzsNn8HF",
+      "is_error": false,
+      "output": "Traceback (most recent call last):\n  File \"<path>\", line 29, in <module>\n    git(o,\"merge\",\"-q\",\"--no-ff\",\"-m\",\"merge\",\"pr\")\n    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<path>\", line 8, in git\n    subprocess.run([\"git\",\"-c\",\"user.name=t\",\"-c\",\"user.email=<email>\",\"-c\",\"commit.gpgsign...",
+      "output_chars": 1075,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016snih5teuadQhjn7VvbaCa",
+      "name": "Bash",
+      "input": "sed -i 's/\"-c\",\"commit.gpgsign=false\"<path>\"-c\",\"merge.directoryRenames=false\",\"-c\",\"commit.gpgsign=false\"/' \"$TMPDIR/verify.py\"\npython3 \"$TMPDIR/verify.py\"; echo \"exit $?\"\necho \"--- negative control:...",
+      "input_chars": 481,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016snih5teuadQhjn7VvbaCa",
+      "is_error": false,
+      "output": "13 scenarios passed\nexit 0\n--- negative control: drop src from the list\nAssertionError: (['src/a.js'], (0, 'relevant=false'))\n13 scenarios passed\n .github/workflows/tests-skip.yml | 24 ------------------------\n .github/workflows/tests.yml      | 37 ++++++++++++++++++++++++++++++-------\n 2 files chan...",
+      "output_chars": 338,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
