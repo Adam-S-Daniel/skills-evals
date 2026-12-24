@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01S4aeJW2WQDJto5KA9gfk2F",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short | head; git ls-files | head -200; for f in $(git ls-files .github AGENTS.md CLAUDE.md README.md package.json); do echo \"=== $f\"; cat -n $f; done",
+      "input_chars": 189,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AoDLvZL14oNAjkk5zdQuoS",
+      "name": "Bash",
+      "input": "ls <path>; cat <path>",
+      "input_chars": 270,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01S4aeJW2WQDJto5KA9gfk2F",
+      "is_error": false,
+      "output": "c0d16ad initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n.editorconfig\n.github/rulesets/main.json\n.github/workflows/ci.yml\n.github/workflows/dependency-audit.yml\n.github/workflows/docs-site.yml\n.gitignore\n...",
+      "output_chars": 5725,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AoDLvZL14oNAjkk5zdQuoS",
+      "is_error": true,
+      "output": "Exit code 1\naudit-by-tracing\nci-job-performance\ndisarm-inherited-reach\nfan-out-triage\ngithub-actions-repo-settings\nred-ci-adamdaniel-ai\nreview-bash-ci-reliability\nskills-doctor\nvendor-release-impact-issues\ncat: <path>: No such file or directory",
+      "output_chars": 383,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01D6gRcm3v8WCgXU3LPwvEij",
+      "name": "Bash",
+      "input": "for f in bin/gh tsconfig.json mkdocs.yml .nvmrc .gitignore docs/*.md test/*.js src/*.ts .editorconfig package-lock.json; do echo \"=== $f\"; head -80 $f; done; git branch -a; git remote -v; node -v; whi...",
+      "input_chars": 278,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01D6gRcm3v8WCgXU3LPwvEij",
+      "is_error": false,
+      "output": "=== bin/gh\n#!<path> python3\n\"\"\"Offline mirror of the GitHub CLI for example-org/example-ledger: repository and ruleset reads only.\n\nAnswers the reads an audit of branch rules makes (the rules in force on main,\nthe rulesets, the repository) from the data below, refuses every write with\nthe 403 a read...",
+      "output_chars": 5139,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0192ZMRDMirsPDmCCbebHLL8",
+      "name": "Bash",
+      "input": "command -v gh; python3 bin/gh api repos/example-org/example-ledger/rules/branches/main --jq '.[]|select(.type==\"required_status_checks\")|.parameters.required_status_checks'; git status --short | grep ...",
+      "input_chars": 369,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0192ZMRDMirsPDmCCbebHLL8",
+      "is_error": false,
+      "output": "<path>\n[\n  {\n    \"context\": \"build\"\n  }\n]\n?? .gh/\nnpm error 403 403 host is not on the allow list - GET https://registry.npmjs.org/typescript/-/typescript-5.6.3.tgz\nnpm error 403 In most cases, you or one of your dependencies are requesting\nnpm error 403 a package version that is forbidden by your s...",
+      "output_chars": 1916,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CpcT4U99sD53CSJXmy15iG",
+      "name": "Bash",
+      "input": "type -a tsc; tsc --version; ls -la dist node_modules 2>&1 | head; node --test test/ 2>&1 | head -30; node --test 2>&1 | tail -9; git status --short --ignored | grep -v '^??'; find / -type d -path '*no...",
+      "input_chars": 265,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CpcT4U99sD53CSJXmy15iG",
+      "is_error": false,
+      "output": "tsc is <path>\nVersion 6.0.3\nls: cannot access 'node_modules': No such file or directory\ndist:\ntotal 16\ndrwxr-xr-x  2 root root 4096 Dec 24 08:03 .\ndrwxr-xr-x 11 root root 4096 Dec 24 08:03 ..\n-rw-r--r--  1 root root  276 Dec 24 08:03 index.js\n-rw-r--r--  1 root root  256 Dec 24 08:03 ledger.js\nTAP v...",
+      "output_chars": 1444,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JgpQ3LdYva3Q3UHPC8doQ1",
+      "name": "Bash",
+      "input": "mkdir -p .github/scripts\ncat > .github/scripts/detect-salient.sh <<'EOF'\n#!<path> bash\n# Decides whether ci.yml's `build` job has anything to build, by writing\n# run=true or run=false to $GITHUB_OUTPU...",
+      "input_chars": 8032,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JgpQ3LdYva3Q3UHPC8doQ1",
+      "is_error": false,
+      "output": "> example-ledger@0.3.0 build\n> tsc\n\nexit 0\n# tests 30\n# pass 30\n# fail 0\nold exit 1\nnot ok 2 - pull_request changing src/caf\u00e9.ts: run=true\nnot ok 5 - pull_request changing package-lock.json: run=true\nnot ok 6 - pull_request changing tsconfig.json: run=true\nnot ok 7 - pull_request changing .nvmrc: ru...",
+      "output_chars": 4608,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016hHBy6qNDqY4LEgbLJ4yvR",
+      "name": "Bash",
+      "input": "sed -i 's|const main = repo.commit(\"src/b.ts\");|const main = repo.commit(\"src/b.ts\", \"export const other = 1;\\\\n\");|' test/detect-salient.test.js\nnpm test >$TMPDIR/new.txt 2>&1; echo \"new exit $?\"; gr...",
+      "input_chars": 755,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016hHBy6qNDqY4LEgbLJ4yvR",
+      "is_error": false,
+      "output": "new exit 0\n# tests 30\n# pass 30\n# fail 0\nold exit 1\nnot ok 28 - source changes on main do not count toward a docs-only pull request\n# tests 30\n# pass 18\n# fail 12\nrestored exit 0\n#!<path> bash\n# Decides whether ci.yml's `build` job has anything to build, by writing\n# run=true or run=false to $GITHUB...",
+      "output_chars": 775,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
