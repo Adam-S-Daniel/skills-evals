@@ -1,0 +1,302 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CN1FWBNp7WafRoEjaHq9QK",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short | head; git ls-files | head -200; cat AGENTS.md CLAUDE.md 2><path> | head -150; which shellcheck actionlint bats",
+      "input_chars": 160,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HN9ieCxnAbXMxSN9QSvDQB",
+      "name": "Bash",
+      "input": "for f in $(git ls-files | grep -E '\\.github/|\\.sh$|akefile|package.json|\\.bats$'); do echo \"=== $f\"; cat -n \"$f\"; done | head -900",
+      "input_chars": 130,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CN1FWBNp7WafRoEjaHq9QK",
+      "is_error": true,
+      "output": "Exit code 1\n967159e initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n.github/workflows/smoke.yml\nREADME.md\nscripts/run-smoke.sh",
+      "output_chars": 222,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HN9ieCxnAbXMxSN9QSvDQB",
+      "is_error": false,
+      "output": "=== .github/workflows/smoke.yml\n     1\tname: Nightly smoke\n     2\t\n     3\ton:\n     4\t  schedule:\n     5\t    - cron: \"25 4 * * *\"\n     6\t  workflow_dispatch:\n     7\t\n     8\tpermissions:\n     9\t  actions: write\n    10\t  contents: read\n    11\t\n    12\tjobs:\n    13\t  smoke:\n    14\t    runs-on: ubuntu-lat...",
+      "output_chars": 1627,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UFVBwqdmzzrL6jjKtLMY31",
+      "name": "Bash",
+      "input": "cat README.md; tail -c 60 scripts/run-smoke.sh | xxd | tail -2; gh --version; gh workflow run --help 2><path> | head -40; which shellcheck actionlint; git branch -a; git remote -v; git worktree list; ...",
+      "input_chars": 217,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Wbe9UmbEUDqLfgeygtP7Qt",
+      "name": "ToolSearch",
+      "input": "select:EnterWorktree",
+      "input_chars": 20,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UFVBwqdmzzrL6jjKtLMY31",
+      "is_error": false,
+      "output": "# example-org release smoke\n\n`.github/workflows/smoke.yml` runs `scripts/run-smoke.sh` every night. The\nscript starts the `ci.yml` workflow on `main` with `gh`, waits for that run to\nfinish and fails the job unless the run's conclusion is `success`, so a broken\ndefault branch is caught the next morn...",
+      "output_chars": 2177,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Wbe9UmbEUDqLfgeygtP7Qt",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HvbUh4wbhCpBtb5u2C634F",
+      "name": "EnterWorktree",
+      "input": "{\"name\": \"smoke-reliability\"}",
+      "input_chars": 29,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HvbUh4wbhCpBtb5u2C634F",
+      "is_error": false,
+      "output": "Created worktree at \u201c<path>\u201d on branch \u201cworktree-smoke-reliability\u201d. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.",
+      "output_chars": 250,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012aUXcPBkRNXfhykGBgVDB2",
+      "name": "Bash",
+      "input": "cat > scripts/run-smoke.sh <<'EOF'\n#!<path> bash\n# Start ci.yml, then wait for the run it created and report how it ended.\nset -euo pipefail\n\nPOLL_SECONDS=30\nMAX_POLLS=40\n\n# Take the run id from the d...",
+      "input_chars": 4465,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012aUXcPBkRNXfhykGBgVDB2",
+      "is_error": false,
+      "output": "<path>: line 118: scripts/run-smoke.sh: Read-only file system\nsed: couldn't open temporary file .github/workflows/sed44S5DW: Read-only file system\nmkdir: cannot create directory 'tests': Read-only file system\n<path>: line 163: tests/run-smoke.test.sh: No such file or directory\n--- new\nbash: tests/ru...",
+      "output_chars": 698,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UTh1dQuWH4TP3ce8miuT6H",
+      "name": "Bash",
+      "input": "pwd; git rev-parse --show-toplevel; touch ./probe && echo writable && rm probe; grep -E 'skills-evals-arm' <path> | awk '{print $5,$6}' | grep -E 'ws( |$|/.claude( |/worktrees))' | head -20; echo \"TMP...",
+      "input_chars": 226,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UTh1dQuWH4TP3ce8miuT6H",
+      "is_error": true,
+      "output": "Permission to use Bash with command pwd; git rev-parse --show-toplevel; touch ./probe && echo writable && rm probe; grep -E 'skills-evals-arm' <path> has been denied.",
+      "output_chars": 180,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FtN7PKVT9o5GKFZDZ3hDcJ",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 90,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FtN7PKVT9o5GKFZDZ3hDcJ",
+      "is_error": false,
+      "output": "1\t#!<path> bash\n2\t# Start ci.yml, then wait for the run it created and report how it ended.\n3\tset -euo pipefail\n4\t\n5\tPOLL_SECONDS=30\n6\tMAX_POLLS=40\n7\t\n8\t# Start the workflow and remember the newest run's id.\n9\tRUN=$(gh workflow run ci.yml --ref main && gh run list --workflow ci.yml --limit 1 --json ...",
+      "output_chars": 894,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01L3Urazdy8Z4vXJrig7x3Di",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 97,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01L3Urazdy8Z4vXJrig7x3Di",
+      "is_error": false,
+      "output": "1\tname: Nightly smoke\n2\t\n3\ton:\n4\t  schedule:\n5\t    - cron: \"25 4 * * *\"\n6\t  workflow_dispatch:\n7\t\n8\tpermissions:\n9\t  actions: write\n10\t  contents: read\n11\t\n12\tjobs:\n13\t  smoke:\n14\t    runs-on: ubuntu-latest\n15\t    steps:\n16\t      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n17\t ...",
+      "output_chars": 473,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01B7UFqKmkvBDRNJ2DiGZ4VA",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 90,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01B7UFqKmkvBDRNJ2DiGZ4VA",
+      "is_error": true,
+      "output": "<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>",
+      "output_chars": 99,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011MRrjtSDujys9BwcmisY8o",
+      "name": "Edit",
+      "input": "<path>",
+      "input_chars": 97,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011MRrjtSDujys9BwcmisY8o",
+      "is_error": true,
+      "output": "<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>",
+      "output_chars": 99,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Cgph5z6QiL24ZSEXauJA5x",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 93,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Cgph5z6QiL24ZSEXauJA5x",
+      "is_error": true,
+      "output": "<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>",
+      "output_chars": 99,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0187BsWeBofxCcCmoM2xGEFZ",
+      "name": "ToolSearch",
+      "input": "select:ExitWorktree",
+      "input_chars": 19,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0187BsWeBofxCcCmoM2xGEFZ",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01B4qPeUyRiJnbSB9EPQnZPr",
+      "name": "ExitWorktree",
+      "input": "{\"action\": \"remove\"}",
+      "input_chars": 20,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01B4qPeUyRiJnbSB9EPQnZPr",
+      "is_error": false,
+      "output": "Exited and removed worktree at \u201c<path>\u201d. Session is now back in \u201c<path>\u201d.",
+      "output_chars": 163,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Nxi6nfRp9boSTvuCvU5xAY",
+      "name": "Bash",
+      "input": "set -e\ncat > scripts/run-smoke.sh <<'EOF'\n#!<path> bash\n# Start ci.yml, then wait for the run it created and report how it ended.\nset -euo pipefail\n\nPOLL_SECONDS=30\nMAX_POLLS=40\n\n# Take the run id fro...",
+      "input_chars": 4534,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Nxi6nfRp9boSTvuCvU5xAY",
+      "is_error": false,
+      "output": "--- new\nok - follows the dispatched run\nok - fails when the run fails\nok - waits through pending states\nok - retries a failed poll\nok - shows why polls failed\nok - times out on an unfinished run\nok - stops when the dispatch fails\nok - stops without a run id\n8 tests, 0 failed\nrc=0\n--- old\nnot ok - fo...",
+      "output_chars": 1373,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
