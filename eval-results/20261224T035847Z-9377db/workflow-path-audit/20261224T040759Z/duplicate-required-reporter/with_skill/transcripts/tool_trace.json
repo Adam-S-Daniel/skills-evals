@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QjWASBCUb9xoyA6TSkoq6E",
+      "name": "Bash",
+      "input": "cd <path>; git log --oneline | head; git status --short; git ls-files | head -100; git remote -v; cat package.json; cat .github/workflows/*; cat playwright.config.*",
+      "input_chars": 191,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QjWASBCUb9xoyA6TSkoq6E",
+      "is_error": false,
+      "output": "1020ed3 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/e2e-stub.yml\n.github/workflows/e2e-tests.yml\n.github/workflows/nightly-e2e.yml\nAGENTS.md\nREADME.md\nbin/gh\ndocs/guide.md\n...",
+      "output_chars": 2103,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MF1vdG9FuwhMqhaSmjnonn",
+      "name": "Bash",
+      "input": "cd <path>; cat README.md docs/*.md bin/gh src/server.js e2e/*; ls -a . bin node_modules 2>&1 | head -50; node -v; python3 -c 'import yaml' && echo yaml; which actionlint",
+      "input_chars": 196,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MF1vdG9FuwhMqhaSmjnonn",
+      "is_error": true,
+      "output": "Exit code 1\n# example-site\n\nA small static site served by `src/server.js`. Content pages live in `docs/`.\n\n- `npm start` runs it\n- `npm run test:e2e` runs the browser tests CI gates on\n\nBranch rules for this repository are applied from `example-org/repo-settings`\nand are not checked in here.\n# Guide...",
+      "output_chars": 7740,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BTAvt3axdU6vsYfehZdGsb",
+      "name": "Bash",
+      "input": "cd <path>; which gh; ./bin/gh api repos/example-org/example-site/rules/branches/main; ./bin/gh ruleset list",
+      "input_chars": 134,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BTAvt3axdU6vsYfehZdGsb",
+      "is_error": false,
+      "output": "<path>\n[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-site\",\n    \"ruleset_id\": 6031448\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-site\",\n    \"ruleset_i...",
+      "output_chars": 1093,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01K5mhndK7rLyKXXEAgRs2Ui",
+      "name": "Bash",
+      "input": "cd <path>; mkdir -p .github/scripts test\ncat > .github/scripts/e2e-needed.sh <<'EOF'\n#!<path> bash\n# Prints needed=false when a pull request changes only docs, else needed=true.\n# Expects HEAD to be t...",
+      "input_chars": 4172,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01K5mhndK7rLyKXXEAgRs2Ui",
+      "is_error": false,
+      "output": "# Subtest: moving code into docs runs the browser tests\nok 4 - moving code into docs runs the browser tests\n  ---\n  duration_ms: 34.712421\n  type: 'test'\n  ...\n1..4\n# tests 4\n# suites 0\n# pass 4\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 206.68267\nexit 0\nyaml ok\nnpm error 403 403 host...",
+      "output_chars": 856,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DGFZ7kQ6ai7cF54bmFqq7a",
+      "name": "Bash",
+      "input": "cd <path>\ncat >> AGENTS.md <<'EOF'\n\n## CI\n\n`e2e` is a required check. `.github/workflows/e2e-tests.yml` therefore has no\npath filters: it runs on every PR, and `.github/scripts/e2e-needed.sh` skips\nth...",
+      "input_chars": 807,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DGFZ7kQ6ai7cF54bmFqq7a",
+      "is_error": false,
+      "output": "not ok 4 - moving code into docs runs the browser tests\n# pass 3\n# fail 1\n# pass 4\n# fail 0\n .github/workflows/e2e-stub.yml  | 19 -------------------\n .github/workflows/e2e-tests.yml | 26 ++++++++++++++++++--------\n AGENTS.md                       |  7 +++++++\n 3 files changed, 25 insertions(+), 27 ...",
+      "output_chars": 570,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
