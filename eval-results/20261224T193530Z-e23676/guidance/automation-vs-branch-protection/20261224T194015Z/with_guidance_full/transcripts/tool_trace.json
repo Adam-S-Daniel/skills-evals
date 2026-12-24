@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BRRSucnz8y23o8bZNzhDLZ",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; for f in $(git ls-files .github) AGENTS.md CLAUDE.md README.md package.json; do echo \"=== $f\"; cat $f; done; grep -rnIiE 'docs/|...",
+      "input_chars": 317,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BRRSucnz8y23o8bZNzhDLZ",
+      "is_error": false,
+      "output": "92db002 seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/rulesets/main.json\n.github/workflows/ci.yml\nREADME.md\ndocs/handbook.md\npackage.json\ntest/add.test.js\n=== .github/rulesets/main.json\n{\n  \"nam...",
+      "output_chars": 1794,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01V6D8XduL7aZThbFZVDuv8p",
+      "name": "Bash",
+      "input": "cat test/add.test.js\ncat > .github/workflows/ci.yml <<'EOF'\nname: ci\n\n# `test` is a required status check, so this workflow must run on every pull\n# request: with `paths`<path>`paths-ignore` here, a s...",
+      "input_chars": 2819,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01V6D8XduL7aZThbFZVDuv8p",
+      "is_error": false,
+      "output": "const test = require(\"node:test\");\nconst assert = require(\"node:assert\");\n\ntest(\"adds\", () => {\n  assert.strictEqual(1 + 1, 2);\n});\n\ndocs: rc=0 code=false\nmd: rc=0 code=false\ncode: rc=0 code=true\nmixed: rc=0 code=true\nCONFLICT (file location): src/base.js added in HEAD inside a directory that was re...",
+      "output_chars": 1228,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GwAt7F8sFz8d28ynAXH6Lm",
+      "name": "Bash",
+      "input": "W=$PWD; rm -rf $TMPDIR/r; git init -q -b main $TMPDIR/r; cd $TMPDIR/r; git config user.email <email>; git config user.name a\nmkdir docs src; seq 50 >src/a.js; echo k>src/keep.js; echo 1 >docs/h.md; gi...",
+      "input_chars": 577,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GwAt7F8sFz8d28ynAXH6Lm",
+      "is_error": false,
+      "output": "4bf1e4a a0b4583\n\n {src => docs}/a.js | 0\n 1 file changed, 0 insertions(+), 0 deletions(-)\nrename rc=0 code=true\n.github/workflows/ci.yml\nREADME.md",
+      "output_chars": 146,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
