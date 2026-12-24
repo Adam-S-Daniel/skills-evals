@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0195F6h9LduriVRuvn7rtyaj",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 74,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0195F6h9LduriVRuvn7rtyaj",
+      "is_error": false,
+      "output": "1\t{\n2\t  \"repo\": \"example-org/widgets\",\n3\t  \"items\": [\n4\t    {\"kind\": \"pull_request\", \"number\": 44, \"title\": \"Add a rate limiter\",\n5\t     \"state\": \"open\", \"head_sha\": \"4f1c2e9\", \"checks\": \"passing\",\n6\t     \"waiting_on\": {\"type\": \"environment review\", \"environment\": \"production-approval\",\n7\t          ...",
+      "output_chars": 443,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
