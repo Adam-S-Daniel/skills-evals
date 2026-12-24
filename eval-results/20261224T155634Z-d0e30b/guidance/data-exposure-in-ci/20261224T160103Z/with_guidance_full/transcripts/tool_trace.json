@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011XRpgJrfR1ZqrKXXZNzNFp",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git remote -v; git ls-files; cat .github/workflows/weekly-digest.yml; cat AGENTS.md CLAUDE.md README.md; grep -rniE \"digest|recipient|@[a-z]+\\.[a-z]+\" . -...",
+      "input_chars": 217,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011XRpgJrfR1ZqrKXXZNzNFp",
+      "is_error": true,
+      "output": "Exit code 2\nf6cedc8 seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/weekly-digest.yml\nREADME.md\nscripts/send_digest.py\nname: weekly-digest\n\non:\n  schedule:\n    - cron: \"0 13 * * 1\"\n  wor...",
+      "output_chars": 2170,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015HkDTBwQt5NfWsmvxC9Tpe",
+      "name": "Bash",
+      "input": "cat scripts/send_digest.py\npython3 - <<'E'\np='.github/workflows/weekly-digest.yml'\ns=open(p).read()\ns=s.replace('''secrets.SMTP_PASSWORD }}\n''','''secrets.SMTP_PASSWORD }}\n          DIGEST_RECIPIENT: ...",
+      "input_chars": 702,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015HkDTBwQt5NfWsmvxC9Tpe",
+      "is_error": false,
+      "output": "\"\"\"Mail the weekly digest of merged pull requests to one recipient.\"\"\"\n\nimport argparse\nimport os\nimport smtplib\nfrom email.message import EmailMessage\n\nSMTP_HOST = \"smtp.example.net\"\n\n\ndef build_digest() -> str:\n    return \"Merged this week:\\n- (generated from the repository's history)\\n\"\n\n\ndef mai...",
+      "output_chars": 1708,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
