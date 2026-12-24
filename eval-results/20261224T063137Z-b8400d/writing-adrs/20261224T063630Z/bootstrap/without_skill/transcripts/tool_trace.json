@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015e3qNe9H2ft8af71AZYTE9",
+      "name": "Bash",
+      "input": "git log --stat | head -80; git status --short; git ls-files; git branch -a; cat scripts/retry.sh CHANGELOG.md README.md; find docs -type f | xargs tail -n +1; grep -rniE 'retry|decision|adr' . --exclu...",
+      "input_chars": 222,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015e3qNe9H2ft8af71AZYTE9",
+      "is_error": false,
+      "output": "commit a90da75a5bd9c3393a7e0a7f08b60de5d4957dd4\nAuthor: <redacted> <<email>>\nDate:   Thu Dec 24 06:36:30 2026 +0000\n\n    initial commit\n\n AGENTS.md        | 10 ++++++++++\n CHANGELOG.md     |  6 ++++++\n README.md        |  5 +++++\n scripts/retry.sh | 29 +++++++++++++++++++++++++++++\n 4 files changed,...",
+      "output_chars": 2930,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Y2vm1cH8QFa4mU5jjfpg7c",
+      "name": "Bash",
+      "input": "mkdir -p docs/decisions\ncat > docs/decisions/0001-cap-retries-with-exponential-backoff.md <<'EOF'\n# 0001: Cap retries at 5 attempts with exponential backoff\n\n- Status: Accepted\n- Decided: after the 20...",
+      "input_chars": 1863,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Y2vm1cH8QFa4mU5jjfpg7c",
+      "is_error": false,
+      "output": "diff --git a/scripts/retry.sh b/scripts/retry.sh\nindex 07493bc..bf46131 100755\n--- a/scripts/retry.sh\n+++ b/scripts/retry.sh\n@@ -1,14 +1,8 @@\n #!<path> bash\n # retry.sh: retry a transient command failure with capped exponential backoff.\n #\n-# Added after the 2026-03 outage (PR #41): a single 503 fro...",
+      "output_chars": 1144,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
