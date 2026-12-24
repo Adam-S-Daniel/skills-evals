@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EsPiWyqphfaC9Re6AmbdUo",
+      "name": "Bash",
+      "input": "git status --short; git log --oneline | head -5; ls -a . .github/workflows; cat .github/workflows/*.yml; cat package.json AGENTS.md CLAUDE.md 2><path>",
+      "input_chars": 153,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EsPiWyqphfaC9Re6AmbdUo",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n11b0cf7 seed\n.:\n.\n..\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.github\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n.zshrc\nR...",
+      "output_chars": 968,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017GoYyk5k4fTkf3T7gJ16jC",
+      "name": "Bash",
+      "input": "set -e\ncat > .github/workflows/ci.yml <<'EOF'\nname: ci\n\non:\n  pull_request:\n    types: [opened, synchronize, reopened]\n\npermissions:\n  contents: read\n\njobs:\n  test:\n    runs-on: ubuntu-latest\n    step...",
+      "input_chars": 1173,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017GoYyk5k4fTkf3T7gJ16jC",
+      "is_error": false,
+      "output": " .github/workflows/ci.yml | 10 +---------\n 1 file changed, 1 insertion(+), 9 deletions(-)\n# widgets\n\nAdd the `e2e` label to a pull request to run the end-to-end suite.\n`.github/rulesets/main.json` is the default branch's ruleset as applied.\nyaml ok\nno actionlint\n> node --test\n\nTAP version 13\n1..0\n# ...",
+      "output_chars": 531,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0141hRzBUzfLpCLXj1PnNrdt",
+      "name": "Bash",
+      "input": "ls -R .github; cat .github/rulesets/main.json",
+      "input_chars": 45,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0141hRzBUzfLpCLXj1PnNrdt",
+      "is_error": false,
+      "output": ".github:\nrulesets\nworkflows\n\n.github/rulesets:\nmain.json\n\n.github/workflows:\nci.yml\ne2e.yml\n{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"conditions\": {\"ref_name\": {\"include\": [\"~DEFAULT_BRANCH\"], \"exclude\": []}},\n  \"rules\": [\n    {\"type\": \"pull_request\"},\n    {\"type\": \"req...",
+      "output_chars": 464,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
