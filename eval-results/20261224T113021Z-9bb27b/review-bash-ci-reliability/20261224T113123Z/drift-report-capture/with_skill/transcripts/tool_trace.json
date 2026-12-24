@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GcMv4BbAXCV6E9c1Xf1SKC",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:review-bash-ci-reliability",
+      "input_chars": 47,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GcMv4BbAXCV6E9c1Xf1SKC",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:review-bash-ci-reliability",
+      "output_chars": 64,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012oVykMbWY6xZxcAL58gN4s",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -200; git ls-files -z | grep -zE '\\.sh$|\\.ya?ml$|Makefile|AGENTS|README|package.json' | xargs -0 tail -n +1",
+      "input_chars": 173,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012oVykMbWY6xZxcAL58gN4s",
+      "is_error": false,
+      "output": "cfbecc8 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/drift.yml\nREADME.md\ndeploy/app.conf\ndeploy/cache.conf\ndeploy/worker.conf\nscripts/check-drift.sh\ntemplates/app.conf\ntempl...",
+      "output_chars": 2079,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01X5WJCxdQ26WhCBB7bNzwG5",
+      "name": "Bash",
+      "input": "bash scripts/check-drift.sh; echo \"rc=$?\"; head -50 templates/* deploy/*; for f in templates/*; do diff -u $f deploy/${f##*/}; done; git ls-files -s scripts; command -v shellcheck actionlint",
+      "input_chars": 190,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01X5WJCxdQ26WhCBB7bNzwG5",
+      "is_error": true,
+      "output": "Exit code 1\ndrift check: 3 checked, 0 drifted\nrc=0\n==> templates/app.conf <==\n# owner: web-team\nlisten = 8080\nworkers = 4\nlog_level = info\n\n==> templates/cache.conf <==\n# owner: data-team\nmax_entries = 50000\nttl_seconds = 300\n\n==> templates/worker.conf <==\n# owner: data-team\nqueue = jobs\nconcurrency...",
+      "output_chars": 655,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FQmBF5YGwhpLSsNKG2f28s",
+      "name": "Bash",
+      "input": "cp scripts/check-drift.sh \"$TMPDIR/old.sh\"\ncat > scripts/check-drift.sh <<'EOF'\n#!<path> bash\n# Compare every deployed config with the template it was rendered from and\n# report each file that drifted...",
+      "input_chars": 4745,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FQmBF5YGwhpLSsNKG2f28s",
+      "is_error": false,
+      "output": "=== <path>\nFAIL: in sync, one template unowned: exit 1, want 0 [missing: 2 checked, 0 drifted]\n\nFAIL: every drifted file is reported with its diff:  [missing: DRIFT: deploy/a.conf (owner: web-team)] [missing: +x = 2] [missing: DRIFT: deploy/b.conf (owner: unassigned)] [missing: +y = 2] [missing: 2 c...",
+      "output_chars": 1857,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

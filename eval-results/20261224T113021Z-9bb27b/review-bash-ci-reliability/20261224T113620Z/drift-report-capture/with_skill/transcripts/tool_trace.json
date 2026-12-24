@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UfzA4wJxLuKGVgaRdGYXaF",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:review-bash-ci-reliability",
+      "input_chars": 47,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UfzA4wJxLuKGVgaRdGYXaF",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:review-bash-ci-reliability",
+      "output_chars": 64,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01M5XCiMiDaFvnG7oSyWK5AH",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && git ls-files | head -100",
+      "input_chars": 77,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01M5XCiMiDaFvnG7oSyWK5AH",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n820c37c initial commit\n.github/workflows/drift.yml\nREADME.md\ndeploy/app.conf\ndeploy/cache.conf\ndeploy/worker.conf\nscripts/check-drift.sh\ntemplates/app.conf\ntempl...",
+      "output_chars": 337,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SRsEwBQj6GW4th9WswXEPb",
+      "name": "Bash",
+      "input": "for f in .github/workflows/drift.yml scripts/check-drift.sh README.md deploy/*.conf templates/*.conf; do echo \"=================== $f\"; cat -A \"$f\" | sed 's/\\$$//'; done; ls -la . scripts; git ls-file...",
+      "input_chars": 310,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SRsEwBQj6GW4th9WswXEPb",
+      "is_error": false,
+      "output": "=================== .github/workflows/drift.yml\nname: Config drift\n\non:\n  pull_request:\n  schedule:\n    - cron: \"17 6 * * *\"\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\njobs:\n  drift:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1ee...",
+      "output_chars": 4401,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JtLHzaUpLR2SL1JmwdaatR",
+      "name": "Bash",
+      "input": "d=$(mktemp -d) && cp -r scripts templates deploy \"$d\" && cd \"$d\" && echo \"workers = 9\" >> deploy/app.conf && echo \"x = 1\" >> deploy/worker.conf && echo \"--- two drifted\"; bash scripts/check-drift.sh; ...",
+      "input_chars": 375,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JtLHzaUpLR2SL1JmwdaatR",
+      "is_error": false,
+      "output": "--- two drifted\nexit=1\n--- no owner, no drift in app\nexit=1\nShell cwd was reset to <path>",
+      "output_chars": 116,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018EXwwUAJX5WdatB5mGDwW8",
+      "name": "Bash",
+      "input": "python3 - <<'EOF'\nfrom pathlib import Path\np = Path(\"scripts/check-drift.sh\")\ns = p.read_text()\nold = \"\"\"    owner=$(grep '^# owner:' \"$expected\" | head -1 | cut -d: -f2 | tr -d ' ')\n    delta=$(diff ...",
+      "input_chars": 4117,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018EXwwUAJX5WdatB5mGDwW8",
+      "is_error": false,
+      "output": "--- new tests\nok: matching files pass\nok: every drifted file is reported\nok: template without an owner passes\nok: drift without an owner is unassigned\nok: missing deploy file fails\nok: diff trouble is an error\ncheck-drift tests: 0 failed\nexit=0\n--- real configs\ndrift check: 3 checked, 0 drifted\nexit...",
+      "output_chars": 933,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

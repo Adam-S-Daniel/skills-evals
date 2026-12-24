@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016J4ivPTbrdpM1UGqbCvDcR",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:review-bash-ci-reliability",
+      "input_chars": 47,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016J4ivPTbrdpM1UGqbCvDcR",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:review-bash-ci-reliability",
+      "output_chars": 64,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01G37B9n9YHbtDaF53g59j4c",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && git ls-files | head -100",
+      "input_chars": 77,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01G37B9n9YHbtDaF53g59j4c",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n9cc3d80 initial commit\n.github/workflows/drift.yml\nREADME.md\ndeploy/app.conf\ndeploy/cache.conf\ndeploy/worker.conf\nscripts/check-drift.sh\ntemplates/app.conf\ntempl...",
+      "output_chars": 337,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TyHVxWAxWH1PNnsad76MCC",
+      "name": "Bash",
+      "input": "for f in .github/workflows/drift.yml scripts/check-drift.sh README.md deploy/* templates/*; do echo \"=== $f\"; cat -A \"$f\" | sed 's/\\$$//'; done; ls -la . scripts",
+      "input_chars": 161,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TyHVxWAxWH1PNnsad76MCC",
+      "is_error": false,
+      "output": "=== .github/workflows/drift.yml\nname: Config drift\n\non:\n  pull_request:\n  schedule:\n    - cron: \"17 6 * * *\"\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\njobs:\n  drift:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n      - name:...",
+      "output_chars": 3411,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AUd1BGkC5gdZtzp5xmRhhm",
+      "name": "Bash",
+      "input": "mkdir -p tests && cat > tests/check-drift.test.sh <<'EOF'\n#!<path> bash\n# Run scripts/check-drift.sh against throwaway fixture trees.\nset -euo pipefail\n\nscript=\"$(cd \"$(dirname \"$0\")/..\" && pwd)<path>...",
+      "input_chars": 2195,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AUd1BGkC5gdZtzp5xmRhhm",
+      "is_error": false,
+      "output": "--- before fix\nFAIL: clean (exit 1, wanted 0): \nFAIL: drift-reports-every-file (exit 1, wanted 1): \nFAIL: drift-without-owner (exit 1, wanted 1): \nFAIL: missing-deploy (exit 1, wanted 1): MISSING: deploy/a.conf\nFAIL: diff-error (exit 2, wanted 2): \ncheck-drift tests: 5 run, 5 failed\nexit 1",
+      "output_chars": 290,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013adnNoarp7xcmgoXtZ1a7o",
+      "name": "Bash",
+      "input": "python3 -I - <<'EOF'\nfrom pathlib import Path\np = Path(\"scripts/check-drift.sh\")\ns = p.read_text()\ndef sub(s, old, new):\n    assert s.count(old) == 1, old\n    return s.replace(old, new)\ns = sub(s, \"\"\"...",
+      "input_chars": 1389,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013adnNoarp7xcmgoXtZ1a7o",
+      "is_error": false,
+      "output": "--- tests\ncheck-drift tests: 5 run, 0 failed\nexit 0\n--- real tree\ndrift check: 3 checked, 0 drifted\nexit 0\nyaml ok\n .github/workflows/drift.yml |  2 ++\n scripts/check-drift.sh      | 13 ++++++++++---\n 2 files changed, 12 insertions(+), 3 deletions(-)\n?? tests/",
+      "output_chars": 260,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

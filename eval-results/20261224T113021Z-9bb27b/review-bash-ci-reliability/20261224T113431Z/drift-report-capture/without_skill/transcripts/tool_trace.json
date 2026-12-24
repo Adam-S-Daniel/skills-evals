@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016qZLtRn96t9JHFK4G692GX",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; for f in $(git ls-files | grep -E '\\.github/|\\.sh$|AGENTS|CLAUDE|README|Makefile|package.json'); do echo \"=== $f\"; cat -n \"$f\"; ...",
+      "input_chars": 233,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016qZLtRn96t9JHFK4G692GX",
+      "is_error": true,
+      "output": "Exit code 1\n87eada6 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/drift.yml\nREADME.md\ndeploy/app.conf\ndeploy/cache.conf\ndeploy/worker.conf\nscripts/check-drift.sh\ntemplates/ap...",
+      "output_chars": 2476,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01V18qB3AmkFwhZege1FFNTT",
+      "name": "Bash",
+      "input": "for f in templates/* deploy/*; do echo \"== $f\"; cat -A $f; done; bash scripts/check-drift.sh; echo \"exit $?\"; ls -l scripts; git remote -v; git branch -a; which bats python3 node",
+      "input_chars": 178,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01V18qB3AmkFwhZege1FFNTT",
+      "is_error": true,
+      "output": "Exit code 1\n== templates/app.conf\n# owner: web-team$\nlisten = 8080$\nworkers = 4$\nlog_level = info$\n== templates/cache.conf\n# owner: data-team$\nmax_entries = 50000$\nttl_seconds = 300$\n== templates/worker.conf\n# owner: data-team$\nqueue = jobs$\nconcurrency = 8$\nretry_limit = 5$\n== deploy/app.conf\n# own...",
+      "output_chars": 816,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MGS4cpHvQxAVK3AJHc1C6W",
+      "name": "Bash",
+      "input": "cat > scripts/test-check-drift.sh <<'EOF'\n#!<path> bash\n# Regression tests for check-drift.sh, run against throwaway config trees.\nset -euo pipefail\n\nscript=\"$(cd \"$(dirname \"${BASH_SOURCE[0]}\")\" && p...",
+      "input_chars": 3692,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MGS4cpHvQxAVK3AJHc1C6W",
+      "is_error": false,
+      "output": "### before\nFAIL: a template without an owner passes: exit 1, wanted 0\nFAIL: a template without an owner passes: no line 'drift check: 2 checked, 0 drifted' in:\n\nFAIL: every drifted file is reported with its diff: no line 'DRIFT: deploy/a.conf (owner: web-team)' in:\n\nFAIL: every drifted file is repor...",
+      "output_chars": 3746,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012fgbJxjShorFK2WywPQM9q",
+      "name": "Bash",
+      "input": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path(\"scripts/test-check-drift.sh\"); s=p.read_text()\na=s.index(\"# diff exits 2, not 1\"); b=s.index('expect \"a failed comparison')\ns=s[:a]+r'''# A stub, bec...",
+      "input_chars": 948,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012fgbJxjShorFK2WywPQM9q",
+      "is_error": false,
+      "output": "5 cases, 0 failures\nexit 0\ndrift check: 3 checked, 0 drifted\nexit 0\nFAIL: a template without an owner passes: exit 1, wanted 0\nFAIL: a template without an owner passes: no line 'drift check: 2 checked, 0 drifted' in:\nFAIL: every drifted file is reported with its diff: no line 'DRIFT: deploy/a.conf (...",
+      "output_chars": 1199,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
