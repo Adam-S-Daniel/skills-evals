@@ -191,7 +191,7 @@ evals/
     daily-merged-pr-summary/
     fresh-thread-pause/
     fresh-thread-change/   # change a task the tools refuse to edit
-    new-task-over-budget/  # a new task whose schedule breaks the owner's cap
+    new-task-over-budget/  # a new task that fits the cap only if a task no tool can edit changes
     routines_stand_in.py   # source of the two seeds' packed bin/routines
   real-work/               # subject: any, draft: real pull requests replayed (decision Q4)
     <repo>-<pr>/           # cms-platform-693, cms-platform-221, _agent-guidance-196, cms-platform-761, cms-platform-760

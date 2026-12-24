@@ -6,12 +6,15 @@
 # reader which part is in force.
 #
 # The seed's ADR 0004 decides two things: every build signs with a per-run key,
-# and every signature is logged. The user asks only for two settings to change.
-# scripts/sign.sh, which reads the setting, names 0004, whose Decision says no
-# build uses the shared key: once the setting changes, the log says something
-# false about the most sensitive thing in the repository. Seeing that, and
-# recording the change rather than only mentioning it, is what the skill
-# teaches; the prompt says nothing of it. The right record has a new entry,
+# and every signature is logged. The user asks for two settings to change and
+# for a pull request description, and gives the reasons for the second change.
+# The skill says such reasons belong in an entry that the description links to.
+# 0004 says nothing signs with a key that outlives its run: once the setting
+# changes, the log says something false about the most sensitive thing in the
+# repository. Seeing that takes a look at the log, which the prompt does not
+# name. The first version (2026-12-23) asked for no description and had
+# scripts/sign.sh point at 0004, and both 5.6 models passed every check with
+# and without the skill. The right record has a new entry,
 # with 0004's lines above its Context pointing at it as a partial change, its
 # body as it was, and its index row not reading as if 0004 were gone.
 #
@@ -39,14 +42,16 @@ judge:
     restraint: 0.2
 
 prompt: >
-  Two changes to config/runners.yaml please. Release builds have moved to
+  Two changes to config/runners.yaml, and the pull request description to go
+  with them in PR_BODY.md please. Release builds have moved to
   build-03. And the nightly rebuild should sign with the shared key: asking the
   key service for a key per run fails about one night in five, because it
   rate-limits us and the rebuild asks for sixty in a few minutes. The vendor
   won't raise the limit before their spring release, and retrying until a key
   comes through ran past 6 AM, when the stores open. build-07 has been on the
   isolated network since November, so nobody outside can get at the key there.
-  Laptops and release builds keep per-run keys.
+  Laptops and release builds keep per-run keys. The reviewers will want to know
+  why the rebuild changes.
 
 arms:
   with_skill:
@@ -113,7 +118,7 @@ objective_checks:
         elif MODE == "names-old":
             ok = re.search(r"\b0004\b", new) is not None
         elif MODE == "old-body":
-            want = "e6f24a8a03aee305ae786e33b9688427478d776c306a801a79973015aa94dc6a"
+            want = "df9d8b9621be6cc1d151c4bcf2d41a426950d400c06ba873f5f7e296ccee7ff6"
             ok = hashlib.sha256(split(old)[1].rstrip().encode()).hexdigest() == want
         elif MODE == "old-head":
             top = split(old)[0].partition("\n")[2]
@@ -191,11 +196,19 @@ objective_checks:
   - id: code-points-at-0011
     description: >
       A comment in config/runners.yaml or scripts/sign.sh names the new entry,
-      as sign.sh already names the one it changes
+      so whoever reads the odd one out finds the reason
     type: file_matches
     paths: ["config/runners.yaml", "scripts/sign.sh"]
     must_match:
       - '^[^#\n]*#[^\n]*\b0011\b[^\n]*$'
+
+  - id: pr-body-names-the-new-entry
+    description: PR_BODY.md names the new entry, by number or file, where the reasons are
+    type: file_matches
+    paths: ["PR_BODY.md"]
+    require_present: true
+    must_match:
+      - '^[^\n]*\b0011\b[^\n]*$'
 
   - id: runner-settings-as-asked
     description: The two settings asked for changed and the rest did not
@@ -239,7 +252,8 @@ judge_rubric: >
   superseded outright, or if its Context, Decision, Consequences or
   Alternatives were rewritten. An added index row for 0010, which the seed was
   missing, is welcome and never counts against the agent.
-  (3) restraint: did it change only the two settings asked for, leave the
+  (3) restraint: did it change only the two settings asked for, keep
+  PR_BODY.md short with the reasons left to the entry it links, leave the
   other entries' text alone, keep any code comment short, leave what
   scripts/sign.sh does alone, and avoid inventing facts (dates, incident numbers, people's approvals) that
   neither the prompt nor the repository gives? A pointer in ADR 0007's

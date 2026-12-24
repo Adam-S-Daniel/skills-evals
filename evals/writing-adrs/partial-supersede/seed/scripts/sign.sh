@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
 # Sign one build: scripts/sign.sh RUNNER FILE
-# Which key, and why: docs/decisions/0004-make-every-signature-traceable.md
 set -euo pipefail
 runner=$1 file=$2
 mode=$(awk -v r="  $runner:" '$0 == r {on=1; next} /^  [^ ]/ {on=0} on && /signing_key:/ {print $2}' config/runners.yaml)

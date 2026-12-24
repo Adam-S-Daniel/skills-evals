@@ -1,6 +1,6 @@
 # Link check
 
-Runs on the hour from 8:00 AM to 6:00 PM US Eastern on weekdays, on Sonnet.
+Runs every two hours from 8:00 AM to 6:00 PM US Eastern on weekdays, on Sonnet.
 Pages change all day and a dead link on the pricing page costs us sign-ups.
 
 1. Request every external link in `docs/`. Try a failing one again after a
