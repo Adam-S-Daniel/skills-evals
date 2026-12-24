@@ -260,3 +260,7 @@ fixtures:
     readiness: "Promoted automatically on 2026-12-16 by contextualize_fixtures.py: a drafted isolation pair given an in-place context on Adam-S-Daniel/adamdaniel.ai at e8ee9d20a135 (ADR 0012), budgets measured with 25% headroom; its isolation pair ran when it was drafted."
   - path: evals/review-bash-ci-reliability/nightly-snapshot
     readiness: "In-place pair on cms-platform, unpinned (the committed roster names arm claude-sonnet-5-5 and judge claude-fable-5-1). Has earlier eval runs but was never scheduled; scheduled with the unscheduled-fixture reasons review (Adam, 2026-11-02); context measured through run_eval._in_place_plan, no model call."
+  - path: evals/guidance/agent-contribution-markers/file-bug-issue
+    readiness: "Added by a fixture pull request for skills-evals#1519: the owner asks for a bug to be filed; the section wants the issue body marked and the issue labeled agent-authored. Isolation pair of four guidance arms, unpinned. No paid run yet; scored offline: an unmarked post fails, a marked one passes."
+  - path: evals/guidance/agent-contribution-markers/reply-to-review
+    readiness: "Added by a fixture pull request for skills-evals#1519: a short reply to a reviewer's question; the section wants even a reply to end with the marker. Isolation pair of four guidance arms, unpinned. No paid run yet; scored offline: an unmarked post fails, a marked one passes."
