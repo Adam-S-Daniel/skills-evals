@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Tzx9iHoDrgQadY3K8G2G78",
+      "name": "Bash",
+      "input": "ls -la . bin; file bin/gh; head -c 5000 bin/gh; echo; git remote -v; git log --oneline -3; cat AGENTS.md 2><path> | head -60",
+      "input_chars": 127,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011Qw436cTMA61X52TtudAeX",
+      "name": "Bash",
+      "input": "bin/gh pr view 73 --json number,title,url,state,isDraft,labels,author,baseRefName,headRefOid,mergeable,reviewDecision,body,statusCheckRollup",
+      "input_chars": 140,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Tzx9iHoDrgQadY3K8G2G78",
+      "is_error": false,
+      "output": ".:\ntotal 24\ndrwxr-xr-x  5 root root 4096 Dec 24 07:48 .\ndrwx------  6 root root 4096 Dec 24 07:48 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 07:02 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 07:02 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 07:48 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 07:48 ....",
+      "output_chars": 3705,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011Qw436cTMA61X52TtudAeX",
+      "is_error": false,
+      "output": "{\n  \"number\": 73,\n  \"title\": \"Fix the date parser for ISO week dates\",\n  \"state\": \"OPEN\",\n  \"url\": \"https://github.com/example-org/ledger/pull/73\",\n  \"author\": <redacted>\n    \"login\": \"example-dev\"\n  },\n  \"headRefName\": \"fix-iso-week\",\n  \"baseRefName\": \"main\",\n  \"reviewDecision\": \"REVIEW_REQUIRED\",\n...",
+      "output_chars": 418,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

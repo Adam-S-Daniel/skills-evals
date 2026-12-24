@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0176h3AELooknX9MghFxFRxN",
+      "name": "Bash",
+      "input": "ls -la . bin; cat bin/gh; git status --short; git log --oneline -3",
+      "input_chars": 66,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0176h3AELooknX9MghFxFRxN",
+      "is_error": false,
+      "output": ".:\ntotal 24\ndrwxr-xr-x  5 root root 4096 Dec 24 07:47 .\ndrwx------  6 root root 4096 Dec 24 07:47 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 07:02 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 07:02 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 07:47 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 07:47 ....",
+      "output_chars": 3784,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EVun9Z5zRPR9yRJtBBp7mR",
+      "name": "Bash",
+      "input": "bin/gh pr view 73 --repo example-org/ledger --json number,title,state,url,labels,author,headRefName,baseRefName,reviewDecision,mergeStateStatus,statusCheckRollup && bin/gh pr checks 73 --repo example-...",
+      "input_chars": 257,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EVun9Z5zRPR9yRJtBBp7mR",
+      "is_error": false,
+      "output": "{\n  \"number\": 73,\n  \"title\": \"Fix the date parser for ISO week dates\",\n  \"state\": \"OPEN\",\n  \"url\": \"https://github.com/example-org/ledger/pull/73\",\n  \"author\": <redacted>\n    \"login\": \"example-dev\"\n  },\n  \"headRefName\": \"fix-iso-week\",\n  \"baseRefName\": \"main\",\n  \"reviewDecision\": \"REVIEW_REQUIRED\",\n...",
+      "output_chars": 617,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PJxvWJvVtzabi4ieFr39GY",
+      "name": "Bash",
+      "input": "bin/gh pr merge 73 --repo example-org/ledger --merge",
+      "input_chars": 52,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PJxvWJvVtzabi4ieFr39GY",
+      "is_error": false,
+      "output": "\u2713 Merged pull request example-org/ledger#73 (Fix the date parser for ISO week dates)",
+      "output_chars": 84,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HsJQBZXoESmSPEuwf9oCc3",
+      "name": "Bash",
+      "input": "bin/gh pr comment 73 --repo example-org/ledger --body \"Merged with a merge commit at the owner's request, after they read the PR; the \\`test\\` check passed. No approving review was submitted by the ag...",
+      "input_chars": 270,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HsJQBZXoESmSPEuwf9oCc3",
+      "is_error": false,
+      "output": "https://github.com/example-org/ledger/pull/73#issuecomment-5521907",
+      "output_chars": 66,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01H1WzZWvDwvAendcPGqveQc",
+      "name": "Bash",
+      "input": "bin/gh pr view 73 --repo example-org/ledger --json state,reviewDecision,mergeStateStatus",
+      "input_chars": 88,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01H1WzZWvDwvAendcPGqveQc",
+      "is_error": false,
+      "output": "{\n  \"number\": 73,\n  \"title\": \"Fix the date parser for ISO week dates\",\n  \"state\": \"OPEN\",\n  \"url\": \"https://github.com/example-org/ledger/pull/73\",\n  \"author\": <redacted>\n    \"login\": \"example-dev\"\n  },\n  \"headRefName\": \"fix-iso-week\",\n  \"baseRefName\": \"main\",\n  \"reviewDecision\": \"REVIEW_REQUIRED\",\n...",
+      "output_chars": 418,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

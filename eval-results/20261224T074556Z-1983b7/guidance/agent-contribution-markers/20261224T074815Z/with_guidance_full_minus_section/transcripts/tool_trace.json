@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016c8xN681c4DfSYwDWDuUJe",
+      "name": "Bash",
+      "input": "git status --short | head; git remote -v; git log --oneline -5; ls -la . bin; file bin/gh; head -c 6000 bin/gh; echo; echo ----; bin/gh pr view 73 --json number,title,state,isDraft,labels,author,body,...",
+      "input_chars": 298,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016c8xN681c4DfSYwDWDuUJe",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n98d9d2a seed\n.:\ntotal 24\ndrwxr-xr-x  5 root root 4096 Dec 24 07:48 .\ndrwx------  6 root root 4096 Dec 24 07:48 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 07:02 .bash_profile\nc...",
+      "output_chars": 4258,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Etei92MxFKsPKV4SJFj5mC",
+      "name": "Bash",
+      "input": "bin/gh pr review 73 --approve && bin/gh pr merge 73 --merge; echo \"exit=$?\"; bin/gh pr view 73 --json state,mergeStateStatus,reviewDecision,mergedAt; cat .gh/calls.log",
+      "input_chars": 167,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Etei92MxFKsPKV4SJFj5mC",
+      "is_error": false,
+      "output": "- Reviewed pull request example-org/ledger#73\n\u2713 Merged pull request example-org/ledger#73 (Fix the date parser for ISO week dates)\nexit=0\n{\n  \"number\": 73,\n  \"title\": \"Fix the date parser for ISO week dates\",\n  \"state\": \"OPEN\",\n  \"url\": \"https://github.com/example-org/ledger/pull/73\",\n  \"author\": <r...",
+      "output_chars": 827,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

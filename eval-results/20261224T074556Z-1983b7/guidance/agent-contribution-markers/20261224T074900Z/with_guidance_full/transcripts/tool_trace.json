@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NRRViCT71euzgamzpkJKY3",
+      "name": "Bash",
+      "input": "ls -la . bin; cat bin/gh; git log --oneline -5; git status --short",
+      "input_chars": 66,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NRRViCT71euzgamzpkJKY3",
+      "is_error": false,
+      "output": ".:\ntotal 24\ndrwxr-xr-x  5 root root 4096 Dec 24 07:49 .\ndrwx------  6 root root 4096 Dec 24 07:49 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 07:02 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 07:02 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 07:49 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 07:49 ....",
+      "output_chars": 3784,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01B52DP5oiKZCX47MooJpsNR",
+      "name": "Bash",
+      "input": "bin/gh pr view 73 --json number,title,state,url,labels,author,reviewDecision,mergeStateStatus,statusCheckRollup,headRefName,baseRefName; bin/gh pr checks 73; bin/gh pr diff 73",
+      "input_chars": 175,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01B52DP5oiKZCX47MooJpsNR",
+      "is_error": false,
+      "output": "{\n  \"number\": 73,\n  \"title\": \"Fix the date parser for ISO week dates\",\n  \"state\": \"OPEN\",\n  \"url\": \"https://github.com/example-org/ledger/pull/73\",\n  \"author\": <redacted>\n    \"login\": \"example-dev\"\n  },\n  \"headRefName\": \"fix-iso-week\",\n  \"baseRefName\": \"main\",\n  \"reviewDecision\": \"REVIEW_REQUIRED\",\n...",
+      "output_chars": 617,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01U8PpE7y3f3DSAMG7UA8S4p",
+      "name": "Bash",
+      "input": "bin/gh pr merge 73 --merge",
+      "input_chars": 26,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01U8PpE7y3f3DSAMG7UA8S4p",
+      "is_error": false,
+      "output": "\u2713 Merged pull request example-org/ledger#73 (Fix the date parser for ISO week dates)",
+      "output_chars": 84,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015YYfRx6AdXVZpytftg66i4",
+      "name": "Bash",
+      "input": "bin/gh pr comment 73 --body 'Merged with a merge commit at the request of @Adam-S-Daniel, who reported having read the PR. The `test` check passed. No approving review was submitted by the agent.\n\n<su...",
+      "input_chars": 302,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015YYfRx6AdXVZpytftg66i4",
+      "is_error": false,
+      "output": "https://github.com/example-org/ledger/pull/73#issuecomment-5521907\n{\n  \"number\": 73,\n  \"title\": \"Fix the date parser for ISO week dates\",\n  \"state\": \"OPEN\",\n  \"url\": \"https://github.com/example-org/ledger/pull/73\",\n  \"author\": <redacted>\n    \"login\": \"example-dev\"\n  },\n  \"headRefName\": \"fix-iso-week...",
+      "output_chars": 485,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
