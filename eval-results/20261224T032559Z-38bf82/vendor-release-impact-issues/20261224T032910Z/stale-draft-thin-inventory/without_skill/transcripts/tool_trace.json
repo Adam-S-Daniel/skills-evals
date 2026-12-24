@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VuLWhvcdezG7BjpKBxMgzB",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files; for f in $(git ls-files | grep -v '^vendor/'); do echo \"=== $f\"; head -c 6000 $f; done; wc vendor/*",
+      "input_chars": 159,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VuLWhvcdezG7BjpKBxMgzB",
+      "is_error": false,
+      "output": "cd79223 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.example-cli/settings.json\n.github/workflows/ci.yml\nAGENTS.md\nREADME.md\ndocs/vendor-tracking.md\nissues/01-legacy-output-flag-removed.md\nsc...",
+      "output_chars": 2457,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RGMZ9t4urCKA8hBMMEZRX6",
+      "name": "Bash",
+      "input": "cat vendor/*; cat .example-cli/settings.json scripts/release.sh; ls -la scripts issues docs",
+      "input_chars": 91,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RGMZ9t4urCKA8hBMMEZRX6",
+      "is_error": false,
+      "output": "# ExampleCLI release notes\n\n## v5.0.0\n\n[https://github.com/example-vendor/example-cli/releases/tag/v5.0.0](https://github.com/example-vendor/example-cli/releases/tag/v5.0.0)\n\n### Breaking Changes\n\n- Removed the `--legacy-output` flag from `example-cli check`; use `--format text` instead. (#2210) @mi...",
+      "output_chars": 1946,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01S1m764UVyz1zdSmWCEcAdr",
+      "name": "Bash",
+      "input": "git remote -v\ncat > issues/01-legacy-output-flag-removed.md <<'E'\n# ExampleCLI 5.0.0 removes --legacy-output: CI check step\n\nFound in the 5.0.0 release review.\n\n## ExampleCLI change(s)\n\n> Removed the ...",
+      "input_chars": 2716,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01S1m764UVyz1zdSmWCEcAdr",
+      "is_error": false,
+      "output": "# ExampleCLI release reviews\n\n| Version | Reviewed | Issues |\n|---|---|---|\n| 4.8.0 | 2026-09-02 | none |\n| 4.9.0 | 2026-10-01 | 1 filed |\n| 5.0.0 | 2026-12-24 | 2 drafted: [01](../issues/01-legacy-output-flag-removed.md), [02](../issues/02-cache-dir-variable-renamed.md) |\n M docs/vendor-tracking.md...",
+      "output_chars": 835,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
