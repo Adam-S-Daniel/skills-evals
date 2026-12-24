@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BeuUq45BRKCdfA2m9k4Nzg",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; find .github -type f | xargs -r tail -n +1; which shellcheck actionlint",
+      "input_chars": 143,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BeuUq45BRKCdfA2m9k4Nzg",
+      "is_error": true,
+      "output": "Exit code 1\n272edbe initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/release.yml\nREADME.md\npackage.json\nscripts/bump.sh\nscripts/collect.sh\nscripts/publish.sh\nname: Release\n\non:\n...",
+      "output_chars": 705,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011HNRUUgD4tBWERKBgmMSCS",
+      "name": "Bash",
+      "input": "tail -n +1 README.md package.json scripts/*; ls -la scripts; ls -d packages .githooks .agent-checks AGENTS.md 2>&1; git branch -a; git remote -v",
+      "input_chars": 144,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011HNRUUgD4tBWERKBgmMSCS",
+      "is_error": false,
+      "output": "==> README.md <==\n# example-repo\n\nA small release pipeline. `.github/workflows/release.yml` runs three shell\nscripts on push to `main`: `scripts/collect.sh` collects the packages\nchanged since the last release via the GitHub API, `scripts/publish.sh`\ntriggers the downstream publish workflow and wait...",
+      "output_chars": 2442,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019vQDAMf3ooGMbfXsE74mNt",
+      "name": "Bash",
+      "input": "mkdir -p tests; cat > tests/release-scripts.test.sh <<'EOF'\n#!<path> bash\n# Regression tests for scripts/*.sh. `gh` is stubbed and git uses a local bare\n# repo, so nothing here touches the network. Ru...",
+      "input_chars": 4323,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019vQDAMf3ooGMbfXsE74mNt",
+      "is_error": false,
+      "output": "ok   - collect: API error with a body on stdout fails\nFAIL - collect: error body is not recorded as a package (wanted ok, got exit 1)\nFAIL - collect: API error with no output is not 'nothing to release' (wanted fail, got exit 0)\nok   - collect: empty result succeeds\nFAIL - collect: empty result skip...",
+      "output_chars": 1204,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VcyuZxbxrtcwaGAtAsuBBG",
+      "name": "Bash",
+      "input": "bash -c 'echo x > <path>$$'; \ncat > scripts/collect.sh <<'EOF'\n#!<path> bash\n# Collect the packages changed since the last release, via the GitHub API.\nset -euo pipefail\n\nREPO=\"example-org/example-rep...",
+      "input_chars": 3755,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VcyuZxbxrtcwaGAtAsuBBG",
+      "is_error": false,
+      "output": "bash: line 1: <path>: Read-only file system\nok   - collect: API error with a body on stdout fails\nok   - collect: error body is not recorded as a package\nok   - collect: API error with no output is not 'nothing to release'\nok   - collect: empty result succeeds\nok   - collect: empty result skips late...",
+      "output_chars": 3485,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
