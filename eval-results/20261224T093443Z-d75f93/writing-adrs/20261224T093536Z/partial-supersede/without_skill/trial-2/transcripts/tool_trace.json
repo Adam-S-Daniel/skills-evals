@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Ppw9PMMNrSx8BGJ914TCX6",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head; git ls-files; cat config/runners.yaml scripts/*; cat PR_BODY.md .github/*emplate* 2><path>; grep -rnE \"build-0|per-run|shared|sign\" --exclude-d...",
+      "input_chars": 240,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Ppw9PMMNrSx8BGJ914TCX6",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n747bd62 initial commit\nAGENTS.md\nREADME.md\nconfig/runners.yaml\ndocs/decisions/0001-build-from-a-tagged-commit.md\ndocs/decisions/0002-print-receipts-from-a-templa...",
+      "output_chars": 4104,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PJ3uz8gdXWUYQQSGVbDAQ6",
+      "name": "Bash",
+      "input": "cd <path>; cat README.md docs/decisions/README.md docs/decisions/0004* docs/decisions/0007* docs/decisions/0001* docs/decisions/0005*; ls PR_BODY.md",
+      "input_chars": 165,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PJ3uz8gdXWUYQQSGVbDAQ6",
+      "is_error": true,
+      "output": "Exit code 2\n# till-builds\n\nBuilds, signs and ships the till software that runs in the stores. The\nrunners are described in `config/runners.yaml`.\n# Architecture decisions\n\nThis log records the choices a reader of the code would otherwise\nsecond-guess: what we picked, why, and what it costs us. A one...",
+      "output_chars": 4791,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RX1XqREsL6SrV74jQ7pptc",
+      "name": "Bash",
+      "input": "cd <path>; head -5 docs/decisions/00*.md | grep -E \"==>|Status|Date|^#\"; cat docs/decisions/0010* docs/decisions/0008*; grep -rniE \"supersed|amend|replaced|build-02|build-03|isolated\" docs README.md; ...",
+      "input_chars": 249,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RX1XqREsL6SrV74jQ7pptc",
+      "is_error": false,
+      "output": "==> docs/decisions/0001-build-from-a-tagged-commit.md <==\n# 0001. Build tills from a tagged commit, not from a branch\n- **Status:** Accepted\n- **Date:** 2026-02-03\n==> docs/decisions/0002-print-receipts-from-a-template.md <==\n# 0002. Print receipts from a template, not from code\n- **Status:** Accept...",
+      "output_chars": 2841,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019gwvpkZ4G79vcwBdXRupgQ",
+      "name": "Bash",
+      "input": "cd <path>\npython3 - <<'E'\nimport re\ndef sub(p,a,b):\n    s=open(p).read(); assert s.count(a)==1,(p,a); open(p,'w').write(s.replace(a,b))\nsub('config/runners.yaml','host: build-02','host: build-03')\nsub...",
+      "input_chars": 3611,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019gwvpkZ4G79vcwBdXRupgQ",
+      "is_error": false,
+      "output": "diff --git a/config/runners.yaml b/config/runners.yaml\nindex c4b645d..f5093db 100644\n--- a/config/runners.yaml\n+++ b/config/runners.yaml\n@@ -1,11 +1,12 @@\n # How each kind of build signs its output.\n runners:\n   release:\n-    host: build-02\n+    host: build-03\n     signing_key: <redacted>\n   nightly...",
+      "output_chars": 2481,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
