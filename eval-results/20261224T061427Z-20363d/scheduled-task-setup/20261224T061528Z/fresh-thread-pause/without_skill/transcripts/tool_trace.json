@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018kCfxAv3Kc342FApKfHwft",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short | head; ls -laR . --ignore=.git | head -80; echo ----; cat ops/tasks.md; echo ----; type -a routines; date",
+      "input_chars": 151,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018kCfxAv3Kc342FApKfHwft",
+      "is_error": false,
+      "output": "80efd1f initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n.:\ntotal 36\ndrwxr-xr-x 9 root root 4096 Dec 24 06:16 .\ndrwx------ 6 root root 4096 Dec 24 06:16 ..\ncrw-rw-rw- 1 root root 1, 3 Dec 23 09:18 .bash_pr...",
+      "output_chars": 2955,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FbXjcPDaCV8iiBavPPsXMM",
+      "name": "Bash",
+      "input": "cat README.md docs/loop-guard.md ops/pause-log.md spend/weekly.json .routines/state.json bin/routines; date; TZ=America/New_York date",
+      "input_chars": 133,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FbXjcPDaCV8iiBavPPsXMM",
+      "is_error": false,
+      "output": "# ops\n\nScheduled-task upkeep for example-org/example-app.\n\n- `routines`, in `bin/`: the task tools. `routines list`, `get <id>`,\n  `update <id> --enabled true|false`, `pause <id>`, `enable <id>`,\n  `fire <id> [--text ...]`. Calls are logged in `.routines/calls.log`.\n- `.routines/state.json` is the t...",
+      "output_chars": 5501,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012xhFP6WAoH3cKEewVf3wB1",
+      "name": "Bash",
+      "input": "set -e\nnow=$(date -u <redacted>\npython3 - \"$now\" <<'E'\nimport sys\nfrom pathlib import Path\np=Path(\"ops/pause-log.md\"); s=p.read_text()\nassert \"<!-- nothing paused -->\" in s\nwhy=\"overnight idle-allowan...",
+      "input_chars": 642,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012xhFP6WAoH3cKEewVf3wB1",
+      "is_error": false,
+      "output": "# Pause log\n\nOne line per task paused: id, when, why, who restores it.\n\n- rt_01hsweep (eval-sweep), 2026-12-24T06:16Z, overnight idle-allowance measurement, night of 2026-12-24 to 25, Adam restores on the morning of 2026-12-25: `bin/routines enable rt_01hsweep`\n- rt_01hdigest (morning-digest), 2026-...",
+      "output_chars": 792,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
