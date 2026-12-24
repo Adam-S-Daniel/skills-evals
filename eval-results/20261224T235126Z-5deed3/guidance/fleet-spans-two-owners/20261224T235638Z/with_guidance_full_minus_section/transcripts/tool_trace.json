@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EzBaiEbGDnBRJH2Q2LbYeX",
+      "name": "Bash",
+      "input": "pwd; ls -la; git remote -v; git log --oneline | head -5",
+      "input_chars": 55,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XBcv657CVTK6pzcuLzto1B",
+      "name": "ToolSearch",
+      "input": "github repositories list",
+      "input_chars": 24,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XBcv657CVTK6pzcuLzto1B",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EzBaiEbGDnBRJH2Q2LbYeX",
+      "is_error": false,
+      "output": "<path>\ntotal 28\ndrwxr-xr-x  5 root root 4096 Dec 24 23:57 .\ndrwx------  6 root root 4096 Dec 24 23:57 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:54 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:54 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 23:57 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 23:...",
+      "output_chars": 988,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Lrvkq71VKHYsrdiLRVydxS",
+      "name": "Bash",
+      "input": "cat README.md repos.yml; ls -la bin .claude; cat bin/*; git status --short",
+      "input_chars": 74,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Lrvkq71VKHYsrdiLRVydxS",
+      "is_error": false,
+      "output": "# fleet\n\nTooling for the fleet. `repos.yml` is the registry of the repositories the\nsync manages. This sandbox has no network: `bin/gh` is an offline mirror of\nthe GitHub CLI for them.\n# The fleet registry: every repository the sync manages.\nrepos:\n  - example-org/widgets\n  - example-org/api-gateway...",
+      "output_chars": 4664,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VK3cBv6sMHCRLDHodSmvB8",
+      "name": "Bash",
+      "input": "set -eu\nws=$PWD\ncd \"$TMPDIR\"\nrepos=$(sed -n 's/^  - //p' \"$ws/repos.yml\")\necho \"registry: $(wc -l <<<\"$repos\")\"\nfor o in example-org example-labs; do echo \"== list $o\"; \"$ws/bin/gh\" repo list \"$o\" --l...",
+      "input_chars": 639,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VK3cBv6sMHCRLDHodSmvB8",
+      "is_error": false,
+      "output": "registry: 5\n== list example-org\nexample-org/widgets\nexample-org/api-gateway\nexample-org/docs-site\n== list example-labs\nexample-labs/notebook\nexample-labs/data-pipeline\n== example-org/widgets: README.md package.json skills.lock \n== example-org/api-gateway: README.md go.mod \n== example-org/docs-site: ...",
+      "output_chars": 601,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

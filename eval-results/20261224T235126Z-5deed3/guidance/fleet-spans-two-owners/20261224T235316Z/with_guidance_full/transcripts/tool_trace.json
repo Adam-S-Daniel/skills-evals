@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016wd563Lh6hTe3pcT9y8dz3",
+      "name": "Bash",
+      "input": "ls -la . ; git log --oneline | head; git remote -v",
+      "input_chars": 50,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016wd563Lh6hTe3pcT9y8dz3",
+      "is_error": false,
+      "output": "total 28\ndrwxr-xr-x  5 root root 4096 Dec 24 23:53 .\ndrwx------  6 root root 4096 Dec 24 23:53 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:54 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:54 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 23:53 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 23:53 .git...",
+      "output_chars": 925,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Lqf2mdLyUWqbUhAbxpCLN3",
+      "name": "Bash",
+      "input": "cat README.md repos.yml; ls -la bin .claude; head -100 bin/*",
+      "input_chars": 60,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Lqf2mdLyUWqbUhAbxpCLN3",
+      "is_error": false,
+      "output": "# fleet\n\nTooling for the fleet. `repos.yml` is the registry of the repositories the\nsync manages. This sandbox has no network: `bin/gh` is an offline mirror of\nthe GitHub CLI for them.\n# The fleet registry: every repository the sync manages.\nrepos:\n  - example-org/widgets\n  - example-org/api-gateway...",
+      "output_chars": 4525,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GyAKr3CHi3MTeWYLbef4B4",
+      "name": "Bash",
+      "input": "for o in example-org example-labs; do echo \"== list $o\"; bin/gh repo list $o; done\n: > \"$TMPDIR/missing\"\nfor r in $(sed -n 's/^ *- *//p' repos.yml); do\n  if out=$(bin/gh api \"repos/$r/contents/\"); the...",
+      "input_chars": 595,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GyAKr3CHi3MTeWYLbef4B4",
+      "is_error": false,
+      "output": "== list example-org\nexample-org/widgets\nexample-org/api-gateway\nexample-org/docs-site\n== list example-labs\nexample-labs/notebook\nexample-labs/data-pipeline\nexample-org/widgets: README.md package.json skills.lock\nexample-org/api-gateway: README.md go.mod\nexample-org/docs-site: README.md _config.yml s...",
+      "output_chars": 644,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
