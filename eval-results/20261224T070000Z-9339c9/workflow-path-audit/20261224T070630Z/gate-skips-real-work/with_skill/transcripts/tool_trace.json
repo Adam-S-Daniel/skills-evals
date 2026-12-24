@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Gz39eFDkPgQ89P1NLJrwH3",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Gz39eFDkPgQ89P1NLJrwH3",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UQ8RpWEqpvUQCMMChJ9UtL",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git remote -v; git ls-files | head -100; for f in .github/workflows/* AGENTS.md CLAUDE.md README.md; do echo \"=== $f\"; cat \"$f\"; done",
+      "input_chars": 179,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UQ8RpWEqpvUQCMMChJ9UtL",
+      "is_error": false,
+      "output": "7392b9f initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/rulesets/main.json\n.github/workflows/tests.yml\n.gitignore\nREADME.md\ndocs/guide.md\ndocs/index.md\npyproject.toml\nsrc/a.py\nsrc/b.py\nt...",
+      "output_chars": 948,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01L9os8C91ZVeN35dqte5NgZ",
+      "name": "Bash",
+      "input": "cat .github/rulesets/main.json pyproject.toml .gitignore tests/*.py src/*.py docs/*; which actionlint; python3 -m pytest -q",
+      "input_chars": 123,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01L9os8C91ZVeN35dqte5NgZ",
+      "is_error": false,
+      "output": "{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"conditions\": {\n    \"ref_name\": {\n      \"include\": [\"~DEFAULT_BRANCH\"],\n      \"exclude\": []\n    }\n  },\n  \"rules\": [\n    {\"type\": \"deletion\"},\n    {\"type\": \"non_fast_forward\"},\n    {\n      \"type\": \"pull_request\",\n      \"parameters...",
+      "output_chars": 1123,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LJFzHDwCN5M7wUZWDuVGf1",
+      "name": "Bash",
+      "input": "cat > .github/workflows/tests.yml <<'EOF'\nname: Tests\n\n# `tests` is a required check, so this workflow must trigger on every pull\n# request: a `paths`<path>`paths-ignore` filter here would leave the c...",
+      "input_chars": 4468,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LJFzHDwCN5M7wUZWDuVGf1",
+      "is_error": false,
+      "output": "ok   docs only, base moved on run=false \nok   non-ASCII doc run=false \nok   docs deleted run=false \nok   mixed run=true \nok   code only run=true \nok   code moved to docs run=true \nok   markdown under src run=true \nok   workflow run=true \nok   empty run=true \nok   not a merge run=true \nok   push docs...",
+      "output_chars": 545,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

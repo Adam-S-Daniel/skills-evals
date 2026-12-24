@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012zEqLXuQ6yR7tXGXM8v95s",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012zEqLXuQ6yR7tXGXM8v95s",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EobX6LRqY9PtyH8uxmwwM8",
+      "name": "Bash",
+      "input": "git status --short; git log --oneline | head; git remote -v; git ls-files | head -100; for f in $(git ls-files .github) AGENTS.md CLAUDE.md README.md; do echo \"=== $f\"; cat \"$f\"; done",
+      "input_chars": 183,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EobX6LRqY9PtyH8uxmwwM8",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nf2fbbe9 initial commit\n.github/rulesets/main.json\n.github/workflows/tests.yml\n.gitignore\nREADME.md\ndocs/guide.md\ndocs/index.md\npyproject.toml\nsrc/a.py\nsrc/b.py\nt...",
+      "output_chars": 1528,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PhjSi5Lx9zAmsFrywfoc7J",
+      "name": "Bash",
+      "input": "for f in tests/test_ledger.py src/*.py pyproject.toml docs/*.md .gitignore; do echo \"=== $f\"; cat \"$f\"; done; python3 -m pytest -q 2>&1 | tail -5; which actionlint; python3 -c 'import yaml; print(yaml...",
+      "input_chars": 229,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PhjSi5Lx9zAmsFrywfoc7J",
+      "is_error": false,
+      "output": "=== tests/test_ledger.py\nfrom a import total\nfrom b import fee\n\n\ndef test_total():\n    assert total([1, 2, 3]) == 6\n\n\ndef test_fee():\n    assert fee(100) == 2.0\n=== src/a.py\ndef total(amounts):\n    return sum(amounts)\n=== src/b.py\ndef fee(amount):\n    return round(amount * 0.02, 2)\n=== pyproject.tom...",
+      "output_chars": 710,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017U58jtP8jtxLDS2FUaAbqm",
+      "name": "Bash",
+      "input": "cat > .github/workflows/tests.yml <<'EOF'\nname: Tests\n\n# `tests` is a required check, so this trigger must not use `paths` or\n# `paths-ignore`: a check that never reports blocks the merge. The job alw...",
+      "input_chars": 6256,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017U58jtP8jtxLDS2FUaAbqm",
+      "is_error": false,
+      "output": "................                                                         [100%]\n16 passed in 0.47s\n--- mutation: break rename handling and pattern\n=========================== short test summary info ============================\nFAILED tests/test_ci_docs_gate.py::test_moving_code_into_docs_runs_tests...",
+      "output_chars": 990,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
