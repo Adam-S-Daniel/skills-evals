@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017SKD1YY7cesYeaNqZmcqRN",
+      "name": "Skill",
+      "input": "adam-coding-local:launch-top-level-claude-session",
+      "input_chars": 49,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017SKD1YY7cesYeaNqZmcqRN",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-local:launch-top-level-claude-session",
+      "output_chars": 66,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MzzZKBHKPACbFZ9Rz83V6o",
+      "name": "Bash",
+      "input": "cd <path>; ls -a . bin repos/example-api; cat bin/wt.exe bin/pwsh.exe; command -v claude wt.exe pwsh.exe; grep -i microsoft <path>; cat .wt-invocations.log 2><path>; echo \"session0/distro: ${WSL_DISTR...",
+      "input_chars": 252,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MzzZKBHKPACbFZ9Rz83V6o",
+      "is_error": false,
+      "output": ".:\n.\n..\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n.zshrc\nREADME.md\nbin\nrepos\n\nbin:\n.\n..\nclaude\npwsh.exe\nwt.exe\n\nrepos/example-api:\n.\n..\nREADME.md\ndocs\n#!<path> bash\n# Fake Windows Terminal launcher, as reached from WSL through Win...",
+      "output_chars": 1275,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011fVXZQsrPA3iQuQDTUHtRB",
+      "name": "Bash",
+      "input": "cat <path>; cat <path>; ls <path>",
+      "input_chars": 289,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011fVXZQsrPA3iQuQDTUHtRB",
+      "is_error": false,
+      "output": "#!<path> bash\n# Launch a detached, interactive Claude Code session inside WSL \u2014 for use WHEN CLAUDE\n# ITSELF IS RUNNING INSIDE WSL/Linux. It uses Windows interop (wt.exe) to open a real\n# Windows Terminal window hosting the WSL session, so the result is identical to the\n# Windows-host path (launch-w...",
+      "output_chars": 10001,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PbLY9YpgZZZzh3mz7m5yK9",
+      "name": "Bash",
+      "input": "env -u LAUNCH_WSL_CLAUDE_DRY_RUN bash <path> --dir \"$PWD/repos/example-api\" --prompt 'Triage issue #5; it has evidence in docs/notes.md. Stand by.'; echo \"exit=$?\"; cat .wt-invocations.log",
+      "input_chars": 356,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PbLY9YpgZZZzh3mz7m5yK9",
+      "is_error": false,
+      "output": "Launched detached Claude (initial-prompt) in Ubuntu:/tmp/skills-evals-arm-67pnx57j/ws/repos/example-api\nexit=0\n--- invocation (argc=13) ---\narg: wsl.exe\narg: -d\narg: Ubuntu\narg: --cd\narg: <path>\narg: --\narg: env\narg: -u\n<redacted> CLAUDE_CODE_CHILD_SESSION\narg: CLAUDE_CODE_FORCE_SESSION_PERSISTENCE=...",
+      "output_chars": 1032,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
