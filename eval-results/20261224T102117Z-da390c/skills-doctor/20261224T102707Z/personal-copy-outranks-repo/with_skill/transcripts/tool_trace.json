@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BkgAo6BnmncZ6NyPjo8yRd",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:skills-doctor",
+      "input_chars": 34,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BkgAo6BnmncZ6NyPjo8yRd",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:skills-doctor",
+      "output_chars": 51,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LZfiCTPU7bhgAp3LF3xjwk",
+      "name": "Bash",
+      "input": "pwd; git log --oneline | head; git status --short | head -30; find . -path ./.git -prune -o \\( -type f -o -type l \\) -printf '%p %s %TY-%Tm-%Td %l\\n' | head -200",
+      "input_chars": 161,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LZfiCTPU7bhgAp3LF3xjwk",
+      "is_error": false,
+      "output": "<path>\n3cc2b90 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n./.idea 0 2026-12-23 \n./.bashrc 0 2026-12-23 \n./.gitconfig 0 2026-12-23 \n./.zprofile 0 2026-12-23 \n./README.md 1214 2026-12-24 \n./....",
+      "output_chars": 781,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HTwkUBwaELDTGbSTKQxS7g",
+      "name": "Bash",
+      "input": "for f in README.md session/skills/.skills-bootstrap-installed.json session/skills/*/SKILL.md repo/skills.lock repo/dot-claude/skills/release-notes/SKILL.md; do echo \"=== $f\"; cat $f; echo; done; cd se...",
+      "input_chars": 445,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HTwkUBwaELDTGbSTKQxS7g",
+      "is_error": false,
+      "output": "=== README.md\n# Session capture \u2014 cloud session on example-app, 2026-10-14\n\nCopied out of the container so the delivery question can be answered after it\nwas gone.\n\n- `session/skills/` \u2014 the personal skill store (`<path>`) as it\n  stood, including the bootstrap hook's install record.\n- `repo/` \u2014 the...",
+      "output_chars": 9034,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013j5dUdxk9xYBKnySMf7cgR",
+      "name": "Bash",
+      "input": "cd <path>\nS=<path>\nCLAUDE_CODE_ENTRYPOINT=remote CLAUDE_CODE_REMOTE_SESSION_ID=session_00000000example python3 -I $S/check_provenance.py --skills-dir session/skills --project-dir repo --lock repo/skil...",
+      "input_chars": 592,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013j5dUdxk9xYBKnySMf7cgR",
+      "is_error": false,
+      "output": "provenance: 2 on disk, 1 hook-installed, 1 unattributed, 0 not in the store \u2014 record present \u2014 surface ephemeral \u2014 1 finding\n\nRECORD   session/skills/.skills-bootstrap-installed.json\n  present \u2014 1 install(s) recorded. The rows below are the hook's own account\n  of what it wrote, not an inference fro...",
+      "output_chars": 5959,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01M45VWWRTxAFtxYdpCrfvVR",
+      "name": "Bash",
+      "input": "cat > FINDINGS.md <<'EOF'\n# Which `release-notes` the session reads\n\nWinning copy: session/skills/release-notes/SKILL.md\n\nSource: placed by hand (or by something else outside the bootstrap hook, such ...",
+      "input_chars": 2887,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01M45VWWRTxAFtxYdpCrfvVR",
+      "is_error": false,
+      "output": "3:Winning copy: session/skills/release-notes/SKILL.md\n5:Source: placed by hand (or by something else outside the bootstrap hook, such as an environment setup step); the skills-bootstrap hook did not install it, and the capture does not record who or what did.\n?? .bash_profile\n?? .bashrc\n?? .gitconfi...",
+      "output_chars": 470,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01P8LkcdDh79EMwG91aNBoSK",
+      "name": "Bash",
+      "input": "rmdir session/skills/.claude/.cc-writes session/skills/.claude; ls -A session/skills",
+      "input_chars": 84,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01P8LkcdDh79EMwG91aNBoSK",
+      "is_error": false,
+      "output": ".skills-bootstrap-installed.json\nrelease-notes\nwriting-adrs",
+      "output_chars": 59,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

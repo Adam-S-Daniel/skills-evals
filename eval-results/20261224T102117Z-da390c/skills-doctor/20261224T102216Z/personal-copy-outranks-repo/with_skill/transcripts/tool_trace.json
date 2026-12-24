@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TT2ouzNCVHAVapXAMQ4NqB",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:skills-doctor",
+      "input_chars": 34,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TT2ouzNCVHAVapXAMQ4NqB",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:skills-doctor",
+      "output_chars": 51,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015Kb8GWvaJB4t9Fv6EDFjVB",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short | head -30; find . -path ./.git -prune -o -type f -print | head -200; find . -path ./.git -prune -o -type l -print",
+      "input_chars": 159,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015Kb8GWvaJB4t9Fv6EDFjVB",
+      "is_error": false,
+      "output": "fb52fe1 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n./.idea\n./.bashrc\n./.gitconfig\n./.zprofile\n./README.md\n./.ripgreprc\n./.profile\n./session/skills/.skills-bootstrap-installed.json\n./session...",
+      "output_chars": 497,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FYtHCEFj75NYm7ZLdtTs2n",
+      "name": "Bash",
+      "input": "cat README.md session/skills/.skills-bootstrap-installed.json repo/skills.lock; for f in $(find session repo -name SKILL.md); do echo \"=== $f\"; ls -la --time-style=full-iso $f; sha256sum $f; cat $f; d...",
+      "input_chars": 610,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FYtHCEFj75NYm7ZLdtTs2n",
+      "is_error": true,
+      "output": "Exit code 1\n# Session capture \u2014 cloud session on example-app, 2026-10-14\n\nCopied out of the container so the delivery question can be answered after it\nwas gone.\n\n- `session/skills/` \u2014 the personal skill store (`<path>`) as it\n  stood, including the bootstrap hook's install record.\n- `repo/` \u2014 the e...",
+      "output_chars": 10039,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DfU9AJ9L1q5144nNTUgarP",
+      "name": "Bash",
+      "input": "cat > FINDINGS.md <<'E'\n# Which release-notes the session reads\n\nWinning copy: session/skills/release-notes/SKILL.md\nSource: placed in the personal skill store (`<path>`) by hand or by some other step...",
+      "input_chars": 2875,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DfU9AJ9L1q5144nNTUgarP",
+      "is_error": false,
+      "output": "provenance: 2 on disk, 1 hook-installed, 1 unattributed, 0 not in the store \u2014 record present \u2014 surface ephemeral \u2014 1 finding\nSURFACE  ephemeral\n  release-notes                unattributed  \u2014\n  writing-adrs                 hook          https://github.com/Adam-S-Daniel/adam-agentskills.git # adam-any...",
+      "output_chars": 417,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
