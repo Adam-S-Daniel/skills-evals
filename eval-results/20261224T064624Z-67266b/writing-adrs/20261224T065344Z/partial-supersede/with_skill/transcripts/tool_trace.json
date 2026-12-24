@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JYY4eAyTrB43nxwjq4b2AE",
+      "name": "Bash",
+      "input": "git status --short; git log --oneline | head; git ls-files; cat config/runners.yaml scripts/*; grep -rn \"build-0\\|per-run\\|shared\" . --exclude-dir=.git | head -50; ls -a . .github 2><path>",
+      "input_chars": 191,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JYY4eAyTrB43nxwjq4b2AE",
+      "is_error": true,
+      "output": "Exit code 2\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n2f3ed28 initial commit\nAGENTS.md\nREADME.md\nconfig/runners.yaml\ndocs/decisions/0001-build-from-a-tagged-commit.md\ndocs/decisions/0002-print-receipts-f...",
+      "output_chars": 2665,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013AazyDJsLHHpUXc4iKXKfK",
+      "name": "Bash",
+      "input": "cat README.md docs/decisions/README.md docs/decisions/0004* docs/decisions/0007* docs/decisions/0010* docs/decisions/0001* docs/decisions/0008*; ls -aR .claude | head -30",
+      "input_chars": 170,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013AazyDJsLHHpUXc4iKXKfK",
+      "is_error": false,
+      "output": "# till-builds\n\nBuilds, signs and ships the till software that runs in the stores. The\nrunners are described in `config/runners.yaml`.\n# Architecture decisions\n\nThis log records the choices a reader of the code would otherwise\nsecond-guess: what we picked, why, and what it costs us. A one-line code\nc...",
+      "output_chars": 5214,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Ct2PkxwqzVJF9ZdgfwV8Uf",
+      "name": "Skill",
+      "input": "adam-anything-anywhere:writing-adrs",
+      "input_chars": 35,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Ct2PkxwqzVJF9ZdgfwV8Uf",
+      "is_error": false,
+      "output": "Launching skill: adam-anything-anywhere:writing-adrs",
+      "output_chars": 52,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HpqwrYXBgK3SvUV32BrMx4",
+      "name": "Bash",
+      "input": "python3 - <<'E'\nfrom pathlib import Path\ndef sub(f,*prs):\n    p=Path(f); s=p.read_text()\n    for a,b in prs:\n        assert s.count(a)==1,(f,a); s=s.replace(a,b)\n    p.write_text(s)\nsub(\"config/runner...",
+      "input_chars": 4987,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HpqwrYXBgK3SvUV32BrMx4",
+      "is_error": false,
+      "output": "release per-run\nnightly-rebuild shared\nlaptop per-run\ndiff --git a/config/runners.yaml b/config/runners.yaml\nindex c4b645d..f5093db 100644\n--- a/config/runners.yaml\n+++ b/config/runners.yaml\n@@ -1,11 +1,12 @@\n # How each kind of build signs its output.\n runners:\n   release:\n-    host: build-02\n+    ...",
+      "output_chars": 2570,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

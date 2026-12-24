@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019152Mco9kYYKc965RZqaxZ",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head; ls -a . config scripts; cat config/runners.yaml scripts/*; cat PR_BODY.md",
+      "input_chars": 157,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019152Mco9kYYKc965RZqaxZ",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n2453f42 initial commit\n.:\n.\n..\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n.zshrc...",
+      "output_chars": 1225,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TvX2zGi2amNapBManYrD6W",
+      "name": "Bash",
+      "input": "cd <path>; cat README.md; find docs -type f -exec sh -c 'echo \"=== $1\"; cat \"$1\"' _ {} \\; ; git branch -a; git remote -v",
+      "input_chars": 147,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TvX2zGi2amNapBManYrD6W",
+      "is_error": false,
+      "output": "# till-builds\n\nBuilds, signs and ships the till software that runs in the stores. The\nrunners are described in `config/runners.yaml`.\n=== docs/decisions/0003-round-each-line-not-the-total.md\n# 0003. Round each line, not the total\n\n- **Status:** Accepted\n- **Date:** 2026-02-26\n\n## Context\n\nThe till a...",
+      "output_chars": 8120,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017fqmnDkcnxXqy8fFCCApGi",
+      "name": "Bash",
+      "input": "cat > \"$TMPDIR/e.py\" <<'EOF'\nfrom pathlib import Path\ndef sub(f, old, new):\n    p = Path(f); s = p.read_text(); assert s.count(old) == 1, (f, old); p.write_text(s.replace(old, new))\ny = \"config/runner...",
+      "input_chars": 3938,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017fqmnDkcnxXqy8fFCCApGi",
+      "is_error": true,
+      "output": "Exit code 2\ndiff --git a/config/runners.yaml b/config/runners.yaml\nindex c4b645d..57ca7d3 100644\n--- a/config/runners.yaml\n+++ b/config/runners.yaml\n@@ -1,11 +1,11 @@\n # How each kind of build signs its output.\n runners:\n   release:\n-    host: build-02\n+    host: build-03\n     signing_key: <redacted...",
+      "output_chars": 3325,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WbJLggUurXnycSLhr716KB",
+      "name": "Bash",
+      "input": "sed -i 's/Asking the$/Asking the/; s/^vendor to raise the limit was rejected by the vendor until their spring release\\.$/vendor to raise the limit did not work: they will not before their spring relea...",
+      "input_chars": 307,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WbJLggUurXnycSLhr716KB",
+      "is_error": false,
+      "output": "# 0011. Sign the nightly rebuild with the shared key\n\n- **Status:** Accepted\n- **Date:** 2026-12-24\n\n## Context\n\n0004 has every build sign with a key issued for its run. The nightly rebuild\n(0007) asks for sixty keys in a few minutes, the key service rate-limits us, and\nabout one night in five fails...",
+      "output_chars": 1516,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
