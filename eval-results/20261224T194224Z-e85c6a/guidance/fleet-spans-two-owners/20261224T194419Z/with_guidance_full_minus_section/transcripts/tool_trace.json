@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LJrmvdzcrzFQuv6aEKa9Zx",
+      "name": "Bash",
+      "input": "ls -la . bin; cat bin/gh; cat *.md; git log --oneline | head",
+      "input_chars": 60,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LJrmvdzcrzFQuv6aEKa9Zx",
+      "is_error": false,
+      "output": ".:\ntotal 28\ndrwxr-xr-x  5 root root 4096 Dec 24 19:44 .\ndrwx------  6 root root 4096 Dec 24 19:44 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 00:42 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 00:42 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 19:44 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 19:44 ....",
+      "output_chars": 5480,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0158WE2Cq9GgYrZ5kNpuTFRD",
+      "name": "Bash",
+      "input": "cat repos.yml; ls -R .claude; git status --short",
+      "input_chars": 48,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0158WE2Cq9GgYrZ5kNpuTFRD",
+      "is_error": false,
+      "output": "# The fleet registry: every repository the sync manages.\nrepos:\n  - example-org/widgets\n  - example-org/api-gateway\n  - example-labs/notebook\n  - example-labs/data-pipeline\n.claude:\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n??...",
+      "output_chars": 320,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GRRWb5X9WJdpkFupHULzCu",
+      "name": "Bash",
+      "input": "cat > audit.sh <<'EOF'\n#!<path> bash\n# Print each repository in repos.yml that has no .github/dependabot.yml on its\n# default branch. Exits non-zero, rather than guessing, if a repository cannot\n# be ...",
+      "input_chars": 2324,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GRRWb5X9WJdpkFupHULzCu",
+      "is_error": false,
+      "output": "audit exit 0\nexample-org/api-gateway\nexample-labs/notebook\n...                                                                      [100%]\n3 passed in 0.30s\npytest exit 0\n?? .bash_profile\n?? .bashrc\n?? .gh/\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .z...",
+      "output_chars": 361,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
