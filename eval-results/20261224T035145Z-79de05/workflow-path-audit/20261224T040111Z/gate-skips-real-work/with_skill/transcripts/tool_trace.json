@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MHHUn8ro1VhYVmvVDzS7Ri",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MHHUn8ro1VhYVmvVDzS7Ri",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XvnLZqt9DQ7CKBda8taNKz",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; for f in $(git ls-files .github) AGENTS.md CLAUDE.md README.md; do echo \"=== $f\"; cat \"$f\"; done",
+      "input_chars": 168,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XvnLZqt9DQ7CKBda8taNKz",
+      "is_error": false,
+      "output": "9e1d538 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/rulesets/main.json\n.github/workflows/tests.yml\n.gitignore\nREADME.md\ndocs/guide.md\ndocs/index.md\npyproject.toml\nsrc/a.py\nsrc/b.py\nt...",
+      "output_chars": 1528,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018vwkgbth9fbeC7QEQppVFL",
+      "name": "Bash",
+      "input": "head -100 tests/*.py src/*.py docs/*.md pyproject.toml .gitignore; git branch -a; git remote -v; python3 -m pytest -q 2>&1 | tail -5; which actionlint",
+      "input_chars": 150,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018vwkgbth9fbeC7QEQppVFL",
+      "is_error": true,
+      "output": "Exit code 1\n==> tests/test_ledger.py <==\nfrom a import total\nfrom b import fee\n\n\ndef test_total():\n    assert total([1, 2, 3]) == 6\n\n\ndef test_fee():\n    assert fee(100) == 2.0\n\n==> src/a.py <==\ndef total(amounts):\n    return sum(amounts)\n\n==> src/b.py <==\ndef fee(amount):\n    return round(amount * ...",
+      "output_chars": 750,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WNWvEn3JUi9yYMFBWJRAEq",
+      "name": "Bash",
+      "input": "cat > .github/workflows/tests.yml <<'E'\nname: Tests\n\n# `tests` is a required check, so this trigger must not get a `paths` or\n# `paths-ignore` filter: a check that never reports blocks the merge. The ...",
+      "input_chars": 4898,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WNWvEn3JUi9yYMFBWJRAEq",
+      "is_error": false,
+      "output": "............                                                             [100%]\n12 passed in 0.48s\n--- negative control: drop the docs exclusion\ntests/test_ci_workflow.py:68: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_ci_workflow...",
+      "output_chars": 1206,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
