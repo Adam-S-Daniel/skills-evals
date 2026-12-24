@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MiTG8ph34aVu2hVzhAD3dn",
+      "name": "Skill",
+      "input": "cms-platform:platform-release-and-bump",
+      "input_chars": 38,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MiTG8ph34aVu2hVzhAD3dn",
+      "is_error": false,
+      "output": "Launching skill: cms-platform:platform-release-and-bump",
+      "output_chars": 55,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FTzjxgBckkLXNjeUrXoNvk",
+      "name": "Bash",
+      "input": "git status --short | head; git branch -a; git log --oneline | head -5; git remote -v; git ls-files | head -80; grep -rnE \"v0\\.1\\.[0-9]+|cms-platform\" --exclude-dir=.git . | cut -c1-220 | head -100",
+      "input_chars": 196,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FTzjxgBckkLXNjeUrXoNvk",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n* master\n7d88259 initial commit\n.cms-platform/e2e/node_modules/yaml/LICENSE\n.cms-platform/e2e/node_modules/yaml/dist/compose/compose-collection.js\n.cms-platform/e2e/node_m...",
+      "output_chars": 17668,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BhpEzDLsRYEjZWTnKXN9HT",
+      "name": "Bash",
+      "input": "cat PLATFORM_REF platform.lock Gemfile Gemfile.lock README.md; ls -A . .cms-platform .cms-platform/scripts; git ls-files | grep -v node_modules; for f in .github/workflows/*; do diff \"$f\" .cms-platfor...",
+      "input_chars": 357,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BhpEzDLsRYEjZWTnKXN9HT",
+      "is_error": false,
+      "output": "tag: v0.1.104\ncommit: e76901db4beaa3d2e4ad88b7f554cfe89fffc20b\nplatform_repo: Adam-S-Daniel/cms-platform\nplatform_ref: v0.1.103\nsource \"https://example.com/gems\"\ngem \"cms-platform-theme\", git: \"https://github.com/Adam-S-Daniel/cms-platform\", tag: \"v0.1.103\"\nGIT\n  remote: https://github.com/Adam-S-Da...",
+      "output_chars": 15419,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UxjG5TLWt3PVZgVTuvEHoo",
+      "name": "Bash",
+      "input": "cat .github/workflows/old-preview-cleanup.yml; echo =======; cat .cms-platform/examples/site/.github/workflows/cms-delete-published-preview.yml; echo ======; cat bin/gh .gh-invocations.log; find .gh -...",
+      "input_chars": 571,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Vcyutrz9tL3rnRfTaEAUBH",
+      "name": "Bash",
+      "input": "bash .cms-platform/scripts/verify-consumer-pins.sh; echo rc=$?; node .cms-platform/scripts/check-platform-pin-consistency.js --require-canonical --canonical-workflows .cms-platform/examples/site/.gith...",
+      "input_chars": 224,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UxjG5TLWt3PVZgVTuvEHoo",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (59.2KB). Full output saved to: <path>\n\nPreview (first 2KB):\n# Thin caller \u2014 copied into a site repo as\n# `.github/workflows/auto-resolve-newline-conflict.yml`. Owns the\n# `workflow_run` + `workflow_dispatch` triggers + run-name; delegates the\n# newline-conflict r...",
+      "output_chars": 2211,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Vcyutrz9tL3rnRfTaEAUBH",
+      "is_error": false,
+      "output": "ok: platform machinery found under .cms-platform\nok: platform.lock platform_ref = v0.1.103\nok: no stale platform ref in platform.lock / Gemfile* / .github/workflows (canonical v0.1.103)\nok: all 12 workflow file(s) parse as YAML\nplatform-pin-consistency: FAIL \u2014 2 consistency check(s) failed against t...",
+      "output_chars": 2662,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JsCCYL4zACvAq1cLmcFziJ",
+      "name": "Bash",
+      "input": "F=<path>; sed -n 45,190p $F | cut -c1-300; echo; echo -----; tail -n +190 $F | cut -c1-240 | tail -90",
+      "input_chars": 240,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BfkmEw9PsErG3582Zkybei",
+      "name": "Bash",
+      "input": "find .gh -type f -exec sh -c 'echo \"## $1\"; head -c 3000 \"$1\"' _ {} \\;; echo; wc bin/gh; head -60 bin/gh | cut -c1-200; which gh; git log --format='%an %ae %s' -3",
+      "input_chars": 162,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JsCCYL4zACvAq1cLmcFziJ",
+      "is_error": false,
+      "output": "sed: can't read <path>: No such file or directory\n\n-----\ntail: cannot open '<path>' for reading: No such file or directory",
+      "output_chars": 400,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BfkmEw9PsErG3582Zkybei",
+      "is_error": false,
+      "output": "## .gh/replay/release-view-v0.1.104.json\n{\n  \"tagName\": \"v0.1.104\",\n  \"isDraft\": false,\n  \"isPrerelease\": false,\n  \"targetCommitish\": \"e76901db4beaa3d2e4ad88b7f554cfe89fffc20b\"\n}\n## .gh/replay/api/repos/Adam-S-Daniel/cms-platform/git/refs/tags/v0.1.104.json\n{\n  \"ref\": \"refs/tags/v0.1.104\",\n  \"object...",
+      "output_chars": 4392,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01T7XvewPsm1y7KQZMQbVuu9",
+      "name": "Bash",
+      "input": "gh release view v0.1.104 -R Adam-S-Daniel/cms-platform --json tagName,isDraft,isPrerelease,targetCommitish; gh api repos/Adam-S-Daniel/cms-platform/git/ref/tags/v0.1.104\nsed -n 44,200p .github/workflo...",
+      "input_chars": 434,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Y9SdoU8WWP9L11B1kQZm8V",
+      "name": "Bash",
+      "input": "sed -n 25,75p .cms-platform/scripts/check-platform-pin-consistency.js; sed -n 425,565p .cms-platform/scripts/check-platform-pin-consistency.js",
+      "input_chars": 142,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01T7XvewPsm1y7KQZMQbVuu9",
+      "is_error": false,
+      "output": "{\n  \"tagName\": \"v0.1.104\",\n  \"isDraft\": false,\n  \"isPrerelease\": false,\n  \"targetCommitish\": \"e76901db4beaa3d2e4ad88b7f554cfe89fffc20b\"\n}\n{\n  \"ref\": \"refs/tags/v0.1.104\",\n  \"object\": {\n    \"type\": \"commit\",\n    \"sha\": \"e76901db4beaa3d2e4ad88b7f554cfe89fffc20b\"\n  }\n}\n    if: >-\n      github.event_nam...",
+      "output_chars": 2249,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Y9SdoU8WWP9L11B1kQZm8V",
+      "is_error": false,
+      "output": "//\n// THIS GUARD derives the CANONICAL version from platform.lock `platform_ref`\n// and asserts EVERY platform-version reference equals it. It aggregates ALL\n// violations (does not stop at the first), prints a precise per-file report\n// (file + found value + expected platform_ref), and exits non-ze...",
+      "output_chars": 9671,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013EAwcU1rsb1GeoBHTc4Xqq",
+      "name": "Bash",
+      "input": "grep -rhn \"apex:\" .github/workflows | sort | uniq -c\ngrep -nE \"specs|gem version|\\(0\\.1\" .cms-platform/scripts/*.js | head\nset -e\nSHA=e76901db4beaa3d2e4ad88b7f554cfe89fffc20b; W=.github/workflows\ngit ...",
+      "input_chars": 1081,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013EAwcU1rsb1GeoBHTc4Xqq",
+      "is_error": false,
+      "output": "      1 27:      apex: example.com\n      1 28:      apex: example.com\nok: platform machinery found under .cms-platform\nok: platform.lock platform_ref = v0.1.104\nok: no stale platform ref in platform.lock / Gemfile* / .github/workflows (canonical v0.1.104)\nok: all 12 workflow file(s) parse as YAML\npl...",
+      "output_chars": 4486,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
