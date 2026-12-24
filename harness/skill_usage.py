@@ -117,9 +117,10 @@ tool calls and are not counted here. The names are a fixed vocabulary; no cwd,
 prompt or id is published.
 
 `week` is the Monday (UTC) of the ISO week. Rows are sorted by week, kind,
-name, repo. `sessions` is the number of distinct transcript files that invoked the
-name that week; `sessions_scanned` is how many transcript files were read
-inside the window. Neither carries an id.
+name, repo. `sessions` is the number of distinct sessions that invoked the name
+that week (a subagent transcript joins its parent and is not a session);
+`sessions_scanned` is how many transcript files were read inside the window.
+Neither carries an id.
 
 UNKNOWN IS NOT ZERO. `weight()` returns None when there is no census or it is
 stale, and 0 only when a fresh census saw no invocation of the skill. A skill

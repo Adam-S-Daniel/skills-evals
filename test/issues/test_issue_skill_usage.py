@@ -123,6 +123,25 @@ class CountingTests(unittest.TestCase):
         self.assertEqual(self.tally["sessions"], {"workflow-path-audit": {"2026-W36": 1}})
         self.assertEqual(self.tally["sessions_scanned"], 2)
 
+    def test_a_sessions_subagent_transcripts_are_not_more_sessions(self):
+        folder = self.projects / "-home-example-proj"
+        parent = "11111111-1111-1111-1111-111111111111"
+        write_transcript(folder / f"{parent}.jsonl",
+                         [skill_call("workflow-path-audit", "toolu_p", sessionId=parent)])
+        for index in range(3):
+            write_transcript(
+                folder / parent / "subagents" / f"agent-{index}.jsonl",
+                [skill_call("workflow-path-audit", f"toolu_{index}", sessionId=parent,
+                            isSidechain=True)])
+        # A subagent transcript with no sessionId joins by its folder.
+        write_transcript(folder / parent / "subagents" / "agent-bare.jsonl",
+                         [skill_call("workflow-path-audit", "toolu_bare",
+                                     isSidechain=True)])
+        tally = census.census_all(self.projects, NOW, 8, ALLOW)[1]
+        self.assertEqual(tally["invocations"], {"workflow-path-audit": {"2026-W36": 5}})
+        self.assertEqual(tally["sessions"], {"workflow-path-audit": {"2026-W36": 1}})
+        self.assertEqual(tally["sessions_scanned"], 5)
+
     def test_a_typed_slash_command_for_a_skill_is_counted(self):
         text = ("<command-message>finding-unknowns</command-message>\n"
                 "<command-name>/finding-unknowns</command-name>")
