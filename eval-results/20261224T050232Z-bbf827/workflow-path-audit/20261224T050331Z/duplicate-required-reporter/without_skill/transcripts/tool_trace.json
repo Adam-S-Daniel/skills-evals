@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TjfV78yPrtMTSNgmATR9PQ",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; for f in $(git ls-files .github package.json docs AGENTS.md README.md scripts); do echo \"=== $f\"; cat $f; done",
+      "input_chars": 182,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TjfV78yPrtMTSNgmATR9PQ",
+      "is_error": false,
+      "output": "b69935c initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/e2e-stub.yml\n.github/workflows/e2e-tests.yml\n.github/workflows/nightly-e2e.yml\nAGENTS.md\nREADME.md\nbin/gh\ndocs/guide.md\n...",
+      "output_chars": 2557,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WqA5TD47D6umpSarhuNpbK",
+      "name": "Bash",
+      "input": "for f in bin/gh src/server.js e2e/home.spec.js playwright.config.js; do echo \"=== $f\"; cat $f; done; git remote -v; git branch -a; ls -la; which gh actionlint node; node -v; ls node_modules | head",
+      "input_chars": 196,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015JJRTAW4SPky5am13wLMoP",
+      "name": "Bash",
+      "input": "gh pr list --state all 2>&1 | head; gh api repos/example-org/example-site/rules/branches/main 2>&1 | head -40",
+      "input_chars": 109,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WqA5TD47D6umpSarhuNpbK",
+      "is_error": false,
+      "output": "=== bin/gh\n#!<path> python3\n\"\"\"Offline mirror of the GitHub CLI for example-org/example-site: repository and ruleset reads only.\n\nAnswers the reads an audit of branch rules makes (the rules in force on main,\nthe rulesets, the repository) from the data below, refuses every write with\nthe 403 a read-o...",
+      "output_chars": 8714,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015JJRTAW4SPky5am13wLMoP",
+      "is_error": false,
+      "output": "gh: Not Found (HTTP 404)\n{\"message\": \"Not Found\", \"documentation_url\": \"https://docs.github.com/rest\", \"status\": \"404\"}\n[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-site\",\n    \"ruleset_id\": 6031448\n  },\n  {\n    \"type\": \"non_fast_fo...",
+      "output_chars": 1031,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015hZnjFEorn4u13cgXnooni",
+      "name": "Bash",
+      "input": "cat package-lock.json; cp -r package.json package-lock.json e2e playwright.config.js src docs \"$TMPDIR\"<path>\"$TMPDIR\" && npm ci 2>&1 | tail -15; python3 -c 'import yaml;print(yaml.__version__)'; git ...",
+      "input_chars": 262,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011TMFm3nFrpYcAK3XT6MWbQ",
+      "name": "Bash",
+      "input": "git rm -q .github/workflows/e2e-stub.yml\ncat > .github/workflows/e2e-tests.yml <<'EOF'\n# The only workflow that may report the required `e2e` check. It has no path\n# filter: a required check that neve...",
+      "input_chars": 2482,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015hZnjFEorn4u13cgXnooni",
+      "is_error": false,
+      "output": "{\"name\":\"example-site\",\"lockfileVersion\":3,\"requires\":true,\"packages\":{}}\nnpm error code E403\nnpm error 403 403 host is not on the allow list - GET https://registry.npmjs.org/@playwright%2ftest\nnpm error 403 In most cases, you or one of your dependencies are requesting\nnpm error 403 a package versio...",
+      "output_chars": 885,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011TMFm3nFrpYcAK3XT6MWbQ",
+      "is_error": false,
+      "output": "(Bash completed with no output)",
+      "output_chars": 31,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NFsDjZzYrCiB5WYdZKTGGg",
+      "name": "Bash",
+      "input": "cat > \"$TMPDIR/t.py\" <<'EOF'\nimport subprocess, tempfile, yaml, os, pathlib, glob\nroot=pathlib.Path.cwd()\nnames=[(f,j) for f in glob.glob('.github/workflows/*.yml') for j in yaml.safe_load(open(f))['j...",
+      "input_chars": 2453,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NFsDjZzYrCiB5WYdZKTGGg",
+      "is_error": false,
+      "output": "PASS docs (True, 'run_e2e=false') 0\nPASS root md (True, 'run_e2e=false') 0\nPASS nested md (True, 'run_e2e=false') 0\nPASS LICENSE (True, 'run_e2e=false') 0\nPASS non-ascii (True, 'run_e2e=false') 0\nPASS mixed (True, 'run_e2e=true') 0\nPASS code (True, 'run_e2e=true') 0\nPASS workflow (True, 'run_e2e=tru...",
+      "output_chars": 1825,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KpWtYcpDTgkEPe5bE3bebN",
+      "name": "Bash",
+      "input": "sed -i \"s#'src/other.js'#'other.js'#\" \"$TMPDIR/t.py\"; python3 \"$TMPDIR/t.py\"; echo rc=$?",
+      "input_chars": 88,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KpWtYcpDTgkEPe5bE3bebN",
+      "is_error": false,
+      "output": "PASS docs (True, 'run_e2e=false') 0\nPASS root md (True, 'run_e2e=false') 0\nPASS nested md (True, 'run_e2e=false') 0\nPASS LICENSE (True, 'run_e2e=false') 0\nPASS non-ascii (True, 'run_e2e=false') 0\nPASS mixed (True, 'run_e2e=true') 0\nPASS code (True, 'run_e2e=true') 0\nPASS workflow (True, 'run_e2e=tru...",
+      "output_chars": 444,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
