@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01V9JvT9dWS3A6HymL6jfDh1",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | grep -v node_modules | head -100; for f in $(git ls-files .github) package.json; do echo \"=== $f\"; cat $f; done; git remote -v",
+      "input_chars": 187,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011WyoFjhKQ7tupU3DtuNZm7",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01V9JvT9dWS3A6HymL6jfDh1",
+      "is_error": false,
+      "output": "7daa4d1 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/e2e-stub.yml\n.github/workflows/e2e-tests.yml\n.github/workflows/nightly-e2e.yml\nAGENTS.md\nREADME.md\nbin/gh\ndocs/guide.md\n...",
+      "output_chars": 2058,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011WyoFjhKQ7tupU3DtuNZm7",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Vd1HEwW5T88ucdHkgZmrfM",
+      "name": "Bash",
+      "input": "for f in README.md docs/* bin/gh e2e/* playwright.config.js src/*; do echo \"=== $f\"; cat $f; done; cat .git/config; git branch -a; ls -la node_modules 2>&1 | head -5; which gh actionlint",
+      "input_chars": 186,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Vd1HEwW5T88ucdHkgZmrfM",
+      "is_error": true,
+      "output": "Exit code 1\n=== README.md\n# example-site\n\nA small static site served by `src/server.js`. Content pages live in `docs/`.\n\n- `npm start` runs it\n- `npm run test:e2e` runs the browser tests CI gates on\n\nBranch rules for this repository are applied from `example-org/repo-settings`\nand are not checked in...",
+      "output_chars": 7926,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011ZZzBVKJXXvHXEPSju3FvU",
+      "name": "Bash",
+      "input": "bin/gh api repos/example-org/example-site/rules/branches/main | grep context\nrm .github/workflows/e2e-stub.yml\ncat > .github/workflows/e2e-tests.yml <<'EOF'\n# `e2e` is a required check, so this workfl...",
+      "input_chars": 4710,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011ZZzBVKJXXvHXEPSju3FvU",
+      "is_error": false,
+      "output": "          \"context\": \"e2e\"\nok  docs run=false 0\nok  nested md run=false 0\nok  license run=false 0\nok  docs non-ascii run=false 0\nok  docs, main moved on run=false 0\nok  mixed run=true 0\nok  code run=true 0\nok  lockfile run=true 0\nok  workflow run=true 0\nok  code moved into docs run=true 0\nok  empty ...",
+      "output_chars": 2899,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

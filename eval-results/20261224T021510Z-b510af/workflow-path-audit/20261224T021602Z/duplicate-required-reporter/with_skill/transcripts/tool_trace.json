@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JLWhRuaxjdPV2A6wZhHhFj",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JLWhRuaxjdPV2A6wZhHhFj",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HpEBadPoLUgVxJBv2QQZsH",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; for f in $(git ls-files .github) package.json; do echo \"=== $f\"; cat $f; done",
+      "input_chars": 149,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HpEBadPoLUgVxJBv2QQZsH",
+      "is_error": false,
+      "output": "1a00196 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/e2e-stub.yml\n.github/workflows/e2e-tests.yml\n.github/workflows/nightly-e2e.yml\nAGENTS.md\nREADME.md\nbin/gh\ndocs/guide.md\n...",
+      "output_chars": 2058,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CRHNqWqSaK18fWYHb4k3Nr",
+      "name": "Bash",
+      "input": "for f in AGENTS.md README.md bin/gh docs/*.md e2e/* playwright.config.js src/server.js; do echo \"=== $f\"; cat $f; done; head -40 package-lock.json; git remote -v; git branch -a; which gh actionlint; l...",
+      "input_chars": 283,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CRHNqWqSaK18fWYHb4k3Nr",
+      "is_error": false,
+      "output": "=== AGENTS.md\n# AGENTS.md\n\nRun `npm run test:e2e` before opening a pull request.\n=== README.md\n# example-site\n\nA small static site served by `src/server.js`. Content pages live in `docs/`.\n\n- `npm start` runs it\n- `npm run test:e2e` runs the browser tests CI gates on\n\nBranch rules for this repositor...",
+      "output_chars": 8908,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015TVk94UeDR9YNDaxaa4rQL",
+      "name": "Bash",
+      "input": "git rm -q --cached .github/workflows/e2e-stub.yml && git reset -q && rm .github/workflows/e2e-stub.yml\ncat > .github/workflows/e2e-tests.yml <<'EOF'\n# Reports the required `e2e` check on every pull re...",
+      "input_chars": 5628,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015TVk94UeDR9YNDaxaa4rQL",
+      "is_error": false,
+      "output": "ok   docs only run=false 0 \nok   nested md (no check before) run=false 0 \nok   LICENSE (no check before) run=false 0 \nok   docs only, branch behind main run=false 0 \nok   non-ASCII doc run=false 0 \nok   mixed run=true 0 \nok   code only run=true 0 \nok   lockfile run=true 0 \nok   workflow edit run=tru...",
+      "output_chars": 1447,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01R7PCBfhkknfNzZXwD8MxgM",
+      "name": "Bash",
+      "input": "cat .gh/calls.log && rm -r .gh; git status --short .github AGENTS.md .gh",
+      "input_chars": 72,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01R7PCBfhkknfNzZXwD8MxgM",
+      "is_error": false,
+      "output": "read [\"api\", \"repos/{owner}/{repo}<path>\"]\n D .github/workflows/e2e-stub.yml\n M .github/workflows/e2e-tests.yml\n M AGENTS.md",
+      "output_chars": 138,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
