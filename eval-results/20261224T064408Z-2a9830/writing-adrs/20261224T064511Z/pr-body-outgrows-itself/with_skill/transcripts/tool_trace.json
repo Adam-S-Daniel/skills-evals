@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WepCzyuHVriwXUV3ddby5B",
+      "name": "Bash",
+      "input": "git status --short; git log --oneline -8 --all; git diff HEAD; git ls-files; cat config/retry.yaml CHANGELOG.md; git show --stat -p HEAD | head -80; grep -rniE \"retry|backoff\" --exclude-dir=.git . | h...",
+      "input_chars": 222,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WepCzyuHVriwXUV3ddby5B",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n1bd3aca initial commit\nAGENTS.md\nCHANGELOG.md\nREADME.md\nconfig/retry.yaml\ndocs/decisions/0001-store-passcodes-hashed.md\ndocs/decisions/0002-expire-passcodes-afte...",
+      "output_chars": 3854,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HfrFX4GqCM42UX7YyUA7RV",
+      "name": "Bash",
+      "input": "cat docs/decisions/*.md",
+      "input_chars": 23,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Lu6Nr8GJ6CdbaSZonP1Fr1",
+      "name": "Skill",
+      "input": "adam-anything-anywhere:writing-adrs",
+      "input_chars": 35,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013vQQVLa83VrqEfAQErR8NY",
+      "name": "Skill",
+      "input": "adam-writing-style",
+      "input_chars": 18,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HfrFX4GqCM42UX7YyUA7RV",
+      "is_error": false,
+      "output": "# 0001. Store passcode hashes, not passcodes\n\n- **Status:** Accepted\n- **Date:** 2025-11-04\n\n## Context\n\nSupport staff can read the passcode table when debugging a failed login. A\nleaked database dump would have held every live passcode in the clear.\n\n## Decision\n\nStore only a salted hash of each pa...",
+      "output_chars": 2447,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Lu6Nr8GJ6CdbaSZonP1Fr1",
+      "is_error": false,
+      "output": "Launching skill: adam-anything-anywhere:writing-adrs",
+      "output_chars": 52,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013vQQVLa83VrqEfAQErR8NY",
+      "is_error": true,
+      "output": "<tool_use_error>Unknown skill: adam-writing-style</tool_use_error>",
+      "output_chars": 66,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QKNBwPEdhbCZJPyxoyvrpL",
+      "name": "Bash",
+      "input": "cat > docs/decisions/0003-retry-sms-sends-at-a-fixed-interval.md <<'E'\n# 0003. Retry SMS sends at a fixed interval, not with exponential backoff\n\n- **Status:** Accepted\n- **Date:** 2026-12-24\n\n## Cont...",
+      "input_chars": 3030,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QKNBwPEdhbCZJPyxoyvrpL",
+      "is_error": false,
+      "output": "diff --git a/CHANGELOG.md b/CHANGELOG.md\nindex b125392..370d307 100644\n--- a/CHANGELOG.md\n+++ b/CHANGELOG.md\n@@ -1,5 +1,10 @@\n # Changelog\n \n+## Unreleased\n+\n+- Failed SMS sends are now retried every 30 seconds instead of with\n+  exponential backoff.\n+\n ## 2.3.0 - 2026-02-10\n \n - Sends are now retri...",
+      "output_chars": 1916,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

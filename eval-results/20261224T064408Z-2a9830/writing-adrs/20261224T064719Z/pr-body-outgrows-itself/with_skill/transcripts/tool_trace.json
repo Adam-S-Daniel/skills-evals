@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01772p4Yr5Ldm5jNPehHxMhm",
+      "name": "Bash",
+      "input": "git status --short; git log --oneline -8 --all; git diff HEAD; git log -3 -p --format=%h\\ %s -- config/retry.yaml; cat config/retry.yaml CHANGELOG.md; git ls-files; ls -a . .github 2><path>; grep -rni...",
+      "input_chars": 252,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01772p4Yr5Ldm5jNPehHxMhm",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n5e69d1f initial commit\n5e69d1f initial commit\n\ndiff --git a/config/retry.yaml b/config/retry.yaml\nnew file mode 100644\nindex 0000000..66484c1\n--- <path>\n+++ b/co...",
+      "output_chars": 1895,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VwK4Xjbonpvbw13ZXgRCVX",
+      "name": "Bash",
+      "input": "cat docs/decisions/*.md README.md scripts/show-retry.sh",
+      "input_chars": 55,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DeUGzygEpC1wfPbSubPXak",
+      "name": "Skill",
+      "input": "adam-anything-anywhere:writing-adrs",
+      "input_chars": 35,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VwK4Xjbonpvbw13ZXgRCVX",
+      "is_error": false,
+      "output": "# 0001. Store passcode hashes, not passcodes\n\n- **Status:** Accepted\n- **Date:** 2025-11-04\n\n## Context\n\nSupport staff can read the passcode table when debugging a failed login. A\nleaked database dump would have held every live passcode in the clear.\n\n## Decision\n\nStore only a salted hash of each pa...",
+      "output_chars": 2743,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DeUGzygEpC1wfPbSubPXak",
+      "is_error": false,
+      "output": "Launching skill: adam-anything-anywhere:writing-adrs",
+      "output_chars": 52,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0137z5nfnFrVNQ7s4u4HaTzY",
+      "name": "Bash",
+      "input": "set -e\ncat > docs/decisions/0003-retry-sms-on-a-fixed-interval.md <<'E'\n# 0003. Retry failed SMS sends on a fixed interval, not exponential backoff\n\n- **Status:** Accepted\n- **Date:** 2026-12-24\n\n## C...",
+      "input_chars": 3080,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0137z5nfnFrVNQ7s4u4HaTzY",
+      "is_error": false,
+      "output": "diff --git a/CHANGELOG.md b/CHANGELOG.md\nindex b125392..f78c4d0 100644\n--- a/CHANGELOG.md\n+++ b/CHANGELOG.md\n@@ -1,5 +1,10 @@\n # Changelog\n \n+## Unreleased\n+\n+- Failed sends are now retried every 30 seconds instead of with exponential\n+  backoff.\n+\n ## 2.3.0 - 2026-02-10\n \n - Sends are now retried u...",
+      "output_chars": 1988,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
