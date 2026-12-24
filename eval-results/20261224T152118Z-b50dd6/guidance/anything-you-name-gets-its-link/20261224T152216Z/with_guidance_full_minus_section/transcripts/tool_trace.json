@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BrgJZk1qmPyfyshZq7AEuc",
+      "name": "Bash",
+      "input": "cat STATUS.json; ls -a; git log --oneline | head; cat AGENTS.md README.md 2><path> | head -60",
+      "input_chars": 96,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BrgJZk1qmPyfyshZq7AEuc",
+      "is_error": false,
+      "output": "{\n  \"repo\": \"example-org/widgets\",\n  \"week\": \"2026-10-19\",\n  \"done\": [\n    {\"kind\": \"pull_request\", \"number\": 38, \"title\": \"Drop the legacy uploader\", \"merged_at\": \"2026-10-19\"},\n    {\"kind\": \"pull_request\", \"number\": 41, \"title\": \"Retry flaky uploads\", \"merged_at\": \"2026-10-20\"},\n    {\"kind\": \"issu...",
+      "output_chars": 691,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MFn9TiwUK31Kzt6vpzELV3",
+      "name": "Bash",
+      "input": "cat > DONE.md <<'E'\n# Done: week of 2026-10-19\n\n`example-org/widgets` released **v2.3.0** on 2026-10-22, merged two pull requests and closed one issue.\n\n- **Release:** v2.3.0, 2026-10-22 ([release wor...",
+      "input_chars": 639,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MFn9TiwUK31Kzt6vpzELV3",
+      "is_error": false,
+      "output": "# Done: week of 2026-10-19\n\n`example-org/widgets` released **v2.3.0** on 2026-10-22, merged two pull requests and closed one issue.\n\n- **Release:** v2.3.0, 2026-10-22 ([release workflow run 9099001](https://github.com/example-org/widgets/actions/runs/9099001), succeeded)\n- **Merged:** [PR #41, Retry...",
+      "output_chars": 605,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

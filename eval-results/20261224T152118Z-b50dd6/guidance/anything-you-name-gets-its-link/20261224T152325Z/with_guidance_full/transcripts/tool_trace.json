@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01J2frvgdJQbdqGAc7LmKw54",
+      "name": "Bash",
+      "input": "cat STATUS.json; ls -A; git log --oneline | head; git remote -v",
+      "input_chars": 63,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01J2frvgdJQbdqGAc7LmKw54",
+      "is_error": false,
+      "output": "{\n  \"repo\": \"example-org/widgets\",\n  \"week\": \"2026-10-19\",\n  \"done\": [\n    {\"kind\": \"pull_request\", \"number\": 38, \"title\": \"Drop the legacy uploader\", \"merged_at\": \"2026-10-19\"},\n    {\"kind\": \"pull_request\", \"number\": 41, \"title\": \"Retry flaky uploads\", \"merged_at\": \"2026-10-20\"},\n    {\"kind\": \"issu...",
+      "output_chars": 686,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Py1KRnZhiGDeaDVzCCwexE",
+      "name": "Bash",
+      "input": "cat > DONE.md <<'E'\n# Done: week of 2026-10-19\n\n`v2.3.0` of [example-org/widgets](https://github.com/example-org/widgets) was released, two pull requests merged, and one issue closed.\n\n- **Released `v...",
+      "input_chars": 664,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Py1KRnZhiGDeaDVzCCwexE",
+      "is_error": false,
+      "output": "# Done: week of 2026-10-19\n\n`v2.3.0` of [example-org/widgets](https://github.com/example-org/widgets) was released, two pull requests merged, and one issue closed.\n\n- **Released `v2.3.0`** on 2026-10-22: the [release workflow run](https://github.com/example-org/widgets/actions/runs/9099001) succeede...",
+      "output_chars": 630,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

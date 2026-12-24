@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AH7rPoKWUiQfX6r4LDojwp",
+      "name": "Bash",
+      "input": "cat STATUS.json; ls -a; git log --oneline | head; git remote -v",
+      "input_chars": 63,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AH7rPoKWUiQfX6r4LDojwp",
+      "is_error": false,
+      "output": "{\n  \"repo\": \"example-org/widgets\",\n  \"week\": \"2026-10-19\",\n  \"done\": [\n    {\"kind\": \"pull_request\", \"number\": 38, \"title\": \"Drop the legacy uploader\", \"merged_at\": \"2026-10-19\"},\n    {\"kind\": \"pull_request\", \"number\": 41, \"title\": \"Retry flaky uploads\", \"merged_at\": \"2026-10-20\"},\n    {\"kind\": \"issu...",
+      "output_chars": 691,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011dFTAMJZX1LodCbRgNiP3k",
+      "name": "Bash",
+      "input": "cat > DONE.md <<'E'\n# Done: week of 2026-10-19\n\n[example-org/widgets](https://github.com/example-org/widgets) shipped [v2.3.0](https://github.com/example-org/widgets/releases/tag/v2.3.0), merged two p...",
+      "input_chars": 721,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011dFTAMJZX1LodCbRgNiP3k",
+      "is_error": false,
+      "output": "8",
+      "output_chars": 1,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
