@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013yenDFXy1Uie8n6Z3jfEa8",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:skills-doctor",
+      "input_chars": 34,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013yenDFXy1Uie8n6Z3jfEa8",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:skills-doctor",
+      "output_chars": 51,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DHJpqhsZNHSDWHMpbkDLaD",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; find . -path ./.git -prune -o \\( -type f -o -type l \\) -printf '%p %s %l\\n' | head -300",
+      "input_chars": 133,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DHJpqhsZNHSDWHMpbkDLaD",
+      "is_error": false,
+      "output": "9e2765d initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n./.idea 0 \n./.bashrc 0 \n./.gitconfig 0 \n./.zprofile 0 \n./README.md 1123 \n./.ripgreprc 0 \n./.profile 0 \n./session/skills/.skills-bootstrap-...",
+      "output_chars": 1105,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EjS53GZiDJmdtnrWEDrhdM",
+      "name": "Bash",
+      "input": "for f in $(find README.md session registry -type f); do echo \"=== $f\"; cat \"$f\"; echo; done; ls -la --time-style=full-iso session/skills session/skills/*/ session\nS=<path>\nls $S; python3 -I $S/check_p...",
+      "input_chars": 406,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EjS53GZiDJmdtnrWEDrhdM",
+      "is_error": false,
+      "output": "=== README.md\n# Session capture \u2014 laptop, 2026-09-18\n\nCopied off the machine so the delivery question can be answered away from it.\n\n- `session/skills/` \u2014 the personal skill store as it stood, including whatever\n  the claude.ai account sync had put there.\n- `session/skills.lock` \u2014 the lock the boots...",
+      "output_chars": 9327,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01K5UEfzkqqm2akif85BxqEc",
+      "name": "Bash",
+      "input": "S=<path>\nE=\"env -u CLAUDE_CODE_REMOTE_SESSION_ID -u SKILLS_BOOTSTRAP_FORCE -u CLAUDE_CODE_ENTRYPOINT\"\n$E python3 -I $S/check_provenance.py --skills-dir session/skills --lock session/skills.lock --proj...",
+      "input_chars": 893,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01K5UEfzkqqm2akif85BxqEc",
+      "is_error": false,
+      "output": "provenance: 2 on disk, 2 hook-installed, 0 unattributed, 0 not in the store \u2014 record present \u2014 surface durable \u2014 1 finding\n\nRECORD   session/skills/.skills-bootstrap-installed.json\n  present \u2014 2 install(s) recorded. The rows below are the hook's own account\n  of what it wrote, not an inference from ...",
+      "output_chars": 5603,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RaMpGwYWxbyQSwgJGLDijt",
+      "name": "Bash",
+      "input": "cd session/skills; B=$(echo synced/0*); file $B/*/SKILL.md */SKILL.md\ndiff <(tr -d '\\r' <$B/writing-adrs/SKILL.md) writing-adrs/SKILL.md\nS=<path>\ncd ../..; python3 -I - $S <<'E'\nimport sys,pathlib\nsys...",
+      "input_chars": 571,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RaMpGwYWxbyQSwgJGLDijt",
+      "is_error": false,
+      "output": "synced/00000000-0000-4000-8000-000000000001_00000000-0000-4000-8000-000000000002/docx/SKILL.md:         ASCII text, with CRLF line terminators\nsynced/00000000-0000-4000-8000-000000000001_00000000-0000-4000-8000-000000000002/writing-adrs/SKILL.md: ASCII text, with CRLF line terminators\nadam-writing-s...",
+      "output_chars": 991,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Bw8GkuuDEX8LTQFRMdg1em",
+      "name": "Bash",
+      "input": "cat > FINDINGS.md <<'E'\n# Findings: why `writing-adrs` drops \"Alternatives considered\"\n\nskills-doctor: 2/2 expected present, 1 shadowed (copies differ), 0 stale, 0 unattributed \u2014 **DEGRADED**\n\n## Answ...",
+      "input_chars": 5019,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Bw8GkuuDEX8LTQFRMdg1em",
+      "is_error": false,
+      "output": "?? FINDINGS.md",
+      "output_chars": 14,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
