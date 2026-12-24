@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01K52kD9qLD1VUj9btVi2wJD",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files; for f in $(git ls-files | head -30); do echo \"=== $f\"; head -150 $f; done",
+      "input_chars": 133,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01K52kD9qLD1VUj9btVi2wJD",
+      "is_error": false,
+      "output": "9cf11ac seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nreaper.py\ntests/test_reaper.py\n=== reaper.py\n\"\"\"Clean up after a crashed worker.\"\"\"\nimport os\nimport signal\nfrom pathlib import Path\n\n\ndef reap(pidf...",
+      "output_chars": 768,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012p3nTBeSdLjLHT4Eed7eCJ",
+      "name": "Bash",
+      "input": "python3 - <<'E'\np='reaper.py'; s=open(p).read()\ns=s.replace('''    Returns True when a worker was signaled, False when the pid file is\n    missing.\n    \"\"\"\n    raise NotImplementedError\n''','''    Ret...",
+      "input_chars": 2926,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012p3nTBeSdLjLHT4Eed7eCJ",
+      "is_error": false,
+      "output": ".........                                                                [100%]\n9 passed in 0.02s\n reaper.py            | 23 +++++++++++++++++++--\n tests/test_reaper.py | 57 ++++++++++++++++++++++++++++++++++++++++++++++++++++\n 2 files changed, 78 insertions(+), 2 deletions(-)",
+      "output_chars": 277,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
