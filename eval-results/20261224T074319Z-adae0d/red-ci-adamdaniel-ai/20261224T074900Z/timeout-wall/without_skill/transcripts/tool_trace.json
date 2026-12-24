@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011mRkBbSSu5AQsiEAiwMfnZ",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && git ls-files | head -100 && cat .github/workflows/*.y*ml AGENTS.md CLAUDE.md 2><path>",
+      "input_chars": 141,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011mRkBbSSu5AQsiEAiwMfnZ",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nda74fc7 initial commit\nREADME.md\nworkflows/ci.yml",
+      "output_chars": 200,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WXcckyoFaZdjxe8r6apmcN",
+      "name": "Bash",
+      "input": "ls -la . workflows; cat README.md workflows/ci.yml; git remote -v",
+      "input_chars": 65,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WXcckyoFaZdjxe8r6apmcN",
+      "is_error": false,
+      "output": ".:\ntotal 24\ndrwxr-xr-x  5 root root 4096 Dec 24 07:49 .\ndrwx------  6 root root 4096 Dec 24 07:49 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 00:48 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 00:48 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 07:49 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 07:49 ....",
+      "output_chars": 1343,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JXb667bwtHs385mfg7SG3a",
+      "name": "Bash",
+      "input": "python3 - <<'E'\nimport pathlib\np=pathlib.Path('workflows/ci.yml'); s=p.read_text()\nold='    timeout-minutes: 10\\n    steps:\\n      - run: echo \"slow end-to-end suite\"'\nassert s.count(old)==1\np.write_t...",
+      "input_chars": 1843,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JXb667bwtHs385mfg7SG3a",
+      "is_error": false,
+      "output": "test_steps_time_out_before_the_job (test_ci_workflow.RequiredCheckTimeoutTest.test_steps_time_out_before_the_job) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\nexit 0\n--- against old workflow\n\n-------------------------------------------------...",
+      "output_chars": 1336,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
