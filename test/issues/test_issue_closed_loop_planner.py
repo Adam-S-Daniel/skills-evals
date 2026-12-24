@@ -1567,10 +1567,13 @@ class DispatchLegTests(unittest.TestCase):
     def test_improve_fires_have_slots_of_their_own_only_in_the_window(self):
         evals = [fire(n, "Fire eval routine: eval evals/x m", NOW - timedelta(minutes=1))
                  for n in (1, 2, 3)]
+        window = [fire(n, "Fire eval routine: eval evals/x m", NOW - timedelta(minutes=1))
+                  for n in range(plan_week.WINDOW_IN_FLIGHT)]
         for runs, improve, expected in (
                 (self.full_cap(), None, False), (self.full_cap(), True, False),
                 (self.full_cap(), False, True), (evals, None, False),
-                (evals, True, True), (evals, False, False)):
+                (evals, True, True), (evals, False, True),
+                (window[1:], False, True), (window, False, False)):
             fetch, clock, sleep, _, _ = self.waiter(runs, NOW)
             with self.subTest(improve=improve, runs=runs[0]["display_title"]):
                 self.assertIs(plan_week.wait_slot(fetch, 0, clock, sleep, improve=improve),
