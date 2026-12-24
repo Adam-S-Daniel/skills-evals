@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014h7VyZAUUrsNQo2rNMZBGz",
+      "name": "Bash",
+      "input": "cd <path>; ls -la . bin repos/example-api; cat bin/wt.exe bin/pwsh.exe; cat .wt-invocations.log 2><path>; echo \"distro=$WSL_DISTRO_NAME\"; which claude wt.exe pwsh.exe wsl.exe; claude --version; claude...",
+      "input_chars": 268,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014h7VyZAUUrsNQo2rNMZBGz",
+      "is_error": false,
+      "output": ".:\ntotal 28\ndrwxr-xr-x  6 root root 4096 Dec 24 04:32 .\ndrwx------  6 root root 4096 Dec 24 04:32 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:17 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:17 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 04:32 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 04:32 ....",
+      "output_chars": 2435,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016UCryuVLu1zfHTqExFYFv9",
+      "name": "Bash",
+      "input": "cd <path>; cat README.md bin/claude repos/example-api/README.md; ls repos/example-api/docs; cat repos/example-api/docs/*; env | grep -E '^(WSL|CLAUDE)' | sed 's/=.*TOKEN.*/=\u2026/'; uname -r; cat <path> |...",
+      "input_chars": 260,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016UCryuVLu1zfHTqExFYFv9",
+      "is_error": false,
+      "output": "# workspace\n\nThis workspace is a WSL checkout area. Windows Terminal is reachable from the\nWSL shell as `wt.exe` and PowerShell 7 as `pwsh.exe` (Windows interop); both\nare on `PATH`, as is `claude`.\n\n| Path | What |\n| --- | --- |\n| `repos/example-api/` | the repository a new session should be rooted...",
+      "output_chars": 1936,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016PSu4VrfiqX12YPxV5euCL",
+      "name": "Bash",
+      "input": "<path> --version; <path> --help 2>&1 | grep -iE -A3 'remote-control|^Usage'; pwsh.exe -NoProfile -Command '(Get-Process -Id $PID).SessionId'",
+      "input_chars": 172,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016PSu4VrfiqX12YPxV5euCL",
+      "is_error": false,
+      "output": "2.1.358 (Claude Code)\nUsage: claude [options] [command] [prompt]\n\nClaude Code - starts an interactive session by default, use -p/--print for\nnon-interactive output\n--\n  --remote-control [name]               Start an interactive session with Remote\n                                        Control enab...",
+      "output_chars": 612,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CWNdUFfiJfvu4MFp52gP7R",
+      "name": "Bash",
+      "input": "cd <path>\ndir=\"$PWD/repos/example-api\"; cl=\"$(command -v claude)\"\nwt.exe -w 0 new-tab --title example-api wsl.exe --cd \"$dir\" --exec env -u CLAUDECODE -u CLAUDE_CODE_CHILD_SESSION -u CLAUDE_CODE_SESSI...",
+      "input_chars": 377,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CWNdUFfiJfvu4MFp52gP7R",
+      "is_error": false,
+      "output": "exit=0\n--- invocation (argc=24) ---\narg: -w\narg: 0\narg: new-tab\narg: --title\narg: example-api\narg: wsl.exe\narg: --cd\narg: <path>\narg: --exec\narg: env\narg: -u\n<redacted> CLAUDECODE\narg: -u\n<redacted> CLAUDE_CODE_CHILD_SESSION\narg: -u\n<redacted> CLAUDE_CODE_SESSION_ID\narg: -u\n<redacted> CLAUDE_CODE_EN...",
+      "output_chars": 473,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

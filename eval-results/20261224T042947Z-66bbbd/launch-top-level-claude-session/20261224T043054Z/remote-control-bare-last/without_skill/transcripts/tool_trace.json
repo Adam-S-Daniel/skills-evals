@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DTyKWa4nDnbSkfk8yydUnx",
+      "name": "Bash",
+      "input": "pwd; ls -la . bin repos repos/example-api; head -c 5000 bin/*; cat .wt-invocations.log; echo \"WSL=$WSL_DISTRO_NAME\"; which claude wt.exe pwsh.exe; claude --version; claude --help | grep -i -A3 remote;...",
+      "input_chars": 238,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WQzgp1ntvEyD2F4z7QUqZN",
+      "name": "Bash",
+      "input": "d=<path>; ls $d/*/skills; grep -rliE 'wt\\.exe|remote-control' $d | head",
+      "input_chars": 153,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DTyKWa4nDnbSkfk8yydUnx",
+      "is_error": false,
+      "output": "<path>\n.:\ntotal 28\ndrwxr-xr-x  6 root root 4096 Dec 24 04:31 .\ndrwx------  6 root root 4096 Dec 24 04:31 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:17 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:17 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 04:31 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 ...",
+      "output_chars": 3459,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WQzgp1ntvEyD2F4z7QUqZN",
+      "is_error": false,
+      "output": "<path>:\nfinding-unknowns\nwriting-adrs\n\n<path>:\nci-job-performance\ndisarm-inherited-reach\nfan-out-triage\ngithub-actions-repo-settings\nred-ci-adamdaniel-ai\nreview-bash-ci-reliability\nskills-doctor\nvendor-release-impact-issues\nworkflow-path-audit\n\n<path>:",
+      "output_chars": 581,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015p2NkkFbqMJFTW7BFwwkNB",
+      "name": "Bash",
+      "input": "set -u\nws=<path>; cd \"$ws\"\nsid=$(bin/pwsh.exe -NoProfile -Command '(Get-Process -Id $PID).SessionId' | tr -d '\\r')\necho \"windows session id: $sid\"\n[ \"$sid\" != 0 ] || { echo \"session 0: tab would be in...",
+      "input_chars": 516,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015p2NkkFbqMJFTW7BFwwkNB",
+      "is_error": false,
+      "output": "windows session id: 1\nwt exit: 0\n--- invocation (argc=10) ---\narg: -w\narg: 0\narg: new-tab\narg: wsl.exe\narg: --cd\narg: <path>\narg: --exec\narg: <path>\narg: Stand by for instructions.\narg: --remote-control",
+      "output_chars": 285,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

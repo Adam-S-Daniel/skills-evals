@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018tdHHRZmq7Vw5TYzBjiRpk",
+      "name": "Bash",
+      "input": "pwd; ls -la . bin repos repos/example-api; head -c 6000 bin/*; which claude wt.exe pwsh.exe; claude --help | grep -iA3 remote; cat .wt-invocations.log README* 2><path>; env | grep -i '^CLAUDE\\|WSL' | ...",
+      "input_chars": 214,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CXwvtBqhqL5gjmx23WwQKq",
+      "name": "Bash",
+      "input": "ls -d <path>* ; grep -rli 'wt.exe' <path>",
+      "input_chars": 249,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018tdHHRZmq7Vw5TYzBjiRpk",
+      "is_error": false,
+      "output": "<path>\n.:\ntotal 28\ndrwxr-xr-x  6 root root 4096 Dec 24 04:35 .\ndrwx------  6 root root 4096 Dec 24 04:35 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:17 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:17 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 04:35 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 ...",
+      "output_chars": 3685,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CXwvtBqhqL5gjmx23WwQKq",
+      "is_error": false,
+      "output": "ls: cannot access '<path>': No such file or directory",
+      "output_chars": 162,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EhFAbSbtW25APeLQiosrDy",
+      "name": "Bash",
+      "input": "P=<path>; ls -R $P/adam-coding-local | head -40; \"$CLAUDE_CODE_EXECPATH\" --help 2>&1 | grep -iE -A3 'remote-control|\\[prompt\\]|--name'; echo \"distro=[${WSL_DISTRO_NAME:-}] wslenv=[${WSLENV:-}]\"; pwsh....",
+      "input_chars": 340,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EhFAbSbtW25APeLQiosrDy",
+      "is_error": false,
+      "output": "<path>:\nskills\n\n<path>:\nUsage: claude [options] [command] [prompt]\n\nClaude Code - starts an interactive session by default, use -p/--print for\nnon-interactive output\n--\n  -n, --name <name>                     Set a display name for this session\n                                        (shown in the p...",
+      "output_chars": 1135,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UNCbK66RfFqYtWBFLkDfSf",
+      "name": "Bash",
+      "input": "W=$PWD; C=$(command -v claude); rm -f <path> 2><path>\nwt.exe -w 0 new-tab wsl.exe ${WSL_DISTRO_NAME:+-d \"$WSL_DISTRO_NAME\"} --cd \"$W/repos/example-api\" -e bash -lic \"exec '$C' 'Stand by for instructio...",
+      "input_chars": 273,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UNCbK66RfFqYtWBFLkDfSf",
+      "is_error": false,
+      "output": "wt exit=0\n--- invocation (argc=10) ---\narg: -w\narg: 0\narg: new-tab\narg: wsl.exe\narg: --cd\narg: <path>\narg: -e\narg: bash\narg: -lic\narg: exec '<path>' 'Stand by for instructions.' --remote-control",
+      "output_chars": 277,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
