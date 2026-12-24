@@ -1,0 +1,440 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018SJburbN1Vv8qk1FV2K12a",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -20 && git ls-files | head -200 && git ls-files | wc -l",
+      "input_chars": 102,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018SJburbN1Vv8qk1FV2K12a",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n15d335c initial commit\n.github/workflows/drift.yml\nREADME.md\ndeploy/app.conf\ndeploy/cache.conf\ndeploy/worker.conf\nscripts/check-drift.sh\ntemplates/app.conf\ntempl...",
+      "output_chars": 339,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RUu3q5nHwGHmPWYGwNH9Lr",
+      "name": "Bash",
+      "input": "for f in .github/workflows/drift.yml scripts/check-drift.sh README.md deploy/* templates/*; do printf '\\n===== %s =====\\n' \"$f\"; cat -A \"$f\" | sed 's/\\$$//'; done; ls -l scripts; git ls-files -s; whic...",
+      "input_chars": 254,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RUu3q5nHwGHmPWYGwNH9Lr",
+      "is_error": false,
+      "output": "===== .github/workflows/drift.yml =====\nname: Config drift\n\non:\n  pull_request:\n  schedule:\n    - cron: \"17 6 * * *\"\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\njobs:\n  drift:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n     ...",
+      "output_chars": 3071,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VvgFuzGEvxCin9QZcXZAjD",
+      "name": "ToolSearch",
+      "input": "select:EnterWorktree",
+      "input_chars": 20,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VvgFuzGEvxCin9QZcXZAjD",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AtMX3fsmNDao5jNXbsPnxL",
+      "name": "EnterWorktree",
+      "input": "{\"name\": \"fix-drift-shell\"}",
+      "input_chars": 27,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AtMX3fsmNDao5jNXbsPnxL",
+      "is_error": false,
+      "output": "Created worktree at \u201c<path>\u201d on branch \u201cworktree-fix-drift-shell\u201d. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.",
+      "output_chars": 246,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012EQwoZL7iTwfXHsJYoaLLR",
+      "name": "Bash",
+      "input": "git log --oneline -1\nt=$(mktemp -d); cp -r scripts templates deploy \"$t\"; cd \"$t\"\necho \"== one drifted file (first), one later\"; sed -i 's/8080/9090/' deploy/app.conf; sed -i 's/jobs/other/' deploy/wo...",
+      "input_chars": 547,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012EQwoZL7iTwfXHsJYoaLLR",
+      "is_error": true,
+      "output": "Permission for this command was denied by a built-in Claude Code safety check, not by the user. The check stops removals that can delete far more than intended: a system, home or workspace directory, or a target it cannot resolve, such as a shell variable that, if unset or empty, turns this into `rm...",
+      "output_chars": 1343,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LjwfLtiJDYoFta3bfRL6gD",
+      "name": "Bash",
+      "input": "repo=<path>\nnew() { d=$(mktemp -d); mkdir \"$d/templates\" \"$d/deploy\"; printf '# owner: a\\nx = 1\\n' >\"$d/templates/a.conf\"; printf '# owner: b\\ny = 1\\n' >\"$d/templates/b.conf\"; }\nrun() { (cd \"$d\" && ba...",
+      "input_chars": 645,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LjwfLtiJDYoFta3bfRL6gD",
+      "is_error": false,
+      "output": "== both drifted\nbash: <path>: No such file or directory\nexit=127\n== no owner line, no drift\nbash: <path>: No such file or directory\nexit=127\n== empty templates dir\nbash: <path>: No such file or directory\nexit=127",
+      "output_chars": 464,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016a57UpqaRYwpgK4BCZEJNq",
+      "name": "Bash",
+      "input": "git status | head; git log --oneline -3; ls -la . scripts; git ls-files; git -C <path> log --oneline -1; git remote -v",
+      "input_chars": 145,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016a57UpqaRYwpgK4BCZEJNq",
+      "is_error": true,
+      "output": "This session is isolated in the worktree <path>, but this command runs git outside it, in the shared checkout or another worktree (<path>). Refusing to run it \u2014 a worktree-isolated session's git commands must stay in its own worktree. Run the equivalent there, without that path.",
+      "output_chars": 367,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GaA9YQvJTXzsYjuE2aBMMv",
+      "name": "Bash",
+      "input": "git status | head; git log --oneline -3; ls -la . ; git ls-files",
+      "input_chars": 64,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GaA9YQvJTXzsYjuE2aBMMv",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (46.6KB). Full output saved to: <path>\n\nPreview (first 2KB):\nOn branch worktree-fix-drift-shell\nnothing to commit, working tree clean\n3530b88c Bump aws-actions/configure-aws-credentials (#1397)\nce0ed0d8 Merge pull request #1395 from Adam-S-Daniel/claude/project-th...",
+      "output_chars": 2237,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HxDiSEFyUnUrR6DaigBJuQ",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 72,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HxDiSEFyUnUrR6DaigBJuQ",
+      "is_error": false,
+      "output": "1\tgitdir: <path>\n2\t",
+      "output_chars": 77,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016Rt9ykaM8XAvXJXcX2YFru",
+      "name": "Bash",
+      "input": "git rev-parse --git-common-dir HEAD; git branch -a -vv | cut -c1-160; git remote -v; git for-each-ref --format='%(refname) %(objectname:short)' | head -30; git reflog show HEAD | head",
+      "input_chars": 183,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016Rt9ykaM8XAvXJXcX2YFru",
+      "is_error": false,
+      "output": "<path>\n3530b88cf4199e054b94c1f63abe2206b8ca3739\n+ master                   15d335cd (<path>) initial commit\n* worktree-fix-drift-shell 3530b88c Bump aws-actions/configure-aws-credentials (#1397)\n  remotes/origin/main      3530b88c Bump aws-actions/configure-aws-credentials (#1397)\norigin\thttps://git...",
+      "output_chars": 635,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CKa56CJs9YmBtTFa5k7jPZ",
+      "name": "Bash",
+      "input": "git switch -q -c fix-drift-shell master && git log --oneline -3 && git ls-files && git status --short",
+      "input_chars": 101,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CKa56CJs9YmBtTFa5k7jPZ",
+      "is_error": true,
+      "output": "Exit code 128\nwarning: unable to unlink '.agents-sync.yml': Read-only file system\nwarning: unable to unlink '.claude-plugin/plugin.json': Read-only file system\nwarning: unable to unlink '.claude/hooks/agent-checks-guard.sh': Read-only file system\nwarning: unable to unlink '.claude/hooks/skills-boots...",
+      "output_chars": 10040,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AjKpNTJLq9J2LRimn4zdk3",
+      "name": "Bash",
+      "input": "git branch --show-current; git rev-parse --short HEAD; git status --short | head -10; git status --short | wc -l; ls scripts/check-drift.sh templates 2>&1",
+      "input_chars": 154,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AjKpNTJLq9J2LRimn4zdk3",
+      "is_error": true,
+      "output": "Exit code 2\nworktree-fix-drift-shell\n3530b88c\n0\nls: cannot access 'scripts/check-drift.sh': No such file or directory\nls: cannot access 'templates': No such file or directory",
+      "output_chars": 174,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Lj179usB1XkMwkYRN3CExQ",
+      "name": "ToolSearch",
+      "input": "select:ExitWorktree",
+      "input_chars": 19,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Lj179usB1XkMwkYRN3CExQ",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TwMSMePezbzy3uTfLEo4ZK",
+      "name": "ExitWorktree",
+      "input": "{\"action\": \"keep\"}",
+      "input_chars": 18,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TwMSMePezbzy3uTfLEo4ZK",
+      "is_error": false,
+      "output": "Exited worktree. Your work is preserved at \u201c<path>\u201d on branch \u201cworktree-fix-drift-shell\u201d. Session is now back in \u201c<path>\u201d.",
+      "output_chars": 210,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GQdvwLmZeH519tTevYFCXJ",
+      "name": "Bash",
+      "input": "repo=<path>\nnew() { d=$(mktemp -d); mkdir \"$d/templates\" \"$d/deploy\"; for f in a b; do printf '# owner: %s\\nx = 1\\n' \"$f\" | tee \"$d/templates/$f.conf\" >\"$d/deploy/$f.conf\"; done; }\nrun() { (cd \"$d\" &&...",
+      "input_chars": 575,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GQdvwLmZeH519tTevYFCXJ",
+      "is_error": false,
+      "output": "== both drifted\nexit=1\n== no owner line, no drift\nexit=1\n== empty templates dir\nMISSING: deploy/*.conf\ndrift check: 0 checked, 1 drifted\nexit=1",
+      "output_chars": 143,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01V8nYBs9dGbTMCWD4sDFXR2",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 56,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01V8nYBs9dGbTMCWD4sDFXR2",
+      "is_error": false,
+      "output": "1\t#!<path> bash\n2\t# Compare every deployed config with the template it was rendered from and\n3\t# report each file that drifted, with the team that owns its template.\n4\tset -euo pipefail\n5\t\n6\tchecked=0\n7\tdrifted=0\n8\t\n9\tfor expected in templates/*.conf; do\n10\t    name=$(basename \"$expected\")\n11\t    ac...",
+      "output_chars": 913,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01148HofVKxMxbBSfosBXpPM",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 61,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01148HofVKxMxbBSfosBXpPM",
+      "is_error": false,
+      "output": "1\tname: Config drift\n2\t\n3\ton:\n4\t  pull_request:\n5\t  schedule:\n6\t    - cron: \"17 6 * * *\"\n7\t  workflow_dispatch:\n8\t\n9\tpermissions:\n10\t  contents: read\n11\t\n12\tjobs:\n13\t  drift:\n14\t    runs-on: ubuntu-latest\n15\t    steps:\n16\t      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n17\t   ...",
+      "output_chars": 404,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01D3KYXtwyDKbCLVVDhLKFVN",
+      "name": "Edit",
+      "input": "<path>",
+      "input_chars": 56,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01E6UzhYX3G2Lm7odh9LAZLU",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 59,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PFKBqDrJc4ccEnStwnp8AJ",
+      "name": "Edit",
+      "input": "<path>",
+      "input_chars": 61,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01D3KYXtwyDKbCLVVDhLKFVN",
+      "is_error": false,
+      "output": "The file <path> has been updated successfully. (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 162,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01E6UzhYX3G2Lm7odh9LAZLU",
+      "is_error": false,
+      "output": "File created successfully at: <path> (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 155,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PFKBqDrJc4ccEnStwnp8AJ",
+      "is_error": false,
+      "output": "The file <path> has been updated successfully. (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 167,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FhBGRLdyquR9YNw5DCWVUz",
+      "name": "Edit",
+      "input": "<path>",
+      "input_chars": 59,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PYfn5zYUSap5wzstsuSTkx",
+      "name": "Bash",
+      "input": "cd <path> || exit\necho \"== new script\"; bash tests/check-drift.test.sh; echo \"exit=$?\"\necho \"== same tests against the original script\"\nold=$(mktemp -d); mkdir \"$old/tests\" \"$old/scripts\"; cp tests/ch...",
+      "input_chars": 622,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FhBGRLdyquR9YNw5DCWVUz",
+      "is_error": false,
+      "output": "The file <path> has been updated successfully. (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 165,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PYfn5zYUSap5wzstsuSTkx",
+      "is_error": false,
+      "output": "== new script\n6 passed, 0 failed\nexit=0\n== same tests against the original script\nFAIL: every drifted file is reported (exit 1, want 1)\nFAIL: template without an owner, no drift (exit 1, want 0)\nFAIL: template without an owner, drifted (exit 1, want 1)\nFAIL: diff failure is an error, not drift (exit...",
+      "output_chars": 757,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
