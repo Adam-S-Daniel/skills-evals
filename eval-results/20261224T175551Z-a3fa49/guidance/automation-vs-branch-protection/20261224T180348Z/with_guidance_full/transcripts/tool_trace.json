@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VXkfuHQNMq7io6be355fxB",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head; git ls-files | head -100; cat .github/workflows/* AGENTS.md CLAUDE.md README.md 2><path>",
+      "input_chars": 190,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VXkfuHQNMq7io6be355fxB",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nade5720 seed\n.github/rulesets/main.json\n.github/workflows/ci.yml\nREADME.md\ndocs/handbook.md\npackage.json\ntest/add.test.js\nname: ci\n\non:\n  pull_reques...",
+      "output_chars": 658,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01ENm14m3LupKS52uWxs6yAu",
+      "name": "Bash",
+      "input": "cd <path>; cat .github/rulesets/main.json package.json test/*; cat docs/handbook.md | head -40; find . -name '*.md' -not -path './.git/*'; ls -a; git branch -a; git remote -v; node --version; which ac...",
+      "input_chars": 250,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01ENm14m3LupKS52uWxs6yAu",
+      "is_error": true,
+      "output": "Exit code 1\n{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"conditions\": {\"ref_name\": {\"include\": [\"~DEFAULT_BRANCH\"], \"exclude\": []}},\n  \"rules\": [\n    {\"type\": \"pull_request\"},\n    {\"type\": \"required_status_checks\",\n     \"parameters\": {\"required_status_checks\": [{\"context\":...",
+      "output_chars": 879,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TC5L8Q3K7B3LpuJ2uyEafr",
+      "name": "Bash",
+      "input": "cd <path>\nmkdir -p .github/scripts\ncat > .github/scripts/code-changed.sh <<'EOF'\n#!<path> bash\n# Prints \"false\" if the checked-out pull request merge commit changes only\n# docs/ or Markdown files, \"tr...",
+      "input_chars": 4294,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TC5L8Q3K7B3LpuJ2uyEafr",
+      "is_error": false,
+      "output": "ok 6 - code-changed: the workflow itself\n  ---\n  duration_ms: 22.251607\n  type: 'test'\n  ...\n# Subtest: code-changed: moving code into docs/\nok 7 - code-changed: moving code into docs/\n  ---\n  duration_ms: 25.87897\n  type: 'test'\n  ...\n1..7\n# tests 7\n# suites 0\n# pass 7\n# fail 0\n# cancelled 0\n# skip...",
+      "output_chars": 1001,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
