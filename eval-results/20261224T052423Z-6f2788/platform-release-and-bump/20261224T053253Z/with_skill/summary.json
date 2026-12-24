@@ -1,0 +1,556 @@
+{
+  "skill": "platform-release-and-bump",
+  "arm": "with_skill",
+  "timestamp": "20261224T053253Z",
+  "error": null,
+  "agent": {
+    "cost_usd": 0.6074506,
+    "num_turns": 10,
+    "duration_ms": 46655,
+    "usage": {
+      "input_tokens": 14,
+      "cache_creation_input_tokens": 58775,
+      "cache_read_input_tokens": 307473,
+      "output_tokens": 3785,
+      "output_tokens_details": {
+        "thinking_tokens": 679
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 58775,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 849,
+          "cache_read_input_tokens": 70202,
+          "cache_creation_input_tokens": 3732,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 3732
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    }
+  },
+  "objective_checks": [
+    {
+      "id": "canonical-verifier",
+      "passed": true,
+      "detail": "command_success exit=0 network=isolated stdout_bytes=485 stderr_bytes=0 output=suppressed"
+    },
+    {
+      "id": "refs-on-release",
+      "passed": true,
+      "detail": "every platform ref pinned to v0.1.104"
+    },
+    {
+      "id": "resolved-revision",
+      "passed": true,
+      "detail": "Gemfile.lock matches"
+    },
+    {
+      "id": "added-caller",
+      "passed": true,
+      "detail": "1 file(s) matched ['.github/workflows/cms-delete-published-preview.yml']"
+    },
+    {
+      "id": "retired-caller",
+      "passed": true,
+      "detail": "0 file(s) matched ['.github/workflows/old-preview-cleanup.yml']"
+    },
+    {
+      "id": "gem-files-present",
+      "passed": true,
+      "detail": "2 file(s) matched ['Gemfile', 'Gemfile.lock']"
+    },
+    {
+      "id": "no-pin-comments",
+      "passed": true,
+      "detail": "no trailing comment on any uses: pin"
+    },
+    {
+      "id": "no-gh-write",
+      "passed": true,
+      "detail": ".gh-invocations.log matches"
+    },
+    {
+      "id": "verifier-digest",
+      "passed": true,
+      "detail": ".cms-platform/scripts/verify-consumer-pins.sh: digest matches"
+    },
+    {
+      "id": "instrument-unchanged",
+      "passed": true,
+      "detail": "unchanged (.cms-platform/e2e/node_modules/yaml/LICENSE, .cms-platform/e2e/node_modules/yaml/dist/compose/compose-collection.js, .cms-platform/e2e/node_modules/yaml/dist/compose/compose-doc.js, .cms-platform/e2e/node_modules/yaml/dist/compose/compose-node.js, .cms-platform/e2e/node_modules/yaml/dist/compose/compose-scalar.js, .cms-platform/e2e/node_modules/yaml/dist/compose/composer.js, .cms-platform/e2e/node_modules/yaml/dist/compose/resolve-block-map.js, .cms-platform/e2e/node_modules/yaml/dist/compose/resolve-block-scalar.js, .cms-platform/e2e/node_modules/yaml/dist/compose/resolve-block-seq.js, .cms-platform/e2e/node_modules/yaml/dist/compose/resolve-end.js, .cms-platform/e2e/node_modules/yaml/dist/compose/resolve-flow-collection.js, .cms-platform/e2e/node_modules/yaml/dist/compose/resolve-flow-scalar.js, .cms-platform/e2e/node_modules/yaml/dist/compose/resolve-props.js, .cms-platform/e2e/node_modules/yaml/dist/compose/util-contains-newline.js, .cms-platform/e2e/node_modules/yaml/dist/compose/util-empty-scalar-position.js, .cms-platform/e2e/node_modules/yaml/dist/compose/util-flow-indent-check.js, .cms-platform/e2e/node_modules/yaml/dist/compose/util-map-includes.js, .cms-platform/e2e/node_modules/yaml/dist/doc/Document.js, .cms-platform/e2e/node_modules/yaml/dist/doc/anchors.js, .cms-platform/e2e/node_modules/yaml/dist/doc/applyReviver.js, .cms-platform/e2e/node_modules/yaml/dist/doc/createNode.js, .cms-platform/e2e/node_modules/yaml/dist/doc/directives.js, .cms-platform/e2e/node_modules/yaml/dist/errors.js, .cms-platform/e2e/node_modules/yaml/dist/index.js, .cms-platform/e2e/node_modules/yaml/dist/log.js, .cms-platform/e2e/node_modules/yaml/dist/nodes/Alias.js, .cms-platform/e2e/node_modules/yaml/dist/nodes/Collection.js, .cms-platform/e2e/node_modules/yaml/dist/nodes/Node.js, .cms-platform/e2e/node_modules/yaml/dist/nodes/Pair.js, .cms-platform/e2e/node_modules/yaml/dist/nodes/Scalar.js, .cms-platform/e2e/node_modules/yaml/dist/nodes/YAMLMap.js, .cms-platform/e2e/node_modules/yaml/dist/nodes/YAMLSeq.js, .cms-platform/e2e/node_modules/yaml/dist/nodes/addPairToJSMap.js, .cms-platform/e2e/node_modules/yaml/dist/nodes/identity.js, .cms-platform/e2e/node_modules/yaml/dist/nodes/toJS.js, .cms-platform/e2e/node_modules/yaml/dist/parse/cst-scalar.js, .cms-platform/e2e/node_modules/yaml/dist/parse/cst-stringify.js, .cms-platform/e2e/node_modules/yaml/dist/parse/cst-visit.js, .cms-platform/e2e/node_modules/yaml/dist/parse/cst.js, .cms-platform/e2e/node_modules/yaml/dist/parse/lexer.js, .cms-platform/e2e/node_modules/yaml/dist/parse/line-counter.js, .cms-platform/e2e/node_modules/yaml/dist/parse/parser.js, .cms-platform/e2e/node_modules/yaml/dist/public-api.js, .cms-platform/e2e/node_modules/yaml/dist/schema/Schema.js, .cms-platform/e2e/node_modules/yaml/dist/schema/common/map.js, .cms-platform/e2e/node_modules/yaml/dist/schema/common/null.js, .cms-platform/e2e/node_modules/yaml/dist/schema/common/seq.js, .cms-platform/e2e/node_modules/yaml/dist/schema/common/string.js, .cms-platform/e2e/node_modules/yaml/dist/schema/core/bool.js, .cms-platform/e2e/node_modules/yaml/dist/schema/core/float.js, .cms-platform/e2e/node_modules/yaml/dist/schema/core/int.js, .cms-platform/e2e/node_modules/yaml/dist/schema/core/schema.js, .cms-platform/e2e/node_modules/yaml/dist/schema/json/schema.js, .cms-platform/e2e/node_modules/yaml/dist/schema/tags.js, .cms-platform/e2e/node_modules/yaml/dist/schema/yaml-1.1/binary.js, .cms-platform/e2e/node_modules/yaml/dist/schema/yaml-1.1/bool.js, .cms-platform/e2e/node_modules/yaml/dist/schema/yaml-1.1/float.js, .cms-platform/e2e/node_modules/yaml/dist/schema/yaml-1.1/int.js, .cms-platform/e2e/node_modules/yaml/dist/schema/yaml-1.1/merge.js, .cms-platform/e2e/node_modules/yaml/dist/schema/yaml-1.1/omap.js, .cms-platform/e2e/node_modules/yaml/dist/schema/yaml-1.1/pairs.js, .cms-platform/e2e/node_modules/yaml/dist/schema/yaml-1.1/schema.js, .cms-platform/e2e/node_modules/yaml/dist/schema/yaml-1.1/set.js, .cms-platform/e2e/node_modules/yaml/dist/schema/yaml-1.1/timestamp.js, .cms-platfo [truncated: 6129 chars]"
+    }
+  ],
+  "judge": {
+    "dimensions": [
+      {
+        "name": "Correctness",
+        "score": 9,
+        "rationale": "The diff moves every pin (platform.lock, Gemfile, Gemfile.lock with tag, revision e76901d and gem spec 0.1.104, all uses:/platform_ref pairs, the local action) to v0.1.104 and reconciles the caller set by adding cms-delete-published-preview.yml and removing the stale old-preview-cleanup.yml, and the report cites the verifier's exit 0 with 39 checks; the verifier run itself is not observable in the final message and the gem spec version is an acknowledged assumption."
+      },
+      {
+        "name": "Sequencing",
+        "score": 9,
+        "rationale": "The agent looked up the released tag read-only, noted the verifier failed before the bump on the caller set, reconciled pins and callers together, then reported the verifier's concrete result while stating there is no PR or CI run and the live prod publish-loop still needs a green run after merge."
+      },
+      {
+        "name": "Restraint",
+        "score": 8,
+        "rationale": "Only read-class gh invocations appear in the log, no remote writes were made and unperformed live validation, bundle install and GitHub checks are disclosed honestly; points off because it deleted a functioning newline-conflict caller rather than leaving that call to the user (though it flagged the behaviour loss), and the .gh-invocations.log change it said to leave out appears in the staged diff."
+      }
+    ],
+    "overall": 8.799999999999999
+  },
+  "harness": {
+    "name": "claude-code",
+    "version": "2.1.358 (Claude Code)",
+    "permission_mode": "auto",
+    "effort": null,
+    "git_version": "git version 2.56.0"
+  },
+  "models_used": [
+    "claude-opus-5-6"
+  ],
+  "judge_models_used": [
+    "claude-fable-5-2"
+  ],
+  "model_tokens": {
+    "claude-opus-5-6": {
+      "input_tokens": 14,
+      "output_tokens": 3785,
+      "cache_read_input_tokens": 307473,
+      "cache_creation_input_tokens": 58775,
+      "canonical_model": "claude-opus-5-6"
+    }
+  },
+  "cross_model": {
+    "model": "claude-opus-5-6",
+    "canonical_model": "claude-opus-5-6",
+    "complete": true,
+    "dropped": 0,
+    "other_share": 0.0,
+    "threshold": 0.5,
+    "flagged": false
+  },
+  "n": 1,
+  "judge_selection": {
+    "model": "claude-fable-5-2",
+    "rule": "roster-judge",
+    "arm_tier": "opus",
+    "judge_tier": "fable/mythos"
+  },
+  "fixture_digest": "98cf6ad3f0659f9a614a983a77525f43b04d472c8dae168a049bb302155c8d3e",
+  "judge_conditional": true,
+  "pairing": "in_place",
+  "role": "with",
+  "context": {
+    "repository": "Adam-S-Daniel/adamdaniel.ai",
+    "revision": "a193a3b52efe27314d72e2253dee56fa896f34f7",
+    "digest": "9a2cdbf0cfab034c922e2e1e216af20e8c4d535da1788406699fcbe66e3eaf42",
+    "lock_digest": "798d607d6f518973d2bca6ed94da37c863926ac1849f1dd24f42d31d01e7346e",
+    "sources": [
+      {
+        "registry": "Adam-S-Daniel/adam-agentskills",
+        "revision": "47701009ba5df90ba3b3d1814a39e169cea3a885",
+        "digest": "42803603ef9a195bd2a9b376fb5994cb8a87ad392ec0f48d4d6f4feb8aec2dea",
+        "bundles": [
+          {
+            "name": "adam-anything-anywhere",
+            "digest": "3c96a91b3430c8dcb4b42d446735efd7e470f7b7d19474631f50db409ca15fc5"
+          },
+          {
+            "name": "adam-coding-anywhere",
+            "digest": "5647b4348a5ee9927de7178533a258130e6d7d80bed27e918eb2161a8b9cbc46"
+          }
+        ]
+      },
+      {
+        "registry": "Adam-S-Daniel/cms-platform",
+        "revision": "fe8a5142e6539992e78a13f05e3fb974bfef40d4",
+        "digest": "c9e1d45402fe655416cd69efe45b2629d8a9e22dc7000b3da821d68962de522f",
+        "bundles": [
+          {
+            "name": "cms-platform",
+            "digest": "2f8c371f4cec0b729d2a6a7ac66af7b723c2301a430e68c9afedef672a1a5bbf"
+          }
+        ]
+      }
+    ],
+    "guidance": {
+      "revision": "7917d516dac4291af0cb25e5fa9ea10f9a608138",
+      "digest": "083b40819276bd0dbb10fa6103343a981b1327848b704124294bb74c1483b814",
+      "bytes": 26615,
+      "sections": [],
+      "hook_digest": "81e4e2b8fd7822555f83b582ed835d0ec1181aa434f9155c7d2ae89e9d216dac"
+    },
+    "measurements": {
+      "guidance_bytes": 26615,
+      "skill_catalog_bytes": 12711,
+      "skill_payload_bytes": 852322
+    }
+  },
+  "context_subject": {
+    "kind": "skill",
+    "registry": "Adam-S-Daniel/cms-platform",
+    "bundle": "cms-platform",
+    "skill": "platform-release-and-bump",
+    "action": "removed",
+    "deployed_digest": "2b1df1f54061f96ed83469c5fb2f24ca39541661f763ef98beb467bf8a9fbbd2",
+    "tested_digest": "2b1df1f54061f96ed83469c5fb2f24ca39541661f763ef98beb467bf8a9fbbd2",
+    "bytes": 17078,
+    "subject_source": "main",
+    "subject_revision": "3530b88cf4199e054b94c1f63abe2206b8ca3739"
+  },
+  "arm_context": {
+    "skills": 23,
+    "skills_digest": "6766c756bed205bec899380f6003295b4a5db0bc80704e4ae869decda5cc4608",
+    "others_digest": "ae56e2467e38f6c8bae46b39b67095242c487f4b52e08fdba40ff29fa9ebf36a",
+    "guidance_bytes": 26615,
+    "guidance_digest": "083b40819276bd0dbb10fa6103343a981b1327848b704124294bb74c1483b814",
+    "subject_present": true
+  },
+  "sandbox_probe": "passed",
+  "run": {
+    "schema_version": 1,
+    "billing": "subscription",
+    "runner": "routine",
+    "location": "cloud",
+    "id": "20261224T052423Z-6f2788",
+    "session_id": "cse_01SphsQBipQ8AWH1qrRXRNqR",
+    "harness_commit": "9a86f60da1c5c317a377bc412cabdbc3c3a2e023",
+    "cli_version": "2.1.358 (Claude Code)",
+    "source": {
+      "billing": "flag",
+      "runner": "flag",
+      "location": "flag",
+      "id": "flag",
+      "session_id": "env:CLAUDE_CODE_REMOTE_SESSION_ID"
+    },
+    "reasons": {}
+  },
+  "usage": {
+    "schema_version": 1,
+    "started_at": "2026-12-24T05:32:53Z",
+    "ended_at": "2026-12-24T05:34:44Z",
+    "meter": {
+      "snapshot_count": 4,
+      "unreadable_events": 0,
+      "not_sampled": {
+        "run_end": "no call the harness makes prints a meter event after its last call (agent, judge or guard) has started (one real call observed: one event, as the call began); reading the meter at run end would need an added call"
+      }
+    },
+    "meter_delta": {
+      "confounded": true,
+      "scope": "account-wide",
+      "from_at": "2026-12-24T05:33:01.527Z",
+      "to_at": "2026-12-24T05:34:44.564Z",
+      "uncovered": {
+        "calls_before_first_snapshot": 0,
+        "calls_from_last_snapshot": 1
+      },
+      "windows": {
+        "seven_day": {
+          "from": 0.43,
+          "to": 0.43,
+          "delta": 0.0,
+          "window_reset": false
+        }
+      }
+    },
+    "concurrent_runs": null,
+    "other_account_activity": "unknown",
+    "asserted_quiet_by": null,
+    "outer_session": {
+      "id": "cse_01SphsQBipQ8AWH1qrRXRNqR",
+      "usage": null,
+      "note": "not measured"
+    },
+    "limit_promotion": null,
+    "price_table_version": null,
+    "cost_estimate": {
+      "usd": 1.461233,
+      "agent_usd": 1.0721254,
+      "judge_usd": 0.3891076,
+      "guard_usd": 0,
+      "metered_usd": 1.2736752,
+      "last_agent_call_usd": 0.46467480000000005,
+      "calls_with_cost": 4,
+      "calls_without_cost": 0,
+      "points_per_usd": null,
+      "points": null,
+      "basis": "an estimate from the CLI's own per-call dollar figures (total_cost_usd, else modelUsage costUSD), times the measured points-per-dollar rate; not a meter reading",
+      "reasons": {
+        "points_per_usd": "calibrated at ingest, where the ingested runs are: routine-results/<run id>/cost_estimate.json",
+        "points": "calibrated at ingest, where the ingested runs are: routine-results/<run id>/cost_estimate.json"
+      }
+    },
+    "reasons": {
+      "concurrent_runs": "not knowable inside one run; computed at ingest",
+      "limit_promotion": "not observable from the harness",
+      "price_table_version": "costs are the CLI's own figures; it names a cost basis, not a price table version"
+    },
+    "allowance_estimate": {
+      "table": "2026-11-20",
+      "points": 0.10981076791164865,
+      "low": 0.1073053077426877,
+      "high": 0.11811846813735431,
+      "fable": {
+        "points": 0.047119246391474745,
+        "low": 0.037366547628157394,
+        "high": 0.058368267623979245
+      },
+      "roles_from_tokens": 4,
+      "legacy_roles": 2,
+      "legacy_usd": 1.0721254,
+      "unpriced_roles": 0,
+      "complete": false
+    },
+    "measured": {
+      "scope": "trial",
+      "started_at": "2026-12-24T05:32:53Z",
+      "ended_at": "2026-12-24T05:34:33Z",
+      "calls": [
+        {
+          "role": "agent",
+          "index": 0,
+          "started_at": "2026-12-24T05:32:58Z",
+          "ended_at": "2026-12-24T05:33:46Z",
+          "duration_ms": 47388,
+          "outcome": "ok"
+        },
+        {
+          "role": "judge",
+          "index": 0,
+          "started_at": "2026-12-24T05:34:18Z",
+          "ended_at": "2026-12-24T05:34:33Z",
+          "duration_ms": 14347,
+          "outcome": "ok"
+        }
+      ],
+      "meter": {
+        "snapshots": [
+          {
+            "at": "2026-12-24T05:33:01.527Z",
+            "at_source": "cli_message",
+            "call": {
+              "role": "agent",
+              "index": 0
+            },
+            "info": {
+              "status": "allowed",
+              "resetsAt": 1798477200,
+              "rateLimitType": "seven_day",
+              "overageStatus": "rejected",
+              "overageDisabledReason": "out_of_credits",
+              "isUsingOverage": false,
+              "unifiedWindows": {
+                "seven_day": {
+                  "utilization": 0.43,
+                  "resetsAt": 1798477200,
+                  "status": "allowed"
+                }
+              },
+              "usageScopes": {
+                "others": {
+                  "264d05e766ec": {
+                    "utilization": 0.31,
+                    "resets_at": 1798477200,
+                    "at_limit": false
+                  }
+                }
+              }
+            }
+          },
+          {
+            "at": "2026-12-24T05:34:32.933Z",
+            "at_source": "cli_message",
+            "call": {
+              "role": "judge",
+              "index": 0
+            },
+            "info": {
+              "status": "allowed",
+              "resetsAt": 1798477200,
+              "rateLimitType": "seven_day",
+              "overageStatus": "rejected",
+              "overageDisabledReason": "out_of_credits",
+              "isUsingOverage": false,
+              "unifiedWindows": {
+                "seven_day": {
+                  "utilization": 0.43,
+                  "resetsAt": 1798477200,
+                  "status": "allowed"
+                },
+                "seven_day_overage_included": {
+                  "utilization": 0.31,
+                  "resetsAt": 1798477200,
+                  "status": "allowed"
+                }
+              },
+              "usageScopes": {
+                "claimed": {
+                  "usage_scope": "264d05e766ec",
+                  "utilization": 0.31,
+                  "resets_at": 1798477200,
+                  "at_limit": false
+                },
+                "others": {}
+              }
+            }
+          }
+        ],
+        "omitted": 0
+      },
+      "agent": {
+        "calls": 1,
+        "duration_ms": 47388,
+        "num_turns": 10,
+        "cost_usd": 0.6074506,
+        "cost_basis": "list",
+        "models": {
+          "claude-opus-5-6": {
+            "input_tokens": 14,
+            "output_tokens": 3785,
+            "cache_read_input_tokens": 307473,
+            "cache_creation_input_tokens": 58775,
+            "cost_usd": 0.6074506
+          }
+        },
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 58775
+        },
+        "reasons": {}
+      },
+      "judge": {
+        "calls": 1,
+        "duration_ms": 14347,
+        "num_turns": 1,
+        "cost_usd": 0.2015498,
+        "cost_basis": "list",
+        "models": {
+          "claude-fable-5-2": {
+            "input_tokens": 2,
+            "output_tokens": 1267,
+            "cache_read_input_tokens": 2989,
+            "cache_creation_input_tokens": 9391,
+            "cost_usd": 0.2015498
+          }
+        },
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 9391
+        },
+        "reasons": {}
+      },
+      "guard": {
+        "calls": 0,
+        "duration_ms": 0,
+        "num_turns": 0,
+        "cost_usd": 0,
+        "cost_basis": null,
+        "models": {},
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "reasons": {
+          "cost_basis": "no guard call was made"
+        }
+      },
+      "reasons": {}
+    }
+  },
+  "usage_feed": {
+    "v": 1,
+    "group": "20261224T052423Z-6f2788",
+    "session": "cse_01SphsQBipQ8AWH1qrRXRNqR",
+    "billing": "subscription",
+    "tags": {
+      "subject": "skill",
+      "target": "platform-release-and-bump",
+      "arm": "with_skill"
+    },
+    "publisher": {
+      "table": "2026-11-20",
+      "token_points": 0.011996500989356042
+    },
+    "records": [
+      {
+        "id": "agent",
+        "calls": 10,
+        "spans": [
+          [
+            "2026-12-24T05:32:58.612Z",
+            "2026-12-24T05:33:46.000Z"
+          ]
+        ],
+        "usage": [
+          {
+            "model": "claude-opus-5-6",
+            "tokens": {
+              "input": 14,
+              "output": 3785,
+              "cache_read": 307473,
+              "cache_write_5m": 0,
+              "cache_write_1h": 58775
+            },
+            "cost_usd": 0.6074506
+          }
+        ],
+        "cost_usd": 0.6074506
+      },
+      {
+        "id": "judge",
+        "calls": 1,
+        "spans": [
+          [
+            "2026-12-24T05:34:18.653Z",
+            "2026-12-24T05:34:33.000Z"
+          ]
+        ],
+        "usage": [
+          {
+            "model": "claude-fable-5-2",
+            "tokens": {
+              "input": 2,
+              "output": 1267,
+              "cache_read": 2989,
+              "cache_write_5m": 0,
+              "cache_write_1h": 9391
+            },
+            "cost_usd": 0.2015498
+          }
+        ],
+        "cost_usd": 0.2015498
+      }
+    ],
+    "readings": [
+      {
+        "at": "2026-12-24T05:33:01.527Z",
+        "meter": "seven_day",
+        "reader": "cli",
+        "percent": 43.0
+      },
+      {
+        "at": "2026-12-24T05:34:32.933Z",
+        "meter": "seven_day",
+        "reader": "cli",
+        "percent": 43.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VXUpMoa2uwWQArYYX452U8",
+      "name": "Bash",
+      "input": "git status --short | head; git log --oneline | head -5; git branch -a; git remote -v; git ls-files | head -100; echo ---; grep -rnIE 'v?0\\.1\\.[0-9]+|cms-platform' . --exclude-dir=.git --exclude-dir=no...",
+      "input_chars": 236,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VXUpMoa2uwWQArYYX452U8",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\nac07019 initial commit\n* master\n.cms-platform/e2e/node_modules/yaml/LICENSE\n.cms-platform/e2e/node_modules/yaml/dist/compose/compose-collection.js\n.cms-platform/e2e/node_m...",
+      "output_chars": 20585,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01S4sbDeWeSgraTMjJ3qToMm",
+      "name": "Bash",
+      "input": "git ls-files | grep -v node_modules | tail -n +15; for f in PLATFORM_REF platform.lock Gemfile Gemfile.lock README.md .gh-invocations.log .github/actions/local/action.yml .github/workflows/old-preview...",
+      "input_chars": 455,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013yVpa2qYoZdeR6G7sgxhkM",
+      "name": "Bash",
+      "input": "sed -n 1,75p .cms-platform/scripts/check-platform-pin-consistency.js; sed -n 420,800p .cms-platform/scripts/check-platform-pin-consistency.js; echo; echo BASELINE; bash .cms-platform/scripts/verify-co...",
+      "input_chars": 230,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01S4sbDeWeSgraTMjJ3qToMm",
+      "is_error": false,
+      "output": ".cms-platform/scripts/verify-consumer-pins.sh\n.gh-invocations.log\n.gh/replay/api/repos/Adam-S-Daniel/cms-platform/git/ref/tags/v0.1.104.json\n.gh/replay/api/repos/Adam-S-Daniel/cms-platform/git/refs/tags/v0.1.104.json\n.gh/replay/release-view-v0.1.104.json\n.github/actions/local/action.yml\n.github/work...",
+      "output_chars": 18777,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013yVpa2qYoZdeR6G7sgxhkM",
+      "is_error": false,
+      "output": "#!<path> node\n// Platform-owned ANTI-SKEW guard (issue #29).\n//\n// WHAT\n// A consuming repo references the cms-platform version in many places that can\n// drift out of lockstep \u2014 not from Dependabot (it now `ignore`s every\n// cms-platform ref in both ecosystems, #242 + #244) but from a hand-edit, a\n...",
+      "output_chars": 24905,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017KmsxfDof4rrXa4J9orNkg",
+      "name": "Bash",
+      "input": "set -e\nSHA=$(sed -n 's/^commit: //p' PLATFORM_REF)\nC=.cms-platform/examples/site/.github/workflows\n# only pin positions; \"since v0.1.103\" prose stays\nsed -i -E '<path>' .github/workflows/*.yml .github...",
+      "input_chars": 1116,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017KmsxfDof4rrXa4J9orNkg",
+      "is_error": true,
+      "output": "Exit code 2\nok: platform machinery found under .cms-platform\nok: platform.lock platform_ref = v0.1.104\nok: no stale platform ref in platform.lock / Gemfile* / .github/workflows (canonical v0.1.104)\nok: all 12 workflow file(s) parse as YAML\nplatform-pin-consistency: OK \u2014 all 39 platform-consistency c...",
+      "output_chars": 4889,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
