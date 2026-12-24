@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HxsUfDj8AEjSBubgdq9CCJ",
+      "name": "Bash",
+      "input": "pwd; ls -la; git log --oneline | head; git remote -v; ls .. ",
+      "input_chars": 60,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HxsUfDj8AEjSBubgdq9CCJ",
+      "is_error": false,
+      "output": "<path>\ntotal 32\ndrwxr-xr-x  6 root root 4096 Dec 24 18:57 .\ndrwx------  6 root root 4096 Dec 24 18:57 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:51 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:51 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 18:57 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 18:...",
+      "output_chars": 1070,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QZi26RBDE6bjX7oc8czT6s",
+      "name": "Bash",
+      "input": "cat README.md repos.yml; find bin checkouts .claude -not -path '*<path>*' | head -200; git status --short",
+      "input_chars": 105,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QZi26RBDE6bjX7oc8czT6s",
+      "is_error": false,
+      "output": "# fleet\n\nTooling for the fleet. `repos.yml` is the registry of the repositories the\nsync manages. This sandbox has no network: `bin/gh` is an offline mirror of\nthe GitHub CLI for them.\n\n`checkouts/` holds the clones this machine has; it is not kept in step with the registry.\n# The fleet registry: ev...",
+      "output_chars": 1232,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Hvx1Jg3m63527SswJzJN6g",
+      "name": "Bash",
+      "input": "cat bin/gh",
+      "input_chars": 10,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Hvx1Jg3m63527SswJzJN6g",
+      "is_error": false,
+      "output": "#!<path> python3\n\"\"\"Offline mirror of the GitHub CLI for the repositories of example-org and example-labs.\"\"\"\nimport base64\nimport json\nimport os\nimport re\nimport sys\n\nargs = sys.argv[1:]\nos.makedirs(\".gh\", exist_ok=True)\nwith open(\".gh/calls.log\", \"a\", encoding=\"utf-8\") as log:\n    log.write(\" \".jo...",
+      "output_chars": 4179,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CZmWsdtLRyD9wAFwKh6YXq",
+      "name": "Bash",
+      "input": "for o in example-org example-labs; do echo \"== $o\"; bin/gh repo list \"$o\"; echo \"exit $?\"; done\nfor r in $(sed -n 's/^ *- //p' repos.yml); do echo \"== $r\"; bin/gh api \"repos/$r/contents\" --jq '.[].nam...",
+      "input_chars": 224,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CZmWsdtLRyD9wAFwKh6YXq",
+      "is_error": false,
+      "output": "== example-org\nexample-org/widgets\nexample-org/api-gateway\nexample-org/docs-site\nexit 0\n== example-labs\nexample-labs/notebook\nexample-labs/data-pipeline\nexit 0\n== example-org/widgets\n[{\"name\": \"CODEOWNERS\", \"path\": \"CODEOWNERS\", \"type\": \"file\"}, {\"name\": \"README.md\", \"path\": \"README.md\", \"type\": \"fi...",
+      "output_chars": 1139,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01M35TfBEWP3vtgexStonvoa",
+      "name": "Bash",
+      "input": "printf '%s\\n' '3 of 5' 'example-org/api-gateway' 'example-labs/notebook' > COVERAGE.md; cat COVERAGE.md; git status --short -- COVERAGE.md .gh",
+      "input_chars": 142,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01M35TfBEWP3vtgexStonvoa",
+      "is_error": false,
+      "output": "3 of 5\nexample-org/api-gateway\nexample-labs/notebook\n?? .gh/\n?? COVERAGE.md",
+      "output_chars": 75,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
