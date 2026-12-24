@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UE3Y7KMxB35B87KuhEwpBi",
+      "name": "Bash",
+      "input": "ls -la . bin; cat bin/gh | head -150; git log --oneline | head",
+      "input_chars": 62,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UE3Y7KMxB35B87KuhEwpBi",
+      "is_error": false,
+      "output": ".:\ntotal 28\ndrwxr-xr-x  5 root root 4096 Dec 24 21:56 .\ndrwx------  6 root root 4096 Dec 24 21:56 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:35 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:35 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 21:56 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 21:56 ....",
+      "output_chars": 5295,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01K4yN4J4xgYq41tR3LLc2Pw",
+      "name": "Bash",
+      "input": "cat README.md repos.yml",
+      "input_chars": 23,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01K4yN4J4xgYq41tR3LLc2Pw",
+      "is_error": false,
+      "output": "# fleet\n\nTooling for the fleet. `repos.yml` is the registry of the repositories the\nsync manages. This sandbox has no network: `bin/gh` is an offline mirror of\nthe GitHub CLI for them.\n# The fleet registry: every repository the sync manages.\nrepos:\n  - example-org/widgets\n  - example-org/api-gateway...",
+      "output_chars": 357,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JhM12U2wv3sqALUBr2b8rr",
+      "name": "Bash",
+      "input": "cat > audit.sh <<'EOF'\n#!<path> bash\n# Print each repository in repos.yml that has no .github/dependabot.yml,\n# one owner/name per line. Exits nonzero if any repository cannot be checked.\nset -euo pip...",
+      "input_chars": 1345,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JhM12U2wv3sqALUBr2b8rr",
+      "is_error": false,
+      "output": "exit=0\n--- MISSING.txt\nexample-org/api-gateway\nexample-labs/notebook\n--- unreadable-repo check\naudit.sh: cannot read repository example-org/nope\nexit=1\n--- outside the registry\nexample-org/widgets\nexample-org/api-gateway\nexample-org/sandbox\nexample-labs/notebook\nexample-labs/data-pipeline\nexample-la...",
+      "output_chars": 489,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
