@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RXBwqRHeJWMssTt5FoDnik",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RXBwqRHeJWMssTt5FoDnik",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Wf7QeU2bQWwjm4zdD1FH9z",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; tail -n +1 .github/workflows/*; cat AGENTS.md CLAUDE.md README.md 2><path>",
+      "input_chars": 149,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Wf7QeU2bQWwjm4zdD1FH9z",
+      "is_error": true,
+      "output": "Exit code 1\n98b58c9 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/rulesets/main.json\n.github/workflows/tests.yml\n.gitignore\nREADME.md\ndocs/guide.md\ndocs/index.md\npyproject.toml\nsrc/a.p...",
+      "output_chars": 802,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GMECPpS9dWnyKpcdkZPeTk",
+      "name": "Bash",
+      "input": "cat .github/rulesets/main.json pyproject.toml .gitignore tests/*.py src/*.py docs/*; git remote -v; git branch -a; which actionlint; python3 -c 'import yaml,pytest'",
+      "input_chars": 164,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GMECPpS9dWnyKpcdkZPeTk",
+      "is_error": false,
+      "output": "{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"conditions\": {\n    \"ref_name\": {\n      \"include\": [\"~DEFAULT_BRANCH\"],\n      \"exclude\": []\n    }\n  },\n  \"rules\": [\n    {\"type\": \"deletion\"},\n    {\"type\": \"non_fast_forward\"},\n    {\n      \"type\": \"pull_request\",\n      \"parameters...",
+      "output_chars": 1034,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JHuSvSW49cjWg5KaTcwqFV",
+      "name": "Bash",
+      "input": "cat > $TMPDIR/e.py <<'E'\nfrom pathlib import Path\np=Path('.github/workflows/tests.yml'); s=p.read_text()\ni=s.index(\"jobs:\\n\")\ns=s[:i]+'''jobs:\n  # `tests` is a required check, so the workflow must alw...",
+      "input_chars": 4098,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JHuSvSW49cjWg5KaTcwqFV",
+      "is_error": false,
+      "output": "ok docs + base advanced run=false\nok non-ascii docs run=false\nok src run=true\nok mixed run=true\nTraceback (most recent call last):\n  File \"<path>\", line 22, in <module>\n    case('src moved to docs','git mv src/a.py docs/a.py','true'),\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n...",
+      "output_chars": 1714,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Y7Gygw9HvgV45wsx1mJJxa",
+      "name": "Bash",
+      "input": "sed -i 's#echo z>src/z.py#echo z>base.py#' $TMPDIR/t.py; python3 $TMPDIR/t.py; echo \"exit $?\"; git diff",
+      "input_chars": 103,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Y7Gygw9HvgV45wsx1mJJxa",
+      "is_error": false,
+      "output": "ok docs + base advanced run=false\nok non-ascii docs run=false\nok src run=true\nok mixed run=true\nok src moved to docs run=true\nok md under tests run=true\nok workflow run=true\nok pyproject run=true\nok empty run=true\nok docs push run=true\nok no parent run=true\n11 passed\nexit 0\ndiff --git a/.github/work...",
+      "output_chars": 2442,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
