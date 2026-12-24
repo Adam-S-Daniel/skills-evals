@@ -696,6 +696,18 @@ class ExplorerCopiesTests(unittest.TestCase):
         self.assertNotIn("loaded-copy", [a["kind"] for a in doc["alerts"]])
         explorer_data.finish(doc)
 
+    def test_one_sessions_many_calls_of_an_older_copy_do_not_lead(self):
+        # skills-evals#1491: one session's subagents loaded the old copy 16
+        # times; five other sessions loaded main's.
+        weekly = self.weekly([(self.p["ancient"], 16), (self.p["inwindow"], 5)])
+        next(r for r in weekly["rows"] if r.get("digest") == self.p["ancient"])["sessions"] = 1
+        doc, skill = self.build(weekly)
+        self.assertEqual({e["digest"]: (e["invocations"], e["sessions"])
+                          for e in skill["copies"]["loaded"]},
+                         {self.p["ancient"]: (16, 1), self.p["inwindow"]: (5, 5)})
+        self.assertEqual(skill["copies"]["alert"], {"local": False, "cloud": None})
+        explorer_data.finish(doc)
+
     def test_an_older_copy_that_leads_alerts(self):
         doc, skill = self.build(self.weekly([(self.p["ancient"], 5), (self.p["inwindow"], 2)]))
         self.assertEqual(skill["copies"]["alert"]["local"], True)

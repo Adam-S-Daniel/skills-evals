@@ -274,8 +274,9 @@ week from the private records (below) and published as:
   the `skill` rows count (typed commands included); a use counted under
   `other` gets no row. For every published name and every week on or after
   the source's `from`, the `skill-digest` invocations sum to the `skill`
-  row's. `sessions` is the distinct sessions for that row (never summed
-  across weeks).
+  row's. `sessions` is the distinct sessions for that row. Readers sum
+  it over rows as uses, so a session counts once per week, and once per copy
+  if it loaded two.
 - *Which copy.* Each use's id is resolved once across the store's machine
   files (`events/*/<machine>.jsonl`; `cloud-*` files are not read here) and
   its cloud shards (below): a

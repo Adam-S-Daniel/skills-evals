@@ -532,7 +532,9 @@ def skill_basename(name: str) -> str:
 
 def row_uses(entry: dict) -> int:
     """The uses one row stands for: its `sessions`, so a session whose
-    subagents each called the skill is one use a week (skills-evals#1491).
+    subagents each called the skill is one use a week (skills-evals#1491). A
+    cloud session that loaded two copies has a digest row for each, so it
+    counts once per copy: the rows carry no id to join them by.
     `invocations` when the row has no session count, or a zero one beside
     calls: a recorded call is never read as no use."""
     sessions = entry.get("sessions")

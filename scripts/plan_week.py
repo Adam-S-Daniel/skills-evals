@@ -146,7 +146,7 @@ THE BANDS (rule D), in order:
      potential value first: value = use x headroom / cost, ties by name;
      a skill's times its skill-edit lesson boost (SKILL-EDIT LESSONS).
        use: a skill's usage weight (harness/skill_usage.py, `skill_weights`:
-         invocations over 4 weeks); a guidance section's is the census's
+         sessions that used it over 4 weeks); a guidance section's is the census's
          transcript sessions scanned scaled to 28 days by its window
          (`skill_usage.session_rate`), since every session loads the
          guidance. Unknown (no, stale or unreadable census) is neutral, the
@@ -4531,7 +4531,7 @@ def private_skills(evals_dir: Path) -> frozenset:
 def skill_weights(tree: Path, skills: list, now: datetime,
                   private: frozenset = frozenset()) -> dict:
     """{skill: weight or None} from harness/skill_usage.py (skills-evals#420)
-    over usage/weekly-local.json on the results branch: invocations over the
+    over usage/weekly-local.json on the results branch: sessions that used it over the
     last four weeks, 0 for a fresh census that never saw the skill, None
     when unknown (stale or absent). A skill in `private` is always None: the
     public census counts it under `other`, so a 0 would be false. Until that

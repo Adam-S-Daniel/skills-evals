@@ -65,7 +65,8 @@ subject being removed or with a removal pull request or issue: `state`, `url`, `
 `--removal-state`, `removal_of`; `unknown` without that file) and `stakes`
 (its evals/stakes.yml level, `normal` with no row; scripts/stakes.py); each
 skill carries
-`usage`, its invocations in `usage/weekly-local.json`, whose window is the
+`usage`, its calls, the sessions that called it and its read uses in
+`usage/weekly-local.json`, whose window is the
 top-level `usage` (None without a census: unknown, not zero).
 
 Each skill also carries `use_by` (`skill_use_by`): `removal_policy.unused_deadline`'s
@@ -2310,7 +2311,9 @@ def skill_copies(name: str, repo: str, digests: dict, history: tuple | None,
     main's in-window copies, so the stale copy is only aging out of the
     window; "delivery", cloud only, when the bump last succeeded and no
     stale copy was loaded this ISO week) keeps `alert` true but raises no
-    `loaded-copy` alert, so the dashboard shows it only once healing fails."""
+    `loaded-copy` alert, so the dashboard shows it only once healing fails.
+    Copies rank by the sessions that loaded them (`skill_usage.row_uses`), not
+    by calls: one session's many subagents are one use (skills-evals#1491)."""
     mondays = sorted(skill_usage.week_monday(label)
                      for label in timeweeks.window_weeks(now, COPY_WEEKS))
     main, in_window = history if history is not None else (None, set())
@@ -2322,19 +2325,22 @@ def skill_copies(name: str, repo: str, digests: dict, history: tuple | None,
                 and _COPY_VALUE_RE.fullmatch(row["digest"])
                 and isinstance(row.get("invocations"), int)):
             key = (row["digest"], row.get("surface"))
-            totals[key] = totals.get(key, 0) + row["invocations"]
+            uses = skill_usage.row_uses(row)
+            calls, sessions = totals.get(key, (0, 0))
+            totals[key] = (calls + row["invocations"], sessions + uses)
             week = weekly.setdefault((row.get("surface"), row["week"]), {})
-            week[row["digest"]] = week.get(row["digest"], 0) + row["invocations"]
+            week[row["digest"]] = week.get(row["digest"], 0) + uses
     loaded = []
-    for (digest, surface), invocations in sorted(totals.items(), key=lambda kv: (kv[0][1], kv[0][0])):
+    for (digest, surface), (calls, sessions) in sorted(
+            totals.items(), key=lambda kv: (kv[0][1], kv[0][0])):
         if not _PREFIX_RE.fullmatch(digest) or history is None:
             vs_main = "unknown"
         elif digest == main:
             vs_main = "current"
         else:
             vs_main = "in-window" if digest in in_window else "older"
-        loaded.append({"digest": digest, "surface": surface, "invocations": invocations,
-                       "vs_main": vs_main})
+        loaded.append({"digest": digest, "surface": surface, "invocations": calls,
+                       "sessions": sessions, "vs_main": vs_main})
     alert, healed, alerts = {}, {}, []
     for surface in (skill_usage.SURFACE_LOCAL, skill_usage.SURFACE_CLOUD):
         alert[surface] = healed[surface] = None
@@ -2344,8 +2350,8 @@ def skill_copies(name: str, repo: str, digests: dict, history: tuple | None,
         if (read is None or read > now or now - read > timedelta(days=COPY_SOURCE_DAYS)
                 or not known or history is None):
             continue
-        top = max(e["invocations"] for e in known)
-        leading = sorted(e["digest"] for e in known if e["invocations"] == top)
+        top = max(e["sessions"] for e in known)
+        leading = sorted(e["digest"] for e in known if e["sessions"] == top)
         # A tie that includes any of main's in-window copies stays quiet.
         alert[surface] = not any(digest in in_window for digest in leading)
         if alert[surface]:

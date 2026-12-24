@@ -123,7 +123,7 @@ export function copiesLine(c) {
   for (const e of c.loaded) {
     if (!e || !Number.isInteger(e.invocations)) continue;
     const k = e.vs_main === 'current' || e.vs_main === 'in-window' ? 'match' : e.vs_main === 'older' ? 'older' : 'unknown';
-    n[k] += e.invocations;
+    n[k] += callersOf(e);
   }
   if (n.match + n.older + n.unknown === 0) return h('p', { class: 'meta' }, STRINGS.copiesNone);
   return h('p', { class: 'meta' }, STRINGS.copies(n.match, n.older, n.unknown));

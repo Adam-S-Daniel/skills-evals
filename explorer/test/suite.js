@@ -1668,6 +1668,14 @@ await test('E10: the private build shows no UTC and no cron expression either', 
   eq(etSchedule('Every 6 hours (UTC hours 0, 6, 12 and 18: 7 AM, 1 PM, 7 PM and 1 AM ET), fired by x'), 'Every 6 hours (7 AM, 1 PM, 7 PM and 1 AM ET), fired by x');
   eq(etSchedule('Daily, 4:00 AM ET'), 'Daily, 4:00 AM ET');
 });
+await test('the private use tables count sessions for a skill, not one session\'s many calls (#1491)', () => {
+  const row = (o) => ({ repo: 'o/r', week: '2026-11-09', surface: 'local', blocked: null, overridden: null, ...o });
+  const dash = fakeDash({ usage_rows: okData([row({ kind: 'skill', name: 'fan-out', invocations: 777, sessions: 2 }),
+    row({ kind: 'skill-surface', name: 'cli', invocations: 3, sessions: 888 })]) });
+  const uses = ['spend', 'activity', 'changes'].map((name) => textOf(renderRoute(ET_DOC(), { name, id: null }, { ext: makeExt(dash, { now: () => NOW_ET4PM }) }))).join(' ');
+  ok(uses.includes('fan-out') && !uses.includes('777'), 'a skill row shows its sessions');
+  eq((uses.match(/888/g) || []).length, 1, 'a surface row\'s every session stays in the Sessions column only');
+});
 await test('E10: the shared formatters give Eastern days, week labels and reset times', () => {
   eq(fmtDayKey('2026-11-12', NaN), 'Nov 12');
   eq(fmtDayKey('2025-12-30', Date.parse('2026-11-12T00:00:00Z')), 'Dec 30, 2025');
