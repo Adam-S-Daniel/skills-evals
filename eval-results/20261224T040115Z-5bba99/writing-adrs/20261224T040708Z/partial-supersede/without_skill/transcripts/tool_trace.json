@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GDAvdGYeDrUDcgTSzKK7z1",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head && git ls-files && cat config/runners.yaml scripts/*.sh; cat PR_BODY.md .github/*.md",
+      "input_chars": 131,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GDAvdGYeDrUDcgTSzKK7z1",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nf05d7da initial commit\nAGENTS.md\nREADME.md\nconfig/runners.yaml\ndocs/decisions/0001-build-from-a-tagged-commit.md\ndocs/decisions/0002-print-receipts-f...",
+      "output_chars": 1680,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017b4oXGUGfcbsrV2u6gHRNC",
+      "name": "Bash",
+      "input": "cat README.md docs/decisions/*.md; git branch -a",
+      "input_chars": 48,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017b4oXGUGfcbsrV2u6gHRNC",
+      "is_error": false,
+      "output": "# till-builds\n\nBuilds, signs and ships the till software that runs in the stores. The\nrunners are described in `config/runners.yaml`.\n# 0001. Build tills from a tagged commit, not from a branch\n\n- **Status:** Accepted\n- **Date:** 2026-02-03\n\n## Context\n\nTwo stores ran builds with the same version nu...",
+      "output_chars": 7507,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UGGQJHiZk7cFTW1bHukQue",
+      "name": "Bash",
+      "input": "python3 - <<'EOF'\nfrom pathlib import Path\n\ndef sub(path: str, old: str, new: str) -> None:\n    p = Path(path)\n    s = p.read_text()\n    assert s.count(old) == 1, (path, old)\n    p.write_text(s.replac...",
+      "input_chars": 4053,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UGGQJHiZk7cFTW1bHukQue",
+      "is_error": false,
+      "output": " config/runners.yaml                                   | 4 ++--\n docs/decisions/0004-make-every-signature-traceable.md | 2 +-\n docs/decisions/README.md                              | 3 ++-\n 3 files changed, 5 insertions(+), 4 deletions(-)\ndiff --git a/config/runners.yaml b/config/runners.yaml\nindex ...",
+      "output_chars": 725,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XZ3k63gDY2pibLA3A3Sx5t",
+      "name": "Bash",
+      "input": "git log --stat | head -60; git status --short | head; git ls-files; for f in $(git ls-files); do echo \"=== $f\"; head -c 6000 \"$f\"; done; ls -a . .github 2><path>",
+      "input_chars": 164,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XZ3k63gDY2pibLA3A3Sx5t",
+      "is_error": true,
+      "output": "Exit code 2\ncommit 20059e9228f28ac38597b1397067ae0e445d38c4\nAuthor: <redacted> <<email>>\nDate:   Thu Dec 24 04:02:07 2026 +0000\n\n    initial commit\n\n AGENTS.md                                          |  4 +++\n README.md                                          |  4 +++\n config/runners.yaml         ...",
+      "output_chars": 10039,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PWdKcXf5qiEfxoBC8SycYH",
+      "name": "Bash",
+      "input": "cat docs/decisions/0004*; echo; echo =====; tail -4 docs/decisions/README.md; echo ====; cat docs/decisions/0005* docs/decisions/0006*; grep -rn \"build-0[0-9]\\|0004\\|0010\" --include=* AGENTS.md README...",
+      "input_chars": 253,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PWdKcXf5qiEfxoBC8SycYH",
+      "is_error": false,
+      "output": "# 0004. Make every signature traceable\n\n- **Status:** Accepted\n- **Date:** 2026-03-17\n\n## Context\n\nA contractor's laptop with the one key every host used was stolen. The key\ncould sign anything for any store, nobody could say what it had signed, and\nreplacing it meant a visit to every till.\n\n## Deci...",
+      "output_chars": 2795,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Frouf8z2ZmaejzC7uyDpmD",
+      "name": "Bash",
+      "input": "cat > \"$TMPDIR/e.py\" <<'E'\nfrom pathlib import Path\ndef sub(p: str, a: str, b: str) -> None:\n    f = Path(p); s = f.read_text(); assert s.count(a) == 1, (p, a); f.write_text(s.replace(a, b))\nsub(\"conf...",
+      "input_chars": 5171,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Frouf8z2ZmaejzC7uyDpmD",
+      "is_error": false,
+      "output": "release: per-run\nnightly-rebuild: shared\nlaptop: per-run\n{'runners': {'release': {'host': 'build-03', 'signing_key': '<redacted>'}, 'nightly-rebuild': {'host': 'build-07', 'signing_key': '<redacted>'}, 'laptop': {'host': 'any', 'signing_key': '<redacted>'}}}\ndiff --git a/config/runners.yaml b/config...",
+      "output_chars": 2746,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

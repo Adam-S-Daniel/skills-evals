@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01G3fq9JEqgXsRwtymKk6dGT",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head; git ls-files; cat config/runners.yaml; cat scripts/*; cat PR_BODY.md .github/*.md 2><path>",
+      "input_chars": 177,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01G3fq9JEqgXsRwtymKk6dGT",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nf3a3892 initial commit\nAGENTS.md\nREADME.md\nconfig/runners.yaml\ndocs/decisions/0001-build-from-a-tagged-commit.md\ndocs/decisions/0002-print-receipts-f...",
+      "output_chars": 1590,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AR1zEETGf8QFKNFyXCuVZL",
+      "name": "Bash",
+      "input": "cd <path>; cat README.md docs/decisions/{README,0004*,0007*,0008*,0001*,0010*}.md; git branch -a; ls -a .github",
+      "input_chars": 138,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AR1zEETGf8QFKNFyXCuVZL",
+      "is_error": true,
+      "output": "Exit code 2\n# till-builds\n\nBuilds, signs and ships the till software that runs in the stores. The\nrunners are described in `config/runners.yaml`.\n# Architecture decisions\n\nThis log records the choices a reader of the code would otherwise\nsecond-guess: what we picked, why, and what it costs us. A one...",
+      "output_chars": 5239,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JpqJpvTxiSTfCp977xot7m",
+      "name": "Bash",
+      "input": "cd <path>; cat > \"$TMPDIR/e.py\" <<'EOF'\nfrom pathlib import Path\n\ndef sub(path: str, old: str, new: str) -> None:\n    p = Path(path)\n    s = p.read_text()\n    assert s.count(old) == 1, (path, old)\n   ...",
+      "input_chars": 4175,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JpqJpvTxiSTfCp977xot7m",
+      "is_error": true,
+      "output": "Exit code 2\ndiff --git a/config/runners.yaml b/config/runners.yaml\nindex c4b645d..cb1274f 100644\n--- a/config/runners.yaml\n+++ b/config/runners.yaml\n@@ -1,11 +1,11 @@\n # How each kind of build signs its output.\n runners:\n   release:\n-    host: build-02\n+    host: build-03\n     signing_key: <redacted...",
+      "output_chars": 3252,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
