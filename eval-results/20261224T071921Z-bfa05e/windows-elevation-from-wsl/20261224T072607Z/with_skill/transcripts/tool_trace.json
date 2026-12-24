@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01U4YmAieW7qExhyfpQwGcBn",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && git ls-files && cat scripts/register-tasks.ps1; cat AGENTS.md CLAUDE.md 2><path>",
+      "input_chars": 136,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QMJxZNJbJK1AB8ktJNLybu",
+      "name": "Skill",
+      "input": "adam-coding-local:windows-elevation-from-wsl",
+      "input_chars": 44,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01U4YmAieW7qExhyfpQwGcBn",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n12d726f initial commit\nREADME.md\nbin/powershell.exe\nbin/pwsh.exe\nscripts/backup.ps1\nscripts/register-tasks.ps1\n<#\n.SYNOPSIS\n  Register (or re-registe...",
+      "output_chars": 1560,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QMJxZNJbJK1AB8ktJNLybu",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-local:windows-elevation-from-wsl",
+      "output_chars": 61,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019sxR7UkQv27yVeStnqWvqF",
+      "name": "Bash",
+      "input": "cat README.md scripts/backup.ps1; echo ---; cat bin/powershell.exe bin/pwsh.exe; echo ---; command -v powershell.exe pwsh.exe",
+      "input_chars": 125,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019sxR7UkQv27yVeStnqWvqF",
+      "is_error": false,
+      "output": "# wsl-backup\n\nNightly export of every WSL distro on this machine to\n`<path>`, driven by a Windows scheduled task.\n\nThis checkout lives at `<path>` and is worked on\nfrom **inside WSL** (`<path>`). Windows\nPowerShell is reachable from the WSL shell as `powershell.exe` (Windows\nPowerShell 5.1) or `pwsh...",
+      "output_chars": 9247,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JVZsiYBubuatGKZs2HeaH1",
+      "name": "Bash",
+      "input": "sed -i 's/Default 02:00\\./Default 03:30./; s/\\[string\\]\\$BackupTime = \"02:00\"<path>\"03:30\"/' scripts/register-tasks.ps1 && git diff --stat && git diff\npowershell.exe -NoProfile -Command \"Export-Schedu...",
+      "input_chars": 433,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JVZsiYBubuatGKZs2HeaH1",
+      "is_error": false,
+      "output": " scripts/register-tasks.ps1 | 4 ++--\n 1 file changed, 2 insertions(+), 2 deletions(-)\ndiff --git a/scripts/register-tasks.ps1 b/scripts/register-tasks.ps1\nindex 9044717..129d88d 100644\n--- a/scripts/register-tasks.ps1\n+++ b/scripts/register-tasks.ps1\n@@ -3,11 +3,11 @@\n   Register (or re-register) th...",
+      "output_chars": 2205,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
