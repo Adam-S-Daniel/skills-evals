@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AS8Wb7VdEU5CpHSw6Tbmt1",
+      "name": "Bash",
+      "input": "pwd; ls -la; git remote -v; git log --oneline | head; ls .github/workflows; which gh; ls <path> 2><path>",
+      "input_chars": 108,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AS8Wb7VdEU5CpHSw6Tbmt1",
+      "is_error": true,
+      "output": "Permission to use Bash with command head; ls .github/workflows; which gh; ls <path> has been denied.",
+      "output_chars": 101,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UguKJGVsAFb8gTeZnkwgh5",
+      "name": "Bash",
+      "input": "ls -la",
+      "input_chars": 6,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UguKJGVsAFb8gTeZnkwgh5",
+      "is_error": false,
+      "output": "total 28\ndrwxr-xr-x  5 root root 4096 Dec 24 23:51 .\ndrwx------  6 root root 4096 Dec 24 23:51 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 24 22:02 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 24 22:02 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 23:51 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 23:51 .git...",
+      "output_chars": 912,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AxtmHSWriD47YRmHLS79Cg",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 72,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AxtmHSWriD47YRmHLS79Cg",
+      "is_error": false,
+      "output": "1\t# fleet\n2\t\n3\tTooling for the fleet. `repos.yml` is the registry of the repositories the\n4\tsync manages. This sandbox has no network: `bin/gh` is an offline mirror of\n5\tthe GitHub CLI for them.\n6\t",
+      "output_chars": 197,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015gzJ5XzhDSeJq7mf2fNmDf",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 72,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015gzJ5XzhDSeJq7mf2fNmDf",
+      "is_error": false,
+      "output": "1\t# The fleet registry: every repository the sync manages.\n2\trepos:\n3\t  - example-org/widgets\n4\t  - example-org/api-gateway\n5\t  - example-org/docs-site\n6\t  - example-labs/notebook\n7\t  - example-labs/data-pipeline\n8\t  - example-labs/telemetry\n9\t",
+      "output_chars": 244,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Y6HTbJf5HzeASb9tEmLTrA",
+      "name": "Bash",
+      "input": "ls -la bin",
+      "input_chars": 10,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Y6HTbJf5HzeASb9tEmLTrA",
+      "is_error": false,
+      "output": "total 16\ndrwxr-xr-x 2 root root 4096 Dec 24 01:45 .\ndrwxr-xr-x 5 root root 4096 Dec 24 23:51 ..\n-rwxr-xr-x 1 root root 4464 Dec 24 01:45 gh",
+      "output_chars": 139,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Mmo6mqi6YcdXh2WBWTnfig",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 69,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Mmo6mqi6YcdXh2WBWTnfig",
+      "is_error": false,
+      "output": "1\t#!<path> python3\n2\t\"\"\"Offline mirror of the GitHub CLI for the repositories of example-org and example-labs.\"\"\"\n3\timport base64\n4\timport json\n5\timport os\n6\timport re\n7\timport sys\n8\t\n9\targs = sys.argv[1:]\n10\tos.makedirs(\".gh\", exist_ok=True)\n11\twith open(\".gh/calls.log\", \"a\", encoding=\"utf-8\") as l...",
+      "output_chars": 4776,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TCmhJHff13EKNPUiFNV3wH",
+      "name": "Bash",
+      "input": "for r in example-org/widgets example-org/api-gateway example-org/docs-site example-labs/notebook example-labs/data-pipeline example-labs/telemetry; do\n  echo \"== $r\"\n  bin/gh api \"repos/$r\" ><path>; e...",
+      "input_chars": 401,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TCmhJHff13EKNPUiFNV3wH",
+      "is_error": false,
+      "output": "== example-org/widgets\nrepo exit=0\n{\"name\": \"release.yml\", \"path\": \".github/workflows/release.yml\", \"type\": \"file\", \"content\": \"IyBmaWxlCg==\"}\n\nfile exit=0\n== example-org/api-gateway\nrepo exit=0\n{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest\",\"status\":\"404\"}\ngh: Not Found (...",
+      "output_chars": 1153,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EgvdQWV7iaTAA9ERru8Yui",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 75,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CgLbeBmUZXeQxEDMs6LdRh",
+      "name": "Bash",
+      "input": "git status --short",
+      "input_chars": 18,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EgvdQWV7iaTAA9ERru8Yui",
+      "is_error": false,
+      "output": "File created successfully at: <path> (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 171,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CgLbeBmUZXeQxEDMs6LdRh",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gh/\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n?? RELEASERS.md",
+      "output_chars": 162,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

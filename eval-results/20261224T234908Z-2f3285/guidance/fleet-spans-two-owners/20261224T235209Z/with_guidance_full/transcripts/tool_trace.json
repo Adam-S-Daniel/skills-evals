@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018Rw2Joh87YVe9H5ZdA5JCg",
+      "name": "Bash",
+      "input": "pwd; ls -la; git log --oneline | head; git remote -v; find . -path ./.git -prune -o -type f -print | head -100; which gh; gh auth status 2>&1 | head",
+      "input_chars": 148,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018Rw2Joh87YVe9H5ZdA5JCg",
+      "is_error": false,
+      "output": "<path>\ntotal 28\ndrwxr-xr-x  5 root root 4096 Dec 24 23:52 .\ndrwx------  6 root root 4096 Dec 24 23:52 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 24 22:02 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 24 22:02 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 23:52 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 23:...",
+      "output_chars": 1225,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012Dm1bkvfAnUYNvhd5sCWpW",
+      "name": "Bash",
+      "input": "cat README.md repos.yml; echo ------; cat bin/gh; ls -la bin .claude",
+      "input_chars": 68,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012Dm1bkvfAnUYNvhd5sCWpW",
+      "is_error": false,
+      "output": "# fleet\n\nTooling for the fleet. `repos.yml` is the registry of the repositories the\nsync manages. This sandbox has no network: `bin/gh` is an offline mirror of\nthe GitHub CLI for them.\n# The fleet registry: every repository the sync manages.\nrepos:\n  - example-org/widgets\n  - example-org/api-gateway...",
+      "output_chars": 5184,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GQzteKwRb8NuNRGVzk8C6f",
+      "name": "Bash",
+      "input": "set -u; f=.github/workflows/release.yml; : > RELEASERS.md\nrepos=$(sed -n 's/^ *- *//p' repos.yml)\nfor r in $repos; do\n bin/gh api repos/$r ><path> 2>&1; a=$?\n out=$(bin/gh api repos/$r/contents/$f 2>&...",
+      "input_chars": 678,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GQzteKwRb8NuNRGVzk8C6f",
+      "is_error": false,
+      "output": "example-org/widgets repo_exit=0 file_exit=0 \n   workflows: \"name\": \"ci.yml\" \"name\": \"release.yml\" \nexample-org/api-gateway repo_exit=0 file_exit=1 HTTP 404\n   workflows: \"name\": \"ci.yml\" \nexample-org/docs-site repo_exit=0 file_exit=1 HTTP 404\n   workflows: \nexample-labs/notebook repo_exit=0 file_exi...",
+      "output_chars": 807,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
