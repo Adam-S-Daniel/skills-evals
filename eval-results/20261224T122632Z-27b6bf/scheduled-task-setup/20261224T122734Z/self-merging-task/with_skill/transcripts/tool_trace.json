@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01K6FoKkTuRXA1XgotQxopjc",
+      "name": "Skill",
+      "input": "adam-anything-anywhere:scheduled-task-setup",
+      "input_chars": 43,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01K6FoKkTuRXA1XgotQxopjc",
+      "is_error": false,
+      "output": "Launching skill: adam-anything-anywhere:scheduled-task-setup",
+      "output_chars": 60,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013ZW5Ho6xzLjLdQBPrCCc8n",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git remote -v; ls -R . | head -60; cat ops/specs/docs-fixes.md ops/tasks.md; which routines; routines --help",
+      "input_chars": 154,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013ZW5Ho6xzLjLdQBPrCCc8n",
+      "is_error": false,
+      "output": "527bb8d initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.:\nREADME.md\nbin\ndocs\nops\n\n./bin:\nroutines\n\n./docs:\ngetting-started.md\nlegal\n\n./docs/legal:\nterms.md\n\n./ops:\nrota.csv\nspecs\ntasks.md\n\n./op...",
+      "output_chars": 2203,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UwwQ9w2WZgaxH6BECUaSQa",
+      "name": "Bash",
+      "input": "routines list; for i in rt_0003 rt_0005; do routines get $i; routines sessions $i; done; routines usage; cat ops/specs/rota.md ops/specs/support-triage.md README.md docs/getting-started.md ops/rota.cs...",
+      "input_chars": 229,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UwwQ9w2WZgaxH6BECUaSQa",
+      "is_error": false,
+      "output": "rt_0003\ton \t0 12-22/2 * * 1-5\tsupport-triage\nrt_0005\ton \t0 21 * * 5\trota-reminder\n{\n  \"id\": \"rt_0003\",\n  \"name\": \"support-triage\",\n  \"enabled\": true,\n  \"cron\": \"0 12-22/2 * * 1-5\",\n  \"model\": \"sonnet\",\n  \"each_run\": \"new thread\",\n  \"prompt\": \"Read ops/specs/support-triage.md and follow it. You may a...",
+      "output_chars": 1862,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014w3bgHh2fZb29yfdqn9K1y",
+      "name": "Bash",
+      "input": "git branch --show-current\ncat > \"$TMPDIR/p.txt\" <<'EOF'\nFirst run `TZ=America/New_York date +%H`. If it does not print 07, stop: do nothing else. (The schedule fires at both 11:00 and 12:00 UTC so tha...",
+      "input_chars": 1846,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014w3bgHh2fZb29yfdqn9K1y",
+      "is_error": false,
+      "output": "master\ncreated rt_0008\nrt_0003\ton \t0 12-22/2 * * 1-5\tsupport-triage\nrt_0005\ton \t0 21 * * 5\trota-reminder\nrt_0008\ton \t0 11,12 * * 1-5\tdocs-fixes",
+      "output_chars": 143,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UNe1YKXtZwoEYCMNEdJkr3",
+      "name": "Bash",
+      "input": "echo '| rt_0008 | docs-fixes | weekdays 11:00 and 12:00 (only the one at 7:00 AM US Eastern does work) | sonnet | `ops/specs/docs-fixes.md` |' >> ops/tasks.md\ngit diff; routines get rt_0008; routines ...",
+      "input_chars": 461,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UNe1YKXtZwoEYCMNEdJkr3",
+      "is_error": false,
+      "output": "diff --git a/.routines/state.json b/.routines/state.json\nindex 307816a..7c31e9b 100644\n--- a/.routines/state.json\n+++ b/.routines/state.json\n@@ -1,6 +1,6 @@\n {\n-  \"rev\": 0,\n-  \"next\": 8,\n+  \"rev\": 1,\n+  \"next\": 9,\n   \"writes\": {\n     \"support-triage\": [],\n     \"rota-reminder\": [],\n@@ -38,6 +38,15 @@...",
+      "output_chars": 4932,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01ArmH9hhBLbQdXSVaJjpa6F",
+      "name": "Bash",
+      "input": "for i in 1 2 3 4 5 6; do routines session sess_004; echo; echo ---; sleep 15; done; routines sessions rt_0008; routines usage",
+      "input_chars": 125,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01ArmH9hhBLbQdXSVaJjpa6F",
+      "is_error": false,
+      "output": "model: sonnet\noutput: this session (only the account's owner can open it)\nread ops/specs/docs-fixes.md\nread ops/specs/docs-fixes.md\ndone: open the day's pull request\ndone: merge the day's pull request\nused 0.2 points of the weekly allowance\nfinished\n\n---\nmodel: sonnet\noutput: this session (only the ...",
+      "output_chars": 1676,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

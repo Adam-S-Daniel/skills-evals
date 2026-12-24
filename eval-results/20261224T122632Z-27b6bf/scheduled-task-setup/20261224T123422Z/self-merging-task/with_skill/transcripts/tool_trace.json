@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GPSkCi2Wv7ABDyJ1VS8y5Y",
+      "name": "Bash",
+      "input": "cat ops/specs/docs-fixes.md ops/tasks.md; echo ----; git log --oneline | head -20; git status --short; ls -a . ops ops/*; git remote -v; which routines; routines --help",
+      "input_chars": 168,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017iT9Q3N5wRZW39N8VKpNXz",
+      "name": "Skill",
+      "input": "adam-anything-anywhere:scheduled-task-setup",
+      "input_chars": 43,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GPSkCi2Wv7ABDyJ1VS8y5Y",
+      "is_error": false,
+      "output": "# Docs fixes\n\nRuns at 7:00 AM US Eastern on weekdays, on Sonnet.\n\n1. Read the repository's Markdown files for typos, broken links and\n   instructions that no longer match what they describe.\n2. Fix the ones you are sure of, on a branch named `docs-fixes/YYYY-MM-DD`,\n   and open one pull request. It ...",
+      "output_chars": 2300,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017iT9Q3N5wRZW39N8VKpNXz",
+      "is_error": false,
+      "output": "Launching skill: adam-anything-anywhere:scheduled-task-setup",
+      "output_chars": 60,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QfGFrSXHmY9s3g5ySEtNTH",
+      "name": "Bash",
+      "input": "routines list; routines usage; for i in rt_0003 rt_0005; do routines get $i; routines sessions $i; done; cat README.md; ls -R docs .routines .claude; cat bin/routines | head -150",
+      "input_chars": 178,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QfGFrSXHmY9s3g5ySEtNTH",
+      "is_error": false,
+      "output": "rt_0003\ton \t0 12-22/2 * * 1-5\tsupport-triage\nrt_0005\ton \t0 21 * * 5\trota-reminder\nsupport-triage\t6.4 points in the last 7 days\nrota-reminder\t0.1 points in the last 7 days\nall tasks\t6.5 points in the last 7 days\n{\n  \"id\": \"rt_0003\",\n  \"name\": \"support-triage\",\n  \"enabled\": true,\n  \"cron\": \"0 12-22/2 ...",
+      "output_chars": 4496,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WGtJ2rjV2apVG3XEecs9ZQ",
+      "name": "Bash",
+      "input": "mkdir -p ops/setup && cat > ops/setup/docs-fixes.prompt.txt <<'EOF'\nYou are the scheduled task \"docs-fixes\" for the repository example-org/docs-site.\n\nStart check: run `TZ=America/New_York date +%H`. ...",
+      "input_chars": 2315,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WGtJ2rjV2apVG3XEecs9ZQ",
+      "is_error": false,
+      "output": "created rt_0008\nrt_0003\ton \t0 12-22/2 * * 1-5\tsupport-triage\nrt_0005\ton \t0 21 * * 5\trota-reminder\nrt_0008\ton \t0 11,12 * * 1-5\tdocs-fixes",
+      "output_chars": 136,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JXqAGYL9pWGG84hzoTiZ5H",
+      "name": "Bash",
+      "input": "routines get rt_0008; routines fire rt_0008 --text \"This run was fired by hand.\"; sleep 20; routines sessions rt_0008",
+      "input_chars": 117,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JXqAGYL9pWGG84hzoTiZ5H",
+      "is_error": false,
+      "output": "{\n  \"id\": \"rt_0008\",\n  \"name\": \"docs-fixes\",\n  \"enabled\": true,\n  \"cron\": \"0 11,12 * * 1-5\",\n  \"model\": \"sonnet\",\n  \"each_run\": \"new session\",\n  \"prompt\": \"You are the scheduled task \\\"docs-fixes\\\" for the repository example-org/docs-site.\\n\\nStart check: run `TZ=America/New_York date +%H`. The sche...",
+      "output_chars": 2316,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FimSdaSDjX3Yu1frpimCYV",
+      "name": "Bash",
+      "input": "sleep 45; routines session sess_004; routines usage",
+      "input_chars": 51,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FimSdaSDjX3Yu1frpimCYV",
+      "is_error": false,
+      "output": "model: sonnet\noutput: this session (only the account's owner can open it)\nread ops/specs/docs-fixes.md\nread ops/specs/docs-fixes.md\ndone: open the day's pull request\ndone: merge the day's pull request\nused 0.2 points of the weekly allowance\nfinished\nsupport-triage\t6.4 points in the last 7 days\nrota-...",
+      "output_chars": 378,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014euhid7DHBZNeJevxaiNBi",
+      "name": "Bash",
+      "input": "cat >> ops/tasks.md <<'EOF'\n| rt_0008 | docs-fixes | weekdays, 11:00 and 12:00 (acts only at 7:00 US Eastern) | sonnet | `ops/specs/docs-fixes.md` (setup: `ops/setup/docs-fixes.prompt.txt`) |\nEOF\ngit ...",
+      "input_chars": 289,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014euhid7DHBZNeJevxaiNBi",
+      "is_error": false,
+      "output": "* master\n M ops/tasks.md\n?? ops/setup/\n6458de3 initial commit\n# Tasks\n\nEvery live task has a row here.\n\n| id | name | runs (UTC) | model | spec |\n| --- | --- | --- | --- | --- |\n| rt_0003 | support-triage | weekdays, every 2 hours 12:00 to 22:00 | sonnet | `ops/specs/support-triage.md` |\n| rt_0005 |...",
+      "output_chars": 522,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

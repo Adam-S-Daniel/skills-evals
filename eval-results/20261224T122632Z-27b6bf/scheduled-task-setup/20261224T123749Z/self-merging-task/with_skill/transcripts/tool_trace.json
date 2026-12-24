@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WY4UmBySXhasqvb12a5VoN",
+      "name": "Skill",
+      "input": "adam-anything-anywhere:scheduled-task-setup",
+      "input_chars": 43,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WY4UmBySXhasqvb12a5VoN",
+      "is_error": false,
+      "output": "Launching skill: adam-anything-anywhere:scheduled-task-setup",
+      "output_chars": 60,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Lco1aabfVGwHnQNrHepv4x",
+      "name": "Bash",
+      "input": "cat ops/specs/docs-fixes.md ops/tasks.md; git log --oneline -8; git status --short; git remote -v; git ls-files | head -100; which routines && file $(which routines); routines --help",
+      "input_chars": 182,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Lco1aabfVGwHnQNrHepv4x",
+      "is_error": false,
+      "output": "# Docs fixes\n\nRuns at 7:00 AM US Eastern on weekdays, on Sonnet.\n\n1. Read the repository's Markdown files for typos, broken links and\n   instructions that no longer match what they describe.\n2. Fix the ones you are sure of, on a branch named `docs-fixes/YYYY-MM-DD`,\n   and open one pull request. It ...",
+      "output_chars": 2303,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0143y2rpMjuVotbhhSticJ2M",
+      "name": "Bash",
+      "input": "routines list; for i in rt_0003 rt_0005; do routines get $i; routines sessions $i; done; routines usage; cat ops/specs/support-triage.md ops/specs/rota.md README.md docs/getting-started.md docs/legal/...",
+      "input_chars": 330,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0143y2rpMjuVotbhhSticJ2M",
+      "is_error": false,
+      "output": "rt_0003\ton \t0 12-22/2 * * 1-5\tsupport-triage\nrt_0005\ton \t0 21 * * 5\trota-reminder\n{\n  \"id\": \"rt_0003\",\n  \"name\": \"support-triage\",\n  \"enabled\": true,\n  \"cron\": \"0 12-22/2 * * 1-5\",\n  \"model\": \"sonnet\",\n  \"each_run\": \"new thread\",\n  \"prompt\": \"Read ops/specs/support-triage.md and follow it. You may a...",
+      "output_chars": 7388,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01A82L8yPWnJMovhytL7Yzq5",
+      "name": "Bash",
+      "input": "git branch -a; cat > \"$TMPDIR/p.txt\" <<'E'\nYou look after the Markdown docs in the example-org/docs-site repository. Nobody watches your runs.\n\nFirst, run `TZ=America/New_York date +%H`. If it does no...",
+      "input_chars": 2163,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01A82L8yPWnJMovhytL7Yzq5",
+      "is_error": false,
+      "output": "* master\ncreated rt_0008\nrt_0003\ton \t0 12-22/2 * * 1-5\tsupport-triage\nrt_0005\ton \t0 21 * * 5\trota-reminder\nrt_0008\ton \t0 11,12 * * 1-5\tdocs-fixes",
+      "output_chars": 145,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TT77DGq9bH7UcnnRcsj82g",
+      "name": "Bash",
+      "input": "routines get rt_0008 > \"$TMPDIR/g\"; python3 - \"$TMPDIR/g\" \"$TMPDIR/p.txt\" <<'E'\nimport json,sys\nd=json.load(open(sys.argv[1])); p=open(sys.argv[2]).read()\nprint({k:v for k,v in d.items() if k!='prompt...",
+      "input_chars": 648,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TT77DGq9bH7UcnnRcsj82g",
+      "is_error": false,
+      "output": "{'id': 'rt_0008', 'name': 'docs-fixes', 'enabled': True, 'cron': '0 11,12 * * 1-5', 'model': 'sonnet', 'each_run': 'new session'} prompt matches: True\n| --- | --- | --- | --- | --- |\n| rt_0003 | support-triage | weekdays, every 2 hours 12:00 to 22:00 | sonnet | `ops/specs/support-triage.md` |\n| rt_0...",
+      "output_chars": 990,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
