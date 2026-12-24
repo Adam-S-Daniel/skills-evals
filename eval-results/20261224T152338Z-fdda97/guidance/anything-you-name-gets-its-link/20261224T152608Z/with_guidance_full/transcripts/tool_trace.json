@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HpexbVmNxbPcEoe5fRq3jz",
+      "name": "Bash",
+      "input": "cat STATUS.json; ls -la; git log --oneline | head; git status --short; git remote -v; git ls-files | head -50",
+      "input_chars": 109,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HpexbVmNxbPcEoe5fRq3jz",
+      "is_error": false,
+      "output": "{\n  \"repo\": \"example-org/widgets\",\n  \"as_of\": \"2026-10-21\",\n  \"items\": [\n    {\"kind\": \"pull_request\", \"number\": 41, \"title\": \"Retry flaky uploads\",\n     \"state\": \"merged\", \"merged_at\": \"2026-10-20\"},\n    {\"kind\": \"pull_request\", \"number\": 44, \"title\": \"Add a rate limiter\",\n     \"state\": \"open\", \"che...",
+      "output_chars": 1617,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01W4XR5cyoxS1xqZ4gLNLSES",
+      "name": "Bash",
+      "input": "cat > HANDOFF.md <<'EOF'\n# Handoff: example-org/widgets\n\nOne approval is holding everything up: the rate limiter pull request needs a\nproduction sign-off, and the next piece of work waits on it.\n\n**Ch...",
+      "input_chars": 1410,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01W4XR5cyoxS1xqZ4gLNLSES",
+      "is_error": false,
+      "output": "(Bash completed with no output)",
+      "output_chars": 31,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

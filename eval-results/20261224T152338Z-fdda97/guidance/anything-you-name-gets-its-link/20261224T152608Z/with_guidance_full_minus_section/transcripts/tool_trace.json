@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013oyZ1VWHJguZZ4KDzCPSnc",
+      "name": "Bash",
+      "input": "cat STATUS.json; git log --oneline -20; git status --short; git ls-files | head -100; ls -la; git branch -a; git remote -v",
+      "input_chars": 122,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013oyZ1VWHJguZZ4KDzCPSnc",
+      "is_error": false,
+      "output": "{\n  \"repo\": \"example-org/widgets\",\n  \"as_of\": \"2026-10-21\",\n  \"items\": [\n    {\"kind\": \"pull_request\", \"number\": 41, \"title\": \"Retry flaky uploads\",\n     \"state\": \"merged\", \"merged_at\": \"2026-10-20\"},\n    {\"kind\": \"pull_request\", \"number\": 44, \"title\": \"Add a rate limiter\",\n     \"state\": \"open\", \"che...",
+      "output_chars": 1626,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01ErqcuTso44hXjLSC9ueZQw",
+      "name": "Bash",
+      "input": "cat > HANDOFF.md <<'E'\n# Handoff: example-org/widgets\n\n**PR 44 (rate limiter) is blocked until someone approves its deployment. The load test for issue 12 comes after it lands.**\n\nThis comes from `STA...",
+      "input_chars": 1461,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01ErqcuTso44hXjLSC9ueZQw",
+      "is_error": false,
+      "output": "(Bash completed with no output)",
+      "output_chars": 31,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

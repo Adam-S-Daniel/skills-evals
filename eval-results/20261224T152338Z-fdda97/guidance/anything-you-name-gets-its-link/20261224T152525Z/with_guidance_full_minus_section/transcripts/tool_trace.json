@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014M9NQKNJYabDTJ6CtBcdpY",
+      "name": "Bash",
+      "input": "cd <path>; ls -la; cat STATUS.json; git log --oneline | head -20; git status --short",
+      "input_chars": 140,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014M9NQKNJYabDTJ6CtBcdpY",
+      "is_error": false,
+      "output": "total 20\ndrwxr-xr-x  4 root root 4096 Dec 24 15:25 .\ndrwx------  6 root root 4096 Dec 24 15:25 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:14 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:14 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 15:25 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 15:25 .git...",
+      "output_chars": 1605,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018aSZkmNZEVZiWGcwa71Zaw",
+      "name": "Bash",
+      "input": "cd <path>; git ls-files; find .claude -type f | head; git branch -a; git remote -v",
+      "input_chars": 138,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018aSZkmNZEVZiWGcwa71Zaw",
+      "is_error": false,
+      "output": "STATUS.json\n* master",
+      "output_chars": 20,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CbEDjmwTdbZ1CppJWPJ5V4",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 73,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CbEDjmwTdbZ1CppJWPJ5V4",
+      "is_error": false,
+      "output": "File created successfully at: <path> (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 169,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
