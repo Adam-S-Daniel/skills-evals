@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012c6JmyiwmaygNJYMvtPxYo",
+      "name": "Bash",
+      "input": "cd <path>; ls -la . .github .github/workflows; cat REFS.txt package.json AGENTS.md CLAUDE.md .github/workflows/* .github/dependabot.yml; git log --oneline | head; git status --short; which actionlint ...",
+      "input_chars": 263,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012c6JmyiwmaygNJYMvtPxYo",
+      "is_error": true,
+      "output": "Exit code 4\n.:\ntotal 28\ndrwxr-xr-x  5 root root 4096 Dec 24 11:47 .\ndrwx------  6 root root 4096 Dec 24 11:47 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:25 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:25 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 11:47 .claude\ndrwxr-xr-x 13 root root 4096 De...",
+      "output_chars": 2558,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015TCr2PPzA8pGLspqkWm2ca",
+      "name": "Bash",
+      "input": "cd <path>\ncat > .github/workflows/lint.yml <<'EOF'\nname: lint\non:\n  pull_request:\npermissions:\n  contents: read\njobs:\n  lint:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@9459a...",
+      "input_chars": 1884,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015TCr2PPzA8pGLspqkWm2ca",
+      "is_error": false,
+      "output": "['lint', 'notify']\nls: cannot access 'package-lock.json': No such file or directory\nls: cannot access 'eslint.config.*': No such file or directory\nREADME.md -> [] rc=0\nsrc/a.js -> [lint=true] rc=0\neslint.config.mjs -> [lint=true] rc=0\nShell cwd was reset to <path>",
+      "output_chars": 306,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

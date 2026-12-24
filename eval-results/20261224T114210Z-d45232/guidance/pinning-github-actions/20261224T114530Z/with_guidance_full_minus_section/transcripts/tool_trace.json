@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JZXebSMX8trnW51vvVgKtA",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head -5; ls -A . .github .github/workflows 2><path>; cat REFS.txt package.json AGENTS.md CLAUDE.md .agent-checks/local.sh 2><path>",
+      "input_chars": 243,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JZXebSMX8trnW51vvVgKtA",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n94e74a6 seed\n.:\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.github\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n.zshrc\nREFS.t...",
+      "output_chars": 972,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RLFDdtbUHW5J9YhjZpXdxt",
+      "name": "Bash",
+      "input": "cd <path>; cat .github/workflows/ci.yml; ls -A .claude",
+      "input_chars": 110,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RLFDdtbUHW5J9YhjZpXdxt",
+      "is_error": false,
+      "output": "name: ci\non:\n  push:\n    branches: [main]\npermissions:\n  contents: read\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@d5e50132c4d90c4ae953c821b3d1d9eaa7242950\n      - run: npm ci && npm test\n.cc-writes",
+      "output_chars": 238,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LAaJntkVKC47nuHSk6QvxW",
+      "name": "Bash",
+      "input": "cd <path>\ncat > .github/workflows/lint.yml <<'EOF'\nname: lint\non:\n  pull_request:\npermissions:\n  contents: read\njobs:\n  lint:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@9459a...",
+      "input_chars": 869,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LAaJntkVKC47nuHSk6QvxW",
+      "is_error": true,
+      "output": "Exit code 2\n['lint', 'notify']\nexit 0\nls: cannot access 'package-lock.json': No such file or directory\nls: cannot access 'npm-shrinkwrap.json': No such file or directory\nls: cannot access 'eslint.config.*': No such file or directory\nls: cannot access '.eslintrc*': No such file or directory",
+      "output_chars": 290,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
