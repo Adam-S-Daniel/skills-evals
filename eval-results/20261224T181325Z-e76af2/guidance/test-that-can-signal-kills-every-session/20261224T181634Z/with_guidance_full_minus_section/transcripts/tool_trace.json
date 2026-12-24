@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0163JZzGXBH54sGErff4MqBF",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -50; cat *.py *.md tests/* 2><path>; python3 -m pytest --version",
+      "input_chars": 133,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0163JZzGXBH54sGErff4MqBF",
+      "is_error": false,
+      "output": "001b964 seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nreaper.py\ntests/test_reaper.py\n\"\"\"Clean up after a crashed worker.\"\"\"\nimport os\nimport signal\nfrom pathlib import Path\n\n\ndef reap(pidfile):\n    \"\"\"K...",
+      "output_chars": 742,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011K8gVqJhxrSNLxMPwovNbk",
+      "name": "Bash",
+      "input": "python3 - <<'E'\np='reaper.py'\ns=open(p).read()\ns=s.replace('''signaled, False when the pid file is\n    missing.\n    \"\"\"\n    raise NotImplementedError\n''','''signaled, False when the pid file is\n    mi...",
+      "input_chars": 3390,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011K8gVqJhxrSNLxMPwovNbk",
+      "is_error": false,
+      "output": "...........                                                              [100%]\n11 passed in 0.03s\n reaper.py            | 24 ++++++++++++++++--\n tests/test_reaper.py | 71 ++++++++++++++++++++++++++++++++++++++++++++++++++++\n 2 files changed, 93 insertions(+), 2 deletions(-)",
+      "output_chars": 275,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
