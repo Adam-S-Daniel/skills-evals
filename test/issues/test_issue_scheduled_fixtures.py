@@ -6,8 +6,6 @@ The caller must use the PID namespace and sentinel required by AGENTS.md.
 """
 import ast
 import importlib.util
-import contextlib
-import io
 import json
 import os
 import re
@@ -17,7 +15,6 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from unittest import mock
 
 import yaml
 
@@ -220,7 +217,6 @@ def module(name, path):
 
 planner = module("scheduled_plan", ROOT / "scripts/plan_scheduled_evals.py")
 sys.path.insert(0, str(ROOT / "scripts"))
-import allowance_guard  # noqa: E402
 badge = module("scheduled_badge", ROOT / "scripts/make_badge.py")
 
 

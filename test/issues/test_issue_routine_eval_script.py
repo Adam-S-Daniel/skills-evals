@@ -971,7 +971,7 @@ class PublishTests(CheckoutCase):
         stamp = "20261106T120000Z"
         self.assertIn(f"eval-results/{RUN_ID}/priv-skill/{stamp}/with_skill/summary.json", files)
         self.assertFalse([f for f in files if f.endswith("raw.json")])
-        self.assertIn(f"in Adam-S-Daniel/adam-agentskills-private at", self.report)
+        self.assertIn("in Adam-S-Daniel/adam-agentskills-private at", self.report)
 
     def test_a_private_skill_without_its_clone_runs_and_pushes_nothing(self):
         shutil.rmtree(self.tmp / "adam-agentskills-private")

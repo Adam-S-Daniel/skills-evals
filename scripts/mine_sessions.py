@@ -580,7 +580,7 @@ def parse_roots(values: Sequence[str]) -> list[tuple[str, Path]]:
     for value in values:
         label, sep, path = value.partition("=")
         if not sep or not label or not path:
-            raise SystemExit(f"--root takes LABEL=PATH, got a value without '='")
+            raise SystemExit("--root takes LABEL=PATH, got a value without '='")
         roots.append((label, Path(path).expanduser()))
     return roots
 
