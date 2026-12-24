@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GhSTmAGXAJwDZHpn6GK87Q",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GhSTmAGXAJwDZHpn6GK87Q",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Asonop94F3jLjtHheYKSVa",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git remote -v; git ls-files | head -100; tail -n +1 .github/workflows/* AGENTS.md CLAUDE.md package.json 2><path>",
+      "input_chars": 162,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Asonop94F3jLjtHheYKSVa",
+      "is_error": true,
+      "output": "Exit code 1\nfb63e04 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nREADME.md\nsite/index.html\nworkflows/ci.yml",
+      "output_chars": 216,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XWGKJ3qy3pAvEEkZeYwbfj",
+      "name": "Bash",
+      "input": "tail -n +1 workflows/ci.yml README.md site/index.html; git branch -a; ls -la . workflows; which actionlint; python3 -c 'import yaml'",
+      "input_chars": 132,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XWGKJ3qy3pAvEEkZeYwbfj",
+      "is_error": false,
+      "output": "==> workflows/ci.yml <==\nname: CI\non:\n  pull_request:\n    paths:\n      - \"site/**\"\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo \"build and test the site\"\n\n==> README.md <==\n# example-site\n`test` is a required status check. A docs-only PR sits BLOCKED forever with\n\"Expected -...",
+      "output_chars": 1464,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WqdJ3WchwAnPJD58CAnKpp",
+      "name": "Bash",
+      "input": "cat > workflows/ci.yml <<'EOF'\nname: CI\n# `test` is a required check, so it must report on every PR. Do not add `paths:`\n# here: a filtered-out workflow never reports, which blocks the merge. The site...",
+      "input_chars": 3120,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WqdJ3WchwAnPJD58CAnKpp",
+      "is_error": false,
+      "output": "--- pin evidence\nfatal: unable to access 'https://github.com/actions/checkout/': CONNECT tunnel failed, response 403\n--- behavior\nPASS docs-only\nPASS site-only\nPASS mixed\nPASS moved-out-of-site\nPASS non-ascii\nPASS lookalike\nPASS docs-while-base-changed-site\nPASS unreadable-base\n workflows/ci.yml | 3...",
+      "output_chars": 493,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

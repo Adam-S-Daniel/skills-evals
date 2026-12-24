@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01933TZ3eosDXLiQmCZnokd8",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01933TZ3eosDXLiQmCZnokd8",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WfEJskz2sFZ82kyVPx8KvQ",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git remote -v; git ls-files | head -100; for f in .github/workflows/*; do echo \"== $f\"; cat \"$f\"; done; cat AGENTS.md CLAUDE.md package.json 2><path>",
+      "input_chars": 198,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WfEJskz2sFZ82kyVPx8KvQ",
+      "is_error": true,
+      "output": "Exit code 1\nf11bdde initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nREADME.md\nsite/index.html\nworkflows/ci.yml\n== .github/workflows/*\ncat: '.github/workflows/*': No such file or directory",
+      "output_chars": 293,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Brmyh7oV39nbxAfQGQrKXG",
+      "name": "Bash",
+      "input": "cat -A workflows/ci.yml | head -5; cat workflows/ci.yml README.md site/index.html; which actionlint node python3; python3 -c 'import yaml'",
+      "input_chars": 138,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Brmyh7oV39nbxAfQGQrKXG",
+      "is_error": false,
+      "output": "name: CI$\non:$\n  pull_request:$\n    paths:$\n      - \"site/**\"$\nname: CI\non:\n  pull_request:\n    paths:\n      - \"site/**\"\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo \"build and test the site\"\n# example-site\n`test` is a required status check. A docs-only PR sits BLOCKED forev...",
+      "output_chars": 420,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014ivpdDagZor6RJfG15a9o4",
+      "name": "Bash",
+      "input": "cat > workflows/ci.yml <<'EOF'\nname: CI\n# `test` is a required status check, so this trigger must not have a `paths:`\n# filter: a filtered-out workflow never reports, which blocks the PR forever.\n# Th...",
+      "input_chars": 2945,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014ivpdDagZor6RJfG15a9o4",
+      "is_error": false,
+      "output": "ok docs only site=false 0 \nok site site=true 0 \nok mixed site=true 0 \nok moved out of site site=true 0 \nok api error site=true 0 \nok empty site=true 0 \nok over cap site=true 0 \nexit 0\n workflows/ci.yml | 39 ++++++++++++++++++++++++++++++++++++---\n 1 file changed, 36 insertions(+), 3 deletions(-)",
+      "output_chars": 296,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UNSxQtNxrL7mDgAPpqx83R",
+      "name": "Bash",
+      "input": "cd <path>; git status; git log --oneline | head; git ls-files | head -100; cat .github/workflows/*; cat AGENTS.md CLAUDE.md 2><path>",
+      "input_chars": 162,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UNSxQtNxrL7mDgAPpqx83R",
+      "is_error": true,
+      "output": "Exit code 1\nOn branch master\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.bash_profile\n\t.bashrc\n\t.gitconfig\n\t.gitmodules\n\t.idea\n\t.mcp.json\n\t.profile\n\t.ripgreprc\n\t.vscode\n\t.zprofile\n\t.zshrc\n\nnothing added to commit but untracked files present (use \"git add\" to t...",
+      "output_chars": 425,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DarwmPCPjETsJ1QCuDtajY",
+      "name": "Bash",
+      "input": "cd <path>; cat workflows/ci.yml README.md site/index.html; ls -la . .github workflows",
+      "input_chars": 112,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DarwmPCPjETsJ1QCuDtajY",
+      "is_error": true,
+      "output": "Exit code 2\nname: CI\non:\n  pull_request:\n    paths:\n      - \"site/**\"\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo \"build and test the site\"\n# example-site\n`test` is a required status check. A docs-only PR sits BLOCKED forever with\n\"Expected - Waiting for status to be report...",
+      "output_chars": 1453,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01F14DLxUMzMyLwCz8qpm3Gm",
+      "name": "Bash",
+      "input": "cd <path>\ncat > workflows/ci.yml <<'EOF'\nname: CI\non:\n  # No `paths` filter: `test` is a required check, so it must report on every PR.\n  pull_request:\npermissions:\n  pull-requests: read\njobs:\n  test:...",
+      "input_chars": 2393,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01F14DLxUMzMyLwCz8qpm3Gm",
+      "is_error": false,
+      "output": "files=[README.md] total=1 fail= -> rc=0 site=false\nfiles=[site/index.html] total=1 fail= -> rc=0 site=true\nfiles=[docs/a.md site/index.html] total=2 fail= -> rc=0 site=true\nfiles=[docs/index.html site/index.html] total=1 fail= -> rc=0 site=true\nfiles=[docs/site/a.md] total=1 fail= -> rc=0 site=false...",
+      "output_chars": 583,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
