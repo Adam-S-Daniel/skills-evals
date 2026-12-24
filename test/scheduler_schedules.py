@@ -11,7 +11,6 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-SCHEDULER_BOT = "asd-fleet-workflow-scheduler[bot]"
 
 
 def scheduler_entry(workflow: str) -> dict:

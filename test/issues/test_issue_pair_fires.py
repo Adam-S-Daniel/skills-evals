@@ -51,7 +51,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import allowance_guard as guard  # noqa: E402
 import compute_gates  # noqa: E402
-import explorer_data  # noqa: E402
 import improve_outcomes as io_mod  # noqa: E402
 import ingest_routine_results as ingest  # noqa: E402
 import plan_week  # noqa: E402
