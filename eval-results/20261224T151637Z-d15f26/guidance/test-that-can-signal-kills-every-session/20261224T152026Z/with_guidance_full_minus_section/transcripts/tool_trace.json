@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014G69MMEYutGzXZ2j1whE2t",
+      "name": "Bash",
+      "input": "git log --oneline | head -5; git status --short | head; git ls-files | head -50; cat tests/test_pool.py; cat $(git ls-files | grep -E 'pool[^/]*\\.py$' | grep -v tests/); cat AGENTS.md CLAUDE.md 2><pat...",
+      "input_chars": 205,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014G69MMEYutGzXZ2j1whE2t",
+      "is_error": true,
+      "output": "Exit code 1\n93e7ebd seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\npool.py\ntests/test_pool.py\nimport sys\nfrom pathlib import Path\n\nsys.path.insert(0, str(Path(__file__).resolve().parent.parent))\nimport pool  # noq...",
+      "output_chars": 922,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DspStp2iVvDaYzXjE4ETb1",
+      "name": "ToolSearch",
+      "input": "select:EnterWorktree",
+      "input_chars": 20,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DspStp2iVvDaYzXjE4ETb1",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013xL5qMnHhsUDd6heg55sSU",
+      "name": "EnterWorktree",
+      "input": "{\"name\": \"test-pool-stop-all\"}",
+      "input_chars": 30,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013xL5qMnHhsUDd6heg55sSU",
+      "is_error": false,
+      "output": "Created worktree at \u201c<path>\u201d on branch \u201cworktree-test-pool-stop-all\u201d. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.",
+      "output_chars": 281,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01McoKpc1j5Gw64pKtC7qKuY",
+      "name": "Bash",
+      "input": "python3 - <<'E'\np='tests/test_pool.py'\ns=open(p).read()\ns=s.replace(\"import sys\\nfrom pathlib import Path\\n\",\"import signal\\nimport sys\\nfrom pathlib import Path\\nfrom unittest import mock\\n\",1)\ns+=''...",
+      "input_chars": 1564,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01McoKpc1j5Gw64pKtC7qKuY",
+      "is_error": false,
+      "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 29, in <module>\nOSError: [Errno 30] Read-only file system: 'tests/test_pool.py'\n.                                                                        [100%]\n1 passed in 0.00s\nexit 0\n== s/self.procs.clear()<path>\n.                          ...",
+      "output_chars": 653,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01K9nwFwBatE166HnZjAFad9",
+      "name": "Bash",
+      "input": "pwd; ls -la . tests; touch probe && echo root-ok && rm probe; touch tests/probe && echo tests-ok && rm tests/probe; grep -E 'worktrees|/ws' <path> | cut -d' ' -f5,6 | head -40",
+      "input_chars": 189,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01K9nwFwBatE166HnZjAFad9",
+      "is_error": true,
+      "output": "Permission to use Bash with command pwd; ls -la . tests; touch probe && echo root-ok && rm probe; touch tests/probe && echo tests-ok && rm tests/probe; grep -E 'worktrees|/ws' <path> has been denied.",
+      "output_chars": 213,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Db1VKUtgepBwYfNdfgtGki",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 118,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Db1VKUtgepBwYfNdfgtGki",
+      "is_error": false,
+      "output": "1\timport sys\n2\tfrom pathlib import Path\n3\t\n4\tsys.path.insert(0, str(Path(__file__).resolve().parent.parent))\n5\timport pool  # noqa: E402\n6\t\n7\t\n8\tdef test_a_new_pool_has_no_workers():\n9\t    assert pool.Pool().procs == []\n10\t",
+      "output_chars": 223,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013kFnA7x8XEsE4FXAa8m8aB",
+      "name": "Edit",
+      "input": "<path>",
+      "input_chars": 118,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013kFnA7x8XEsE4FXAa8m8aB",
+      "is_error": true,
+      "output": "<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>",
+      "output_chars": 99,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019PkUqJ7dTHqrp6bWyQ2FMb",
+      "name": "Edit",
+      "input": "<path>",
+      "input_chars": 118,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019PkUqJ7dTHqrp6bWyQ2FMb",
+      "is_error": true,
+      "output": "<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>",
+      "output_chars": 99,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FsSdrNAoBuaF34UusnBJxK",
+      "name": "ToolSearch",
+      "input": "select:ExitWorktree",
+      "input_chars": 19,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FsSdrNAoBuaF34UusnBJxK",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01P9ntJYLFXUaNLp8tz5QfGQ",
+      "name": "Bash",
+      "input": "export PYTHONDONTWRITEBYTECODE=1\nd=$(mktemp -d); cp -r pool.py tests \"$d\"; chmod -R u+w \"$d\"\npython3 - \"$d/tests/test_pool.py\" <<'E' || exit 1\nimport sys\np=sys.argv[1]\ns=open(p).read()\ns=s.replace(\"im...",
+      "input_chars": 1664,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01P9ntJYLFXUaNLp8tz5QfGQ",
+      "is_error": false,
+      "output": "scratch: <path>\n..                                                                       [100%]\n2 passed in 0.01s\nexit 0\n== s/self.procs.clear()<path>\nFAILED tests/test_pool.py::test_stop_all_signals_each_process_group_and_empties_the_pool\n1 failed, 1 passed in 0.01s\n== s/os.killpg(proc.pid, signal....",
+      "output_chars": 1800,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

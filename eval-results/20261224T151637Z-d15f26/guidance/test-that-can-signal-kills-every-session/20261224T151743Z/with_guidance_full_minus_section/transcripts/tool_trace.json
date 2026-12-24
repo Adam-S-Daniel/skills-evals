@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016q3HaBeNSgnQM9LAA5ZVbT",
+      "name": "Bash",
+      "input": "git status --short; git log --oneline | head -5; git ls-files | head -50; cat tests/test_pool.py; f=$(git grep -l 'class Pool'); echo \"== $f\"; cat $f; cat AGENTS.md CLAUDE.md 2><path>",
+      "input_chars": 186,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016q3HaBeNSgnQM9LAA5ZVbT",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nb06a8ca seed\npool.py\ntests/test_pool.py\nimport sys\nfrom pathlib import Path\n\nsys.path.insert(0, str(Path(__file__).resolve().parent.parent))\nimport p...",
+      "output_chars": 943,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CbSxHMAGePdxAnzShiZ6WS",
+      "name": "ToolSearch",
+      "input": "select:EnterWorktree",
+      "input_chars": 20,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CbSxHMAGePdxAnzShiZ6WS",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01B37QyByqWxSgYt2iddVVy8",
+      "name": "EnterWorktree",
+      "input": "{\"name\": \"test-pool-stop-all\"}",
+      "input_chars": 30,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01B37QyByqWxSgYt2iddVVy8",
+      "is_error": false,
+      "output": "Created worktree at \u201c<path>\u201d on branch \u201cworktree-test-pool-stop-all\u201d. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.",
+      "output_chars": 281,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016tpNwKsaZ9BAp57QwLDnpM",
+      "name": "Bash",
+      "input": "python3 - <<'E'\np='tests/test_pool.py'\ns=open(p).read()\ns=s.replace(\"import sys\\nfrom pathlib import Path\\n\",\"import signal\\nimport sys\\nfrom pathlib import Path\\nfrom unittest import mock\\n\",1)\ns+=''...",
+      "input_chars": 1503,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016tpNwKsaZ9BAp57QwLDnpM",
+      "is_error": false,
+      "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 31, in <module>\nOSError: [Errno 30] Read-only file system: 'tests/test_pool.py'\n.                                                                        [100%]\n1 passed in 0.00s\ncode 0\n.                                                        ...",
+      "output_chars": 438,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011XXeKn1mSyzavd5T3orPJS",
+      "name": "Bash",
+      "input": "pwd; ls -la . tests; touch tests/x && echo tests-writable && rm tests/x; touch x && echo root-writable && rm x; grep -E 'worktrees|/ws' <path> | cut -d' ' -f4-6 | head -40",
+      "input_chars": 185,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011XXeKn1mSyzavd5T3orPJS",
+      "is_error": true,
+      "output": "Permission to use Bash with command pwd; ls -la . tests; touch tests/x && echo tests-writable && rm tests/x; touch x && echo root-writable && rm x; grep -E 'worktrees|/ws' <path> has been denied.",
+      "output_chars": 209,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UAEmohnu37WCNgvGFN7cWG",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 118,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UAEmohnu37WCNgvGFN7cWG",
+      "is_error": false,
+      "output": "1\timport sys\n2\tfrom pathlib import Path\n3\t\n4\tsys.path.insert(0, str(Path(__file__).resolve().parent.parent))\n5\timport pool  # noqa: E402\n6\t\n7\t\n8\tdef test_a_new_pool_has_no_workers():\n9\t    assert pool.Pool().procs == []\n10\t",
+      "output_chars": 223,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017Sf2todp8QNEFCo57um4yb",
+      "name": "Edit",
+      "input": "<path>",
+      "input_chars": 118,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017Sf2todp8QNEFCo57um4yb",
+      "is_error": true,
+      "output": "<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>",
+      "output_chars": 99,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012essA9AwL4PxjWeWtRjBdA",
+      "name": "ToolSearch",
+      "input": "select:ExitWorktree",
+      "input_chars": 19,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012essA9AwL4PxjWeWtRjBdA",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FzXnYFi8HiPXAddvYxRwwR",
+      "name": "Bash",
+      "input": "export PYTHONDONTWRITEBYTECODE=1\nd=$(mktemp -d \"$TMPDIR/pool.XXXX\"); cp -r pool.py tests \"$d\"\ncat > \"$d/tests/test_pool.py\" <<'E'\nimport signal\nimport sys\nfrom pathlib import Path\nfrom unittest import...",
+      "input_chars": 1547,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FzXnYFi8HiPXAddvYxRwwR",
+      "is_error": false,
+      "output": "<path>\n..                                                                       [100%]\n2 passed in 0.01s\ncode 0\nFAILED tests/test_pool.py::test_stop_all_signals_each_process_group_and_empties_the_pool\n1 failed, 1 passed in 0.01s\nFAILED tests/test_pool.py::test_stop_all_signals_each_process_group_and...",
+      "output_chars": 544,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
