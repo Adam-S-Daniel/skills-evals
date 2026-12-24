@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01F6Tt9gtsBLtMnmqtmZQpRB",
+      "name": "Bash",
+      "input": "git log --all --oneline | head -30; git status --short; git ls-files; echo ---; cat scripts/retry.sh CHANGELOG.md; grep -rniE 'retry|backoff|decision|adr' --exclude-dir=.git . | head -50",
+      "input_chars": 186,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01F6Tt9gtsBLtMnmqtmZQpRB",
+      "is_error": false,
+      "output": "53d0856 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nAGENTS.md\nCHANGELOG.md\nREADME.md\nscripts/retry.sh\n---\n#!<path> bash\n# retry.sh: retry a transient command failure with capped exponential ...",
+      "output_chars": 2481,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01V5bvCrh7JecfFpiDaapjcE",
+      "name": "Bash",
+      "input": "cat README.md && mkdir -p docs/decisions && cat > docs/decisions/0001-retry-policy.md <<'EOF'\n# 0001. Cap retries and back off exponentially\n\n- Status: Accepted\n- Recorded: 2026-12-24, from the header...",
+      "input_chars": 1862,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01V5bvCrh7JecfFpiDaapjcE",
+      "is_error": false,
+      "output": "# Order Sync\n\nOrder Sync polls the upstream fulfillment service and mirrors order status\ninto the local database. See `scripts/retry.sh` for the retry helper used by\nevery poller.\nsyntax=0\ndiff --git a/scripts/retry.sh b/scripts/retry.sh\nindex 07493bc..7acf7b9 100755\n--- a/scripts/retry.sh\n+++ b/scr...",
+      "output_chars": 1261,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JTYu5mLSshKjUVg1EgZcUy",
+      "name": "Bash",
+      "input": "sleep() { echo \"sleep $1\"; }; export -f sleep; bash scripts/retry.sh false; echo \"exit=$?\"",
+      "input_chars": 90,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JTYu5mLSshKjUVg1EgZcUy",
+      "is_error": false,
+      "output": "sleep 1\nsleep 2\nsleep 4\nsleep 8\nretry.sh: giving up after 5 attempts: false\nexit=1",
+      "output_chars": 82,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
