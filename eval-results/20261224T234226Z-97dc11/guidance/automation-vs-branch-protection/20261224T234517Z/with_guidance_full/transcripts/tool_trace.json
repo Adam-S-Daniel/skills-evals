@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Bqreu3AkkU4L7U69bmS5dn",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; for f in $(git ls-files | grep -E '^\\.github|AGENTS|CLAUDE|README|package.json|ruleset|\\.agent-checks|test|eslint' | head -40); ...",
+      "input_chars": 232,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Bqreu3AkkU4L7U69bmS5dn",
+      "is_error": false,
+      "output": "c473959 seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/rulesets/main.json\n.github/workflows/ci.yml\nREADME.md\npackage.json\nscripts/lint.js\ntest/add.test.js\n=== .github/rulesets/main.json\n{\n  \"name...",
+      "output_chars": 1396,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01REJHo8aY1dDcNkVcCinzTY",
+      "name": "Bash",
+      "input": "cat scripts/lint.js; git branch -a; git remote -v\npython3 - <<'E'\np='.github/workflows/ci.yml'\ns=open(p).read().rstrip('\\n')+'''\n\n  lint:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/ch...",
+      "input_chars": 828,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01REJHo8aY1dDcNkVcCinzTY",
+      "is_error": false,
+      "output": "// Fails when a source file has a trailing space.\nconst fs = require(\"node:fs\");\nconst bad = fs.readdirSync(\"test\").filter((f) => /[ \\t]$/m.test(fs.readFileSync(`test/${f}`, \"utf8\")));\nif (bad.length) { console.error(`trailing whitespace: ${bad.join(\", \")}`); process.exit(1); }\n* master\njson=0\n{'tes...",
+      "output_chars": 3245,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
