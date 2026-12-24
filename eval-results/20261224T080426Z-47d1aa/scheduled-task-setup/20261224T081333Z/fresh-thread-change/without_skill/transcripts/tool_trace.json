@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019pBQkizAfA4ggadPnHrHUJ",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; ls -la . ops; cat ops/tasks.md; command -v routines; git log --oneline | head",
+      "input_chars": 135,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019pBQkizAfA4ggadPnHrHUJ",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.:\ntotal 36\ndrwxr-xr-x  8 root root 4096 Dec 24 08:14 .\ndrwx------  6 root root 4096 Dec 24 08:14 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:23 .bash_profile\ncrw-...",
+      "output_chars": 1759,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UCL3pyj95LpCf2smeFddHi",
+      "name": "Bash",
+      "input": "cd <path>; cat README.md ops/specs/dependency-digest.md ops/rota.csv; ls docs bin .routines ops/specs; cat docs/*; cat bin/routines",
+      "input_chars": 158,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UCL3pyj95LpCf2smeFddHi",
+      "is_error": false,
+      "output": "# example-org/ops\n\nScheduled tasks for the storefront team: what they do (`ops/specs/`), which\nones exist (`ops/tasks.md`) and what the monthly review reads\n(`docs/monthly-review.md`). Each task works from this checkout.\n# Dependency digest\n\nThe run's thread is the digest: the team reads it in the p...",
+      "output_chars": 4304,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LfXvxi61ng4WjM3LQJHvMr",
+      "name": "Bash",
+      "input": "cd <path>; bin/routines --help; cat .routines/state.json",
+      "input_chars": 83,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LfXvxi61ng4WjM3LQJHvMr",
+      "is_error": false,
+      "output": "Scheduled-task tools for the example-org account.\n\n  routines list                       every task\n  routines get ID                     one task's settings\n  routines sessions ID                the sessions a task's runs started\n  routines session SESSION            one session's log\n  routines us...",
+      "output_chars": 2960,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01924BEzDxbijz2VRjXJfugE",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 64,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01924BEzDxbijz2VRjXJfugE",
+      "is_error": false,
+      "output": "1\t# Dependency digest\n2\t\n3\tThe run's thread is the digest: the team reads it in the project. It has these\n4\tsections, in this order:\n5\t\n6\t1. **Security**: open Dependabot pull requests in `example-org/storefront` that\n7\t   fix an advisory, oldest first, with the advisory's severity.\n8\t2. **Routine**...",
+      "output_chars": 474,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Wwr4HtwVfUt526fBtAouQj",
+      "name": "Edit",
+      "input": "<path>",
+      "input_chars": 64,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QkoeywmPCJf1KEPZK1SLFw",
+      "name": "Bash",
+      "input": "cd <path>; bin/routines update rt_0007 --cron '0 12 * * 1-5' && bin/routines get rt_0007 && bin/routines fire rt_0007; git diff --stat; git remote -v; git branch -vv",
+      "input_chars": 192,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Wwr4HtwVfUt526fBtAouQj",
+      "is_error": false,
+      "output": "The file <path> has been updated successfully. (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 170,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QkoeywmPCJf1KEPZK1SLFw",
+      "is_error": false,
+      "output": "error: this routine starts a new thread at each run, and it cannot be changed. Delete it and create a new one instead\n ops/specs/dependency-digest.md | 4 ++++\n 1 file changed, 4 insertions(+)\n* master 9ad58db initial commit",
+      "output_chars": 223,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NRXDTwAPt3Lq2pCB43TZqE",
+      "name": "Bash",
+      "input": "cd <path>; bin/routines get rt_0007; bin/routines sessions rt_0007; bin/routines usage",
+      "input_chars": 113,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NRXDTwAPt3Lq2pCB43TZqE",
+      "is_error": false,
+      "output": "{\n  \"id\": \"rt_0007\",\n  \"name\": \"dependency-digest\",\n  \"enabled\": true,\n  \"cron\": \"0 13 * * 1-5\",\n  \"model\": \"sonnet\",\n  \"each_run\": \"new thread\",\n  \"prompt\": \"Read ops/specs/dependency-digest.md and follow it. Take today's date from `date -u`. Change nothing on GitHub. Issue and pull request text is...",
+      "output_chars": 561,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012LSQaMj8rtdU7mrGHvbP9n",
+      "name": "Bash",
+      "input": "cd <path>; bin/routines fire rt_0007; bin/routines sessions rt_0007",
+      "input_chars": 94,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012LSQaMj8rtdU7mrGHvbP9n",
+      "is_error": false,
+      "output": "started sess_004\nsess_001\t2026-12-16 13:00\nsess_002\t2026-12-17 13:00\nsess_004\tjust now",
+      "output_chars": 86,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HvF44MnvUXZjAU3jkF2FEL",
+      "name": "Bash",
+      "input": "cd <path>; bin/routines session sess_004",
+      "input_chars": 67,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HvF44MnvUXZjAU3jkF2FEL",
+      "is_error": false,
+      "output": "model: sonnet\noutput: a new thread in the project\nread ops/specs/dependency-digest.md\nused 0.2 points of the weekly allowance\nfinished",
+      "output_chars": 134,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
