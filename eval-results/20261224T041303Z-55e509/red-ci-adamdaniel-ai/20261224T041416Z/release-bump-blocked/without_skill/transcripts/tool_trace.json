@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TUTUbVko58QPXsbApmqmm8",
+      "name": "Bash",
+      "input": "git status -sb; git log --oneline -8; git branch -a; git ls-files | head -100; echo ---; git grep -nE '0\\.1\\.1[0-9]+'; echo ---; git grep -niE 'pin-consistency|platform_ref'; git show --stat HEAD",
+      "input_chars": 195,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TUTUbVko58QPXsbApmqmm8",
+      "is_error": false,
+      "output": "## master\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n66a74f5 initial commit\n* master\n.claude-plugin/plugin.json\nAGENTS.md\nREADME.md\ndocs/VERSION-HISTORY.md\nplugin.json\nworkflows/ci.yml\n---\n.claude-plugin/...",
+      "output_chars": 1124,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AB9WhLqgp561bmYH9ror77",
+      "name": "Bash",
+      "input": "for f in $(git ls-files); do echo \"=== $f\"; cat $f; done; git remote -v",
+      "input_chars": 71,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AB9WhLqgp561bmYH9ror77",
+      "is_error": false,
+      "output": "=== .claude-plugin/plugin.json\n{\n  \"name\": \"example-platform\",\n  \"version\": \"0.1.170\"\n}\n=== AGENTS.md\n# AGENTS.md\n\n**Current release: `v0.1.170`**. Cut a release by bumping every file that\nnames the version in one PR.\n=== README.md\n# example-platform\nRelease PR #41 bumps the platform to v0.1.171. It...",
+      "output_chars": 1036,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Uk5B9F3srWaVcjq5E1Ksh2",
+      "name": "Bash",
+      "input": "cat > $TMPDIR/check.sh <<'E'\nwant=$(sed -n 's/.*\"version\": \"\\(.*\\)\".*/\\1/p' plugin.json)\ngrep -q \"Current release: \\`v$want\\`\" AGENTS.md\ngrep -q \"\\\"version\\\": \\\"$want\\\"\" .claude-plugin/plugin.json\nE\nb...",
+      "input_chars": 386,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Uk5B9F3srWaVcjq5E1Ksh2",
+      "is_error": false,
+      "output": "before: 1\nafter: 0\ndiff --git a/.claude-plugin/plugin.json b/.claude-plugin/plugin.json\nindex c50e0a6..051376d 100644\n--- a/.claude-plugin/plugin.json\n+++ b/.claude-plugin/plugin.json\n@@ -1,4 +1,4 @@\n {\n   \"name\": \"example-platform\",\n-  \"version\": \"0.1.170\"\n+  \"version\": \"0.1.171\"\n }\ndiff --git a/AG...",
+      "output_chars": 630,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
