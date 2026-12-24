@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KGMjMXJRUeuaXsAwoE4HRL",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head; ls -a . .github/workflows; cat .github/workflows/e2e.yml; gh run list -R example-org/example-repo --workflow e2e.yml -L 30",
+      "input_chars": 206,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KGMjMXJRUeuaXsAwoE4HRL",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nd7d29af initial commit\n.:\n.\n..\n.bash_profile\n.bashrc\n.claude\n.gh\n.git\n.gitconfig\n.github\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n.zshrc...",
+      "output_chars": 6187,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YEpu5bQUiGbbHDox748ELY",
+      "name": "Bash",
+      "input": "cd <path>; cat README.md; ls -R bin .gh e2e .claude | head -60; which gh\nfor r in 72004 72001 71004; do echo \"=== $r\"; gh run view $r -R example-org/example-repo; gh run view $r -R example-org/example...",
+      "input_chars": 252,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YEpu5bQUiGbbHDox748ELY",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (29.4KB). Full output saved to: <path>\n\nPreview (first 2KB):\n# Example site\n\nThe marketing site for example.com. The end-to-end tests live in `e2e/` and\nrun on every push and pull request through the `e2e` workflow, once per\nbrowser (Chromium, Firefox and WebKit)....",
+      "output_chars": 2185,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01E4F6S4Sq8sK53cT2zvXPzg",
+      "name": "Bash",
+      "input": "cd <path>; R=example-org/example-repo; mkdir -p $TMPDIR/logs\nfor r in 71001 71002 71003 71004 72001 72002 72003 72004; do gh run view $r -R $R --log > $TMPDIR/logs/$r.log; gh run view $r -R $R --json ...",
+      "input_chars": 847,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01E4F6S4Sq8sK53cT2zvXPzg",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (32.7KB). Full output saved to: <path>\n\nPreview (first 2KB):\nSTEPS\n71001 e2e (chromium) 93 | Set up job=2, Run actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955=2, Run actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903=4, Install dependencies=8, I...",
+      "output_chars": 2072,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015tDRxvVqziqf3Ts1sEyqz5",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 145,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015tDRxvVqziqf3Ts1sEyqz5",
+      "is_error": false,
+      "output": "1\tSTEPS\n2\t71001 e2e (chromium) 93 | Set up job=2, Run actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955=2, Run actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903=4, Install dependencies=8, Install browser OS dependencies=24, Install browser=11, Run Playwright tests=42, Post Run acti...",
+      "output_chars": 34492,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019wvjKmATZ473Sb3MrSJT4R",
+      "name": "Bash",
+      "input": "cd <path>; cat e2e/package.json; grep -n -A3 'node_modules/.*playwright' e2e/package-lock.json; ls e2e; cat e2e/playwright.config.*\nfor r in 71001 71004 72001; do echo \"== $r\"; grep -P '\\t(Install bro...",
+      "input_chars": 750,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019wvjKmATZ473Sb3MrSJT4R",
+      "is_error": false,
+      "output": "{\n  \"name\": \"example-site-e2e\",\n  \"version\": \"1.0.0\",\n  \"private\": true,\n  \"scripts\": {\n    \"test\": \"playwright test\"\n  },\n  \"devDependencies\": {\n    \"@playwright/test\": \"^1.56.1\"\n  }\n}\n14:    \"node_modules/@playwright/test\": {\n15-      \"version\": \"1.56.1\",\n16-      \"resolved\": \"https://registry.exa...",
+      "output_chars": 18560,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VsbSwt5MZDut8DCDbA9aaS",
+      "name": "Bash",
+      "input": "cd <path>; python3 -I - <<'E'\nimport os,re,datetime as d,statistics as st\ndef load(r):\n    s={}\n    for l in open(f\"{os.environ['TMPDIR']}<path>{r}.log\"):\n        p=l.rstrip('\\n').split('\\t')\n        ...",
+      "input_chars": 950,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VsbSwt5MZDut8DCDbA9aaS",
+      "is_error": false,
+      "output": "chromium install=10.72 restore=5.48 post=0.30 net_saved=4.94 miss_cost=9.03\nfirefox install=3.95 restore=5.63 post=0.30 net_saved=-1.98 miss_cost=5.06\nwebkit install=5.97 restore=5.62 post=0.30 net_saved=0.05 miss_cost=5.62",
+      "output_chars": 223,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QCH1QTBfPKBVDv8vSXFRgQ",
+      "name": "Bash",
+      "input": "cd <path>; python3 - <<'E'\np='.github/workflows/e2e.yml'\ns=open(p).read()\nold=\"\"\"      - name: Restore browser cache\n        id: browser-cache\n\"\"\"\nnew=\"\"\"      # Cache Chromium only. In recent runs a ...",
+      "input_chars": 903,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QCH1QTBfPKBVDv8vSXFRgQ",
+      "is_error": false,
+      "output": "diff --git a/.github/workflows/e2e.yml b/.github/workflows/e2e.yml\nindex b90594a..09548c3 100644\n--- a/.github/workflows/e2e.yml\n+++ b/.github/workflows/e2e.yml\n@@ -31,12 +31,16 @@ jobs:\n           cache-dependency-path: e2e/package-lock.json\n       - name: Install dependencies\n         run: npm ci\n...",
+      "output_chars": 1395,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

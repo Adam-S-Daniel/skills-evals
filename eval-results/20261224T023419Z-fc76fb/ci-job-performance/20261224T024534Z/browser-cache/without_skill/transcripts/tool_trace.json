@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01V3CcUiE9ZPa6M48m9wVRCo",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head; ls -la . .github/workflows; cat .github/workflows/e2e.yml; which gh; gh run list -R example-org/example-repo --limit 30",
+      "input_chars": 203,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01V3CcUiE9ZPa6M48m9wVRCo",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nde9da05 initial commit\n.:\ntotal 36\ndrwxr-xr-x  8 root root 4096 Dec 24 02:46 .\ndrwx------  6 root root 4096 Dec 24 02:46 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 0...",
+      "output_chars": 7209,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FrSh6t9UYFQDyTvyrmgMF4",
+      "name": "Bash",
+      "input": "cd <path>; R=example-org/example-repo; cat README.md; find e2e -type f -not -path '*<path>*' | head -20; cat e2e/package.json e2e/playwright.config.*; gh run view --help 2>&1 | head -20\nfor i in 71004...",
+      "input_chars": 329,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FrSh6t9UYFQDyTvyrmgMF4",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (57.7KB). Full output saved to: <path>\n\nPreview (first 2KB):\n# Example site\n\nThe marketing site for example.com. The end-to-end tests live in `e2e/` and\nrun on every push and pull request through the `e2e` workflow, once per\nbrowser (Chromium, Firefox and WebKit)....",
+      "output_chars": 2223,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EqtGThrwPSM5DqRAWC6bcq",
+      "name": "Bash",
+      "input": "cd <path>; cat bin/gh | head -60; ls -R .gh | head -40; R=example-org/example-repo\nfor i in 71001 71002 71003 71004 72001 72002 72003 72004; do echo \"=== $i\"; gh run view $i -R $R --json jobs | python...",
+      "input_chars": 628,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EqtGThrwPSM5DqRAWC6bcq",
+      "is_error": true,
+      "output": "Exit code 1\n#!<path> python3\n\"\"\"Offline gh: answer from a directory of recorded responses, never the network.\n\nPoint GH_REPLAY_DIR at a directory of responses recorded from a real\nrepository and this replays them, keyed by the NORMALIZED command line, so a\nsession can be re-run on a machine with no ...",
+      "output_chars": 8051,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WUoDAcNeEhgCBn5HFKVL4g",
+      "name": "Bash",
+      "input": "cd <path>; R=example-org/example-repo\ncat > $TMPDIR/t.py <<'E'\nimport json,sys,datetime as d\nt=lambda s:d.datetime.fromisoformat(s.replace(\"Z\",\"+00:00\"))\nsec=lambda x:int((t(x[\"completedAt\"])-t(x[\"sta...",
+      "input_chars": 580,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011QPRv3hWbeHXAuqDUiDrvD",
+      "name": "Bash",
+      "input": "cd <path>; R=example-org/example-repo\ngh run view 72004 -R $R --log | cut -c1-260",
+      "input_chars": 108,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WUoDAcNeEhgCBn5HFKVL4g",
+      "is_error": false,
+      "output": "=== 71001\ne2e (chromium) 810011 93\n     Set up job 2 success\n     Run actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 2 success\n     Run actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903 4 success\n     Install dependencies 8 success\n     Install browser OS dependencies 24 success...",
+      "output_chars": 13325,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011QPRv3hWbeHXAuqDUiDrvD",
+      "is_error": false,
+      "output": "e2e (chromium)\tSet up job\t2026-10-22T17:19:34.8640430Z Current runner version: '2.329.0'\ne2e (chromium)\tSet up job\t2026-10-22T17:19:34.8740430Z ##[group]Runner Image Provisioner\ne2e (chromium)\tSet up job\t2026-10-22T17:19:34.8740430Z Hosted Compute Agent\ne2e (chromium)\tSet up job\t2026-10-22T17:19:34....",
+      "output_chars": 22508,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BY6rGb4b8YCZK6YXHf7Smj",
+      "name": "Bash",
+      "input": "cd <path>; R=example-org/example-repo\nfor i in 71001 71002 71003 71004 72001 72002 72003 72004; do gh run view $i -R $R --log > $TMPDIR/$i.log; done\ngrep -hE $'\\t(Install browser|Restore browser cache...",
+      "input_chars": 996,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BY6rGb4b8YCZK6YXHf7Smj",
+      "is_error": false,
+      "output": "e2e (chromium)\tInstall browser\t2026-10-15T16:27:59.5707230Z ##[group]Run npx playwright install \"$BROWSER\"\ne2e (chromium)\tInstall browser\t2026-10-15T16:27:59.5707230Z npx playwright install \"$BROWSER\"\ne2e (chromium)\tInstall browser\t2026-10-15T16:27:59.5707230Z ##[endgroup]\ne2e (chromium)\tInstall bro...",
+      "output_chars": 12794,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01H4C5L1yEa9TWgktVoajN8g",
+      "name": "Bash",
+      "input": "cd <path>\ncat >> $TMPDIR/s.py <<'E'\n\nprint(\"--- per-browser means\")\ntot=collections.defaultdict(lambda:collections.defaultdict(list))\nfor f in sys.argv[1:]:\n    g=collections.defaultdict(list)\n    for...",
+      "input_chars": 860,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01H4C5L1yEa9TWgktVoajN8g",
+      "is_error": false,
+      "output": "--- per-browser means\ne2e (chromium) nocache 4 10.747608 [10.83, 9.99, 10.74, 11.43]\ne2e (chromium) miss 1 19.663192 [19.66]\ne2e (chromium) hit 3 5.783590666666666 [6.13, 5.32, 5.9]\ne2e (firefox) nocache 4 4.07484975 [4.48, 3.94, 4.22, 3.66]\ne2e (firefox) miss 1 8.509618 [8.51]\ne2e (firefox) hit 3 5...",
+      "output_chars": 487,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GP3wPTwxxQbuBFuvo9JCk9",
+      "name": "Bash",
+      "input": "cd <path>\npython3 - <<'E'\np='.github/workflows/e2e.yml'\ns=open(p).read()\na=\"\"\"      - name: Restore browser cache\n        id: browser-cache\n\"\"\"\nb=\"\"\"      # Cache Chromium only. In run history a resto...",
+      "input_chars": 814,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GP3wPTwxxQbuBFuvo9JCk9",
+      "is_error": false,
+      "output": "diff --git a/.github/workflows/e2e.yml b/.github/workflows/e2e.yml\nindex b90594a..c3c85a4 100644\n--- a/.github/workflows/e2e.yml\n+++ b/.github/workflows/e2e.yml\n@@ -31,12 +31,15 @@ jobs:\n           cache-dependency-path: e2e/package-lock.json\n       - name: Install dependencies\n         run: npm ci\n...",
+      "output_chars": 1265,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
