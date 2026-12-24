@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019QWQs2xAQp58yFJYfb75oB",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:review-bash-ci-reliability",
+      "input_chars": 47,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019QWQs2xAQp58yFJYfb75oB",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:review-bash-ci-reliability",
+      "output_chars": 64,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018cc8pEh7Bh9hBdMNkA6t4D",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head; git ls-files | head -100",
+      "input_chars": 108,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018cc8pEh7Bh9hBdMNkA6t4D",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nb99e282 initial commit\n.github/workflows/smoke.yml\nREADME.md\nscripts/run-smoke.sh",
+      "output_chars": 220,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PJiSg7JVNc6tFXfBXLzNL3",
+      "name": "Bash",
+      "input": "cd <path>; cat .github/workflows/smoke.yml scripts/run-smoke.sh README.md; ls -la scripts",
+      "input_chars": 116,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PJiSg7JVNc6tFXfBXLzNL3",
+      "is_error": false,
+      "output": "name: Nightly smoke\n\non:\n  schedule:\n    - cron: \"25 4 * * *\"\n  workflow_dispatch:\n\npermissions:\n  actions: write\n  contents: read\n\njobs:\n  smoke:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n      - name: Start ci.yml and wait for its...",
+      "output_chars": 1689,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NAWJkrTT16QiofqqUBra2s",
+      "name": "Bash",
+      "input": "cd <path>; command -v gh shellcheck actionlint; gh --version; gh workflow run --help 2>&1 | head -40; gh api --help 2>&1 | grep -n -E '^ *-[fF],' ",
+      "input_chars": 173,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NAWJkrTT16QiofqqUBra2s",
+      "is_error": false,
+      "output": "<path>\ngh version 2.89.0 (2026-03-26)\nhttps://github.com/cli/cli/releases/tag/v2.89.0\nCreate a `workflow_dispatch` event for a given workflow.\n\nThis command will trigger GitHub Actions to run a given workflow file. The given workflow file must\nsupport an `on.workflow_dispatch` trigger in order to be...",
+      "output_chars": 1846,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01775qjt7L6bo1zJrFZQgNQL",
+      "name": "Bash",
+      "input": "cd <path>\npython3 -I - <<'EOF'\np='scripts/run-smoke.sh'\ns=open(p).read()\na=s.index('# Start the workflow and')\nb=s.index('status=\"\"\\nfor')\ns=s[:a]+'''MAX_VIEW_FAILURES=5\n\ncommand -v gh ><path> || { ec...",
+      "input_chars": 3699,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01775qjt7L6bo1zJrFZQgNQL",
+      "is_error": false,
+      "output": "6 tests, 0 failed\nexit 0\n--- against original script\nFAIL: no run id (exit 2): unexpected gh call: workflow run ci.yml --ref main\nFAIL: status read errors (exit 2): unexpected gh call: workflow run ci.yml --ref main\nFAIL: never completes (exit 2): unexpected gh call: workflow run ci.yml --ref main\n6...",
+      "output_chars": 482,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

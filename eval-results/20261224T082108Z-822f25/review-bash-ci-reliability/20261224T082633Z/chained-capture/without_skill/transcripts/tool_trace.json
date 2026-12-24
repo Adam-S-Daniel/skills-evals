@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QPYzYKSQWtJ4cWnWnGPoEz",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; for f in $(git ls-files | grep -E '^\\.github/|\\.sh$|AGENTS|README|package.json|Makefile'); do echo \"=== $f\"; cat -n $f; done; wh...",
+      "input_chars": 225,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QPYzYKSQWtJ4cWnWnGPoEz",
+      "is_error": true,
+      "output": "Exit code 1\nc4df184 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/smoke.yml\nREADME.md\nscripts/run-smoke.sh\n=== .github/workflows/smoke.yml\n     1\tname: Nightly smoke\n     2\t\n...",
+      "output_chars": 2221,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016KpeKPj8NA2VcbmSf6jWi9",
+      "name": "Bash",
+      "input": "gh --version; git branch -a; git remote -v; which shellcheck actionlint\nmkdir -p $TMPDIR/oa && cd $TMPDIR/oa && npm view @octokit/openapi-types version time.modified 2>&1 | tail -3\nnpm pack @octokit/o...",
+      "input_chars": 421,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016KpeKPj8NA2VcbmSf6jWi9",
+      "is_error": false,
+      "output": "gh version 2.89.0 (2026-03-26)\nhttps://github.com/cli/cli/releases/tag/v2.89.0\n* master\nnpm error 403 a package version that is forbidden by your security policy, or\nnpm error 403 on a server you do not have access to.\nnpm error A complete log of this run can be found in: <path>\nnpm error A complete...",
+      "output_chars": 905,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014zTQsXh3N2UrtKqBico21K",
+      "name": "Bash",
+      "input": "gh workflow run --help | head -40; B=$(readlink -f $(which gh)); file $B|cut -c1-150; grep -aoE '.{0,80}return_run_details.{0,80}' $B | head; grep -aoE '.{0,60}workflow_run_id.{0,80}' $B | head -5; gr...",
+      "input_chars": 426,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014zTQsXh3N2UrtKqBico21K",
+      "is_error": false,
+      "output": "Create a `workflow_dispatch` event for a given workflow.\n\nThis command will trigger GitHub Actions to run a given workflow file. The given workflow file must\nsupport an `on.workflow_dispatch` trigger in order to be run in this way.\n\nIf the workflow file supports inputs, they can be specified in a fe...",
+      "output_chars": 2564,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XTgXafyQvY46ypxiop7kZR",
+      "name": "Bash",
+      "input": "mkdir -p tests\ncat > tests/run-smoke.test.sh <<'EOF'\n#!<path> bash\n# Tests for scripts/run-smoke.sh against stubbed `gh` and `sleep`; no network.\n# Run: bash tests/run-smoke.test.sh\nset -euo pipefail\n...",
+      "input_chars": 6114,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XTgXafyQvY46ypxiop7kZR",
+      "is_error": false,
+      "output": "## BEFORE\nnot ok - passes when the dispatched run succeeds (exit 1, want 0)\nnot ok - judges the dispatched run, not an older green one (exit 1, want 1)\nnot ok - fails on a canceled run (exit 1, want 1)\nnot ok - survives a transient poll error (exit 1, want 0)\nnot ok - shows why polling failed when i...",
+      "output_chars": 1818,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

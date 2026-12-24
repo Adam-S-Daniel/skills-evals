@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DrFrmE3H3QoapWvSxzaPLb",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && git ls-files | head -100 && cat AGENTS.md CLAUDE.md 2><path> | head -80",
+      "input_chars": 127,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DrFrmE3H3QoapWvSxzaPLb",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nccc4b74 initial commit\n.github/workflows/smoke.yml\nREADME.md\nscripts/run-smoke.sh",
+      "output_chars": 220,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WqTSDAsB1rhnERcQ8Sqvt8",
+      "name": "Bash",
+      "input": "cat .github/workflows/smoke.yml README.md scripts/run-smoke.sh; ls -l scripts; which shellcheck actionlint",
+      "input_chars": 106,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WqTSDAsB1rhnERcQ8Sqvt8",
+      "is_error": true,
+      "output": "Exit code 1\nname: Nightly smoke\n\non:\n  schedule:\n    - cron: \"25 4 * * *\"\n  workflow_dispatch:\n\npermissions:\n  actions: write\n  contents: read\n\njobs:\n  smoke:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n      - name: Start ci.yml and ...",
+      "output_chars": 1612,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RYNYFgLZyUamY9vgjioy2V",
+      "name": "Bash",
+      "input": "cd <path>; which gh python3; gh --version; gh workflow run --help; gh help environment | head -30; git remote -v",
+      "input_chars": 139,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RYNYFgLZyUamY9vgjioy2V",
+      "is_error": false,
+      "output": "<path>\n<path>\ngh version 2.89.0 (2026-03-26)\nhttps://github.com/cli/cli/releases/tag/v2.89.0\nCreate a `workflow_dispatch` event for a given workflow.\n\nThis command will trigger GitHub Actions to run a given workflow file. The given workflow file must\nsupport an `on.workflow_dispatch` trigger in orde...",
+      "output_chars": 3626,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GxBZzQdY2w9Eca8SqHcWi1",
+      "name": "Bash",
+      "input": "mkdir -p tests && cat > tests/test-run-smoke.sh <<'EOF'\n#!<path> bash\n# Tests for scripts/run-smoke.sh. `gh` and `sleep` are stubbed: no network, no waiting.\nset -uo pipefail\n\nscript=\"$(cd \"$(dirname ...",
+      "input_chars": 2259,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GxBZzQdY2w9Eca8SqHcWi1",
+      "is_error": false,
+      "output": "FAIL passes when the dispatched run succeeds (exit 1)\nstarted run https://github.com/example-org/example/actions/runs/222\n111\ntimed out waiting for run https://github.com/example-org/example/actions/runs/222\n111\nFAIL reports the dispatched run, not an older one (exit 1)\nstarted run https://github.co...",
+      "output_chars": 799,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016sCUSTCJbdUDzKJt8sL7iE",
+      "name": "Bash",
+      "input": "python3 - <<'EOF'\np='scripts/run-smoke.sh'\ns=open(p).read()\nstart=s.index('# Start the workflow and remember')\nnew='''# Take the run id from the URL the dispatch prints. Listing the newest run\n# inste...",
+      "input_chars": 1613,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016sCUSTCJbdUDzKJt8sL7iE",
+      "is_error": false,
+      "output": "ok   passes when the dispatched run succeeds\nok   reports the dispatched run, not an older one\nok   fails when dispatch fails\nok   fails when no run URL comes back\nok   times out on a run that never completes\nok   shows why polling failed\n0 failed\nexit 0\nsyntax 0\n30\n .github/workflows/smoke.yml |  2...",
+      "output_chars": 616,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

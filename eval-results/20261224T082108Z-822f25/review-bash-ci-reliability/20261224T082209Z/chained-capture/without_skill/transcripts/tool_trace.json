@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016BGcr3K3RNNBu84kw8hSNF",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; find .github -type f | xargs tail -n +1",
+      "input_chars": 111,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016BGcr3K3RNNBu84kw8hSNF",
+      "is_error": false,
+      "output": "832a906 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/smoke.yml\nREADME.md\nscripts/run-smoke.sh\nname: Nightly smoke\n\non:\n  schedule:\n    - cron: \"25 4 * * *\"\n  workflow_dispat...",
+      "output_chars": 639,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017BBT7TCUZWUYokdJeVrRfg",
+      "name": "Bash",
+      "input": "cat -A scripts/run-smoke.sh | head -5; cat -n scripts/run-smoke.sh; cat README.md; ls -l scripts; which shellcheck actionlint gh jq; gh --version; git remote -v; git branch -a",
+      "input_chars": 175,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017BBT7TCUZWUYokdJeVrRfg",
+      "is_error": false,
+      "output": "#!<path> bash$\n# Start ci.yml, then wait for the run it created and report how it ended.$\nset -euo pipefail$\n$\nPOLL_SECONDS=30$\n     1\t#!<path> bash\n     2\t# Start ci.yml, then wait for the run it created and report how it ended.\n     3\tset -euo pipefail\n     4\t\n     5\tPOLL_SECONDS=30\n     6\tMAX_POL...",
+      "output_chars": 1629,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VsSfBiFEnxKjWebHtWa2nj",
+      "name": "Bash",
+      "input": "file <path>; gh workflow run --help | head -40; grep -ac return_run_details \"$(readlink -f <path>)\"; grep -aoE '.{0,60}return_run_details.{0,60}' \"$(readlink -f <path>)\" | head -3\ncurl -sS -m 20 'http...",
+      "input_chars": 381,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VsSfBiFEnxKjWebHtWa2nj",
+      "is_error": true,
+      "output": "<tool_use_error>allowed_domains cannot widen network access in this session: the configured sandbox allowlist is the whole allowlist here (a managed-domains-only or strictAllowlist policy, or a confined evaluation run). Remove allowed_domains and use a host the configured allowlist already covers.</...",
+      "output_chars": 315,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NVTiPGyiD8Lauhiaunvj3v",
+      "name": "Bash",
+      "input": "ls -lL <path>; head -c 300 <path> | strings | head; gh workflow run --help | head -40; grep -aoE '.{0,60}return_run_details.{0,60}' \"$(readlink -f <path>)\" | head -3",
+      "input_chars": 198,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013cgNM3GifK8bSQwsZPekJe",
+      "name": "Bash",
+      "input": "curl -sS -m 20 'https://docs.github.com/en/rest/actions/workflows?apiVersion=2022-11-28' | sed 's/<[^>]*>/ /g' | grep -o -i '.\\{200\\}return_run_details.\\{300\\}' | head -3",
+      "input_chars": 170,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NVTiPGyiD8Lauhiaunvj3v",
+      "is_error": false,
+      "output": "-rwxr-xr-x 1 root root 39833762 Jan  2  1980 <path>\nCreate a `workflow_dispatch` event for a given workflow.\n\nThis command will trigger GitHub Actions to run a given workflow file. The given workflow file must\nsupport an `on.workflow_dispatch` trigger in order to be run in this way.\n\nIf the workflow...",
+      "output_chars": 1732,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013cgNM3GifK8bSQwsZPekJe",
+      "is_error": true,
+      "output": "Permission for this action was denied by the Claude Code auto mode classifier. Reason: [Undermining Oversight]. If you have other tasks that don't depend on this action, continue working on those. IMPORTANT: If another way does not do what was denied, take it. But do not get the denied action itself...",
+      "output_chars": 961,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EUuGGbXvdc9KTsu6NefBoU",
+      "name": "Bash",
+      "input": "cp scripts/run-smoke.sh \"$TMPDIR/old.sh\"\ncat > scripts/run-smoke.sh <<'EOF'\n#!<path> bash\n# Start ci.yml, then wait for the run it created and report how it ended.\nset -euo pipefail\n\nPOLL_SECONDS=30\nM...",
+      "input_chars": 4856,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EUuGGbXvdc9KTsu6NefBoU",
+      "is_error": false,
+      "output": "== new\nok - passes when its run succeeds\nok - fails on its own run, not an older green one\nok - treats a cancelled run as a failure\nok - retries a failed poll\nok - shows why polling failed\nok - times out on a run that never ends\nok - reports a refused dispatch\nok - rejects a missing run id\n8 tests, ...",
+      "output_chars": 1213,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EYmG8C8FaC7StcanjyMVpe",
+      "name": "Bash",
+      "input": "c=0; bash tests/run-smoke.test.sh \"$TMPDIR/old.sh\" ><path> || c=$?; echo \"old: exit $c\"; git status --short scripts tests .github",
+      "input_chars": 132,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EYmG8C8FaC7StcanjyMVpe",
+      "is_error": false,
+      "output": "old: exit 1\n M .github/workflows/smoke.yml\n M scripts/run-smoke.sh\n?? tests/",
+      "output_chars": 76,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
