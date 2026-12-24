@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01F7Mxyv2mrH6vqAEz84eTkX",
+      "name": "Bash",
+      "input": "git status --short; git log --oneline | head -5; git branch -a; git ls-files | head -80; for f in .github/workflows/*; do echo \"=== $f\"; cat \"$f\"; done; grep -rnE \"ci\\.yml|push|workflow_run|badge\" --e...",
+      "input_chars": 295,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01F7Mxyv2mrH6vqAEz84eTkX",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n660d1af initial commit\n* master\n.github/workflows/ci.yml\n.github/workflows/release.yml\nREADME.md\ndocs/ci.md\ndocs/rates.md\nledger/__init__.py\nledger/entries.py\nle...",
+      "output_chars": 2896,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012r5rnxdrrcyXV64C4mmefG",
+      "name": "Bash",
+      "input": "cat docs/ci.md README.md requirements.txt; for f in tests/*.py; do echo \"=== $f\"; cat \"$f\"; done; python3 -m unittest 2>&1 | tail -15",
+      "input_chars": 133,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012r5rnxdrrcyXV64C4mmefG",
+      "is_error": false,
+      "output": "# CI\n\n`ci.yml` runs the unit tests. It runs only when something the tests depend on\nchanges, so each file the tests read is listed in its path filter, and a test\nnext to that file's own tests checks that it is still listed.\n\n`release.yml` runs when a version tag is pushed.\n# Ledger\n\nSmall helpers fo...",
+      "output_chars": 3741,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RLtf17Mq3SVfGgahYbFr4L",
+      "name": "Bash",
+      "input": "python3 - <<'E'\nfrom pathlib import Path\ndef sub(f, *prs):\n    p=Path(f); s=p.read_text()\n    for a,b in prs:\n        assert a in s,(f,a); s=s.replace(a,b)\n    p.write_text(s)\nc=Path(\".github/workflow...",
+      "input_chars": 1658,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RLtf17Mq3SVfGgahYbFr4L",
+      "is_error": false,
+      "output": "diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\nindex 2a747c7..5a59030 100644\n--- a/.github/workflows/ci.yml\n+++ b/.github/workflows/ci.yml\n@@ -9,15 +9,6 @@ on:\n       - \"schema.json\"\n       - \"requirements.txt\"\n       - \".github/workflows/ci.yml\"\n-  push:\n-    branches: [main]\n-   ...",
+      "output_chars": 5304,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013zmhEZtNVkMDj2Zj315P8h",
+      "name": "Bash",
+      "input": "python3 - <<'E'\nfrom pathlib import Path\np=Path(\"docs/ci.md\"); s=p.read_text()\na,b=s.index(\"`ci.yml`\"),s.index(\"\\n\\n`release\")\nimport textwrap\np.write_text(s[:a]+textwrap.fill(\" \".join(s[a:b].split())...",
+      "input_chars": 287,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013zmhEZtNVkMDj2Zj315P8h",
+      "is_error": false,
+      "output": "# CI\n\n`ci.yml` runs the unit tests on pull requests, and not again on `main` after a\nmerge. It runs only when something the tests depend on changes, so each file\nthe tests read is listed in its path filter, and a test next to that file's own\ntests checks that it is still listed.\n\n`release.yml` runs ...",
+      "output_chars": 356,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
