@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013NJ2jso5KtfZJ8mKJ6259C",
+      "name": "Bash",
+      "input": "ls -laR . | grep -v '\\.git/' | head -60; cat REFS.txt package.json; cat .github/workflows/* 2><path>; git log --oneline | head; git status --short",
+      "input_chars": 149,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013NJ2jso5KtfZJ8mKJ6259C",
+      "is_error": false,
+      "output": ".:\ntotal 28\ndrwxr-xr-x  5 root root 4096 Dec 24 08:39 .\ndrwx------  6 root root 4096 Dec 24 08:38 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 00:52 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 00:52 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 08:39 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 08:39 ....",
+      "output_chars": 3322,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0176iF1ajhj531E3yzr5NWPM",
+      "name": "Bash",
+      "input": "cat > .github/workflows/lint.yml <<'EOF'\nname: lint\non:\n  pull_request:\npermissions:\n  contents: read\njobs:\n  lint:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@9459ac0c7a9a78b...",
+      "input_chars": 1651,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0176iF1ajhj531E3yzr5NWPM",
+      "is_error": false,
+      "output": "['lint', 'notify']\nno actionlint\nlint src/a.js\nlint b.tsx\nlint package.json\nlint eslint.config.mjs\nlint .eslintrc.json\nlint .github/workflows/lint.yml\nskip README.md\nskip docs/x.json\nTAP version 13\n1..0\n# tests 0\n# suites 0\n# pass 0\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 14.316838...",
+      "output_chars": 457,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HTPJrLTtXe2P2CwZgppi3e",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files; cat REFS.txt package.json AGENTS.md README.md; find .github -type f -exec tail -n +1 {} +; ls -a; which actionlint",
+      "input_chars": 174,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HTPJrLTtXe2P2CwZgppi3e",
+      "is_error": true,
+      "output": "Exit code 1\n27dbdd5 seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/ci.yml\nREFS.txt\npackage.json\n# `git ls-remote --tags <url>`, captured for this offline sandbox.\n\n## https://github.com...",
+      "output_chars": 1286,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015yK56rVMc4BDWrv235e6iv",
+      "name": "Bash",
+      "input": "cat > .github/workflows/lint.yml <<'E'\nname: lint\non:\n  pull_request:\npermissions:\n  contents: read\njobs:\n  lint:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@9459ac0c7a9a78b5a...",
+      "input_chars": 792,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015yK56rVMc4BDWrv235e6iv",
+      "is_error": false,
+      "output": "{\n \"name\": \"lint\",\n \"true\": {\n  \"pull_request\": null\n },\n \"permissions\": {\n  \"contents\": \"read\"\n },\n \"jobs\": {\n  \"lint\": {\n   \"runs-on\": \"ubuntu-latest\",\n   \"steps\": [\n    {\n     \"uses\": \"actions/checkout@9459ac0c7a9a78b5ac15c6e471312de28ff87692\"\n    },\n    {\n     \"uses\": \"actions/setup-node@87788e6...",
+      "output_chars": 829,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
