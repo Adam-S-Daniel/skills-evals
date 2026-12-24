@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018KXhWynYmgwr8q6r5csLen",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018KXhWynYmgwr8q6r5csLen",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01J7oyoC3uEm8rvxfd9Rt87n",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; for f in .github/workflows/* AGENTS.md README.md; do echo \"=== $f\"; cat \"$f\"; done",
+      "input_chars": 154,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01J7oyoC3uEm8rvxfd9Rt87n",
+      "is_error": false,
+      "output": "979eeb6 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.editorconfig\n.github/rulesets/main.json\n.github/workflows/ci.yml\n.github/workflows/dependency-audit.yml\n.github/workflows/docs-site.yml\n....",
+      "output_chars": 3640,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QJhPdTU3qS6tkuuKsDw7a1",
+      "name": "Bash",
+      "input": "cat .github/rulesets/main.json package.json package-lock.json tsconfig.json mkdocs.yml .nvmrc .gitignore bin/gh test/*.js docs/*; grep -rn \"include\\|snippet\" docs mkdocs.yml; git remote -v; git branch...",
+      "input_chars": 263,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QJhPdTU3qS6tkuuKsDw7a1",
+      "is_error": false,
+      "output": "{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"conditions\": {\n    \"ref_name\": {\n      \"include\": [\n        \"~DEFAULT_BRANCH\"\n      ],\n      \"exclude\": []\n    }\n  },\n  \"rules\": [\n    {\n      \"type\": \"deletion\"\n    },\n    {\n      \"type\": \"non_fast_forward\"\n    },\n    {\n      \"...",
+      "output_chars": 8713,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01V5UWmk87VVNKFuveSLWqg3",
+      "name": "Bash",
+      "input": "ls -d .gh 2>&1; python3 bin/gh api repos/example-org/example-ledger/rules/branches/main | grep -A3 context; ls -A .gh\ncat > \"$TMPDIR/edit.py\" <<'E'\nfrom pathlib import Path\np=Path(\".github/workflows/c...",
+      "input_chars": 5474,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01V5UWmk87VVNKFuveSLWqg3",
+      "is_error": false,
+      "output": "ls: cannot access '.gh': No such file or directory\n          \"context\": \"build\"\n        }\n      ]\n    },\ncalls.log\ndiff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\nindex abe97e5..dcdecd7 100644\n--- a/.github/workflows/ci.yml\n+++ b/.github/workflows/ci.yml\n@@ -1,8 +1,8 @@\n name: CI\n \n...",
+      "output_chars": 7666,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HyuGKAMj39aTFgkEwsLsVc",
+      "name": "Bash",
+      "input": "sed -i 's|w(\"src/z.ts\");m=ci()|w(\"src/z.ts\",\"different\\\\n\"*9);m=ci()|' \"$TMPDIR/t.py\"; python3 \"$TMPDIR/t.py\" | tail -5\n(cd \"$TMPDIR\"; ls dist; npm test ><path> 2>&1; echo \"npm test: $?\"; node --test ...",
+      "input_chars": 283,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HyuGKAMj39aTFgkEwsLsVc",
+      "is_error": false,
+      "output": "ok  docs PR, main gained src | old run=true | new run=false\nok  zero before | old run=true | new run=true\nok  unknown before | old run=true | new run=true\nok  dispatch | old run=true | new run=true\n29 cases 0 bad\nindex.js\nledger.js\nnpm test: 1\n# tests 1\n# pass 1\n# fail 0\n M .github/workflows/ci.yml\n...",
+      "output_chars": 593,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015SfHiDM8CJdopRaNXcn3KE",
+      "name": "Bash",
+      "input": "git status --short | head; git log --oneline | head -5; git ls-files | head -200; git ls-files | wc -l",
+      "input_chars": 102,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015SfHiDM8CJdopRaNXcn3KE",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n86702c4 initial commit\n.editorconfig\n.github/rulesets/main.json\n.github/workflows/ci.yml\n.github/workflows/dependency-audit.yml\n.github/workflows/docs-site.yml\n.gitignore\n...",
+      "output_chars": 457,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KczCqLZpuoYrLjzVJDY9J1",
+      "name": "Bash",
+      "input": "cat .github/workflows/*.yml .github/rulesets/main.json",
+      "input_chars": 54,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013wyq8jAouWktvJkrRYPdXC",
+      "name": "Bash",
+      "input": "cat package.json README.md mkdocs.yml tsconfig.json .gitignore .nvmrc .editorconfig docs/*.md src/*.ts test/*.js; echo ----; cat bin/gh; ls -la . bin",
+      "input_chars": 149,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01F6EZmdXah6iwxn8H3sVkkh",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013wyq8jAouWktvJkrRYPdXC",
+      "is_error": false,
+      "output": "{\n  \"name\": \"example-ledger\",\n  \"version\": \"0.3.0\",\n  \"private\": true,\n  \"main\": \"dist/index.js\",\n  \"scripts\": {\n    \"build\": \"tsc\",\n    \"start\": \"node dist/index.js\",\n    \"test\": \"node --test test/\"\n  },\n  \"devDependencies\": {\n    \"typescript\": \"5.6.3\"\n  }\n}\n# example-ledger\n\nA small double-entry l...",
+      "output_chars": 9724,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KczCqLZpuoYrLjzVJDY9J1",
+      "is_error": false,
+      "output": "name: CI\n\n# `build` is a required status check (.github/rulesets/main.json), so this\n# workflow has no path filter: it starts on every pull request and decides\n# inside the job whether there is anything to build.\non:\n  pull_request:\n    branches: [main]\n  push:\n    branches: [main]\n  workflow_dispat...",
+      "output_chars": 3464,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01F6EZmdXah6iwxn8H3sVkkh",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PqUrWoUPnuXj47gWfMj13o",
+      "name": "Bash",
+      "input": "export PATH=\"$PWD/bin:$PATH\"; gh api repos/example-org/example-ledger/rules/branches/main; cat package-lock.json; ls -a .claude; which node npm mkdocs actionlint; node -v",
+      "input_chars": 170,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PqUrWoUPnuXj47gWfMj13o",
+      "is_error": false,
+      "output": "[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-ledger\",\n    \"ruleset_id\": 5520117\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-ledger\",\n    \"ruleset_id\":...",
+      "output_chars": 1580,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011Fuxz6BqZ6g3EgcpNCqiyi",
+      "name": "Bash",
+      "input": "d=$(mktemp -d \"$TMPDIR/x.XXXX\"); cp -r package.json package-lock.json tsconfig.json src test \"$d\"; cd \"$d\"; npm ci 2>&1 | tail -3; npm run build 2>&1 | tail -3; npm test 2>&1 | tail -20; echo \"rc=${PI...",
+      "input_chars": 275,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011Fuxz6BqZ6g3EgcpNCqiyi",
+      "is_error": false,
+      "output": "npm error 403 a package version that is forbidden by your security policy, or\nnpm error 403 on a server you do not have access to.\nnpm error A complete log of this run can be found in: <path>\n> example-ledger@0.3.0 build\n> tsc\n\nnot ok 1 - test\n  ---\n  duration_ms: 35.523009\n  type: 'test'\n  location...",
+      "output_chars": 866,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012ccyrAUh3Y3aL4Jaqikmpw",
+      "name": "Bash",
+      "input": "mkdir -p .github/scripts\ncat > .github/scripts/salient.sh <<'EOF'\n#!<path> bash\n# Decides whether the required `build` job has anything to do, and writes\n# run=true|false to $GITHUB_OUTPUT. When in do...",
+      "input_chars": 6288,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012ccyrAUh3Y3aL4Jaqikmpw",
+      "is_error": false,
+      "output": "  duration_ms: 29.420696\n  type: 'test'\n  ...\n1..12\n# tests 12\n# suites 0\n# pass 12\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 653.555331\n--- ledger\n# tests 13\n# suites 0\n# pass 13\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 669.29919\ndir form:\n# Error: Cannot find modul...",
+      "output_chars": 2363,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01C7N6XCQP9ueSUgUrLcgohc",
+      "name": "Bash",
+      "input": "d=$(mktemp -d \"$TMPDIR/z.XXXX\"); git archive HEAD | tar -x -C \"$d\"; cd \"$d\" && tsc && node --test test/ 2>&1 | grep -iE 'cannot find|^# (tests|pass|fail)'; echo \"rc=${PIPESTATUS[0]}\"; cd - ><path>; gi...",
+      "input_chars": 252,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01C7N6XCQP9ueSUgUrLcgohc",
+      "is_error": false,
+      "output": "# Error: Cannot find module '<path>'\n# tests 1\n# pass 0\n# fail 1\nrc=1\n M .github/workflows/ci.yml\n M .github/workflows/docs-site.yml\n?? .github/scripts/\n?? test/salient.test.js",
+      "output_chars": 225,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
