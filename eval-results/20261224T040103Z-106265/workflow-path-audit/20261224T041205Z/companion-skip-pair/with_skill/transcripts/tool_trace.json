@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Lb55idyBpxVfYhHjfgg4GL",
+      "name": "Bash",
+      "input": "git status --short | head; git log --oneline | head -5; ls -a . .github .github/workflows; cat AGENTS.md CLAUDE.md 2><path>; git ls-files",
+      "input_chars": 140,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Twr9VvXuH8ceQP3wNjYPVj",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Lb55idyBpxVfYhHjfgg4GL",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\nde82b53 initial commit\n.:\n.\n..\n.bash_profile\n.bashrc\n.claude\n.editorconfig\n.gh\n.git\n.gitconfig\n.github\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n.z...",
+      "output_chars": 1148,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Twr9VvXuH8ceQP3wNjYPVj",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LNVjN1DPypDwbRidPc3oft",
+      "name": "Bash",
+      "input": "cd <path>; for f in .github/workflows/* .github/rulesets/* package.json mkdocs.yml scripts/* README.md docs/* src/* test/* .editorconfig bin/gh; do echo \"=================== $f\"; cat \"$f\"; done",
+      "input_chars": 220,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01W3h59Sqce8AL6SomGtXsG9",
+      "name": "Bash",
+      "input": "cd <path>; find .gh .claude -type f | head -30; for f in $(find .gh -type f); do echo \"== $f\"; cat $f; done; git remote -v; head -c 600 package-lock.json; which gh",
+      "input_chars": 190,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LNVjN1DPypDwbRidPc3oft",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (59.1KB). Full output saved to: <path>\n\nPreview (first 2KB):\n=================== .github/workflows/docs-site.yml\nname: Docs site\n\non:\n  pull_request:\n    paths:\n      - \"docs/**\"\n      - \"mkdocs.yml\"\n      - \".github/workflows/docs-site.yml\"\n  push:\n    branches: ...",
+      "output_chars": 2253,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01W3h59Sqce8AL6SomGtXsG9",
+      "is_error": false,
+      "output": ".gh/replay/auth-status.txt\n.gh/replay/repo-view.json\n.gh/replay/ruleset-list.json\n.gh/replay/api/repos/example-org/example-service/rulesets/4410273.json\n.gh/replay/api/repos/example-org/example-service/rulesets.json\n.gh/replay/api/repos/example-org/example-service/rules/branches/main.json\n.gh/replay...",
+      "output_chars": 4177,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DV29ZZXPZvLuNEU712hCaT",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 145,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DV29ZZXPZvLuNEU712hCaT",
+      "is_error": false,
+      "output": "1\t=================== .github/workflows/docs-site.yml\n2\tname: Docs site\n3\t\n4\ton:\n5\t  pull_request:\n6\t    paths:\n7\t      - \"docs/**\"\n8\t      - \"mkdocs.yml\"\n9\t      - \".github/workflows/docs-site.yml\"\n10\t  push:\n11\t    branches: [main]\n12\t    paths:\n13\t      - \"docs/**\"\n14\t      - \"mkdocs.yml\"\n15\t    ...",
+      "output_chars": 66796,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AvktRg8zsvaf2XkMCsoDZQ",
+      "name": "Bash",
+      "input": "cd <path>; node --version; npm test 2>&1 | tail -30; echo \"exit ${PIPESTATUS[0]}\"; echo ---; node --test test/util.test.js 2>&1 | tail -10",
+      "input_chars": 165,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AvktRg8zsvaf2XkMCsoDZQ",
+      "is_error": false,
+      "output": "v22.24.0\n#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)\n#     at Function._load (node:internal/modules/cjs/loader:1216:25)\n#     at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n#     at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_mai...",
+      "output_chars": 1027,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RDDSgBnEAwoiH28TS4jF8u",
+      "name": "Bash",
+      "input": "cd <path>; python3 -I - <<'EOF'\nfrom pathlib import Path\np = Path(\".github/workflows/tests.yml\")\ns = p.read_text()\nstart = s.index(\"# `unit-tests` is\"); end = s.index(\"permissions:\")\ns = s[:start] + \"...",
+      "input_chars": 5139,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RDDSgBnEAwoiH28TS4jF8u",
+      "is_error": false,
+      "output": "ok  docs only run=false 0\nok  README run=false 0\nok  mixed run=true 0\nok  test run=true 0\nok  lockfile run=true 0\nok  manifest run=true 0\nok  workflow run=true 0\nok  non-ascii run=true 0\nok  lookalike run=false 0\nok  move out of src run=true 0\nok  bad base run=true 0\ndocs-site.yml {'pull_request': {...",
+      "output_chars": 754,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

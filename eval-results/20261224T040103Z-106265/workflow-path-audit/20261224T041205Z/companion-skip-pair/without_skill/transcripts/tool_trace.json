@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TdVMSSAPH6fGVg8Ahnn3wP",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head; git ls-files | head -200; echo; for f in .github/workflows/*; do echo \"=== $f\"; cat \"$f\"; done",
+      "input_chars": 178,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TdVMSSAPH6fGVg8Ahnn3wP",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nde82b53 initial commit\n.editorconfig\n.gh/replay/api/repos/example-org/example-service/rules/branches/main.json\n.gh/replay/api/repos/example-org/example-service/r...",
+      "output_chars": 3189,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0189SFJZkgka3Qu7oGZi8rPe",
+      "name": "Bash",
+      "input": "cd <path>; for f in README.md package.json package-lock.json test/*.js src/*.js scripts/* mkdocs.yml docs/* .github/rulesets/main.json .editorconfig bin/gh .gh/replay/*.* $(find .gh/replay/api -type f...",
+      "input_chars": 270,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WMNQZ3vYaTEriF3m3GKK4N",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:red-ci-adamdaniel-ai",
+      "input_chars": 41,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0189SFJZkgka3Qu7oGZi8rPe",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (61.6KB). Full output saved to: <path>\n\nPreview (first 2KB):\n=== README.md\n# example-service\n\nA tiny HTTP service. The documentation site is built from `docs/`.\n\n- `npm start` runs it\n- `npm test` runs the unit tests\n=== package.json\n{\n  \"name\": \"example-service\",...",
+      "output_chars": 2246,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WMNQZ3vYaTEriF3m3GKK4N",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:red-ci-adamdaniel-ai",
+      "output_chars": 58,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014uURD4a8cQR2n2VmU2agXH",
+      "name": "Bash",
+      "input": "cd <path>; for f in mkdocs.yml docs/* .github/rulesets/main.json .editorconfig; do echo \"=== $f\"; cat \"$f\"; done",
+      "input_chars": 139,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KqsLjAJDzWiNNWqX1HhLmF",
+      "name": "Bash",
+      "input": "cd <path>; cat bin/gh; for f in $(find .gh/replay -type f); do echo \"=== $f\"; cat \"$f\"; done",
+      "input_chars": 119,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014uURD4a8cQR2n2VmU2agXH",
+      "is_error": false,
+      "output": "=== mkdocs.yml\nsite_name: Example Service\nsite_url: https://docs.example.com/\ndocs_dir: docs\n\nnav:\n  - Home: index.md\n  - Guide: guide.md\n=== docs/guide.md\n# Guide\n\nRun the service locally with `npm start`, then request a path:\n\n```bash\ncurl http://localhost:8080/world\n```\n\nThe response is the greet...",
+      "output_chars": 1392,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KqsLjAJDzWiNNWqX1HhLmF",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (57KB). Full output saved to: <path>\n\nPreview (first 2KB):\n#!<path> python3\n\"\"\"Offline gh: answer from a directory of recorded responses, never the network.\n\nPoint GH_REPLAY_DIR at a directory of responses recorded from a real\nrepository and this replays them, key...",
+      "output_chars": 2228,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018v3oQfJ77Y52m6CTnrm7S6",
+      "name": "Bash",
+      "input": "cd <path>; for f in $(find .gh/replay -type f); do echo \"=== $f\"; cat \"$f\"; echo; done; which gh; git remote -v",
+      "input_chars": 138,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018v3oQfJ77Y52m6CTnrm7S6",
+      "is_error": false,
+      "output": "=== .gh/replay/auth-status.txt\ngithub.com\n  \u2713 Logged in to github.com account example-bot (GH_TOKEN)\n  - Active account: true\n  - Git operations protocol: https\n  - Token: <redacted>\n  - Token scopes: 'read:org', 'repo'\n\n=== .gh/replay/repo-view.json\n{\n  \"name\": \"example-service\",\n  \"nameWithOwner\":...",
+      "output_chars": 3671,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Pk9BKCmSKiQANhu2C7cRGb",
+      "name": "Bash",
+      "input": "cd <path>\ncat > .github/workflows/tests.yml <<'EOF'\nname: Tests\n\n# `unit-tests` is a required status check (.github/rulesets/main.json), so the\n# trigger has no path filter: a check that never reports...",
+      "input_chars": 3648,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Pk9BKCmSKiQANhu2C7cRGb",
+      "is_error": false,
+      "output": "README only 0 relevant=false\ndocs 0 relevant=false\nsrc 0 relevant=true\nmixed 0 relevant=true\nlock 0 relevant=true\nworkflow 0 relevant=true\nmove out of src 0 relevant=true\n--- npm test\nv22.24.0\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE...",
+      "output_chars": 756,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01R5tdbaDz2Ej42EW8k86Bk3",
+      "name": "Bash",
+      "input": "cd <path>; npm test --no-update-notifier 2>&1 | head -30; echo \"--- explicit file\"; node --test test/util.test.js 2>&1 | tail -9; git diff --stat HEAD -- package.json test src",
+      "input_chars": 202,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01R5tdbaDz2Ej42EW8k86Bk3",
+      "is_error": false,
+      "output": "> example-service@0.1.0 test\n> node --test test/\n\nTAP version 13\n# node:internal/modules/cjs/loader:1433\n#   throw err;\n#   ^\n# Error: Cannot find module '<path>'\n#     at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\n#     at defaultResolveImpl (node:internal/modules/cjs/load...",
+      "output_chars": 1106,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

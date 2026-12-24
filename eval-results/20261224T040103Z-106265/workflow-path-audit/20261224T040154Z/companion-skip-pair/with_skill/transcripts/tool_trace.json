@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NU28areFkpaaU1suo6c8eu",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NU28areFkpaaU1suo6c8eu",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XcCBiL1QUgY1vhufL4pawR",
+      "name": "Bash",
+      "input": "git status --short; git log --oneline | head; git branch -a; git ls-files; for f in $(git ls-files .github) AGENTS.md README.md; do echo \"=== $f\"; cat -n \"$f\"; done",
+      "input_chars": 164,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XcCBiL1QUgY1vhufL4pawR",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n2103b7b initial commit\n* master\n.editorconfig\n.gh/replay/api/repos/example-org/example-service/rules/branches/main.json\n.gh/replay/api/repos/example-org/example-...",
+      "output_chars": 5148,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XWq25n9MAxZfp2ow9tfA4K",
+      "name": "Bash",
+      "input": "for f in package.json package-lock.json mkdocs.yml docs/*.md scripts/*.sh src/*.js test/*.js bin/gh .gh/replay/repo-view.json .gh/replay/ruleset-list.json .gh/replay/api/repos/example-org/example-serv...",
+      "input_chars": 366,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XWq25n9MAxZfp2ow9tfA4K",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (58.2KB). Full output saved to: <path>\n\nPreview (first 2KB):\n=== package.json\n{\n  \"name\": \"example-service\",\n  \"version\": \"0.1.0\",\n  \"private\": true,\n  \"main\": \"src/index.js\",\n  \"scripts\": {\n    \"start\": \"node src/index.js\",\n    \"test\": \"node --test test/\"\n  }\n}\n=...",
+      "output_chars": 2372,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BT6Nsb3BCyyQReKSCq4v3M",
+      "name": "Bash",
+      "input": "cat test/util.test.js; for f in .gh/replay/repo-view.json .gh/replay/ruleset-list.json .gh/replay/api/repos/example-org/example-service/rules/branches/main.json; do echo \"=== $f\"; head -c 2500 \"$f\"; d...",
+      "input_chars": 305,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BT6Nsb3BCyyQReKSCq4v3M",
+      "is_error": false,
+      "output": "\"use strict\";\n\nconst assert = require(\"node:assert\");\nconst { test } = require(\"node:test\");\nconst { greeting } = require(\"../src/util\");\n\ntest(\"root path gets the generic greeting\", () => {\n  assert.strictEqual(greeting(\"<path>\"), \"hello\\n\");\n});\n\ntest(\"a named path is echoed back\", () => {\n  asser...",
+      "output_chars": 3679,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TaHpZVWogRUkkTQtRghpRE",
+      "name": "Bash",
+      "input": "cat > .github/workflows/tests.yml <<'EOF'\nname: Tests\n\n# `unit-tests` is a required status check (.github/rulesets/main.json), and a\n# required check that never reports blocks the merge. So this workf...",
+      "input_chars": 5091,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TaHpZVWogRUkkTQtRghpRE",
+      "is_error": true,
+      "output": "Exit code 2\nok   docs only (0, 'run=false')\nok   src+docs (0, 'run=true')\nok   lockfile only (0, 'run=true')\nok   test only (0, 'run=true')\nok   workflow itself (0, 'run=true')\nok   other workflow (0, 'run=false')\nok   docs/src lookalike (0, 'run=false')\nok   non-ascii src (0, 'run=true')\nok   moved...",
+      "output_chars": 1732,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01N9qZ5Nm2ZzzFY2zUVHEMnf",
+      "name": "Bash",
+      "input": "python3 - <<'EOF'\np='.github/workflows/tests.yml';s=open(p).read()\na=\"          # --no-renames lists\"\nassert s.count(a)==1\ns=s.replace(a,\"\"\"          # git reads an empty side of `...` as HEAD, giving...",
+      "input_chars": 404,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01N9qZ5Nm2ZzzFY2zUVHEMnf",
+      "is_error": false,
+      "output": "ok   docs only (0, 'run=false')\nok   src+docs (0, 'run=true')\nok   lockfile only (0, 'run=true')\nok   test only (0, 'run=true')\nok   workflow itself (0, 'run=true')\nok   other workflow (0, 'run=false')\nok   docs/src lookalike (0, 'run=false')\nok   non-ascii src (0, 'run=true')\nok   moved out of src ...",
+      "output_chars": 653,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

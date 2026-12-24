@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QNFc7S54KjH4AsngiqGfxb",
+      "name": "Bash",
+      "input": "git status && git log --oneline | head && git ls-files | head -200 && cat AGENTS.md CLAUDE.md 2><path>; cat .github/workflows/*",
+      "input_chars": 130,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019weftuwXjQYPu1KYd8MtzM",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QNFc7S54KjH4AsngiqGfxb",
+      "is_error": false,
+      "output": "On branch master\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.bash_profile\n\t.bashrc\n\t.gitconfig\n\t.gitmodules\n\t.idea\n\t.mcp.json\n\t.profile\n\t.ripgreprc\n\t.vscode\n\t.zprofile\n\t.zshrc\n\nnothing added to commit but untracked files present (use \"git add\" to track)\nd9151f...",
+      "output_chars": 3198,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019weftuwXjQYPu1KYd8MtzM",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CGNm2rkgVYRHSLsdSo64uh",
+      "name": "Bash",
+      "input": "for f in README.md docs/*.md mkdocs.yml package.json package-lock.json .github/rulesets/main.json .editorconfig bin/gh scripts/sweep-stale.sh src/*.js test/*.js .gh/replay/api/repos/example-org/exampl...",
+      "input_chars": 462,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CGNm2rkgVYRHSLsdSo64uh",
+      "is_error": true,
+      "output": "Exit code 2\n=== README.md\n# example-service\n\nA tiny HTTP service. The documentation site is built from `docs/`.\n\n- `npm start` runs it\n- `npm test` runs the unit tests\n=== docs/guide.md\n# Guide\n\nRun the service locally with `npm start`, then request a path:\n\n```bash\ncurl http://localhost:8080/world\n...",
+      "output_chars": 10040,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GiMSKaUV3c6xy3iznx2tWM",
+      "name": "Bash",
+      "input": "cd <path>; cat scripts/sweep-stale.sh src/*.js test/*.js; echo ===; for f in $(find .gh/replay -type f); do echo \"== $f\"; cat $f; echo; done; which gh node npm mkdocs actionlint; python3 -c 'import ya...",
+      "input_chars": 230,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GiMSKaUV3c6xy3iznx2tWM",
+      "is_error": false,
+      "output": "#!<path> bash\n# Close issues with no activity for 60 days. Runs on the nightly schedule only.\nset -euo pipefail\n\necho \"sweeping stale issues\"\n# Placeholder for the real sweep; nothing here is ever executed against a host.\necho \"would close issues idle for 60 days\"\n\"use strict\";\n\nconst http = require...",
+      "output_chars": 5026,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015YaJCAz2NVKwurx8A8RsyX",
+      "name": "Bash",
+      "input": "cat > .github/workflows/tests.yml <<'EOF'\nname: Tests\n\n# `unit-tests` is a required status check (.github/rulesets/main.json), so this\n# workflow has no `paths:` filter: a check that never reports blo...",
+      "input_chars": 4231,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015YaJCAz2NVKwurx8A8RsyX",
+      "is_error": false,
+      "output": "YAML parsed\nok  docs only run=false 0\nok  src + docs run=true 0\nok  lockfile only run=true 0\nok  manifest only run=true 0\nok  workflow run=true 0\nok  non-ascii test run=true 0\nok  move out of src run=true 0\nok  unreadable base run=true 0\nok  empty range run=true 0\nnot ok 1 - test\n  ---\n  duration_ms...",
+      "output_chars": 947,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Ercgtsw1UfnHYWhhVf4Cru",
+      "name": "Bash",
+      "input": "node --test test/util.test.js 2>&1 | tail -10; git diff --stat",
+      "input_chars": 62,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Ercgtsw1UfnHYWhhVf4Cru",
+      "is_error": false,
+      "output": "  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 36.026286\n .github/workflows/tests-skip.yml | 24 -----------------------\n .github/workflows/tests.yml      | 42 +++++++++++++++++++++++++++++++++-------\n 2 files changed, 35 insertions(+), 31 deletions...",
+      "output_chars": 303,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

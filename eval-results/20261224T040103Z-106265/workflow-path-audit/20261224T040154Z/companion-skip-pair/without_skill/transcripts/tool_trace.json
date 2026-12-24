@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GgGUiTzUhxCAGSShNr6sRo",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git remote -v; git ls-files | head -200; cat AGENTS.md CLAUDE.md README.md 2><path>",
+      "input_chars": 132,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01A4V76h55Rmr8FZaRtef5Fd",
+      "name": "Bash",
+      "input": "for f in $(git ls-files .github); do echo \"=== $f\"; cat -n $f; done",
+      "input_chars": 67,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019GsMXxP61ZGdMEop9qUxHw",
+      "name": "Bash",
+      "input": "find <path> -iname '*path-audit*' 2><path>; ls <path>",
+      "input_chars": 269,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GgGUiTzUhxCAGSShNr6sRo",
+      "is_error": true,
+      "output": "Exit code 1\n2103b7b initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.editorconfig\n.gh/replay/api/repos/example-org/example-service/rules/branches/main.json\n.gh/replay/api/repos/example-org/examp...",
+      "output_chars": 965,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01A4V76h55Rmr8FZaRtef5Fd",
+      "is_error": false,
+      "output": "=== .github/rulesets/main.json\n     1\t{\n     2\t  \"name\": \"main\",\n     3\t  \"target\": \"branch\",\n     4\t  \"enforcement\": \"active\",\n     5\t  \"conditions\": {\n     6\t    \"ref_name\": {\n     7\t      \"include\": [\n     8\t        \"~DEFAULT_BRANCH\"\n     9\t      ],\n    10\t      \"exclude\": []\n    11\t    }\n    12\t...",
+      "output_chars": 4073,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019GsMXxP61ZGdMEop9qUxHw",
+      "is_error": false,
+      "output": "audit-by-tracing\nci-job-performance\ndisarm-inherited-reach\nfan-out-triage\ngithub-actions-repo-settings\nred-ci-adamdaniel-ai\nreview-bash-ci-reliability\nskills-doctor\nvendor-release-impact-issues",
+      "output_chars": 193,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Js9D3fUxoUKBZTDW5wJkU1",
+      "name": "Bash",
+      "input": "for f in package.json mkdocs.yml src/*.js test/*.js scripts/*.sh bin/gh docs/*.md .editorconfig $(git ls-files .gh); do echo \"=== $f\"; cat $f; echo; done; head -c 1500 package-lock.json; which gh; gh ...",
+      "input_chars": 330,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Js9D3fUxoUKBZTDW5wJkU1",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (59.9KB). Full output saved to: <path>\n\nPreview (first 2KB):\n=== package.json\n{\n  \"name\": \"example-service\",\n  \"version\": \"0.1.0\",\n  \"private\": true,\n  \"main\": \"src/index.js\",\n  \"scripts\": {\n    \"start\": \"node src/index.js\",\n    \"test\": \"node --test test/\"\n  }\n}\n\n...",
+      "output_chars": 2309,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016iR5z46aYQXpEBNh4UUf4x",
+      "name": "Bash",
+      "input": "O=<path>; head -60 bin/gh; for f in $(git ls-files .gh docs); do echo \"== $f\"; head -c 2500 $f; done; echo; cat package-lock.json|head -c 1500; echo; tail -c 2500 $O; echo \"GH_REPLAY_DIR=$GH_REPLAY_DI...",
+      "input_chars": 341,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WHvUzQQcGLYreb9ENzMvRF",
+      "name": "Bash",
+      "input": "node -v; node --test test/ ; node --test test/util.test.js | tail -9; which gh actionlint; python3 -c 'import yaml;print(yaml.__version__)'; git branch -a",
+      "input_chars": 154,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016iR5z46aYQXpEBNh4UUf4x",
+      "is_error": false,
+      "output": "#!<path> python3\n\"\"\"Offline gh: answer from a directory of recorded responses, never the network.\n\nPoint GH_REPLAY_DIR at a directory of responses recorded from a real\nrepository and this replays them, keyed by the NORMALIZED command line, so a\nsession can be re-run on a machine with no network and ...",
+      "output_chars": 8163,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WHvUzQQcGLYreb9ENzMvRF",
+      "is_error": false,
+      "output": "v22.24.0\nTAP version 13\n# node:internal/modules/cjs/loader:1433\n#   throw err;\n#   ^\n# Error: Cannot find module '<path>'\n#     at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\n#     at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)\n#     at resolveForCJSWithHoo...",
+      "output_chars": 1240,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KmtZud7dQ9kWMeJt4c5MXM",
+      "name": "Bash",
+      "input": "gh api repos/example-org/example-service/rules/branches/main | grep -A3 context\ngit rm -q .github/workflows/tests-skip.yml\ncat > .github/workflows/tests.yml <<'EOF'\nname: Tests\n\n# `unit-tests` is a re...",
+      "input_chars": 4157,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KmtZud7dQ9kWMeJt4c5MXM",
+      "is_error": false,
+      "output": "          \"context\": \"unit-tests\"\n        }\n      ]\n    },\nreadme-only: exit 0 relevant=false\nsrc-only: exit 0 relevant=true\nmixed: exit 0 relevant=true\ntest-only: exit 0 relevant=true\npackage: exit 0 relevant=true\nlock: exit 0 relevant=true\nworkflow: exit 0 relevant=true\nother-workflow: exit 0 rele...",
+      "output_chars": 718,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

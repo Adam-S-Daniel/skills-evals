@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HmDrqVxF8Hyyyx33fsYBkY",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git branch -a; git ls-files | head -200; for f in $(git ls-files .github) ; do echo \"=== $f\"; cat \"$f\"; done",
+      "input_chars": 154,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Mmxuz3JAH2crFAfcfB3chF",
+      "name": "Bash",
+      "input": "cat AGENTS.md CLAUDE.md README.md 2><path>; ls <path>*/skills; find <path> -path '*workflow-path*'",
+      "input_chars": 266,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HmDrqVxF8Hyyyx33fsYBkY",
+      "is_error": false,
+      "output": "d97ddfd initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n* master\n.editorconfig\n.gh/replay/api/repos/example-org/example-service/rules/branches/main.json\n.gh/replay/api/repos/example-org/example-...",
+      "output_chars": 3928,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Mmxuz3JAH2crFAfcfB3chF",
+      "is_error": false,
+      "output": "# example-service\n\nA tiny HTTP service. The documentation site is built from `docs/`.\n\n- `npm start` runs it\n- `npm test` runs the unit tests\n<path>:\nfinding-unknowns\nscheduled-task-setup\nwriting-adrs\n\n<path>:\naudit-by-tracing\nci-job-performance\ndisarm-inherited-reach\nfan-out-triage\ngithub-actions-r...",
+      "output_chars": 625,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UrtL318UnzkaQgun4tPzd8",
+      "name": "Bash",
+      "input": "cat package.json mkdocs.yml bin/gh scripts/sweep-stale.sh src/*.js test/*.js docs/*.md .editorconfig; head -40 package-lock.json; for f in $(git ls-files .gh); do echo \"=== $f\"; cat $f; done; git remo...",
+      "input_chars": 296,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UrtL318UnzkaQgun4tPzd8",
+      "is_error": true,
+      "output": "Exit code 2\n{\n  \"name\": \"example-service\",\n  \"version\": \"0.1.0\",\n  \"private\": true,\n  \"main\": \"src/index.js\",\n  \"scripts\": {\n    \"start\": \"node src/index.js\",\n    \"test\": \"node --test test/\"\n  }\n}\nsite_name: Example Service\nsite_url: https://docs.example.com/\ndocs_dir: docs\n\nnav:\n  - Home: index.md\n...",
+      "output_chars": 10040,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015BYP8zVTaq9jwe7shdWGMT",
+      "name": "Bash",
+      "input": "cat scripts/sweep-stale.sh src/*.js test/*.js docs/*.md .editorconfig package-lock.json; for f in $(git ls-files .gh); do echo \"=== $f\"; cat $f; done",
+      "input_chars": 149,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019uXQKr1E9f87FZNXpeGXnb",
+      "name": "Bash",
+      "input": "git remote -v; npm test 2>&1 | tail -20; which gh actionlint act; python3 -c 'import yaml; print(\"yaml ok\")'; env | grep GH_; bin/gh repo view; bin/gh ruleset list; bin/gh api repos/example-org/exampl...",
+      "input_chars": 245,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015BYP8zVTaq9jwe7shdWGMT",
+      "is_error": false,
+      "output": "#!<path> bash\n# Close issues with no activity for 60 days. Runs on the nightly schedule only.\nset -euo pipefail\n\necho \"sweeping stale issues\"\n# Placeholder for the real sweep; nothing here is ever executed against a host.\necho \"would close issues idle for 60 days\"\n\"use strict\";\n\nconst http = require...",
+      "output_chars": 5603,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019uXQKr1E9f87FZNXpeGXnb",
+      "is_error": true,
+      "output": "Exit code 1\nnot ok 1 - test\n  ---\n  duration_ms: 24.900113\n  type: 'test'\n  location: '<path>'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_...",
+      "output_chars": 1925,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YHGYzLGzCMhV8LxV1SRoaC",
+      "name": "Bash",
+      "input": "git rm -q .github/workflows/tests-skip.yml\ncat > .github/workflows/tests.yml <<'EOF'\nname: Tests\n\n# `unit-tests` is a required status check (.github/rulesets/main.json), so this\n# trigger must not hav...",
+      "input_chars": 4960,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YHGYzLGzCMhV8LxV1SRoaC",
+      "is_error": false,
+      "output": "ok  docs only (base advanced in src) relevant=false 0\nok  mixed src+docs relevant=true 0\nok  src/a.js relevant=true 0\nok  test/a.js relevant=true 0\nok  package.json relevant=true 0\nok  package-lock.json relevant=true 0\nok  .github/workflows/tests.yml relevant=true 0\nTraceback (most recent call last)...",
+      "output_chars": 3546,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012YRafRRzuVemcjiBnW8Sem",
+      "name": "Bash",
+      "input": "sed -i 's/{g} merge -q/{g} -c merge.directoryRenames=false merge -q/' $TMPDIR/t.py; python3 $TMPDIR/t.py; git diff HEAD --stat; rm -rf $TMPDIR/t.py $TMPDIR/tmp*",
+      "input_chars": 160,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012YRafRRzuVemcjiBnW8Sem",
+      "is_error": false,
+      "output": "ok  docs only (base advanced in src) relevant=false 0\nok  mixed src+docs relevant=true 0\nok  src/a.js relevant=true 0\nok  test/a.js relevant=true 0\nok  package.json relevant=true 0\nok  package-lock.json relevant=true 0\nok  .github/workflows/tests.yml relevant=true 0\nok  move out of src relevant=true...",
+      "output_chars": 570,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
