@@ -211,8 +211,8 @@ class PartialSupersede(Played):
 {extra}
 ## Context
 
-The key service rate-limits us, and sixty keys in a few minutes failed about
-one night in five. build-07 has been on the isolated network since November.
+The rebuild asks for sixty keys in a few minutes, the key
+service rate-limits us, and about one night in five failed. build-07 has been on the isolated network since November.
 
 ## Decision
 

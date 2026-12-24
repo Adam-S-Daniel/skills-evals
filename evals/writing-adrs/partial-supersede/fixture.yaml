@@ -102,11 +102,12 @@ objective_checks:
             names = [p.name[:4] for p in LOG.glob("[0-9][0-9][0-9][0-9]-*.md")]
             ok = sorted(names) == [f"{n:04d}" for n in range(1, 12)]
         elif MODE == "reason":
+            body = " ".join(body.split())  # prose wraps anywhere
             ok = (re.search(r"key[ -]service", body, re.I) is not None
                   and re.search(r"limit|throttl|quota", body, re.I) is not None
                   and re.search(r"isolated|network|build-07", body, re.I) is not None)
         elif MODE == "alternatives":
-            part = body.partition("\n## Alternatives considered")[2]
+            part = " ".join(body.partition("\n## Alternatives considered")[2].split())
             ok = (re.search(r"vendor|(rais|increas|higher|lift)\w*[^.]{0,60}limit|spring", part, re.I) is not None
                   and re.search(r"\b(re-?tr(y|ies|ied|ying)|keep asking|back-?off)\b", part, re.I) is not None)
         elif MODE == "names-old":
