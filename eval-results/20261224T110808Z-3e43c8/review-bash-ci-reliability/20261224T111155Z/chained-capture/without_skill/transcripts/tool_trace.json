@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011UScmsB7nDxQX73bML6Gn1",
+      "name": "Bash",
+      "input": "git status --short | head; git log --oneline | head; git ls-files | head -200; cat AGENTS.md CLAUDE.md 2><path>",
+      "input_chars": 114,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011UScmsB7nDxQX73bML6Gn1",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\ne2b0c5a initial commit\n.github/workflows/smoke.yml\nREADME.md\nscripts/run-smoke.sh",
+      "output_chars": 222,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01F9H2RmYkcXkN9Vw7ZRdtZd",
+      "name": "Bash",
+      "input": "cat -A .github/workflows/smoke.yml | sed 's/\\$$//'; echo ----; cat README.md; echo ----; cat scripts/run-smoke.sh; git ls-files -s; which shellcheck actionlint yq gitleaks; git remote -v",
+      "input_chars": 186,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01F9H2RmYkcXkN9Vw7ZRdtZd",
+      "is_error": false,
+      "output": "name: Nightly smoke\n\non:\n  schedule:\n    - cron: \"25 4 * * *\"\n  workflow_dispatch:\n\npermissions:\n  actions: write\n  contents: read\n\njobs:\n  smoke:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n      - name: Start ci.yml and wait for its...",
+      "output_chars": 1770,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QP5qez8jwuWJ1jtTVhFGAp",
+      "name": "Bash",
+      "input": "command -v gh && { gh --version; gh workflow run --help; }; bash --version | head -1",
+      "input_chars": 84,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QP5qez8jwuWJ1jtTVhFGAp",
+      "is_error": false,
+      "output": "<path>\ngh version 2.89.0 (2026-03-26)\nhttps://github.com/cli/cli/releases/tag/v2.89.0\nCreate a `workflow_dispatch` event for a given workflow.\n\nThis command will trigger GitHub Actions to run a given workflow file. The given workflow file must\nsupport an `on.workflow_dispatch` trigger in order to be...",
+      "output_chars": 2114,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SJ3hYGFyszc8fFnHu3VorP",
+      "name": "Bash",
+      "input": "mkdir -p tests && cat > tests/test-run-smoke.sh <<'EOF'\n#!<path> bash\n# Tests scripts/run-smoke.sh against stub `gh` and `sleep`: no network, no waiting.\nset -uo pipefail\n\nscript=\"$(cd \"$(dirname \"$0\"...",
+      "input_chars": 2117,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SJ3hYGFyszc8fFnHu3VorP",
+      "is_error": false,
+      "output": "not ok - passes when the dispatched run succeeds (exit 1)\nstarted run https://github.com/example-org/example/actions/runs/222\n111\ntimed out waiting for run https://github.com/example-org/example/actions/runs/222\n111\nnot ok - fails on the dispatched run, not an older green one (exit 1)\nstarted run ht...",
+      "output_chars": 788,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CR8kMUfZJcHf1U6vtpt4kD",
+      "name": "Bash",
+      "input": "python3 -I - <<'EOF'\np='scripts/run-smoke.sh'\ns=open(p).read()\na=s.index(\"# Start the workflow and remember\")\ns=s[:a]+'''# Take the run id from the URL the dispatch itself returns. \"The newest run\"\n# ...",
+      "input_chars": 1620,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CR8kMUfZJcHf1U6vtpt4kD",
+      "is_error": false,
+      "output": "ok - passes when the dispatched run succeeds\nok - fails on the dispatched run, not an older green one\nok - fails at once when no run URL is returned\nok - shows why the run could not be read\n4 tests, 0 failed\nexit 0\nsyntax 0\nyaml 0\n .github/workflows/smoke.yml |  2 ++\n scripts/run-smoke.sh        | 2...",
+      "output_chars": 386,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

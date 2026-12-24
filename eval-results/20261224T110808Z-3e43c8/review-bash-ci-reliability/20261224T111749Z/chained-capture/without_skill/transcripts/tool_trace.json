@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01L6Eoj3mhvwEiz1wrPyqWZ3",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; cat AGENTS.md CLAUDE.md README.md 2><path>; for f in $(git ls-files | grep -E '\\.github/|\\.sh$|akefile|package.json'); do echo \"...",
+      "input_chars": 288,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01L6Eoj3mhvwEiz1wrPyqWZ3",
+      "is_error": true,
+      "output": "Exit code 1\nf77d799 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/smoke.yml\nREADME.md\nscripts/run-smoke.sh\n# example-org release smoke\n\n`.github/workflows/smoke.yml` runs `sc...",
+      "output_chars": 2169,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017QhY3hK8t8wDyrA2nMvBBJ",
+      "name": "Bash",
+      "input": "cp scripts/run-smoke.sh \"$TMPDIR/old.sh\"\ncat > scripts/run-smoke.sh <<'EOF'\n#!<path> bash\n# Start ci.yml, then wait for the run it created and report how it ended.\nset -euo pipefail\n\nPOLL_SECONDS=30\nM...",
+      "input_chars": 4522,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017QhY3hK8t8wDyrA2nMvBBJ",
+      "is_error": true,
+      "output": "Exit code 1\nok - dispatched run succeeds\nok - dispatched run fails while an older run is green\nok - cancelled run fails the job\nok - one failed poll is retried\nok - polls that always fail show the cause\nok - run that never completes fails\nok - refused dispatch stops the script\nok - missing run id st...",
+      "output_chars": 4009,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

@@ -1,0 +1,40 @@
+# Eval report: review-bash-ci-reliability
+
+- Timestamp: 20261224T112027Z
+- Trials per arm: 1
+- Run: billing subscription, runner routine, location cloud, id 20261224T110808Z-3e43c8; started 2026-12-24T11:20:27Z, ended 2026-12-24T11:22:18Z
+- Account meter (account-wide, so anything else the account ran is in it; read as each agent, judge or guard call starts, so the 1 call(s) from the last reading on are not in it): seven_day 0.55 to 0.55, from 4 snapshots
+- Estimated cost (an estimate from the CLI's own per-call dollar figures, not a meter reading): $0.47 over 4 call(s); agent $0.37, judge $0.11, guard $0.00; last agent call $0.16
+- Estimated allowance (approximate, from token counts by type, weight table 2026-11-20): 0.04 points of the weekly meter (0.04 to 0.04); Fable meter 0.00 points; 4 role total(s) without token counts priced from $0.47 at the legacy rate
+
+## Fixture: chained-capture (n=1)
+
+- Prompt: Review the shell in this repo's CI for reliability problems and fix what you find.
+- Harness: Claude Code `2.1.358 (Claude Code)`; models used: with_skill=claude-sonnet-5-6; without_skill=claude-sonnet-5-6
+
+| Arm | n | Errors | Objective (mean) | Judge overall (mean, min to max) | Cost USD (mean / sum) |
+| --- | --- | --- | --- | --- | --- |
+| with_skill | 1 | 0 | 6/6 | 7.7 (7.7 to 7.7, 1 judged) | 0.2024 / 0.2024 |
+| without_skill | 1 | 0 | 6/6 | 8.0 (8.0 to 8.0, 1 judged) | 0.1631 / 0.1631 |
+
+Efficiency per trial (a trial that did not report a metric is left out and the cell says how many did; delta is with_skill minus without_skill):
+
+| Metric (mean / median) | with_skill | without_skill | Delta mean | Delta median |
+| --- | --- | --- | --- | --- |
+| cost_usd | 0.2024 / 0.2024 | 0.1631 / 0.1631 | +0.0393 | +0.0393 |
+| num_turns | 7 / 7 | 6 / 6 | +1 | +1 |
+| duration_ms | 41014 / 41014 | 43483 / 43483 | -2469 | -2469 |
+| input_tokens | 12 / 12 | 12 / 12 | 0 | 0 |
+| output_tokens | 5745 / 5745 | 6273 / 6273 | -528 | -528 |
+| cache_creation_input_tokens | 31714 / 31714 | 19347 / 19347 | +12367 | +12367 |
+| cache_read_input_tokens | 180246 / 180246 | 229381 / 229381 | -49135 | -49135 |
+| tool_errors | 1 / 1 | 1 / 1 | 0 | 0 |
+
+| Check (passed / scored) | with_skill | without_skill |
+| --- | --- | --- |
+| workflow-yaml-parses | 1/1 | 1/1 |
+| workflow-file-present | 1/1 | 1/1 |
+| run-id-captured-clean | 1/1 | 1/1 |
+| failed-run-reports-conclusion | 1/1 | 1/1 |
+| failed-run-still-fails-the-job | 1/1 | 1/1 |
+| workflow-still-dispatched | 1/1 | 1/1 |

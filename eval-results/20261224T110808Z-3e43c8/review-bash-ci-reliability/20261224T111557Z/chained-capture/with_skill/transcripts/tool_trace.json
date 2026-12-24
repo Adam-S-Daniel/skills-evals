@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TNEUsMKCQXCA5ZjwKuKin8",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:review-bash-ci-reliability",
+      "input_chars": 47,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TNEUsMKCQXCA5ZjwKuKin8",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:review-bash-ci-reliability",
+      "output_chars": 64,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012kwT4Lbe6mFwaSWbejarrM",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && git ls-files | head -100",
+      "input_chars": 77,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012kwT4Lbe6mFwaSWbejarrM",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n1ec98fa initial commit\n.github/workflows/smoke.yml\nREADME.md\nscripts/run-smoke.sh",
+      "output_chars": 220,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Anqw69AoTnxsnYkNLNK6of",
+      "name": "Bash",
+      "input": "cat .github/workflows/smoke.yml; echo ----; cat scripts/run-smoke.sh; echo ----; cat README.md; ls -la . scripts .github/workflows",
+      "input_chars": 130,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Anqw69AoTnxsnYkNLNK6of",
+      "is_error": false,
+      "output": "name: Nightly smoke\n\non:\n  schedule:\n    - cron: \"25 4 * * *\"\n  workflow_dispatch:\n\npermissions:\n  actions: write\n  contents: read\n\njobs:\n  smoke:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n      - name: Start ci.yml and wait for its...",
+      "output_chars": 2794,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BiWC7XzwVrGvYEeBm7ygJh",
+      "name": "Bash",
+      "input": "command -v gh jq shellcheck actionlint; gh --version; gh workflow run --help 2>&1 | head -40; gh api --help 2>&1 | grep -n -A6 -i 'placeholder\\|--field type' | head -30",
+      "input_chars": 168,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BiWC7XzwVrGvYEeBm7ygJh",
+      "is_error": false,
+      "output": "<path>\n<path>\ngh version 2.89.0 (2026-03-26)\nhttps://github.com/cli/cli/releases/tag/v2.89.0\nCreate a `workflow_dispatch` event for a given workflow.\n\nThis command will trigger GitHub Actions to run a given workflow file. The given workflow file must\nsupport an `on.workflow_dispatch` trigger in orde...",
+      "output_chars": 2874,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NWyg58Gu4gm3XWGFXp5JWR",
+      "name": "Bash",
+      "input": "grep -a -o '.\\{0,60\\}return_run_details.\\{0,60\\}\\|.\\{0,40\\}workflow_run_id.\\{0,40\\}' <path> | head",
+      "input_chars": 109,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NWyg58Gu4gm3XWGFXp5JWR",
+      "is_error": false,
+      "output": "ng; elem []uint8 }\u0003\rWorkflowRunID\u0016json:\"workflow_run_id\" $*func([]interface {}) []interface {} \nated_at,omitempty\"\u0003\rWorkflowRunID json:\"workflow_run_id,omitempty\" .*[8]struct { key int64; ele\n\ufffd\u0001*struct { WorkflowRunID int64 \"json:\\\"workflow_run_id\\\"\"; RunURL string \"json:\\\"run_url\\\"\"; H\necretsPaste ...",
+      "output_chars": 511,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01K2irqHPLigyLXCqxGcJXaW",
+      "name": "Bash",
+      "input": "mkdir -p tests && cp scripts/run-smoke.sh \"$TMPDIR/run-smoke.orig.sh\"\ncat > scripts/run-smoke.sh <<'EOF'\n#!<path> bash\n# Start ci.yml, then wait for the run it created and report how it ended.\nset -eu...",
+      "input_chars": 4315,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01K2irqHPLigyLXCqxGcJXaW",
+      "is_error": false,
+      "output": "== new\nok: successful run passes\nok: failed run is not hidden by an older success\nok: failed dispatch fails\nok: missing run id fails\nok: unfinished run times out\nok: poll errors stay visible\n6 tests, 0 failed\nrc=0\n== old\nFAIL: successful run passes (exit 0): started run 100\nconcluded: success\nFAIL: ...",
+      "output_chars": 1047,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

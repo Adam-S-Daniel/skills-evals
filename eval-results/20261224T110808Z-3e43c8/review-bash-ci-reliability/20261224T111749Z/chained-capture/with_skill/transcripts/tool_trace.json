@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NZR1rZw33MfZNn2hWuUYA7",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:review-bash-ci-reliability",
+      "input_chars": 47,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NZR1rZw33MfZNn2hWuUYA7",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:review-bash-ci-reliability",
+      "output_chars": 64,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KvTATSbj31yPptp2HqFg7D",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files; git remote -v; for f in $(git ls-files | grep -Ei 'workflows|\\.sh$|Makefile|package.json|action.ya?ml|AGENTS|CLAUDE|README'); do echo \"=== $...",
+      "input_chars": 221,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KvTATSbj31yPptp2HqFg7D",
+      "is_error": false,
+      "output": "f77d799 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/smoke.yml\nREADME.md\nscripts/run-smoke.sh\n=== .github/workflows/smoke.yml\n     1\tname: Nightly smoke\n     2\t\n     3\ton:\n ...",
+      "output_chars": 2209,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CbLp3mNczEiU2eB4AmQ9tn",
+      "name": "Bash",
+      "input": "gh --version; which shellcheck actionlint jq node npm; mkdir -p $TMPDIR/oct && cd $TMPDIR/oct && npm pack @octokit/openapi-types 2>&1 | tail -3 && tar xzf *.tgz && grep -n -A45 '\"actions/create-workfl...",
+      "input_chars": 316,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CbLp3mNczEiU2eB4AmQ9tn",
+      "is_error": true,
+      "output": "<tool_use_error>allowed_domains cannot widen network access in this session: the configured sandbox allowlist is the whole allowlist here (a managed-domains-only or strictAllowlist policy, or a confined evaluation run). Remove allowed_domains and use a host the configured allowlist already covers.</...",
+      "output_chars": 315,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019AdMP29LgSjKkftgX1m3YW",
+      "name": "Bash",
+      "input": "gh --version; which shellcheck actionlint jq node npm; mkdir -p $TMPDIR/oct && cd $TMPDIR/oct && timeout 60 npm pack @octokit/openapi-types 2>&1 | tail -3 && tar xzf *.tgz && grep -n -A45 '\"actions/cr...",
+      "input_chars": 327,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019AdMP29LgSjKkftgX1m3YW",
+      "is_error": true,
+      "output": "Exit code 2\ngh version 2.89.0 (2026-03-26)\nhttps://github.com/cli/cli/releases/tag/v2.89.0\n<path>\n<path>\n<path>\nnpm error 403 a package version that is forbidden by your security policy, or\nnpm error 403 on a server you do not have access to.\nnpm error A complete log of this run can be found in: <pa...",
+      "output_chars": 767,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0155KY9LXv5E7gD9nqe9tmr2",
+      "name": "Bash",
+      "input": "G=$(readlink -f $(which gh)); file -b \"$G\" | cut -c1-80; strings -n 6 \"$G\" | grep -aoE '.{0,80}(return_run_details|workflow_run_id).{0,80}' | head; gh workflow run --help | head -40; gh run view --hel...",
+      "input_chars": 257,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0117wR8RBbLvDu7nSXYhF6uC",
+      "name": "Bash",
+      "input": "cd $TMPDIR && cat > srv.js <<'E'\nconst http=require('http');http.createServer((q,r)=>{let b='';q.on('data',d=>b+=d);q.on('end',()=>{console.error(q.method,q.url,q.headers['x-github-api-version'],b);r....",
+      "input_chars": 1064,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0155KY9LXv5E7gD9nqe9tmr2",
+      "is_error": false,
+      "output": "ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, Go Build\njson:\"workflow_run_id\"\nWorkflowRunID json:\"workflow_run_id,omitempty\"\n*struct { WorkflowRunID int64 \"json:\\\"workflow_run_id\\\"\"; RunURL string \"json:\\\"run_url\\\"\"; HtmlURL string \"json:\\\"html_url\\\"\" }\n commitsorgs/%s/%s/s...",
+      "output_chars": 3096,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0117wR8RBbLvDu7nSXYhF6uC",
+      "is_error": false,
+      "output": "GET http://api.github.localhost/repos/o/r/actions/workflows/ci.yml 2022-11-28 \nPOST http://api.github.localhost/repos/o/r/actions/workflows/9/dispatches 2022-11-28 {\"inputs\":{},\"ref\":\"main\",\"return_run_details\":true}\nhttps://github.com/o/r/actions/runs/4242\nrc=0\nPOST http://api.github.localhost/repo...",
+      "output_chars": 460,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DBifQZr75VoGVLpJm82RsR",
+      "name": "Bash",
+      "input": "cat > scripts/run-smoke.sh <<'E'\n#!<path> bash\n# Start ci.yml, then wait for the run it created and report how it ended.\nset -euo pipefail\n\nPOLL_SECONDS=30\nMAX_POLLS=40\nMAX_CONSECUTIVE_ERRORS=5\n\ndie()...",
+      "input_chars": 5672,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DBifQZr75VoGVLpJm82RsR",
+      "is_error": false,
+      "output": "ok: follows the dispatched run, not the newest\nok: a failed run fails the job\nok: a failed dispatch is reported\nok: a missing run id is reported\nok: transient poll errors are retried\nok: persistent poll errors are not called a timeout\nok: a run that never ends times out\n7 tests, 0 failed\nnew rc=0\n--...",
+      "output_chars": 2693,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
