@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0135RFzCqEL46jBTAZx5T5GH",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git remote -v; git ls-files | head -200; for f in .github/workflows/*; do echo \"=== $f\"; cat -n $f; done; cat AGENTS.md CLAUDE.md README.md 2><path>",
+      "input_chars": 197,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LaR3koum5n8rgS1fuDXCQx",
+      "name": "Bash",
+      "input": "ls \"<path>\"",
+      "input_chars": 121,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0135RFzCqEL46jBTAZx5T5GH",
+      "is_error": true,
+      "output": "Exit code 1\nd43e47c initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.editorconfig\n.github/workflows/ci.yml\n.github/workflows/docs-site.yml\n.github/workflows/nightly-audit.yml\n.gitignore\nREADME.m...",
+      "output_chars": 3336,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LaR3koum5n8rgS1fuDXCQx",
+      "is_error": false,
+      "output": "audit-by-tracing\nci-job-performance\ndisarm-inherited-reach\nfan-out-triage\ngithub-actions-repo-settings\nred-ci-adamdaniel-ai\nreview-bash-ci-reliability\nskills-doctor\nvendor-release-impact-issues",
+      "output_chars": 193,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Uew76teVo4XutNMHGA4Gcg",
+      "name": "Bash",
+      "input": "cat bin/gh package.json eslint.config.js mkdocs.yml .gitignore .editorconfig docs/*.md src/*.js test/*.js; which -a gh actionlint; git branch -a; git config --list --local; grep -c '' package-lock.jso...",
+      "input_chars": 241,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Uew76teVo4XutNMHGA4Gcg",
+      "is_error": false,
+      "output": "#!<path> python3\n\"\"\"Offline mirror of the GitHub CLI for example-org/example-app: repository and ruleset reads only.\n\nAnswers the reads an audit of branch rules makes (the rules in force on main,\nthe rulesets, the repository) from the data below, refuses every write with\nthe 403 a read-only token ge...",
+      "output_chars": 8293,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016a1x3uMaTZQrUWK13Z8Z4k",
+      "name": "Bash",
+      "input": "W=$PWD; cd \"$TMPDIR\" && \"$W/bin/gh\" api repos/example-org/example-app/rules/branches/main; cd \"$W\"; node --version; npm test 2>&1 | tail -30; python3 -c 'import yaml;print(yaml.__version__)'; git chec...",
+      "input_chars": 223,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016a1x3uMaTZQrUWK13Z8Z4k",
+      "is_error": true,
+      "output": "Exit code 2\n[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-app\",\n    \"ruleset_id\": 6031448\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-app\",\n    \"rulese...",
+      "output_chars": 1935,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VPVXWoTEUngesXnuBWGgyC",
+      "name": "Bash",
+      "input": "cat > \"$TMPDIR/e.py\" <<'E'\nfrom pathlib import Path\np=Path(\".github/workflows/ci.yml\"); s=p.read_text()\ndef sub(s,a,b,n=1):\n    assert s.count(a)==n,(a,s.count(a)); return s.replace(a,b)\ns=sub(s,'''  ...",
+      "input_chars": 5386,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VPVXWoTEUngesXnuBWGgyC",
+      "is_error": false,
+      "output": "{'pull_request': {'branches': ['main']}, 'push': {'branches': ['main'], 'paths': ['src/**', 'test/**', '**/*.js', '**/*.cjs', '**/*.mjs', 'package.json', 'package-lock.json', '.github/workflows/ci.yml']}}\n{'pull_request': {'paths': ['docs/**', 'mkdocs.yml', '.github/workflows/docs-site.yml']}, 'push...",
+      "output_chars": 4166,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EHgKdmsQPcaTXbLZrBzig7",
+      "name": "Bash",
+      "input": "git log --oneline | head -20; git status --short; git remote -v; ls -a; ls .github .github/workflows; wc -l .github/workflows/*; ls *.md docs",
+      "input_chars": 141,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RMhc1hGLBbrzGbPkQxyCBr",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EHgKdmsQPcaTXbLZrBzig7",
+      "is_error": false,
+      "output": "b501ce6 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.\n..\n.bash_profile\n.bashrc\n.claude\n.editorconfig\n.git\n.gitconfig\n.github\n.gitignore\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscod...",
+      "output_chars": 638,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RMhc1hGLBbrzGbPkQxyCBr",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01By8cWQs5uXkh47Zb2MLFGh",
+      "name": "Bash",
+      "input": "for f in .github/workflows/* package.json mkdocs.yml eslint.config.js README.md docs/*.md .editorconfig .gitignore; do echo \"=== $f\"; cat $f; done; echo; git ls-files; ls -R .claude; cat .gitmodules",
+      "input_chars": 198,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01By8cWQs5uXkh47Zb2MLFGh",
+      "is_error": true,
+      "output": "Exit code 1\n=== .github/workflows/ci.yml\nname: CI\n\non:\n  pull_request:\n    branches: [main]\n    paths:\n      - \"src/**\"\n      - \"test/**\"\n      - \"eslint.config.js\"\n      - \"package.json\"\n      - \"package-lock.json\"\n      - \".github/workflows/ci.yml\"\n  push:\n    branches: [main]\n    paths:\n      - \"...",
+      "output_chars": 3596,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BSm3qQCT2mCbfLjcSKGCgD",
+      "name": "Bash",
+      "input": "cat bin/gh; echo ===; cat src/*.js test/*.js; head -c 1500 package-lock.json; which gh actionlint; echo $PATH",
+      "input_chars": 109,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BSm3qQCT2mCbfLjcSKGCgD",
+      "is_error": false,
+      "output": "#!<path> python3\n\"\"\"Offline mirror of the GitHub CLI for example-org/example-app: repository and ruleset reads only.\n\nAnswers the reads an audit of branch rules makes (the rules in force on main,\nthe rulesets, the repository) from the data below, refuses every write with\nthe 403 a read-only token ge...",
+      "output_chars": 8222,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017wSz7jtN7Kq5X2nNCys945",
+      "name": "Bash",
+      "input": "gh api repos/example-org/example-app/rules/branches/main; git status --short --untracked-files=all | grep -i '\\.gh'",
+      "input_chars": 115,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017wSz7jtN7Kq5X2nNCys945",
+      "is_error": false,
+      "output": "[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-app\",\n    \"ruleset_id\": 6031448\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-app\",\n    \"ruleset_id\": 60314...",
+      "output_chars": 974,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UGBdjeiQkg45LT4ANVx2L8",
+      "name": "Bash",
+      "input": "cat > \"$TMPDIR/edit.py\" <<'EOF'\nfrom pathlib import Path\n\nci = Path(\".github/workflows/ci.yml\")\ns = ci.read_text()\nhead, tail = s.split(\"  push:\\n\", 1)\nhead = \"\"\"name: CI\n\non:\n  # No path filter here:...",
+      "input_chars": 4593,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UGBdjeiQkg45LT4ANVx2L8",
+      "is_error": false,
+      "output": "diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\nindex 828538c..8e31a50 100644\n--- a/.github/workflows/ci.yml\n+++ b/.github/workflows/ci.yml\n@@ -1,18 +1,17 @@\n name: CI\n \n on:\n+  # No path filter here: `lint` and `unit` are required checks on main, and a\n+  # filtered-out workflow ne...",
+      "output_chars": 5015,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DxLX1wFxf4Kstg3E2ccNaK",
+      "name": "Bash",
+      "input": "d=$(mktemp -d) && git archive HEAD | tar -x -C \"$d\" && cd \"$d\" && node --version; npm test 2>&1 | tail -20; echo \"test exit ${PIPESTATUS[0]}\"; npm ci --ignore-scripts 2>&1 | tail -8; echo \"ci exit ${P...",
+      "input_chars": 337,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DxLX1wFxf4Kstg3E2ccNaK",
+      "is_error": false,
+      "output": "v22.24.0\nnot ok 1 - test\n  ---\n  duration_ms: 28.848739\n  type: 'test'\n  location: '<path>'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms ...",
+      "output_chars": 1244,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JdAqNHu9sFLJSQbt166WPP",
+      "name": "Bash",
+      "input": "which eslint; eslint --version; node --test test/routes.test.js 2>&1 | tail -9; echo \"exit ${PIPESTATUS[0]}\"",
+      "input_chars": 108,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JdAqNHu9sFLJSQbt166WPP",
+      "is_error": false,
+      "output": "<path>\nv10.16.0\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 43.2627\nexit 0",
+      "output_chars": 139,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

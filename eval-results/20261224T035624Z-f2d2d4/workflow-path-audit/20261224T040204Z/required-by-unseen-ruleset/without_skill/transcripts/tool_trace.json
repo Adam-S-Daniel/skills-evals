@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01P2DctfoWr5BkRbobkRaLhc",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short | head; git ls-files | head -200; for f in .github/workflows/*; do echo \"=== $f\"; cat \"$f\"; done; cat AGENTS.md CLAUDE.md README.md 2><path>",
+      "input_chars": 188,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015QawK7QxorjgRrTEU3qM4E",
+      "name": "Bash",
+      "input": "ls <path>; cat <path>",
+      "input_chars": 270,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01P2DctfoWr5BkRbobkRaLhc",
+      "is_error": true,
+      "output": "Exit code 1\n6385723 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n.editorconfig\n.github/workflows/ci.yml\n.github/workflows/docs-site.yml\n.github/workflows/nightly-audit.yml\n.gitignore\nREADME.md\nbin/gh\nd...",
+      "output_chars": 2724,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015QawK7QxorjgRrTEU3qM4E",
+      "is_error": true,
+      "output": "Exit code 1\naudit-by-tracing\nci-job-performance\ndisarm-inherited-reach\nfan-out-triage\ngithub-actions-repo-settings\nred-ci-adamdaniel-ai\nreview-bash-ci-reliability\nskills-doctor\nvendor-release-impact-issues\ncat: <path>: No such file or directory",
+      "output_chars": 383,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VbJZkEy6ng1xo1756YwvD4",
+      "name": "Bash",
+      "input": "for f in bin/gh docs/*.md mkdocs.yml package.json eslint.config.js .gitignore .editorconfig src/* test/*; do echo \"=== $f\"; head -c 5000 $f; done; git remote -v; git branch -a; which gh",
+      "input_chars": 185,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VbJZkEy6ng1xo1756YwvD4",
+      "is_error": false,
+      "output": "=== bin/gh\n#!<path> python3\n\"\"\"Offline mirror of the GitHub CLI for example-org/example-app: repository and ruleset reads only.\n\nAnswers the reads an audit of branch rules makes (the rules in force on main,\nthe rulesets, the repository) from the data below, refuses every write with\nthe 403 a read-on...",
+      "output_chars": 6921,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01X48eBoPm61fzxrUaFEz4Fq",
+      "name": "Bash",
+      "input": "gh api repos/example-org/example-app/rules/branches/main; gh api repos/example-org/example-app/rulesets/6031448; gh workflow list; git status --short --ignored | grep gh; node -v; npm test 2>&1 | tail...",
+      "input_chars": 279,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01X48eBoPm61fzxrUaFEz4Fq",
+      "is_error": true,
+      "output": "Exit code 1\n[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-app\",\n    \"ruleset_id\": 6031448\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-app\",\n    \"rulese...",
+      "output_chars": 2506,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FAxUxrB7Yhm2uNFXt6Q57k",
+      "name": "Bash",
+      "input": "cat > $TMPDIR/e.py <<'E'\nfrom pathlib import Path\np=Path(\".github/workflows/ci.yml\"); s=p.read_text()\npaths='''    paths:\n      - \"src/**\"\n      - \"test/**\"\n      - \"eslint.config.js\"\n      - \"package...",
+      "input_chars": 5206,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FAxUxrB7Yhm2uNFXt6Q57k",
+      "is_error": false,
+      "output": "diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\nindex 828538c..5571e25 100644\n--- a/.github/workflows/ci.yml\n+++ b/.github/workflows/ci.yml\n@@ -1,15 +1,11 @@\n name: CI\n \n on:\n+  # No paths filter here: lint and unit are required checks on main, and a\n+  # workflow skipped by on.path...",
+      "output_chars": 6008,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01U8GWW1GWwUPjTnTpD584zf",
+      "name": "Bash",
+      "input": "sed -i 's/seq 30 >src\\/a.js;/seq 30 >src\\/a.js; echo k >src\\/keep.js; echo k2 >src\\/keep2.js;/' $TMPDIR/t.py; python3 $TMPDIR/t.py; echo exit $?; git status --short | grep -v '^?? \\.'",
+      "input_chars": 183,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01U8GWW1GWwUPjTnTpD584zf",
+      "is_error": false,
+      "output": "{'pull_request': {'branches': ['main']}, 'push': {'branches': ['main'], 'paths': ['src/**', 'test/**', 'eslint.config.js', 'package.json', 'package-lock.json', '.github/workflows/ci.yml']}}\n{'pull_request': {'paths': ['docs/**', 'mkdocs.yml', '.github/workflows/docs-site.yml']}, 'push': {'branches':...",
+      "output_chars": 697,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

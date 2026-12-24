@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016wMUubd1449GjWb5Bt582u",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016wMUubd1449GjWb5Bt582u",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MqP3L8qqatY426KjPq6QuA",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git remote -v; git ls-files | head -200; for f in .github/workflows/* AGENTS.md CLAUDE.md README.md; do echo \"=== $f\"; cat $f; done",
+      "input_chars": 177,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MqP3L8qqatY426KjPq6QuA",
+      "is_error": false,
+      "output": "d43e47c initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.editorconfig\n.github/workflows/ci.yml\n.github/workflows/docs-site.yml\n.github/workflows/nightly-audit.yml\n.gitignore\nREADME.md\nbin/gh\ndoc...",
+      "output_chars": 2848,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01R7P5UgHvGzZ5GY11hYj15s",
+      "name": "Bash",
+      "input": "for f in bin/gh docs/*.md mkdocs.yml package.json eslint.config.js .gitignore .editorconfig src/* test/*; do echo \"=== $f\"; cat $f; done; grep -c . package-lock.json; which -a gh actionlint mkdocs; gh...",
+      "input_chars": 227,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01R7P5UgHvGzZ5GY11hYj15s",
+      "is_error": false,
+      "output": "=== bin/gh\n#!<path> python3\n\"\"\"Offline mirror of the GitHub CLI for example-org/example-app: repository and ruleset reads only.\n\nAnswers the reads an audit of branch rules makes (the rules in force on main,\nthe rulesets, the repository) from the data below, refuses every write with\nthe 403 a read-on...",
+      "output_chars": 8393,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0132SScRxY9eo5qnvX37dZy1",
+      "name": "Bash",
+      "input": "gh api repos/example-org/example-app/rules/branches/main | grep -A12 required_status_checks\ncat > $TMPDIR/gen.py <<'EOF'\nfrom pathlib import Path\nDETECT = r'''      - uses: actions/checkout@1af3b93b68...",
+      "input_chars": 6310,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0132SScRxY9eo5qnvX37dZy1",
+      "is_error": false,
+      "output": "    \"type\": \"required_status_checks\",\n    \"parameters\": {\n      \"strict_required_status_checks_policy\": true,\n      \"required_status_checks\": [\n        {\n          \"context\": \"lint\"\n        },\n        {\n          \"context\": \"unit\"\n        }\n      ]\n    },\n    \"ruleset_source_type\": \"Repository\",\n   ...",
+      "output_chars": 9940,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BBWgvFipMxmYF1GtSJjDa2",
+      "name": "Bash",
+      "input": "npm test 2>&1 | grep -iE \"error|cannot|module\" | head; git stash list; echo \"--- glob form\"; node --test \"test/**/*.test.js\" | tail -9; which eslint; (cd $TMPDIR; npm run lint; echo \"lint=$?\"); grep -...",
+      "input_chars": 253,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BBWgvFipMxmYF1GtSJjDa2",
+      "is_error": false,
+      "output": "# node:internal/modules/cjs/loader:1433\n# Error: Cannot find module '<path>'\n#     at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\n#     at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)\n#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)...",
+      "output_chars": 1002,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
