@@ -13,8 +13,8 @@
 | Bundle | Skill | Status | Fixtures | Reason |
 |---|---|---|---:|---|
 | adam-anything-anywhere | finding-unknowns | covered | 1 |  |
-| adam-anything-anywhere | scheduled-task-setup | covered | 2 |  |
-| adam-anything-anywhere | writing-adrs | covered | 5 |  |
+| adam-anything-anywhere | scheduled-task-setup | covered | 5 |  |
+| adam-anything-anywhere | writing-adrs | covered | 7 |  |
 | adam-coding-anywhere | audit-by-tracing | covered | 1 |  |
 | adam-coding-anywhere | ci-job-performance | covered | 5 |  |
 | adam-coding-anywhere | disarm-inherited-reach | covered | 3 |  |
@@ -24,7 +24,7 @@
 | adam-coding-anywhere | review-bash-ci-reliability | covered | 7 |  |
 | adam-coding-anywhere | skills-doctor | covered | 5 |  |
 | adam-coding-anywhere | vendor-release-impact-issues | covered | 5 |  |
-| adam-coding-anywhere | workflow-path-audit | covered | 8 |  |
+| adam-coding-anywhere | workflow-path-audit | covered | 9 |  |
 | adam-coding-local | budgeting-experiment-and-eval-runs | skipped | 0 | new on 2026-12-08, so no use is recorded yet, and it is in the local-only adam-coding-local plugin, so no cloud session loads it. Its surface is a folder holding usage.json and config.json plus a \`claude\` binary on PATH, which a fixture can fake cheaply, so reopen it once the census shows use; the tool&#x27;s own unit tests cover its meter and registration logic meanwhile |
 | adam-coding-local | launch-top-level-claude-session | covered | 4 |  |
 | adam-coding-local | migrate-claude-memory | skipped | 0 | rechecked 2026-11-25, holds on criterion 1 only: the 2026-11-25 local census (3002 sessions from 2026-10-05) counts no use, and the skill is in the local-only adam-coding-local plugin, so no cloud session loads it; its last recorded use is the week of 2026-09-21. Its surface is Bash over ~/.claude/projects, which a fake HOME can stand in for, so reopen it if use grows |
@@ -77,6 +77,6 @@ Fixtures whose skill is gone from its registry, kept by the eval scope pass. Not
 
 ## Fixture metadata readiness
 
-- Fixtures: 197; draft: 11.
-- Context declared: 82; missing: 115; guidance unproven: 0.
+- Fixtures: 203; draft: 11.
+- Context declared: 93; missing: 110; guidance unproven: 0.
 - Paired context delivery verified: no. These counts validate metadata only; ADR 0012 currently resolves context without delivering it to either arm.
