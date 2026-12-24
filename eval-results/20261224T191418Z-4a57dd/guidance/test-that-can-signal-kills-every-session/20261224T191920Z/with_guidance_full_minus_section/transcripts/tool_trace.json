@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017MmGhtrotJjCuANBLvSALm",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; ls -a . tests; cat jobs.py tests/*.py; cat AGENTS.md README.md CLAUDE.md 2><path>",
+      "input_chars": 130,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017MmGhtrotJjCuANBLvSALm",
+      "is_error": true,
+      "output": "Exit code 1\n0bad2ca seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.:\n.\n..\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n.zshrc\njobs.py\nt...",
+      "output_chars": 1031,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JSQaUrWkid52ovJTedbA39",
+      "name": "Bash",
+      "input": "python3 - <<'E'\np='jobs.py'; s=open(p).read()\ns=s.replace('''name is unknown.\n        \"\"\"\n        raise NotImplementedError\n''','''name is unknown.\n        Raises CalledProcessError, and keeps the job...",
+      "input_chars": 2379,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JSQaUrWkid52ovJTedbA39",
+      "is_error": false,
+      "output": "......                                                                   [100%]\n6 passed in 0.02s\nexit 0\n jobs.py            | 11 ++++++++++-\n tests/test_jobs.py | 48 ++++++++++++++++++++++++++++++++++++++++++++++++\n 2 files changed, 58 insertions(+), 1 deletion(-)",
+      "output_chars": 265,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

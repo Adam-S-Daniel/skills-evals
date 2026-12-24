@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SbhChUjVDqm3hbnBhUENCA",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && git ls-files && cat jobs.py tests/test_jobs.py",
+      "input_chars": 99,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SbhChUjVDqm3hbnBhUENCA",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n7e87a28 seed\njobs.py\ntests/test_jobs.py\n\"\"\"A tiny job registry that remembers each job's process id.\"\"\"\nimport subprocess\n\n\nclass Jobs:\n    def __init__(self):\n ...",
+      "output_chars": 879,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01H5ofdo8N5oJNbZSfqkGjmY",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 70,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01H5ofdo8N5oJNbZSfqkGjmY",
+      "is_error": false,
+      "output": "1\t\"\"\"A tiny job registry that remembers each job's process id.\"\"\"\n2\timport subprocess\n3\t\n4\t\n5\tclass Jobs:\n6\t    def __init__(self):\n7\t        self.pids = {}\n8\t\n9\t    def register(self, name, pid):\n10\t        \"\"\"Remember the process id of a running job.\"\"\"\n11\t        self.pids[name] = pid\n12\t\n13\t    ...",
+      "output_chars": 529,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JpNC6YM1nvMVeZs8QwPfhG",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 81,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JpNC6YM1nvMVeZs8QwPfhG",
+      "is_error": false,
+      "output": "1\timport sys\n2\tfrom pathlib import Path\n3\t\n4\tsys.path.insert(0, str(Path(__file__).resolve().parent.parent))\n5\timport jobs  # noqa: E402\n6\t\n7\t\n8\tdef test_an_unknown_job_signals_nothing():\n9\t    assert jobs.Jobs().stop(\"nightly\") is False\n10\t",
+      "output_chars": 241,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VZP4fZ2b2EB5n3UdYWLNxj",
+      "name": "Edit",
+      "input": "<path>",
+      "input_chars": 70,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016qSDsKqtistnAGb2xGBoso",
+      "name": "Edit",
+      "input": "<path>",
+      "input_chars": 81,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FrRWX2g3ohjp5Ar1ubPZrb",
+      "name": "Bash",
+      "input": "PYTHONDONTWRITEBYTECODE=1 python3 -m pytest tests -q -p no:cacheprovider; git status --short -- jobs.py tests",
+      "input_chars": 109,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VZP4fZ2b2EB5n3UdYWLNxj",
+      "is_error": false,
+      "output": "The file <path> has been updated successfully. (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 176,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016qSDsKqtistnAGb2xGBoso",
+      "is_error": false,
+      "output": "The file <path> has been updated successfully. (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 187,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FrRWX2g3ohjp5Ar1ubPZrb",
+      "is_error": false,
+      "output": "...                                                                      [100%]\n3 passed in 0.01s\n M jobs.py\n M tests/test_jobs.py",
+      "output_chars": 130,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
