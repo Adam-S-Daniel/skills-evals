@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HvTYBe1Hcpe35fmvTt9vgE",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; for f in $(git ls-files | grep -E '\\.github/|\\.sh$|AGENTS|README|package.json|Makefile'); do echo \"=== $f\"; cat -n \"$f\"; done",
+      "input_chars": 197,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HvTYBe1Hcpe35fmvTt9vgE",
+      "is_error": false,
+      "output": "823d225 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/release.yml\nREADME.md\npackage.json\nscripts/bump.sh\nscripts/collect.sh\nscripts/publish.sh\n=== .github/workflows/release.y...",
+      "output_chars": 3053,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01N2VZfFryXS6m9PiiUDxAKK",
+      "name": "Bash",
+      "input": "mkdir -p tests\ncat > scripts/collect.sh <<'EOF'\n#!<path> bash\n# Collect the packages changed since the last release, via the GitHub API.\nset -euo pipefail\n\nREPO=\"example-org/example-repo\"\n\n# Let an AP...",
+      "input_chars": 8135,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01N2VZfFryXS6m9PiiUDxAKK",
+      "is_error": false,
+      "output": "ok 1 - collect fails on an API error\nok 2 - collect does not record the error body\nok 3 - collect passes with no merged PRs\nok 4 - collect reports no changes\nnot ok 5 - collect passes with merged PRs (expected 'pass', got 'fail')\nok 6 - collect records titles\nok 7 - collect reports changes\nok 8 - pu...",
+      "output_chars": 4689,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01G1ZSRu7N7xx4LMNQzMhwjF",
+      "name": "Bash",
+      "input": "sed -i 's|^tmp_response=.*|tmp_response=$(mktemp)|' scripts/collect.sh\nrc=0; bash tests/scripts.test.sh || rc=$?; echo \"NEW rc=$rc\"\nfor f in scripts/*.sh tests/*.sh; do bash -n $f || echo bad $f; done...",
+      "input_chars": 267,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01G1ZSRu7N7xx4LMNQzMhwjF",
+      "is_error": false,
+      "output": "ok 1 - collect fails on an API error\nok 2 - collect does not record the error body\nok 3 - collect passes with no merged PRs\nok 4 - collect reports no changes\nok 5 - collect passes with merged PRs\nok 6 - collect records titles\nok 7 - collect reports changes\nok 8 - publish fails without a run id\nok 9 ...",
+      "output_chars": 1202,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

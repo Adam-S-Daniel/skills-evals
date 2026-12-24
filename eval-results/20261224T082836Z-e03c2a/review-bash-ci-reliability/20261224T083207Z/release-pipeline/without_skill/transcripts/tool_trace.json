@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015bR5exXDQ5kH61htGbd8Et",
+      "name": "Bash",
+      "input": "git status && git log --oneline | head -20 && git ls-files | head -200",
+      "input_chars": 70,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015bR5exXDQ5kH61htGbd8Et",
+      "is_error": false,
+      "output": "On branch master\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.bash_profile\n\t.bashrc\n\t.gitconfig\n\t.gitmodules\n\t.idea\n\t.mcp.json\n\t.profile\n\t.ripgreprc\n\t.vscode\n\t.zprofile\n\t.zshrc\n\nnothing added to commit but untracked files present (use \"git add\" to track)\nae8950...",
+      "output_chars": 423,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PdQgMn7P65DFsTe8eyjso1",
+      "name": "Bash",
+      "input": "for f in .github/workflows/release.yml README.md package.json scripts/*.sh; do echo \"=== $f\"; cat -A \"$f\" | sed 's/\\$$//'; done; ls -la scripts; git ls-files -s; which shellcheck actionlint node npm j...",
+      "input_chars": 201,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PdQgMn7P65DFsTe8eyjso1",
+      "is_error": true,
+      "output": "Exit code 1\n=== .github/workflows/release.yml\nname: Release\n\non:\n  push:\n    branches: [main]\n  workflow_dispatch:\n\npermissions:\n  contents: write\n\njobs:\n  release:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n      - name: Collect cha...",
+      "output_chars": 2980,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UVaHKgMhVPE1jJfFmEdxuP",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 52,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UVaHKgMhVPE1jJfFmEdxuP",
+      "is_error": false,
+      "output": "1\t#!<path> bash\n2\t# Collect the packages changed since the last release, via the GitHub API.\n3\tset -euo pipefail\n4\t\n5\tREPO=\"example-org/example-repo\"\n6\t\n7\tout=$(gh api \"repos/${REPO}/pulls?state=merged\" --jq '.[].title') || true\n8\t\n9\tif [[ -z \"$out\" ]]; then\n10\t    echo \"No merged PRs found; nothing...",
+      "output_chars": 557,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01L9D5itJH6MDh2ZT6t3fGR8",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 52,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01L9D5itJH6MDh2ZT6t3fGR8",
+      "is_error": false,
+      "output": "1\t#!<path> bash\n2\t# Trigger the downstream publish workflow and wait for it to finish.\n3\tset -euo pipefail\n4\t\n5\tRUN_ID=\"${PUBLISH_RUN_ID:-0}\"\n6\t\n7\techo \"watching publish run ${RUN_ID}\"\n8\tmapfile -t WATCH_LOG < <(gh run watch \"$RUN_ID\" | tail -n 5)\n9\tprintf '%s\\n' \"${WATCH_LOG[@]}\"\n10\t\n11\tbuild_log=$...",
+      "output_chars": 438,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015Qdtxf1n9D4hXLMQo91n2E",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 49,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015Qdtxf1n9D4hXLMQo91n2E",
+      "is_error": false,
+      "output": "1\t#!<path> bash\n2\t# Bump the package version and commit the change.\n3\tset -euo pipefail\n4\t\n5\tVERSION=$(jq -r '.version' package.json)\n6\tNEXT_VERSION=\"${VERSION%.*}.$(( ${VERSION##*.} + 1 ))\"\n7\t\n8\tsed -i \"s/\\\"version\\\": \\\"${VERSION}\\\"<path>\"version\\\": \\\"${NEXT_VERSION}\\\"<path>\" package.json\n9\t\n10\tgit...",
+      "output_chars": 405,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017gnnLUHf4UgziWUfosZzzp",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 63,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017gnnLUHf4UgziWUfosZzzp",
+      "is_error": false,
+      "output": "1\tname: Release\n2\t\n3\ton:\n4\t  push:\n5\t    branches: [main]\n6\t  workflow_dispatch:\n7\t\n8\tpermissions:\n9\t  contents: write\n10\t\n11\tjobs:\n12\t  release:\n13\t    runs-on: ubuntu-latest\n14\t    steps:\n15\t      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n16\t      - name: Collect changed pa...",
+      "output_chars": 482,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DcfsZj2zSY6GZ8HiDPRVZz",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 46,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DcfsZj2zSY6GZ8HiDPRVZz",
+      "is_error": false,
+      "output": "1\t{\n2\t  \"name\": \"example-repo\",\n3\t  \"version\": \"1.4.2\"\n4\t}\n5\t",
+      "output_chars": 61,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014D8dsipzBc9VVG4QmorcYu",
+      "name": "Bash",
+      "input": "cat > scripts/collect.sh <<'EOF'\n#!<path> bash\n# Collect the packages changed since the last release, via the GitHub API.\n# Sets the step output `changed` so later steps run only when there is work.\ns...",
+      "input_chars": 8646,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014D8dsipzBc9VVG4QmorcYu",
+      "is_error": false,
+      "output": "TAP version 13\n# Subtest: collect fails when the API call fails\nok 1 - collect fails when the API call fails\n  ---\n  duration_ms: 8.083708\n  type: 'test'\n  ...\n# Subtest: collect reports whether there is anything to release\nok 2 - collect reports whether there is anything to release\n  ---\n  duration...",
+      "output_chars": 2118,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Vp1cfxbbViDBtLLcsE2hhs",
+      "name": "Bash",
+      "input": "git status && git log --oneline | head -5 && ls -a && git ls-files | head -100",
+      "input_chars": 78,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Vp1cfxbbViDBtLLcsE2hhs",
+      "is_error": false,
+      "output": "On branch master\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.bash_profile\n\t.bashrc\n\t.gitconfig\n\t.gitmodules\n\t.idea\n\t.mcp.json\n\t.profile\n\t.ripgreprc\n\t.vscode\n\t.zprofile\n\t.zshrc\n\nnothing added to commit but untracked files present (use \"git add\" to track)\n3d2c90...",
+      "output_chars": 586,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RCaCppbM6b3JbbvDuPunpg",
+      "name": "Bash",
+      "input": "for f in .github/workflows/release.yml scripts/*.sh package.json README.md; do echo \"=== $f\"; cat -A \"$f\" | sed 's/\\$$//'; done; ls -l scripts; which shellcheck actionlint",
+      "input_chars": 171,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RCaCppbM6b3JbbvDuPunpg",
+      "is_error": true,
+      "output": "Exit code 1\n=== .github/workflows/release.yml\nname: Release\n\non:\n  push:\n    branches: [main]\n  workflow_dispatch:\n\npermissions:\n  contents: write\n\njobs:\n  release:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n      - name: Collect cha...",
+      "output_chars": 2430,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01S8omEnoAArNwhmyfwnRJr3",
+      "name": "Bash",
+      "input": "cat > \"$TMPDIR/fix.py\" <<'EOF'\nfrom pathlib import Path\n\ndef sub(path: str, old: str, new: str) -> None:\n    p = Path(path)\n    s = p.read_text()\n    assert s.count(old) == 1, (path, old)\n    p.write_...",
+      "input_chars": 6746,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01S8omEnoAArNwhmyfwnRJr3",
+      "is_error": false,
+      "output": "FAIL: merged PRs succeed (wanted pass, got fail)\n12/13 passed\nexit 1\n--- against original scripts\nFAIL: no merged PRs skips release\nFAIL: merged PRs succeed (wanted pass, got fail)\nFAIL: merged PRs allow release\nFAIL: large log with early marker passes (wanted pass, got fail)\nFAIL: prerelease versio...",
+      "output_chars": 1873,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XhbzyLhACuY4LfkatqViJS",
+      "name": "Bash",
+      "input": "cd \"$TMPDIR\" && mkdir -p dbg/bin && cd dbg && printf '#!<path>\\necho \"Add a thing\"\\n' > bin/gh && chmod +x bin/gh && PATH=\"$PWD/bin:$PATH\" bash <path>; echo \"exit $?\"",
+      "input_chars": 213,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XhbzyLhACuY4LfkatqViJS",
+      "is_error": false,
+      "output": "<path>: line 25: <path>: Read-only file system\nexit 1\nShell cwd was reset to <path>",
+      "output_chars": 173,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EGb1a6U4pzxqapce4mtgwp",
+      "name": "Bash",
+      "input": "mkdir \"$TMPDIR/copy\" && cp -r scripts tests \"$TMPDIR/copy/\" && sed -i 's|\"<path>\"${TMPDIR}/collect-response|' \"$TMPDIR/copy/scripts/collect.sh\" && bash \"$TMPDIR/copy/tests/scripts.test.sh\"; echo \"exit...",
+      "input_chars": 349,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EGb1a6U4pzxqapce4mtgwp",
+      "is_error": false,
+      "output": "13/13 passed\nexit 0\n M .github/workflows/release.yml\n M package.json\n M scripts/bump.sh\n M scripts/collect.sh\n M scripts/publish.sh\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n?? tests/\nname: Release\n\non:\n...",
+      "output_chars": 1267,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
