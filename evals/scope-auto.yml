@@ -116,3 +116,8 @@ rows:
     since: "2026-12-24"
     fixture_digest: "96522f18f5ec2e7a710b6c7c95fc1ab83811590036c123dcbd9c5fcf1c633d5a"
     readiness: "Promoted automatically on 2026-11-07 by contextualize_fixtures.py: a drafted isolation pair given an in-place context on Adam-S-Daniel/adam-agentskills at eccda739064b (ADR 0012), budgets measured with 25% headroom; its isolation pair ran when it was drafted."
+  - path: evals/skills-doctor/bucketed-account-store
+    rule: "ceiling"
+    since: "2026-12-24"
+    fixture_digest: "2cd9e63629b2e5459bd804013cf8999a03ede922248f3bbc356c843529084409"
+    readiness: "Isolation pair on pins since removed (agent claude-sonnet-5, judge claude-opus-4-8). Local N=3 judged baseline: objective with 4/5 vs without 4.33/5; judge 9.6 vs 7.4."
