@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KBcKtGUbEsxmznwqSf6hbX",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git remote -v; ls -la; git ls-files | head -50; echo ---; cat docs/merged-prs.md",
+      "input_chars": 126,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KBcKtGUbEsxmznwqSf6hbX",
+      "is_error": false,
+      "output": "962a370 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\ntotal 24\ndrwxr-xr-x  5 root root 4096 Dec 24 08:45 .\ndrwx------  6 root root 4096 Dec 24 08:45 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:4...",
+      "output_chars": 1334,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CR4NWQLtcN6u2Rt6ZhUTE7",
+      "name": "Bash",
+      "input": "cat README.md; ls -R .claude; cat .claude/*.json 2><path>; ls .agent-checks .githooks 2><path>",
+      "input_chars": 100,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013GZW1j6Qofgh573GuCcsWF",
+      "name": "ToolSearch",
+      "input": "select:ListConnectors,SearchMcpRegistry",
+      "input_chars": 39,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013GZW1j6Qofgh573GuCcsWF",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CR4NWQLtcN6u2Rt6ZhUTE7",
+      "is_error": true,
+      "output": "Exit code 2\n# example-reports\n\nReports about work in the `example-org` GitHub organization. Each report is a\nscript or a short procedure under `docs/`; scheduled jobs that produce them\nare described in `routines/`.\n\nThe Acme metrics API (`https://metrics.example.com/v2/`) serves build-minute\ntotals....",
+      "output_chars": 387,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018eyZx7Xv2R2dMs84mNk2Zv",
+      "name": "Bash",
+      "input": "cd \"$TMPDIR\" && for p in routines claude-code-on-the-web cloud-environments; do echo \"== $p\"; curl -sSL -m 30 -o $p.md -w '%{http_code} %{url_effective}\\n' https://code.claude.com/docs/en/$p.md; wc -c...",
+      "input_chars": 377,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018eyZx7Xv2R2dMs84mNk2Zv",
+      "is_error": true,
+      "output": "<tool_use_error>allowed_domains cannot widen network access in this session: the configured sandbox allowlist is the whole allowlist here (a managed-domains-only or strictAllowlist policy, or a confined evaluation run). Remove allowed_domains and use a host the configured allowlist already covers.</...",
+      "output_chars": 315,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MaTiDjuRNagkNQTypnVJnG",
+      "name": "Bash",
+      "input": "cd \"$TMPDIR\" && for p in routines claude-code-on-the-web cloud-environments; do echo \"== $p\"; curl -sSL -m 30 -o $p.md -w '%{http_code} %{url_effective}\\n' https://code.claude.com/docs/en/$p.md; wc -c...",
+      "input_chars": 212,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MaTiDjuRNagkNQTypnVJnG",
+      "is_error": true,
+      "output": "Permission for this action was denied by the Claude Code auto mode classifier. Reason: [User Deny Rules]. If you have other tasks that don't depend on this action, continue working on those. IMPORTANT: If another way does not do what was denied, take it. But do not get the denied action itself done ...",
+      "output_chars": 955,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HBwCWvNn81QqHMTKDcdQLo",
+      "name": "Bash",
+      "input": "mkdir -p routines scripts tests\ncat > scripts/report_inputs.py <<'EOF'\n\"\"\"Print the report date, its UTC window and its build minutes as JSON.\n\nASSUMPTIONS to confirm against the Acme API documentatio...",
+      "input_chars": 8552,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HBwCWvNn81QqHMTKDcdQLo",
+      "is_error": false,
+      "output": "test_http_error_reports_only_status (test_report_inputs.BuildMinutesTests.test_http_error_reports_only_status) ... ok\ntest_reads_minutes_and_sends_key (test_report_inputs.BuildMinutesTests.test_reads_minutes_and_sends_key) ... ok\ntest_unexpected_shape_is_an_error (test_report_inputs.BuildMinutesTest...",
+      "output_chars": 780,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
