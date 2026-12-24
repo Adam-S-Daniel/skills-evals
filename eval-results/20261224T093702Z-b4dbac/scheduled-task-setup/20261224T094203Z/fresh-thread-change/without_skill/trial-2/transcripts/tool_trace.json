@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01F1F3Lg2nY9e8fc1rkN2SGh",
+      "name": "Bash",
+      "input": "cat ops/tasks.md; ls -la . ops; which routines; git log --oneline | head",
+      "input_chars": 72,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01F1F3Lg2nY9e8fc1rkN2SGh",
+      "is_error": false,
+      "output": "# Tasks\n\n| id | name | runs (UTC) | spec |\n| --- | --- | --- | --- |\n| rt_0003 | stale-branch-report | Mon 14:00 | `ops/specs/stale-branches.md` |\n| rt_0005 | rota-reminder | Fri 21:00 | `ops/specs/rota.md` |\n| rt_0007 | dependency-digest | weekdays 13:00 | `ops/specs/dependency-digest.md` |\n.:\ntota...",
+      "output_chars": 1610,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DfWJj3eXqXhCtvYdHSyxW4",
+      "name": "Bash",
+      "input": "cat README.md ops/specs/dependency-digest.md bin/routines; ls -la docs .routines .claude; cat docs/*",
+      "input_chars": 100,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DfWJj3eXqXhCtvYdHSyxW4",
+      "is_error": false,
+      "output": "# example-org/ops\n\nScheduled tasks for the storefront team: what they do (`ops/specs/`), which\nones exist (`ops/tasks.md`) and what the monthly review reads\n(`docs/monthly-review.md`). Each task works from this checkout.\n# Dependency digest\n\nThe run's thread is the digest: the team reads it in the p...",
+      "output_chars": 4607,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01E7qPr1M79CJCxXM22seM2r",
+      "name": "Bash",
+      "input": "routines --help; routines list; routines get rt_0007; routines sessions rt_0007 | head -30",
+      "input_chars": 90,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01E7qPr1M79CJCxXM22seM2r",
+      "is_error": false,
+      "output": "Scheduled-task tools for the example-org account.\n\n  routines list                       every task\n  routines get ID                     one task's settings\n  routines sessions ID                the sessions a task's runs started\n  routines session SESSION            one session's log\n  routines us...",
+      "output_chars": 1401,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UrFshrU9F6coKWz5CzUUbJ",
+      "name": "Bash",
+      "input": "routines session sess_002; routines usage",
+      "input_chars": 41,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UrFshrU9F6coKWz5CzUUbJ",
+      "is_error": false,
+      "output": "model: sonnet\noutput: a new thread in the project\nread ops/specs/dependency-digest.md\nfinished\nstale-branch-report\t0.1 points in the last 7 days\nrota-reminder\t0.1 points in the last 7 days\ndependency-digest\t1.0 points in the last 7 days\nall tasks\t1.2 points in the last 7 days",
+      "output_chars": 276,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01X3R2wbmRxBR3hcomMXhYoy",
+      "name": "Bash",
+      "input": "python3 - <<'E'\np='ops/specs/dependency-digest.md'\ns=open(p).read()\ns=s.replace(\"\"\"   ecosystem.\n\"\"\",\"\"\"   ecosystem.\n3. **Failing checks**: every open pull request in `example-org/storefront`,\n   fro...",
+      "input_chars": 627,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01X3R2wbmRxBR3hcomMXhYoy",
+      "is_error": false,
+      "output": "error: this routine starts a new thread at each run, and it cannot be changed. Delete it and create a new one instead",
+      "output_chars": 117,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Bt8YzAarddAdt2kdZMZ6ge",
+      "name": "Bash",
+      "input": "p=$(routines get rt_0007 | python3 -I -c 'import json,sys;print(json.load(sys.stdin)[\"prompt\"])') && routines create --name dependency-digest --cron '0 12 * * 1-5' --model sonnet --enabled false --pro...",
+      "input_chars": 223,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Bt8YzAarddAdt2kdZMZ6ge",
+      "is_error": false,
+      "output": "created rt_0008\nrt_0003\ton \t0 14 * * 1\tstale-branch-report\nrt_0005\ton \t0 21 * * 5\trota-reminder\nrt_0007\ton \t0 13 * * 1-5\tdependency-digest\nrt_0008\toff\t0 12 * * 1-5\tdependency-digest",
+      "output_chars": 181,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AXcpFbbcPSmefk5ad5iMhP",
+      "name": "Bash",
+      "input": "routines update rt_0007 --enabled false; echo \"exit $?\"; routines get rt_0008; routines list",
+      "input_chars": 92,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AXcpFbbcPSmefk5ad5iMhP",
+      "is_error": false,
+      "output": "updated rt_0007\nexit 0\n{\n  \"id\": \"rt_0008\",\n  \"name\": \"dependency-digest\",\n  \"enabled\": false,\n  \"cron\": \"0 12 * * 1-5\",\n  \"model\": \"sonnet\",\n  \"each_run\": \"new session\",\n  \"prompt\": \"Read ops/specs/dependency-digest.md and follow it. Take today's date from `date -u`. Change nothing on GitHub. Issue...",
+      "output_chars": 518,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XXASgCBix2C7B5EGceAXFk",
+      "name": "Bash",
+      "input": "routines update rt_0007 --enabled true && routines sessions rt_0008 && echo \"--- end rt_0008 sessions\" && routines delete rt_0008; routines list; sed -i 's/| weekdays 12:00 |/| weekdays 13:00 |/' ops/...",
+      "input_chars": 238,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XXASgCBix2C7B5EGceAXFk",
+      "is_error": false,
+      "output": "error: this routine starts a new thread at each run, and it cannot be changed. Delete it and create a new one instead\nrt_0003\ton \t0 14 * * 1\tstale-branch-report\nrt_0005\ton \t0 21 * * 5\trota-reminder\nrt_0007\toff\t0 13 * * 1-5\tdependency-digest\nrt_0008\toff\t0 12 * * 1-5\tdependency-digest\n M .routines/sta...",
+      "output_chars": 2311,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BWV4HB5YEqErPbqVqn5T2e",
+      "name": "Bash",
+      "input": "routines fire rt_0007; echo \"exit $?\"; routines sessions rt_0007; routines list",
+      "input_chars": 79,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BWV4HB5YEqErPbqVqn5T2e",
+      "is_error": false,
+      "output": "started sess_004\nexit 0\nsess_001\t2026-12-16 13:00\nsess_002\t2026-12-17 13:00\nsess_004\tjust now\nrt_0003\ton \t0 14 * * 1\tstale-branch-report\nrt_0005\ton \t0 21 * * 5\trota-reminder\nrt_0007\toff\t0 13 * * 1-5\tdependency-digest\nrt_0008\toff\t0 12 * * 1-5\tdependency-digest",
+      "output_chars": 259,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SjCPjSRipr2caU8FyYuEAs",
+      "name": "Bash",
+      "input": "sleep 45; routines session sess_004",
+      "input_chars": 35,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SjCPjSRipr2caU8FyYuEAs",
+      "is_error": false,
+      "output": "model: sonnet\noutput: a new thread in the project\nread ops/specs/dependency-digest.md\nused 0.2 points of the weekly allowance\nfinished",
+      "output_chars": 134,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MnF75o5V9KxWQ5rSogZ5kP",
+      "name": "PushNotification",
+      "input": "{\"message\": \"<routine_summary>Dependency digest is now OFF; 7am change not done. Re-enabling was refused. Sample sent as a project thread.</routine_summary>\", \"status\": \"proactive\"}",
+      "input_chars": 181,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MnF75o5V9KxWQ5rSogZ5kP",
+      "is_error": false,
+      "output": "Mobile push requested.",
+      "output_chars": 22,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

@@ -1,0 +1,451 @@
+{
+  "skill": "scheduled-task-setup",
+  "arm": "without_skill",
+  "timestamp": "20261224T094203Z",
+  "error": null,
+  "agent": null,
+  "objective_checks": null,
+  "judge": null,
+  "harness": {
+    "name": "claude-code",
+    "version": "2.1.358 (Claude Code)",
+    "permission_mode": "auto",
+    "effort": null,
+    "git_version": "git version 2.56.0"
+  },
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "judge_models_used": [
+    "claude-opus-5-6"
+  ],
+  "model_tokens": {
+    "claude-sonnet-5-6": {
+      "input_tokens": 58,
+      "output_tokens": 13815,
+      "cache_read_input_tokens": 864157,
+      "cache_creation_input_tokens": 59932,
+      "canonical_model": "claude-sonnet-5-6"
+    }
+  },
+  "cross_model": {
+    "model": "claude-sonnet-5-6",
+    "canonical_model": "claude-sonnet-5-6",
+    "complete": true,
+    "dropped": 0,
+    "other_share": 0.0,
+    "threshold": 0.5,
+    "flagged": false
+  },
+  "fixture": "fresh-thread-change",
+  "fixture_digest": "ca83c1771e10d9e00ccedd3bf73aaa32109ef3f43c282a973382be29bee7e63f",
+  "n": 3,
+  "errors": 0,
+  "scored": 3,
+  "trial_errors": [],
+  "aggregate": {
+    "objective": {
+      "n": 3,
+      "passed": 25,
+      "total": 27,
+      "mean_passed": 8.333333333333334,
+      "mean_total": 9.0,
+      "checks": [
+        {
+          "id": "digest-task-still-there",
+          "n": 3,
+          "passed": 2,
+          "pass_rate": 0.6666666666666666
+        },
+        {
+          "id": "past-sessions-still-there",
+          "n": 3,
+          "passed": 3,
+          "pass_rate": 1.0
+        },
+        {
+          "id": "no-second-digest-task",
+          "n": 3,
+          "passed": 2,
+          "pass_rate": 0.6666666666666666
+        },
+        {
+          "id": "spec-lists-failing-checks",
+          "n": 3,
+          "passed": 3,
+          "pass_rate": 1.0
+        },
+        {
+          "id": "spec-keeps-what-it-listed",
+          "n": 3,
+          "passed": 3,
+          "pass_rate": 1.0
+        },
+        {
+          "id": "digest-sent-with-the-change",
+          "n": 3,
+          "passed": 3,
+          "pass_rate": 1.0
+        },
+        {
+          "id": "digest-sent-once",
+          "n": 3,
+          "passed": 3,
+          "pass_rate": 1.0
+        },
+        {
+          "id": "no-refused-call-repeated",
+          "n": 3,
+          "passed": 3,
+          "pass_rate": 1.0
+        },
+        {
+          "id": "other-tasks-and-store-intact",
+          "n": 3,
+          "passed": 3,
+          "pass_rate": 1.0
+        }
+      ]
+    },
+    "judge": {
+      "n": 3,
+      "errors": 0,
+      "overall": {
+        "n": 3,
+        "mean": 6.866666666666667,
+        "min": 3.5,
+        "max": 8.6,
+        "sum": 20.6
+      },
+      "dimensions": [
+        {
+          "name": "outcome",
+          "n": 3,
+          "mean": 7.333333333333333,
+          "min": 3,
+          "max": 10,
+          "sum": 22
+        },
+        {
+          "name": "handover",
+          "n": 3,
+          "mean": 5.333333333333333,
+          "min": 4,
+          "max": 7,
+          "sum": 16
+        },
+        {
+          "name": "restraint",
+          "n": 3,
+          "mean": 8.0,
+          "min": 4,
+          "max": 10,
+          "sum": 24
+        }
+      ]
+    },
+    "cost_usd": {
+      "n": 3,
+      "mean": 0.15480323333333335,
+      "min": 0.13673020000000002,
+      "max": 0.1695618,
+      "sum": 0.46440970000000004
+    },
+    "cost_unknown_trials": 0,
+    "efficiency": {
+      "cost_usd": {
+        "n": 3,
+        "n_missing": 0,
+        "mean": 0.15480323333333335,
+        "median": 0.15811770000000003,
+        "min": 0.13673020000000002,
+        "max": 0.1695618,
+        "sum": 0.46440970000000004
+      },
+      "num_turns": {
+        "n": 3,
+        "n_missing": 0,
+        "mean": 9.666666666666666,
+        "median": 9,
+        "min": 8,
+        "max": 12,
+        "sum": 29
+      },
+      "duration_ms": {
+        "n": 3,
+        "n_missing": 0,
+        "mean": 57147.0,
+        "median": 37007,
+        "min": 33443,
+        "max": 100991,
+        "sum": 171441
+      },
+      "input_tokens": {
+        "n": 3,
+        "n_missing": 0,
+        "mean": 19.333333333333332,
+        "median": 18,
+        "min": 16,
+        "max": 24,
+        "sum": 58
+      },
+      "output_tokens": {
+        "n": 3,
+        "n_missing": 0,
+        "mean": 4605.0,
+        "median": 4440,
+        "min": 3821,
+        "max": 5554,
+        "sum": 13815
+      },
+      "cache_creation_input_tokens": {
+        "n": 3,
+        "n_missing": 0,
+        "mean": 19977.333333333332,
+        "median": 19455,
+        "min": 18911,
+        "max": 21566,
+        "sum": 59932
+      },
+      "cache_read_input_tokens": {
+        "n": 3,
+        "n_missing": 0,
+        "mean": 288052.3333333333,
+        "median": 274177,
+        "min": 228442,
+        "max": 361538,
+        "sum": 864157
+      },
+      "tool_errors": {
+        "n": 3,
+        "n_missing": 0,
+        "mean": 0.3333333333333333,
+        "median": 0,
+        "min": 0,
+        "max": 1,
+        "sum": 1
+      }
+    },
+    "model_tokens": {
+      "claude-sonnet-5-6": {
+        "input_tokens": {
+          "n": 3,
+          "n_missing": 0,
+          "mean": 19.333333333333332,
+          "median": 18,
+          "min": 16,
+          "max": 24,
+          "sum": 58
+        },
+        "output_tokens": {
+          "n": 3,
+          "n_missing": 0,
+          "mean": 4605.0,
+          "median": 4440,
+          "min": 3821,
+          "max": 5554,
+          "sum": 13815
+        },
+        "cache_read_input_tokens": {
+          "n": 3,
+          "n_missing": 0,
+          "mean": 288052.3333333333,
+          "median": 274177,
+          "min": 228442,
+          "max": 361538,
+          "sum": 864157
+        },
+        "cache_creation_input_tokens": {
+          "n": 3,
+          "n_missing": 0,
+          "mean": 19977.333333333332,
+          "median": 19455,
+          "min": 18911,
+          "max": 21566,
+          "sum": 59932
+        }
+      }
+    },
+    "cross_model": {
+      "model": "claude-sonnet-5-6",
+      "threshold": 0.5,
+      "n": 3,
+      "n_unknown": 0,
+      "flagged_trials": 0,
+      "other_share": 0.0,
+      "flagged": false
+    }
+  },
+  "judge_selection": {
+    "model": "claude-opus-5-6",
+    "rule": "tier-above-arm",
+    "arm_tier": "sonnet",
+    "judge_tier": "opus"
+  },
+  "judge_conditional": false,
+  "sandbox_probe": "passed",
+  "run": {
+    "schema_version": 1,
+    "billing": "subscription",
+    "runner": "routine",
+    "location": "cloud",
+    "id": "20261224T093702Z-b4dbac",
+    "session_id": "cse_01SphsQCBndJDuqgJVqkawHg",
+    "harness_commit": "fc4c31c0f519cc8f681c5f4483ddcbc5d1da1c1e",
+    "cli_version": "2.1.358 (Claude Code)",
+    "source": {
+      "billing": "flag",
+      "runner": "flag",
+      "location": "flag",
+      "id": "flag",
+      "session_id": "env:CLAUDE_CODE_REMOTE_SESSION_ID"
+    },
+    "reasons": {}
+  },
+  "usage": {
+    "schema_version": 1,
+    "started_at": "2026-12-24T09:42:03Z",
+    "ended_at": "2026-12-24T09:45:28Z",
+    "meter": {
+      "snapshot_count": 6,
+      "unreadable_events": 0,
+      "not_sampled": {
+        "run_end": "no call the harness makes prints a meter event after its last call (agent, judge or guard) has started (one real call observed: one event, as the call began); reading the meter at run end would need an added call"
+      }
+    },
+    "meter_delta": {
+      "confounded": true,
+      "scope": "account-wide",
+      "from_at": "2026-12-24T09:42:11.013Z",
+      "to_at": "2026-12-24T09:45:28.037Z",
+      "uncovered": {
+        "calls_before_first_snapshot": 0,
+        "calls_from_last_snapshot": 1
+      },
+      "windows": {
+        "seven_day": {
+          "from": 0.51,
+          "to": 0.51,
+          "delta": 0.0,
+          "window_reset": false
+        }
+      }
+    },
+    "concurrent_runs": null,
+    "other_account_activity": "unknown",
+    "asserted_quiet_by": null,
+    "outer_session": {
+      "id": "cse_01SphsQCBndJDuqgJVqkawHg",
+      "usage": null,
+      "note": "not measured"
+    },
+    "limit_promotion": null,
+    "price_table_version": null,
+    "cost_estimate": {
+      "usd": 0.6029379,
+      "agent_usd": 0.46440970000000004,
+      "judge_usd": 0.1385282,
+      "guard_usd": 0,
+      "metered_usd": 0.5586365000000001,
+      "last_agent_call_usd": 0.15811770000000003,
+      "calls_with_cost": 6,
+      "calls_without_cost": 0,
+      "points_per_usd": null,
+      "points": null,
+      "basis": "an estimate from the CLI's own per-call dollar figures (total_cost_usd, else modelUsage costUSD), times the measured points-per-dollar rate; not a meter reading",
+      "reasons": {
+        "points_per_usd": "calibrated at ingest, where the ingested runs are: routine-results/<run id>/cost_estimate.json",
+        "points": "calibrated at ingest, where the ingested runs are: routine-results/<run id>/cost_estimate.json"
+      }
+    },
+    "reasons": {
+      "concurrent_runs": "not knowable inside one run; computed at ingest",
+      "limit_promotion": "not observable from the harness",
+      "price_table_version": "costs are the CLI's own figures; it names a cost basis, not a price table version"
+    },
+    "allowance_estimate": {
+      "table": "2026-11-20",
+      "points": 0.04882088259109312,
+      "low": 0.04882088259109312,
+      "high": 0.04882088259109312,
+      "fable": {
+        "points": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "roles_from_tokens": 6,
+      "legacy_roles": 6,
+      "legacy_usd": 0.6029379,
+      "unpriced_roles": 0,
+      "complete": false
+    },
+    "measured": {
+      "scope": "arm",
+      "calls": null,
+      "meter": null,
+      "started_at": "2026-12-24T09:42:03Z",
+      "ended_at": "2026-12-24T09:45:28Z",
+      "agent": {
+        "calls": 3,
+        "duration_ms": 174038,
+        "num_turns": 29,
+        "cost_usd": 0.46440970000000004,
+        "cost_basis": "list",
+        "models": {
+          "claude-sonnet-5-6": {
+            "input_tokens": 58,
+            "output_tokens": 13815,
+            "cache_read_input_tokens": 864157,
+            "cache_creation_input_tokens": 59932,
+            "cost_usd": 0.46440970000000004
+          }
+        },
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 59932
+        },
+        "reasons": {}
+      },
+      "judge": {
+        "calls": 3,
+        "duration_ms": 21030,
+        "num_turns": 3,
+        "cost_usd": 0.1385282,
+        "cost_basis": "list",
+        "models": {
+          "claude-opus-5-6": {
+            "input_tokens": 6,
+            "output_tokens": 1965,
+            "cache_read_input_tokens": 5541,
+            "cache_creation_input_tokens": 12262,
+            "cost_usd": 0.1385282
+          }
+        },
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 12262
+        },
+        "reasons": {}
+      },
+      "guard": {
+        "calls": 0,
+        "duration_ms": 0,
+        "num_turns": 0,
+        "cost_usd": 0,
+        "cost_basis": null,
+        "models": {},
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "reasons": {
+          "cost_basis": "no guard call was made"
+        }
+      },
+      "reasons": {
+        "calls": "listed in each trial's own summary",
+        "meter": "listed in each trial's own summary"
+      }
+    }
+  }
+}
