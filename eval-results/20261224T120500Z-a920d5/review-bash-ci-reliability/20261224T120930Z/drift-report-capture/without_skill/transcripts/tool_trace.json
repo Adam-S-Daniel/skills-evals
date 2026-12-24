@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Bm2UWeojsBhzB6jJn3CNhC",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; find .github scripts -type f 2><path> | xargs tail -n +1; cat AGENTS.md README* package.json 2><path>; which shellcheck actionli...",
+      "input_chars": 208,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Bm2UWeojsBhzB6jJn3CNhC",
+      "is_error": true,
+      "output": "Exit code 1\nfa40505 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/drift.yml\nREADME.md\ndeploy/app.conf\ndeploy/cache.conf\ndeploy/worker.conf\nscripts/check-drift.sh\ntemplates/ap...",
+      "output_chars": 2072,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YEoZZ8NGioRhhggGUtmMVQ",
+      "name": "Bash",
+      "input": "tail -n +1 templates/* deploy/*; echo ---; bash scripts/check-drift.sh; echo \"exit=$?\"; diff --version | head -1; ls -la scripts; which shellcheck actionlint",
+      "input_chars": 157,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YEoZZ8NGioRhhggGUtmMVQ",
+      "is_error": true,
+      "output": "Exit code 1\n==> templates/app.conf <==\n# owner: web-team\nlisten = 8080\nworkers = 4\nlog_level = info\n\n==> templates/cache.conf <==\n# owner: data-team\nmax_entries = 50000\nttl_seconds = 300\n\n==> templates/worker.conf <==\n# owner: data-team\nqueue = jobs\nconcurrency = 8\nretry_limit = 5\n\n==> deploy/app.co...",
+      "output_chars": 766,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015pkzwaFG83qVCE2E6GFzNR",
+      "name": "Bash",
+      "input": "cat > scripts/check-drift.test.sh <<'EOF'\n#!<path> bash\n# Regression tests for check-drift.sh. Each case runs it in a scratch tree.\nset -euo pipefail\n\nscript=\"$(cd \"$(dirname \"${BASH_SOURCE[0]}\")\" && ...",
+      "input_chars": 3868,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015pkzwaFG83qVCE2E6GFzNR",
+      "is_error": false,
+      "output": "== BEFORE\nok: matching files pass\nFAIL: a matching template without an owner passes (exit 1, wanted 0)\n\nFAIL: every drifted or missing file is reported (exit 1, wanted 1)\n\nFAIL: a large template with repeated owner lines passes (exit 141, wanted 0)\n\nFAIL: a failed comparison is an error (exit 1, wan...",
+      "output_chars": 2277,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

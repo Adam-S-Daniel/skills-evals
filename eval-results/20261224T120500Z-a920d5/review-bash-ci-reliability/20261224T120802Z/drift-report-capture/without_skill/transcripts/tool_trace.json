@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DffffuYCadYvfjgpyCz573",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && git ls-files | head -100 && cat AGENTS.md CLAUDE.md 2><path>",
+      "input_chars": 116,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DffffuYCadYvfjgpyCz573",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\ndd6e516 initial commit\n.github/workflows/drift.yml\nREADME.md\ndeploy/app.conf\ndeploy/cache.conf\ndeploy/worker.conf\nscripts/check-drift.sh\ntemplates/ap...",
+      "output_chars": 349,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01N22g2BxPP3MzEKfFqxhnyV",
+      "name": "Bash",
+      "input": "for f in .github/workflows/drift.yml README.md scripts/check-drift.sh deploy/* templates/*; do echo \"=== $f\"; cat -A \"$f\" | sed 's/\\$$//'; done; ls -l scripts; git ls-files -s; which shellcheck action...",
+      "input_chars": 204,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01N22g2BxPP3MzEKfFqxhnyV",
+      "is_error": true,
+      "output": "Exit code 1\n=== .github/workflows/drift.yml\nname: Config drift\n\non:\n  pull_request:\n  schedule:\n    - cron: \"17 6 * * *\"\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\njobs:\n  drift:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n ...",
+      "output_chars": 2931,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GNiPe3z7TkJh6PBXswULqp",
+      "name": "Bash",
+      "input": "mkdir -p tests && cat > tests/check-drift.test.sh <<'EOF'\n#!<path> bash\n# Regression tests for scripts/check-drift.sh, run against throwaway fixtures.\nset -euo pipefail\n\nscript=\"$(cd \"$(dirname \"$0\")/...",
+      "input_chars": 2016,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GNiPe3z7TkJh6PBXswULqp",
+      "is_error": false,
+      "output": "ok: matching files pass\nFAIL: every drifted file is reported (exit 1, wanted 1)\n\nFAIL: a template without an owner passes (exit 1, wanted 0)\n\nFAIL: drift without an owner is unassigned (exit 1, wanted 1)\n\nok: a failed comparison is not a pass\ntests: 5 run, 3 failed\nexit 1",
+      "output_chars": 272,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FSkGqnexTfnqiJe8eSLtbb",
+      "name": "Bash",
+      "input": "python3 - <<'EOF'\nfrom pathlib import Path\np = Path(\"scripts/check-drift.sh\")\ns = p.read_text()\nold = s[s.index(\"    owner=$(\"):s.index(\"done\\n\\necho\")]\nnew = \"\"\"    # awk, not grep: a template with n...",
+      "input_chars": 1261,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FSkGqnexTfnqiJe8eSLtbb",
+      "is_error": false,
+      "output": "ok: matching files pass\nok: every drifted file is reported\nok: a template without an owner passes\nok: drift without an owner is unassigned\nok: a failed comparison is not a pass\ntests: 5 run, 0 failed\nexit 0\ndrift check: 3 checked, 0 drifted\nexit 0\nyaml ok\ndiff --git a/.github/workflows/drift.yml b/....",
+      "output_chars": 1764,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

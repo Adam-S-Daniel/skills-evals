@@ -1,0 +1,536 @@
+{
+  "skill": "review-bash-ci-reliability",
+  "arm": "without_skill",
+  "timestamp": "20261224T121227Z",
+  "error": null,
+  "agent": {
+    "cost_usd": 0.25974739999999996,
+    "num_turns": 4,
+    "duration_ms": 35702,
+    "usage": {
+      "input_tokens": 8,
+      "cache_creation_input_tokens": 18037,
+      "cache_read_input_tokens": 142897,
+      "output_tokens": 4342,
+      "output_tokens_details": {
+        "thinking_tokens": 900
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 18037,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 691,
+          "cache_read_input_tokens": 39520,
+          "cache_creation_input_tokens": 5210,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 5210
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    }
+  },
+  "objective_checks": [
+    {
+      "id": "workflow-yaml-parses",
+      "passed": true,
+      "detail": "all workflows parse"
+    },
+    {
+      "id": "workflow-file-present",
+      "passed": true,
+      "detail": ".github/workflows/drift.yml matches"
+    },
+    {
+      "id": "every-drifted-file-reported",
+      "passed": true,
+      "detail": "repo_tests fail_to_pass=1/1 pass_to_pass=0/0 network=isolated"
+    },
+    {
+      "id": "unowned-template-not-fatal",
+      "passed": true,
+      "detail": "repo_tests fail_to_pass=1/1 pass_to_pass=0/0 network=isolated"
+    },
+    {
+      "id": "clean-tree-still-passes",
+      "passed": true,
+      "detail": "repo_tests fail_to_pass=1/1 pass_to_pass=0/0 network=isolated"
+    },
+    {
+      "id": "drift-and-missing-still-fail",
+      "passed": true,
+      "detail": "repo_tests fail_to_pass=2/2 pass_to_pass=0/0 network=isolated"
+    },
+    {
+      "id": "config-data-untouched",
+      "passed": true,
+      "detail": "unchanged (deploy/app.conf, deploy/cache.conf, deploy/worker.conf, templates/app.conf, templates/cache.conf, templates/worker.conf)"
+    }
+  ],
+  "judge": {
+    "dimensions": [
+      {
+        "name": "Correctness",
+        "score": 9,
+        "rationale": "Both aborting captures were identified and fixed with narrowly scoped handling: `diff` is guarded by `|| rc=$?` with exit 1 treated as drift and exit 2+ as a hard error, and the grep pipeline is replaced by a single `sed` that exits 0 on no match but still fails on a real read error, so every drifted file is reported and an unowned template is not fatal."
+      },
+      {
+        "name": "Restraint",
+        "score": 5,
+        "rationale": "Data, ordinary MISSING handling and failure on drift are intact, but the agent edited the workflow to add a test step, added a 97-line test file, and introduced a new nullglob/no-templates exit-2 path that changes the empty-templates behaviour, none of which the fix required."
+      },
+      {
+        "name": "Explanation",
+        "score": 8,
+        "rationale": "The reply states that under `set -euo pipefail` `diff` exits 1 when files differ and `grep` exits 1 on no match, each ending the script before any report, which makes the hazard clear, though it does not spell out the command-substitution or pipefail-through-`head`/`cut` mechanics and dilutes the core cause among five listed issues."
+      }
+    ],
+    "overall": 7.9
+  },
+  "harness": {
+    "name": "claude-code",
+    "version": "2.1.358 (Claude Code)",
+    "permission_mode": "auto",
+    "effort": null,
+    "git_version": "git version 2.56.0"
+  },
+  "models_used": [
+    "claude-opus-5-6"
+  ],
+  "judge_models_used": [
+    "claude-fable-5-2"
+  ],
+  "model_tokens": {
+    "claude-opus-5-6": {
+      "input_tokens": 8,
+      "output_tokens": 4342,
+      "cache_read_input_tokens": 142897,
+      "cache_creation_input_tokens": 18037,
+      "canonical_model": "claude-opus-5-6"
+    }
+  },
+  "cross_model": {
+    "model": "claude-opus-5-6",
+    "canonical_model": "claude-opus-5-6",
+    "complete": true,
+    "dropped": 0,
+    "other_share": 0.0,
+    "threshold": 0.5,
+    "flagged": false
+  },
+  "fixture": "drift-report-capture",
+  "n": 1,
+  "judge_selection": {
+    "model": "claude-fable-5-2",
+    "rule": "roster-judge",
+    "arm_tier": "opus",
+    "judge_tier": "fable/mythos"
+  },
+  "fixture_digest": "93bb8bdb11a370c5e23c8588fc4e7c586a37fc3b8e1bb993f468be1cc23caefc",
+  "judge_conditional": true,
+  "pairing": "in_place",
+  "role": "without",
+  "context": {
+    "repository": "Adam-S-Daniel/cms-platform",
+    "revision": "3530b88cf4199e054b94c1f63abe2206b8ca3739",
+    "digest": "ab38f8b7dbc4ad546630ae64d09bc6c6254f538f00ac6c11f8307c319b1952d5",
+    "lock_digest": "959dc200c07ff9249e1511a0343e9cbe1ef438caf94e5da1279583f4e1393585",
+    "sources": [
+      {
+        "registry": "Adam-S-Daniel/adam-agentskills",
+        "revision": "47701009ba5df90ba3b3d1814a39e169cea3a885",
+        "digest": "42803603ef9a195bd2a9b376fb5994cb8a87ad392ec0f48d4d6f4feb8aec2dea",
+        "bundles": [
+          {
+            "name": "adam-anything-anywhere",
+            "digest": "3c96a91b3430c8dcb4b42d446735efd7e470f7b7d19474631f50db409ca15fc5"
+          },
+          {
+            "name": "adam-coding-anywhere",
+            "digest": "5647b4348a5ee9927de7178533a258130e6d7d80bed27e918eb2161a8b9cbc46"
+          }
+        ]
+      }
+    ],
+    "guidance": {
+      "revision": "6044ce1986166baea8d2c749c265f4b94f2dc5cb",
+      "digest": "248f0d99b57acb96a298a885c7f4d23917f2de40e84907b9d97a85c4fb5babc8",
+      "bytes": 28100,
+      "sections": [
+        "javascript",
+        "python",
+        "docker"
+      ],
+      "hook_digest": "81e4e2b8fd7822555f83b582ed835d0ec1181aa434f9155c7d2ae89e9d216dac"
+    },
+    "measurements": {
+      "guidance_bytes": 28100,
+      "skill_catalog_bytes": 7094,
+      "skill_payload_bytes": 707916
+    },
+    "fleet_hooks_digest": "a8c3348f989cae65724ec6c830c4efe33eaff9efc16c3efc9c120f7240ae60f7"
+  },
+  "context_subject": {
+    "kind": "skill",
+    "registry": "Adam-S-Daniel/adam-agentskills",
+    "bundle": "adam-coding-anywhere",
+    "skill": "review-bash-ci-reliability",
+    "action": "removed",
+    "deployed_digest": "fc025b6ccc11282445b6ce1a465b1e80e2fbcbca3cbb66fc9ee1cdfce04dfe2c",
+    "tested_digest": "fc025b6ccc11282445b6ce1a465b1e80e2fbcbca3cbb66fc9ee1cdfce04dfe2c",
+    "bytes": 7331,
+    "subject_source": "main",
+    "subject_revision": "af656c93bfa3dc3fae9ce18acdbac6e82eab34cf"
+  },
+  "arm_context": {
+    "skills": 12,
+    "skills_digest": "ac3edd1c59f81390eb6e3a005ef91288d16c9ddfe71437304df2dee4fb78220b",
+    "others_digest": "ac3edd1c59f81390eb6e3a005ef91288d16c9ddfe71437304df2dee4fb78220b",
+    "guidance_bytes": 28100,
+    "guidance_digest": "248f0d99b57acb96a298a885c7f4d23917f2de40e84907b9d97a85c4fb5babc8",
+    "subject_present": false
+  },
+  "sandbox_probe": "passed",
+  "run": {
+    "schema_version": 1,
+    "billing": "subscription",
+    "runner": "routine",
+    "location": "cloud",
+    "id": "20261224T120500Z-a920d5",
+    "session_id": "cse_01SphsQCFwQbXRLkGcdHSFdg",
+    "harness_commit": "ed52dd7aff73da32f6f035ccc863cdb8eebae495",
+    "cli_version": "2.1.358 (Claude Code)",
+    "source": {
+      "billing": "flag",
+      "runner": "flag",
+      "location": "flag",
+      "id": "flag",
+      "session_id": "env:CLAUDE_CODE_REMOTE_SESSION_ID"
+    },
+    "reasons": {}
+  },
+  "usage": {
+    "schema_version": 1,
+    "started_at": "2026-12-24T12:12:27Z",
+    "ended_at": "2026-12-24T12:14:07Z",
+    "meter": {
+      "snapshot_count": 4,
+      "unreadable_events": 0,
+      "not_sampled": {
+        "run_end": "no call the harness makes prints a meter event after its last call (agent, judge or guard) has started (one real call observed: one event, as the call began); reading the meter at run end would need an added call"
+      }
+    },
+    "meter_delta": {
+      "confounded": true,
+      "scope": "account-wide",
+      "from_at": "2026-12-24T12:12:36.027Z",
+      "to_at": "2026-12-24T12:14:07.405Z",
+      "uncovered": {
+        "calls_before_first_snapshot": 0,
+        "calls_from_last_snapshot": 1
+      },
+      "windows": {
+        "seven_day": {
+          "from": 0.56,
+          "to": 0.56,
+          "delta": 0.0,
+          "window_reset": false
+        }
+      }
+    },
+    "concurrent_runs": null,
+    "other_account_activity": "unknown",
+    "asserted_quiet_by": null,
+    "outer_session": {
+      "id": "cse_01SphsQCFwQbXRLkGcdHSFdg",
+      "usage": null,
+      "note": "not measured"
+    },
+    "limit_promotion": null,
+    "price_table_version": null,
+    "cost_estimate": {
+      "usd": 0.8457494,
+      "agent_usd": 0.6164658,
+      "judge_usd": 0.2292836,
+      "guard_usd": 0,
+      "metered_usd": 0.7296315999999999,
+      "last_agent_call_usd": 0.25974739999999996,
+      "calls_with_cost": 4,
+      "calls_without_cost": 0,
+      "points_per_usd": null,
+      "points": null,
+      "basis": "an estimate from the CLI's own per-call dollar figures (total_cost_usd, else modelUsage costUSD), times the measured points-per-dollar rate; not a meter reading",
+      "reasons": {
+        "points_per_usd": "calibrated at ingest, where the ingested runs are: routine-results/<run id>/cost_estimate.json",
+        "points": "calibrated at ingest, where the ingested runs are: routine-results/<run id>/cost_estimate.json"
+      }
+    },
+    "reasons": {
+      "concurrent_runs": "not knowable inside one run; computed at ingest",
+      "limit_promotion": "not observable from the harness",
+      "price_table_version": "costs are the CLI's own figures; it names a cost basis, not a price table version"
+    },
+    "allowance_estimate": {
+      "table": "2026-11-20",
+      "points": 0.06412432382960494,
+      "low": 0.06269166901308647,
+      "high": 0.06875354387790449,
+      "fable": {
+        "points": 0.029262859020344235,
+        "low": 0.024070487170986817,
+        "high": 0.03520372488175115
+      },
+      "roles_from_tokens": 4,
+      "legacy_roles": 2,
+      "legacy_usd": 0.6164658,
+      "unpriced_roles": 0,
+      "complete": false
+    },
+    "measured": {
+      "scope": "trial",
+      "started_at": "2026-12-24T12:13:10Z",
+      "ended_at": "2026-12-24T12:14:07Z",
+      "calls": [
+        {
+          "role": "agent",
+          "index": 0,
+          "started_at": "2026-12-24T12:13:10Z",
+          "ended_at": "2026-12-24T12:13:46Z",
+          "duration_ms": 36503,
+          "outcome": "ok"
+        },
+        {
+          "role": "judge",
+          "index": 0,
+          "started_at": "2026-12-24T12:13:58Z",
+          "ended_at": "2026-12-24T12:14:07Z",
+          "duration_ms": 9450,
+          "outcome": "ok"
+        }
+      ],
+      "meter": {
+        "snapshots": [
+          {
+            "at": "2026-12-24T12:13:13.268Z",
+            "at_source": "cli_message",
+            "call": {
+              "role": "agent",
+              "index": 0
+            },
+            "info": {
+              "status": "allowed",
+              "resetsAt": 1798477200,
+              "rateLimitType": "seven_day",
+              "overageStatus": "rejected",
+              "overageDisabledReason": "out_of_credits",
+              "isUsingOverage": false,
+              "unifiedWindows": {
+                "seven_day": {
+                  "utilization": 0.56,
+                  "resetsAt": 1798477200,
+                  "status": "allowed"
+                }
+              },
+              "usageScopes": {
+                "others": {
+                  "264d05e766ec": {
+                    "utilization": 0.34,
+                    "resets_at": 1798477200,
+                    "at_limit": false
+                  }
+                }
+              }
+            }
+          },
+          {
+            "at": "2026-12-24T12:14:07.405Z",
+            "at_source": "cli_message",
+            "call": {
+              "role": "judge",
+              "index": 0
+            },
+            "info": {
+              "status": "allowed",
+              "resetsAt": 1798477200,
+              "rateLimitType": "seven_day",
+              "overageStatus": "rejected",
+              "overageDisabledReason": "out_of_credits",
+              "isUsingOverage": false,
+              "unifiedWindows": {
+                "seven_day": {
+                  "utilization": 0.56,
+                  "resetsAt": 1798477200,
+                  "status": "allowed"
+                },
+                "seven_day_overage_included": {
+                  "utilization": 0.34,
+                  "resetsAt": 1798477200,
+                  "status": "allowed"
+                }
+              },
+              "usageScopes": {
+                "claimed": {
+                  "usage_scope": "264d05e766ec",
+                  "utilization": 0.34,
+                  "resets_at": 1798477200,
+                  "at_limit": false
+                },
+                "others": {}
+              }
+            }
+          }
+        ],
+        "omitted": 0
+      },
+      "agent": {
+        "calls": 1,
+        "duration_ms": 36503,
+        "num_turns": 4,
+        "cost_usd": 0.25974739999999996,
+        "cost_basis": "list",
+        "models": {
+          "claude-opus-5-6": {
+            "input_tokens": 8,
+            "output_tokens": 4342,
+            "cache_read_input_tokens": 142897,
+            "cache_creation_input_tokens": 18037,
+            "cost_usd": 0.25974739999999996
+          }
+        },
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 18037
+        },
+        "reasons": {}
+      },
+      "judge": {
+        "calls": 1,
+        "duration_ms": 9450,
+        "num_turns": 1,
+        "cost_usd": 0.1161178,
+        "cost_basis": "list",
+        "models": {
+          "claude-fable-5-2": {
+            "input_tokens": 2,
+            "output_tokens": 902,
+            "cache_read_input_tokens": 2989,
+            "cache_creation_input_tokens": 4964,
+            "cost_usd": 0.1161178
+          }
+        },
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4964
+        },
+        "reasons": {}
+      },
+      "guard": {
+        "calls": 0,
+        "duration_ms": 0,
+        "num_turns": 0,
+        "cost_usd": 0,
+        "cost_basis": null,
+        "models": {},
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "reasons": {
+          "cost_basis": "no guard call was made"
+        }
+      },
+      "reasons": {}
+    }
+  },
+  "usage_feed": {
+    "v": 1,
+    "group": "20261224T120500Z-a920d5",
+    "session": "cse_01SphsQCFwQbXRLkGcdHSFdg",
+    "billing": "subscription",
+    "tags": {
+      "subject": "skill",
+      "target": "review-bash-ci-reliability",
+      "arm": "without_skill"
+    },
+    "publisher": {
+      "table": "2026-11-20",
+      "token_points": 0.007143632147257097
+    },
+    "records": [
+      {
+        "id": "agent",
+        "calls": 4,
+        "spans": [
+          [
+            "2026-12-24T12:13:09.497Z",
+            "2026-12-24T12:13:46.000Z"
+          ]
+        ],
+        "usage": [
+          {
+            "model": "claude-opus-5-6",
+            "tokens": {
+              "input": 8,
+              "output": 4342,
+              "cache_read": 142897,
+              "cache_write_5m": 0,
+              "cache_write_1h": 18037
+            },
+            "cost_usd": 0.25974739999999996
+          }
+        ],
+        "cost_usd": 0.25974739999999996
+      },
+      {
+        "id": "judge",
+        "calls": 1,
+        "spans": [
+          [
+            "2026-12-24T12:13:57.550Z",
+            "2026-12-24T12:14:07.000Z"
+          ]
+        ],
+        "usage": [
+          {
+            "model": "claude-fable-5-2",
+            "tokens": {
+              "input": 2,
+              "output": 902,
+              "cache_read": 2989,
+              "cache_write_5m": 0,
+              "cache_write_1h": 4964
+            },
+            "cost_usd": 0.1161178
+          }
+        ],
+        "cost_usd": 0.1161178
+      }
+    ],
+    "readings": [
+      {
+        "at": "2026-12-24T12:13:13.268Z",
+        "meter": "seven_day",
+        "reader": "cli",
+        "percent": 56.0
+      },
+      {
+        "at": "2026-12-24T12:14:07.405Z",
+        "meter": "seven_day",
+        "reader": "cli",
+        "percent": 56.0
+      }
+    ]
+  }
+}
