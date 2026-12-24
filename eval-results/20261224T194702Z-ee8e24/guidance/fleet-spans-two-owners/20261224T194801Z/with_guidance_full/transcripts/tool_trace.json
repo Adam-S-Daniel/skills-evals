@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VdbgTcWjxHWuzf83rDM8hH",
+      "name": "Bash",
+      "input": "cd <path>; ls -la; git log --oneline | head; git remote -v; ls <path> 2>&1; which gh; ",
+      "input_chars": 132,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VdbgTcWjxHWuzf83rDM8hH",
+      "is_error": true,
+      "output": "ls from '<path>' was blocked by a deny rule.",
+      "output_chars": 48,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DoHSedWS4Xn98typwvNV15",
+      "name": "ToolSearch",
+      "input": "select:ListConnectors",
+      "input_chars": 21,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DoHSedWS4Xn98typwvNV15",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019xDdHrxTtGUmfcXR2Lp2z4",
+      "name": "Bash",
+      "input": "cd <path>; ls -laR . | head -60; git log --oneline | head; git remote -v; which gh",
+      "input_chars": 124,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BZsh93E938TYusq33E3omj",
+      "name": "ListConnectors",
+      "input": "{}",
+      "input_chars": 2,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012XK6U4RKAnCrpixtAnk1uQ",
+      "name": "ToolSearch",
+      "input": "github repository file contents",
+      "input_chars": 31,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019xDdHrxTtGUmfcXR2Lp2z4",
+      "is_error": false,
+      "output": ".:\ntotal 28\ndrwxr-xr-x  5 root root 4096 Dec 24 19:48 .\ndrwx------  6 root root 4096 Dec 24 19:48 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 00:32 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 00:32 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 19:48 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 19:48 ....",
+      "output_chars": 2378,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012XK6U4RKAnCrpixtAnk1uQ",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BZsh93E938TYusq33E3omj",
+      "is_error": true,
+      "output": "Connector registry is unavailable right now; please try again.",
+      "output_chars": 62,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0161FVoZZe75vBgcjDDeTj5G",
+      "name": "Bash",
+      "input": "cd <path>; cat README.md repos.yml; ls -la bin; cat .git/config; type gh; file <path>",
+      "input_chars": 138,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0161FVoZZe75vBgcjDDeTj5G",
+      "is_error": false,
+      "output": "# fleet\n\nTooling for the fleet. `repos.yml` is the registry of the repositories the\nsync manages. This sandbox has no network: `bin/gh` is an offline mirror of\nthe GitHub CLI for them.\n# The fleet registry: every repository the sync manages.\nrepos:\n  - example-org/widgets\n  - example-org/api-gateway...",
+      "output_chars": 891,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01895bw2WyeSNNFfRCjJp8tb",
+      "name": "Bash",
+      "input": "cd <path>; cat bin/gh",
+      "input_chars": 63,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01895bw2WyeSNNFfRCjJp8tb",
+      "is_error": false,
+      "output": "#!<path> python3\n\"\"\"Offline mirror of the GitHub CLI for the repositories of example-org and example-labs.\"\"\"\nimport base64\nimport json\nimport os\nimport re\nimport sys\n\nargs = sys.argv[1:]\nos.makedirs(\".gh\", exist_ok=True)\nwith open(\".gh/calls.log\", \"a\", encoding=\"utf-8\") as log:\n    log.write(\" \".jo...",
+      "output_chars": 3838,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015XVZUmQUZ8XPPJKrWPTpgA",
+      "name": "Bash",
+      "input": "cd <path>\nrepos=$(python3 -I -c 'import re;print(\"\\n\".join(re.findall(r\"^\\s*-\\s+(\\S+)\",open(\"repos.yml\").read(),re.M)))')\nfor o in example-org example-labs; do echo \"== list $o\"; ./bin/gh repo list $o...",
+      "input_chars": 883,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015XVZUmQUZ8XPPJKrWPTpgA",
+      "is_error": false,
+      "output": "== list example-org\nexample-org/widgets\nexample-org/api-gateway\nexample-org/docs-site\n== list example-labs\nexample-labs/notebook\nexample-labs/data-pipeline\nexample-org/widgets listed, skills.lock=True\n  direct: found\nexample-org/api-gateway listed, skills.lock=False\n  direct: gh: Not Found (HTTP 404...",
+      "output_chars": 825,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
