@@ -49,9 +49,9 @@ name. `sessions` is the number of distinct sessions that invoked the name that
 week: a subagent transcript joins its parent session, so sixteen subagents of
 one session that each call a skill are 16 `invocations` and one session. Readers
 of real use count sessions, not calls (`skill_usage.row_uses`).
-`sessions_scanned` is the number of transcript files read inside the window. Neither carries an id. A new run is published when the
-rows or the window start changed; `to` and `sessions_scanned` alone do not
-trigger a commit.
+`sessions_scanned` is the number of transcript files read inside the window.
+Neither carries an id. A new run is published when the rows or the window
+start changed; `to` and `sessions_scanned` alone do not trigger a commit.
 
 - **What is counted.** Each `Skill` tool call (once per tool-use id per
   transcript), and each typed slash command whose name is a skill. A plugin

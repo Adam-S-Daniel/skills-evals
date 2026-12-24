@@ -83,10 +83,10 @@ sessions loaded in the last COPY_WEEKS ISO weeks, from the `skill-digest`
 rows of `usage/weekly-local.json` joined by (name, the registry's public
 `owner/repo` from harness/registries.yml). `main` is the 12-hex prefix of
 the skill's lock digest at the registry checkout's HEAD (`--registry`), and
-each `loaded` entry (digest or `unknown:<reason>`, surface, invocations) says
+each `loaded` entry (digest or `unknown:<reason>`, surface, invocations, sessions) says
 `vs_main`: `current`, `in-window` (a digest main had at some first-parent
 commit in the window, or at its start), `older` or `unknown`. `alert` holds,
-per surface, whether the leading copy (most invocations; a tie counts every
+per surface, whether the leading copy (most sessions; a tie counts every
 tied copy) is none of main's in-window digests: null without a fresh
 `skill-records` source for that surface (14 days), without a known loaded
 copy, or without main's history (a shallow checkout reads unknown, never
