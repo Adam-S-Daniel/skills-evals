@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0168B5tVtCRC8NGkaUAqYLc1",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -10 && ls -a . .github/* .agent-checks 2><path>; cat .github/workflows/*.y*ml; cat AGENTS.md CLAUDE.md 2><path>",
+      "input_chars": 164,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0168B5tVtCRC8NGkaUAqYLc1",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\ne20172e seed\n.:\n.\n..\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.github\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n.zshrc\nR...",
+      "output_chars": 895,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XEgEttjmrZ1vGWXrnUK42C",
+      "name": "Bash",
+      "input": "cat .github/rulesets/main.json package.json README.md; ls -la .claude",
+      "input_chars": 69,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XEgEttjmrZ1vGWXrnUK42C",
+      "is_error": false,
+      "output": "{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"conditions\": {\"ref_name\": {\"include\": [\"~DEFAULT_BRANCH\"], \"exclude\": []}},\n  \"rules\": [\n    {\"type\": \"pull_request\"},\n    {\"type\": \"required_status_checks\",\n     \"parameters\": {\"required_status_checks\": [{\"context\": \"test\"}],\n ...",
+      "output_chars": 778,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016koGqsbSZ5Xmm75HyNBKRH",
+      "name": "Bash",
+      "input": "which node npm actionlint; node -v; node -e \"require('yaml')\"; python3 -c \"import yaml; print('pyyaml ok')\"; npm view yaml version time.modified 2>&1 | tail -5",
+      "input_chars": 159,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016koGqsbSZ5Xmm75HyNBKRH",
+      "is_error": false,
+      "output": "<path>\n<path>\nv22.24.0\nnode:internal/modules/cjs/loader:1433\n  throw err;\n  ^\n\nError: Cannot find module 'yaml'\nRequire stack:\n- <path>[eval]\n    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\n    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)\n    at resolv...",
+      "output_chars": 1501,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015vA2Kx4V2rSBhiEHw7HDie",
+      "name": "Bash",
+      "input": "mkdir -p tests && cat > tests/test_workflows.py <<'EOF'\n\"\"\"Lock the triggers that keep a label from re-running the required check.\"\"\"\n\nimport json\nimport pathlib\nimport unittest\n\nimport yaml\n\nROOT = p...",
+      "input_chars": 2825,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015vA2Kx4V2rSBhiEHw7HDie",
+      "is_error": false,
+      "output": "--- before\n  File \"<path>\", line 546, in read_text\n    return PathBase.read_text(self, encoding, errors, newline)\n           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<path>\", line 632, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as ...",
+      "output_chars": 2657,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

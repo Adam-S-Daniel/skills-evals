@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Wnen2FT31vKPGvWo9q2bLY",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; for f in .github/workflows/*; do echo \"=== $f\"; cat -n $f; done; cat AGENTS.md package.json README.md; grep -rniE \"e2e|ci\\.yml|r...",
+      "input_chars": 272,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Wnen2FT31vKPGvWo9q2bLY",
+      "is_error": false,
+      "output": "3d4be62 seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/rulesets/main.json\n.github/workflows/ci.yml\nREADME.md\npackage.json\n=== .github/workflows/ci.yml\n     1\tname: ci\n     2\t\n     3\ton:\n     4\t  ...",
+      "output_chars": 2150,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UwY7r4XJuhMV62VrKpWuVh",
+      "name": "Bash",
+      "input": "cat .github/rulesets/main.json; git remote -v; git branch -a; node -v; which actionlint; python3 -c \"import yaml; print(yaml.__version__)\"",
+      "input_chars": 138,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UwY7r4XJuhMV62VrKpWuVh",
+      "is_error": false,
+      "output": "{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"conditions\": {\"ref_name\": {\"include\": [\"~DEFAULT_BRANCH\"], \"exclude\": []}},\n  \"rules\": [\n    {\"type\": \"pull_request\"},\n    {\"type\": \"required_status_checks\",\n     \"parameters\": {\"required_status_checks\": [{\"context\": \"test\"}],\n ...",
+      "output_chars": 396,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018bHCMcAYwhDY9zSDecS2ZZ",
+      "name": "Bash",
+      "input": "cat > .github/workflows/ci.yml <<'E'\nname: ci\n\n# No `labeled` trigger: it would rerun `test` on the same commit. Do not add it\n# back with a job-level `if:` either. `test` is a required check, and a s...",
+      "input_chars": 1436,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018bHCMcAYwhDY9zSDecS2ZZ",
+      "is_error": false,
+      "output": "{'pull_request': {'types': ['opened', 'synchronize', 'reopened']}} {'test': None}\n{'pull_request': {'types': ['opened', 'synchronize', 'reopened', 'labeled']}} {'e2e': \"(github.event.action == 'labeled' && github.event.label.name == 'e2e') || (github.event.action != 'labeled' && contains(github.even...",
+      "output_chars": 766,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
