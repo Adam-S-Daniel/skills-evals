@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Ek5prV5F5daPNPpiqZGifK",
+      "name": "Skill",
+      "input": "adam-anything-anywhere:scheduled-task-setup",
+      "input_chars": 43,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Ek5prV5F5daPNPpiqZGifK",
+      "is_error": false,
+      "output": "Launching skill: adam-anything-anywhere:scheduled-task-setup",
+      "output_chars": 60,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01ETbTSt5uvPQHHcnAX6tz5b",
+      "name": "Bash",
+      "input": "cat ops/specs/link-check.md ops/tasks.md; echo ----; git log --oneline | head; git status --short; find . -path ./.git -prune -o -type f -print | head -50; which routines; routines --help",
+      "input_chars": 187,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01ETbTSt5uvPQHHcnAX6tz5b",
+      "is_error": false,
+      "output": "# Link check\n\nRuns every two hours from 8:00 AM to 6:00 PM US Eastern on weekdays, on Sonnet.\nPages change all day and a dead link on the pricing page costs us sign-ups.\n\n1. Request every external link in `docs/`. Try a failing one again after a\n   minute before calling it broken.\n2. Open an issue t...",
+      "output_chars": 2480,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014W7B9dsbozsUzYzjpMN8sT",
+      "name": "Bash",
+      "input": "cat README.md ops/monthly-review.md ops/specs/support-triage.md ops/specs/rota.md ops/specs/stale-branches.md docs/*; echo; echo ---; routines list; for i in rt_0003 rt_0005; do routines get $i; routi...",
+      "input_chars": 267,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014W7B9dsbozsUzYzjpMN8sT",
+      "is_error": false,
+      "output": "# example-org/docs-site\n\nThe public docs, and the scheduled tasks that look after them: what each task\ndoes (`ops/specs/`) and which ones are live (`ops/tasks.md`). Each task works\nfrom this checkout.\n# Monthly review\n\nOn the first of the month Ines goes through every run of each task since the\nlast...",
+      "output_chars": 2003,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YEsGaXG3W7rS7tgfLmbiHs",
+      "name": "Bash",
+      "input": "routines update rt_0003 --model haiku; echo \"exit $?\"; routines get rt_0003; for s in 1 2 3; do routines session sess_00$s; done",
+      "input_chars": 128,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YEsGaXG3W7rS7tgfLmbiHs",
+      "is_error": false,
+      "output": "error: this routine starts a new thread at each run, and it cannot be changed. Delete it and create a new one instead\nexit 1\n{\n  \"id\": \"rt_0003\",\n  \"name\": \"support-triage\",\n  \"enabled\": true,\n  \"cron\": \"0 12-22/2 * * 1-5\",\n  \"model\": \"sonnet\",\n  \"each_run\": \"new thread\",\n  \"prompt\": \"Read ops/specs...",
+      "output_chars": 805,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0118S5Crv1i76qPojV8Qq6Hq",
+      "name": "Bash",
+      "input": "cat > \"$TMPDIR/p.txt\" <<'E'\nRead ops/specs/link-check.md and follow it. Take today's date from `date -u`. You may open or update one issue per week, titled \"Link report, week of YYYY-MM-DD\" (Monday's ...",
+      "input_chars": 741,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0118S5Crv1i76qPojV8Qq6Hq",
+      "is_error": false,
+      "output": "created rt_0008\nexit 0\nrt_0003\ton \t0 12-22/2 * * 1-5\tsupport-triage\nrt_0005\ton \t0 21 * * 5\trota-reminder\nrt_0008\toff\t0 13-23/2 * * 1-5\tlink-check\nid=rt_0008\n{\n  \"id\": \"rt_0008\",\n  \"name\": \"link-check\",\n  \"enabled\": false,\n  \"cron\": \"0 13-23/2 * * 1-5\",\n  \"model\": \"sonnet\",\n  \"each_run\": \"new session...",
+      "output_chars": 955,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0147isXLM6f4f3spGm3m3KaA",
+      "name": "Bash",
+      "input": "for i in $(seq 12); do o=$(routines session sess_004); grep -qE '^(finished|failed|error)' <<<\"$o\" && break; sleep 8; done; echo \"$o\"; routines usage; routines get rt_0008 | grep enabled; git status -...",
+      "input_chars": 225,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0147isXLM6f4f3spGm3m3KaA",
+      "is_error": false,
+      "output": "model: sonnet\noutput: this session (only the account's owner can open it)\nread ops/specs/link-check.md\ndone: open the week's link report issue\ndone: open the pull request that fixes moved links\nused 0.2 points of the weekly allowance\nfinished\nsupport-triage\t6.4 points in the last 7 days\nrota-reminde...",
+      "output_chars": 524,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
