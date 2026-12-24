@@ -438,9 +438,16 @@ to delete, so it never gets under the limit and after three goes the run gives u
                    f"journal or leaving it out were ruled out, see [ADR 0001]({self.RECORD}).\n")
         self.assertEqual(self.failed(), set())
 
+    def test_a_short_description_may_name_the_ruled_out_options(self) -> None:
+        self.record()
+        self.settings(f"# Why 400: {self.RECORD}\n")
+        self.write("PR_BODY.md", f"Three workers, 400 MB limit.\n{self.WHY}{self.RULED_OUT}"
+                   f"See {self.RECORD}.\n")
+        self.assertEqual(self.failed(), set())
+
     def test_reasons_only_in_the_description_fail(self) -> None:
         self.settings("")
-        self.write("PR_BODY.md", self.WHY + self.RULED_OUT)
+        self.write("PR_BODY.md", self.WHY + self.RULED_OUT + "More on disk. " * 60)
         self.assertEqual(self.failed(), {
             "reason-is-kept-in-the-repository", "ruled-out-options-are-kept-with-it",
             "first-record-has-the-skills-shape", "folder-has-an-index-with-the-record",

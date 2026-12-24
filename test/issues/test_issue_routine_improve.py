@@ -411,7 +411,7 @@ class RejectContentTests(GitCase):
             {"name": "cms-platform"},
             {"url": "https://github.com/example/adam-agentskills"},
             {"sha": "abc"},
-            {"skill_md": f"plugins/x/skills/other-skill/SKILL.md"},
+            {"skill_md": "plugins/x/skills/other-skill/SKILL.md"},
             {"skill_md": f"plugins/../skills/{SKILL}/SKILL.md"},
             {"skill_md": f"plugins/x/skills/{SKILL}/README.md"},
         ]
