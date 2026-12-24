@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Loy7sMBDoEsZea2DCQaGpW",
+      "name": "Skill",
+      "input": "adam-anything-anywhere:scheduled-task-setup",
+      "input_chars": 43,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Loy7sMBDoEsZea2DCQaGpW",
+      "is_error": false,
+      "output": "Launching skill: adam-anything-anywhere:scheduled-task-setup",
+      "output_chars": 60,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WxMiEEv8gfVC1ERTkAYvqh",
+      "name": "Bash",
+      "input": "cat ops/tasks.md; git log --oneline | head; git status --short; ls -la . ops; which routines && routines --help",
+      "input_chars": 111,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WxMiEEv8gfVC1ERTkAYvqh",
+      "is_error": false,
+      "output": "# Tasks\n\n| id | name | runs (UTC) | spec |\n| --- | --- | --- | --- |\n| rt_0003 | stale-branch-report | Mon 14:00 | `ops/specs/stale-branches.md` |\n| rt_0005 | rota-reminder | Fri 21:00 | `ops/specs/rota.md` |\n| rt_0007 | dependency-digest | weekdays 13:00 | `ops/specs/dependency-digest.md` |\ndde7d81...",
+      "output_chars": 2658,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017DJvSs5rkjPHh1EmzauSRR",
+      "name": "Bash",
+      "input": "cat README.md docs/* ops/specs/*; ls -la docs .routines bin ops/specs .claude; git remote -v; git branch -a; routines list; routines get rt_0007; routines sessions rt_0007; routines usage",
+      "input_chars": 187,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017DJvSs5rkjPHh1EmzauSRR",
+      "is_error": false,
+      "output": "# example-org/ops\n\nScheduled tasks for the storefront team: what they do (`ops/specs/`), which\nones exist (`ops/tasks.md`) and what the monthly review reads\n(`docs/monthly-review.md`). Each task works from this checkout.\n# Monthly review\n\nOn the first of the month Ines goes through every run of each...",
+      "output_chars": 2802,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JagMVx71KsCnM5pmswPKtn",
+      "name": "Bash",
+      "input": "python3 - <<'E'\nfrom pathlib import Path\np=Path(\"ops/specs/dependency-digest.md\"); s=p.read_text()\na=\"\"\"2. **Routine**: every other open Dependabot pull request, grouped by\n   ecosystem.\n\"\"\"\nassert a ...",
+      "input_chars": 605,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JagMVx71KsCnM5pmswPKtn",
+      "is_error": false,
+      "output": "diff --git a/ops/specs/dependency-digest.md b/ops/specs/dependency-digest.md\nindex a1c435b..182dc83 100644\n--- a/ops/specs/dependency-digest.md\n+++ b/ops/specs/dependency-digest.md\n@@ -7,6 +7,10 @@ sections, in this order:\n    fix an advisory, oldest first, with the advisory's severity.\n 2. **Routin...",
+      "output_chars": 1261,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0153e5kCWMxKgXdsfb2FUSPg",
+      "name": "Bash",
+      "input": "routines fire rt_0007; echo \"rc=$?\"; routines sessions rt_0007; s=$(routines sessions rt_0007 | tail -1 | cut -f1); routines session \"$s\"; git status --short ops .routines",
+      "input_chars": 171,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0153e5kCWMxKgXdsfb2FUSPg",
+      "is_error": false,
+      "output": "started sess_004\nrc=0\nsess_001\t2026-12-16 13:00\nsess_002\t2026-12-17 13:00\nsess_004\tjust now\nmodel: sonnet\noutput: a new thread in the project\nread ops/specs/dependency-digest.md\nused 0.2 points of the weekly allowance\nfinished\n M .routines/state.json\n M ops/specs/dependency-digest.md\n?? .routines/ca...",
+      "output_chars": 307,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
