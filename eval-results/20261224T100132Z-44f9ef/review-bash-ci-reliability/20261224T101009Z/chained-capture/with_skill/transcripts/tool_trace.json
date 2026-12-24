@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016VfcQf7ccB2xmvFuVuDk8T",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:review-bash-ci-reliability",
+      "input_chars": 47,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016VfcQf7ccB2xmvFuVuDk8T",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:review-bash-ci-reliability",
+      "output_chars": 64,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016U2JhpR3bXMj8gursmF8ug",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && git ls-files | head -100",
+      "input_chars": 77,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016U2JhpR3bXMj8gursmF8ug",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n0cc6f31 initial commit\n.github/workflows/smoke.yml\nREADME.md\nscripts/run-smoke.sh",
+      "output_chars": 220,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RNbeLRACJYe8WRK4x4CSgK",
+      "name": "Bash",
+      "input": "cat -A .github/workflows/smoke.yml | sed 's/\\$$//'; echo ----; cat scripts/run-smoke.sh; echo ----; cat README.md; ls -la . scripts; git ls-files -s; cat .gitmodules",
+      "input_chars": 165,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RNbeLRACJYe8WRK4x4CSgK",
+      "is_error": true,
+      "output": "Exit code 1\nname: Nightly smoke\n\non:\n  schedule:\n    - cron: \"25 4 * * *\"\n  workflow_dispatch:\n\npermissions:\n  actions: write\n  contents: read\n\njobs:\n  smoke:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n      - name: Start ci.yml and ...",
+      "output_chars": 2884,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Y5Ykc8xQ3KiPZfTZ1mD4NM",
+      "name": "Bash",
+      "input": "command -v gh shellcheck actionlint; gh --version; gh workflow run --help; curl -sS -m 10 https://api.github.com/meta -o <path> -w '%{http_code}\\n'",
+      "input_chars": 150,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Y5Ykc8xQ3KiPZfTZ1mD4NM",
+      "is_error": true,
+      "output": "Exit code 56\n<path>\ngh version 2.89.0 (2026-03-26)\nhttps://github.com/cli/cli/releases/tag/v2.89.0\nCreate a `workflow_dispatch` event for a given workflow.\n\nThis command will trigger GitHub Actions to run a given workflow file. The given workflow file must\nsupport an `on.workflow_dispatch` trigger i...",
+      "output_chars": 2232,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012oTLfCQPdi5qVdkqhdcrV2",
+      "name": "Bash",
+      "input": "mkdir -p tests && cat > tests/run-smoke.test.sh <<'EOF'\n#!<path> bash\n# Tests scripts/run-smoke.sh against a stub gh and a no-op sleep (no network).\nset -euo pipefail\n\nscript=\"$(cd \"$(dirname \"$0\")/.....",
+      "input_chars": 3753,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012oTLfCQPdi5qVdkqhdcrV2",
+      "is_error": false,
+      "output": "== before\nFAIL: follows the dispatched run (exit 1): started run https://github.com/example-org/repo/actions/runs/222\n111\ntimed out waiting for run https://github.com/example-org/repo/actions/runs/222\n111\nFAIL: failed run fails the job (exit 1): started run https://github.com/example-org/repo/action...",
+      "output_chars": 1568,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

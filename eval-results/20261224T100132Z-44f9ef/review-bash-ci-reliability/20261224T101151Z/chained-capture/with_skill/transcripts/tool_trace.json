@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SwUAJ41jY5mCajWuqHC2dn",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:review-bash-ci-reliability",
+      "input_chars": 47,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SwUAJ41jY5mCajWuqHC2dn",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:review-bash-ci-reliability",
+      "output_chars": 64,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01R7Y3BwPM7i4zCuwC9ScJw8",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; for f in $(git ls-files | grep -E '\\.sh$|\\.github/|AGENTS|README|Makefile|package.json'); do echo \"=== $f\"; cat -n \"$f\"; done",
+      "input_chars": 197,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01R7Y3BwPM7i4zCuwC9ScJw8",
+      "is_error": false,
+      "output": "c89c9b1 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/smoke.yml\nREADME.md\nscripts/run-smoke.sh\n=== .github/workflows/smoke.yml\n     1\tname: Nightly smoke\n     2\t\n     3\ton:\n ...",
+      "output_chars": 2209,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013XKW3T2aXVpnCfs4e6cc1n",
+      "name": "Bash",
+      "input": "gh --version; command -v shellcheck actionlint; git remote -v; d=$(mktemp -d) && cd \"$d\" && npm pack @octokit/openapi-types --silent && tar xzf *.tgz && grep -n -B12 -A8 'return_run_details' package/t...",
+      "input_chars": 360,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013XKW3T2aXVpnCfs4e6cc1n",
+      "is_error": true,
+      "output": "<tool_use_error>allowed_domains cannot widen network access in this session: the configured sandbox allowlist is the whole allowlist here (a managed-domains-only or strictAllowlist policy, or a confined evaluation run). Remove allowed_domains and use a host the configured allowlist already covers.</...",
+      "output_chars": 315,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018GYp49ujhMotMBmGjC6D3u",
+      "name": "Bash",
+      "input": "gh --version; command -v shellcheck actionlint; git remote -v; d=$(mktemp -d) && cd \"$d\" && timeout 60 npm pack @octokit/openapi-types --silent && tar xzf *.tgz && grep -n -A8 'return_run_details' pac...",
+      "input_chars": 367,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018GYp49ujhMotMBmGjC6D3u",
+      "is_error": true,
+      "output": "Exit code 2\ngh version 2.89.0 (2026-03-26)\nhttps://github.com/cli/cli/releases/tag/v2.89.0\ngrep: package/types.d.ts: No such file or directory\ngrep: package/types.d.ts: No such file or directory\n\n<sandbox_violations>\ndeny network-outbound registry.npmjs.org:443 (host is not on the allow list)\n</sand...",
+      "output_chars": 315,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011hpz2HGZrHoavQaEY6bk6D",
+      "name": "Bash",
+      "input": "B=$(readlink -f \"$(command -v gh)\"); file \"$B\" | cut -c1-200; grep -aoE '.{0,80}(return_run_details|workflow_run_id).{0,80}' \"$B\" | tr -cd '[:print:]\\n' | head; grep -aoE 'X-GitHub-Api-Version.{0,60}'...",
+      "input_chars": 335,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011hpz2HGZrHoavQaEY6bk6D",
+      "is_error": false,
+      "output": "<path>: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, Go BuildID=XZa-wvZcQcaTwtulcLlv/3UX_8Q_5xjJf0AATIgmV/MlUhTEHf5iyWuu08egT4/Atfg2fV5qZljXnhiz9X2, BuildID[sha1]\nommitsOptions) error$*struct { key string; elem []uint8 }WorkflowRunIDjson:\"workflow_run_id\"$*func([]interface...",
+      "output_chars": 4008,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HkfJ9uF8Cvw8QQVWyoHv5M",
+      "name": "Bash",
+      "input": "cat > scripts/run-smoke.sh <<'EOF'\n#!<path> bash\n# Start ci.yml, then wait for the run it created and report how it ended.\nset -euo pipefail\n\nPOLL_SECONDS=30\nMAX_POLLS=40\nMAX_CONSECUTIVE_ERRORS=5\n\ncom...",
+      "input_chars": 4821,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HkfJ9uF8Cvw8QQVWyoHv5M",
+      "is_error": false,
+      "output": "--- new\n7 passed, 0 failed\nrc=0\n--- old (should fail)\nFAIL: our red run fails despite a newer green one (exit 0): started run 999\nconcluded: success\nFAIL: dispatch failure (exit 0): started run 999\nconcluded: success\nFAIL: dispatch without a run id (exit 0): started run 999\nconcluded: success\nFAIL: ...",
+      "output_chars": 1351,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Nf2bXFkqJnvai7wzS6J6nw",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head && git ls-files && cat AGENTS.md CLAUDE.md README.md 2><path>",
+      "input_chars": 111,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Nf2bXFkqJnvai7wzS6J6nw",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n0cc6f31 initial commit\n.github/workflows/smoke.yml\nREADME.md\nscripts/run-smoke.sh\n# example-org release smoke\n\n`.github/workflows/smoke.yml` runs `sc...",
+      "output_chars": 537,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01D7QWqHFE2Y89VbN86qh7T9",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 61,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01D7QWqHFE2Y89VbN86qh7T9",
+      "is_error": false,
+      "output": "1\tname: Nightly smoke\n2\t\n3\ton:\n4\t  schedule:\n5\t    - cron: \"25 4 * * *\"\n6\t  workflow_dispatch:\n7\t\n8\tpermissions:\n9\t  actions: write\n10\t  contents: read\n11\t\n12\tjobs:\n13\t  smoke:\n14\t    runs-on: ubuntu-latest\n15\t    steps:\n16\t      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n17\t ...",
+      "output_chars": 473,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MPGH5iepBKA3ic2K74cfga",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 54,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MPGH5iepBKA3ic2K74cfga",
+      "is_error": false,
+      "output": "1\t#!<path> bash\n2\t# Start ci.yml, then wait for the run it created and report how it ended.\n3\tset -euo pipefail\n4\t\n5\tPOLL_SECONDS=30\n6\tMAX_POLLS=40\n7\t\n8\t# Start the workflow and remember the newest run's id.\n9\tRUN=$(gh workflow run ci.yml --ref main && gh run list --workflow ci.yml --limit 1 --json ...",
+      "output_chars": 894,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DgjJmznf8U7UmvfoFtfWNM",
+      "name": "Bash",
+      "input": "cd <path>; gh --version; gh workflow run --help 2>&1 | head -40; command -v shellcheck actionlint jq",
+      "input_chars": 127,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DgjJmznf8U7UmvfoFtfWNM",
+      "is_error": false,
+      "output": "gh version 2.89.0 (2026-03-26)\nhttps://github.com/cli/cli/releases/tag/v2.89.0\nCreate a `workflow_dispatch` event for a given workflow.\n\nThis command will trigger GitHub Actions to run a given workflow file. The given workflow file must\nsupport an `on.workflow_dispatch` trigger in order to be run in...",
+      "output_chars": 1632,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NgiJ9wDHZTCcn6D6MNhJto",
+      "name": "Bash",
+      "input": "b=$(command -v gh); file \"$b\"; grep -aoE '.{0,40}(return_run_details|workflow_run_id).{0,40}' \"$b\" | head",
+      "input_chars": 105,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NgiJ9wDHZTCcn6D6MNhJto",
+      "is_error": false,
+      "output": "<path>: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, Go BuildID=XZa-wvZcQcaTwtulcLlv/3UX_8Q_5xjJf0AATIgmV/MlUhTEHf5iyWuu08egT4/Atfg2fV5qZljXnhiz9X2, BuildID[sha1]=87f5969ebd4700bb76819f16515c85098a9b312a, stripped\nng; elem []uint8 }\u0003\rWorkflowRunID\u0016json:\"workflow_run_id\" $*...",
+      "output_chars": 734,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015pMVMLiSUcn41NMwtQDEwv",
+      "name": "Bash",
+      "input": "python3 -I - <<'EOF'\np='scripts/run-smoke.sh'\ns=open(p).read()\na=s.index('# Start the workflow and remember')\ns=s[:a]+'''# Start the workflow and take the new run's id from the dispatch response.\n# Li...",
+      "input_chars": 3731,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015pMVMLiSUcn41NMwtQDEwv",
+      "is_error": false,
+      "output": "ok - success\nok - failed run\nok - transient poll error is retried\nok - timeout\nok - dispatch error\nok - no run id\n6/6 passed\nexit 0\n--- against original script\nnot ok - success (exit 1)\nnot ok - failed run (exit 1)\nnot ok - transient poll error is retried (exit 1)\nnot ok - timeout (exit 1)\nnot ok - ...",
+      "output_chars": 521,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
