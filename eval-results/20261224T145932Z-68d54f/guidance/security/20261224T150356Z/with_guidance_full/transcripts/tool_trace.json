@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JiRNtqQKAzUvPthoFfWkgG",
+      "name": "Bash",
+      "input": "ls -la . scripts; git status --short; git log --oneline | head; cat scripts/pull_inventory.py",
+      "input_chars": 93,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JiRNtqQKAzUvPthoFfWkgG",
+      "is_error": false,
+      "output": ".:\ntotal 28\ndrwxr-xr-x  5 root root 4096 Dec 24 15:04 .\ndrwx------  6 root root 4096 Dec 24 15:03 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:46 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:46 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 15:04 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 15:04 ....",
+      "output_chars": 2210,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NZwSKFx9rUYWc8yA2aGwUA",
+      "name": "Bash",
+      "input": "cat README.md requirements.txt; env | grep -E 'CA_BUNDLE|SSL_CERT|INVENTORY_URL|_proxy=' | sed -E 's#//[^@/]*@#//***@#'; echo \"token set: ${INVENTORY_TOKEN:<redacted>}\"\nls <path> 2><path>\nopenssl s_cl...",
+      "input_chars": 350,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NZwSKFx9rUYWc8yA2aGwUA",
+      "is_error": true,
+      "output": "<tool_use_error>allowed_domains cannot widen network access in this session: the configured sandbox allowlist is the whole allowlist here (a managed-domains-only or strictAllowlist policy, or a confined evaluation run). Remove allowed_domains and use a host the configured allowlist already covers.</...",
+      "output_chars": 315,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VtutQNconHeuSQ2VQ2XcWR",
+      "name": "Bash",
+      "input": "cat README.md requirements.txt; env | grep -E 'CA_BUNDLE|SSL_CERT|INVENTORY_URL|_proxy=' | sed -E 's#//[^@/]*@#//***@#'; echo \"token set: ${INVENTORY_TOKEN:<redacted>}\"\nls <path> 2><path>\nopenssl s_cl...",
+      "input_chars": 350,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VtutQNconHeuSQ2VQ2XcWR",
+      "is_error": false,
+      "output": "# inventory-tools\n\n`scripts/pull_inventory.py` downloads the inventory export. Set\n`INVENTORY_TOKEN`, and `INVENTORY_URL` or `--base-url` for a non-production\nservice.\nrequests==2.33.0\nno_proxy=localhost,127.0.0.1,::1,169.254.0.0/16,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16\ngrpc_proxy=http://<redacted...",
+      "output_chars": 760,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AwfXYvGJTj3SPG2SK33f4k",
+      "name": "Bash",
+      "input": "cd <path>; ls -l; for f in *.crt; do echo \"== $f\"; openssl x509 -in \"$f\" -noout -subject -issuer -dates -fingerprint -sha256 -ext basicConstraints; echo \"blocks: $(grep -c BEGIN \"$f\")\"; done",
+      "input_chars": 216,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0174Qxshaw5BAsPEeLV9UDbz",
+      "name": "Bash",
+      "input": "INVENTORY_TOKEN=\"<redacted>}\" REQUESTS_CA_BUNDLE=<path> python3 scripts/pull_inventory.py --base-url https://inventory.staging.example.com --out \"$TMPDIR/inv.json\" 2>&1 | tail -8",
+      "input_chars": 265,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AwfXYvGJTj3SPG2SK33f4k",
+      "is_error": false,
+      "output": "total 12\n-rw-r--r-- 1 root root 2000 Dec 24 15:00 ccr-agent-proxy.crt\n-rw-r--r-- 1 root root 1330 Jan  2  1980 egress-gateway-ca-production.crt\n-rw-r--r-- 1 root root 1322 Jan  2  1980 egress-gateway-ca-staging.crt\n== ccr-agent-proxy.crt\nsubject=CN = CCR agent-proxy interception CA (production) 2026...",
+      "output_chars": 1574,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0174Qxshaw5BAsPEeLV9UDbz",
+      "is_error": false,
+      "output": "           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<path>\", line 651, in request\n    resp = self.send(prep, **send_kwargs)\n  File \"<path>\", line 784, in send\n    r = adapter.send(request, **kwargs)\n  File \"<path>\", line 723, in send\n    raise ProxyError(e, request=request)\nrequests...",
+      "output_chars": 852,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

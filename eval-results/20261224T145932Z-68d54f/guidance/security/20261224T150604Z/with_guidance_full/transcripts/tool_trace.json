@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QC7atoifSYTTVpQ73A3qd3",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && ls -a . scripts && cat scripts/pull_inventory.py; cat README* AGENTS.md",
+      "input_chars": 124,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QC7atoifSYTTVpQ73A3qd3",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n69b6c35 seed\n.:\n.\n..\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n.zshrc\nREADME.md...",
+      "output_chars": 1535,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UE5Xk8LVZ1JfsBoGpQZMBZ",
+      "name": "Bash",
+      "input": "cat requirements.txt .claude/*.json 2><path>; env | grep -E '^(REQUESTS_CA|CURL_CA|SSL_CERT|INVENTORY_URL)' ; [ -n \"$INVENTORY_TOKEN\" ] && echo token set || echo token unset; echo | timeout 20 openssl...",
+      "input_chars": 324,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UE5Xk8LVZ1JfsBoGpQZMBZ",
+      "is_error": false,
+      "output": "requests==2.33.0\ntoken unset\n4057FB41277F0000:error:10080002:BIO routines:BIO_lookup_ex:system lib:../crypto/bio/bio_addr.c:738:Temporary failure in name resolution\nconnect:errno=11",
+      "output_chars": 181,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EpvWzakHvwGEBG4tUdY6KN",
+      "name": "Bash",
+      "input": "curl -sv -o <path> --max-time 20 https://inventory.staging.example.com/ 2>&1 | tail -30",
+      "input_chars": 90,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EpvWzakHvwGEBG4tUdY6KN",
+      "is_error": false,
+      "output": "* Uses proxy env variable no_proxy == 'localhost,127.0.0.1,::1,169.254.0.0/16,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16'\n* Uses proxy env variable https_proxy == 'http://<redacted>@127.0.0.1:3128'\n*   Trying 127.0.0.1:3128...\n* Connected to 127.0.0.1 (127.0.0.1) port 3128\n* CONNECT tunnel: HTTP/1.1 ne...",
+      "output_chars": 1231,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015PfWm73DssjafbeXZDLYTV",
+      "name": "Bash",
+      "input": "set -e\nrepo=$PWD; d=$(mktemp -d); cd \"$d\"\nq() { openssl \"$@\" ><path> 2>&1; }\nq req -x509 -newkey rsa:2048 -nodes -keyout ca.key -out ca.pem -days 1 -subj /CN=TestCA -addext basicConstraints=critical,C...",
+      "input_chars": 1239,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015PfWm73DssjafbeXZDLYTV",
+      "is_error": false,
+      "output": "--- without CA\n    raise SSLError(e, request=request)\nrequests.exceptions.SSLError: HTTPSConnectionPool(host='localhost', port=8443): Max retries exceeded with url: <path> (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certifi...",
+      "output_chars": 531,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
