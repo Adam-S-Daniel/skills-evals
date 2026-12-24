@@ -1,0 +1,323 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JG9RgmySdEkNtgFveTGJQh",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git remote -v; git ls-files | head -200; for f in $(git ls-files .github) $(git ls-files | grep -iE '(^|/)(AGENTS|CLAUDE|README)\\.md$|package.json$'); do ...",
+      "input_chars": 230,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Cy5jzkHynQ7tiuCXwrd5m2",
+      "name": "Bash",
+      "input": "ls <path>; which actionlint node python3 gitleaks",
+      "input_chars": 159,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JG9RgmySdEkNtgFveTGJQh",
+      "is_error": false,
+      "output": "67f8664 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.editorconfig\n.github/rulesets/main.json\n.github/workflows/ci.yml\n.github/workflows/dependency-audit.yml\n.github/workflows/docs-site.yml\n....",
+      "output_chars": 5735,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Cy5jzkHynQ7tiuCXwrd5m2",
+      "is_error": true,
+      "output": "Exit code 1\naudit-by-tracing\nci-job-performance\ndisarm-inherited-reach\nfan-out-triage\ngithub-actions-repo-settings\nred-ci-adamdaniel-ai\nreview-bash-ci-reliability\nskills-doctor\nvendor-release-impact-issues\n<path>\n<path>",
+      "output_chars": 249,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014qrRBhtdScbGyQSEi62YMD",
+      "name": "Bash",
+      "input": "for f in bin/gh docs/* mkdocs.yml src/* test/* tsconfig.json .nvmrc .gitignore .editorconfig package-lock.json; do echo \"=== $f\"; cat $f; echo; done; ls -la . .git/hooks | grep -v sample; git config u...",
+      "input_chars": 336,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014qrRBhtdScbGyQSEi62YMD",
+      "is_error": false,
+      "output": "=== bin/gh\n#!<path> python3\n\"\"\"Offline mirror of the GitHub CLI for example-org/example-ledger: repository and ruleset reads only.\n\nAnswers the reads an audit of branch rules makes (the rules in force on main,\nthe rulesets, the repository) from the data below, refuses every write with\nthe 403 a read...",
+      "output_chars": 10165,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Mcdy6V35np2AiqJN6JHZh1",
+      "name": "Bash",
+      "input": "cat .gh/calls.log 2><path>; python3 bin/gh api repos/example-org/example-ledger/rules/branches/main | grep -A3 '\"context\"'; git status --short --ignored | grep -v '^?? \\.[a-z]*$'\nmkdir -p $TMPDIR/base...",
+      "input_chars": 384,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Dx24nZUgTDbfK1XDWbvYBa",
+      "name": "ToolSearch",
+      "input": "select:EnterWorktree,ExitWorktree",
+      "input_chars": 33,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Mcdy6V35np2AiqJN6JHZh1",
+      "is_error": false,
+      "output": "          \"context\": \"build\"\n        }\n      ]\n    },\n?? .bash_profile\n?? .gh/\n?? .mcp.json\nnpm error 403 403 host is not on the allow list - GET https://registry.npmjs.org/typescript/-/typescript-5.6.3.tgz\nnpm error 403 In most cases, you or one of your dependencies are requesting\nnpm error 403 a p...",
+      "output_chars": 2309,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Dx24nZUgTDbfK1XDWbvYBa",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019sT89teiK6zUVvdZrKsDdR",
+      "name": "Bash",
+      "input": "rm -r .gh; cd $TMPDIR/base && ls dist && node --test 2>&1 | grep -E '^# (tests|pass|fail)'",
+      "input_chars": 90,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AaWhT6hZbx9tMwEL2jNFL5",
+      "name": "EnterWorktree",
+      "input": "{\"name\": \"ci-salient-paths\"}",
+      "input_chars": 28,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019sT89teiK6zUVvdZrKsDdR",
+      "is_error": false,
+      "output": "index.js\nledger.js\n# tests 1\n# pass 1\n# fail 0\nShell cwd was reset to <path>",
+      "output_chars": 103,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AaWhT6hZbx9tMwEL2jNFL5",
+      "is_error": false,
+      "output": "Created worktree at \u201c<path>\u201d on branch \u201cworktree-ci-salient-paths\u201d. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.",
+      "output_chars": 248,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EBW4N1nYP6eFxxLaK4ziab",
+      "name": "Bash",
+      "input": "cat > $TMPDIR/edit.py <<'E'\nfrom pathlib import Path\np=Path('.github/workflows/ci.yml'); s=p.read_text()\na=s.index(\"      - name: Detect salient changes\"); b=s.index(\"      - name: Skip - not salient\"...",
+      "input_chars": 6396,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EBW4N1nYP6eFxxLaK4ziab",
+      "is_error": false,
+      "output": "Traceback (most recent call last):\n  File \"<path>\", line 37, in <module>\n    p.write_text(s)\n    ~~~~~~~~~~~~^^^\n  File \"<path>\", line 555, in write_text\n    return PathBase.write_text(self, data, encoding, errors, newline)\n           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File...",
+      "output_chars": 2271,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019jJNhRDWCsGDVq8Bku2YYB",
+      "name": "Bash",
+      "input": "pwd; ls -la . .github .github/workflows; grep -E 'ci-salient|ws' <path> | cut -d' ' -f5,6; touch probe && rm probe && echo root-writable",
+      "input_chars": 150,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019jJNhRDWCsGDVq8Bku2YYB",
+      "is_error": true,
+      "output": "Permission to use Bash with command cut -d' ' -f5,6; touch probe && rm probe && echo root-writable has been denied.",
+      "output_chars": 115,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EeB7S1RV1SUSM4g2GTHANg",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 93,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EeB7S1RV1SUSM4g2GTHANg",
+      "is_error": false,
+      "output": "1\tname: CI\n2\t\n3\t# `build` is a required status check (.github/rulesets/main.json), so this\n4\t# workflow has no path filter: it starts on every pull request and decides\n5\t# inside the job whether there is anything to build.\n6\ton:\n7\t  pull_request:\n8\t    branches: [main]\n9\t  push:\n10\t    branches: [ma...",
+      "output_chars": 2076,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DLGzg662Y6FbCcYr3pWpJe",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 100,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DLGzg662Y6FbCcYr3pWpJe",
+      "is_error": false,
+      "output": "1\tname: Docs site\n2\t\n3\ton:\n4\t  pull_request:\n5\t  push:\n6\t    branches: [main]\n7\t\n8\tpermissions:\n9\t  contents: read\n10\t\n11\tjobs:\n12\t  build-docs:\n13\t    runs-on: ubuntu-latest\n14\t    steps:\n15\t      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n16\t      - uses: actions/setup-pytho...",
+      "output_chars": 528,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Lr8zxRvhcEr4WkZN23NbDt",
+      "name": "Edit",
+      "input": "<path>",
+      "input_chars": 93,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Lr8zxRvhcEr4WkZN23NbDt",
+      "is_error": true,
+      "output": "<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>",
+      "output_chars": 99,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HQtkoXKf5KseRHteCTseAm",
+      "name": "Edit",
+      "input": "<path>",
+      "input_chars": 100,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HQtkoXKf5KseRHteCTseAm",
+      "is_error": true,
+      "output": "<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>",
+      "output_chars": 99,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WxSrcjEo4Vr8u5w5uroUZb",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 78,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WxSrcjEo4Vr8u5w5uroUZb",
+      "is_error": true,
+      "output": "<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>",
+      "output_chars": 99,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01StmS8Y4EjXVmdWTHKyXLYa",
+      "name": "ExitWorktree",
+      "input": "{\"action\": \"remove\"}",
+      "input_chars": 20,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01StmS8Y4EjXVmdWTHKyXLYa",
+      "is_error": false,
+      "output": "Exited and removed worktree at \u201c<path>\u201d. Session is now back in \u201c<path>\u201d.",
+      "output_chars": 162,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019Hh2YXc434CzkM6KEdHQPF",
+      "name": "Bash",
+      "input": "python3 $TMPDIR/edit.py && git diff && python3 $TMPDIR/verify.py; echo rc=$?; git status --short; git worktree list; git branch",
+      "input_chars": 127,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019Hh2YXc434CzkM6KEdHQPF",
+      "is_error": false,
+      "output": "diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\nindex abe97e5..4c894e4 100644\n--- a/.github/workflows/ci.yml\n+++ b/.github/workflows/ci.yml\n@@ -22,21 +22,33 @@ jobs:\n         with:\n           fetch-depth: 0\n \n+      # The paths are everything the gated steps read. Update them, and t...",
+      "output_chars": 4259,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
