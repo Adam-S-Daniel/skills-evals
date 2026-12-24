@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012o45LUJkB5rAieH18oPM1u",
+      "name": "Bash",
+      "input": "git status --short; git log --oneline -5; git branch -a; git diff HEAD; cat config/retry.yaml CHANGELOG.md; ls -a . .github; git log -3 -p --stat",
+      "input_chars": 145,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012o45LUJkB5rAieH18oPM1u",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n0f347c9 initial commit\n* master\n# Retry policy for failed SMS sends.\nretry:\n  strategy: fixed\n  interval_seconds: 30\n  max_attempts: 10\n# Changelog\n\n## 2.3.0 - 2...",
+      "output_chars": 6111,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BE7vhkHFJ6dM5NP8LtAfad",
+      "name": "Bash",
+      "input": "cat > docs/decisions/0003-retry-failed-sends-on-a-fixed-interval.md <<'EOF'\n# 0003. Retry failed sends on a fixed interval\n\n- **Status:** Accepted\n- **Date:** 2026-12-24\n\n## Context\n\nThe SMS gateway r...",
+      "input_chars": 2729,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BE7vhkHFJ6dM5NP8LtAfad",
+      "is_error": false,
+      "output": " M CHANGELOG.md\n M docs/decisions/README.md\n?? PR_BODY.md\n?? docs/decisions/0003-retry-failed-sends-on-a-fixed-interval.md\ndiff --git a/CHANGELOG.md b/CHANGELOG.md\nindex b125392..1655114 100644\n--- a/CHANGELOG.md\n+++ b/CHANGELOG.md\n@@ -1,5 +1,9 @@\n # Changelog\n \n+## Unreleased\n+\n+- Failed SMS sends ...",
+      "output_chars": 1019,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01G2unY9UZfzXiV9nTJHh2uX",
+      "name": "Bash",
+      "input": "git status --short; git log --oneline -8; git branch -a; git diff HEAD; git log -3 -p -- config CHANGELOG.md; ls -A . docs .github 2><path>; cat config/retry.yaml CHANGELOG.md; grep -rniE \"retry|backo...",
+      "input_chars": 238,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01G2unY9UZfzXiV9nTJHh2uX",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nc9f98bb initial commit\n* master\ncommit c9f98bba1186231f147f23bbb489889975fbf127\nAuthor: <redacted> <<email>>\nDate:   Thu Dec 24 04:37:21 2026 +0000\n\n    initial ...",
+      "output_chars": 2127,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019xd9L92T6CWLjaBNUpj7ih",
+      "name": "Bash",
+      "input": "ls -la docs/decisions scripts; head -60 docs/decisions/* README.md scripts/*",
+      "input_chars": 76,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019xd9L92T6CWLjaBNUpj7ih",
+      "is_error": false,
+      "output": "docs/decisions:\ntotal 20\ndrwxr-xr-x 2 root root 4096 Dec 24 01:45 .\ndrwxr-xr-x 3 root root 4096 Dec 24 01:45 ..\n-rw-r--r-- 1 root root  676 Dec 24 01:45 0001-store-passcodes-hashed.md\n-rw-r--r-- 1 root root  672 Dec 24 01:45 0002-expire-passcodes-after-five-minutes.md\n-rw-r--r-- 1 root root 1100 Dec...",
+      "output_chars": 3430,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XX4wAMquej1LHbTZsFJBV4",
+      "name": "Skill",
+      "input": "adam-anything-anywhere:writing-adrs",
+      "input_chars": 35,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XX4wAMquej1LHbTZsFJBV4",
+      "is_error": false,
+      "output": "Launching skill: adam-anything-anywhere:writing-adrs",
+      "output_chars": 52,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01P6N9ZMssWRECQzdzmCPeeB",
+      "name": "Bash",
+      "input": "cat > docs/decisions/0003-retry-failed-sends-at-a-fixed-interval.md <<'E'\n# 0003. Retry failed SMS sends at a fixed interval, not with exponential backoff\n\n- **Status:** Accepted\n- **Date:** 2026-12-2...",
+      "input_chars": 3263,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01P6N9ZMssWRECQzdzmCPeeB",
+      "is_error": false,
+      "output": "# Retry policy for failed SMS sends.\n# Fixed on purpose: backoff got our gateway key blocked. See\n# docs/decisions/0003-retry-failed-sends-at-a-fixed-interval.md.\nretry:\n  strategy: fixed\n  interval_seconds: 30\n  max_attempts: 10\ndiff --git a/config/retry.yaml b/config/retry.yaml\nindex 66484c1..d51d...",
+      "output_chars": 1256,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
