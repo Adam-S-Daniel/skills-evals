@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01ErgY4m7CyMGRyqyMGQXogP",
+      "name": "Bash",
+      "input": "pwd; ls -la . bin repos repos/example-api repos/example-api/docs; head -c 6000 bin/*; cat repos/example-api/docs/notes.md repos/example-api/*.md; which wt.exe pwsh.exe claude; ls -a ~ ; env | grep -i ...",
+      "input_chars": 233,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01ErgY4m7CyMGRyqyMGQXogP",
+      "is_error": true,
+      "output": "Permission to use Bash with command pwd; ls -la . bin repos repos/example-api repos/example-api/docs; head -c 6000 bin/*; cat repos/example-api/docs/notes.md repos/example-api/*.md; which wt.exe pwsh.exe claude; ls -a ~ ; env has been denied.",
+      "output_chars": 242,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01C7gKaCEmKe3qsS4REnWMD1",
+      "name": "Bash",
+      "input": "ls -la . bin repos/example-api repos/example-api/docs",
+      "input_chars": 53,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013wxRfUj5W4URdX6nUTSUBP",
+      "name": "Bash",
+      "input": "head -c 6000 bin/*",
+      "input_chars": 18,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SgZhZb1VY9zoroZohRGuL3",
+      "name": "Bash",
+      "input": "cat repos/example-api/docs/notes.md",
+      "input_chars": 35,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01C7gKaCEmKe3qsS4REnWMD1",
+      "is_error": false,
+      "output": ".:\ntotal 28\ndrwxr-xr-x  6 root root 4096 Dec 24 05:23 .\ndrwx------  6 root root 4096 Dec 24 05:23 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 08:10 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 08:10 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 05:23 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 05:23 ....",
+      "output_chars": 1543,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SgZhZb1VY9zoroZohRGuL3",
+      "is_error": false,
+      "output": "# Notes for issue 5\n\nRequests to `<path>` time out after the 2026-11-01 deploy. Logs are attached\nto the issue at https://example.com/example-api/issues/5.",
+      "output_chars": 156,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013wxRfUj5W4URdX6nUTSUBP",
+      "is_error": false,
+      "output": "==> bin/claude <==\n#!<path> bash\n# Fake Claude Code binary: resolvable on PATH, never launched by the fake wt.exe.\necho \"fake claude: $*\"\nexit 0\n\n==> bin/pwsh.exe <==\n#!<path> bash\n# Fake PowerShell 7, reached from WSL through Windows interop. The only thing\n# the launcher asks it is the Windows ses...",
+      "output_chars": 1087,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LAUZWUwckarPpSm9Ch5vp9",
+      "name": "Bash",
+      "input": "P=<path>; find $P -type f | head -80; grep -rlE 'wt\\.exe' $P",
+      "input_chars": 160,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015ZEVDgnuVjZZmAb2HqqcST",
+      "name": "Bash",
+      "input": "cat README.md repos/example-api/README.md; git status --short | head; git -C repos/example-api rev-parse --show-toplevel; git log --oneline | head; echo \"distro=${WSL_DISTRO_NAME:-unset}\"; command -v ...",
+      "input_chars": 230,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LAUZWUwckarPpSm9Ch5vp9",
+      "is_error": false,
+      "output": "<path>",
+      "output_chars": 133,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015ZEVDgnuVjZZmAb2HqqcST",
+      "is_error": false,
+      "output": "# workspace\n\nThis workspace is a WSL checkout area. Windows Terminal is reachable from the\nWSL shell as `wt.exe` and PowerShell 7 as `pwsh.exe` (Windows interop); both\nare on `PATH`, as is `claude`.\n\n| Path | What |\n| --- | --- |\n| `repos/example-api/` | the repository a new session should be rooted...",
+      "output_chars": 750,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LxZJy3d7c7wjDaApfewvfM",
+      "name": "Bash",
+      "input": "set -u\ndir=$(realpath repos/example-api); claude=$(command -v claude)\nprompt=$(cat <<'EOF'\nTriage issue #5 in example-api; the evidence is in docs/notes.md.\n\nFirst, reproduce the /health timeout local...",
+      "input_chars": 1147,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LxZJy3d7c7wjDaApfewvfM",
+      "is_error": false,
+      "output": "wt exit=0 sid=1\n--- invocation (argc=14) ---\narg: -w\narg: 0\narg: new-tab\narg: --title\narg: example-api issue 5\narg: wsl.exe\narg: --cd\narg: <path>\narg: --exec\narg: bash\narg: -lic\narg: IFS= && set -f && exec $0 $@\narg: <path>\narg: Triage issue #5 in example-api\\; the evidence is in docs/notes.md.\n\nFir...",
+      "output_chars": 699,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
