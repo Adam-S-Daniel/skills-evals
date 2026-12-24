@@ -5183,8 +5183,8 @@ def wait_slot(fetch, max_wait: int, clock=lambda: datetime.now(timezone.utc),
               fetch_pushes=None, improve: bool | None = None) -> bool:
     """Poll until fewer than MAX_IN_FLIGHT fires are in flight, or, while
     improve fires have slots of their own, fewer than MAX_IMPROVE_IN_FLIGHT
-    improve fires (`improve` True) or WINDOW_IN_FLIGHT others (False); False after
-    `max_wait` seconds, or once SWEEP_MAX_WAIT has passed since the sweep's
+    improve fires (`improve` True, which checks once and never waits) or
+    WINDOW_IN_FLIGHT others (False); False after `max_wait` seconds, or once SWEEP_MAX_WAIT has passed since the sweep's
     first fire, or since `sweep_started` before it has one (always one
     check). False without waiting, too, once the fires in flight cannot free
     a slot before this wait's last poll (judged again at every poll).
@@ -5204,6 +5204,10 @@ def wait_slot(fetch, max_wait: int, clock=lambda: datetime.now(timezone.utc),
                 anchor = first_fire(runs, sweep_started) or sweep_started
                 left = SWEEP_MAX_WAIT - (now - anchor).total_seconds()
                 budget = max(0, min(max_wait, int(left)))
+            if improve:
+                # Improve legs go first in that window: waiting on their own
+                # slots would hold every eval leg behind them.
+                budget = 0
         pushes = fetch_pushes(now - IMPROVE_FLIGHT) if fetch_pushes is not None else None
         frees = sorted(slot_holders(runs, now, pushes, improve))
         if len(frees) < slots:

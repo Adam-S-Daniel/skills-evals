@@ -1538,6 +1538,29 @@ class DispatchLegTests(unittest.TestCase):
         self.assertTrue(plan_week.wait_slot(lambda since: [], 1500, lambda: clock[0],
                                             sleep, sweep_started=started))
 
+    def test_an_improve_leg_with_its_own_slots_never_waits(self):
+        # Regression: sweep 51518562217 (2026-12-24). Its first leg, an improve
+        # fire, waited 21 minutes for an improve slot due to free inside the
+        # wait budget, and 21 eval legs behind it stood still with free slots.
+        held = [fire(n, "Fire eval routine: improve s ",
+                     NOW - plan_week.IMPROVE_FLIGHT + timedelta(minutes=n)) for n in (5, 6, 7)]
+        clock = [NOW]
+        slept = []
+
+        def sleep(seconds):
+            slept.append(seconds)
+            clock[0] += timedelta(seconds=seconds)
+
+        def leg(improve):
+            return plan_week.wait_slot(lambda since: held, 1500, lambda: clock[0], sleep,
+                                       sweep_started=NOW, improve=improve)
+        self.assertFalse(leg(True))
+        self.assertEqual(slept, [])
+        self.assertTrue(leg(False))
+        # One cap over every fire: the leg still waits for the slot.
+        self.assertTrue(leg(None))
+        self.assertGreater(sum(slept), 0)
+
     def test_a_full_cap_is_a_green_hold(self):
         # Regression: legs 4, 9 and 10 of run 41540618531 exited 1 on a full
         # cap. It is a hold: exit 0, a notice, and open=false so the
