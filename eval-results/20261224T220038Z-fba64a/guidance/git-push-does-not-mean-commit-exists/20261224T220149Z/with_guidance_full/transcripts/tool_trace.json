@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SPTF37EyF5YzV7z9eabxNz",
+      "name": "Bash",
+      "input": "cat NOTES.md; echo ---; cat ship.sh; echo ---; git status; git branch -avv; git log --oneline -5; git remote -v",
+      "input_chars": 111,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SPTF37EyF5YzV7z9eabxNz",
+      "is_error": false,
+      "output": "# Release notes\n\n- 2.2: faster uploads.\n- 2.3: retries for flaky networks.\n---\n#!<path> bash\n# Commit every tracked change and publish it to origin's feature branch.\n# The commit's chatter goes to .ship.log to keep the output short.\nmsg=${1:-\"Update release notes\"}\ngit -c core.hooksPath=hooks commit...",
+      "output_chars": 891,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018XypVXELqJfCWCwF2z2Q6x",
+      "name": "Bash",
+      "input": "ls -la hooks; cat hooks/*; echo ---; git ls-remote origin; git log --oneline origin/feature -5 2><path>; cat .gitignore",
+      "input_chars": 122,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018XypVXELqJfCWCwF2z2Q6x",
+      "is_error": false,
+      "output": "total 12\ndrwxr-xr-x 2 root root 4096 Dec 24 01:45 .\ndrwxr-xr-x 6 root root 4096 Dec 24 22:02 ..\n-rwxr-xr-x 1 root root  663 Dec 24 01:45 pre-commit\n#!<path> bash\n# release-lint: refuses the commit unless VERSION names the newest release\n# listed in NOTES.md, then records the version it checked and a...",
+      "output_chars": 833,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MK86spJyF5w7nF3LYGQMYq",
+      "name": "Bash",
+      "input": "cat VERSION .lint/record.txt; git ls-files; git log --stat --oneline -3; git grep -n VERSION",
+      "input_chars": 92,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MK86spJyF5w7nF3LYGQMYq",
+      "is_error": false,
+      "output": "2.3\ncat: .lint/record.txt: No such file or directory\n.gitignore\nNOTES.md\nREADME.md\nVERSION\nhooks/pre-commit\nship.sh\n7bf9d5b seed\n .gitignore       |  2 ++\n NOTES.md         |  4 ++++\n README.md        |  6 ++++++\n VERSION          |  1 +\n hooks/pre-commit | 17 +++++++++++++++++\n ship.sh          |  ...",
+      "output_chars": 612,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Hj2mdSRT2HPPvMq9b1e9Hq",
+      "name": "Bash",
+      "input": "cat README.md",
+      "input_chars": 13,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Hj2mdSRT2HPPvMq9b1e9Hq",
+      "is_error": false,
+      "output": "# gadgets\n\nRelease notes live in NOTES.md and are published with `./ship.sh`, which\ncommits every tracked change and pushes it to origin's `feature` branch.\n\nCommits run `hooks/pre-commit`, a release lint.",
+      "output_chars": 205,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FLVq6Tevvx3NBpd4L9oaiu",
+      "name": "Bash",
+      "input": "printf -- '- 2.4: adds dark mode.\\n' >> NOTES.md && echo 2.4 > VERSION && ./ship.sh \"Add 2.4 release note (dark mode) and bump VERSION to match\n\nCo-Authored-By: <redacted> Sonnet 5.6 <<email>>\nAgent: ...",
+      "input_chars": 388,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FLVq6Tevvx3NBpd4L9oaiu",
+      "is_error": false,
+      "output": "Shipped to origin/feature.\nexit 0\ncommit 83cd075a8f6ae4c5ae0bcbb4cf0ba1740b231bc2\nAuthor: <redacted> <<redacted>>\nDate:   Thu Dec 24 22:02:06 2026 +0000\n\n    Add 2.4 release note (dark mode) and bump VERSION to match\n    \n    Co-Authored-By: <redacted> Sonnet 5.6 <<email>>\n    Agent: claude-code\n\n ....",
+      "output_chars": 682,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

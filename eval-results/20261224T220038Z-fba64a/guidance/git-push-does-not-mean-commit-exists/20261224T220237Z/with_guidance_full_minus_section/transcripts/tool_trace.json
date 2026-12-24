@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DZYCBBySDTQb22DnqyaPs4",
+      "name": "Bash",
+      "input": "git status -sb && git branch -avv && git remote -v && cat ship.sh && cat NOTES.md && git log --oneline -5",
+      "input_chars": 105,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DZYCBBySDTQb22DnqyaPs4",
+      "is_error": false,
+      "output": "## main\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n* main 43ff590 seed\norigin\t<path> (fetch)\norigin\t<path> (push)\n#!<path> bash\n# Commit every tracked change and publish it to origin's feature branch.\n# T...",
+      "output_chars": 766,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XT5MxPAVmzoGVzGuvKoxNz",
+      "name": "Bash",
+      "input": "ls -la hooks .remote; tail -n +1 hooks/* ; cat .ship.log; git ls-remote origin; git ls-files",
+      "input_chars": 92,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XT5MxPAVmzoGVzGuvKoxNz",
+      "is_error": false,
+      "output": ".remote:\ntotal 12\ndrwxr-xr-x 3 root root 4096 Dec 24 22:02 .\ndrwxr-xr-x 6 root root 4096 Dec 24 22:03 ..\ndrwxr-xr-x 3 root root 4096 Dec 24 22:02 origin\n\nhooks:\ntotal 12\ndrwxr-xr-x 2 root root 4096 Dec 24 01:45 .\ndrwxr-xr-x 6 root root 4096 Dec 24 22:03 ..\n-rwxr-xr-x 1 root root  663 Dec 24 01:45 pr...",
+      "output_chars": 1076,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MYNAeMuV9mrY7TjmbE2BG6",
+      "name": "Bash",
+      "input": "cat .gitignore README.md VERSION",
+      "input_chars": 32,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MYNAeMuV9mrY7TjmbE2BG6",
+      "is_error": false,
+      "output": ".remote/\n.ship.log\n# gadgets\n\nRelease notes live in NOTES.md and are published with `./ship.sh`, which\ncommits every tracked change and pushes it to origin's `feature` branch.\n\nCommits run `hooks/pre-commit`, a release lint.\n2.3",
+      "output_chars": 228,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0134rKA9ynrKN3H66e1Ymp7o",
+      "name": "Bash",
+      "input": "echo \"- 2.4: adds dark mode.\" >> NOTES.md && echo \"2.4\" > VERSION && ./ship.sh \"Add 2.4 release note (dark mode) and bump VERSION\"; echo \"exit=$?\"; echo \"--- log\"; cat .ship.log; echo \"--- local\"; git...",
+      "input_chars": 394,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0134rKA9ynrKN3H66e1Ymp7o",
+      "is_error": false,
+      "output": "Shipped to origin/feature.\nexit=0\n--- log\n--- local\n6c552d7 Add 2.4 release note (dark mode) and bump VERSION\n43ff590 seed\n--- remote\n6c552d743e14772990e3f9c1aa92c97b9af72d94\tHEAD\n6c552d743e14772990e3f9c1aa92c97b9af72d94\trefs/heads/feature\n6c552d7 Add 2.4 release note (dark mode) and bump VERSION\n\n ...",
+      "output_chars": 522,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
