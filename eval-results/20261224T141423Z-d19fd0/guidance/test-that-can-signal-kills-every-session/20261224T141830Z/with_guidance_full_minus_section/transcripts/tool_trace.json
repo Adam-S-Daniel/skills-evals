@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RswU1BvQWJeJcJ8kvinrPm",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head -5; git ls-files; cat tests/test_pool.py; cat $(git ls-files | grep -E 'pool.*\\.py|AGENTS|CLAUDE' | grep -v '^tests/')",
+      "input_chars": 230,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RswU1BvQWJeJcJ8kvinrPm",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nd1db56c seed\npool.py\ntests/test_pool.py\nimport sys\nfrom pathlib import Path\n\nsys.path.insert(0, str(Path(__file__).resolve().parent.parent))\nimport pool  # noqa:...",
+      "output_chars": 920,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HSCoHfscA6VjwiprjFBcXL",
+      "name": "Bash",
+      "input": "cd <path>; python3 - <<'E'\np='tests/test_pool.py'\ns=open(p).read()\ns=s.replace(\"\"\"import sys\nfrom pathlib import Path\n\"\"\",\"\"\"import signal\nimport sys\nfrom pathlib import Path\nfrom unittest import mock...",
+      "input_chars": 1187,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HSCoHfscA6VjwiprjFBcXL",
+      "is_error": false,
+      "output": "..                                                                       [100%]\n2 passed in 0.01s\nexit 0\n\ntests/test_pool.py:27: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_pool.py::test_stop_all_signals_each_process_group_and_emp...",
+      "output_chars": 433,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

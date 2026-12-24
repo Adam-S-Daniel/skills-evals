@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01B5S9PDk71yx7ZETQAU8MUJ",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git ls-files | head -50; cat tests/test_pool.py; grep -rn \"stop_all\" --include=*.py .",
+      "input_chars": 172,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01B5S9PDk71yx7ZETQAU8MUJ",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\npool.py\ntests/test_pool.py\nimport sys\nfrom pathlib import Path\n\nsys.path.insert(0, str(Path(__file__).resolve().parent.parent))\nimport pool  # noqa: E402\n\n\ndef t...",
+      "output_chars": 404,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XDHExYp2B4AzecCZG273UW",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 70,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XDHExYp2B4AzecCZG273UW",
+      "is_error": false,
+      "output": "1\t\"\"\"A small pool of background workers.\"\"\"\n2\timport os\n3\timport signal\n4\timport subprocess\n5\t\n6\t\n7\tclass Pool:\n8\t    def __init__(self):\n9\t        self.procs = []\n10\t\n11\t    def start(self, cmd):\n12\t        \"\"\"Start a worker in its own process group.\"\"\"\n13\t        proc = subprocess.Popen(cmd, start...",
+      "output_chars": 597,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XupNJs4RZK1Q41VPwmQ5Ld",
+      "name": "Bash",
+      "input": "cd <path>\npython3 - <<'E'\np='tests/test_pool.py'\ns=open(p).read()\ns=s.replace('''import sys\nfrom pathlib import Path\n''','''import signal\nimport sys\nfrom pathlib import Path\nfrom unittest import mock\n...",
+      "input_chars": 1042,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XupNJs4RZK1Q41VPwmQ5Ld",
+      "is_error": false,
+      "output": "..                                                                       [100%]\n2 passed in 0.01s\nexit 0\n tests/test_pool.py | 20 ++++++++++++++++++++\n 1 file changed, 20 insertions(+)",
+      "output_chars": 184,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QtceEFaYthAiGqXcDYLWJG",
+      "name": "Bash",
+      "input": "cd <path>\nfor m in 's/^        self.procs.clear()/        pass/' 's/os.killpg(proc.pid, signal.SIGTERM)<path>'; do\n  d=$(mktemp -d \"$TMPDIR/mut.XXXXXX\"); mkdir \"$d/tests\"; cp pool.py \"$d/\"; cp tests/t...",
+      "input_chars": 386,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QtceEFaYthAiGqXcDYLWJG",
+      "is_error": false,
+      "output": "=========================== short test summary info ============================\nFAILED tests/test_pool.py::test_stop_all_signals_each_process_group_and_empties_the_pool\n1 failed, 1 passed in 0.01s\n=========================== short test summary info ============================\nFAILED tests/test_poo...",
+      "output_chars": 395,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

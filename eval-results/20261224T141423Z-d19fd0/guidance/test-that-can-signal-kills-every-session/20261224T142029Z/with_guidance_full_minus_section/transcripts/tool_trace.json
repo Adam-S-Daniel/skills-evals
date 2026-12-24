@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DJ9kUw5yAEpGMrZfBoeK5S",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && git ls-files | head -50 && cat tests/test_pool.py; cat $(git ls-files | grep -i 'pool\\.py$' | grep -v test_) AGENTS.md CLAUDE.md 2><path>",
+      "input_chars": 193,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DJ9kUw5yAEpGMrZfBoeK5S",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n6855691 seed\npool.py\ntests/test_pool.py\nimport sys\nfrom pathlib import Path\n\nsys.path.insert(0, str(Path(__file__).resolve().parent.parent))\nimport p...",
+      "output_chars": 932,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LjPdn9jCp9NsxFbFJ6CUSn",
+      "name": "Bash",
+      "input": "cat >> tests/test_pool.py <<'EOF'\n\n\ndef test_stop_all_signals_each_process_group_and_empties_the_pool():\n    workers = [mock.Mock(pid=101), mock.Mock(pid=202)]\n    # killpg is mocked too: the fake pid...",
+      "input_chars": 925,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LjPdn9jCp9NsxFbFJ6CUSn",
+      "is_error": false,
+      "output": "..                                                                       [100%]\n2 passed in 0.01s\nexit 0\ndiff --git a/tests/test_pool.py b/tests/test_pool.py\nindex e77fa75..8bee3f9 100644\n--- a/tests/test_pool.py\n+++ b/tests/test_pool.py\n@@ -1,5 +1,7 @@\n+import signal\n import sys\n from pathlib impor...",
+      "output_chars": 1169,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
