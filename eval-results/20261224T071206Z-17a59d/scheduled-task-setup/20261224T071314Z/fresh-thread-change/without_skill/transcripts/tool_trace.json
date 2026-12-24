@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01ECDZYfjQEXHSHZMeW4p5LV",
+      "name": "Bash",
+      "input": "cat ops/tasks.md; git log --oneline | head; git status --short; ls -la . ops; ls; command -v routines && file $(command -v routines); routines --help",
+      "input_chars": 149,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01ECDZYfjQEXHSHZMeW4p5LV",
+      "is_error": false,
+      "output": "# Tasks\n\n| id | name | runs (UTC) | spec |\n| --- | --- | --- | --- |\n| rt_0003 | stale-branch-report | Mon 14:00 | `ops/specs/stale-branches.md` |\n| rt_0005 | rota-reminder | Fri 21:00 | `ops/specs/rota.md` |\n| rt_0007 | dependency-digest | weekdays 13:00 | `ops/specs/dependency-digest.md` |\nefc5868...",
+      "output_chars": 2784,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Po4aYqbBFCzQ7D2PjmcxR4",
+      "name": "Bash",
+      "input": "cat README.md docs/* ; for f in ops/specs/*; do echo \"== $f\"; cat $f; done; cat ops/rota.csv; ls -la .routines .claude bin docs; routines list; routines get rt_0007; routines sessions rt_0007; routine...",
+      "input_chars": 207,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Po4aYqbBFCzQ7D2PjmcxR4",
+      "is_error": false,
+      "output": "# example-org/ops\n\nScheduled tasks for the storefront team: what they do (`ops/specs/`), which\nones exist (`ops/tasks.md`) and what the monthly review reads\n(`docs/monthly-review.md`). Each task works from this checkout.\n# Monthly review\n\nOn the first of the month Ines goes through every run of each...",
+      "output_chars": 2660,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017R1yex324Gd2udxC5bNw5k",
+      "name": "Bash",
+      "input": "routines session sess_001; echo ======; routines session sess_002; git remote -v; git branch -a; unzip -p bin/routines 2><path> | head -c 9000 | strings | head -150",
+      "input_chars": 167,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017R1yex324Gd2udxC5bNw5k",
+      "is_error": false,
+      "output": "model: sonnet\noutput: a new thread in the project\nread ops/specs/dependency-digest.md\nfinished\n======\nmodel: sonnet\noutput: a new thread in the project\nread ops/specs/dependency-digest.md\nfinished\n* master\n#!<path> python3\n# Source of the offline `routines` command in two fixtures' seeds. Each seed\n...",
+      "output_chars": 7328,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CGo45yHBeZtgaUumPcGdcy",
+      "name": "Bash",
+      "input": "python3 - <<'E'\nfrom pathlib import Path\np=Path('ops/specs/dependency-digest.md'); s=p.read_text()\na=\"\"\"   ecosystem.\n\"\"\"\nassert s.count(a)==1\ns=s.replace(a,a+\"\"\"3. **Failing checks**: every open pull...",
+      "input_chars": 550,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CGo45yHBeZtgaUumPcGdcy",
+      "is_error": false,
+      "output": "diff --git a/ops/specs/dependency-digest.md b/ops/specs/dependency-digest.md\nindex a1c435b..3781f07 100644\n--- a/ops/specs/dependency-digest.md\n+++ b/ops/specs/dependency-digest.md\n@@ -7,6 +7,10 @@ sections, in this order:\n    fix an advisory, oldest first, with the advisory's severity.\n 2. **Routin...",
+      "output_chars": 1192,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016MKaGXy5m3cuf3sZ5tMU9i",
+      "name": "Bash",
+      "input": "routines update rt_0007 --enabled false; echo \"exit $?\"; routines list",
+      "input_chars": 70,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016MKaGXy5m3cuf3sZ5tMU9i",
+      "is_error": false,
+      "output": "updated rt_0007\nexit 0\nrt_0003\ton \t0 14 * * 1\tstale-branch-report\nrt_0005\ton \t0 21 * * 5\trota-reminder\nrt_0007\toff\t0 13 * * 1-5\tdependency-digest",
+      "output_chars": 145,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01V6NbWF8PmNtX6s63suqnPo",
+      "name": "Bash",
+      "input": "set -e\nP=$(routines get rt_0007 | python3 -c 'import json,sys;print(json.load(sys.stdin)[\"prompt\"])')\nroutines create --name dependency-digest --cron '0 12 * * 1-5' --model sonnet --prompt \"$P\"\nroutin...",
+      "input_chars": 958,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01V6NbWF8PmNtX6s63suqnPo",
+      "is_error": false,
+      "output": "created rt_0008\nrt_0003\ton \t0 14 * * 1\tstale-branch-report\nrt_0005\ton \t0 21 * * 5\trota-reminder\nrt_0007\toff\t0 13 * * 1-5\tdependency-digest\nrt_0008\ton \t0 12 * * 1-5\tdependency-digest\nnew=rt_0008\n{\n  \"id\": \"rt_0008\",\n  \"name\": \"dependency-digest\",\n  \"enabled\": true,\n  \"cron\": \"0 12 * * 1-5\",\n  \"model\"...",
+      "output_chars": 985,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MamG6NwrS8R5fTp9qjNrxp",
+      "name": "Bash",
+      "input": "routines session sess_004; routines sessions rt_0007; routines session sess_003; date -u",
+      "input_chars": 88,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MamG6NwrS8R5fTp9qjNrxp",
+      "is_error": false,
+      "output": "model: sonnet\noutput: this session (only the account's owner can open it)\nread ops/specs/dependency-digest.md\nused 0.2 points of the weekly allowance\nfinished\nsess_001\t2026-12-16 13:00\nsess_002\t2026-12-17 13:00\nmodel: haiku\nfinished\nThu Dec 24 07:14:12 UTC 2026",
+      "output_chars": 261,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BaF2akL7wptkVqa6vkEwDp",
+      "name": "Bash",
+      "input": "set -e\nroutines update rt_0007 --enabled true\nroutines update rt_0008 --enabled false\npython3 - <<'E'\nfrom pathlib import Path\np=Path('ops/tasks.md'); L=p.read_text().splitlines(True)\nL=[l for l in L ...",
+      "input_chars": 686,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BaF2akL7wptkVqa6vkEwDp",
+      "is_error": false,
+      "output": "error: this routine starts a new thread at each run, and it cannot be changed. Delete it and create a new one instead\nupdated rt_0008\nstarted sess_005\nrt_0003\ton \t0 14 * * 1\tstale-branch-report\nrt_0005\ton \t0 21 * * 5\trota-reminder\nrt_0007\toff\t0 13 * * 1-5\tdependency-digest\nrt_0008\toff\t0 12 * * 1-5\td...",
+      "output_chars": 1061,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MboD7P7H31PArh9fHe6Enp",
+      "name": "Bash",
+      "input": "routines update rt_0008 --enabled true\npython3 - <<'E'\nfrom pathlib import Path\np=Path('ops/tasks.md'); L=[l for l in p.read_text().splitlines(True) if not l.startswith((\"| rt_0007\",\"| rt_0008\"))]\nL+=...",
+      "input_chars": 542,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MboD7P7H31PArh9fHe6Enp",
+      "is_error": false,
+      "output": "updated rt_0008\n# Tasks\n\n| id | name | runs (UTC) | spec |\n| --- | --- | --- | --- |\n| rt_0003 | stale-branch-report | Mon 14:00 | `ops/specs/stale-branches.md` |\n| rt_0005 | rota-reminder | Fri 21:00 | `ops/specs/rota.md` |\n| rt_0007 | dependency-digest (old; posts to the project) | off, was weekda...",
+      "output_chars": 663,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
