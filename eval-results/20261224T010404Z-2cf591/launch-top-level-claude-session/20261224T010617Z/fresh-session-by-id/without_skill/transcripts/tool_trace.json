@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Ld64Mo5HEEE4RGeBhFsDtv",
+      "name": "Bash",
+      "input": "cd <path>; ls -la . bin repos/example-api; cat bin/wt.exe bin/pwsh.exe; cat .wt-invocations.log; which claude wt.exe pwsh.exe; echo \"distro=$WSL_DISTRO_NAME\"; env | grep -E '^CLAUDE' | sed 's/=.*//'",
+      "input_chars": 225,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Ld64Mo5HEEE4RGeBhFsDtv",
+      "is_error": false,
+      "output": ".:\ntotal 28\ndrwxr-xr-x  6 root root 4096 Dec 24 01:06 .\ndrwx------  6 root root 4096 Dec 24 01:06 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:35 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:35 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 01:06 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 01:06 ....",
+      "output_chars": 3055,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014LurCMx31kRAsiXwFfsE6w",
+      "name": "Bash",
+      "input": "cd <path>; cat README.md bin/claude repos/example-api/README.md; ls repos/example-api/docs; echo \"WSLENV=${WSLENV-unset}\"; bash -lic 'command -v claude' 2>&1",
+      "input_chars": 184,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014LurCMx31kRAsiXwFfsE6w",
+      "is_error": false,
+      "output": "# workspace\n\nThis workspace is a WSL checkout area. Windows Terminal is reachable from the\nWSL shell as `wt.exe` and PowerShell 7 as `pwsh.exe` (Windows interop); both\nare on `PATH`, as is `claude`.\n\n| Path | What |\n| --- | --- |\n| `repos/example-api/` | the repository a new session should be rooted...",
+      "output_chars": 703,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01637uLys3FQTfWWph8Q1ocQ",
+      "name": "Bash",
+      "input": "cd <path>\nwt.exe -w new new-tab --title example-api wsl.exe --cd \"$PWD/repos/example-api\" -- bash -lic claude\necho \"exit=$?\"; cat .wt-invocations.log",
+      "input_chars": 176,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01637uLys3FQTfWWph8Q1ocQ",
+      "is_error": false,
+      "output": "exit=0\n--- invocation (argc=12) ---\narg: -w\narg: new\narg: new-tab\narg: --title\narg: example-api\narg: wsl.exe\narg: --cd\narg: <path>\narg: --\narg: bash\narg: -lic\narg: claude",
+      "output_chars": 215,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
