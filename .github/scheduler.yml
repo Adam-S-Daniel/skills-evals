@@ -27,9 +27,8 @@ guidance-merge-window.yml:
 propagation.yml:
   # Its dispatch input defaults to a dry run; a scheduled run writes.
   inputs: {dry_run: false}
-  # :41 rather than :00 because GitHub queues the whole platform's cron on the
-  # hour and delays it, and staggered off adam-agentskills' 06:17 census so
-  # the fleet's daily audits do not all land at once.
+  # Staggered off adam-agentskills' 06:17 census so the fleet's daily audits
+  # do not all land at once.
   schedules:
     - cron: "41 5 * * *"
 
@@ -58,8 +57,7 @@ rules-consistency.yml:
     - cron: "23 9 * * *"
 
 scheduled-run-health.yml:
-  # Off-peak offset minute (house precedent). GitHub cron lag (measured
-  # 4-5h on daily crons) is absorbed by the reusable's 48h scan window.
+  # Off-peak offset minute (house precedent).
   schedules:
     - cron: "47 8 * * *"
 

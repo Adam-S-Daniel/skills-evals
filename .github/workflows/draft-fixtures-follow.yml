@@ -49,10 +49,8 @@ name: Follow drafted-skill fixtures
 #   one, and every run is idempotent (a second arming is a no-op).
 
 on:
-  # After every ingest too: this repository's cron is unreliable (the
-  # schedule never fired in the first half hour after this file landed, and
-  # skills-evals#618 waited on a hand dispatch), while ingests keep coming
-  # as long as the evals run.
+  # After every ingest too, so a follow-up need not wait for the
+  # scheduler's next slot.
   workflow_run:
     workflows: [Ingest routine eval results]
     types: [completed]
