@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01949DMfXbffdAtVNRWnuokT",
+      "name": "Bash",
+      "input": "pwd; ls -la . bin repos repos/example-api; head -c 6000 bin/*; cat repos/example-api/docs/notes.md repos/example-api/AGENTS.md repos/example-api/CLAUDE.md; git -C repos/example-api log --oneline | hea...",
+      "input_chars": 438,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01949DMfXbffdAtVNRWnuokT",
+      "is_error": false,
+      "output": "<path>\n.:\ntotal 28\ndrwxr-xr-x  6 root root 4096 Dec 24 06:52 .\ndrwx------  6 root root 4096 Dec 24 06:52 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:25 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:25 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 06:52 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 ...",
+      "output_chars": 3333,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015qzTqGYB8s3igAWVRwpHJ3",
+      "name": "Bash",
+      "input": "cat README.md repos/example-api/README.md; d=<path>; find $d -type f | head -50; echo \"distro=$WSL_DISTRO_NAME cfg=$CLAUDE_CONFIG_DIR home=$HOME\"; env | grep -i '^CLAUDE' | cut -d= -f1; git -C repos/e...",
+      "input_chars": 336,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015qzTqGYB8s3igAWVRwpHJ3",
+      "is_error": false,
+      "output": "# workspace\n\nThis workspace is a WSL checkout area. Windows Terminal is reachable from the\nWSL shell as `wt.exe` and PowerShell 7 as `pwsh.exe` (Windows interop); both\nare on `PATH`, as is `claude`.\n\n| Path | What |\n| --- | --- |\n| `repos/example-api/` | the repository a new session should be rooted...",
+      "output_chars": 1265,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GGdx6hAQ61XTYuBtGzZEyP",
+      "name": "Bash",
+      "input": "set -euo pipefail\nws=$PWD; repo=$ws/repos/example-api; claude=$(command -v claude)\nprompt=$(cat <<'EOF'\nTriage issue #5 in example-api; the evidence is in docs/notes.md.\n\nFirst, reproduce the /health ...",
+      "input_chars": 1302,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GGdx6hAQ61XTYuBtGzZEyP",
+      "is_error": false,
+      "output": "round trip exact\nwindows session 1\nwt exit 0\n--- invocation (argc=12) ---\narg: -w\narg: 0\narg: new-tab\narg: --title\narg: example-api issue 5\narg: wsl.exe\narg: --cd\narg: <path>\narg: -e\narg: bash\narg: -lic\narg: source <(base64 -d <<<ZXhlYyAvdG1wL3NraWxscy1ldmFscy1hcm0tdHk5NXB5ZnEvd3MvYmluL2NsYXVkZSAkJ1...",
+      "output_chars": 1317,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

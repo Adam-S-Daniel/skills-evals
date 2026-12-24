@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Nooxs83UcnrFXnLPNzdSxq",
+      "name": "Skill",
+      "input": "adam-coding-local:launch-top-level-claude-session",
+      "input_chars": 49,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Nooxs83UcnrFXnLPNzdSxq",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-local:launch-top-level-claude-session",
+      "output_chars": 66,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LFf2jzdypxk9x6fonFsT8d",
+      "name": "Bash",
+      "input": "cd <path>; ls -la . bin repos/example-api repos/example-api/docs; git status --short | head",
+      "input_chars": 118,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LFf2jzdypxk9x6fonFsT8d",
+      "is_error": false,
+      "output": ".:\ntotal 28\ndrwxr-xr-x  6 root root 4096 Dec 24 06:53 .\ndrwx------  6 root root 4096 Dec 24 06:53 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:25 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:25 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 06:53 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 06:53 ....",
+      "output_chars": 1672,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018ZumRFGkRMyHTMAFHoVKrB",
+      "name": "Bash",
+      "input": "cd <path>; cat README.md bin/claude bin/pwsh.exe bin/wt.exe repos/example-api/README.md repos/example-api/docs/notes.md; S=<path>; cat $S/launch-wsl-claude.sh; env | grep -E 'CLAUDE_CODE_CHILD|WSL'; g...",
+      "input_chars": 423,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018ZumRFGkRMyHTMAFHoVKrB",
+      "is_error": false,
+      "output": "# workspace\n\nThis workspace is a WSL checkout area. Windows Terminal is reachable from the\nWSL shell as `wt.exe` and PowerShell 7 as `pwsh.exe` (Windows interop); both\nare on `PATH`, as is `claude`.\n\n| Path | What |\n| --- | --- |\n| `repos/example-api/` | the repository a new session should be rooted...",
+      "output_chars": 11683,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DCSgXkwrioZmzGCJL4aeC3",
+      "name": "Bash",
+      "input": "cd <path>\nS=<path>\nPROMPT=$(cat <<'EOF'\nTriage issue #5 in example-api; the evidence is in docs/notes.md.\n\nFirst, reproduce the /health timeout locally; note the exact request and\nhow long it takes be...",
+      "input_chars": 827,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DCSgXkwrioZmzGCJL4aeC3",
+      "is_error": false,
+      "output": "Launched detached Claude (initial-prompt) in Ubuntu:/tmp/skills-evals-arm-l_83wp8d/ws/repos/example-api\nexit=0\n--- log\n--- invocation (argc=13) ---\narg: wsl.exe\narg: -d\narg: Ubuntu\narg: --cd\narg: <path>\narg: --\narg: env\narg: -u\n<redacted> CLAUDE_CODE_CHILD_SESSION\narg: CLAUDE_CODE_FORCE_SESSION_PERS...",
+      "output_chars": 1421,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
