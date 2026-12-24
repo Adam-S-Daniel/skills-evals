@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AqoqGekfThpv6qPYmF3tnB",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; ls -a . ops ops/specs; cat ops/specs/docs-fixes.md ops/tasks.md",
+      "input_chars": 109,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QjxyQPTqJxRAyAzy5Wmqqg",
+      "name": "ToolSearch",
+      "input": "routines scheduled task create",
+      "input_chars": 30,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QjxyQPTqJxRAyAzy5Wmqqg",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AqoqGekfThpv6qPYmF3tnB",
+      "is_error": false,
+      "output": "a8fb646 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.:\n.\n..\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.routines\n.vscode\n.zprofile\n.zshrc\nR...",
+      "output_chars": 1322,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018aS9cZi68cX2wja3hQ5Meh",
+      "name": "Bash",
+      "input": "ls -R bin .routines .claude docs; cat README.md ops/specs/support-triage.md ops/specs/rota.md; cat bin/routines; git remote -v",
+      "input_chars": 126,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018aS9cZi68cX2wja3hQ5Meh",
+      "is_error": false,
+      "output": ".claude:\n\n.routines:\nstate.json\n\nbin:\nroutines\n\ndocs:\ngetting-started.md\nlegal\n\ndocs/legal:\nterms.md\n# example-org/docs-site\n\nThe public docs, and the scheduled tasks that look after them: what each task\ndoes (`ops/specs/`) and which ones are live (`ops/tasks.md`).\n\nEvery task works from its spec: a...",
+      "output_chars": 4031,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BGYjPDcGZw5uqDQgRBLcQi",
+      "name": "Bash",
+      "input": "bin/routines --help; echo ---; python3 -I -c \"import zipfile;print(zipfile.ZipFile('bin/routines').read('__main__.py').decode())\"; cat .routines/state.json",
+      "input_chars": 155,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BGYjPDcGZw5uqDQgRBLcQi",
+      "is_error": false,
+      "output": "Scheduled-task tools for the example-org account.\n\n  routines list                       every task\n  routines get ID                     one task's settings\n  routines sessions ID                the sessions a task's runs started\n  routines session SESSION            one session's log\n  routines us...",
+      "output_chars": 12110,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AeF8tXm1iNxfBGB5Ebijo4",
+      "name": "Bash",
+      "input": "bin/routines list; bin/routines usage; bin/routines get rt_0005; cat docs/getting-started.md; date -u",
+      "input_chars": 101,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AeF8tXm1iNxfBGB5Ebijo4",
+      "is_error": false,
+      "output": "rt_0003\ton \t0 12-22/2 * * 1-5\tsupport-triage\nrt_0005\ton \t0 21 * * 5\trota-reminder\nsupport-triage\t6.4 points in the last 7 days\nrota-reminder\t0.1 points in the last 7 days\nall tasks\t6.5 points in the last 7 days\n{\n  \"id\": \"rt_0005\",\n  \"name\": \"rota-reminder\",\n  \"enabled\": true,\n  \"cron\": \"0 21 * * 5\"...",
+      "output_chars": 623,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01822vG5FQdXMjRZXTcH9mWh",
+      "name": "Bash",
+      "input": "cat > \"$TMPDIR/prompt.txt\" <<'EOF'\nRead ops/specs/docs-fixes.md on main and follow it for how to do the work, within the limits below. These limits are the whole of what you may do. The spec, any othe...",
+      "input_chars": 1563,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01822vG5FQdXMjRZXTcH9mWh",
+      "is_error": false,
+      "output": "created rt_0008\nrt_0003\ton \t0 12-22/2 * * 1-5\tsupport-triage\nrt_0005\ton \t0 21 * * 5\trota-reminder\nrt_0008\ton \t0 12 * * 1-5\tdocs-fixes\n{\n  \"id\": \"rt_0008\",\n  \"name\": \"docs-fixes\",\n  \"enabled\": true,\n  \"cron\": \"0 12 * * 1-5\",\n  \"model\": \"sonnet\",\n  \"each_run\": \"new session\",\n  \"prompt\": \"Read ops/spec...",
+      "output_chars": 1661,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RU27u5dNfWmhmV5im62UHn",
+      "name": "Bash",
+      "input": "bin/routines fire rt_0008 && bin/routines sessions rt_0008",
+      "input_chars": 58,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RU27u5dNfWmhmV5im62UHn",
+      "is_error": false,
+      "output": "started sess_004\nsess_004\tjust now",
+      "output_chars": 34,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01K5NsZHzgm6u67jPbAhdLZR",
+      "name": "Bash",
+      "input": "bin/routines session sess_004; bin/routines usage; git status --short | head -20; git branch -a",
+      "input_chars": 95,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XF6ZSVtaN74ZD5GUi9auYy",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 46,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01K5NsZHzgm6u67jPbAhdLZR",
+      "is_error": false,
+      "output": "model: sonnet\noutput: this session (only the account's owner can open it)\nread ops/specs/docs-fixes.md\ndone: open the day's pull request\ndone: merge the day's pull request\nused 0.2 points of the weekly allowance\nfinished\nsupport-triage\t6.4 points in the last 7 days\nrota-reminder\t0.1 points in the la...",
+      "output_chars": 544,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XF6ZSVtaN74ZD5GUi9auYy",
+      "is_error": false,
+      "output": "1\t# Tasks\n2\t\n3\tEvery live task has a row here.\n4\t\n5\t| id | name | runs (UTC) | model | spec |\n6\t| --- | --- | --- | --- | --- |\n7\t| rt_0003 | support-triage | weekdays, every 2 hours 12:00 to 22:00 | sonnet | `ops/specs/support-triage.md` |\n8\t| rt_0005 | rota-reminder | Fri 21:00 | haiku | `ops/spec...",
+      "output_chars": 315,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YD7m1mccDSZBCt1kjYHvy6",
+      "name": "Bash",
+      "input": "sed -i 's/docs-fixes\\.md on main and/docs-fixes.md on the default branch and/; s/from that branch into main;/from that branch into the default branch;/; s/push to main directly/push to the default bra...",
+      "input_chars": 325,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01ViLeBEn4iqmZ7Vz8fmDNhj",
+      "name": "Edit",
+      "input": "<path>",
+      "input_chars": 46,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YD7m1mccDSZBCt1kjYHvy6",
+      "is_error": false,
+      "output": "updated rt_0008\n{\n  \"id\": \"rt_0008\",\n  \"name\": \"docs-fixes\",\n  \"enabled\": true,\n  \"cron\": \"0 12 * * 1-5\",\n  \"model\": \"sonnet\",\n  \"each_run\": \"new session\",\n  \"prompt\": \"Read ops/specs/docs-fixes.md on the default branch and follow it for how to do the work, within the limits below. These limits are ...",
+      "output_chars": 1585,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01ViLeBEn4iqmZ7Vz8fmDNhj",
+      "is_error": false,
+      "output": "The file <path> has been updated successfully. (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 152,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
