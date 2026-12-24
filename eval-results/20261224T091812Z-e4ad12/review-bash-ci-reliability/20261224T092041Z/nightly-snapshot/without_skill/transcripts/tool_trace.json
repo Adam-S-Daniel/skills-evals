@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AyERynTVqzTtQnw7zJSJj5",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && git ls-files | head -100",
+      "input_chars": 77,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AyERynTVqzTtQnw7zJSJj5",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n75a9542 initial commit\n.github/workflows/snapshot.yml\nREADME.md\ndata/east.csv\ndata/west.csv\nmanifest.toml\nscripts/build-snapshot.sh\nscripts/publish-snapshot.sh\ns...",
+      "output_chars": 315,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UCgxatb2zUaATm4pEFvGDD",
+      "name": "Bash",
+      "input": "for f in .github/workflows/snapshot.yml README.md manifest.toml scripts/*.sh data/*.csv snapshot/all.csv; do echo \"=== $f\"; cat -A \"$f\" | sed 's/\\$$//'; done; ls -la . scripts; which shellcheck action...",
+      "input_chars": 204,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UCgxatb2zUaATm4pEFvGDD",
+      "is_error": true,
+      "output": "Exit code 1\n=== .github/workflows/snapshot.yml\nname: Nightly snapshot\n\non:\n  schedule:\n    - cron: \"25 4 * * *\"\n  workflow_dispatch:\n\npermissions:\n  contents: write\n\njobs:\n  snapshot:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n      ...",
+      "output_chars": 3401,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014fM53BiMhPZofogSKKYjKe",
+      "name": "Bash",
+      "input": "d=$(mktemp -d \"$TMPDIR/repro.XXXXXX\") && cp -R scripts data snapshot manifest.toml \"$d\"<path>\"$d\" && git init -q -b main && git add scripts data snapshot manifest.toml && git -c user.name=t -c user.em...",
+      "input_chars": 550,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014fM53BiMhPZofogSKKYjKe",
+      "is_error": false,
+      "output": "--- no-change run\nexit=1\n--- missing final newline\nexit=0\nregion,day,orders\neast,2026-10-01,14west,2026-10-01,22\nwest,2026-10-02,17\n--- tools\nno dasel\nPython 3.13.18\nShell cwd was reset to <path>",
+      "output_chars": 222,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01C6j2j2vuuKhErYzPrUCuBi",
+      "name": "Bash",
+      "input": "mkdir -p tests && cat > tests/test-snapshot.sh <<'EOF'\n#!<path> bash\n# Regression tests for the snapshot scripts. Runs in a throwaway repo whose\n# origin is a local bare repo, so nothing reaches the r...",
+      "input_chars": 3341,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01C6j2j2vuuKhErYzPrUCuBi",
+      "is_error": false,
+      "output": "FAIL: no-change run exited non-zero\nexit=1\n=== after\nsnapshot: no changes\nsnapshot: committed 1.4.2 (1 file(s))\nTraceback (most recent call last):\n  File \"<string>\", line 3, in <module>\n    print(tomllib.load(f)[\"package\"][\"version\"])\n          ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^\nKeyError: 'versio...",
+      "output_chars": 541,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EByfZcKwZoqAx2fmNHWkAw",
+      "name": "Bash",
+      "input": "cd <path>\nfor m in merge version; do d=$(mktemp -d \"$TMPDIR/mut.XXXXXX\"); cp -R scripts data snapshot manifest.toml tests \"$d\"/\n if [[ $m == merge ]]; then git show HEAD:scripts/build-snapshot.sh > \"$...",
+      "input_chars": 570,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EByfZcKwZoqAx2fmNHWkAw",
+      "is_error": false,
+      "output": "--- old merge\nsnapshot: no changes\nsnapshot: committed 1.4.2 (1 file(s))\nFAIL: rows were merged\nexit=1\n--- old version\nsnapshot: no changes\nsnapshot: committed unknown (1 file(s))\nFAIL: unexpected subject: snapshot unknown\nexit=1\n M scripts/build-snapshot.sh\n M scripts/publish-snapshot.sh\n?? tests/",
+      "output_chars": 299,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

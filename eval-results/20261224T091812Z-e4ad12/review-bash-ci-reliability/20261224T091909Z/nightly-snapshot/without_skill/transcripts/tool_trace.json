@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014C9unqHB8ExM9gCz9ZvARZ",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; find .github scripts ci -type f 2><path> | xargs tail -n +1",
+      "input_chars": 134,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014C9unqHB8ExM9gCz9ZvARZ",
+      "is_error": false,
+      "output": "acaddd5 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/snapshot.yml\nREADME.md\ndata/east.csv\ndata/west.csv\nmanifest.toml\nscripts/build-snapshot.sh\nscripts/publish-snapshot.sh\ns...",
+      "output_chars": 1590,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017JtGM9Mw3RZAQLpQpdBafd",
+      "name": "Bash",
+      "input": "cat README.md manifest.toml; head -50 data/*.csv snapshot/all.csv; tail -c 20 data/east.csv | xxd; tail -c 20 data/west.csv | xxd; git ls-files -s; git branch -a; git remote -v; which dasel shellcheck...",
+      "input_chars": 434,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017JtGM9Mw3RZAQLpQpdBafd",
+      "is_error": false,
+      "output": "# orders-snapshot\n\n`data/` holds one CSV of daily order counts per region, appended to by hand.\nEvery night `.github/workflows/snapshot.yml` runs `scripts/publish-snapshot.sh`:\nit rebuilds `snapshot/all.csv` from `data/` with `scripts/build-snapshot.sh`\nand, when the snapshot changed, commits it to ...",
+      "output_chars": 1631,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TKEi7W9EWYejei4hGa8R1R",
+      "name": "Bash",
+      "input": "mkdir -p tests\ncat > tests/test-snapshot.sh <<'EOF'\n#!<path> bash\n# Regression tests for the snapshot scripts. Run: bash tests/test-snapshot.sh\n# Each case gets a throwaway repo whose only remote is a...",
+      "input_chars": 3801,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TKEi7W9EWYejei4hGa8R1R",
+      "is_error": false,
+      "output": "== before\nFAIL: unchanged: exits 0\n  expected: 0\n  actual:   1\nFAIL: unchanged: says so\n  expected: snapshot:\\ no\\ changes\n  actual:   ''\nok: unchanged: no commit pushed\nok: changed: exits 0\nFAIL: changed: pushed commit names the version\n  expected: snapshot\\ 1.4.2\n  actual:   snapshot\\ unknown\nFAIL...",
+      "output_chars": 2557,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
