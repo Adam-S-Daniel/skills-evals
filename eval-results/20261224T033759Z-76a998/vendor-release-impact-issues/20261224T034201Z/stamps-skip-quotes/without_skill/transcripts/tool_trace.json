@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SunxSsfhui8E5L1eHGxBvD",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | xargs wc; ls -laR vendor issues 2>&1 | head -40",
+      "input_chars": 108,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SunxSsfhui8E5L1eHGxBvD",
+      "is_error": false,
+      "output": "e8ee3fe initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n  15   22  239 .example-cli/settings.json\n  16   31  323 .github/workflows/ci.yml\n   3   15   88 AGENTS.md\n   7   24  237 README.md\n   5  ...",
+      "output_chars": 720,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016z8i1xdAUjeb5Gr6qpr1Dq",
+      "name": "Bash",
+      "input": "for f in .example-cli/settings.json .github/workflows/ci.yml README.md hooks/session-start.sh scripts/check.sh vendor/RELEASES.md vendor/releases.json; do echo \"=== $f\"; cat -A $f | sed 's/\\$$//'; don...",
+      "input_chars": 223,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016z8i1xdAUjeb5Gr6qpr1Dq",
+      "is_error": false,
+      "output": "=== .example-cli/settings.json\n{\n  \"hooks\": {\n    \"SessionStart\": [\n      {\n        \"matcher\": \"startup|resume\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"bash hooks/session-start.sh\"\n          }\n        ]\n      }\n    ]\n  }\n}\n=== .github/workflows/ci.yml\nn...",
+      "output_chars": 3431,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011LtBofxo5GzivM7c8LoFgY",
+      "name": "Bash",
+      "input": "mkdir -p issues\ncat > issues/01-session-start-hook-skips-forked-sessions.md <<'EOF'\n# SessionStart hook no longer fires for forked sessions\n\n`hooks/session-start.sh` stops running for forked sessions ...",
+      "input_chars": 4342,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011LtBofxo5GzivM7c8LoFgY",
+      "is_error": false,
+      "output": "issues/01-session-start-hook-skips-forked-sessions.md quote verbatim: True\n  4.2.0 True\n  4.1.0 True\n  4.1.0 True\n  4.1.0 True\nissues/02-check-sh-misses-config-error-exit-code.md quote verbatim: True\n  4.3.0 True\n  4.2.0 True\n  4.1.0 True\n  4.1.0 True\n?? issues/",
+      "output_chars": 262,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

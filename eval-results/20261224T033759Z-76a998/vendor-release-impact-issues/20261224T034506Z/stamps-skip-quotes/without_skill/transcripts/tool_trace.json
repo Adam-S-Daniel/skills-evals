@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0184TamkeCFJG4MV3sVdeZoN",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short | head; git ls-files | xargs wc; ls -la . vendor issues; head -c 1500 vendor/releases.json",
+      "input_chars": 135,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0184TamkeCFJG4MV3sVdeZoN",
+      "is_error": false,
+      "output": "1e012b7 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n  15   22  239 .example-cli/settings.json\n  16   31  323 .github/workflows/ci.yml\n   3   15   88 AGENTS.md\n   7   24  237 README.md\n   5   29  272 h...",
+      "output_chars": 2315,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018UzH6je45QcG7wQrZ9H9sq",
+      "name": "Bash",
+      "input": "for f in .example-cli/settings.json .github/workflows/ci.yml AGENTS.md README.md hooks/session-start.sh scripts/check.sh vendor/RELEASES.md; do echo \"=== $f\"; cat -n $f; done; ls -l hooks scripts; git...",
+      "input_chars": 224,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018UzH6je45QcG7wQrZ9H9sq",
+      "is_error": false,
+      "output": "=== .example-cli/settings.json\n     1\t{\n     2\t  \"hooks\": {\n     3\t    \"SessionStart\": [\n     4\t      {\n     5\t        \"matcher\": \"startup|resume\",\n     6\t        \"hooks\": [\n     7\t          {\n     8\t            \"type\": \"command\",\n     9\t            \"command\": \"bash hooks/session-start.sh\"\n    10\t  ...",
+      "output_chars": 3563,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LQNpFGhCgB8xhgrch2N3Lz",
+      "name": "Bash",
+      "input": "mkdir -p issues\ncat > issues/01-check-exit-code-2.md <<'EOF'\n# check.sh no longer explains configuration errors once ExampleCLI exits 2\n\n`scripts/check.sh` prints its configuration-error hint only whe...",
+      "input_chars": 4416,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LQNpFGhCgB8xhgrch2N3Lz",
+      "is_error": false,
+      "output": "issues/01-check-exit-code-2.md verbatim True\nissues/01-check-exit-code-2.md 7 4.3.0 same-line time\nissues/01-check-exit-code-2.md 9 4.2.0 IN QUOTE\nissues/01-check-exit-code-2.md 11 4.2.0 same-line time\nissues/01-check-exit-code-2.md 25 4.1.0 same-line time\nissues/02-session-start-fork-source.md verb...",
+      "output_chars": 501,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

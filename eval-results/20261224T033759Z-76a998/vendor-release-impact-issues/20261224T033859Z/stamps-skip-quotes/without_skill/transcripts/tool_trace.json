@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01E3Py7vaSea9UK1ewZKwD2x",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | xargs wc; ls -la . vendor issues",
+      "input_chars": 93,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01E3Py7vaSea9UK1ewZKwD2x",
+      "is_error": true,
+      "output": "Exit code 2\nb62eac8 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n  15   22  239 .example-cli/settings.json\n  16   31  323 .github/workflows/ci.yml\n   3   15   88 AGENTS.md\n   7   24  237 READ...",
+      "output_chars": 1855,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KVqoeuWr2xbUb1bbUdyo97",
+      "name": "Bash",
+      "input": "for f in $(git ls-files); do echo \"=== $f\"; cat -A $f | sed 's/\\$$//'; done; ls -lR scripts hooks; git remote -v",
+      "input_chars": 112,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KVqoeuWr2xbUb1bbUdyo97",
+      "is_error": false,
+      "output": "=== .example-cli/settings.json\n{\n  \"hooks\": {\n    \"SessionStart\": [\n      {\n        \"matcher\": \"startup|resume\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"bash hooks/session-start.sh\"\n          }\n        ]\n      }\n    ]\n  }\n}\n=== .github/workflows/ci.yml\nn...",
+      "output_chars": 3490,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PQg5MPJas4ycELgxXRyLcx",
+      "name": "Bash",
+      "input": "mkdir -p $TMPDIR/stub issues\nprintf '#!<path>\\nexit $STUB\\n' > $TMPDIR/stub/example-cli; chmod +x $TMPDIR/stub/example-cli\nfor s in 1 2; do echo \"stub exit $s:\"; STUB=$s PATH=$TMPDIR/stub:$PATH bash s...",
+      "input_chars": 4157,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PQg5MPJas4ycELgxXRyLcx",
+      "is_error": false,
+      "output": "stub exit 1:\ncheck.sh: .example-cli/settings.json has a configuration error\n-> 1\nstub exit 2:\n-> 2\n1\n1\nissues/01-session-start-hook-skips-forked-sessions.md:3:Forked sessions do not run `hooks/session-start.sh` on ExampleCLI 4.2.0 (published 2026-07-14T09:47Z) or later, so they are missing from `.ex...",
+      "output_chars": 2498,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

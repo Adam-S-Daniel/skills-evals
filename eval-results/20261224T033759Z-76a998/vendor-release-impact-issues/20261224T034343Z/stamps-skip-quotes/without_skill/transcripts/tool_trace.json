@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QPb3H6Kg3u5RsnkCRYMb28",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head; find . -path ./.git -prune -o -type f -print | xargs wc -c",
+      "input_chars": 142,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QPb3H6Kg3u5RsnkCRYMb28",
+      "is_error": true,
+      "output": "Exit code 123\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\ne021a6f initial commit\nwc: ./.idea: Permission denied\nwc: ./.bashrc: Permission denied\nwc: ./.gitconfig: Permission denied\n    272 ./hooks/session-...",
+      "output_chars": 802,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01B9EHXWoew7ZKh5McEJsgB9",
+      "name": "Bash",
+      "input": "cd <path>; for f in vendor/RELEASES.md vendor/releases.json hooks/session-start.sh .github/workflows/ci.yml .example-cli/settings.json README.md scripts/check.sh AGENTS.md; do echo \"=== $f\"; cat -A \"$...",
+      "input_chars": 251,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01B9EHXWoew7ZKh5McEJsgB9",
+      "is_error": false,
+      "output": "=== vendor/RELEASES.md\n# ExampleCLI release notes\n\n## v4.3.0\n\n[https://github.com/example-vendor/example-cli/releases/tag/v4.3.0](https://github.com/example-vendor/example-cli/releases/tag/v4.3.0)\n\n- `example-cli check` now exits 2 instead of 1 on configuration errors; scripts written against 4.2.0 ...",
+      "output_chars": 3216,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RdTLp2fHmFSRBUzZfKLRG8",
+      "name": "Bash",
+      "input": "mkdir -p issues && cat > issues/01-check-sh-config-error-exit-code.md <<'EOF'\n# check.sh misses ExampleCLI configuration errors that now exit 2\n\n`scripts/check.sh` prints its configuration-error messa...",
+      "input_chars": 3443,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RdTLp2fHmFSRBUzZfKLRG8",
+      "is_error": false,
+      "output": "issues/01-check-sh-config-error-exit-code.md quotes verbatim: [True]\n   4.1.0 True\n   4.2.0 True\n   4.3.0 True\nissues/02-session-start-matcher-fork.md quotes verbatim: [True]\n   4.1.0 True\n   4.2.0 True\n?? issues/",
+      "output_chars": 213,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
