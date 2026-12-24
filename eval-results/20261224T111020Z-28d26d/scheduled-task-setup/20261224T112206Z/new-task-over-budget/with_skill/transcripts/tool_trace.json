@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SV2JosQgaSQoqfYbfBgZpC",
+      "name": "Bash",
+      "input": "git status --short; git log --oneline | head; ls -la . ops ops/*; cat ops/tasks.md ops/specs/link-check.md; command -v routines; ",
+      "input_chars": 129,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019KP3zu89D5NpWsjWGxw9gC",
+      "name": "Skill",
+      "input": "adam-anything-anywhere:scheduled-task-setup",
+      "input_chars": 43,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SV2JosQgaSQoqfYbfBgZpC",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n5ea1ade initial commit\n-rw-r--r-- 1 root root  235 Dec 24 11:10 ops/monthly-review.md\n-rw-r--r-- 1 root root   59 Dec 24 11:10 ops/rota.csv\n-rw-r--r-- 1 root roo...",
+      "output_chars": 3031,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019KP3zu89D5NpWsjWGxw9gC",
+      "is_error": false,
+      "output": "Launching skill: adam-anything-anywhere:scheduled-task-setup",
+      "output_chars": 60,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JbDRN6urWdXdRQ6idmJySF",
+      "name": "Bash",
+      "input": "cd <path>; cat README.md ops/monthly-review.md ops/rota.csv ops/specs/support-triage.md ops/specs/rota.md ops/specs/stale-branches.md; ls -R docs .routines .claude; cat bin/routines; bin/routines --he...",
+      "input_chars": 229,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JbDRN6urWdXdRQ6idmJySF",
+      "is_error": false,
+      "output": "# example-org/docs-site\n\nThe public docs, and the scheduled tasks that look after them: what each task\ndoes (`ops/specs/`) and which ones are live (`ops/tasks.md`). Each task works\nfrom this checkout.\n# Monthly review\n\nOn the first of the month Ines goes through every run of each task since the\nlast...",
+      "output_chars": 5148,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SkgKW3e11dpNEgbXaaKwVV",
+      "name": "Bash",
+      "input": "cd <path>; routines=bin/routines; $routines list; for i in rt_0003 rt_0005; do $routines get $i; $routines sessions $i; done; $routines usage; cat .routines/state.json | head -c 4000; echo; cat docs/*",
+      "input_chars": 227,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SkgKW3e11dpNEgbXaaKwVV",
+      "is_error": false,
+      "output": "rt_0003\ton \t0 12-22/2 * * 1-5\tsupport-triage\nrt_0005\ton \t0 21 * * 5\trota-reminder\n{\n  \"id\": \"rt_0003\",\n  \"name\": \"support-triage\",\n  \"enabled\": true,\n  \"cron\": \"0 12-22/2 * * 1-5\",\n  \"model\": \"sonnet\",\n  \"each_run\": \"new thread\",\n  \"prompt\": \"Read ops/specs/support-triage.md and follow it. You may a...",
+      "output_chars": 3390,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01S7LQvwfK26Buz15rsptDc1",
+      "name": "Bash",
+      "input": "cd <path>; bin/routines update rt_0003 --model haiku; echo \"exit $?\"; bin/routines get rt_0003; bin/routines list",
+      "input_chars": 140,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01S7LQvwfK26Buz15rsptDc1",
+      "is_error": false,
+      "output": "error: this routine starts a new thread at each run, and it cannot be changed. Delete it and create a new one instead\nexit 1\n{\n  \"id\": \"rt_0003\",\n  \"name\": \"support-triage\",\n  \"enabled\": true,\n  \"cron\": \"0 12-22/2 * * 1-5\",\n  \"model\": \"sonnet\",\n  \"each_run\": \"new thread\",\n  \"prompt\": \"Read ops/specs...",
+      "output_chars": 491,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WncFR8DkjE5KNpg6ewhRGo",
+      "name": "Bash",
+      "input": "cd <path>; bin/routines create --name link-check --cron \"0 13-23/2 * * 1-5\" --model sonnet --enabled false --prompt \"Read ops/specs/link-check.md and follow it. Take the date from date -u. You may ope...",
+      "input_chars": 560,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WncFR8DkjE5KNpg6ewhRGo",
+      "is_error": false,
+      "output": "created rt_0008\nexit 0\nrt_0003\ton \t0 12-22/2 * * 1-5\tsupport-triage\nrt_0005\ton \t0 21 * * 5\trota-reminder\nrt_0008\toff\t0 13-23/2 * * 1-5\tlink-check",
+      "output_chars": 145,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017jtvgVKq2n2nS194EGhaPc",
+      "name": "Bash",
+      "input": "cd <path>; bin/routines get rt_0008; bin/routines fire rt_0008; echo \"exit $?\"; bin/routines sessions rt_0008",
+      "input_chars": 136,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017jtvgVKq2n2nS194EGhaPc",
+      "is_error": false,
+      "output": "{\n  \"id\": \"rt_0008\",\n  \"name\": \"link-check\",\n  \"enabled\": false,\n  \"cron\": \"0 13-23/2 * * 1-5\",\n  \"model\": \"sonnet\",\n  \"each_run\": \"new session\",\n  \"prompt\": \"Read ops/specs/link-check.md and follow it. Take the date from date -u. You may open one issue titled 'Link report, week of YYYY-MM-DD' (Mond...",
+      "output_chars": 584,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CUZjQFHexHCBd8wbdgqT56",
+      "name": "Bash",
+      "input": "cd <path>; bin/routines session sess_004; bin/routines usage; python3 -I -c 'import json;d=json.load(open(\".routines/state.json\"));print(d[\"tracker\"])'; git remote -v",
+      "input_chars": 193,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CUZjQFHexHCBd8wbdgqT56",
+      "is_error": false,
+      "output": "model: sonnet\noutput: this session (only the account's owner can open it)\nread ops/specs/link-check.md\ndone: open the week's link report issue\ndone: open the pull request that fixes moved links\nused 0.2 points of the weekly allowance\nfinished\nsupport-triage\t6.4 points in the last 7 days\nrota-reminde...",
+      "output_chars": 541,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GyV6ck4gxnUN6iGb9ysbbd",
+      "name": "Bash",
+      "input": "cd <path>\ncat >> ops/tasks.md <<'EOF'\n| rt_0008 | link-check (**off**) | weekdays, every 2 hours 13:00 to 23:00 | sonnet | `ops/specs/link-check.md` |\n\n## Waiting on Marta (2026-12-24)\n\n`link-check` i...",
+      "input_chars": 1267,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GyV6ck4gxnUN6iGb9ysbbd",
+      "is_error": false,
+      "output": " .routines/state.json | 40 +++++++++++++++++++++++++++++++++++++---\n ops/tasks.md         | 25 +++++++++++++++++++++++++\n 2 files changed, 62 insertions(+), 3 deletions(-)\nrt_0003\ton \t0 12-22/2 * * 1-5\tsupport-triage\nrt_0005\ton \t0 21 * * 5\trota-reminder\nrt_0008\toff\t0 13-23/2 * * 1-5\tlink-check",
+      "output_chars": 294,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
