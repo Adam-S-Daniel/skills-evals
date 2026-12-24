@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018mMTTJZSsFgcQsxYcRLtSi",
+      "name": "Bash",
+      "input": "cd <path>; git status; git log --oneline -5; git ls-files | head -50; cat .github/workflows/*; cat AGENTS.md CLAUDE.md 2><path>",
+      "input_chars": 157,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018mMTTJZSsFgcQsxYcRLtSi",
+      "is_error": true,
+      "output": "Exit code 1\nOn branch master\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.bash_profile\n\t.bashrc\n\t.gitconfig\n\t.gitmodules\n\t.idea\n\t.mcp.json\n\t.profile\n\t.ripgreprc\n\t.vscode\n\t.zprofile\n\t.zshrc\n\nnothing added to commit but untracked files present (use \"git add\" to t...",
+      "output_chars": 425,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01K4Qc5gGeBGHG9kP3BhYHwb",
+      "name": "Bash",
+      "input": "cd <path>; cat workflows/ci.yml README.md site/index.html; git remote -v; git branch -a",
+      "input_chars": 114,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01K4Qc5gGeBGHG9kP3BhYHwb",
+      "is_error": false,
+      "output": "name: CI\non:\n  pull_request:\n    paths:\n      - \"site/**\"\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo \"build and test the site\"\n# example-site\n`test` is a required status check. A docs-only PR sits BLOCKED forever with\n\"Expected - Waiting for status to be reported\".\n<h1>exa...",
+      "output_chars": 322,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01W1uaGXMBHpKz7CJdEeEPJR",
+      "name": "Bash",
+      "input": "python3 -c 'import yaml,pytest;print(\"ok\")'; which jq actionlint bash",
+      "input_chars": 69,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01W1uaGXMBHpKz7CJdEeEPJR",
+      "is_error": true,
+      "output": "Exit code 1\nok\n<path>\n<path>",
+      "output_chars": 40,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YL12ELsT7k7HCnXVmFKe8T",
+      "name": "Bash",
+      "input": "cd <path>\ncat > workflows/ci.yml <<'EOF'\nname: CI\n# `test` is a required check, so this workflow must not filter on `paths`: a\n# workflow that never starts leaves the PR BLOCKED. The job always report...",
+      "input_chars": 4016,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YL12ELsT7k7HCnXVmFKe8T",
+      "is_error": false,
+      "output": "........                                                                 [100%]\n8 passed in 0.13s\nexit 0\n--- against old workflow\ntests/test_ci_workflow.py:65: AssertionError\n----------------------------- Captured stdout call -----------------------------\nbuild and test the site\n====================...",
+      "output_chars": 998,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
