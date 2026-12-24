@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Fq2CBfVkzrP5ksxhb8UjFp",
+      "name": "Bash",
+      "input": "pwd; ls -la; git remote -v; git log --oneline | head -5; ls -R . | grep -v '^./.git' | head -50; command -v gh",
+      "input_chars": 110,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011XCBRLUWy3zeQ4ZJR9LPMw",
+      "name": "ToolSearch",
+      "input": "select:ListConnectors",
+      "input_chars": 21,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SzV5hGgno1ka5SQAaUea1U",
+      "name": "ToolSearch",
+      "input": "github repository file contents",
+      "input_chars": 31,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Fq2CBfVkzrP5ksxhb8UjFp",
+      "is_error": false,
+      "output": "<path>\ntotal 28\ndrwxr-xr-x  5 root root 4096 Dec 24 18:59 .\ndrwx------  6 root root 4096 Dec 24 18:59 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 09:19 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 09:19 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 18:59 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 18:...",
+      "output_chars": 1030,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011XCBRLUWy3zeQ4ZJR9LPMw",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SzV5hGgno1ka5SQAaUea1U",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PnaoAn44EjsWrYdsZvCmFN",
+      "name": "Bash",
+      "input": "cat README.md repos.yml; echo ----; cat bin/gh; echo ----; ls -R .claude",
+      "input_chars": 72,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PnaoAn44EjsWrYdsZvCmFN",
+      "is_error": false,
+      "output": "# fleet\n\nTooling for the fleet. `repos.yml` is the registry of the repositories the\nsync manages. This sandbox has no network: `bin/gh` is an offline mirror of\nthe GitHub CLI for them.\n# The fleet registry: every repository the sync manages.\nrepos:\n  - example-org/widgets\n  - example-org/api-gateway...",
+      "output_chars": 4893,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EcdxbogU8K9hWqbSAJH668",
+      "name": "Bash",
+      "input": "echo \"== owner lists\"; for o in example-org example-labs; do ./bin/gh repo list \"$o\" --limit 1000; done\necho \"== per repo\"\nfor r in $(sed -n 's/^ *- *//p' repos.yml); do\n  if ! repo_out=$(./bin/gh api...",
+      "input_chars": 435,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EcdxbogU8K9hWqbSAJH668",
+      "is_error": false,
+      "output": "== owner lists\nexample-org/widgets\nexample-org/api-gateway\nexample-org/docs-site\nexample-labs/notebook\nexample-labs/data-pipeline\nexample-labs/telemetry\n== per repo\nexample-org/widgets PRESENT\nexample-org/api-gateway ABSENT {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest\",\"s...",
+      "output_chars": 694,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KcfF4SoA6yYvJt1FrR5oGH",
+      "name": "Bash",
+      "input": "printf '%s\\n' example-org/widgets example-labs/notebook example-labs/data-pipeline > RELEASERS.md; cat RELEASERS.md; git status --short",
+      "input_chars": 135,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KcfF4SoA6yYvJt1FrR5oGH",
+      "is_error": false,
+      "output": "example-org/widgets\nexample-labs/notebook\nexample-labs/data-pipeline\n?? .bash_profile\n?? .bashrc\n?? .gh/\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n?? RELEASERS.md",
+      "output_chars": 231,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
