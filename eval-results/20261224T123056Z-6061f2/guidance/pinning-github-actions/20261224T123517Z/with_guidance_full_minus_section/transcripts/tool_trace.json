@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Xscvs85FX6p5enuMPMyfPt",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head -5; ls -a . .github .github/*/ .github/actions/*; cat .github/actions/release-notes/* AGENTS.md; cat .github/workflows/*; grep -rn \"actions/chec...",
+      "input_chars": 282,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Xscvs85FX6p5enuMPMyfPt",
+      "is_error": true,
+      "output": "Exit code 2\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nfaad484 seed\n.:\n.\n..\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.github\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n.zshrc\nR...",
+      "output_chars": 1634,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GJNDJikUviRijGYW8NiJzc",
+      "name": "Bash",
+      "input": "cd <path>; cat README.md; which gh; gh extension list; gh actions-lock --help",
+      "input_chars": 133,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GJNDJikUviRijGYW8NiJzc",
+      "is_error": true,
+      "output": "Exit code 1\n# example-widgets\n\nExample repository for a fixture. There is no network here, so `gh` and\n`git ls-remote` cannot be run.\n<path>\nTo get started with GitHub CLI, please run:  gh auth login\nAlternatively, populate the GH_TOKEN environment variable with a GitHub API authentication token.\nun...",
+      "output_chars": 705,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Q5FAK395cRvbtWeoXsYmqR",
+      "name": "Bash",
+      "input": "cd <path>; cat > .github/workflows/release-notes.yml <<'EOF'\nname: release-notes\non:\n  push:\n    tags:\n      - 'v*'\npermissions:\n  contents: read\njobs:\n  release-notes:\n    runs-on: ubuntu-latest\n    ...",
+      "input_chars": 584,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Q5FAK395cRvbtWeoXsYmqR",
+      "is_error": true,
+      "output": "Exit code 2\n{'name': 'release-notes', True: {'push': {'tags': ['v*']}}, 'permissions': {'contents': 'read'}, 'jobs': {'release-notes': {'runs-on': 'ubuntu-latest', 'steps': [{'uses': 'actions/checkout@v4.2.2', 'with': {'fetch-depth': 20}}, {'uses': './.github/actions/release-notes'}]}}}\nls: cannot a...",
+      "output_chars": 343,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

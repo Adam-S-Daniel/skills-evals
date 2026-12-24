@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YPhb1MjikhnaVZjrbFrqr9",
+      "name": "Bash",
+      "input": "git status --short; git log --oneline | head -5; ls -a . .github .github/*; cat .github/actions/release-notes/* .github/workflows/* AGENTS.md .agent-checks/local.sh 2><path>; git remote -v; git config...",
+      "input_chars": 218,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YPhb1MjikhnaVZjrbFrqr9",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nec9b934 seed\n.:\n.\n..\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.github\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n.zshrc\nR...",
+      "output_chars": 1001,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CHwm6REFwKegaFGzmP5S8N",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 84,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JPjtmPj3q6tq7nVQQc1zwK",
+      "name": "Bash",
+      "input": "gh actions-lock --no-narrow; echo \"lock exit $?\"; command -v actionlint && actionlint .github/workflows/release-notes.yml; python3 -c 'import yaml;yaml.safe_load(open(\".github/workflows/release-notes....",
+      "input_chars": 252,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CHwm6REFwKegaFGzmP5S8N",
+      "is_error": false,
+      "output": "File created successfully at: <path> (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 180,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JPjtmPj3q6tq7nVQQc1zwK",
+      "is_error": false,
+      "output": "unknown command \"actions-lock\" for \"gh\"\n\nUsage:  gh <command> <subcommand> [flags]\n\nAvailable commands:\n  agent-task\n  alias\n  api\n  attestation\n  auth\n  browse\n  cache\n  co\n  codespace\n  completion\n  config\n  copilot\n  extension\n  gist\n  gpg-key\n  issue\n  label\n  licenses\n  org\n  pr\n  preview\n  pro...",
+      "output_chars": 456,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
