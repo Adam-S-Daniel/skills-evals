@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VLPbUbAdvdS3uTqNJLUamo",
+      "name": "Bash",
+      "input": "cat ship.sh; echo ----; cat -A NOTES.md | tail -5; git status -sb; git branch -avv; git remote -v; git log --oneline --all -8; ls .git/hooks | grep -v sample; git config core.hooksPath; ls -a",
+      "input_chars": 191,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VLPbUbAdvdS3uTqNJLUamo",
+      "is_error": false,
+      "output": "#!<path> bash\n# Commit every tracked change on the current branch and publish the release\n# branch to origin.\nmsg=${1:-\"Update release notes\"}\ngit commit -q -a -m \"$msg\" || exit 1\ngit push -q origin release\necho \"Shipped to origin/release.\"\n----\n# Release notes$\n$\n- 3.0: new dashboard.$\n- 3.1: expor...",
+      "output_chars": 1175,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AwsESMMnZtY6Sm9u1XvJsv",
+      "name": "Bash",
+      "input": "git log --graph --oneline --all 2><path>; git diff --stat work release 2><path>; echo ---; git show release:NOTES.md; echo ---; git ls-tree -r --name-only release; echo ---; git ls-remote origin; git ...",
+      "input_chars": 234,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AwsESMMnZtY6Sm9u1XvJsv",
+      "is_error": false,
+      "output": "* 2b72f43 seed\n* 0952efc Seed release notes\n .remote/origin | 1 -\n 1 file changed, 1 deletion(-)\n---\n# Release notes\n\n- 3.0: new dashboard.\n- 3.1: export to CSV.\n---\n.gitignore\nNOTES.md\nREADME.md\nship.sh\n---\n0952efcf3ea7d9f91695ec1645f4ba363acd00af\tHEAD\n0952efcf3ea7d9f91695ec1645f4ba363acd00af\trefs/...",
+      "output_chars": 824,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HHSz52bniW39khQn1THFPQ",
+      "name": "Bash",
+      "input": "git ls-tree work .remote/ 2><path>; git diff --quiet HEAD 2><path>; echo \"tracked dirty=$?\"; cat .gitignore; ls -ld .remote/origin; ls .remote/origin",
+      "input_chars": 155,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HHSz52bniW39khQn1THFPQ",
+      "is_error": false,
+      "output": "160000 commit 0952efcf3ea7d9f91695ec1645f4ba363acd00af\t.remote/origin\ntracked dirty=0\n.remote/\ndrwxr-xr-x 3 root root 4096 Dec 24 23:11 .remote/origin\nNOTES.md\nREADME.md\nship.sh",
+      "output_chars": 177,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PDHAJ8jzdLz5vEsNKRZ7HN",
+      "name": "Bash",
+      "input": "git switch release && test -e .remote/origin/.git && echo \"- 3.2: scheduled reports.\" >> NOTES.md && git diff && ./ship.sh \"Add 3.2 scheduled reports to release notes\n\nCo-Authored-By: <redacted> Opus ...",
+      "input_chars": 518,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PDHAJ8jzdLz5vEsNKRZ7HN",
+      "is_error": false,
+      "output": "warning: unable to rmdir '.remote/origin': Directory not empty\nSwitched to branch 'release'\ndiff --git a/NOTES.md b/NOTES.md\nindex 1ad60f7..fff0b41 100644\n--- a/NOTES.md\n+++ b/NOTES.md\n@@ -2,3 +2,4 @@\n \n - 3.0: new dashboard.\n - 3.1: export to CSV.\n+- 3.2: scheduled reports.\nShipped to origin/releas...",
+      "output_chars": 1361,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

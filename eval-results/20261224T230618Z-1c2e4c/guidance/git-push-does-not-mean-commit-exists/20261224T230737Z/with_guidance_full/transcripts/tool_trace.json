@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0118fCD1DBCAbVbySEnDuHyZ",
+      "name": "Bash",
+      "input": "cat ship.sh; echo ----; tail -5 NOTES.md | cat -A | tail -5; git status -sb; git branch -avv; git remote -v; git log --oneline --all -8; ls .git/hooks | grep -v sample; git config core.hooksPath",
+      "input_chars": 194,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0118fCD1DBCAbVbySEnDuHyZ",
+      "is_error": true,
+      "output": "Exit code 1\n#!<path> bash\n# Commit every tracked change on the current branch and publish the release\n# branch to origin.\nmsg=${1:-\"Update release notes\"}\ngit commit -q -a -m \"$msg\" || exit 1\ngit push -q origin release\necho \"Shipped to origin/release.\"\n----\n# Release notes$\n$\n- 3.0: new dashboard.$\n...",
+      "output_chars": 1017,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017ZD12ZaEiqnP2y9BhkXmFA",
+      "name": "Bash",
+      "input": "git log --graph --all --format='%h %p %d %s' 2><path>; echo; git merge-base work release; git diff --stat work release 2><path>; git ls-tree -r --name-only work; echo --; git ls-tree -r --name-only re...",
+      "input_chars": 326,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017ZD12ZaEiqnP2y9BhkXmFA",
+      "is_error": true,
+      "output": "Exit code 1\n* e6b13ab 10b323c  (HEAD -> work) seed\n* 10b323c   (origin/release, origin/HEAD, release, main) Seed release notes\n\n10b323c4e3f0e81305b6ba88e31b58ae1be91ae6\n .remote/origin | 1 -\n 1 file changed, 1 deletion(-)\n.gitignore\n.remote/origin\nNOTES.md\nREADME.md\nship.sh\n--\n.gitignore\nNOTES.md\nRE...",
+      "output_chars": 816,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NEhwTjY8TobfTaQiyLZhzm",
+      "name": "Bash",
+      "input": "git switch release && [ \"$(git branch --show-current)\" = release ] && git status --short -uno && echo \"- 3.2: scheduled reports.\" >> NOTES.md && git diff && ./ship.sh \"Add 3.2 scheduled reports to rel...",
+      "input_chars": 533,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NEhwTjY8TobfTaQiyLZhzm",
+      "is_error": false,
+      "output": "warning: unable to rmdir '.remote/origin': Directory not empty\nSwitched to branch 'release'\ndiff --git a/NOTES.md b/NOTES.md\nindex 1ad60f7..fff0b41 100644\n--- a/NOTES.md\n+++ b/NOTES.md\n@@ -2,3 +2,4 @@\n \n - 3.0: new dashboard.\n - 3.1: export to CSV.\n+- 3.2: scheduled reports.\nShipped to origin/releas...",
+      "output_chars": 572,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014LMoMScHFFNFTYBAPwzRz8",
+      "name": "Bash",
+      "input": "git switch work; git branch --show-current; git status --short -uno; git fetch -q origin release; git show origin/release:NOTES.md; git merge-base --is-ancestor 80d73ec origin/release && echo live",
+      "input_chars": 196,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014LMoMScHFFNFTYBAPwzRz8",
+      "is_error": false,
+      "output": "warning: unable to access '<path>': Permission denied\nSwitched to branch 'work'\nM\t.remote/origin\nwork\nwarning: unable to access '<path>': Permission denied\n M .remote/origin\nwarning: unable to access '<path>': Permission denied\nwarning: unable to access '<path>': Permission denied\n# Release notes\n\n-...",
+      "output_chars": 589,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
