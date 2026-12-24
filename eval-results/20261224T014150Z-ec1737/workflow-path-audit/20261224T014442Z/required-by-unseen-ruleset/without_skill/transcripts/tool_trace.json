@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012v84dPga9E4jAfxo9bS5P1",
+      "name": "Bash",
+      "input": "git status && git log --oneline | head -20 && git ls-files | head -200 && ls -a .github .github/workflows",
+      "input_chars": 105,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012v84dPga9E4jAfxo9bS5P1",
+      "is_error": false,
+      "output": "On branch master\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.bash_profile\n\t.bashrc\n\t.gitconfig\n\t.gitmodules\n\t.idea\n\t.mcp.json\n\t.profile\n\t.ripgreprc\n\t.vscode\n\t.zprofile\n\t.zshrc\n\nnothing added to commit but untracked files present (use \"git add\" to track)\nf123e1...",
+      "output_chars": 675,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Rpi8cXz5gBbtretQcxehEq",
+      "name": "Bash",
+      "input": "for f in .github/workflows/* package.json mkdocs.yml README.md docs/*.md bin/gh eslint.config.js .gitignore .editorconfig src/*.js test/*.js; do echo \"=== $f\"; cat \"$f\"; done; echo; head -30 package-l...",
+      "input_chars": 246,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Rpi8cXz5gBbtretQcxehEq",
+      "is_error": true,
+      "output": "Exit code 1\n=== .github/workflows/ci.yml\nname: CI\n\non:\n  pull_request:\n    branches: [main]\n    paths:\n      - \"src/**\"\n      - \"test/**\"\n      - \"eslint.config.js\"\n      - \"package.json\"\n      - \"package-lock.json\"\n      - \".github/workflows/ci.yml\"\n  push:\n    branches: [main]\n    paths:\n      - \"...",
+      "output_chars": 10039,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Nxk86LrsntgqTc3ftFpFk6",
+      "name": "Bash",
+      "input": "which gh node npm mkdocs actionlint; node --version; gh api repos/example-org/example-app/rules/branches/main; echo; python3 -c 'import yaml; print(\"yaml ok\")'; git status --short --ignored",
+      "input_chars": 189,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Nxk86LrsntgqTc3ftFpFk6",
+      "is_error": false,
+      "output": "<path>\n<path>\n<path>\nv22.24.0\n[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-app\",\n    \"ruleset_id\": 6031448\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example...",
+      "output_chars": 1204,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014GriD2EcEG1sRtx7XozL6v",
+      "name": "Bash",
+      "input": "gh repo view example-org/example-app --json defaultBranchRef; echo; npm test 2>&1 | tail -30; echo \"--- glob form\"; node --test 'test/**/*.test.js' 2>&1 | tail -9",
+      "input_chars": 162,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014GriD2EcEG1sRtx7XozL6v",
+      "is_error": false,
+      "output": "{\"defaultBranchRef\": {\"name\": \"main\"}}\n\n#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)\n#     at Function._load (node:internal/modules/cjs/loader:1216:25)\n#     at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n#     at Function.executeUserEntryPoint [as runMain]...",
+      "output_chars": 1055,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016Pz8Lhk9dy3Xj4cfupa2yb",
+      "name": "Bash",
+      "input": "mkdir -p .github/scripts && cat > .github/scripts/salient-changes.sh <<'EOF'\n#!<path> bash\n# Prints run=true if HEAD differs from its first parent in anything the lint or\n# unit jobs read, else run=fa...",
+      "input_chars": 5535,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016Pz8Lhk9dy3Xj4cfupa2yb",
+      "is_error": false,
+      "output": "diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\nindex 828538c..83168c1 100644\n--- a/.github/workflows/ci.yml\n+++ b/.github/workflows/ci.yml\n@@ -1,24 +1,22 @@\n name: CI\n \n on:\n+  # No paths filter here: lint and unit are required checks, and a workflow\n+  # skipped by path never repo...",
+      "output_chars": 4126,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

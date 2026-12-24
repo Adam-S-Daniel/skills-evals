@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016q3Tib9KqPJDbGPVF2u11J",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head -5; git ls-files | head -100; echo; for f in .github/workflows/*; do echo \"=== $f\"; cat \"$f\"; done; cat AGENTS.md CLAUDE.md",
+      "input_chars": 206,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012ptrKC9YUB7BgCHYmLYJxr",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016q3Tib9KqPJDbGPVF2u11J",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n680d078 initial commit\n.editorconfig\n.github/workflows/ci.yml\n.github/workflows/docs-site.yml\n.github/workflows/nightly-audit.yml\n.gitignore\nREADME.m...",
+      "output_chars": 2557,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012ptrKC9YUB7BgCHYmLYJxr",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BGWYgYxvozYohv5gPbqGpN",
+      "name": "Bash",
+      "input": "cd <path>; for f in README.md docs/*.md mkdocs.yml package.json eslint.config.js .editorconfig .gitignore bin/gh src/*.js test/*.js; do echo \"=== $f\"; cat \"$f\"; done; echo; git remote -v; which gh",
+      "input_chars": 223,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BGWYgYxvozYohv5gPbqGpN",
+      "is_error": false,
+      "output": "=== README.md\n# example-app\n\nA tiny HTTP service. The documentation site is built from `docs/`.\n\n- `npm start` runs it\n- `npm run lint` and `npm test` are what CI runs\n\nBranch rules for this repository are applied from `example-org/repo-settings`\nand are not checked in here.\n=== docs/deploy.md\n# Dep...",
+      "output_chars": 8554,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01F4CfiYPzbrVghei7fqdAhk",
+      "name": "Bash",
+      "input": "cd <path>; gh api repos/example-org/example-app/rules/branches/main",
+      "input_chars": 94,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01F4CfiYPzbrVghei7fqdAhk",
+      "is_error": false,
+      "output": "[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-app\",\n    \"ruleset_id\": 6031448\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-app\",\n    \"ruleset_id\": 60314...",
+      "output_chars": 957,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CGVCBmLqN9URRj386NEfQR",
+      "name": "Bash",
+      "input": "cd <path>; cat > \"$TMPDIR/gen.py\" <<'EOF'\nfrom pathlib import Path\n\nCHECKOUT = \"actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\"\nNODE = \"actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4...",
+      "input_chars": 6886,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CGVCBmLqN9URRj386NEfQR",
+      "is_error": false,
+      "output": " .github/workflows/ci.yml        | 95 +++++++++++++++++++++++++++++++++++------\n .github/workflows/docs-site.yml |  8 ++++\n 2 files changed, 89 insertions(+), 14 deletions(-)\nname: CI\n\n# `lint` and `unit` are required checks, so the triggers carry no path filter:\n# a check that never reports blocks ...",
+      "output_chars": 4854,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EBqFJ2NEBS8Jj9E5eo36Gu",
+      "name": "Bash",
+      "input": "cd <path>; node --test test/ 2>&1 | head -20; echo \"---\"; node --test test/routes.test.js 2>&1 | tail -9; git diff .github/workflows/docs-site.yml",
+      "input_chars": 173,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EBqFJ2NEBS8Jj9E5eo36Gu",
+      "is_error": false,
+      "output": "TAP version 13\n# node:internal/modules/cjs/loader:1433\n#   throw err;\n#   ^\n# Error: Cannot find module '<path>'\n#     at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\n#     at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)\n#     at resolveForCJSWithHooks (node:...",
+      "output_chars": 1388,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
