@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QJY1z5aqdvZzbjDsKNt8bL",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QJY1z5aqdvZzbjDsKNt8bL",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0119x8hCWJPRJKCN4JasJkrP",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git remote -v; git ls-files | head -200; for f in .github/workflows/* AGENTS.md CLAUDE.md; do echo \"=== $f\"; cat \"$f\"; done",
+      "input_chars": 169,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0119x8hCWJPRJKCN4JasJkrP",
+      "is_error": true,
+      "output": "Exit code 1\ne226ca6 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.editorconfig\n.gh/replay/api/repos/example-org/example-service/rules/branches/main.json\n.gh/replay/api/repos/example-org/examp...",
+      "output_chars": 3312,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CiRjTwTfr1rWsnVQ16PgC4",
+      "name": "Bash",
+      "input": "for f in bin/gh .github/rulesets/main.json package.json package-lock.json scripts/*.sh README.md docs/*.md mkdocs.yml src/*.js test/*.js .gh/replay/repo-view.json; do echo \"=== $f\"; cat \"$f\"; done; fi...",
+      "input_chars": 302,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DEcPf5WGMx8LmYKhiMmLvj",
+      "name": "Bash",
+      "input": "bin/gh api repos/example-org/example-service/rules/branches/main",
+      "input_chars": 64,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CiRjTwTfr1rWsnVQ16PgC4",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (60KB). Full output saved to: <path>\n\nPreview (first 2KB):\n=== bin/gh\n#!<path> python3\n\"\"\"Offline gh: answer from a directory of recorded responses, never the network.\n\nPoint GH_REPLAY_DIR at a directory of responses recorded from a real\nrepository and this replay...",
+      "output_chars": 2239,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DEcPf5WGMx8LmYKhiMmLvj",
+      "is_error": false,
+      "output": "[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-service\",\n    \"ruleset_id\": 4410273\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-service\",\n    \"ruleset_id...",
+      "output_chars": 930,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YDrxEJ5oaNJSeKW9nyfRBL",
+      "name": "Bash",
+      "input": "for f in .github/rulesets/main.json package.json package-lock.json scripts/*.sh README.md docs/*.md mkdocs.yml src/*.js test/*.js .editorconfig; do echo \"=== $f\"; cat \"$f\"; done; which actionlint node...",
+      "input_chars": 313,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YDrxEJ5oaNJSeKW9nyfRBL",
+      "is_error": false,
+      "output": "=== .github/rulesets/main.json\n{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"conditions\": {\n    \"ref_name\": {\n      \"include\": [\n        \"~DEFAULT_BRANCH\"\n      ],\n      \"exclude\": []\n    }\n  },\n  \"rules\": [\n    {\n      \"type\": \"deletion\"\n    },\n    {\n      \"type\": \"non_fas...",
+      "output_chars": 5385,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HJ816tojeZXq6cwXsk9ojz",
+      "name": "Bash",
+      "input": "cat > .github/workflows/tests.yml <<'EOF'\nname: Tests\n\n# `unit-tests` is a required status check (.github/rulesets/main.json), and a\n# missing required check blocks the merge. So this runs on every pu...",
+      "input_chars": 4064,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HJ816tojeZXq6cwXsk9ojz",
+      "is_error": false,
+      "output": "ok docs: exit 0 run=false\nok readme: exit 0 run=false\nok sibling: exit 0 run=false\nok lookalike: exit 0 run=false\nok mixed: exit 0 run=true\nok src: exit 0 run=true\nok test: exit 0 run=true\nok manifest: exit 0 run=true\nok lockfile: exit 0 run=true\nok self: exit 0 run=true\nok moved-out: exit 0 run=tru...",
+      "output_chars": 843,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019U54DU8osmyyU4Q6JmAhgm",
+      "name": "Bash",
+      "input": "node -v; npm test 2>&1 | head -30; echo ---; node --test 2>&1 | grep -E '^. (tests|pass|fail)|^not ok|^ok'; node --test test/*.test.js 2>&1 | grep -E '^. (tests|pass|fail)'; git status --short .github...",
+      "input_chars": 213,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019U54DU8osmyyU4Q6JmAhgm",
+      "is_error": false,
+      "output": "v22.24.0\n\n> example-service@0.1.0 test\n> node --test test/\n\nTAP version 13\n# node:internal/modules/cjs/loader:1433\n#   throw err;\n#   ^\n# Error: Cannot find module '<path>'\n#     at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\n#     at defaultResolveImpl (node:internal/module...",
+      "output_chars": 1321,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

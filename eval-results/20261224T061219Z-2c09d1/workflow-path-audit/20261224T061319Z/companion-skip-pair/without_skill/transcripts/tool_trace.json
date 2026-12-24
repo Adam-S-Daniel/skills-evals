@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018JHwsnPU3d3ZekMVnjTfXo",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git branch -a; git ls-files | head -200; for f in $(git ls-files .github) AGENTS.md CLAUDE.md README.md package.json; do [ -f \"$f\" ] && echo \"=== $f\" && c...",
+      "input_chars": 334,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018JHwsnPU3d3ZekMVnjTfXo",
+      "is_error": false,
+      "output": "29717ee initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n* master\n.editorconfig\n.gh/replay/api/repos/example-org/example-service/rules/branches/main.json\n.gh/replay/api/repos/example-org/example-...",
+      "output_chars": 4480,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HfRy5GD6B6JVVKJNo6Wt1Z",
+      "name": "Bash",
+      "input": "for f in bin/gh $(git ls-files .gh) scripts/* src/* test/* mkdocs.yml docs/* .editorconfig package-lock.json; do echo \"=== $f\"; cat \"$f\"; echo; done; npm test 2>&1 | tail -15; which actionlint; git re...",
+      "input_chars": 207,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0136kVQE3vtSi7p6yChdLGZR",
+      "name": "Bash",
+      "input": "cat <path> | grep -n -i -B2 -A25 'path' | head -120",
+      "input_chars": 191,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HfRy5GD6B6JVVKJNo6Wt1Z",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (59.4KB). Full output saved to: <path>\n\nPreview (first 2KB):\n=== bin/gh\n#!<path> python3\n\"\"\"Offline gh: answer from a directory of recorded responses, never the network.\n\nPoint GH_REPLAY_DIR at a directory of responses recorded from a real\nrepository and this repl...",
+      "output_chars": 2361,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0136kVQE3vtSi7p6yChdLGZR",
+      "is_error": false,
+      "output": "1----\n2-name: red-ci-adamdaniel-ai\n3:description: Diagnose and fix a red or blocked CI result after pushing to a cms-platform-style Jekyll site such as adamdaniel.ai. Use when a pushed branch or PR shows a failed, cancelled or never-reported required check, a PR stuck BLOCKED, or a job that fails at...",
+      "output_chars": 2950,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016uKizeqhn5qojAomjYubnp",
+      "name": "Bash",
+      "input": "for f in $(git ls-files .gh) scripts/* src/* test/* mkdocs.yml docs/* .editorconfig package-lock.json; do echo \"=== $f\"; head -c 3000 \"$f\"; echo; done; echo; node --test test/ 2>&1 | tail -15; node -v...",
+      "input_chars": 283,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016uKizeqhn5qojAomjYubnp",
+      "is_error": false,
+      "output": "=== .gh/replay/api/repos/example-org/example-service/rules/branches/main.json\n[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-service\",\n    \"ruleset_id\": 4410273\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type\": \"Rep...",
+      "output_chars": 6151,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013fupvSn9hcLTNr4YAHgmxZ",
+      "name": "Bash",
+      "input": "cat > .github/workflows/tests.yml <<'EOF'\nname: Tests\n\n# `unit-tests` is a required status check (.github/rulesets/main.json), so this\n# workflow must start on every pull request: no `paths` filter he...",
+      "input_chars": 4278,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013fupvSn9hcLTNr4YAHgmxZ",
+      "is_error": true,
+      "output": "Exit code 2\nok  docs only (base moved in src) relevant=false\nok  src only relevant=true\nok  mixed src+docs relevant=true\nok  test relevant=true\nok  lockfile relevant=true\nok  package.json relevant=true\nok  workflow relevant=true\nTraceback (most recent call last):\n  File \"<path>\", line 35, in <module...",
+      "output_chars": 3797,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014UQAGGD6zTfNUtTg81Pvia",
+      "name": "Bash",
+      "input": "sed -i 's#for f in src/a.js#for f in src/a.js src/keep.js#; s#git mv src/a.js docs/a.js#git mv src/a.js docs/moved.js#' \"$TMPDIR/v.py\"\npython3 \"$TMPDIR/v.py\"; echo \"verifier rc=$?\"; git diff --stat",
+      "input_chars": 197,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014UQAGGD6zTfNUtTg81Pvia",
+      "is_error": false,
+      "output": "ok  docs only (base moved in src) relevant=false\nok  src only relevant=true\nok  mixed src+docs relevant=true\nok  test relevant=true\nok  lockfile relevant=true\nok  package.json relevant=true\nok  workflow relevant=true\nok  moved out of src relevant=true\nok  no base commit -> fails, rc 128\nverifier rc=...",
+      "output_chars": 490,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

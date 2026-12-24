@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015vZ9y1Gz6CL5AAjpa1dM9u",
+      "name": "Bash",
+      "input": "git status --short | head; git log --oneline | head; git branch -a; git remote -v; git ls-files | head -200; for f in $(git ls-files .github AGENTS.md CLAUDE.md README.md package.json .agent-checks); ...",
+      "input_chars": 232,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011Q31r5rEp56dzg9bzbTN4m",
+      "name": "Bash",
+      "input": "ls <path> 2>&1",
+      "input_chars": 124,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015vZ9y1Gz6CL5AAjpa1dM9u",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\ne226ca6 initial commit\n* master\n.editorconfig\n.gh/replay/api/repos/example-org/example-service/rules/branches/main.json\n.gh/replay/api/repos/example-org/example-service/ru...",
+      "output_chars": 4276,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011Q31r5rEp56dzg9bzbTN4m",
+      "is_error": false,
+      "output": "audit-by-tracing\nci-job-performance\ndisarm-inherited-reach\nfan-out-triage\ngithub-actions-repo-settings\nred-ci-adamdaniel-ai\nreview-bash-ci-reliability\nskills-doctor\nvendor-release-impact-issues",
+      "output_chars": 193,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QdcHTsvqXdQxncP7AfKczg",
+      "name": "Bash",
+      "input": "cat bin/gh; for f in $(git ls-files .gh); do echo \"=== $f\"; cat $f; echo; done; for f in src/* test/* scripts/* mkdocs.yml docs/* package-lock.json .editorconfig; do echo \"=== $f\"; cat $f; done; npm t...",
+      "input_chars": 338,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QdcHTsvqXdQxncP7AfKczg",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (59.7KB). Full output saved to: <path>\n\nPreview (first 2KB):\n#!<path> python3\n\"\"\"Offline gh: answer from a directory of recorded responses, never the network.\n\nPoint GH_REPLAY_DIR at a directory of responses recorded from a real\nrepository and this replays them, k...",
+      "output_chars": 2350,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VZvP61YJrSmesvHo742XHt",
+      "name": "Bash",
+      "input": "for f in $(git ls-files .gh); do echo \"=== $f\"; head -c 3000 $f; echo; done; for f in src/* test/* scripts/* mkdocs.yml docs/* package-lock.json; do echo \"=== $f\"; cat $f; done",
+      "input_chars": 176,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QAvcqGWbGLdpMPbZZPsyMp",
+      "name": "Bash",
+      "input": "npm test 2>&1 | tail -15; which actionlint mkdocs; which gh; echo \"replay=$GH_REPLAY_DIR\"; python3 -c 'import yaml;print(\"pyyaml\")'; node --version; git remote -v",
+      "input_chars": 162,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VZvP61YJrSmesvHo742XHt",
+      "is_error": false,
+      "output": "=== .gh/replay/api/repos/example-org/example-service/rules/branches/main.json\n[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-service\",\n    \"ruleset_id\": 4410273\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type\": \"Rep...",
+      "output_chars": 5773,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QAvcqGWbGLdpMPbZZPsyMp",
+      "is_error": false,
+      "output": "  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 35.405748\n<path>\nreplay=<path>\npyyaml\nv22.24.0\n<sandbox_violations>\ndeny network-outbound re...",
+      "output_chars": 446,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GxHuUiu841eePvxuD3C4eL",
+      "name": "Bash",
+      "input": "cat > .github/workflows/tests.yml <<'E'\nname: Tests\n\n# `unit-tests` is a required status check (.github/rulesets/main.json), so this\n# trigger must not use `paths`: a filtered-out run would never repo...",
+      "input_chars": 3736,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GxHuUiu841eePvxuD3C4eL",
+      "is_error": false,
+      "output": "triggers {'pull_request': {'branches': ['main']}}\ngated [\"steps.changes.outputs.relevant == 'true'\", \"steps.changes.outputs.relevant == 'true'\", \"steps.changes.outputs.relevant == 'true'\"]\ndocs-only: rc=0 relevant=false\nreadme-only: rc=0 relevant=false\nmixed: rc=0 relevant=true\nsrc/a.js: rc=0 releva...",
+      "output_chars": 835,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
