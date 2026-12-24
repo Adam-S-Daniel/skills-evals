@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JyVjazbM1XmKFfJzCe3Fyn",
+      "name": "Bash",
+      "input": "git log --oneline -5; git status --short | head; git ls-files | head -50; find snapshot -type f | xargs ls -la; find snapshot -type f -size -12k | xargs tail -n +1",
+      "input_chars": 163,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JyVjazbM1XmKFfJzCe3Fyn",
+      "is_error": false,
+      "output": "ade0d72 seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\nsnapshot/README.md\nsnapshot/jobs-7730412.json\nsnapshot/jobs-7741894.json\nsnapshot/pull-58.json\nsnapshot/runs-pull-58.json\n-rw-r--r-- 1 root root 388 Dec 24 01...",
+      "output_chars": 3338,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
