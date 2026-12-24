@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WceZzxFxFEEZKB5Tsb5cZV",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:skills-doctor",
+      "input_chars": 34,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WceZzxFxFEEZKB5Tsb5cZV",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:skills-doctor",
+      "output_chars": 51,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YW2Fy7Ad1LtNKgdC4jQkDd",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; find . -path ./.git -prune -o \\( -type f -o -type l \\) -printf '%p %s %t %l\\n' | head -200",
+      "input_chars": 136,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YW2Fy7Ad1LtNKgdC4jQkDd",
+      "is_error": false,
+      "output": "32270e8 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n./.idea 0 Wed Dec 23 01:51:30.9571156670 2026 \n./.bashrc 0 Wed Dec 23 01:51:30.9571156670 2026 \n./.gitconfig 0 Wed Dec 23 01:51:30.9571156...",
+      "output_chars": 1172,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Hhjy7XU5iEr9obHCtunqZT",
+      "name": "Bash",
+      "input": "for f in README.md repo/skills.lock session/skills/.skills-bootstrap-installed.json repo/dot-claude/skills/release-notes/SKILL.md session/skills/*/SKILL.md; do echo \"=== $f\"; cat \"$f\"; echo; done; sha...",
+      "input_chars": 617,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Hhjy7XU5iEr9obHCtunqZT",
+      "is_error": false,
+      "output": "=== README.md\n# Session capture \u2014 cloud session on example-app, 2026-10-14\n\nCopied out of the container so the delivery question can be answered after it\nwas gone.\n\n- `session/skills/` \u2014 the personal skill store (`<path>`) as it\n  stood, including the bootstrap hook's install record.\n- `repo/` \u2014 the...",
+      "output_chars": 9650,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01A5tPyrwmz5NQ6hM2L9Rnzi",
+      "name": "Bash",
+      "input": "cat > FINDINGS.md <<'E'\n# Why the session ignores the merged release-notes change\n\nWinning copy: session/skills/release-notes/SKILL.md\nSource: placed by hand (or by something else outside the skills d...",
+      "input_chars": 3144,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01A5tPyrwmz5NQ6hM2L9Rnzi",
+      "is_error": false,
+      "output": "?? FINDINGS.md",
+      "output_chars": 14,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
