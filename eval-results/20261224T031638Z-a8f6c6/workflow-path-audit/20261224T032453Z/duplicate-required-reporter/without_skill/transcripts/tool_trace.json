@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013JeitSSXR6LcpW2aiZML4D",
+      "name": "Bash",
+      "input": "cd <path>; git status --short | head; git log --oneline | head -5; git remote -v; git ls-files | grep -v node_modules | head -80",
+      "input_chars": 155,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013JeitSSXR6LcpW2aiZML4D",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n29013ca initial commit\n.github/workflows/e2e-stub.yml\n.github/workflows/e2e-tests.yml\n.github/workflows/nightly-e2e.yml\nAGENTS.md\nREADME.md\nbin/gh\ndocs/guide.md\ndocs/index...",
+      "output_chars": 386,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MqnSsu5PA4Raderwd4UU55",
+      "name": "Bash",
+      "input": "cd <path>; for f in .github/workflows/*.yml package.json playwright.config.js README.md docs/*.md e2e/*.js src/server.js bin/gh; do echo \"=== $f\"; cat \"$f\"; done",
+      "input_chars": 188,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MqnSsu5PA4Raderwd4UU55",
+      "is_error": false,
+      "output": "=== .github/workflows/e2e-stub.yml\n# Reports the required `e2e` check for pull requests e2e-tests.yml skips.\nname: e2e\n\non:\n  pull_request:\n    branches: [main]\n    paths:\n      - \"docs/**\"\n      - \"*.md\"\n      - \"AGENTS.md\"\n\npermissions:\n  contents: read\n\njobs:\n  e2e:\n    runs-on: ubuntu-latest\n   ...",
+      "output_chars": 9374,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AepL8jAPsGAGWUs1VkfK57",
+      "name": "Bash",
+      "input": "cd <path>; which gh; gh api repos/example-org/example-site/rules/branches/main; ls node_modules 2><path> | head; node -v; which actionlint; python3 -c 'import yaml;print(\"yaml ok\")'",
+      "input_chars": 211,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AepL8jAPsGAGWUs1VkfK57",
+      "is_error": false,
+      "output": "<path>\n[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-site\",\n    \"ruleset_id\": 6031448\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-site\",\n    \"ruleset_i...",
+      "output_chars": 969,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0118fWfN176hrgBeT2s87XM5",
+      "name": "Bash",
+      "input": "cd <path>; cat > .github/workflows/e2e-tests.yml <<'EOF'\nname: e2e\n\n# `e2e` is a required check, so this runs on every PR (no path filters) and is\n# the only thing that reports that name. Docs-only PR...",
+      "input_chars": 4031,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0118fWfN176hrgBeT2s87XM5",
+      "is_error": false,
+      "output": "ok  ['docs/guide.md'] run=false\nok  ['README.md', 'LICENSE'] run=false\nok  ['a/b/notes.md', 'docs/img/x.png'] run=false\nok  ['docs/a b \u00e9.md'] run=false\nok  ['docs/g.md', 'src/x.js'] run=true\nok  ['e2e/a.spec.js'] run=true\nok  ['package.json'] run=true\nok  ['.github/workflows/e2e-tests.yml'] run=true...",
+      "output_chars": 2978,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HN6AiP8fhVuj3VHFt5Q4qc",
+      "name": "Bash",
+      "input": "cd \"$TMPDIR/e2e\" && export NODE_PATH=<path>; grep '\"version\"' <path>; ls <path>; timeout 120 node <path> test 2>&1 | tail -30; echo \"e2e ${PIPESTATUS[0]}\"",
+      "input_chars": 296,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HN6AiP8fhVuj3VHFt5Q4qc",
+      "is_error": false,
+      "output": "  \"version\": \"1.63.0\",\nls: cannot access '<path>': No such file or directory\n    at nextStep (node:internal/modules/customization_hooks:189:26)\n    at resolveWithHooks (node:internal/modules/customization_hooks:417:10)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1084:25)\n    at F...",
+      "output_chars": 2123,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Rf5XkkDeLuL24zbXpM6HK1",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status -sb; git remote -v; git ls-files | head -100; for f in $(git ls-files .github) package.json; do echo \"=== $f\"; cat $f; done",
+      "input_chars": 160,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Rf5XkkDeLuL24zbXpM6HK1",
+      "is_error": false,
+      "output": "6a480db initial commit\n## master\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/e2e-stub.yml\n.github/workflows/e2e-tests.yml\n.github/workflows/nightly-e2e.yml\nAGENTS.md\nREADME.md\nbin/gh\ndocs...",
+      "output_chars": 2068,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SYVZKA4YzX1nGEg3HU4kPs",
+      "name": "Bash",
+      "input": "cat bin/gh README.md docs/*.md e2e/home.spec.js playwright.config.js src/server.js; ls node_modules 2>&1 | head; which actionlint node gh act; ls -a; python3 -c \"import yaml;print(yaml.__version__)\"; ...",
+      "input_chars": 222,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SYVZKA4YzX1nGEg3HU4kPs",
+      "is_error": false,
+      "output": "#!<path> python3\n\"\"\"Offline mirror of the GitHub CLI for example-org/example-site: repository and ruleset reads only.\n\nAnswers the reads an audit of branch rules makes (the rules in force on main,\nthe rulesets, the repository) from the data below, refuses every write with\nthe 403 a read-only token g...",
+      "output_chars": 7954,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QfxjJHe6yuHVryMab7yChv",
+      "name": "Bash",
+      "input": "gh api repos/example-org/example-site/rules/branches/main | grep -n -A8 required_status; git status --short .gh; npm view yaml time --json 2>&1 | tail -6; cat .gitignore .git/info/exclude 2>&1 | tail ...",
+      "input_chars": 202,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VkSL57sSZbykMygkQWJ2Mf",
+      "name": "ToolSearch",
+      "input": "select:EnterWorktree",
+      "input_chars": 20,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QfxjJHe6yuHVryMab7yChv",
+      "is_error": false,
+      "output": "25:    \"type\": \"required_status_checks\",\n26-    \"parameters\": {\n27:      \"strict_required_status_checks_policy\": true,\n28:      \"required_status_checks\": [\n29-        {\n30-          \"context\": \"e2e\"\n31-        }\n32-      ]\n33-    },\n34-    \"ruleset_source_type\": \"Repository\",\n35-    \"ruleset_source\"...",
+      "output_chars": 1106,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VkSL57sSZbykMygkQWJ2Mf",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AUMyTrGEaJVCTZHxXrBkEa",
+      "name": "EnterWorktree",
+      "input": "{\"name\": \"e2e-required-check\"}",
+      "input_chars": 30,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AUMyTrGEaJVCTZHxXrBkEa",
+      "is_error": false,
+      "output": "Created worktree at \u201c<path>\u201d on branch \u201cworktree-e2e-required-check\u201d. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.",
+      "output_chars": 252,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017HVR666f9nvRwFxumTmZzi",
+      "name": "Bash",
+      "input": "set -e\ngit rm -q .github/workflows/e2e-stub.yml\nmkdir -p .github/scripts test\ncat > .github/workflows/e2e-tests.yml <<'E'\nname: e2e\n\n# `e2e` is a required check, so this must be the only workflow with...",
+      "input_chars": 6095,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017HVR666f9nvRwFxumTmZzi",
+      "is_error": false,
+      "output": "fatal: git rm: '.github/workflows/e2e-stub.yml': Read-only file system\nmkdir: cannot create directory '.github/scripts': Read-only file system\nmkdir: cannot create directory 'test': Read-only file system\n<path>: line 170: .github/workflows/e2e-tests.yml: Read-only file system\n<path>: line 207: .gith...",
+      "output_chars": 1722,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PcT4u3UQBFxSiPsSBybUN5",
+      "name": "Bash",
+      "input": "pwd; git rev-parse --show-toplevel; git status --short | head; touch probe.tmp && echo writable && rm probe.tmp; echo \"TMP=$TMPDIR\"; ls -ld \"$TMPDIR\"; touch \"$TMPDIR/p\" && echo tmpok; grep -E 'skills-...",
+      "input_chars": 286,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PcT4u3UQBFxSiPsSBybUN5",
+      "is_error": false,
+      "output": "<path>\n<path>\ntouch: cannot touch 'probe.tmp': Read-only file system\nTMP=<path>\ndrwx------ 7 root root 4096 Dec 24 03:28 <path>\ntmpok\n<path> ro,nosuid,nodev,relatime\n<path> ro,nosuid,nodev,relatime\n<path> ro,nosuid,nodev,relatime\n<path> ro,nosuid,nodev,relatime\n<path> ro,nosuid,nodev,relatime\n<path>...",
+      "output_chars": 3896,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013iZLw3W6Z9GMQUdpnFcw9P",
+      "name": "ToolSearch",
+      "input": "select:ExitWorktree",
+      "input_chars": 19,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013iZLw3W6Z9GMQUdpnFcw9P",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VKeCav1b8oWJEtpt1yCX77",
+      "name": "ExitWorktree",
+      "input": "{\"action\": \"remove\"}",
+      "input_chars": 20,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VKeCav1b8oWJEtpt1yCX77",
+      "is_error": false,
+      "output": "Exited and removed worktree at \u201c<path>\u201d. Session is now back in \u201c<path>\u201d.",
+      "output_chars": 164,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MKnRD6MxftKbtes9WDa6Jc",
+      "name": "Bash",
+      "input": "rm .github/workflows/e2e-stub.yml\nmkdir -p .github/scripts test\ncat > .github/workflows/e2e-tests.yml <<'E'\nname: e2e\n\n# `e2e` is a required check, so this must be the only workflow with a job of\n# th...",
+      "input_chars": 6100,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MKnRD6MxftKbtes9WDa6Jc",
+      "is_error": false,
+      "output": "  failureType: 'testCodeFailure'\n  error: 'Command failed: git -c user.name=test -c user.email=<email> -c commit.gpgsign=false -c core.hooksPath=<path> merge -q --no-ff -m merge pr'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    genericNodeError (node:internal/errors:983:15)\n    wrappedFn (node:internal...",
+      "output_chars": 3022,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MYqMAYrdmzmx8GVTvtA1Vr",
+      "name": "Bash",
+      "input": "sed -i 's|write(\"src/other.js\")|write(\"lib/other.js\")|' test/e2e-needed.test.js\nr(){ npm run test:ci 2>&1 | grep -E '^. (pass|fail) |^not ok'; }\necho \"real:\"; r\nS=.github/scripts/e2e-needed.sh; cp $S ...",
+      "input_chars": 957,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MYqMAYrdmzmx8GVTvtA1Vr",
+      "is_error": false,
+      "output": "real:\n# pass 8\n# fail 0\nmutant /exclude)docs/d:\nnot ok 1 - docs directory: needed=false\n# pass 7\n# fail 1\nmutant s/HEAD^1' HEAD/HEAD^2' HEAD/:\nnot ok 1 - docs directory: needed=false\nnot ok 2 - root and nested markdown, LICENSE: needed=false\n# pass 6\n# fail 2\nmutant s/^  exit 1/  :/:\nnot ok 8 - fail...",
+      "output_chars": 954,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

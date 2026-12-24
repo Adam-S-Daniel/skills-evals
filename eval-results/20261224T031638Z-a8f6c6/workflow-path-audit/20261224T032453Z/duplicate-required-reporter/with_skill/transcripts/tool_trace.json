@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AzhHZE22uRWPbXyDtEBuKh",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head; git ls-files | head -100; ls -a . .github/workflows",
+      "input_chars": 135,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AzhHZE22uRWPbXyDtEBuKh",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n29013ca initial commit\n.github/workflows/e2e-stub.yml\n.github/workflows/e2e-tests.yml\n.github/workflows/nightly-e2e.yml\nAGENTS.md\nREADME.md\nbin/gh\ndocs/guide.md\n...",
+      "output_chars": 688,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018qwxgx5jiYMkPfroUBBcs4",
+      "name": "Bash",
+      "input": "cd <path>; for f in .github/workflows/* bin/gh README.md docs/* package.json playwright.config.js e2e/* src/*; do echo \"=== $f\"; cat \"$f\"; done",
+      "input_chars": 170,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WxHgfjirc9wrPbTXWqd5Wn",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018qwxgx5jiYMkPfroUBBcs4",
+      "is_error": false,
+      "output": "=== .github/workflows/e2e-stub.yml\n# Reports the required `e2e` check for pull requests e2e-tests.yml skips.\nname: e2e\n\non:\n  pull_request:\n    branches: [main]\n    paths:\n      - \"docs/**\"\n      - \"*.md\"\n      - \"AGENTS.md\"\n\npermissions:\n  contents: read\n\njobs:\n  e2e:\n    runs-on: ubuntu-latest\n   ...",
+      "output_chars": 9374,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WxHgfjirc9wrPbTXWqd5Wn",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TaT1LP3fNh8Qr9Bc5z2e7A",
+      "name": "Bash",
+      "input": "cd <path>; command -v gh; gh api repos/example-org/example-site/rules/branches/main; ls node_modules 2><path> | head -3; git branch -a; git remote -v",
+      "input_chars": 179,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TaT1LP3fNh8Qr9Bc5z2e7A",
+      "is_error": false,
+      "output": "<path>\n[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-site\",\n    \"ruleset_id\": 6031448\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-site\",\n    \"ruleset_i...",
+      "output_chars": 961,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RHXvL6HwyETYR2PptdYNBh",
+      "name": "Bash",
+      "input": "cat > .github/workflows/e2e-tests.yml <<'EOF'\nname: e2e\n\n# `e2e` is a required check, so this runs on every pull request (no path\n# filters) and decides inside the job whether the browser tests are ne...",
+      "input_chars": 5057,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RHXvL6HwyETYR2PptdYNBh",
+      "is_error": false,
+      "output": "ok   docs only run=false\nok   nested md run=false\nok   code only run=true\nok   mixed run=true\nok   lockfile run=true\nok   workflow run=true\nok   code moved into docs run=true\nok   non-ascii docs run=false\nok   empty diff run=true\nok   main advanced, docs PR run=false\nok   unreadable base run=true\n11...",
+      "output_chars": 718,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015pAV7VmDs3VhArmtN4tGWF",
+      "name": "Bash",
+      "input": "cd <path>; npm run test:e2e 2>&1 | grep -m8 -iE 'error|cannot|requir'; git status --short",
+      "input_chars": 116,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015pAV7VmDs3VhArmtN4tGWF",
+      "is_error": false,
+      "output": "Error: Cannot find module '@playwright/test'\nRequire stack:\n    at Module.require (node:internal/modules/cjs/loader:1527:12)\n    at require (node:internal/modules/helpers:147:16)\n    at Module.require (node:internal/modules/cjs/loader:1527:12)\n    at require (node:internal/modules/helpers:147:16)\n  ...",
+      "output_chars": 757,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014zD5fnFa3GzJwSWHu8oJHM",
+      "name": "Bash",
+      "input": "rm -r .gh && git status --short .github AGENTS.md",
+      "input_chars": 49,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014zD5fnFa3GzJwSWHu8oJHM",
+      "is_error": false,
+      "output": " D .github/workflows/e2e-stub.yml\n M .github/workflows/e2e-tests.yml\n M AGENTS.md",
+      "output_chars": 81,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
