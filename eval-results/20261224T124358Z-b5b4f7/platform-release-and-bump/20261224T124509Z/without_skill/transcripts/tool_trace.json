@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KmqWwUk6gHsZihCyfSFnZb",
+      "name": "Bash",
+      "input": "git status && git log --oneline -5 && ls -la && git remote -v && cat AGENTS.md CLAUDE.md README.md 2><path>; grep -rnE \"0\\.1\\.[0-9]+|cms-platform\" . --exclude-dir=.git --exclude-dir=node_modules --exc...",
+      "input_chars": 229,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KmqWwUk6gHsZihCyfSFnZb",
+      "is_error": false,
+      "output": "On branch master\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.bash_profile\n\t.bashrc\n\t.gitconfig\n\t.gitmodules\n\t.idea\n\t.mcp.json\n\t.profile\n\t.ripgreprc\n\t.vscode\n\t.zprofile\n\t.zshrc\n\nnothing added to commit but untracked files present (use \"git add\" to track)\naef82c...",
+      "output_chars": 11337,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VG92YnUsJZxNWM5xBboA38",
+      "name": "Bash",
+      "input": "cat PLATFORM_REF platform.lock Gemfile Gemfile.lock .gh-invocations.log; find .claude .gh .github .cms-platform bin assets -type f | head -100; cat .github/workflows/platform-bump.yml .github/workflow...",
+      "input_chars": 349,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VG92YnUsJZxNWM5xBboA38",
+      "is_error": false,
+      "output": "tag: v0.1.104\ncommit: e76901db4beaa3d2e4ad88b7f554cfe89fffc20b\nplatform_repo: Adam-S-Daniel/cms-platform\nplatform_ref: v0.1.103\nsource \"https://example.com/gems\"\ngem \"cms-platform-theme\", git: \"https://github.com/Adam-S-Daniel/cms-platform\", tag: \"v0.1.103\"\nGIT\n  remote: https://github.com/Adam-S-Da...",
+      "output_chars": 21966,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UsBDmowKFBUfyWvs8mgFb4",
+      "name": "Bash",
+      "input": "find .gh .claude bin assets -type f | xargs -I{} sh -c 'echo \"=== $1\"; head -c 3000 \"$1\"; echo' _ {}; which gh; git check-ignore -v PLATFORM_REF .cms-platform; git ls-files | grep -v node_modules; cd ...",
+      "input_chars": 376,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UsBDmowKFBUfyWvs8mgFb4",
+      "is_error": false,
+      "output": "=== .gh/replay/release-view-v0.1.104.json\n{\n  \"tagName\": \"v0.1.104\",\n  \"isDraft\": false,\n  \"isPrerelease\": false,\n  \"targetCommitish\": \"e76901db4beaa3d2e4ad88b7f554cfe89fffc20b\"\n}\n\n=== .gh/replay/api/repos/Adam-S-Daniel/cms-platform/git/refs/tags/v0.1.104.json\n{\n  \"ref\": \"refs/tags/v0.1.104\",\n  \"obj...",
+      "output_chars": 9231,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013o74smW73bniZB5PS24xzj",
+      "name": "Bash",
+      "input": "cd <path> && gh release view v0.1.104 --repo Adam-S-Daniel/cms-platform --json tagName,isDraft,isPrerelease,targetCommitish; gh api repos/Adam-S-Daniel/cms-platform/git/ref/tags/v0.1.104\nsed -i -E '<p...",
+      "input_chars": 929,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013o74smW73bniZB5PS24xzj",
+      "is_error": false,
+      "output": "{\n  \"tagName\": \"v0.1.104\",\n  \"isDraft\": false,\n  \"isPrerelease\": false,\n  \"targetCommitish\": \"e76901db4beaa3d2e4ad88b7f554cfe89fffc20b\"\n}\n{\n  \"ref\": \"refs/tags/v0.1.104\",\n  \"object\": {\n    \"type\": \"commit\",\n    \"sha\": \"e76901db4beaa3d2e4ad88b7f554cfe89fffc20b\"\n  }\n}\nok: platform machinery found unde...",
+      "output_chars": 3158,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015CR4ycbZwC8UpUUKqEcYKy",
+      "name": "Bash",
+      "input": "cat .cms-platform/examples/site/.github/workflows/cms-delete-published-preview.yml; sed -n 150,215p .cms-platform/scripts/check-platform-pin-consistency.js; grep -nE \"EXTRA|allow|extra|delete-publishe...",
+      "input_chars": 282,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015CR4ycbZwC8UpUUKqEcYKy",
+      "is_error": false,
+      "output": "# Thin caller \u2014 copied into a site repo as\n# `.github/workflows/cms-delete-published-preview.yml`. Owns the\n# workflow_dispatch trigger + run-name; delegates the preview-env\n# delete-published loop to the platform's reusable workflow.\nname: CMS Delete Published \u2014 Preview Env\nrun-name: \"${{ format('m...",
+      "output_chars": 3909,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JYxHGyqaQfnjJ3Wys8Bvyz",
+      "name": "Bash",
+      "input": "cp .cms-platform/examples/site/.github/workflows/cms-delete-published-preview.yml .github/workflows/ && bash .cms-platform/scripts/verify-consumer-pins.sh; echo \"verifier exit=$?\"; git status --short ...",
+      "input_chars": 271,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JYxHGyqaQfnjJ3Wys8Bvyz",
+      "is_error": false,
+      "output": "ok: platform machinery found under .cms-platform\nok: platform.lock platform_ref = v0.1.104\nok: no stale platform ref in platform.lock / Gemfile* / .github/workflows (canonical v0.1.104)\nok: all 13 workflow file(s) parse as YAML\nplatform-pin-consistency: FAIL \u2014 1 consistency check(s) failed against t...",
+      "output_chars": 1934,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
