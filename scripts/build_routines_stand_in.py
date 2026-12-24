@@ -12,7 +12,7 @@ from pathlib import Path
 
 SKILL = Path(__file__).resolve().parent.parent / "evals" / "scheduled-task-setup"
 SOURCE = SKILL / "routines_stand_in.py"
-FIXTURES = ("fresh-thread-change", "new-task-over-budget")
+FIXTURES = ("fresh-thread-change", "new-task-over-budget", "self-merging-task")
 
 
 def packed(source: bytes) -> bytes:

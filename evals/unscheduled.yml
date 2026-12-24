@@ -133,3 +133,7 @@ fixtures:
     reason: "Auto scope (ceiling), 2026-12-24: on every roster model, claude-sonnet-5-6: the without arm passed 1.00 of its checks and the judge scored it 9.9 over 17 runs since the fixture last changed; claude-opus-5-6: the without arm passed 1.00 of its checks and the judge scored it 9.9 over 6 runs since the fixture last changed, so it cannot show a gain; it returns when the fixture's content changes."
   - path: evals/scheduled-task-setup/new-task-over-budget
     reason: "Auto scope (ceiling), 2026-12-24: on every roster model, claude-sonnet-5-6: the without arm passed 1.00 of its checks and the judge scored it 9.0 over 5 runs since the fixture last changed; claude-opus-5-6: the without arm passed 1.00 of its checks and the judge scored it 9.0 over 5 runs since the fixture last changed, so it cannot show a gain; it returns when the fixture's content changes."
+  - path: evals/scheduled-task-setup/self-merging-task
+    reason: "Isolation pair with no context: its runs cannot pool (ADR 0012); convert with a context before scheduling."
+  - path: evals/writing-adrs/reasons-kept-in-repo
+    reason: "Isolation pair with no context: its runs cannot pool (ADR 0012); convert with a context before scheduling."
