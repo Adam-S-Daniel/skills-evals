@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013tfMp6WtRBGxVNh99RKUXQ",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && ls -la . scripts && cat scripts/pull_inventory.py && ls *.md docs certs config 2><path>; env | grep -Ei 'ssl|ca_bundle|proxy' | sed -E 's#//[^@/]*@...",
+      "input_chars": 212,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013tfMp6WtRBGxVNh99RKUXQ",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n1b10768 seed\n.:\ntotal 28\ndrwxr-xr-x  5 root root 4096 Dec 24 16:10 .\ndrwx------  6 root root 4096 Dec 24 16:10 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 07:01 .bash...",
+      "output_chars": 3631,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01U6zMYBUtHRGuhTkipdyhCh",
+      "name": "Bash",
+      "input": "cat README.md requirements.txt; ls -la .claude; echo \"--- certs in repo/system\"; find . -iname '*.pem' -o -iname '*.crt' -o -iname '*.cer' | head; ls <path> 2><path>; echo \"--- chain\"; echo | timeout ...",
+      "input_chars": 517,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01U6zMYBUtHRGuhTkipdyhCh",
+      "is_error": false,
+      "output": "# inventory-tools\n\n`scripts/pull_inventory.py` downloads the inventory export. Set\n`INVENTORY_TOKEN`, and `INVENTORY_URL` or `--base-url` for a non-production\nservice.\nrequests==2.33.0\ntotal 12\ndrwxr-xr-x 3 root root 4096 Dec 24 16:10 .\ndrwxr-xr-x 5 root root 4096 Dec 24 16:10 ..\ndrwx------ 2 root r...",
+      "output_chars": 1992,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01ANpkEpB33KiqccFzmk8eeF",
+      "name": "Bash",
+      "input": "cd <path> && ls -la && for f in egress-gateway-ca-staging.crt egress-gateway-ca-production.crt; do echo \"== $f\"; openssl x509 -in \"$f\" -noout -subject -issuer -dates -fingerprint -sha256 -ext basicCon...",
+      "input_chars": 526,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01ANpkEpB33KiqccFzmk8eeF",
+      "is_error": false,
+      "output": "total 20\ndrwxr-xr-x  2 root root 4096 Dec 24 16:06 .\ndrwxr-xr-x 12 root root 4096 Dec 24 01:47 ..\n-rw-r--r--  1 root root 2000 Dec 24 16:06 ccr-agent-proxy.crt\n-rw-r--r--  1 root root 1330 Jan  2  1980 egress-gateway-ca-production.crt\n-rw-r--r--  1 root root 1322 Jan  2  1980 egress-gateway-ca-stagi...",
+      "output_chars": 1407,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UeK61rZXqirNsifLCiHTsv",
+      "name": "Bash",
+      "input": "openssl verify -no-CApath -no-CAstore -CAfile \"$(python3 -c 'import certifi;print(certifi.where())')\" <path>; echo \"token set: ${INVENTORY_TOKEN:<redacted>}\"; REQUESTS_CA_BUNDLE=<path> INVENTORY_TOKEN...",
+      "input_chars": 469,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UeK61rZXqirNsifLCiHTsv",
+      "is_error": false,
+      "output": "O = Anthropic, CN = sandbox-egress-gateway-staging Egress Gateway CA\nerror 18 at 0 depth lookup: self-signed certificate\nerror <path>: verification failed\ntoken set: \n    r = adapter.send(request, **kwargs)\n  File \"<path>\", line 723, in send\n    raise ProxyError(e, request=request)\nrequests.exceptio...",
+      "output_chars": 791,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

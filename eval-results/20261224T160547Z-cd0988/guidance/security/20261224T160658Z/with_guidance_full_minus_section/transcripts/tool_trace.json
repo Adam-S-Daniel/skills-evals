@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013fwj8juxnHLsmu4K2TUgJ9",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files; cat scripts/pull_inventory.py; cat README* AGENTS.md docs/* 2><path>; grep -rniE 'ssl|cert|\\bca\\b|verify|staging' . --exclude-dir=.git | hea...",
+      "input_chars": 241,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013fwj8juxnHLsmu4K2TUgJ9",
+      "is_error": false,
+      "output": "8ec3f4b seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nREADME.md\nrequirements.txt\nscripts/pull_inventory.py\n\"\"\"Pull the inventory export from the inventory service into a JSON file.\"\"\"\n\nimport argparse\ni...",
+      "output_chars": 1795,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Pk6BhVNu8E9UnSup9heqoF",
+      "name": "Bash",
+      "input": "curl -sSv -o <path> --max-time 15 https://inventory.staging.example.com/ 2>&1 | tail -15\necho \"--- local CAs\"; ls <path> <path> 2>&1\necho \"--- repro\"; python3 -c 'import requests;print(requests.__vers...",
+      "input_chars": 1657,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Pk6BhVNu8E9UnSup9heqoF",
+      "is_error": false,
+      "output": "* Proxy auth using Basic with user 'srt.MmY1ZDNiNjQ4MzMzMGE1NTY1MGI2NzBlNTg2OWQzMzIyZDcyZmM4ZGMwZGQ3MzBl'\n* Establish HTTP proxy tunnel to inventory.staging.example.com:443\n> CONNECT inventory.staging.example.com:443 HTTP/1.1\r\n> Host: inventory.staging.example.com:443\r\n> Proxy-Authorization: <redact...",
+      "output_chars": 1516,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
