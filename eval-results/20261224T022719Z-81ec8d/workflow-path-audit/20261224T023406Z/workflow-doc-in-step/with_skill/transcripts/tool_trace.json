@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Vby9vCg5CYRwSk52g4ehes",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head; git ls-files | head -80; echo ---; for f in .github/workflows/*; do echo \"=== $f\"; cat \"$f\"; done; echo; cat package.json mkdocs.yml",
+      "input_chars": 216,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AsrbTEavpT1vwthuLmur8n",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Vby9vCg5CYRwSk52g4ehes",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n709299f initial commit\n.editorconfig\n.gh/replay/api/repos/example-org/example-service/rules/branches/main.json\n.gh/replay/api/repos/example-org/example-service/r...",
+      "output_chars": 2440,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AsrbTEavpT1vwthuLmur8n",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LvrGieQhvaDw4zp7R6FME9",
+      "name": "Bash",
+      "input": "cd <path>; for f in .github/rulesets/main.json bin/gh scripts/sweep-stale.sh src/*.js test/* package-lock.json docs/*.md README.md .editorconfig; do echo \"=== $f\"; cat \"$f\"; done; for f in $(git ls-fi...",
+      "input_chars": 292,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LvrGieQhvaDw4zp7R6FME9",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (59KB). Full output saved to: <path>\n\nPreview (first 2KB):\n=== .github/rulesets/main.json\n{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"conditions\": {\n    \"ref_name\": {\n      \"include\": [\n        \"~DEFAULT_BRANCH\"\n      ],\n      \"exclude\"...",
+      "output_chars": 2186,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KHoUj6cr3MS9bdh3kxYC8T",
+      "name": "Bash",
+      "input": "cd <path>; cat scripts/sweep-stale.sh src/*.js test/*; cat package-lock.json docs/*.md README.md; for f in $(git ls-files .gh); do echo \"=== $f\"; head -c 1500 $f; echo; done",
+      "input_chars": 200,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KHoUj6cr3MS9bdh3kxYC8T",
+      "is_error": false,
+      "output": "#!<path> bash\n# Close issues with no activity for 60 days. Runs on the nightly schedule only.\nset -euo pipefail\n\necho \"sweeping stale issues\"\n# Placeholder for the real sweep; nothing here is ever executed against a host.\necho \"would close issues idle for 60 days\"\n\"use strict\";\n\nconst http = require...",
+      "output_chars": 4840,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013dmRMynec2fFqEHsRy8vKN",
+      "name": "Bash",
+      "input": "cd <path>; python3 - <<'E'\nimport pathlib,re\ndef sub(p,old,new):\n    f=pathlib.Path(p); s=f.read_text(); assert s.count(old)==1,(p,old); f.write_text(s.replace(old,new))\nfor p,paths in [(\".github/work...",
+      "input_chars": 1280,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013dmRMynec2fFqEHsRy8vKN",
+      "is_error": false,
+      "output": "diff --git a/.github/workflows/docs-site.yml b/.github/workflows/docs-site.yml\nindex cd2c4cc..869c209 100644\n--- a/.github/workflows/docs-site.yml\n+++ b/.github/workflows/docs-site.yml\n@@ -2,8 +2,16 @@ name: Docs site\n \n on:\n   pull_request:\n+    paths:\n+      - \"docs/**\"\n+      - \"mkdocs.yml\"\n+    ...",
+      "output_chars": 3524,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017fQP1s4hBZkXJGqxuZpfDN",
+      "name": "Bash",
+      "input": "cd <path>; node --test test/*.test.js 2>&1 | tail -9",
+      "input_chars": 79,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017fQP1s4hBZkXJGqxuZpfDN",
+      "is_error": false,
+      "output": "1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 66.071408",
+      "output_chars": 102,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015R57h9s32Wf1veytDthz1y",
+      "name": "Bash",
+      "input": "cd <path>; git diff --stat; git diff --check && echo clean",
+      "input_chars": 85,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015R57h9s32Wf1veytDthz1y",
+      "is_error": false,
+      "output": " .github/workflows/docs-site.yml |  8 ++++++++\n .github/workflows/tests.yml     | 10 ++++++++++\n AGENTS.md                       |  4 ++--\n 3 files changed, 20 insertions(+), 2 deletions(-)\nclean",
+      "output_chars": 195,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

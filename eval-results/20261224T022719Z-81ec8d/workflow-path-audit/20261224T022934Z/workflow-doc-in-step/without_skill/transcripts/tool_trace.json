@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KA8bfFztywGrsrNJRMnmq9",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && git ls-files && for f in .github/workflows/*; do echo \"=== $f\"; cat \"$f\"; done; cat package.json mkdocs.yml .agent-checks/local.sh 2><path>",
+      "input_chars": 195,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016jJRroBo9XSFNwgi7P5Hh6",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:red-ci-adamdaniel-ai",
+      "input_chars": 41,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KA8bfFztywGrsrNJRMnmq9",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nf84a288 initial commit\n.editorconfig\n.gh/replay/api/repos/example-org/example-service/rules/branches/main.json\n.gh/replay/api/repos/example-org/examp...",
+      "output_chars": 2447,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016jJRroBo9XSFNwgi7P5Hh6",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:red-ci-adamdaniel-ai",
+      "output_chars": 58,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CjYiLzXqSSia8vFEHxQjG1",
+      "name": "Bash",
+      "input": "cat .github/rulesets/main.json bin/gh; echo ===; cat .gh/replay/api/repos/example-org/example-service/rules/branches/main.json .gh/replay/api/repos/example-org/example-service/rulesets.json .gh/replay...",
+      "input_chars": 366,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CjYiLzXqSSia8vFEHxQjG1",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (57.1KB). Full output saved to: <path>\n\nPreview (first 2KB):\n{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"conditions\": {\n    \"ref_name\": {\n      \"include\": [\n        \"~DEFAULT_BRANCH\"\n      ],\n      \"exclude\": []\n    }\n  },\n  \"rules\": [\n...",
+      "output_chars": 2222,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XVvtAJh9viWAa9MT6x7feQ",
+      "name": "Bash",
+      "input": "cd .gh/replay && for f in api/repos/example-org/example-service/rules/branches/main.json api/repos/example-org/example-service/rulesets.json api/repos/example-org/example-service/rulesets/4410273.json...",
+      "input_chars": 306,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CQMC6aoD4qQtTfxFfgMSve",
+      "name": "Bash",
+      "input": "cat README.md docs/*.md src/*.js test/*.js .editorconfig scripts/sweep-stale.sh; git remote -v",
+      "input_chars": 94,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XVvtAJh9viWAa9MT6x7feQ",
+      "is_error": false,
+      "output": "== api/repos/example-org/example-service/rules/branches/main.json\n[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-service\",\n    \"ruleset_id\": 4410273\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type\": \"Repository\",\n  ...",
+      "output_chars": 2711,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CQMC6aoD4qQtTfxFfgMSve",
+      "is_error": false,
+      "output": "# example-service\n\nA tiny HTTP service. The documentation site is built from `docs/`.\nContributor notes, including what each CI workflow does, are in\n[AGENTS.md](AGENTS.md).\n# Guide\n\nRun the service locally with `npm start`, then request a path:\n\n```bash\ncurl http://localhost:8080/world\n```\n\nThe res...",
+      "output_chars": 1960,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HR1bMbeLZ69xXdTbch296u",
+      "name": "Bash",
+      "input": "python3 - <<'EOF'\nfrom pathlib import Path\n\ndef sub(path: str, old: str, new: str) -> None:\n    p = Path(path)\n    s = p.read_text()\n    assert s.count(old) == 1, (path, old)\n    p.write_text(s.replac...",
+      "input_chars": 1405,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HR1bMbeLZ69xXdTbch296u",
+      "is_error": false,
+      "output": "diff --git a/.github/workflows/docs-site.yml b/.github/workflows/docs-site.yml\nindex cd2c4cc..869c209 100644\n--- a/.github/workflows/docs-site.yml\n+++ b/.github/workflows/docs-site.yml\n@@ -2,8 +2,16 @@ name: Docs site\n \n on:\n   pull_request:\n+    paths:\n+      - \"docs/**\"\n+      - \"mkdocs.yml\"\n+    ...",
+      "output_chars": 3020,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SZA9SDSzWhthUcm1KemdM5",
+      "name": "Bash",
+      "input": "node --version; npm test 2>&1 | head -30; echo \"--- explicit file\"; node --test test/util.test.js 2>&1 | tail -10",
+      "input_chars": 113,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SZA9SDSzWhthUcm1KemdM5",
+      "is_error": false,
+      "output": "v22.24.0\n\n> example-service@0.1.0 test\n> node --test test/\n\nTAP version 13\n# node:internal/modules/cjs/loader:1433\n#   throw err;\n#   ^\n# Error: Cannot find module '<path>'\n#     at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\n#     at defaultResolveImpl (node:internal/module...",
+      "output_chars": 1242,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
