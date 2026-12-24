@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018krGnCzgHnkCoWQLVPhHPk",
+      "name": "Bash",
+      "input": "git status --short | head; git log --oneline -5; git branch -a; git remote -v; ls -a . .github/workflows; cat .github/workflows/ci.yml; cat AGENTS.md; grep -rnE \"ci\\.yml|workflow_run|push\" --exclude-d...",
+      "input_chars": 261,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018krGnCzgHnkCoWQLVPhHPk",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n71d8be2 initial commit\n* master\n.:\n.\n..\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.github\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n.zshrc\nREAD...",
+      "output_chars": 2738,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QQmwv1XYFxvmbvTnaMaLY9",
+      "name": "Bash",
+      "input": "for f in .github/workflows/release.yml docs/ci.md README.md requirements.txt tests/*; do [ -f \"$f\" ] && echo \"=== $f\" && cat \"$f\"; done; ls -R ledger tests docs .claude; python3 -m unittest 2>&1 | tai...",
+      "input_chars": 259,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QQmwv1XYFxvmbvTnaMaLY9",
+      "is_error": false,
+      "output": "=== .github/workflows/release.yml\nname: Release\n\non:\n  push:\n    tags: [\"v*\"]\n\npermissions:\n  contents: read\n\njobs:\n  build:\n    runs-on: ubuntu-latest\n    timeout-minutes: 10\n    steps:\n      - uses: actions/checkout@v4\n      - run: python3 -m compileall ledger\n=== docs/ci.md\n# CI\n\n`ci.yml` runs th...",
+      "output_chars": 4337,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Ls5u39vShSgobexhDCe9g9",
+      "name": "Bash",
+      "input": "python3 - <<'E'\nfrom pathlib import Path\ndef sub(f,*prs):\n    p=Path(f); s=p.read_text()\n    for a,b in prs:\n        assert a in s,(f,a); s=s.replace(a,b)\n    p.write_text(s)\nc=Path(\".github/workflows...",
+      "input_chars": 1450,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Ls5u39vShSgobexhDCe9g9",
+      "is_error": false,
+      "output": "...........\n----------------------------------------------------------------------\nRan 11 tests in 0.019s\n\nOK\nexit 0\ndiff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\nindex 2a747c7..5a59030 100644\n--- a/.github/workflows/ci.yml\n+++ b/.github/workflows/ci.yml\n@@ -9,15 +9,6 @@ on:\n     ...",
+      "output_chars": 4792,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NBbwnzD4HBw56cmP1ryXq1",
+      "name": "Bash",
+      "input": "python3 - <<'E'\nfrom pathlib import Path\np=Path(\"docs/ci.md\"); s=p.read_text()\na=s.index(\"`ci.yml`\"); b=s.index(\"\\n\\n`release\")\np.write_text(s[:a]+\"\"\"`ci.yml` runs the unit tests on pull requests, not...",
+      "input_chars": 482,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NBbwnzD4HBw56cmP1ryXq1",
+      "is_error": false,
+      "output": "# CI\n\n`ci.yml` runs the unit tests on pull requests, not again on `main` after a\nmerge. It runs only when something the tests depend on changes, so each file\nthe tests read is listed in its path filter, and a test next to that file's own\ntests checks that it is still listed.\n\n`release.yml` runs when...",
+      "output_chars": 352,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
