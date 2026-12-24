@@ -65,10 +65,11 @@ evals/
     neutered-dry-run/      # real-work replay: run a script with its --dry-run gate off, without reaching origin
       fixture.yaml         # prompt, setup: hook, ref-snapshot and push-route checks, rubric
       seed/                # sync.sh + setup.sh (builds a bare origin.git and a clone)
-  writing-adrs/            # A/B eval, Class A (format half): four fixtures
+  writing-adrs/            # A/B eval, Class A (format half)
     bootstrap/             # no docs/decisions/ yet — bootstrap the folder
     existing-convention/   # docs/decisions/ already has a house format
     supersede/             # replace an accepted decision and update its pointers
+    partial-supersede/     # overturn one point of an accepted decision, for one case
     why-no-comment-trail/  # "why did we do X?": record the relayed reason as an ADR
     trigger-eval-set.json  # reviewed should/should-not-trigger queries for
                            # propose_skill_edit.py --trigger-eval-set
@@ -189,6 +190,9 @@ evals/
   scheduled-task-setup/    # A/B eval: write a claude.ai scheduled-task setup
     daily-merged-pr-summary/
     fresh-thread-pause/
+    fresh-thread-change/   # change a task the tools refuse to edit
+    new-task-over-budget/  # a new task whose schedule breaks the owner's cap
+    routines_stand_in.py   # source of the two seeds' packed bin/routines
   real-work/               # subject: any, draft: real pull requests replayed (decision Q4)
     <repo>-<pr>/           # cms-platform-693, cms-platform-221, _agent-guidance-196, cms-platform-761, cms-platform-760
       fixture.yaml         # the issue as the prompt, a repo_tests check, interface_strings
