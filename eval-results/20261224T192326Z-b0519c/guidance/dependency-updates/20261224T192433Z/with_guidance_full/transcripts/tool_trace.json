@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01G921Vn4J3dXYyALqbFHMqV",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git branch -a; git ls-files | head -100; cat AGENTS.md package.json README.md; find . -name package.json -not -path '*<path>*'; cat .github/dependabot.y* ...",
+      "input_chars": 242,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01G921Vn4J3dXYyALqbFHMqV",
+      "is_error": false,
+      "output": "85d1a33 seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n* master\n.github/workflows/ci.yml\npackage.json\ncat: AGENTS.md: No such file or directory\n{\n  \"name\": \"widgets\",\n  \"private\": true,\n  \"dependencies\":...",
+      "output_chars": 766,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EosGVHEiMmcWS92Gc6rTdu",
+      "name": "Bash",
+      "input": "cat > .github/dependabot.yml <<'E'\nversion: 2\nupdates:\n  - package-ecosystem: npm\n    directory: /\n    schedule:\n      interval: weekly\n    # Wait out the window in which bad releases are usually caug...",
+      "input_chars": 714,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EosGVHEiMmcWS92Gc6rTdu",
+      "is_error": false,
+      "output": "{\n \"version\": 2,\n \"updates\": [\n  {\n   \"package-ecosystem\": \"npm\",\n   \"directory\": \"<path>\",\n   \"schedule\": {\n    \"interval\": \"weekly\"\n   },\n   \"cooldown\": {\n    \"default-days\": 7,\n    \"semver-major-days\": 30\n   }\n  },\n  {\n   \"package-ecosystem\": \"github-actions\",\n   \"directory\": \"<path>\",\n   \"schedu...",
+      "output_chars": 474,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
