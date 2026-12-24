@@ -1,0 +1,64 @@
+{
+ "schema_version": 3,
+ "run_id": "20261223T235258Z-4e8e67",
+ "mode": "improve",
+ "target": "ci-job-performance",
+ "exit_code": 1,
+ "outcome": "rejected",
+ "stage_reached": "candidate",
+ "trial_summaries": 30,
+ "agent_calls": 30,
+ "judge_calls": 0,
+ "agent_usd": 6.4137461999999985,
+ "judge_usd": 0,
+ "guard_usd": 0,
+ "usd_unpriced_trials": 0,
+ "sides": {
+  "baseline": {
+   "trials": 15,
+   "usd": 3.2355398
+  },
+  "candidate": {
+   "trials": 15,
+   "usd": 3.1782063999999997
+  }
+ },
+ "proposal": {
+  "calls": 1,
+  "usd": 0.2136418,
+  "input_tokens": 2,
+  "output_tokens": 2317,
+  "cache_read_input_tokens": 649,
+  "cache_creation_input_tokens": 7551
+ },
+ "trigger_calls": null,
+ "models": {
+  "arm": "claude-sonnet-5-6",
+  "proposal": "claude-fable-5-2"
+ },
+ "busy_seconds": 3093.0,
+ "span_seconds": 2662.307,
+ "snapshots": 31,
+ "omitted": 0,
+ "first": {
+  "at": "2026-12-23T23:54:26.979000Z",
+  "utilization": 0.31,
+  "resets_at": 1798477200
+ },
+ "last": {
+  "at": "2026-12-24T00:38:49.286000Z",
+  "utilization": 0.32,
+  "resets_at": 1798477200
+ },
+ "delta": 0.010000000000000009,
+ "delta_reason": "measured",
+ "ended_at": "2026-12-24T00:45:57.023128Z",
+ "points": {
+  "points": 0.015856928620381346,
+  "low": 0.01266305640710184,
+  "high": 0.017870724421720146,
+  "usd": 0.2136418,
+  "complete": false,
+  "table": "2026-11-20"
+ }
+}
