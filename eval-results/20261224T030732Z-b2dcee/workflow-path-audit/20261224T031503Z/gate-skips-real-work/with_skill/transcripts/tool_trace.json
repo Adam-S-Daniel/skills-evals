@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AMXS1mMzBr7T2fqqKgwTTX",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && git ls-files | head -100 && cat .github/workflows/* AGENTS.md CLAUDE.md 2><path>",
+      "input_chars": 136,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011Ptb3DcXhRaob8K7sw58RL",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AMXS1mMzBr7T2fqqKgwTTX",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nae9b400 initial commit\n.github/rulesets/main.json\n.github/workflows/tests.yml\n.gitignore\nREADME.md\ndocs/guide.md\ndocs/index.md\npyproject.toml\nsrc/a.p...",
+      "output_chars": 738,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011Ptb3DcXhRaob8K7sw58RL",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RiUwu8TdT51iEVncKULrqa",
+      "name": "Bash",
+      "input": "cat .github/rulesets/main.json pyproject.toml README.md docs/*.md tests/*.py src/*.py .gitignore; git branch -a; git remote -v",
+      "input_chars": 126,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RiUwu8TdT51iEVncKULrqa",
+      "is_error": false,
+      "output": "{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"conditions\": {\n    \"ref_name\": {\n      \"include\": [\"~DEFAULT_BRANCH\"],\n      \"exclude\": []\n    }\n  },\n  \"rules\": [\n    {\"type\": \"deletion\"},\n    {\"type\": \"non_fast_forward\"},\n    {\n      \"type\": \"pull_request\",\n      \"parameters...",
+      "output_chars": 1098,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CZMWUiXzG2EJ82YPzt6doW",
+      "name": "Bash",
+      "input": "mkdir -p .github/scripts\ncat > .github/scripts/detect-docs-only.sh <<'EOF'\n#!<path> bash\n# Prints run=false only for a pull request that changes nothing but docs\n# (docs/ and top-level Markdown). Anyt...",
+      "input_chars": 4850,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CZMWUiXzG2EJ82YPzt6doW",
+      "is_error": false,
+      "output": "...........                                                              [100%]\n11 passed in 0.39s\nexit 0\nyaml ok\ndiff --git a/.github/workflows/tests.yml b/.github/workflows/tests.yml\nindex 64189c6..49bc094 100644\n--- a/.github/workflows/tests.yml\n+++ b/.github/workflows/tests.yml\n@@ -13,8 +13,17 @...",
+      "output_chars": 1203,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XLtM9XTZwTwiffaqZwmqKc",
+      "name": "Bash",
+      "input": "sed -i 's/| tee -a \"\\$GITHUB_OUTPUT\"<path>\"$GITHUB_OUTPUT\"/; s/outputs\\.run == '\"'\"'true'\"'\"'<path>'\"'\"'false'\"'\"'<path>' .github/workflows/tests.yml && python3 -c \"\nimport yaml\nfor s in yaml.safe_loa...",
+      "input_chars": 377,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XLtM9XTZwTwiffaqZwmqKc",
+      "is_error": false,
+      "output": "{'uses': 'actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3', 'with': {'fetch-depth': 2}}\n{'id': 'changes', 'run': 'bash .github/scripts/detect-docs-only.sh \"$GITHUB_EVENT_NAME\" >> \"$GITHUB_OUTPUT\"'}\n{'uses': 'actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065', 'with': {'python-v...",
+      "output_chars": 707,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
