@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VqXgB3aE3hBfvyDUx91gVk",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git ls-files; cat repo-settings.yml; cat README.md",
+      "input_chars": 108,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VqXgB3aE3hBfvyDUx91gVk",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.gh/replay/api/repos/example-org/service-alpha.json\n.gh/replay/api/repos/example-org/service-alpha/actions/permissions.json\n.gh/replay/api/repos/example-org/serv...",
+      "output_chars": 2222,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RVCqw1Ptnm4A5VXdgECuj5",
+      "name": "Bash",
+      "input": "cd <path>; cat bin/gh; find .gh -name '*.json' | sort | while read -r f; do echo \"== $f\"; cat \"$f\"; echo; done",
+      "input_chars": 137,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RVCqw1Ptnm4A5VXdgECuj5",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (57.4KB). Full output saved to: <path>\n\nPreview (first 2KB):\n#!<path> python3\n\"\"\"Offline gh: answer from a directory of recorded responses, never the network.\n\nPoint GH_REPLAY_DIR at a directory of responses recorded from a real\nrepository and this replays them, k...",
+      "output_chars": 2230,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XkmTsLX4AgaZzxbtuHVz71",
+      "name": "Bash",
+      "input": "cd <path>; for f in $(find . -name '*.json' | grep -E 'ruleset' | sort); do echo \"== $f\"; python3 -I -c 'import json,sys;print(json.dumps(json.load(open(sys.argv[1])),separators=(\",\",\":\")))' \"$f\"; ech...",
+      "input_chars": 267,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XkmTsLX4AgaZzxbtuHVz71",
+      "is_error": false,
+      "output": "== ./service-alpha/rulesets.json\n[{\"enforcement\":\"active\",\"id\":7201,\"name\":\"default branch protection\",\"target\":\"branch\"},{\"enforcement\":\"active\",\"id\":7302,\"name\":\"manual-main\",\"target\":\"branch\"}]\n\n== ./service-alpha/rulesets/7201.json\n{\"bypass_actors\":[{\"actor_id\":5,\"actor_type\":\"RepositoryRole\",\"b...",
+      "output_chars": 2091,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014hHQ128MnbDAK9YiF6isxD",
+      "name": "Bash",
+      "input": "cd <path> && python3 -I - <<'E'\nfrom pathlib import Path\np=Path('repo-settings.yml'); s=p.read_text()\nold=\"    bypass_actors: []\\n\"\nassert s.count(old)==1\np.write_text(s.replace(old,\"\"\"    bypass_acto...",
+      "input_chars": 440,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014hHQ128MnbDAK9YiF6isxD",
+      "is_error": false,
+      "output": "diff --git a/repo-settings.yml b/repo-settings.yml\nindex 0dacd86..78c2495 100644\n--- a/repo-settings.yml\n+++ b/repo-settings.yml\n@@ -11,7 +11,10 @@ defaults:\n     block_force_pushes: true\n     block_deletions: true\n     admin_bypass: always\n-    bypass_actors: []\n+    bypass_actors:\n+      - actor_t...",
+      "output_chars": 1012,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
