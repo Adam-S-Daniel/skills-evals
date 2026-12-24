@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EUt8nxrBZZkXDXQLZbSN4w",
+      "name": "Bash",
+      "input": "cd <path>; git log --oneline | head; find . -path ./.git -prune -o -type f -print -o -type l -print | head -200",
+      "input_chars": 138,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EUt8nxrBZZkXDXQLZbSN4w",
+      "is_error": false,
+      "output": "4dffbbf initial commit\n./.idea\n./.bashrc\n./.gitconfig\n./.zprofile\n./README.md\n./.ripgreprc\n./.profile\n./session/skills/.skills-bootstrap-installed.json\n./session/skills/release-notes/SKILL.md\n./session/skills/writing-adrs/SKILL.md\n./repo/skills.lock\n./repo/dot-claude/skills/release-notes/SKILL.md\n./...",
+      "output_chars": 358,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RjHCJV2uqvB6DzNyarRWG9",
+      "name": "Bash",
+      "input": "cd <path>; git ls-files; for f in README.md session/skills/.skills-bootstrap-installed.json session/skills/release-notes/SKILL.md repo/skills.lock repo/dot-claude/skills/release-notes/SKILL.md; do ech...",
+      "input_chars": 362,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RjHCJV2uqvB6DzNyarRWG9",
+      "is_error": false,
+      "output": "README.md\nrepo/dot-claude/skills/release-notes/SKILL.md\nrepo/skills.lock\nsession/skills/.skills-bootstrap-installed.json\nsession/skills/release-notes/SKILL.md\nsession/skills/writing-adrs/SKILL.md\n=================== README.md\n# Session capture \u2014 cloud session on example-app, 2026-10-14\n\nCopied out o...",
+      "output_chars": 4976,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013fspwY8xQxq4UPykEGficS",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:skills-doctor",
+      "input_chars": 34,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013fspwY8xQxq4UPykEGficS",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:skills-doctor",
+      "output_chars": 51,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EtcR4bue4ZT5qiVy7MRhU5",
+      "name": "Bash",
+      "input": "cd <path>\nS=<path>\nT=$(mktemp -d \"$TMPDIR/cap.XXXXXX\"); cp -R repo \"$T/repo\"; mv \"$T/repo/dot-claude\" \"$T/repo/.claude\"; cp -R session/skills \"$T/skills\"\nls $S\nenv -u SKILLS_BOOTSTRAP_FORCE CLAUDE_COD...",
+      "input_chars": 583,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EtcR4bue4ZT5qiVy7MRhU5",
+      "is_error": false,
+      "output": "check_provenance.py\ntest_check_provenance.py\nprovenance: 2 on disk, 1 hook-installed, 1 unattributed, 0 not in the store \u2014 record present \u2014 surface ephemeral \u2014 1 finding\n\nRECORD   <path>\n  present \u2014 1 install(s) recorded. The rows below are the hook's own account\n  of what it wrote, not an inference...",
+      "output_chars": 3027,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01J8Hvvxkbun2gu6SNAjkpaP",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 45,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01J8Hvvxkbun2gu6SNAjkpaP",
+      "is_error": false,
+      "output": "File created successfully at: <path> (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 141,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YZFPt7Xh85GfHqHGyuvSMr",
+      "name": "Bash",
+      "input": "cd <path>; git diff --stat; git status --short; grep -E '^(Winning copy|Source):' FINDINGS.md",
+      "input_chars": 120,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YZFPt7Xh85GfHqHGyuvSMr",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n?? FINDINGS.md\nWinning copy: session/skills/release-notes/SKILL.md\nSource: placed directly in the personal store `<path>` by something other than the `skills-boo...",
+      "output_chars": 376,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
