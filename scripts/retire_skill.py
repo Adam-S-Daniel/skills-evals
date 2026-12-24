@@ -1065,13 +1065,13 @@ def manifest_versions(checkout: Path, plugin: str) -> dict:
 
 
 def usage_line(usage: dict | None, skill: str, as_of: str) -> str:
-    """One line on how often `skill` was invoked lately, for the human who
+    """One line on how many sessions used `skill` lately, for the human who
     decides; `unknown` when there is no fresh usage census at `as_of`."""
     now = datetime.strptime(as_of, "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc)
     count = skill_usage.weight(usage, skill, now)
     if count is None:
         return "Recent use: unknown (no fresh usage census)."
-    return (f"Recent use: {count} local invocation(s) in the four weeks to {as_of} "
+    return (f"Recent use: {count} session(s) used it in the four weeks to {as_of} "
             "(usage/weekly-local.json).")
 
 

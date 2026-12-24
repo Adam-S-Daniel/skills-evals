@@ -530,9 +530,22 @@ def skill_basename(name: str) -> str:
     return name.rsplit(":", 1)[-1]
 
 
+def row_uses(entry: dict) -> int:
+    """The uses one row stands for: its `sessions`, so a session whose
+    subagents each called the skill is one use a week (skills-evals#1491).
+    `invocations` when the row has no session count, or a zero one beside
+    calls: a recorded call is never read as no use."""
+    sessions = entry.get("sessions")
+    if _count(sessions) and sessions:
+        return sessions
+    calls = entry.get("invocations")
+    return calls if _count(calls) else 0
+
+
 def weight(doc, skill: str, now: datetime, weeks: int = 4) -> int | None:
-    """Invocations of `skill` over the `weeks` ISO weeks ending with `now`'s,
-    summed across every surface and repo.
+    """Uses of `skill` over the `weeks` ISO weeks ending with `now`'s, summed
+    across every surface and repo. A use is one session that used it in a
+    week (`row_uses`), however many times it or its subagents called it.
 
     Local uses come from the `skill` rows. Cloud uses come from the cloud
     `skill-digest` rows, because no cloud `skill` rows are written. There is no
@@ -587,7 +600,7 @@ def uses_by_week(doc, skill: str) -> dict:
                 and skill_basename(entry["name"]) == wanted
                 and week_key(entry.get("week")) is not None
                 and _count(entry.get("invocations"))):
-            out[entry["week"]] = out.get(entry["week"], 0) + entry["invocations"]
+            out[entry["week"]] = out.get(entry["week"], 0) + row_uses(entry)
     return out
 
 

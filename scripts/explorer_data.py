@@ -2116,8 +2116,8 @@ def renumber(subjects: list) -> None:
 
 
 def usage_counts(tree: Path) -> tuple:
-    """({skill: {"invocations": calls, "reads": read uses}}, the window) from
-    `usage/weekly-local.json`:
+    """({skill: {"invocations": calls, "sessions": sessions that called it,
+    "reads": read uses}}, the window) from `usage/weekly-local.json`:
     every week of the file summed, so a skill the census never saw is 0 while
     the file exists. ({}, None) without a readable file (unknown, not zero).
     The census already folds every non-public name into `other`; the caller
@@ -2133,7 +2133,9 @@ def usage_counts(tree: Path) -> tuple:
     `reads` sums the `skill-read` rows on every surface: sessions that used
     the skill only by reading its installed files (Adam, 2026-11-15). The
     census writes one only for a session that never called the skill, so
-    calls plus reads is the use count `skill_usage.weight` reads too."""
+    sessions plus reads is the use count `skill_usage.weight` reads too.
+    `sessions` is `skill_usage.row_uses`: one session's subagents calling a
+    skill 16 times are 16 calls and one use (skills-evals#1491)."""
     doc = skill_usage.load(tree / "usage" / "weekly-local.json")
     if doc is None:
         return {}, None
@@ -2152,8 +2154,10 @@ def usage_counts(tree: Path) -> tuple:
             name = skill_usage.skill_basename(row["name"])
         else:
             continue
-        count = counts.setdefault(name, {"invocations": 0, "reads": 0})
+        count = counts.setdefault(name, {"invocations": 0, "sessions": 0, "reads": 0})
         count[field] += row["invocations"]
+        if field == "invocations":
+            count["sessions"] += skill_usage.row_uses(row)
     source = next((s for s in doc["sources"] if s.get("scope") == "transcripts"), {})
     cloud = next((s for s in doc["sources"] if s.get("scope") == skill_usage.DIGEST_SCOPE
                   and s.get("surface") == skill_usage.SURFACE_CLOUD), None)
@@ -2656,7 +2660,7 @@ def build(tree: Path, roster_path: Path, policy_path: Path, evals_dir: Path, as_
                        "next_test": queue.get(("skill", name), unqueued),
                        "stakes": stakes_of("skill", name),
                        "usage": None if usage_window is None
-                       else counts.get(name, {"invocations": 0, "reads": 0}),
+                       else counts.get(name, {"invocations": 0, "sessions": 0, "reads": 0}),
                        "copies": copies,
                        "use_by": skill_use_by(use_by, registries, row["registry"], name, now),
                        "discarded_runs": discarded_runs(verdict),

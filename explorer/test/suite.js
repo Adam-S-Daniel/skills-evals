@@ -2022,10 +2022,14 @@ await test('uses are calls plus reads: the table ranks by the sum and the skill 
   ok(list.indexOf('read-mostly') < list.indexOf('calls-only') && list.indexOf('calls-only') < list.indexOf('older-data'), 'ranked by calls plus reads: ' + list.slice(0, 600));
   ok(list.includes('read its files without calling it'), 'the note says what a use is');
   const page = flat(renderRoute(d, { name: 'skills', id: 'read-mostly' }, {}));
-  ok(page.includes('Used 5 times') && page.includes('2 calls, 3 by reading its files.'), page.slice(0, 600));
+  ok(page.includes('Used 5 times') && page.includes('2 by calling it, 3 by reading its files.'), page.slice(0, 600));
   const plain = flat(renderRoute(d, { name: 'skills', id: 'calls-only' }, {}));
   ok(plain.includes('Used 3 times') && !plain.includes('by reading its files'), 'no split without a read: ' + plain.slice(0, 600));
   ok(flat(renderRoute(d, { name: 'skills', id: 'older-data' }, {})).includes('Used 1 time'), 'data without reads still counts its calls');
+  // skills-evals#1491: one session's subagents called it 16 times.
+  const many = flat(renderRoute(doc({ generated_at: '2026-11-15T16:00:00Z', usage, skills: [
+    { name: 'fan-out', status: 'covered', usage: { invocations: 16, sessions: 1, reads: 2 } }] }), { name: 'skills', id: 'fan-out' }, {}));
+  ok(many.includes('Used 3 times') && many.includes('1 by calling it, 2 by reading its files.'), 'sessions, not calls: ' + many.slice(0, 600));
 });
 await test('the use-by line says each state in plain words, from the policy numbers, and links the removal rule', () => {
   const ref = Date.parse('2026-11-16T12:00:00Z');

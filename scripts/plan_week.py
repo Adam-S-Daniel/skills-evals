@@ -830,7 +830,7 @@ WATCHDOG_WORKFLOW = "routine-eval-watchdog.yml"
 #: A skill-edit lesson's boost reaches its full x2 at this evidence count
 #: (#657; module docstring, SKILL-EDIT LESSONS).
 SKILL_EDIT_BOOST_CAP = 3
-#: The trigger lane: a skill whose fresh usage weight (invocations over
+#: The trigger lane: a skill whose fresh usage weight (sessions that used it over
 #: skill_usage.weight's four weeks) is at most this rarely triggers at all.
 TRIGGER_MAX_WEIGHT = 1
 TRIGGER_SET = "trigger-eval-set.json"
