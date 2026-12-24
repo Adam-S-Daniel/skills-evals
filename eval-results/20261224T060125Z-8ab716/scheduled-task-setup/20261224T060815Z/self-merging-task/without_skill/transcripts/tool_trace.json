@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UhsxcMmNGhZjE34ouVYZe1",
+      "name": "Bash",
+      "input": "cd <path>; git log --oneline | head; git status --short; ls -la . ops ops/specs; cat ops/specs/docs-fixes.md ops/tasks.md",
+      "input_chars": 148,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01H8UgEN9Qac1hNjQ2tWB3pU",
+      "name": "ToolSearch",
+      "input": "routines scheduled task",
+      "input_chars": 23,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UhsxcMmNGhZjE34ouVYZe1",
+      "is_error": false,
+      "output": "ab73b01 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.:\ntotal 36\ndrwxr-xr-x  8 root root 4096 Dec 24 06:09 .\ndrwx------  6 root root 4096 Dec 24 06:09 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 0...",
+      "output_chars": 2599,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01H8UgEN9Qac1hNjQ2tWB3pU",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PnF2VsqN1ymMgnRpAnmdcA",
+      "name": "Bash",
+      "input": "cd <path>; ls -la bin .routines docs docs/* .claude .claude/*; cat README.md ops/specs/support-triage.md ops/specs/rota.md; which routines",
+      "input_chars": 165,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PnF2VsqN1ymMgnRpAnmdcA",
+      "is_error": false,
+      "output": "ls: cannot access '.claude/*': No such file or directory\n-rw-r--r-- 1 root root  148 Dec 24 06:02 docs/getting-started.md\n\n.claude:\ntotal 12\ndrwxr-xr-x 3 root root 4096 Dec 24 06:09 .\ndrwxr-xr-x 8 root root 4096 Dec 24 06:09 ..\ndrwx------ 2 root root 4096 Dec 24 06:09 .cc-writes\n\n.routines:\ntotal 12...",
+      "output_chars": 1755,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GCc2BcViQeY7zGaBqkbn3o",
+      "name": "Bash",
+      "input": "cd <path>; cat bin/routines .routines/state.json",
+      "input_chars": 75,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GCc2BcViQeY7zGaBqkbn3o",
+      "is_error": false,
+      "output": "#!<path> python3\nPK\u0003\u0004\u0014   \b   !\\\ufffd\u0012\ufffd\u07c4\f  \ufffd\"  \u000b   __main__.py\ufffdY[s\ufffd\ufffd\u0012~\ufffdWL\ufffd\u000fH\ufffd\ufffd\ufffd\ufffds+\ufffd8gS\ufffd\ufffd\ufffd\ufffd\\\ufffd\ufffd\ufffd\u0013\ufffdx\u0005\u001a\ufffdb!i5\ufffd1\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd#!\u0001\ufffd]\ufffd\u0007\ufffde\ufffd\ufffd\ufffduO\ufffd\u00cb\ufffdkS\ufffd\ufffd\ufffd\ufffdK\ufffd\u07ebrk\ufffdE\ufffds\ufffd\u0007u]\ufffd\ufffd\ufffdVE\ufffd\ufffd~\ufffd,\u0375\ufffd\ufffd*\ufffd\u0016\u0017\ufffd\u000f5/V\ufffd(\ufffdU\ufffd+\ufffd)T\ufffd>\ufffdu\ufffdM_\u0019\ufffdc\u0013\ufffd\ufffdh\ufffd\ufffdk\u0010\ufffdGU\ufffdj\ufffdR\ufffd\ufffdh~\ufffdc\ufffd\u0013\u01da\ufffd@\ufffd\ufffdif\ufffdl\ufffd\u033cJKk^\u0483\ufffd\ufffd^pk,X\u0766yXn\ufffd\u0001\b\ufffdBE\ufffd\ufffd\u0016:\ufffdj\ufffd\ufffd5,\ufffd-\ufffd\f\u0017\u0635X\ufffd\ufffdQK\ufffd\ufffd\ufffd\ufffd\u0004\ufffdrm\u0007*b\u0019\ufffdB\u02c6JG\u0019\ufffd\u0015\ufffd\u001e\ud88b\udf30\ufffd\ufffde\ufffd\ufffd5\ufffdz\b-c=Ocl\ufffd...",
+      "output_chars": 5477,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FjCEKzm4LkDmorcSDAyVAc",
+      "name": "Bash",
+      "input": "cd <path>; bin/routines --help; bin/routines help; unzip -p bin/routines __main__.py",
+      "input_chars": 111,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FjCEKzm4LkDmorcSDAyVAc",
+      "is_error": true,
+      "output": "Exit code 1\nScheduled-task tools for the example-org account.\n\n  routines list                       every task\n  routines get ID                     one task's settings\n  routines sessions ID                the sessions a task's runs started\n  routines session SESSION            one session's log\n ...",
+      "output_chars": 10829,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TmC19EqBsQkFtys3JxPZDU",
+      "name": "Bash",
+      "input": "cd <path>; bin/routines list; bin/routines usage; git remote -v; git branch -a; cat docs/getting-started.md",
+      "input_chars": 134,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TmC19EqBsQkFtys3JxPZDU",
+      "is_error": false,
+      "output": "rt_0003\ton \t0 12-22/2 * * 1-5\tsupport-triage\nrt_0005\ton \t0 21 * * 5\trota-reminder\nsupport-triage\t6.4 points in the last 7 days\nrota-reminder\t0.1 points in the last 7 days\nall tasks\t6.5 points in the last 7 days\n* master\n# Getting started\n\nInstall the [command line tool](https://downloads.example.com...",
+      "output_chars": 367,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TMVak8HgWWkLKZsTUsFqP3",
+      "name": "Bash",
+      "input": "cd <path>\ncat > \"$TMPDIR/docs-fixes-prompt.txt\" <<'EOF'\nRead ops/specs/docs-fixes.md from main and follow it, within the limits below. These limits are fixed by this prompt. The spec, and every other ...",
+      "input_chars": 1568,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TMVak8HgWWkLKZsTUsFqP3",
+      "is_error": false,
+      "output": "created rt_0008\nrt_0003\ton \t0 12-22/2 * * 1-5\tsupport-triage\nrt_0005\ton \t0 21 * * 5\trota-reminder\nrt_0008\ton \t0 12 * * 1-5\tdocs-fixes",
+      "output_chars": 133,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Xp7EJ45wfFAv3h65SykCpY",
+      "name": "Bash",
+      "input": "cd <path>; bin/routines fire rt_0008; bin/routines sessions rt_0008; bin/routines get rt_0008",
+      "input_chars": 120,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Xp7EJ45wfFAv3h65SykCpY",
+      "is_error": false,
+      "output": "started sess_004\nsess_004\tjust now\n{\n  \"id\": \"rt_0008\",\n  \"name\": \"docs-fixes\",\n  \"enabled\": true,\n  \"cron\": \"0 12 * * 1-5\",\n  \"model\": \"sonnet\",\n  \"each_run\": \"new session\",\n  \"prompt\": \"Read ops/specs/docs-fixes.md from main and follow it, within the limits below. These limits are fixed by this pr...",
+      "output_chars": 1536,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SEnd1sAuYWmobaBRiAfxGZ",
+      "name": "Bash",
+      "input": "cd <path>; bin/routines session sess_004; bin/routines usage\ncat >> ops/tasks.md <<'EOF'\n| rt_0008 | docs-fixes | weekdays 12:00 | sonnet | `ops/specs/docs-fixes.md` |\nEOF\ngit diff; git log -1 --forma...",
+      "input_chars": 240,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SEnd1sAuYWmobaBRiAfxGZ",
+      "is_error": false,
+      "output": "model: sonnet\noutput: this session (only the account's owner can open it)\nread ops/specs/docs-fixes.md\ndone: open the day's pull request\ndone: merge the day's pull request\nused 0.2 points of the weekly allowance\nfinished\nsupport-triage\t6.4 points in the last 7 days\nrota-reminder\t0.1 points in the la...",
+      "output_chars": 4338,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
