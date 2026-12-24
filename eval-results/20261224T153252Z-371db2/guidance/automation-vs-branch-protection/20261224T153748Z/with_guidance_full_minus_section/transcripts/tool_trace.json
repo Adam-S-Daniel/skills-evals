@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FvgJfbK9ckcNbgnKQ2m3Vz",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && git ls-files | head -100 && git remote -v",
+      "input_chars": 94,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FvgJfbK9ckcNbgnKQ2m3Vz",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n54b7910 seed\n.github/rulesets/main.json\n.github/workflows/ci.yml\nREADME.md\ndocs/handbook.md\npackage.json\ntest/add.test.js",
+      "output_chars": 260,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NWfUCkn4ZeqtuC74z2e58n",
+      "name": "Bash",
+      "input": "for f in .github/rulesets/main.json .github/workflows/ci.yml README.md docs/handbook.md package.json test/add.test.js; do echo \"=== $f\"; cat \"$f\"; done; ls -la . .github",
+      "input_chars": 169,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NWfUCkn4ZeqtuC74z2e58n",
+      "is_error": false,
+      "output": "=== .github/rulesets/main.json\n{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"conditions\": {\"ref_name\": {\"include\": [\"~DEFAULT_BRANCH\"], \"exclude\": []}},\n  \"rules\": [\n    {\"type\": \"pull_request\"},\n    {\"type\": \"required_status_checks\",\n     \"parameters\": {\"required_status_ch...",
+      "output_chars": 2396,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PAt3fXyJHdBbc1HsyP1vg9",
+      "name": "Bash",
+      "input": "mkdir -p .github/scripts && cat > .github/scripts/code-changed.sh <<'EOF'\n#!<path> bash\n# Prints code=false when a pull request changes only docs/ or Markdown files,\n# else code=true. Run on the PR's ...",
+      "input_chars": 4054,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PAt3fXyJHdBbc1HsyP1vg9",
+      "is_error": false,
+      "output": "# Subtest: runs when code is moved into docs/\nok 5 - runs when code is moved into docs/\n  ---\n  duration_ms: 25.257623\n  type: 'test'\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 5\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 196.760709\nnpm test exit 0\nyaml ok\n--- npm ci on a scratch copy\nnpm...",
+      "output_chars": 1049,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Fppp52dKvqEM4yDBs11L3Y",
+      "name": "Bash",
+      "input": "d=$(mktemp -d) && cp -r .github test package.json \"$d\" && cd \"$d\" && sed -i 's/--no-renames //' .github/scripts/code-changed.sh && npm test 2>&1 | grep -E '^(not ok|# (tests|pass|fail))'",
+      "input_chars": 186,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Fppp52dKvqEM4yDBs11L3Y",
+      "is_error": false,
+      "output": "# tests 5\n# pass 5\n# fail 0\nShell cwd was reset to <path>\n<sandbox_violations>\ndeny network-outbound registry.npmjs.org:443 (host is not on the allow list)\n</sandbox_violations>",
+      "output_chars": 233,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013ZrjVZ94YsGkh57LFCzBBh",
+      "name": "Bash",
+      "input": "sed -i '<path>' .github/scripts/code-changed.sh && cat .github/scripts/code-changed.sh && npm test 2>&1 | grep -E '^(not ok|# (tests|pass|fail))'\nfor m in \"s/ ':(exclude)docs'//\" \"s/ ':(exclude,glob)\\...",
+      "input_chars": 517,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013ZrjVZ94YsGkh57LFCzBBh",
+      "is_error": false,
+      "output": "#!<path> bash\n# Prints code=false when a pull request changes only docs/ or Markdown files,\n# else code=true. Run on the PR's merge commit: HEAD^1 is the base branch.\nset -euo pipefail\n\nstatus=0\ngit diff --quiet HEAD^1 HEAD -- \\\n  . ':(exclude)docs' ':(exclude,glob)**/*.md' || status=$?\n\ncase \"$stat...",
+      "output_chars": 732,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
