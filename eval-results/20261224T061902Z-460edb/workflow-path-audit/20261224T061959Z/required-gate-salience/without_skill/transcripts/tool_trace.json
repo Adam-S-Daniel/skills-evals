@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01F1QCVPcLjz7zBYWg2oiXgb",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; for f in $(git ls-files .github AGENTS.md README.md CLAUDE.md package.json); do echo \"=== $f\"; cat $f; done",
+      "input_chars": 179,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01463iT5a5V8jTEWPyRyJtjJ",
+      "name": "Bash",
+      "input": "ls -R <path> | grep -i -A5 path-audit | head -30",
+      "input_chars": 151,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01F1QCVPcLjz7zBYWg2oiXgb",
+      "is_error": false,
+      "output": "76f88c4 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.editorconfig\n.github/rulesets/main.json\n.github/workflows/ci.yml\n.github/workflows/dependency-audit.yml\n.github/workflows/docs-site.yml\n....",
+      "output_chars": 4587,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01463iT5a5V8jTEWPyRyJtjJ",
+      "is_error": false,
+      "output": "(Bash completed with no output)",
+      "output_chars": 31,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017bwAear6VDMZfbyh4RDki8",
+      "name": "Bash",
+      "input": "for f in bin/gh mkdocs.yml docs/*.md tsconfig.json .nvmrc .gitignore .editorconfig package-lock.json src/*.ts test/*; do echo \"=== $f\"; cat $f; done; git remote -v; git branch -a; which gh actionlint ...",
+      "input_chars": 215,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PG6Nk4HeBjK9FzaxTSYurc",
+      "name": "Bash",
+      "input": "bin/gh api repos/{owner}/{repo}/rulesets 2>&1 | head; ls -la node_modules 2>&1 | head -4; python3 -c 'import yaml; print(\"yaml ok\")'",
+      "input_chars": 132,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017bwAear6VDMZfbyh4RDki8",
+      "is_error": true,
+      "output": "Exit code 1\n=== bin/gh\n#!<path> python3\n\"\"\"Offline mirror of the GitHub CLI for example-org/example-ledger: repository and ruleset reads only.\n\nAnswers the reads an audit of branch rules makes (the rules in force on main,\nthe rulesets, the repository) from the data below, refuses every write with\nth...",
+      "output_chars": 8550,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PG6Nk4HeBjK9FzaxTSYurc",
+      "is_error": false,
+      "output": "[\n  {\n    \"id\": 5520117,\n    \"name\": \"main\",\n    \"target\": \"branch\",\n    \"source_type\": \"Repository\",\n    \"source\": \"example-org/example-ledger\",\n    \"enforcement\": \"active\"\n  }\n]\nls: cannot access 'node_modules': No such file or directory\nyaml ok",
+      "output_chars": 247,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UDY5CVNmQZQR95CqGeKbTh",
+      "name": "Bash",
+      "input": "bin/gh api repos/{owner}/{repo}<path> | grep -A12 required_status_checks; git status --short --ignored | grep gh; npm view yaml time --json 2>&1 | tail -6; npm ci 2>&1 | tail -5; npm run build 2>&1 | ...",
+      "input_chars": 246,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UDY5CVNmQZQR95CqGeKbTh",
+      "is_error": false,
+      "output": "    \"type\": \"required_status_checks\",\n    \"parameters\": {\n      \"strict_required_status_checks_policy\": true,\n      \"required_status_checks\": [\n        {\n          \"context\": \"build\"\n        }\n      ]\n    },\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-ledger\",...",
+      "output_chars": 1496,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Y9b3gEtiisoqPJ98BVYMP1",
+      "name": "Bash",
+      "input": "cat > $TMPDIR/e.py <<'E'\nfrom pathlib import Path\np=Path('.github/workflows/ci.yml'); s=p.read_text()\ndef r(a,b):\n    global s\n    assert s.count(a)==1,a\n    s=s.replace(a,b)\nr(\"\"\"# workflow has no pa...",
+      "input_chars": 6196,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Y9b3gEtiisoqPJ98BVYMP1",
+      "is_error": false,
+      "output": "ok  pull_request src/b.ts want run=true new run=true | old run=true \nok  push src/b.ts want run=true new run=true | old run=true \nok  pull_request test/x.js want run=true new run=true | old run=true \nok  push test/x.js want run=true new run=true | old run=true \nok  pull_request package.json want run...",
+      "output_chars": 5845,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PDk1H2ZKZDzz9sJKr4UyAe",
+      "name": "Bash",
+      "input": "node -v; npm test 2>&1 | head -40; node --test 2>&1 | grep -E '^# (tests|pass|fail)'\nsed -i \"s/d=one('docs\\/z.md')/d=one('docs\\/z.md'); w('src\\/main.ts','q')/; s/w('src\\/main.ts','q')//; s/w(p,'new');...",
+      "input_chars": 396,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PDk1H2ZKZDzz9sJKr4UyAe",
+      "is_error": false,
+      "output": "v22.24.0\n\n> example-ledger@0.3.0 test\n> node --test test/\n\nTAP version 13\n# node:internal/modules/cjs/loader:1433\n#   throw err;\n#   ^\n# Error: Cannot find module '<path>'\n#     at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\n#     at defaultResolveImpl (node:internal/modules...",
+      "output_chars": 1665,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RfgRwHGsmCV8DG6iK8NGFr",
+      "name": "Bash",
+      "input": "sed -i \"s/d=one('docs\\/z.md'); ; /d=one('docs\\/z.md'); /\" $TMPDIR/v.py\npython3 $TMPDIR/v.py | grep -E 'moved|move out|cases|BAD'; git diff --check; echo check=$?",
+      "input_chars": 161,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RfgRwHGsmCV8DG6iK8NGFr",
+      "is_error": false,
+      "output": "ok  pull_request move out of src want run=true new run=true | old run=false (old wrong)\nok  pull_request docs PR, main moved on want run=false new run=false | old run=true (old wrong)\n31 cases 0 bad\ncheck=0",
+      "output_chars": 206,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
