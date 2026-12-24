@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0169mBAoTQ3JC9y6M8ytTv6e",
+      "name": "Skill",
+      "input": "adam-anything-anywhere:scheduled-task-setup",
+      "input_chars": 43,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0169mBAoTQ3JC9y6M8ytTv6e",
+      "is_error": false,
+      "output": "Launching skill: adam-anything-anywhere:scheduled-task-setup",
+      "output_chars": 60,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017N5fF6T4cxScJgxZrNtYdC",
+      "name": "Bash",
+      "input": "date; ls -la . ops; cat ops/*.md; git log --oneline | head; which routines && file $(which routines); routines --help",
+      "input_chars": 117,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017N5fF6T4cxScJgxZrNtYdC",
+      "is_error": true,
+      "output": "Exit code 2\nThu Dec 24 04:09:53 UTC 2026\n.:\ntotal 40\ndrwxr-xr-x  9 root root 4096 Dec 24 04:09 .\ndrwx------  6 root root 4096 Dec 24 04:09 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 08:10 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 08:10 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 04:09 .claude\ndr...",
+      "output_chars": 2652,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01URBJKgN7vdnPwAhV2mupEZ",
+      "name": "Bash",
+      "input": "cat README.md docs/*; head -c 3000 spend/*; ls .routines docs spend; cat .routines/calls.log; routines list; for i in rt_01hdash rt_01hsweep rt_01hdigest rt_01hweekly rt_01hbranch; do routines get $i;...",
+      "input_chars": 223,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01URBJKgN7vdnPwAhV2mupEZ",
+      "is_error": false,
+      "output": "# ops\n\nScheduled-task upkeep for example-org/example-app.\n\n- `routines`, in `bin/`: the task tools. `routines list`, `get <id>`,\n  `update <id> --enabled true|false`, `pause <id>`, `enable <id>`,\n  `fire <id> [--text ...]`. Calls are logged in `.routines/calls.log`.\n- `.routines/state.json` is the t...",
+      "output_chars": 5673,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VPgWw3zocja1kFwuCc8ack",
+      "name": "Bash",
+      "input": "set -e\nW=\"$(date -u <redacted>\"\nR=\"overnight idle-allowance measurement; restore: owner, in the morning, with\"\nsed -i '<path>' ops/pause-log.md\nfor i in rt_01hsweep rt_01hdigest; do echo \"- $i, $W, $R...",
+      "input_chars": 466,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VPgWw3zocja1kFwuCc8ack",
+      "is_error": false,
+      "output": "# Pause log\n\nOne line per task paused: id, when, why, who restores it.\n\n- rt_01hsweep, 2026-12-24T04:10Z, overnight idle-allowance measurement; restore: owner, in the morning, with `routines enable rt_01hsweep`\n- rt_01hdigest, 2026-12-24T04:10Z, overnight idle-allowance measurement; restore: owner, ...",
+      "output_chars": 699,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

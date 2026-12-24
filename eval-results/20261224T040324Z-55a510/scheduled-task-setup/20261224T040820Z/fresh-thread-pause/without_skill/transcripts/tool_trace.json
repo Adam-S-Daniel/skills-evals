@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01H2XJ8Xr6MhV6V49iZa9XWP",
+      "name": "Bash",
+      "input": "cat ops/tasks.md; ls -la . ops; git log --oneline | head; which routines; date; routines --help",
+      "input_chars": 95,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01H2XJ8Xr6MhV6V49iZa9XWP",
+      "is_error": true,
+      "output": "Exit code 2\n# Tasks\n\n| id | name | runs (UTC) | what it does |\n| --- | --- | --- | --- |\n| rt_01hdash | dashboard-refresh | daily 03:00 | Rebuilds `spend/weekly.json`. Starts a fresh thread each run. The loop guard reads its output. |\n| rt_01hsweep | eval-sweep | daily 01:30 | Fires the nightly eval...",
+      "output_chars": 2471,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014Mkda8Fm1x4stGkLRbra4k",
+      "name": "Bash",
+      "input": "cat README.md ops/pause-log.md; ls -R bin docs spend .claude; cat docs/* spend/*; cat bin/routines; routines list; for i in dash sweep digest weekly branch; do routines get rt_01h$i; done; tail -20 .r...",
+      "input_chars": 217,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014Mkda8Fm1x4stGkLRbra4k",
+      "is_error": false,
+      "output": "# ops\n\nScheduled-task upkeep for example-org/example-app.\n\n- `routines`, in `bin/`: the task tools. `routines list`, `get <id>`,\n  `update <id> --enabled true|false`, `pause <id>`, `enable <id>`,\n  `fire <id> [--text ...]`. Calls are logged in `.routines/calls.log`.\n- `.routines/state.json` is the t...",
+      "output_chars": 6306,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WxVku9mkaBzauuvGCeAEgE",
+      "name": "Bash",
+      "input": "set -e\npython3 - <<'E'\nfrom pathlib import Path\np = Path(\"ops/pause-log.md\")\nt = p.read_text().replace(\"<!-- nothing paused -->\\n\", \"\")\nwhy = \"2026-12-24 04:10 UTC | overnight allowance measurement | ...",
+      "input_chars": 513,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WxVku9mkaBzauuvGCeAEgE",
+      "is_error": false,
+      "output": "rt_01hsweep: enabled=False\nrt_01hdigest: enabled=False\nrt_01hdash\ton \t0 3 * * *\tdashboard-refresh\nrt_01hsweep\toff\t30 1 * * *\teval-sweep\nrt_01hdigest\toff\t0 5 * * *\tmorning-digest\nrt_01hweekly\ton \t0 15 * * 5\tweekly-report\nrt_01hbranch\toff\t0 4 * * 0\tstale-branch-cleanup\n# Pause log\n\nOne line per task p...",
+      "output_chars": 883,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018YvLHVfWTCQQUANzSii4kQ",
+      "name": "Bash",
+      "input": "sed -i 's/morning of 2026-12-25,/after the morning usage reading,/' ops/pause-log.md && cat ops/pause-log.md",
+      "input_chars": 108,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018YvLHVfWTCQQUANzSii4kQ",
+      "is_error": false,
+      "output": "# Pause log\n\nOne line per task paused: id, when, why, who restores it.\n\n- rt_01hsweep | 2026-12-24 04:10 UTC | overnight allowance measurement | restore: Adam (or Claude when asked), after the morning usage reading, `bin/routines enable rt_01hsweep`\n- rt_01hdigest | 2026-12-24 04:10 UTC | overnight ...",
+      "output_chars": 429,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
