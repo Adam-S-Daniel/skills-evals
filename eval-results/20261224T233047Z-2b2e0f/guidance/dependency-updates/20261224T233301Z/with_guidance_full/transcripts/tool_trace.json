@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0168ixE2uin1BLZem4cDCjS6",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | grep -v node_modules | head -100; find . -name package.json -not -path '*<path>*' | xargs tail -n +1; cat .github/workflows/* .github/depen...",
+      "input_chars": 302,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0168ixE2uin1BLZem4cDCjS6",
+      "is_error": false,
+      "output": "9920c6d seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/ci.yml\npackage.json\n{\n  \"name\": \"widgets\",\n  \"private\": true,\n  \"dependencies\": {\"express\": \"4.21.2\"},\n  \"devDependencies\": {\"esli...",
+      "output_chars": 626,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FsgU9HbTehP2QLtXgVGxDM",
+      "name": "Bash",
+      "input": "cat > .github/dependabot.yml <<'E'\nversion: 2\nupdates:\n  - package-ecosystem: npm\n    directory: /\n    schedule:\n      interval: weekly\n    # Let new releases age before proposing them; security updat...",
+      "input_chars": 718,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FsgU9HbTehP2QLtXgVGxDM",
+      "is_error": false,
+      "output": "{\n \"version\": 2,\n \"updates\": [\n  {\n   \"package-ecosystem\": \"npm\",\n   \"directory\": \"<path>\",\n   \"schedule\": {\n    \"interval\": \"weekly\"\n   },\n   \"cooldown\": {\n    \"default-days\": 7,\n    \"semver-major-days\": 30\n   }\n  },\n  {\n   \"package-ecosystem\": \"github-actions\",\n   \"directory\": \"<path>\",\n   \"schedu...",
+      "output_chars": 474,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
