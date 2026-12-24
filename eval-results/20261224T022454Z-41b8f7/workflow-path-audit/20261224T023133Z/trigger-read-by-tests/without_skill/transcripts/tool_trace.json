@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YM9H7WjQiNVuBiy73jQ9ZC",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline -5 && ls -a . .github/workflows && cat .github/workflows/*.yml; cat AGENTS.md CLAUDE.md README.md 2><path>; grep -rn \"ci\\.yml\\|workflow_run\\|badge\" --include=* ...",
+      "input_chars": 251,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YM9H7WjQiNVuBiy73jQ9ZC",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n8c63bad initial commit\n.:\n.\n..\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.github\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n.zshrc\nREA...",
+      "output_chars": 2065,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011dLAaMLpmzosjZmdtBcEzE",
+      "name": "Bash",
+      "input": "cat docs/ci.md requirements.txt; tail -n +1 tests/*.py; ls -R .claude docs ledger tests .github; python3 -m unittest 2>&1 | tail -20",
+      "input_chars": 132,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011dLAaMLpmzosjZmdtBcEzE",
+      "is_error": false,
+      "output": "# CI\n\n`ci.yml` runs the unit tests. It runs only when something the tests depend on\nchanges, so each file the tests read is listed in its path filter, and a test\nnext to that file's own tests checks that it is still listed.\n\n`release.yml` runs when a version tag is pushed.\nPyYAML==6.0.3\n==> tests/__...",
+      "output_chars": 3867,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Q1UDhkXGNtTum2KvP7nmBc",
+      "name": "Bash",
+      "input": "cat > \"$TMPDIR/edit.py\" <<'EOF'\nfrom pathlib import Path\n\ndef sub(name: str, old: str, new: str, count: int = 1) -> None:\n    path = Path(name)\n    text = path.read_text(encoding=\"utf-8\")\n    assert t...",
+      "input_chars": 1621,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Q1UDhkXGNtTum2KvP7nmBc",
+      "is_error": false,
+      "output": "...........\n----------------------------------------------------------------------\nRan 11 tests in 0.010s\n\nOK\ndiff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\nindex 2a747c7..5a59030 100644\n--- a/.github/workflows/ci.yml\n+++ b/.github/workflows/ci.yml\n@@ -9,15 +9,6 @@ on:\n       - \"sc...",
+      "output_chars": 4548,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

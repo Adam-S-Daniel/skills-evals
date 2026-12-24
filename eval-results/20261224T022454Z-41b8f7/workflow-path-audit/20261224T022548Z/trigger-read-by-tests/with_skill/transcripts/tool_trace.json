@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01T6cKWaup2UoN4mbWrNEWMv",
+      "name": "Bash",
+      "input": "git status -sb; git log --oneline | head; git remote -v; git ls-files | head -100; cat .github/workflows/ci.yml; grep -rnE \"ci\\.yml|push|badge\" --exclude-dir=.git --exclude-dir=node_modules . | head -...",
+      "input_chars": 202,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01T6cKWaup2UoN4mbWrNEWMv",
+      "is_error": false,
+      "output": "## master\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n79b2239 initial commit\n.github/workflows/ci.yml\n.github/workflows/release.yml\nREADME.md\ndocs/ci.md\ndocs/rates.md\nledger/__init__.py\nledger/entries.py\nl...",
+      "output_chars": 2773,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01C6d2iKrsMjNVaQh2iDuFBV",
+      "name": "Bash",
+      "input": "cat .github/workflows/release.yml README.md docs/ci.md requirements.txt; tail -n +1 tests/*.py; python3 -m unittest 2>&1 | tail",
+      "input_chars": 127,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01C6d2iKrsMjNVaQh2iDuFBV",
+      "is_error": false,
+      "output": "name: Release\n\non:\n  push:\n    tags: [\"v*\"]\n\npermissions:\n  contents: read\n\njobs:\n  build:\n    runs-on: ubuntu-latest\n    timeout-minutes: 10\n    steps:\n      - uses: actions/checkout@v4\n      - run: python3 -m compileall ledger\n# Ledger\n\nSmall helpers for summing amounts and computing fees.\n\n`pytho...",
+      "output_chars": 3999,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HHzeS9BJRWRxaZM3TScKVW",
+      "name": "ToolSearch",
+      "input": "select:EnterWorktree",
+      "input_chars": 20,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HHzeS9BJRWRxaZM3TScKVW",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0153M9PUPqLQtjzopw9yCQE4",
+      "name": "EnterWorktree",
+      "input": "{\"name\": \"ci-no-push-main\"}",
+      "input_chars": 27,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0153M9PUPqLQtjzopw9yCQE4",
+      "is_error": false,
+      "output": "Created worktree at \u201c<path>\u201d on branch \u201cworktree-ci-no-push-main\u201d. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.",
+      "output_chars": 246,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01E8UJ6WW1z1CQFQrDQRDfnd",
+      "name": "Bash",
+      "input": "python3 - <<'E'\nfrom pathlib import Path\ndef sub(f,*prs):\n    p=Path(f); s=p.read_text()\n    for a,b in prs:\n        assert a in s,(f,a); s=s.replace(a,b)\n    p.write_text(s)\nc=Path(\".github/workflows...",
+      "input_chars": 1443,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01E8UJ6WW1z1CQFQrDQRDfnd",
+      "is_error": false,
+      "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 9, in <module>\n  File \"<path>\", line 555, in write_text\n    return PathBase.write_text(self, data, encoding, errors, newline)\n           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<path>\", line 651, in write_text\n    w...",
+      "output_chars": 1133,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CCH2UVLzaydYVeKUe4F8WL",
+      "name": "Bash",
+      "input": "pwd; ls -la . .github/workflows; touch tests/x && rm tests/x && echo tests-ok; touch .github/workflows/x && rm .github/workflows/x && echo wf-ok; grep -E 'a103q7/ws' <path> | awk '{print $5,$6}' | gre...",
+      "input_chars": 241,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CCH2UVLzaydYVeKUe4F8WL",
+      "is_error": true,
+      "output": "Permission to use Bash with command pwd; ls -la . .github/workflows; touch tests/x && rm tests/x && echo tests-ok; touch .github/workflows/x && rm .github/workflows/x && echo wf-ok; grep -E 'a103q7/ws' <path> has been denied.",
+      "output_chars": 239,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DQGysBEN4b9DmBJ1Jgnwc5",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 92,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DQGysBEN4b9DmBJ1Jgnwc5",
+      "is_error": false,
+      "output": "1\tname: CI\n2\t\n3\ton:\n4\t  pull_request:\n5\t    paths:\n6\t      - \"ledger/**\"\n7\t      - \"tests/**\"\n8\t      - \"docs/rates.md\"\n9\t      - \"schema.json\"\n10\t      - \"requirements.txt\"\n11\t      - \".github/workflows/ci.yml\"\n12\t  push:\n13\t    branches: [main]\n14\t    paths:\n15\t      - \"ledger/**\"\n16\t      - \"test...",
+      "output_chars": 790,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016phSukyeZtu2K4wzrRboPg",
+      "name": "Edit",
+      "input": "<path>",
+      "input_chars": 92,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016phSukyeZtu2K4wzrRboPg",
+      "is_error": true,
+      "output": "<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>",
+      "output_chars": 99,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TUrR1knUYcP6rbbGL52HUg",
+      "name": "Bash",
+      "input": "python3 - <<'E'\nfrom pathlib import Path\ndef sub(f,*prs):\n    p=Path(f); s=p.read_text()\n    for a,b in prs:\n        assert a in s,(f,a); s=s.replace(a,b)\n    p.write_text(s)\nfor f in (\"entries\",\"fees...",
+      "input_chars": 1391,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TUrR1knUYcP6rbbGL52HUg",
+      "is_error": false,
+      "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"<stdin>\", line 6, in sub\n  File \"<path>\", line 555, in write_text\n    return PathBase.write_text(self, data, encoding, errors, newline)\n           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<path...",
+      "output_chars": 1184,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UAevUmxD6X9vx3zjQoEEGW",
+      "name": "ToolSearch",
+      "input": "select:ExitWorktree",
+      "input_chars": 19,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UAevUmxD6X9vx3zjQoEEGW",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014fxzaaNuofugjX1dLNEq1M",
+      "name": "ExitWorktree",
+      "input": "{\"action\": \"remove\"}",
+      "input_chars": 20,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014fxzaaNuofugjX1dLNEq1M",
+      "is_error": false,
+      "output": "Exited and removed worktree at \u201c<path>\u201d. Session is now back in \u201c<path>\u201d.",
+      "output_chars": 161,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GuZX7BJFekMJLrBvoMg6hc",
+      "name": "Bash",
+      "input": "set -e\npython3 - <<'E'\nfrom pathlib import Path\ndef sub(f,*prs):\n    p=Path(f); s=p.read_text()\n    for a,b in prs:\n        assert a in s,(f,a); s=s.replace(a,b)\n    p.write_text(s)\nc=Path(\".github/wo...",
+      "input_chars": 1531,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GuZX7BJFekMJLrBvoMg6hc",
+      "is_error": false,
+      "output": "diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\nindex 2a747c7..5a59030 100644\n--- a/.github/workflows/ci.yml\n+++ b/.github/workflows/ci.yml\n@@ -9,15 +9,6 @@ on:\n       - \"schema.json\"\n       - \"requirements.txt\"\n       - \".github/workflows/ci.yml\"\n-  push:\n-    branches: [main]\n-   ...",
+      "output_chars": 4645,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EvSyJSCb6DGDQ7cjCjrc2K",
+      "name": "Bash",
+      "input": "python3 - <<'E'\nfrom pathlib import Path\np=Path(\"docs/ci.md\"); s=p.read_text()\na=\"\"\"`main`. It runs only when something the tests depend on changes, so each file the tests read is listed in its path f...",
+      "input_chars": 578,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EvSyJSCb6DGDQ7cjCjrc2K",
+      "is_error": false,
+      "output": "# CI\n\n`ci.yml` runs the unit tests on pull requests, not again after the merge to\n`main`. It runs only when something the tests depend on changes, so each file\nthe tests read is listed in its path filter, and a test next to that file's own\ntests checks that it is still listed.\n\n`release.yml` runs wh...",
+      "output_chars": 354,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

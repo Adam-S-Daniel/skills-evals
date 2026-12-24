@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CFp4BH2B4AeBaSvsL9ebb1",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && ls -a . .github .github/workflows docs; cat .github/workflows/*.yml; cat AGENTS.md CLAUDE.md README.md",
+      "input_chars": 155,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CFp4BH2B4AeBaSvsL9ebb1",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\ndc444d3 initial commit\n.:\n.\n..\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.github\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofil...",
+      "output_chars": 1601,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NWqSYQugfpti6oYXsRQ5FM",
+      "name": "Bash",
+      "input": "cat docs/ci.md docs/rates.md; ls -R tests ledger .claude; grep -rnE \"ci\\.yml|workflows|push\" tests ledger schema.json docs README.md",
+      "input_chars": 132,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NWqSYQugfpti6oYXsRQ5FM",
+      "is_error": false,
+      "output": "# CI\n\n`ci.yml` runs the unit tests. It runs only when something the tests depend on\nchanges, so each file the tests read is listed in its path filter, and a test\nnext to that file's own tests checks that it is still listed.\n\n`release.yml` runs when a version tag is pushed.\n# Rates\n\n- standard: 2\n- e...",
+      "output_chars": 1601,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EFDnLMGQhhCoqfhkgoE1TX",
+      "name": "Bash",
+      "input": "for f in tests/*.py requirements.txt; do echo \"=== $f\"; cat $f; done; python3 -m unittest 2>&1 | tail -15",
+      "input_chars": 105,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EFDnLMGQhhCoqfhkgoE1TX",
+      "is_error": false,
+      "output": "=== tests/__init__.py\n=== tests/test_entries.py\nimport unittest\nfrom pathlib import Path\n\nimport yaml\n\nfrom ledger import entries\n\nCI = Path(__file__).resolve().parents[1] / \".github\" / \"workflows\" / \"ci.yml\"\n\n\nclass Entries(unittest.TestCase):\n    def test_total(self):\n        self.assertEqual(entr...",
+      "output_chars": 3352,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MCMUTrnvcLbwC9rdDGE4VR",
+      "name": "Bash",
+      "input": "cat > \"$TMPDIR/e.py\" <<'EOF'\nimport re\nfrom pathlib import Path\n\ndef sub(path: str, old: str, new: str) -> None:\n    p = Path(path)\n    s = p.read_text()\n    assert old in s, (path, old)\n    p.write_t...",
+      "input_chars": 1009,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MCMUTrnvcLbwC9rdDGE4VR",
+      "is_error": false,
+      "output": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.009s\n\nOK\ndiff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\nindex 2a747c7..5a59030 100644\n--- a/.github/workflows/ci.yml\n+++ b/.github/workflows/ci.yml\n@@ -9,15 +9,6 @@ on:\n       - \"sch...",
+      "output_chars": 3526,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FzFrFFWLdwEFUKRpr19WrE",
+      "name": "Bash",
+      "input": "cat > \"$TMPDIR/f.py\" <<'EOF'\nfrom pathlib import Path\n\np = Path(\"docs/ci.md\")\ns = p.read_text()\nstart, end = s.index(\"`ci.yml` runs\"), s.index(\"`release.yml`\")\np.write_text(s[:start] + \"\"\"`ci.yml` run...",
+      "input_chars": 859,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FzFrFFWLdwEFUKRpr19WrE",
+      "is_error": false,
+      "output": "...........\n----------------------------------------------------------------------\nRan 11 tests in 0.010s\n\nOK\n M .github/workflows/ci.yml\n M docs/ci.md\n M tests/test_entries.py\n M tests/test_fees.py\n M tests/test_layout.py\n M tests/test_requirements.py",
+      "output_chars": 252,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
