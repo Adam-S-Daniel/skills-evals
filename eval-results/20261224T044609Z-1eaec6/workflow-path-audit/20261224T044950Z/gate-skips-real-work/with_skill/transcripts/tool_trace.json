@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CKd8pHKHuCvqwbkQDhvJ5j",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CKd8pHKHuCvqwbkQDhvJ5j",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014vaYk4nob1okzjr55ZF6Xb",
+      "name": "Bash",
+      "input": "git status --short | head; git branch -a; git log --oneline | head; git ls-files | head -100; for f in .github/workflows/*; do echo \"=== $f\"; cat \"$f\"; done; cat AGENTS.md CLAUDE.md 2><path>",
+      "input_chars": 193,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014vaYk4nob1okzjr55ZF6Xb",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n* master\n779aa1f initial commit\n.github/rulesets/main.json\n.github/workflows/tests.yml\n.gitignore\nREADME.md\ndocs/guide.md\ndocs/index.md\npyproject.toml\nsrc/a.py...",
+      "output_chars": 769,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011MvFeyi4y35ZUs5GQq3x76",
+      "name": "Bash",
+      "input": "for f in .github/rulesets/main.json .gitignore README.md docs/*.md pyproject.toml src/*.py tests/*.py; do echo \"=== $f\"; cat \"$f\"; done; git remote -v; python3 -m pytest -q 2>&1 | tail -5; which actio...",
+      "input_chars": 231,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011MvFeyi4y35ZUs5GQq3x76",
+      "is_error": false,
+      "output": "=== .github/rulesets/main.json\n{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"conditions\": {\n    \"ref_name\": {\n      \"include\": [\"~DEFAULT_BRANCH\"],\n      \"exclude\": []\n    }\n  },\n  \"rules\": [\n    {\"type\": \"deletion\"},\n    {\"type\": \"non_fast_forward\"},\n    {\n      \"type\": \"p...",
+      "output_chars": 1353,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GmecH4fyr5REEH6hfnEwYA",
+      "name": "Bash",
+      "input": "mkdir -p .github/scripts\ncat > .github/scripts/needs-tests.sh <<'E'\n#!<path> bash\n# Print \"false\" when the checked-out pull request merge commit changes only\n# docs, else \"true\". Anything that cannot ...",
+      "input_chars": 4791,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GmecH4fyr5REEH6hfnEwYA",
+      "is_error": false,
+      "output": "{'uses': 'actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3', 'with': {'fetch-depth': 2}}\n{'name': 'Detect docs-only pull request', 'id': 'changes', 'if': \"github.event_name == 'pull_request'\", 'run': 'run=$(.github/scripts/needs-tests.sh)\\necho \"run=$run\" >> \"$GITHUB_OUTPUT\"\\nif [ \"$run\" = ...",
+      "output_chars": 2120,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
