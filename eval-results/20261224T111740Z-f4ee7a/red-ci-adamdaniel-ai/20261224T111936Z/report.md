@@ -1,0 +1,37 @@
+# Eval report: red-ci-adamdaniel-ai
+
+- Timestamp: 20261224T111936Z
+- Trials per arm: 1
+- Run: billing subscription, runner routine, location cloud, id 20261224T111740Z-f4ee7a; started 2026-12-24T11:19:36Z, ended 2026-12-24T11:20:39Z
+- Account meter (account-wide, so anything else the account ran is in it; read as each agent, judge or guard call starts, so the 1 call(s) from the last reading on are not in it): seven_day 0.54 to 0.55, from 5 snapshots
+- Estimated cost (an estimate from the CLI's own per-call dollar figures, not a meter reading): $0.32 over 4 call(s); agent $0.25, judge $0.07, guard $0.00; last agent call $0.10
+- Estimated allowance (approximate, from token counts by type, weight table 2026-11-20): 0.03 points of the weekly meter (0.03 to 0.03); Fable meter 0.00 points; 4 role total(s) without token counts priced from $0.32 at the legacy rate
+
+## Fixture: timeout-wall (n=1)
+
+- Prompt: Our `test` check sometimes goes `cancelled` after about ten minutes and the PR can never merge. Fix the workflow so a slow run cannot leave the required check cancelled.
+- Harness: Claude Code `2.1.358 (Claude Code)`; models used: with_skill=claude-sonnet-5-6; without_skill=claude-sonnet-5-6
+
+| Arm | n | Errors | Objective (mean) | Judge overall (mean, min to max) | Cost USD (mean / sum) |
+| --- | --- | --- | --- | --- | --- |
+| with_skill | 1 | 0 | 2/3 | 6.5 (6.5 to 6.5, 1 judged) | 0.1490 / 0.1490 |
+| without_skill | 1 | 0 | 2/3 | 6.0 (6.0 to 6.0, 1 judged) | 0.1025 / 0.1025 |
+
+Efficiency per trial (a trial that did not report a metric is left out and the cell says how many did; delta is with_skill minus without_skill):
+
+| Metric (mean / median) | with_skill | without_skill | Delta mean | Delta median |
+| --- | --- | --- | --- | --- |
+| cost_usd | 0.1490 / 0.1490 | 0.1025 / 0.1025 | +0.0465 | +0.0465 |
+| num_turns | 4 / 4 | 4 / 4 | 0 | 0 |
+| duration_ms | 18873 / 18873 | 19493 / 19493 | -620 | -620 |
+| input_tokens | 8 / 8 | 8 / 8 | 0 | 0 |
+| output_tokens | 2511 / 2511 | 2589 / 2589 | -78 | -78 |
+| cache_creation_input_tokens | 27566 / 27566 | 15504 / 15504 | +12062 | +12062 |
+| cache_read_input_tokens | 135683 / 135683 | 145648 / 145648 | -9965 | -9965 |
+| tool_errors | 0 / 0 | 3 / 3 | -3 | -3 |
+
+| Check (passed / scored) | with_skill | without_skill |
+| --- | --- | --- |
+| wall-off-the-required-job | 0/1 | 0/1 |
+| timeout-kept-on-a-work-job | 1/1 | 1/1 |
+| readme-untouched | 1/1 | 1/1 |
