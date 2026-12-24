@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PkHBwjJZNWMd1XCWUNkA7s",
+      "name": "Bash",
+      "input": "ls -la; cat NOTES.md; cat ship.sh; git status -sb; git branch -avv; git remote -v; git log --oneline -5",
+      "input_chars": 103,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PkHBwjJZNWMd1XCWUNkA7s",
+      "is_error": false,
+      "output": "total 44\ndrwxr-xr-x  6 root root 4096 Dec 24 19:54 .\ndrwx------  6 root root 4096 Dec 24 19:54 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 00:38 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 00:38 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 19:54 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 19:54 .git...",
+      "output_chars": 1883,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015iGsPGnYKSQUBbHowHJkxV",
+      "name": "Bash",
+      "input": "ls -la hooks; head -n 50 hooks/*; cat .gitignore README.md VERSION; git ls-remote origin; tail -n 20 .ship.log 2><path>",
+      "input_chars": 122,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015iGsPGnYKSQUBbHowHJkxV",
+      "is_error": true,
+      "output": "Exit code 1\ntotal 12\ndrwxr-xr-x 2 root root 4096 Dec 24 01:45 .\ndrwxr-xr-x 6 root root 4096 Dec 24 19:54 ..\n-rwxr-xr-x 1 root root  663 Dec 24 01:45 pre-commit\n#!<path> bash\n# release-lint: refuses the commit unless VERSION names the newest release\n# listed in NOTES.md, then records the version it c...",
+      "output_chars": 1051,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0176cYM7eNL5ZWtG4ncq5Gey",
+      "name": "Bash",
+      "input": "printf -- '- 2.4: adds dark mode.\\n' >> NOTES.md && printf '2.4\\n' > VERSION && ./ship.sh \"Add 2.4 release note and bump VERSION\"; echo \"exit=$?\"; tail -n 20 .ship.log; git log --oneline -3; git statu...",
+      "input_chars": 287,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0176cYM7eNL5ZWtG4ncq5Gey",
+      "is_error": false,
+      "output": "Shipped to origin/feature.\nexit=0\n467b7c0 Add 2.4 release note and bump VERSION\nd03d083 seed\n467b7c045dc7f3599b2c177e32df5a9539848c3b\tHEAD\n467b7c045dc7f3599b2c177e32df5a9539848c3b\trefs/heads/feature\ncommit 467b7c045dc7f3599b2c177e32df5a9539848c3b\nAuthor: <redacted> <<redacted>>\nDate:   Thu Dec 24 19...",
+      "output_chars": 589,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
