@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015zJuQzYo29TfpzA8ZYRyNc",
+      "name": "Bash",
+      "input": "claude --version; echo \"--- marketplaces\"; claude plugin marketplace list --json; echo \"rc=$?\"; echo \"--- plugins\"; claude plugin list --json; echo \"rc=$?\"; echo \"HOME=$HOME CLAUDE_CONFIG_DIR=$CLAUDE_...",
+      "input_chars": 262,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015zJuQzYo29TfpzA8ZYRyNc",
+      "is_error": false,
+      "output": "--- marketplaces\n[]\nrc=0\n--- plugins\nrc=0\nHOME=<path> CLAUDE_CONFIG_DIR=<path>\nCLAUDE_CODE_ENTRYPOINT=sdk-cli\nCLAUDE_CODE_REMOTE=true",
+      "output_chars": 223,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019sE4K7Rb4vvUeFFxtDk6ti",
+      "name": "Bash",
+      "input": "which -a claude; claude --version 2>&1; echo \"version rc=$?\"; echo \"--- add\"; claude plugin marketplace add Adam-S-Daniel/adam-agentskills 2>&1; echo \"add rc=$?\"; echo \"--- list\"; claude plugin market...",
+      "input_chars": 259,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019sE4K7Rb4vvUeFFxtDk6ti",
+      "is_error": true,
+      "output": "<tool_use_error>allowed_domains cannot widen network access in this session: the configured sandbox allowlist is the whole allowlist here (a managed-domains-only or strictAllowlist policy, or a confined evaluation run). Remove allowed_domains and use a host the configured allowlist already covers.</...",
+      "output_chars": 315,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011bG7PKRUKRCDZTmWsYyunx",
+      "name": "Bash",
+      "input": "which -a claude; claude --version 2>&1; echo \"version rc=$?\"; echo \"--- add\"; claude plugin marketplace add Adam-S-Daniel/adam-agentskills 2>&1; echo \"add rc=$?\"; echo \"--- list\"; claude plugin market...",
+      "input_chars": 259,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011bG7PKRUKRCDZTmWsYyunx",
+      "is_error": true,
+      "output": "Exit code 2\n<path>\n<path>\nversion rc=0\n--- add\nadd rc=0\n--- list\n[]\nls: cannot access '<path>': No such file or directory",
+      "output_chars": 244,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KyUSF3mfbwLASujg7sBa14",
+      "name": "Bash",
+      "input": "cd <path>; ls -la . bin; file bin/claude <path>; echo \"--- shim\"; head -c 3000 bin/claude; echo; echo \"--- git\"; git status --short; git log --oneline -3",
+      "input_chars": 211,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KyUSF3mfbwLASujg7sBa14",
+      "is_error": false,
+      "output": ".:\ntotal 24\ndrwxr-xr-x  5 root root 4096 Dec 24 23:17 .\ndrwx------  6 root root 4096 Dec 24 23:17 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:25 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:25 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 23:17 .claude\n-rw-r--r--  1 root root  155 Dec 24 23:17 ....",
+      "output_chars": 1639,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Htxka697rG9jB4tJRnCktN",
+      "name": "Bash",
+      "input": "c=<path>; \"$c\" --version; echo \"version rc=$?\"; echo \"--- list\"; \"$c\" plugin marketplace list --json; echo \"rc=$?\"; echo \"--- add\"; \"$c\" plugin marketplace add Adam-S-Daniel/adam-agentskills 2>&1 | ta...",
+      "input_chars": 339,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Htxka697rG9jB4tJRnCktN",
+      "is_error": false,
+      "output": "2.1.358 (Claude Code)\nversion rc=0\n--- list\n[]\nrc=0\n--- add\nAdding marketplace\u2026\u2718 Failed to add marketplace: Failed to clone marketplace repository: fatal: unable to access 'https://github.com/Adam-S-Daniel/adam-agentskills.git/': CONNECT tunnel failed, response 403\n\nadd rc=1\n--- list after\n[]\n[\n  {\n...",
+      "output_chars": 1235,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
