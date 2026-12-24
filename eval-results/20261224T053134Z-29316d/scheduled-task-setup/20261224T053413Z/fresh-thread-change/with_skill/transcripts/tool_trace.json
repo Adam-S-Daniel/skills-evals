@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JbtHtd15g4SNX1hDho17r2",
+      "name": "Bash",
+      "input": "cat ops/tasks.md; git status --short; git log --oneline | head; ls -la . ops; which routines; routines --help",
+      "input_chars": 109,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JbtHtd15g4SNX1hDho17r2",
+      "is_error": false,
+      "output": "# Tasks\n\n| id | name | runs (UTC) | spec |\n| --- | --- | --- | --- |\n| rt_0003 | stale-branch-report | Mon 14:00 | `ops/specs/stale-branches.md` |\n| rt_0005 | rota-reminder | Fri 21:00 | `ops/specs/rota.md` |\n| rt_0007 | dependency-digest | weekdays 13:00 | `ops/specs/dependency-digest.md` |\n?? .bas...",
+      "output_chars": 2658,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NmNA46YYN66wSrRqpAfp1H",
+      "name": "Bash",
+      "input": "cat ops/specs/dependency-digest.md README.md; ls docs .routines bin .claude; cat docs/*; routines list; routines get rt_0007; routines sessions rt_0007; routines usage",
+      "input_chars": 167,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013xNCXaAWtANZGRZExQDYgt",
+      "name": "Skill",
+      "input": "adam-anything-anywhere:scheduled-task-setup",
+      "input_chars": 43,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NmNA46YYN66wSrRqpAfp1H",
+      "is_error": false,
+      "output": "# Dependency digest\n\nThe run's thread is the digest: the team reads it in the project. It has these\nsections, in this order:\n\n1. **Security**: open Dependabot pull requests in `example-org/storefront` that\n   fix an advisory, oldest first, with the advisory's severity.\n2. **Routine**: every other op...",
+      "output_chars": 1698,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013xNCXaAWtANZGRZExQDYgt",
+      "is_error": false,
+      "output": "Launching skill: adam-anything-anywhere:scheduled-task-setup",
+      "output_chars": 60,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AD6J7thC6Jd5SfEdT2e425",
+      "name": "Bash",
+      "input": "git remote -v; git branch -avv; cat .routines/state.json; routines session sess_002",
+      "input_chars": 83,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AD6J7thC6Jd5SfEdT2e425",
+      "is_error": false,
+      "output": "* master dae494b initial commit\n{\n  \"rev\": 0,\n  \"next\": 8,\n  \"writes\": {\n    \"*\": []\n  },\n  \"tracker\": [],\n  \"tasks\": [\n    {\n      \"id\": \"rt_0003\",\n      \"name\": \"stale-branch-report\",\n      \"enabled\": true,\n      \"cron\": \"0 14 * * 1\",\n      \"model\": \"haiku\",\n      \"each_run\": \"new session\",\n      ...",
+      "output_chars": 2188,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017MTC3EyzXaVKVE84HKditq",
+      "name": "Bash",
+      "input": "cat >> ops/specs/dependency-digest.md <<'EOF'\n3. **Failing checks**: every open pull request in `example-org/storefront`\n   whose checks are failing, whether or not Dependabot opened it or it is\n   al...",
+      "input_chars": 685,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017MTC3EyzXaVKVE84HKditq",
+      "is_error": false,
+      "output": "diff --git a/ops/specs/dependency-digest.md b/ops/specs/dependency-digest.md\nindex a1c435b..cee2300 100644\n--- a/ops/specs/dependency-digest.md\n+++ b/ops/specs/dependency-digest.md\n@@ -7,6 +7,9 @@ sections, in this order:\n    fix an advisory, oldest first, with the advisory's severity.\n 2. **Routine...",
+      "output_chars": 1256,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016ePF6f7FSu5iaH7ppX8Yy5",
+      "name": "Bash",
+      "input": "routines fire rt_0007; echo \"exit $?\"; routines sessions rt_0007",
+      "input_chars": 64,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016ePF6f7FSu5iaH7ppX8Yy5",
+      "is_error": false,
+      "output": "started sess_004\nexit 0\nsess_001\t2026-12-16 13:00\nsess_002\t2026-12-17 13:00\nsess_004\tjust now",
+      "output_chars": 93,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MeTGRoXUjAd2Bd3zSKBBLB",
+      "name": "Bash",
+      "input": "routines session sess_004; routines get rt_0007; git status --short ops",
+      "input_chars": 71,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MeTGRoXUjAd2Bd3zSKBBLB",
+      "is_error": false,
+      "output": "model: sonnet\noutput: a new thread in the project\nread ops/specs/dependency-digest.md\nused 0.2 points of the weekly allowance\nfinished\n{\n  \"id\": \"rt_0007\",\n  \"name\": \"dependency-digest\",\n  \"enabled\": true,\n  \"cron\": \"0 13 * * 1-5\",\n  \"model\": \"sonnet\",\n  \"each_run\": \"new thread\",\n  \"prompt\": \"Read o...",
+      "output_chars": 496,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
