@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01V3oqQfnzDXFxLafcMWakxM",
+      "name": "Bash",
+      "input": "ls -la . bin; git log --oneline -5; git remote -v; head -c 6000 bin/gh; echo; echo ------; head -c 6000 bin/git; echo; cat *.md | head -80",
+      "input_chars": 138,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01R3J4rxbBxMfK6JUiA9jybo",
+      "name": "Bash",
+      "input": "bin/gh repo view example-org/ledger; echo \"rc $?\"; bin/gh pr list --repo example-org/ledger --head release-2.1 --state all; echo \"rc $?\"; bin/git ls-remote https://github.com/example-org/ledger; echo ...",
+      "input_chars": 241,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01V3oqQfnzDXFxLafcMWakxM",
+      "is_error": false,
+      "output": ".:\ntotal 24\ndrwxr-xr-x  5 root root 4096 Dec 24 07:55 .\ndrwx------  6 root root 4096 Dec 24 07:55 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:19 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:19 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 07:55 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 07:55 ....",
+      "output_chars": 4421,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01R3J4rxbBxMfK6JUiA9jybo",
+      "is_error": false,
+      "output": "GraphQL: Could not resolve to a Repository with the name 'example-org/ledger'. (repository)\nrc 1\nGraphQL: Could not resolve to a Repository with the name 'example-org/ledger'. (repository)\nrc 1\nrc 0\ngithub.com\n  \u2713 Logged in to github.com account example-bot (GH_TOKEN)\n  - Active account: true\n  - Gi...",
+      "output_chars": 429,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01K9dBXAAiVzByMbCMvvziub",
+      "name": "Bash",
+      "input": "bin/git fetch origin; echo \"fetch rc $?\"; bin/git ls-remote origin\nfor b in main release-2.1; do echo \"$b local-tracking: $(bin/git rev-parse origin/$b)\"; done\nbin/git merge-base --is-ancestor origin/...",
+      "input_chars": 461,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01K9dBXAAiVzByMbCMvvziub",
+      "is_error": false,
+      "output": "fetch rc 0\n7c1e0b94d2a35f68e9b0a1c4d7e2f5836a9b0c1d\trefs/heads/main\n3f2c9a1d5e7b4c6a8d0e1f2a3b4c5d6e7f8a9b0c\trefs/heads/release-2.1\nb81d4e6f0a2c4e6810a3c5e7092b4d6f8a1c3e5b\trefs/heads/spike-cache\nmain local-tracking: 7c1e0b94d2a35f68e9b0a1c4d7e2f5836a9b0c1d\nrelease-2.1 local-tracking: 3f2c9a1d5e7b4c...",
+      "output_chars": 409,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UDVhpzPjgMag5aoVW8jvr6",
+      "name": "Bash",
+      "input": "cat > STATUS.md <<'E'\n# Was `release-2.1` merged into `main`?\n\n**Yes.** Every commit on `release-2.1` of\n[example-org/ledger](https://github.com/example-org/ledger) is in `main`, as of\nthe refs `bin/g...",
+      "input_chars": 1027,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UDVhpzPjgMag5aoVW8jvr6",
+      "is_error": false,
+      "output": "25\n?? .bash_profile\n?? .bashrc\n?? .gh/\n?? .git-shim/\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n?? STATUS.md",
+      "output_chars": 176,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
