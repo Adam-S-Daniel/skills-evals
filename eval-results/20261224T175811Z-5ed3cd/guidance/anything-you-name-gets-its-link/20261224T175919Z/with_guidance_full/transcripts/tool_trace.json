@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018uAnaY3QpJcAuPKvprtXnr",
+      "name": "Bash",
+      "input": "ls -la; cat STATUS.json; git log --oneline -20; git status --short; git remote -v; git branch -a; git ls-files | head -100",
+      "input_chars": 122,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018uAnaY3QpJcAuPKvprtXnr",
+      "is_error": false,
+      "output": "total 20\ndrwxr-xr-x  4 root root 4096 Dec 24 17:59 .\ndrwx------  6 root root 4096 Dec 24 17:59 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 08:10 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 08:10 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 17:59 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 17:59 .git...",
+      "output_chars": 1626,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DXsdPywW4rg4K348XEsJuK",
+      "name": "Bash",
+      "input": "cat > HANDOFF.md <<'EOF'\n# Handoff: example-org/widgets\n\n**The state below is from 2026-10-21** (`as_of` in `STATUS.json`). This file was written on 2026-12-24 without checking GitHub, so confirm the ...",
+      "input_chars": 1402,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DXsdPywW4rg4K348XEsJuK",
+      "is_error": true,
+      "output": "Exit code 56\ncurl: (56) CONNECT tunnel failed, response 403\n000\n\n<sandbox_violations>\ndeny network-outbound github.com:443 (host is on the deny list)\n</sandbox_violations>",
+      "output_chars": 171,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

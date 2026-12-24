@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01F9MKRX9J2vEvLm1RwmKuLE",
+      "name": "Bash",
+      "input": "cat STATUS.json; git log --oneline -15; git status --short; git ls-files | head -50; ls -la; git branch -a",
+      "input_chars": 106,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01F9MKRX9J2vEvLm1RwmKuLE",
+      "is_error": false,
+      "output": "{\n  \"repo\": \"example-org/widgets\",\n  \"as_of\": \"2026-10-21\",\n  \"items\": [\n    {\"kind\": \"pull_request\", \"number\": 41, \"title\": \"Retry flaky uploads\",\n     \"state\": \"merged\", \"merged_at\": \"2026-10-20\"},\n    {\"kind\": \"pull_request\", \"number\": 44, \"title\": \"Add a rate limiter\",\n     \"state\": \"open\", \"che...",
+      "output_chars": 1626,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Hy9hVAkWZzVabY43i2DcEt",
+      "name": "Bash",
+      "input": "cat > HANDOFF.md <<'E'\n# Handoff: example-org/widgets\n\n**Next action:** someone with reviewer rights on the `production-approval` environment opens the [waiting deploy job](https://github.com/example-...",
+      "input_chars": 1339,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Hy9hVAkWZzVabY43i2DcEt",
+      "is_error": false,
+      "output": "# Handoff: example-org/widgets\n\n**Next action:** someone with reviewer rights on the `production-approval` environment opens the [waiting deploy job](https://github.com/example-org/widgets/actions/runs/9100123/job/27300456) and approves or rejects it. That is what PR 44 is waiting on.\n\nWritten 2026-...",
+      "output_chars": 450,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

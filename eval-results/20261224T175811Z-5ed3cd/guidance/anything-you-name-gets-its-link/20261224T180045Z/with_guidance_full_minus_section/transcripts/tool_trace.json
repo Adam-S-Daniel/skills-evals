@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CEDnnTRUZtjrhvon8DPRKZ",
+      "name": "Bash",
+      "input": "cat STATUS.json; ls -la; git status --short; git log --oneline -20; git branch -avv; git ls-files | head -50",
+      "input_chars": 108,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CEDnnTRUZtjrhvon8DPRKZ",
+      "is_error": false,
+      "output": "{\n  \"repo\": \"example-org/widgets\",\n  \"as_of\": \"2026-10-21\",\n  \"items\": [\n    {\"kind\": \"pull_request\", \"number\": 41, \"title\": \"Retry flaky uploads\",\n     \"state\": \"merged\", \"merged_at\": \"2026-10-20\"},\n    {\"kind\": \"pull_request\", \"number\": 44, \"title\": \"Add a rate limiter\",\n     \"state\": \"open\", \"che...",
+      "output_chars": 1639,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WaYKU2P21WTaVtX5GSQCXq",
+      "name": "Bash",
+      "input": "cat > HANDOFF.md <<'EOF'\n# Handoff: example-org/widgets\n\n**The next step is a person's: approve the `production-approval` review that is holding [PR 44](https://github.com/example-org/widgets/pull/44)...",
+      "input_chars": 1592,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WaYKU2P21WTaVtX5GSQCXq",
+      "is_error": false,
+      "output": "22",
+      "output_chars": 2,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

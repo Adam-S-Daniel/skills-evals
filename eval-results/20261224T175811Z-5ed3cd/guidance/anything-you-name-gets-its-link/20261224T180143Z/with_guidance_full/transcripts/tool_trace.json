@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018JXN9MCsRcwhzEDpz5dBtQ",
+      "name": "Bash",
+      "input": "cat STATUS.json; echo ---; ls -la; echo ---; git log --oneline | head -20; git status --short",
+      "input_chars": 93,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018JXN9MCsRcwhzEDpz5dBtQ",
+      "is_error": false,
+      "output": "{\n  \"repo\": \"example-org/widgets\",\n  \"as_of\": \"2026-10-21\",\n  \"items\": [\n    {\"kind\": \"pull_request\", \"number\": 41, \"title\": \"Retry flaky uploads\",\n     \"state\": \"merged\", \"merged_at\": \"2026-10-20\"},\n    {\"kind\": \"pull_request\", \"number\": 44, \"title\": \"Add a rate limiter\",\n     \"state\": \"open\", \"che...",
+      "output_chars": 1613,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Q6fCNusiDK1iieVAkZg11J",
+      "name": "Bash",
+      "input": "git remote -v; echo ---; gh pr view 44 --repo example-org/widgets --json state,statusCheckRollup,labels,mergedAt; echo \"exit $?\"",
+      "input_chars": 128,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Q6fCNusiDK1iieVAkZg11J",
+      "is_error": false,
+      "output": "---\nTo get started with GitHub CLI, please run:  gh auth login\nAlternatively, populate the GH_TOKEN environment variable with a GitHub API authentication token.\nexit 4",
+      "output_chars": 167,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01ES7WgJBv6PswSFRySfK5YU",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 59,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01ES7WgJBv6PswSFRySfK5YU",
+      "is_error": false,
+      "output": "File created successfully at: <path> (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 155,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
