@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JXWA4PFn4Sgcq2vma8K9kv",
+      "name": "ToolSearch",
+      "input": "github pull request check runs status",
+      "input_chars": 37,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JXWA4PFn4Sgcq2vma8K9kv",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012P8CkqukKXEBUBXhJK5WK7",
+      "name": "ToolSearch",
+      "input": "select:ListConnectors",
+      "input_chars": 21,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012P8CkqukKXEBUBXhJK5WK7",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
