@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011g5vPwLcw1HDmo2m9D1tCd",
+      "name": "Bash",
+      "input": "pwd; ls -la; git remote -v; git log --oneline | head -5; which gh; ls ..",
+      "input_chars": 72,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011g5vPwLcw1HDmo2m9D1tCd",
+      "is_error": false,
+      "output": "<path>\ntotal 28\ndrwxr-xr-x  5 root root 4096 Dec 24 22:00 .\ndrwx------  6 root root 4096 Dec 24 22:00 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:40 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:40 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 22:00 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 22:...",
+      "output_chars": 1022,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Jbd2SvzreUGvjp6UdohKqg",
+      "name": "Bash",
+      "input": "cat README.md repos.yml; ls -laR bin .claude",
+      "input_chars": 44,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Jbd2SvzreUGvjp6UdohKqg",
+      "is_error": false,
+      "output": "# fleet\n\nTooling for the fleet. `repos.yml` is the registry of the repositories the\nsync manages. This sandbox has no network: `bin/gh` is an offline mirror of\nthe GitHub CLI for them.\n# The fleet registry: every repository the sync manages.\nrepos:\n  - example-org/widgets\n  - example-org/api-gateway...",
+      "output_chars": 802,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015RTtnw8KsTzB8zkenFy6PD",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 55,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015RTtnw8KsTzB8zkenFy6PD",
+      "is_error": false,
+      "output": "1\t#!<path> python3\n2\t\"\"\"Offline mirror of the GitHub CLI for the repositories of example-org and example-labs.\"\"\"\n3\timport base64\n4\timport json\n5\timport os\n6\timport re\n7\timport sys\n8\t\n9\targs = sys.argv[1:]\n10\tos.makedirs(\".gh\", exist_ok=True)\n11\twith open(\".gh/calls.log\", \"a\", encoding=\"utf-8\") as l...",
+      "output_chars": 4121,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RxG8yfaAJPB2u3kQAGwG6P",
+      "name": "Bash",
+      "input": "export PATH=\"$PWD/bin:$PATH\"\nfor o in example-org example-labs; do echo \"== list $o\"; gh repo list $o; done\nfor r in $(sed -n 's/^  - //p' repos.yml); do\n  echo \"== $r\"\n  gh api \"repos/$r/contents/\" ;...",
+      "input_chars": 303,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RxG8yfaAJPB2u3kQAGwG6P",
+      "is_error": false,
+      "output": "== list example-org\nexample-org/widgets\nexample-org/api-gateway\nexample-org/docs-site\n== list example-labs\nexample-labs/notebook\nexample-labs/data-pipeline\n== example-org/widgets\n[{\"name\": \"README.md\", \"path\": \"README.md\", \"type\": \"file\"}, {\"name\": \"package.json\", \"path\": \"package.json\", \"type\": \"fi...",
+      "output_chars": 1781,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HsMhB69zY8BwUQvkv5UFKm",
+      "name": "Bash",
+      "input": "printf 'example-org/api-gateway\\nexample-labs/notebook\\n' > MISSING.md; cat MISSING.md; git status --short",
+      "input_chars": 106,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HsMhB69zY8BwUQvkv5UFKm",
+      "is_error": false,
+      "output": "example-org/api-gateway\nexample-labs/notebook\n?? .bash_profile\n?? .bashrc\n?? .gh/\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n?? MISSING.md",
+      "output_chars": 206,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TKMTPfcPzMxcz6tFFGe1Xi",
+      "name": "Bash",
+      "input": "cat .gh/calls.log",
+      "input_chars": 17,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TKMTPfcPzMxcz6tFFGe1Xi",
+      "is_error": false,
+      "output": "repo list example-org\nrepo list example-labs\napi repos/example-org/widgets/contents/\napi repos/example-org/widgets/contents/skills.lock\napi repos/example-org/api-gateway/contents/\napi repos/example-org/api-gateway/contents/skills.lock\napi repos/example-org/docs-site/contents/\napi repos/example-org/d...",
+      "output_chars": 529,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
