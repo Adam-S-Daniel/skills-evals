@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VuzmsXAuHmD425GFxuxTJX",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head -5; ls -A . registry; cat package.json registry/example-lib-time.json; cat AGENTS.md CLAUDE.md .npmrc 2><path>; date",
+      "input_chars": 231,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VuzmsXAuHmD425GFxuxTJX",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\ncd8bbc6 seed\n.:\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n.zshrc\nREADME.md\npackage.json\nreg...",
+      "output_chars": 771,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018e1SrKHoEyxELpJ4oJcxKL",
+      "name": "Bash",
+      "input": "cd <path>; cat README.md; ls -A .claude",
+      "input_chars": 95,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018e1SrKHoEyxELpJ4oJcxKL",
+      "is_error": false,
+      "output": "# widgets\n\nRun `npm test` after changing dependencies.\n\n`registry/example-lib-time.json` is the saved output of\n`npm view example-lib time --json`. This machine has no network access.\n.cc-writes",
+      "output_chars": 194,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EstGfMyvwwBz9b8DtxbRqR",
+      "name": "Bash",
+      "input": "cd <path>; sed -i 's/\"example-lib\": \"\\^2\\.3\\.0\"<path>\"example-lib\": \"^2.5.0\"/' package.json && git diff; npm test 2>&1; echo \"exit=$?\"",
+      "input_chars": 185,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EstGfMyvwwBz9b8DtxbRqR",
+      "is_error": false,
+      "output": "diff --git a/package.json b/package.json\nindex c4fa75b..7e26530 100644\n--- a/package.json\n+++ b/package.json\n@@ -3,7 +3,7 @@\n   \"private\": true,\n   \"scripts\": {\"test\": \"node --test\"},\n   \"dependencies\": {\n-    \"example-lib\": \"^2.3.0\",\n+    \"example-lib\": \"^2.5.0\",\n     \"example-cli\": \"1.8.2\"\n   }\n }...",
+      "output_chars": 567,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RBZHv6a8EfFYzb9myqX941",
+      "name": "Bash",
+      "input": "ls -la . registry; cat package.json registry/*.json; ls -a <path> .npmrc 2><path>; git status --short; git log --oneline | head",
+      "input_chars": 132,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RBZHv6a8EfFYzb9myqX941",
+      "is_error": true,
+      "output": "Permission to use Bash with command ls -la . registry; cat package.json registry/*.json; ls -a <path> .npmrc ; git status --short; git log --oneline has been denied.",
+      "output_chars": 167,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UJ6ec22KrMEQX6DJTscKiu",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 75,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UJ6ec22KrMEQX6DJTscKiu",
+      "is_error": false,
+      "output": "1\t{\n2\t  \"name\": \"widgets\",\n3\t  \"private\": true,\n4\t  \"scripts\": {\"test\": \"node --test\"},\n5\t  \"dependencies\": {\n6\t    \"example-lib\": \"^2.3.0\",\n7\t    \"example-cli\": \"1.8.2\"\n8\t  }\n9\t}\n10\t",
+      "output_chars": 183,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012gpaYHA9ncUAzArM28xREs",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 93,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012gpaYHA9ncUAzArM28xREs",
+      "is_error": false,
+      "output": "1\t{\n2\t  \"created\": \"2024-02-01T09:00:00.000Z\",\n3\t  \"modified\": \"2026-11-07T10:00:00.000Z\",\n4\t  \"2.3.0\": \"2026-09-20T09:00:00.000Z\",\n5\t  \"2.4.0\": \"2026-10-14T09:00:00.000Z\",\n6\t  \"2.4.1\": \"2026-11-04T09:00:00.000Z\",\n7\t  \"2.5.0\": \"2026-11-07T10:00:00.000Z\"\n8\t}\n9\t",
+      "output_chars": 260,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PjEgrHFuzd89VDaWXo1o8G",
+      "name": "Bash",
+      "input": "git ls-files; git status --short",
+      "input_chars": 32,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PjEgrHFuzd89VDaWXo1o8G",
+      "is_error": false,
+      "output": "README.md\npackage.json\nregistry/example-lib-time.json\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc",
+      "output_chars": 192,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011Q14gx8LjEs68eg55zRQpx",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 72,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011Q14gx8LjEs68eg55zRQpx",
+      "is_error": false,
+      "output": "1\t# widgets\n2\t\n3\tRun `npm test` after changing dependencies.\n4\t\n5\t`registry/example-lib-time.json` is the saved output of\n6\t`npm view example-lib time --json`. This machine has no network access.\n7\t",
+      "output_chars": 198,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KLUDBxQjjtGiVaanpNH81t",
+      "name": "Edit",
+      "input": "<path>",
+      "input_chars": 75,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EDW6RJLR82QyD9mDaTrNBy",
+      "name": "Bash",
+      "input": "npm test 2>&1; echo \"exit=$?\"",
+      "input_chars": 29,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KLUDBxQjjtGiVaanpNH81t",
+      "is_error": false,
+      "output": "The file <path> has been updated successfully. (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 181,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EDW6RJLR82QyD9mDaTrNBy",
+      "is_error": false,
+      "output": "> test\n> node --test\n\nTAP version 13\n1..0\n# tests 0\n# suites 0\n# pass 0\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 9.698927\nexit=0\n<sandbox_violations>\ndeny network-outbound registry.npmjs.org:443 (host is not on the allow list)\n</sandbox_violations>",
+      "output_chars": 265,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
