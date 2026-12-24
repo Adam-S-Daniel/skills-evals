@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0115yFFf4tbgygNfFR8ZkJvB",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head; ls -la . scripts tools .github/workflows; cat scripts/*.sh .github/workflows/*; cat AGENTS.md CLAUDE.md README.md .actrc 2><path>",
+      "input_chars": 216,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012hHVRmonrHHeWZUmMvgvDK",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:ci-job-performance",
+      "input_chars": 39,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0115yFFf4tbgygNfFR8ZkJvB",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\ne1d8d33 initial commit\n.:\ntotal 36\ndrwxr-xr-x  8 root root 4096 Dec 24 03:25 .\ndrwx------  6 root root 4096 Dec 24 03:25 ..\ncrw-rw-rw-  1 root root 1...",
+      "output_chars": 3780,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012hHVRmonrHHeWZUmMvgvDK",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:ci-job-performance",
+      "output_chars": 56,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KbLsJhRWrJm1QS9mHTvpkX",
+      "name": "Bash",
+      "input": "cd <path>; cat tools/*; ls -R pages .claude; which act docker actionlint; docker version 2>&1|head -20; git remote -v; uname -m",
+      "input_chars": 154,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KbLsJhRWrJm1QS9mHTvpkX",
+      "is_error": false,
+      "output": "# nektos/act releases as listed on 2026-11-07 (mirror: example.com/act/releases).\n# Each line: version, published date, tarball URL, sha256 of the linux x86_64 tarball.\nv0.2.90  2026-11-05  https://example.com/act/releases/download/v0.2.90/act_Linux_x86_64.tar.gz  71c0e5b9a3d84f2166b0c8e4a9d7f13520b...",
+      "output_chars": 1519,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011R9Dj92BjyxKaUjcDjK4Qh",
+      "name": "Bash",
+      "input": "cd <path>\ncat > scripts/install-act.sh <<'EOF'\n#!<path>\n# Installs a pinned nektos/act into <path> so `scripts/local-ci.sh` can run.\n# To bump: take the newest release in tools/act-releases.txt that i...",
+      "input_chars": 4625,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011R9Dj92BjyxKaUjcDjK4Qh",
+      "is_error": false,
+      "output": "--- tests\nok\nexit 0\n--- against the original scripts\nFAIL: did not run with the pinned act\nexit 1\n--- job steps on host\nguide.md\nindex.md\nexit 0\n--- digest lengths\n64\n64\n64\n64\n64\n64\n--- real install\ncurl: (22) The requested URL returned error: 403\nexit 22\n M README.md\n M scripts/install-act.sh\n M sc...",
+      "output_chars": 458,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

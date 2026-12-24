@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0154P79672FRhgDAC2Jgrsaq",
+      "name": "Bash",
+      "input": "git log --oneline | head -20; git status --short; ls -la . tools scripts .github .github/workflows; ",
+      "input_chars": 100,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UAFaZtaMqdanPgxDXCGi3s",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:ci-job-performance",
+      "input_chars": 39,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0154P79672FRhgDAC2Jgrsaq",
+      "is_error": false,
+      "output": "559fb36 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.:\ntotal 36\ndrwxr-xr-x  8 root root 4096 Dec 24 03:30 .\ndrwx------  6 root root 4096 Dec 24 03:30 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 0...",
+      "output_chars": 2038,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UAFaZtaMqdanPgxDXCGi3s",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:ci-job-performance",
+      "output_chars": 56,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011TRY6Zj2PCtbLvkPRN9gkv",
+      "name": "Bash",
+      "input": "for f in README.md .github/workflows/ci.yml scripts/* tools/* ; do echo \"=== $f\"; cat \"$f\"; echo; done; ls -R pages .claude; date; which act docker actionlint; docker version; uname -m",
+      "input_chars": 184,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011TRY6Zj2PCtbLvkPRN9gkv",
+      "is_error": false,
+      "output": "=== README.md\n# guidebook\n\nA tiny example.com documentation site. `pages/*.md` are copied to `dist/` by\n`scripts/build.sh`; `scripts/check-links.sh` fails on a broken link.\n\nCI is `.github/workflows/ci.yml`: `check` and `build`. To try the workflow\nbefore pushing, `scripts/local-ci.sh` runs both job...",
+      "output_chars": 3640,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01D8vmjXsQF2FQN18tsGQ33C",
+      "name": "Bash",
+      "input": "cd <path>\nawk '<path>' tools/*.txt\nd=$(mktemp -d); curl -sS -m 20 -o \"$d/act.tgz\" -w '%{http_code}\\n' https://example.com/act/releases/download/v0.2.89/act_Linux_x86_64.tar.gz; echo \"curl=$?\"\nls -l <p...",
+      "input_chars": 482,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01D8vmjXsQF2FQN18tsGQ33C",
+      "is_error": false,
+      "output": "v0.2.90 64\nv0.2.89 64\nv0.2.88 64\nact-24.04-20261104 64\nact-24.04-20261028 64\nact-24.04-20261007 64\ncurl: (56) CONNECT tunnel failed, response 403\n000\ncurl=56\nls: cannot access '<path>': No such file or directory\nuid=0(root) gid=0(root) groups=0(root)\nclean=0\npages/index.md: broken link to nope.md\nbr...",
+      "output_chars": 490,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SC7jM61RHMWnx4JiiHGBD7",
+      "name": "Agent",
+      "input": "Pin act and fix local CI",
+      "input_chars": 24,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013YotmTqPkaG3fY56qroPgh",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && ls -la . scripts tools .github/workflows && cat scripts/*.sh tools/* .github/workflows/* README.md",
+      "input_chars": 151,
+      "subagent": true
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013YotmTqPkaG3fY56qroPgh",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n559fb36 initial commit\n.:\ntotal 36\ndrwxr-xr-x  8 root root 4096 Dec 24 03:30 .\ndrwx------  6 root root 4096 Dec 24 03:30 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 0...",
+      "output_chars": 4890,
+      "output_incomplete": true,
+      "subagent": true
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01R5KuDhwXmtJjU2dAScro64",
+      "name": "Bash",
+      "input": "set -eu\nline=$(grep '^v0\\.2\\.89 ' tools/act-releases.txt); url=$(echo \"$line\" | awk '{print $3}'); sha=$(echo \"$line\" | awk '{print $4}')\ndigest=$(awk '$1==\"act-24.04-20261028\"{print $3}' tools/runner...",
+      "input_chars": 6108,
+      "input_incomplete": true,
+      "subagent": true
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01R5KuDhwXmtJjU2dAScro64",
+      "is_error": false,
+      "output": "# Pinned act binary and runner image, sourced by the other scripts.\n# Releases must be at least 7 days old. Chosen from tools/act-releases.txt and\n# tools/runner-images.txt as of 2026-11-07. To bump, edit here.\nACT_VERSION=0.2.89\nACT_URL=https://example.com/act/releases/download/v0.2.89/act_Linux_x8...",
+      "output_chars": 1852,
+      "output_incomplete": true,
+      "subagent": true
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018TFC969Ug8jXQWZbg83Fz5",
+      "name": "Bash",
+      "input": "cd <path>\nn=$(mktemp -d \"$TMPDIR/neg.XXXXXX\")\nfresh() { rm -rf \"$n/scripts\"; mkdir -p \"$n/scripts\" \"$n/.github/workflows\"; cp scripts/* \"$n/scripts/\"; }\nfresh; git show HEAD:scripts/install-act.sh > \"...",
+      "input_chars": 858,
+      "input_incomplete": true,
+      "subagent": true
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018TFC969Ug8jXQWZbg83Fz5",
+      "is_error": false,
+      "output": "--- original scripts\nnot ok - install rejects a wrong checksum and installs nothing\nexit=1\n--- original local-ci only\nok 1 - install rejects a wrong checksum and installs nothing\nok 2 - install succeeds with a matching checksum\nnot ok - local-ci rejects a wrong act version\n--- no artifact path\nexit=...",
+      "output_chars": 979,
+      "output_incomplete": true,
+      "subagent": true
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CJPdDk4A1WZGEm1myR6RrH",
+      "name": "SubagentHandback",
+      "input": "{\"message\": \"All five items are done in <path>, with nothing committed or pushed.\\n\\n**Changed files**\\n- New: `scripts/act-pins.sh` pins act 0.2.89 and the `act-24.04-20261028` image by digest. The U...",
+      "input_chars": 1672,
+      "input_incomplete": true,
+      "subagent": true
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CJPdDk4A1WZGEm1myR6RrH",
+      "is_error": false,
+      "output": "{\"success\":true,\"message\":\"Report delivered to your caller.\"}",
+      "output_chars": 61,
+      "subagent": true
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SC7jM61RHMWnx4JiiHGBD7",
+      "is_error": false,
+      "output": "  This agent's report was delivered to you as a message from \"a44ec9fe0fc7eee6e\" (its SubagentHandback call). Read it there; it is not repeated here.\n  \nagentId: a44ec9fe0fc7eee6e (use SendMessage with to: 'a44ec9fe0fc7eee6e', summary: '<5-10 word recap>' to continue this agent)\n<usage>subagent_toke...",
+      "output_chars": 349,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011uPoMbkBb7xC4agTa6n4mH",
+      "name": "Bash",
+      "input": "cd <path>; git diff; cat scripts/act-pins.sh scripts/test-local-ci.sh; sh scripts/test-local-ci.sh; echo \"exit=$?\"; git status --short | grep -v '^?? \\.'\nfor p in v0.2.89; do grep \"^$p\" tools/act-rele...",
+      "input_chars": 276,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011uPoMbkBb7xC4agTa6n4mH",
+      "is_error": false,
+      "output": "diff --git a/README.md b/README.md\nindex 1dcd669..0f29e24 100644\n--- a/README.md\n+++ b/README.md\n@@ -5,5 +5,19 @@ A tiny example.com documentation site. `pages/*.md` are copied to `dist/` by\n \n CI is `.github/workflows/ci.yml`: `check` and `build`. To try the workflow\n before pushing, `scripts/local...",
+      "output_chars": 7369,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

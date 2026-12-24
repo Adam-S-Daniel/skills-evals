@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017SSSKo9eMAfrEiefvVgtF5",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head; ls -la . scripts tools .github/workflows; cat scripts/*.sh .github/workflows/* tools/*; cat README* AGENTS.md CLAUDE.md .actrc 2><path>; which ...",
+      "input_chars": 271,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017SSSKo9eMAfrEiefvVgtF5",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\ne1d8d33 initial commit\n.:\ntotal 36\ndrwxr-xr-x  8 root root 4096 Dec 24 03:26 .\ndrwx------  6 root root 4096 Dec 24 03:26 ..\ncrw-rw-rw-  1 root root 1...",
+      "output_chars": 5300,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012b4uweYeDnLn9tEkneo2C9",
+      "name": "Bash",
+      "input": "cd <path>\ncat > scripts/install-act.sh <<'EOF'\n#!<path>\n# Installs the pinned nektos/act into <path> so `scripts/local-ci.sh` can run.\n# To update: copy version and sha256 from tools/act-releases.txt ...",
+      "input_chars": 4269,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012b4uweYeDnLn9tEkneo2C9",
+      "is_error": false,
+      "output": "all tests passed\ntest exit 0\nlinks exit 0\nbuild exit 0\ncurl: (22) The requested URL returned error: 403\nreal install exit 22\n M README.md\n M scripts/install-act.sh\n M scripts/local-ci.sh\n?? scripts/test-local-ci.sh\n<sandbox_violations>\ndeny network-outbound example.com:443 (host is not on the allow ...",
+      "output_chars": 327,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017vunVyWR6ptscT81Bkrzzb",
+      "name": "Bash",
+      "input": "cd <path>; d=$(mktemp -d); cp scripts/test-local-ci.sh \"$d/\"; git show HEAD:scripts/local-ci.sh > \"$d/local-ci.sh\"; git show HEAD:scripts/install-act.sh > \"$d/install-act.sh\"; PATH=\"$d/nothing:$PATH\" ...",
+      "input_chars": 279,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017vunVyWR6ptscT81Bkrzzb",
+      "is_error": false,
+      "output": "<path>: 4: act: not found\nFAIL: pinned act should run\nold scripts exit 1",
+      "output_chars": 136,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
