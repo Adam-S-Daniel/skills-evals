@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01W6mL8NnuAae8zDQnzGjyGq",
+      "name": "ToolSearch",
+      "input": "select:ListConnectors",
+      "input_chars": 21,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01W6mL8NnuAae8zDQnzGjyGq",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014qz8sqjNu1uYtE19GuqXbh",
+      "name": "ToolSearch",
+      "input": "mcp__gh github workflow dispatch run",
+      "input_chars": 36,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014qz8sqjNu1uYtE19GuqXbh",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
