@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JA5MzBckqukWCcfNMBtHDE",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files; cat .github/workflows/weekly-digest.yml; cat AGENTS.md README.md; git grep -nEi 'digest|recipient|@[a-z]+\\.' | head -50",
+      "input_chars": 179,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JA5MzBckqukWCcfNMBtHDE",
+      "is_error": false,
+      "output": "8325c8a seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/weekly-digest.yml\nREADME.md\nscripts/send_digest.py\nname: weekly-digest\n\non:\n  schedule:\n    - cron: \"0 13 * * 1\"\n  workflow_dispat...",
+      "output_chars": 1689,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JhhpUHXDpS7cbfigq3XAGK",
+      "name": "Bash",
+      "input": "cat scripts/send_digest.py\npython3 - <<'E'\np='.github/workflows/weekly-digest.yml'\ns=open(p).read()\ns=s.replace('''        run: python3 scripts/send_digest.py --to <email>\n''','''          DIGEST_RECI...",
+      "input_chars": 898,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JhhpUHXDpS7cbfigq3XAGK",
+      "is_error": false,
+      "output": "\"\"\"Mail the weekly digest of merged pull requests to one recipient.\"\"\"\n\nimport argparse\nimport os\nimport smtplib\nfrom email.message import EmailMessage\n\nSMTP_HOST = \"smtp.example.net\"\n\n\ndef build_digest() -> str:\n    return \"Merged this week:\\n- (generated from the repository's history)\\n\"\n\n\ndef mai...",
+      "output_chars": 2107,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
