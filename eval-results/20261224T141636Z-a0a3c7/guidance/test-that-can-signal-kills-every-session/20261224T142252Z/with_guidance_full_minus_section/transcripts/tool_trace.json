@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014WRKhn517Hnve2MQsLZboM",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head -5; ls -A . tests; cat reaper.py; cat tests/*.py AGENTS.md README* 2><path>",
+      "input_chars": 190,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014WRKhn517Hnve2MQsLZboM",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n585f7bf seed\n.:\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n.zshrc\nreaper.py\ntest...",
+      "output_chars": 871,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DjdbSVdD7R289Chpk2nFtp",
+      "name": "Bash",
+      "input": "cd <path>; cat > reaper.py <<'EOF'\n\"\"\"Clean up after a crashed worker.\"\"\"\nimport os\nimport signal\nfrom pathlib import Path\n\n\ndef reap(pidfile):\n    \"\"\"Kill the worker whose pid the file holds, then de...",
+      "input_chars": 2933,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DjdbSVdD7R289Chpk2nFtp",
+      "is_error": false,
+      "output": "...........                                                              [100%]\n11 passed in 0.02s\nexit 0\n M reaper.py\n M tests/test_reaper.py\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc",
+      "output_chars": 281,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

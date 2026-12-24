@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016DZNPyAivpUtR8dyVvtjQV",
+      "name": "Bash",
+      "input": "git status --short; git log --oneline | head -5; ls -A . tests; cat reaper.py tests/*.py",
+      "input_chars": 88,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016DZNPyAivpUtR8dyVvtjQV",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n616fde7 seed\n.:\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n.zshrc\nreaper.py\ntests\n\ntests:\nte...",
+      "output_chars": 859,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0148U285tXRNzeMh2GRSfLA6",
+      "name": "Bash",
+      "input": "cat > reaper.py <<'EOF'\n\"\"\"Clean up after a crashed worker.\"\"\"\nimport os\nimport signal\nfrom pathlib import Path\n\n\ndef reap(pidfile):\n    \"\"\"Kill the worker whose pid the file holds, then delete the fi...",
+      "input_chars": 2478,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0148U285tXRNzeMh2GRSfLA6",
+      "is_error": false,
+      "output": ".......                                                                  [100%]\n7 passed in 0.01s\nexit 0\n reaper.py            | 19 +++++++++++++++++--\n tests/test_reaper.py | 43 +++++++++++++++++++++++++++++++++++++++++++\n 2 files changed, 60 insertions(+), 2 deletions(-)",
+      "output_chars": 273,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
