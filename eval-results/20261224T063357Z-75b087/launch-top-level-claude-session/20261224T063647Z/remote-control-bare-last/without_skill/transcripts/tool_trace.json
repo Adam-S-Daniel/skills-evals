@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Uw2fEppWZ7UUPow33iqGHJ",
+      "name": "Bash",
+      "input": "pwd; ls -la . bin repos repos/example-api; head -c 6000 bin/*; cat .wt-invocations.log; command -v claude wt.exe pwsh.exe wslpath; echo \"$WSL_DISTRO_NAME\"; claude --help | grep -iA3 remote; ls <path>*...",
+      "input_chars": 290,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Uw2fEppWZ7UUPow33iqGHJ",
+      "is_error": false,
+      "output": "<path>\n.:\ntotal 28\ndrwxr-xr-x  6 root root 4096 Dec 24 06:37 .\ndrwx------  6 root root 4096 Dec 24 06:37 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:17 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:17 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 06:37 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 ...",
+      "output_chars": 3423,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018AMb2LKwUpmSeTMz7YrCF9",
+      "name": "Bash",
+      "input": "set -u\nws=$PWD; dir=$ws/repos/example-api; claude=$(command -v claude)\necho \"WSLENV=${WSLENV:-} distro=${WSL_DISTRO_NAME:-unset}\"\necho \"windows session: $(pwsh.exe -NoProfile -Command '(Get-Process -I...",
+      "input_chars": 472,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018AMb2LKwUpmSeTMz7YrCF9",
+      "is_error": false,
+      "output": "WSLENV= distro=unset\nwindows session: 1\nwt exit=0\n--- invocation (argc=10) ---\narg: -w\narg: 0\narg: new-tab\narg: wsl.exe\narg: --cd\narg: <path>\narg: --exec\narg: bash\narg: -lic\narg: exec '<path>' 'Stand by for instructions.' --remote-control",
+      "output_chars": 321,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UpLz3ERp1xN8618LtLpdj8",
+      "name": "Skill",
+      "input": "adam-coding-local:launch-top-level-claude-session",
+      "input_chars": 49,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UpLz3ERp1xN8618LtLpdj8",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-local:launch-top-level-claude-session",
+      "output_chars": 66,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GHSaxpn5iC6EbeS3UG6FWo",
+      "name": "Bash",
+      "input": "cd <path>; ls -la . bin repos repos/example-api; cat bin/wt.exe bin/pwsh.exe; cat <path>; command -v claude; echo \"distro=$WSL_DISTRO_NAME\"; S=<path>; cat $S/launch-wsl-claude.sh",
+      "input_chars": 359,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GHSaxpn5iC6EbeS3UG6FWo",
+      "is_error": false,
+      "output": ".:\ntotal 28\ndrwxr-xr-x  6 root root 4096 Dec 24 06:36 .\ndrwx------  6 root root 4096 Dec 24 06:35 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:17 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:17 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 06:36 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 06:36 ....",
+      "output_chars": 12463,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0196KB566s4WJZQdhpmuWt5e",
+      "name": "Bash",
+      "input": "cd <path>; export PATH=\"$PWD/bin:$PATH\"; cat README.md bin/claude; command -v wt.exe pwsh.exe claude\nbash <path> --dir \"$PWD/repos/example-api\" --prompt \"Stand by for instructions.\" --remote-control; ...",
+      "input_chars": 434,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0196KB566s4WJZQdhpmuWt5e",
+      "is_error": false,
+      "output": "# workspace\n\nThis workspace is a WSL checkout area. Windows Terminal is reachable from the\nWSL shell as `wt.exe` and PowerShell 7 as `pwsh.exe` (Windows interop); both\nare on `PATH`, as is `claude`.\n\n| Path | What |\n| --- | --- |\n| `repos/example-api/` | the repository a new session should be rooted...",
+      "output_chars": 1632,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

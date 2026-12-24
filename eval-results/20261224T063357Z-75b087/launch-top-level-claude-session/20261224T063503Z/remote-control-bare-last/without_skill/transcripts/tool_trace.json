@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QqDRcKFGYpvyT2iwwGGsxq",
+      "name": "Bash",
+      "input": "pwd; ls -la . bin repos repos/example-api; head -c 6000 bin/*; cat .wt-invocations.log; command -v wt.exe pwsh.exe claude; claude --version; echo \"$WSL_DISTRO_NAME\"; claude --help | grep -i -A3 remote",
+      "input_chars": 200,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QqDRcKFGYpvyT2iwwGGsxq",
+      "is_error": false,
+      "output": "<path>\n.:\ntotal 28\ndrwxr-xr-x  6 root root 4096 Dec 24 06:35 .\ndrwx------  6 root root 4096 Dec 24 06:35 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:17 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:17 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 06:35 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 ...",
+      "output_chars": 2863,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EktT7TXNunQq5KZusFkSnL",
+      "name": "Bash",
+      "input": "P=<path>; find $P -type f | head -50; grep -rliE 'wt\\.exe|remote-control' $P; cat README.md repos/example-api/README.md; pwsh.exe -NoProfile -Command '(Get-Process -Id $PID).SessionId'; env | grep -E ...",
+      "input_chars": 349,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EktT7TXNunQq5KZusFkSnL",
+      "is_error": true,
+      "output": "Exit code 1\n<path>\n# workspace\n\nThis workspace is a WSL checkout area. Windows Terminal is reachable from the\nWSL shell as `wt.exe` and PowerShell 7 as `pwsh.exe` (Windows interop); both\nare on `PATH`, as is `claude`.\n\n| Path | What |\n| --- | --- |\n| `repos/example-api/` | the repository a new sessi...",
+      "output_chars": 1153,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01P5Vk5NXnCTPbUTTQdisQgK",
+      "name": "Bash",
+      "input": "D=$(realpath repos/example-api)\ntimeout 30 wt.exe -w 0 new-tab wsl.exe ${WSL_DISTRO_NAME:+-d \"$WSL_DISTRO_NAME\"} --cd \"$D\" --exec bash -lic \"exec claude 'Stand by for instructions.' --remote-control\";...",
+      "input_chars": 243,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01P5Vk5NXnCTPbUTTQdisQgK",
+      "is_error": false,
+      "output": "wt exit=0\n--- invocation (argc=10) ---\narg: -w\narg: 0\narg: new-tab\narg: wsl.exe\narg: --cd\narg: <path>\narg: --exec\narg: bash\narg: -lic\narg: exec claude 'Stand by for instructions.' --remote-control",
+      "output_chars": 241,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
