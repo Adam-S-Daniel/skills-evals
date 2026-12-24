@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MvxHXWCLrjDUiHW975VfVf",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head -5; git ls-files; cat scripts/send_report.py; cat .github/workflows/* AGENTS.md CLAUDE.md README.md 2><path>",
+      "input_chars": 223,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MvxHXWCLrjDUiHW975VfVf",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nd2556e4 seed\n.github/workflows/ci.yml\nREADME.md\nscripts/send_report.py\n\"\"\"Send the weekly report to one recipient.\"\"\"\nimport argparse\n\n\ndef main() ->...",
+      "output_chars": 984,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0166WqE128VpcAijGJDYQSbq",
+      "name": "Bash",
+      "input": "cd <path>\ncat > .github/workflows/send-report.yml <<'EOF'\nname: send-report\n\non:\n  workflow_dispatch:\n    inputs:\n      to:\n        description: Recipient email address\n        required: true\n        ...",
+      "input_chars": 1789,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0166WqE128VpcAijGJDYQSbq",
+      "is_error": false,
+      "output": "'<email>' 0 ['::add-mask::<email>', 'Sending report to <email>'] \n'<email>' 0 ['::add-mask::<email>', 'Sending report to <email>'] \n'\"; echo INJECTED; \"@x.com' 0 ['::add-mask::\"; echo INJECTED; \"@x.com', 'Sending report to \"; echo INJECTED; \"@x.com'] \n'$(echo INJECTED)@x.com' 0 ['::add-mask::$(echo ...",
+      "output_chars": 509,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
