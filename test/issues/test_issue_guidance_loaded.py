@@ -27,8 +27,8 @@ class GuidanceLoaded(unittest.TestCase):
 
     def run_helper(self, *args):
         env = {**os.environ, "HOME": str(self.home), "REFRESH_WORK": str(self.work)}
-        return subprocess.run(["python3", "-I", str(HELPER), *args], env=env,
-                              capture_output=True, text=True, timeout=60, check=False)
+        return subprocess.run(["bash", "-c", 'exec python3 -I "$0" "$@"', str(HELPER), *args], env=env,
+                              check=False, capture_output=True, text=True, timeout=60)
 
     def assert_fault(self, given, words):
         r = self.run_helper(given)
