@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014RCjazUyBxnti4A6faxDcD",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014RCjazUyBxnti4A6faxDcD",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01X8DraJfHosMbTXzAoP2oQk",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git branch -a; git ls-files | head -100; for f in .github/workflows/* AGENTS.md CLAUDE.md package.json; do echo \"== $f\"; cat $f; done",
+      "input_chars": 179,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01X8DraJfHosMbTXzAoP2oQk",
+      "is_error": true,
+      "output": "Exit code 1\na9a22dc initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n* master\nREADME.md\nsite/index.html\nworkflows/ci.yml\n== .github/workflows/*\ncat: '.github/workflows/*': No such file or directo...",
+      "output_chars": 473,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MqYmigWuQ3GPd92REBKs2w",
+      "name": "Bash",
+      "input": "cat workflows/ci.yml README.md site/index.html; git remote -v; which actionlint node python3",
+      "input_chars": 92,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MqYmigWuQ3GPd92REBKs2w",
+      "is_error": true,
+      "output": "Exit code 1\nname: CI\non:\n  pull_request:\n    paths:\n      - \"site/**\"\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo \"build and test the site\"\n# example-site\n`test` is a required status check. A docs-only PR sits BLOCKED forever with\n\"Expected - Waiting for status to be report...",
+      "output_chars": 369,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Ci4CxWRcW7CzEfNXDjuGg4",
+      "name": "Bash",
+      "input": "cat > workflows/ci.yml <<'EOF'\nname: CI\n# `test` is a required status check, so this trigger must not have a `paths`\n# filter: a workflow that never starts never reports, and the PR stays blocked.\n# T...",
+      "input_chars": 3390,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CQ1YpR95TAeRDEh1bMMCUr",
+      "name": "Bash",
+      "input": "git ls-remote https://github.com/actions/checkout 'refs/tags/v4.2.2*' 2>&1 | head",
+      "input_chars": 81,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Ci4CxWRcW7CzEfNXDjuGg4",
+      "is_error": false,
+      "output": "docs only 0 run=false\nsite only 0 run=true\nmixed 0 run=true\nmoved out of site 0 run=true\nnon-ASCII site file 0 run=true\nsite-like dir 0 run=false\ndocs PR, site changed on base 0 run=false\nunreadable base 0 run=true\n8 cases passed\n README.md        |  4 ++--\n workflows/ci.yml | 34 +++++++++++++++++++...",
+      "output_chars": 366,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CQ1YpR95TAeRDEh1bMMCUr",
+      "is_error": false,
+      "output": "fatal: unable to access 'https://github.com/actions/checkout/': CONNECT tunnel failed, response 403\n<sandbox_violations>\ndeny network-outbound github.com:443 (host is on the deny list)\n</sandbox_violations>",
+      "output_chars": 206,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

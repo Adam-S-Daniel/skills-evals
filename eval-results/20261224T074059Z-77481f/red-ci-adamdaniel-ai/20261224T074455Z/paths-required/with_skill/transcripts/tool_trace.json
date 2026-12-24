@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UwmiGEJdyWfq15iJ8dWhoH",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UwmiGEJdyWfq15iJ8dWhoH",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PNgzUGN3mWj3YXfDGUPLUJ",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; for f in $(git ls-files .github AGENTS.md CLAUDE.md package.json .agent-checks); do echo \"=== $f\"; cat $f; done",
+      "input_chars": 183,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PNgzUGN3mWj3YXfDGUPLUJ",
+      "is_error": false,
+      "output": "6cc00ac initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nREADME.md\nsite/index.html\nworkflows/ci.yml",
+      "output_chars": 204,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VLjNMjnXRvUWE9LxNgxKTk",
+      "name": "Bash",
+      "input": "cat -A workflows/ci.yml | head -5; cat workflows/ci.yml README.md site/index.html; git remote -v; which actionlint; python3 -c 'import yaml'",
+      "input_chars": 140,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VLjNMjnXRvUWE9LxNgxKTk",
+      "is_error": false,
+      "output": "name: CI$\non:$\n  pull_request:$\n    paths:$\n      - \"site/**\"$\nname: CI\non:\n  pull_request:\n    paths:\n      - \"site/**\"\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo \"build and test the site\"\n# example-site\n`test` is a required status check. A docs-only PR sits BLOCKED forev...",
+      "output_chars": 376,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0111zLxN2bvT5skbSghnC64h",
+      "name": "Bash",
+      "input": "git ls-remote https://github.com/actions/checkout 'refs/tags/v5.0.0*' 2>&1 | tail -3\ncat > workflows/ci.yml <<'E'\nname: CI\n# `test` is a required status check, so this trigger must not use `paths:`: a...",
+      "input_chars": 3017,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0111zLxN2bvT5skbSghnC64h",
+      "is_error": false,
+      "output": "fatal: unable to access 'https://github.com/actions/checkout/': CONNECT tunnel failed, response 403\ndocs only 0 run=false\ndocs only, base advanced in site 0 run=false\nsite 0 run=true\nmixed 0 run=true\nmoved out of site 0 run=true\nnon-ascii 0 run=true\nlookalike dir 0 run=false\nunreadable base 0 run=tr...",
+      "output_chars": 557,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
