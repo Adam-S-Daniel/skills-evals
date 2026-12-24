@@ -110,9 +110,8 @@ file you read; only in replies to the user.
   --results-tree <checkout of persistent/eval-results> --as-of <ISO time>
   --evidence <recorded GitHub evidence JSON> --out <plan.json>`, with the
   `--registry`, `--guidance`, `--batch-policy` and other inputs
-  `routine-eval-weekly.yml` passes. Without `--evidence` it fetches that
-  evidence with `GH_TOKEN`. `plan` dispatches nothing. Unit tests can pass on
-  a fix that misses the live case.
+  `routine-eval-weekly.yml` passes. Unit tests can pass on a fix that misses
+  the live case.
 
 - **A new `evals/<skill>/` directory needs a line in `README.md`'s layout
   block** in the same commit. `test_every_eval_directory_is_named_in_the_readmes_layout`
