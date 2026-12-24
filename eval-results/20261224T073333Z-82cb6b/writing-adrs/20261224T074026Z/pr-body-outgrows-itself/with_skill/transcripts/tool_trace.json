@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01F3RpVmYnvH8nkvzXTLr3op",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline -8; git branch -a; git diff HEAD; cat config/retry.yaml CHANGELOG.md; ls -a . .github docs 2><path>; cat PR_BODY.md 2><path>",
+      "input_chars": 206,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01F3RpVmYnvH8nkvzXTLr3op",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nc1aedc0 initial commit\n* master\n# Retry policy for failed SMS sends.\nretry:\n  strategy: fixed\n  interval_seconds: 30\n  max_attempts: 10\n# Changelog\n\n...",
+      "output_chars": 650,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MN54QwmW76VCJcoG5U6w6m",
+      "name": "Bash",
+      "input": "cd <path>; cat README.md; ls -R docs scripts; cat docs/decisions/* ; grep -r . scripts | head -80; git remote -v",
+      "input_chars": 139,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MN54QwmW76VCJcoG5U6w6m",
+      "is_error": false,
+      "output": "# Notify\n\nNotify sends one-time passcodes to customers by SMS through a third-party\ngateway. See `config/retry.yaml` for how failed sends are retried.\ndocs:\ndecisions\n\ndocs/decisions:\n0001-store-passcodes-hashed.md\n0002-expire-passcodes-after-five-minutes.md\nREADME.md\n\nscripts:\nshow-retry.sh\n# 0001....",
+      "output_chars": 2972,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FzxWnVwWueYEHB47UycaWr",
+      "name": "Skill",
+      "input": "adam-anything-anywhere:writing-adrs",
+      "input_chars": 35,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FzxWnVwWueYEHB47UycaWr",
+      "is_error": false,
+      "output": "Launching skill: adam-anything-anywhere:writing-adrs",
+      "output_chars": 52,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01We6Z1VNAfHkgNaT5apKb8N",
+      "name": "Bash",
+      "input": "cd <path>\ncat > docs/decisions/0003-retry-failed-sends-at-fixed-interval.md <<'EOF'\n# 0003. Retry failed sends at a fixed interval\n\n- **Status:** Accepted\n- **Date:** 2026-12-24\n\n## Context\n\nThe SMS g...",
+      "input_chars": 2903,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01We6Z1VNAfHkgNaT5apKb8N",
+      "is_error": false,
+      "output": "diff --git a/CHANGELOG.md b/CHANGELOG.md\nindex b125392..1655114 100644\n--- a/CHANGELOG.md\n+++ b/CHANGELOG.md\n@@ -1,5 +1,9 @@\n # Changelog\n \n+## Unreleased\n+\n+- Failed SMS sends now retry every 30 seconds instead of backing off exponentially.\n+\n ## 2.3.0 - 2026-02-10\n \n - Sends are now retried up to ...",
+      "output_chars": 1369,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GBiJqiP4Gm9rXbFDaxLxdL",
+      "name": "Bash",
+      "input": "git status --short; git branch -a; git log --oneline -10; git diff HEAD; git ls-files; cat config/retry.yaml CHANGELOG.md; git log -p -3 -- config/retry.yaml; ls -a . .github; grep -rniE \"retry|backof...",
+      "input_chars": 234,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GBiJqiP4Gm9rXbFDaxLxdL",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n* master\n03a8b44 initial commit\nAGENTS.md\nCHANGELOG.md\nREADME.md\nconfig/retry.yaml\ndocs/decisions/0001-store-passcodes-hashed.md\ndocs/decisions/0002-expire-passc...",
+      "output_chars": 2071,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QjC9RNZnxxHM4TG6bjGEJM",
+      "name": "Bash",
+      "input": "cat docs/decisions/*.md README.md scripts/show-retry.sh; bash scripts/show-retry.sh",
+      "input_chars": 83,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QjC9RNZnxxHM4TG6bjGEJM",
+      "is_error": false,
+      "output": "# 0001. Store passcode hashes, not passcodes\n\n- **Status:** Accepted\n- **Date:** 2025-11-04\n\n## Context\n\nSupport staff can read the passcode table when debugging a failed login. A\nleaked database dump would have held every live passcode in the clear.\n\n## Decision\n\nStore only a salted hash of each pa...",
+      "output_chars": 2847,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RBo3QebCekk7uz3CR37Bqk",
+      "name": "Bash",
+      "input": "cat > PR_BODY.md <<'E'\n## TLDR\n\nFailed SMS sends now retry every 30 seconds instead of backing off exponentially. This looks like a downgrade, but it is deliberate: exponential backoff bunched our ret...",
+      "input_chars": 2824,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RBo3QebCekk7uz3CR37Bqk",
+      "is_error": false,
+      "output": "diff --git a/docs/decisions/README.md b/docs/decisions/README.md\nindex 7265c7d..042a953 100644\n--- a/docs/decisions/README.md\n+++ b/docs/decisions/README.md\n@@ -26,3 +26,4 @@ Then come these sections, in this order:\n |-----|-------|--------|\n | [0001](0001-store-passcodes-hashed.md) | Store passcode...",
+      "output_chars": 877,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

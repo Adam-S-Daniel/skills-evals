@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QZMeY4YemhUDSokE5G5T3P",
+      "name": "Bash",
+      "input": "git status --short; git log --oneline -8; git branch -a; git diff HEAD; cat config/retry.yaml CHANGELOG.md; ls -a . .github 2><path>; git show --stat -p HEAD | head -80; grep -rnIi \"retry\\|backoff\" . ...",
+      "input_chars": 232,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QZMeY4YemhUDSokE5G5T3P",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n2cb6203 initial commit\n* master\n# Retry policy for failed SMS sends.\nretry:\n  strategy: fixed\n  interval_seconds: 30\n  max_attempts: 10\n# Changelog\n\n## 2.3.0 - 2...",
+      "output_chars": 3840,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018sTNCaorsxcWwoZv1my1qk",
+      "name": "Bash",
+      "input": "cat docs/decisions/*.md scripts/show-retry.sh; git remote -v",
+      "input_chars": 60,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018sTNCaorsxcWwoZv1my1qk",
+      "is_error": false,
+      "output": "# 0001. Store passcode hashes, not passcodes\n\n- **Status:** Accepted\n- **Date:** 2025-11-04\n\n## Context\n\nSupport staff can read the passcode table when debugging a failed login. A\nleaked database dump would have held every live passcode in the clear.\n\n## Decision\n\nStore only a salted hash of each pa...",
+      "output_chars": 2592,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MEWjRcMJSjg3d7MHdmjKza",
+      "name": "Bash",
+      "input": "cat > docs/decisions/0003-retry-sms-on-a-fixed-interval.md <<'E'\n# 0003. Retry failed SMS sends on a fixed interval\n\n- **Status:** Proposed\n- **Date:** 2026-12-24\n\n## Context\n\nThe SMS gateway rate-lim...",
+      "input_chars": 2637,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MEWjRcMJSjg3d7MHdmjKza",
+      "is_error": false,
+      "output": "| ADR | Title | Status |\n|-----|-------|--------|\n| [0001](0001-store-passcodes-hashed.md) | Store passcode hashes, not passcodes | Accepted |\n| [0002](0002-expire-passcodes-after-five-minutes.md) | Expire passcodes after five minutes | Accepted |\n| [0003](0003-retry-sms-on-a-fixed-interval.md) | Re...",
+      "output_chars": 451,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

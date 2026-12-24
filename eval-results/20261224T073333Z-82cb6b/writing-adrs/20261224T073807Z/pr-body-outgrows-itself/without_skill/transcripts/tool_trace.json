@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HtiRHu9d3W4y3bx288oqWu",
+      "name": "Bash",
+      "input": "git status --short; git branch -a; git log --oneline -5; git diff HEAD; ls -a . config .github 2><path>; cat config/retry.yaml CHANGELOG.md PR_BODY.md .github/pull_request_template.md 2><path>",
+      "input_chars": 198,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HtiRHu9d3W4y3bx288oqWu",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n* master\n1573973 initial commit\n.:\n.\n..\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofi...",
+      "output_chars": 653,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PbcvjoUhWTirhtbJ5p9Maz",
+      "name": "Bash",
+      "input": "cat README.md; find docs scripts -type f | xargs tail -n +1",
+      "input_chars": 59,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PbcvjoUhWTirhtbJ5p9Maz",
+      "is_error": false,
+      "output": "# Notify\n\nNotify sends one-time passcodes to customers by SMS through a third-party\ngateway. See `config/retry.yaml` for how failed sends are retried.\n==> docs/decisions/0002-expire-passcodes-after-five-minutes.md <==\n# 0002. Expire passcodes after five minutes\n\n- **Status:** Accepted\n- **Date:** 20...",
+      "output_chars": 2930,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013X93Lc7NBaCf2Amu8Ja6H9",
+      "name": "Bash",
+      "input": "set -e\ncat > PR_BODY.md <<'EOF'\n## TLDR\n\nFailed SMS sends now retry on a fixed 30-second interval instead of backing off exponentially. During the March outage, backoff bunched queued retries into a b...",
+      "input_chars": 2504,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013X93Lc7NBaCf2Amu8Ja6H9",
+      "is_error": false,
+      "output": "diff --git a/CHANGELOG.md b/CHANGELOG.md\nindex b125392..1655114 100644\n--- a/CHANGELOG.md\n+++ b/CHANGELOG.md\n@@ -1,5 +1,9 @@\n # Changelog\n \n+## Unreleased\n+\n+- Failed SMS sends now retry every 30 seconds instead of backing off exponentially.\n+\n ## 2.3.0 - 2026-02-10\n \n - Sends are now retried up to ...",
+      "output_chars": 1010,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

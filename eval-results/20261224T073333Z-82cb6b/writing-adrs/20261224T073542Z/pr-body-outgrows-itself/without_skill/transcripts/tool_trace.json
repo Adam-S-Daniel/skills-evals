@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GaVrQgDQS4BQfZHJNMJrfe",
+      "name": "Bash",
+      "input": "git status --short && git branch -a && git log --oneline -8 && git diff HEAD && ls -a . config && cat config/retry.yaml CHANGELOG.md; ls .github 2><path>; cat PR_BODY.md 2><path>",
+      "input_chars": 184,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GaVrQgDQS4BQfZHJNMJrfe",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n* master\n842705e initial commit\n.:\n.\n..\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofi...",
+      "output_chars": 653,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RRouMHs1qoVj9KwBbSxBSL",
+      "name": "Bash",
+      "input": "git ls-files && git ls-files -z | xargs -0 grep -niE 'retry|backoff|interval|attempt|expir|ttl|outage' ; cat README.md; ls -R docs scripts; ls -a .github 2>&1",
+      "input_chars": 158,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RRouMHs1qoVj9KwBbSxBSL",
+      "is_error": true,
+      "output": "Exit code 2\nAGENTS.md\nCHANGELOG.md\nREADME.md\nconfig/retry.yaml\ndocs/decisions/0001-store-passcodes-hashed.md\ndocs/decisions/0002-expire-passcodes-after-five-minutes.md\ndocs/decisions/README.md\nscripts/show-retry.sh\nAGENTS.md:8:- Keep retry settings in `config/retry.yaml`, not in code.\nREADME.md:4:ga...",
+      "output_chars": 1398,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KQXS3s3MZ9sSD3bgNPsQ1A",
+      "name": "Bash",
+      "input": "cd <path> && cat README.md 0001*.md 0002*.md",
+      "input_chars": 86,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KQXS3s3MZ9sSD3bgNPsQ1A",
+      "is_error": false,
+      "output": "# Architecture decisions\n\nThis log records the choices a reader of the code would otherwise\nsecond-guess: what we picked, why, and what it costs us. A one-line code\ncomment is enough for everything else.\n\n## Format\n\nEach entry lives at `docs/decisions/NNNN-kebab-title.md`, numbered\nsequentially from...",
+      "output_chars": 2447,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015r4SBQ4sVFVPBNg9sCiAbJ",
+      "name": "Bash",
+      "input": "cd <path> && cat > docs/decisions/0003-retry-failed-sends-on-a-fixed-interval.md <<'EOF'\n# 0003. Retry failed sends on a fixed interval\n\n- **Status:** Accepted\n- **Date:** 2026-12-24\n\n## Context\n\nThe ...",
+      "input_chars": 3410,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015r4SBQ4sVFVPBNg9sCiAbJ",
+      "is_error": false,
+      "output": " CHANGELOG.md             | 5 +++++\n docs/decisions/README.md | 1 +\n 2 files changed, 6 insertions(+)\n M CHANGELOG.md\n M docs/decisions/README.md\n?? PR_BODY.md\n?? docs/decisions/0003-retry-failed-sends-on-a-fixed-interval.md\n# Changelog\n\n## Unreleased\n\n- Failed sends are now retried every 30 seconds...",
+      "output_chars": 549,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011cs1x21gPTonds7czRLiR7",
+      "name": "Bash",
+      "input": "sed -i -e 's|(\\[ADR 0002\\](docs/decisions/0002-[a-z-]*\\.md))|(ADR 0002)|' -e 's|^  (\\[ADR 0002\\](docs/decisions/0002-[a-z-]*\\.md))\\.|  (ADR 0002).|' -e 's|^\\[ADR 0003\\](docs/decisions/\\(0003-[a-z-]*\\....",
+      "input_chars": 282,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011cs1x21gPTonds7czRLiR7",
+      "is_error": false,
+      "output": "## TLDR\n\nFailed SMS sends now retry on a fixed 30-second interval instead of backing off\nexponentially. In the March outage, backoff bunched our retries into a burst\nand the gateway blocked our API key for an hour.\n\n## Why this is not a downgrade\n\nThe gateway rate-limits by API key over a sliding wi...",
+      "output_chars": 1408,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
