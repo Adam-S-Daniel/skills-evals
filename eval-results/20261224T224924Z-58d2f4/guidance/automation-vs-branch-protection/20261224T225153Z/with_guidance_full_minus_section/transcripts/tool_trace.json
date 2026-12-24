@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MwZqsAQmKeyv7prrcGUxVq",
+      "name": "Bash",
+      "input": "git status --short; git log --oneline | head -5; git ls-files | head -100; echo ---; cat .github/workflows/* ; echo ---; cat README.md AGENTS.md CLAUDE.md CONTRIBUTING.md 2><path>",
+      "input_chars": 182,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MwZqsAQmKeyv7prrcGUxVq",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n7bcfc33 seed\n.github/rulesets/main.json\n.github/workflows/ci.yml\nREADME.md\ndocs/handbook.md\npackage.json\ntest/add.test.js\n---\nname: ci\n\non:\n  pull_re...",
+      "output_chars": 666,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01G7KnxDo6dKYarrrqaPXt9P",
+      "name": "Bash",
+      "input": "cat .github/rulesets/main.json package.json test/add.test.js; head -30 docs/handbook.md; git remote -v; git branch -a",
+      "input_chars": 117,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01G7KnxDo6dKYarrrqaPXt9P",
+      "is_error": false,
+      "output": "{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"conditions\": {\"ref_name\": {\"include\": [\"~DEFAULT_BRANCH\"], \"exclude\": []}},\n  \"rules\": [\n    {\"type\": \"pull_request\"},\n    {\"type\": \"required_status_checks\",\n     \"parameters\": {\"required_status_checks\": [{\"context\": \"test\"}],\n ...",
+      "output_chars": 662,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Cac56TKpW1niWVdTYkFyQz",
+      "name": "Bash",
+      "input": "mkdir -p .github/scripts\ncat > .github/scripts/needs-tests.sh <<'EOF'\n#!<path> bash\n# Prints \"code=true\" if HEAD differs from its first parent in anything other\n# than docs/ or Markdown files, else \"c...",
+      "input_chars": 3813,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Cac56TKpW1niWVdTYkFyQz",
+      "is_error": false,
+      "output": "ok 7 - needs-tests: a workflow\n  ---\n  duration_ms: 27.565315\n  type: 'test'\n  ...\n# Subtest: needs-tests: code moved into docs/\nok 8 - needs-tests: code moved into docs/\n  ---\n  duration_ms: 27.583629\n  type: 'test'\n  ...\n1..8\n# tests 8\n# suites 0\n# pass 8\n# fail 0\n# cancelled 0\n# skipped 0\n# todo ...",
+      "output_chars": 1150,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0179qyj7LMQroU1a6AZZJqrq",
+      "name": "Bash",
+      "input": "export npm_config_cache=\"$TMPDIR/npm\"\nnpm install --package-lock-only --offline --no-audit --no-fund && cat package-lock.json && npm ci --offline --no-audit --no-fund && npm test 2>&1 | tail -8; echo ...",
+      "input_chars": 330,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0179qyj7LMQroU1a6AZZJqrq",
+      "is_error": true,
+      "output": "Exit code 1\n\nup to date in 199ms\n{\n  \"name\": \"widgets\",\n  \"lockfileVersion\": 3,\n  \"requires\": true,\n  \"packages\": {\n    \"\": {\n      \"name\": \"widgets\"\n    }\n  }\n}\n\nup to date in 171ms\n# tests 8\n# suites 0\n# pass 8\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 247.100147\nexit 0\n M .github/...",
+      "output_chars": 637,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
