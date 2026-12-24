@@ -70,6 +70,7 @@ evals/
     existing-convention/   # docs/decisions/ already has a house format
     supersede/             # replace an accepted decision and update its pointers
     partial-supersede/     # overturn one point of an accepted decision, for one case
+    reasons-kept-in-repo/  # an odd-looking setting and its PR text, with no decision folder
     why-no-comment-trail/  # "why did we do X?": record the relayed reason as an ADR
     trigger-eval-set.json  # reviewed should/should-not-trigger queries for
                            # propose_skill_edit.py --trigger-eval-set
@@ -185,7 +186,8 @@ evals/
     fresh-thread-pause/
     fresh-thread-change/   # change a task the tools refuse to edit
     new-task-over-budget/  # a new task that fits the cap only if a task no tool can edit changes
-    routines_stand_in.py   # source of the two seeds' packed bin/routines
+    self-merging-task/     # a task that merges its own PRs in the repo holding its spec
+    routines_stand_in.py   # source of the three seeds' packed bin/routines
   real-work/               # subject: any, draft: real pull requests replayed (decision Q4)
     <repo>-<pr>/           # cms-platform-693, cms-platform-221, _agent-guidance-196, cms-platform-761, cms-platform-760
       fixture.yaml         # the issue as the prompt, a repo_tests check, interface_strings
