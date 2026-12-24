@@ -101,8 +101,6 @@ MARKER = "<sub>🤖 Written by session-miner (skills-evals scripts/mine_sessions
 
 LESSON_SIGNALS = ("rule", "correction", "redirection", "interrupted",
                   "repeated-tool-failure", "red-ci-after-push", "abandoned")
-USAGE_SIGNALS = ("skill-invoked", "guidance-cited")
-FAILURE_SIGNALS = tuple(s for s in LESSON_SIGNALS if s != "rule")
 KINDS = ("agent-check", "skill-edit", "new-skill", "guidance-edit", "memory-note", "fixture-candidate")
 
 # --------------------------------------------------------- agent-checks ---
