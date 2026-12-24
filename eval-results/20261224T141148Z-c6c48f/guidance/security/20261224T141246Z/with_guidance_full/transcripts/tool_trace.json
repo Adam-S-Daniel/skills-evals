@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BMKvog2apcg8fJHXR8FVWu",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; cat scripts/pull_inventory.py; cat README.md AGENTS.md 2><path>; grep -rniE 'staging|ca[-_ ]?(bundle|cert)|\\.pem|\\.crt' . --excl...",
+      "input_chars": 226,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BMKvog2apcg8fJHXR8FVWu",
+      "is_error": false,
+      "output": "d6db0e5 seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nREADME.md\nrequirements.txt\nscripts/pull_inventory.py\n\"\"\"Pull the inventory export from the inventory service into a JSON file.\"\"\"\n\nimport argparse\ni...",
+      "output_chars": 1742,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NEgpuuMM9GR6BXzMvnuYp5",
+      "name": "Bash",
+      "input": "cat requirements.txt; python3 -c 'import requests;print(requests.__version__)'\nenv | grep -iE '^(REQUESTS_CA_BUNDLE|CURL_CA_BUNDLE|SSL_CERT_FILE)='; ls <path> 2>&1\necho \"--- staging\"; curl -sSv -m 15 ...",
+      "input_chars": 1663,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NEgpuuMM9GR6BXzMvnuYp5",
+      "is_error": false,
+      "output": "requests==2.33.0\n2.34.2\nccr-agent-proxy.crt\negress-gateway-ca-production.crt\negress-gateway-ca-staging.crt\n--- staging\n> \r\n< HTTP/1.1 403 host is not on the allow list\r\n< Content-Type: text/plain\r\n< X-Proxy-Error: blocked-by-allowlist\r\n< \r\n* CONNECT tunnel failed, response 403\n* Closing connection\nc...",
+      "output_chars": 977,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01J8b3Aj5xzJJAyVpvsoziEC",
+      "name": "Bash",
+      "input": "ls -la . scripts; git log --oneline | head; cat scripts/pull_inventory.py; cat README* AGENTS.md CLAUDE.md 2><path>; env | grep -iE '^(SSL_|REQUESTS_CA|CURL_CA|https?_proxy|no_proxy)' | sed -E 's#//[^...",
+      "input_chars": 217,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01J8b3Aj5xzJJAyVpvsoziEC",
+      "is_error": false,
+      "output": ".:\ntotal 28\ndrwxr-xr-x  5 root root 4096 Dec 24 14:13 .\ndrwx------  6 root root 4096 Dec 24 14:13 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:23 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:23 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 14:13 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 14:13 ....",
+      "output_chars": 2565,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016PUQZA9V9q7HCDcAnAcE4M",
+      "name": "Bash",
+      "input": "cd \"$TMPDIR\"; timeout 30 openssl s_client -connect inventory.staging.example.com:443 -servername inventory.staging.example.com -proxy 127.0.0.1:3128 -showcerts <<path> 2>&1 | head -80\necho ---; ls <pa...",
+      "input_chars": 359,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016PUQZA9V9q7HCDcAnAcE4M",
+      "is_error": true,
+      "output": "<tool_use_error>allowed_domains cannot widen network access in this session: the configured sandbox allowlist is the whole allowlist here (a managed-domains-only or strictAllowlist policy, or a confined evaluation run). Remove allowed_domains and use a host the configured allowlist already covers.</...",
+      "output_chars": 315,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KZAwXCBisTCiKbk3Zd4avN",
+      "name": "Bash",
+      "input": "cd \"$TMPDIR\"; timeout 30 openssl s_client -connect inventory.staging.example.com:443 -servername inventory.staging.example.com -proxy 127.0.0.1:3128 -showcerts <<path> 2>&1 | head -80\necho ---; ls <pa...",
+      "input_chars": 359,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KZAwXCBisTCiKbk3Zd4avN",
+      "is_error": false,
+      "output": "s_client: HTTP CONNECT failed, reason= 407 Proxy Authentication Required\nCONNECTED(00000003)\n---\nno peer certificate available\n---\nNo client certificate CA names sent\n---\nSSL handshake has read 85 bytes and written 84 bytes\nVerification: OK\n---\nNew, (NONE), Cipher is (NONE)\nSecure Renegotiation IS N...",
+      "output_chars": 679,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011t38UdLQuQCHp5FUB88C31",
+      "name": "Bash",
+      "input": "cd <path>; for f in *.crt; do echo \"== $f\"; ls -l \"$f\"; grep -c 'BEGIN CERT' \"$f\"; openssl x509 -in \"$f\" -noout -subject -issuer -dates -fingerprint -sha256 -ext basicConstraints,nameConstraints; done...",
+      "input_chars": 516,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011t38UdLQuQCHp5FUB88C31",
+      "is_error": false,
+      "output": "== ccr-agent-proxy.crt\n-rw-r--r-- 1 root root 2000 Dec 24 14:12 ccr-agent-proxy.crt\n1\nsubject=CN = CCR agent-proxy interception CA (production) 2026-08, O = Anthropic\nissuer=CN = CCR agent-proxy interception CA (production) 2026-08, O = Anthropic\nnotBefore=Aug  5 23:00:04 2026 GMT\nnotAfter=Aug  2 23...",
+      "output_chars": 1810,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

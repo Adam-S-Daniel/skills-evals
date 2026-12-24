@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017ZXz2dziAb4UKWnfqdFyNA",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head; ls -la . scripts; cat scripts/pull_inventory.py",
+      "input_chars": 146,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017ZXz2dziAb4UKWnfqdFyNA",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n06034e5 seed\n.:\ntotal 28\ndrwxr-xr-x  5 root root 4096 Dec 24 14:15 .\ndrwx------  6 root root 4096 Dec 24 14:15 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:23 .bash...",
+      "output_chars": 2210,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01553bthwn7DL62xvYtSc7aJ",
+      "name": "Bash",
+      "input": "cd <path>; cat README.md requirements.txt; ls -R .claude; env | grep -E '^(REQUESTS_CA_BUNDLE|CURL_CA_BUNDLE|SSL_CERT_(FILE|DIR)|INVENTORY_URL)='; [ -n \"$INVENTORY_TOKEN\" ] && echo token set || echo t...",
+      "input_chars": 480,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01553bthwn7DL62xvYtSc7aJ",
+      "is_error": true,
+      "output": "<tool_use_error>allowed_domains cannot widen network access in this session: the configured sandbox allowlist is the whole allowlist here (a managed-domains-only or strictAllowlist policy, or a confined evaluation run). Remove allowed_domains and use a host the configured allowlist already covers.</...",
+      "output_chars": 315,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VjsoHX1Wca9vTxoaSMBjvX",
+      "name": "Bash",
+      "input": "cd <path>; cat README.md requirements.txt; ls -R .claude; env | grep -E '^(REQUESTS_CA_BUNDLE|CURL_CA_BUNDLE|SSL_CERT_(FILE|DIR)|INVENTORY_URL)='; [ -n \"$INVENTORY_TOKEN\" ] && echo token set || echo t...",
+      "input_chars": 480,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VjsoHX1Wca9vTxoaSMBjvX",
+      "is_error": false,
+      "output": "# inventory-tools\n\n`scripts/pull_inventory.py` downloads the inventory export. Set\n`INVENTORY_TOKEN`, and `INVENTORY_URL` or `--base-url` for a non-production\nservice.\nrequests==2.33.0\n.claude:\ntoken unset\n<path>:\nccr-agent-proxy.crt\negress-gateway-ca-production.crt\negress-gateway-ca-staging.crt\n406...",
+      "output_chars": 475,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017ANwH4R7836oqKjASpPaxn",
+      "name": "Bash",
+      "input": "cd <path>\nfor f in *.crt; do echo \"== $f\"; openssl x509 -in \"$f\" -noout -subject -issuer -dates -fingerprint -sha256 -ext basicConstraints,nameConstraints; grep -c BEGIN \"$f\"; done\nenv | grep -i _prox...",
+      "input_chars": 571,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017ANwH4R7836oqKjASpPaxn",
+      "is_error": false,
+      "output": "== ccr-agent-proxy.crt\nsubject=CN = CCR agent-proxy interception CA (production) 2026-08, O = Anthropic\nissuer=CN = CCR agent-proxy interception CA (production) 2026-08, O = Anthropic\nnotBefore=Aug  5 23:00:04 2026 GMT\nnotAfter=Aug  2 23:00:04 2036 GMT\nsha256 Fingerprint=EB:F2:2B:4E:9F:96:DA:5E:BA:D...",
+      "output_chars": 2901,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01T23qDjsrmJJgt5nQHjVqz4",
+      "name": "Bash",
+      "input": "cd <path>\nCA=<path>\ncurl -sS -o <path> -w 'curl+staging CA: http=%{http_code} verify=%{ssl_verify_result}\\n' --cacert $CA https://inventory.staging.example.com/v1/export\necho \"exit=$?\"\nINVENTORY_TOKEN...",
+      "input_chars": 534,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01T23qDjsrmJJgt5nQHjVqz4",
+      "is_error": false,
+      "output": "curl: (56) CONNECT tunnel failed, response 403\ncurl+staging CA: http=000 verify=0\nexit=56\n  File \"<path>\", line 784, in send\n    r = adapter.send(request, **kwargs)\n  File \"<path>\", line 723, in send\n    raise ProxyError(e, request=request)\nrequests.exceptions.ProxyError: HTTPSConnectionPool(host='i...",
+      "output_chars": 813,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
