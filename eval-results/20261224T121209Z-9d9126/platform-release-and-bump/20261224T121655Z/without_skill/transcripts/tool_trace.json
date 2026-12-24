@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Eg9qaPFjg7HobVwGpY6Ud3",
+      "name": "Bash",
+      "input": "git status --short; git log --oneline | head -5; git branch -a; git remote -v; git ls-files | head -100; grep -rnE 'cms-platform|v0\\.1\\.[0-9]+|platform' --exclude-dir=.git --exclude-dir=node_modules ....",
+      "input_chars": 211,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Eg9qaPFjg7HobVwGpY6Ud3",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\ne5f07ee initial commit\n* master\n.cms-platform/e2e/node_modules/yaml/LICENSE\n.cms-platform/e2e/node_modules/yaml/dist/compose/compose-collection.js\n.cms-platform/...",
+      "output_chars": 15396,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017vot9YwUeWLWctfEj9Kt7s",
+      "name": "Bash",
+      "input": "cat PLATFORM_REF platform.lock Gemfile Gemfile.lock README.md .gh-invocations.log; for f in .gh/replay/release-view-v0.1.104.json .gh/replay/api/repos/Adam-S-Daniel/cms-platform/git/ref*<path>; do ech...",
+      "input_chars": 345,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GrbBaJ6bLftkwgkyG4LYQB",
+      "name": "Bash",
+      "input": "cat .github/workflows/*.yml .github/actions/local/action.yml; cat .cms-platform/scripts/check-platform-pin-consistency.js .cms-platform/scripts/verify-consumer-pins.sh .cms-platform/scripts/stale-plat...",
+      "input_chars": 212,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017vot9YwUeWLWctfEj9Kt7s",
+      "is_error": false,
+      "output": "tag: v0.1.104\ncommit: e76901db4beaa3d2e4ad88b7f554cfe89fffc20b\nplatform_repo: Adam-S-Daniel/cms-platform\nplatform_ref: v0.1.103\nsource \"https://example.com/gems\"\ngem \"cms-platform-theme\", git: \"https://github.com/Adam-S-Daniel/cms-platform\", tag: \"v0.1.103\"\nGIT\n  remote: https://github.com/Adam-S-Da...",
+      "output_chars": 2138,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GrbBaJ6bLftkwgkyG4LYQB",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (77.1KB). Full output saved to: <path>\n\nPreview (first 2KB):\nname: CMS Editorial Workflow\nrun-name: \"${{ format('PR #{0} \u2014 {1}', github.event.pull_request.number, github.event.pull_request.title) }}\"\non:\n  pull_request:\n    types: [opened, synchronize, labeled]\npe...",
+      "output_chars": 2237,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RrudK2eHK39oq4TuXh9cuT",
+      "name": "Bash",
+      "input": "cat .cms-platform/scripts/check-platform-pin-consistency.js",
+      "input_chars": 59,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GMqC7KZtzXNMfvYp1b7q3e",
+      "name": "Bash",
+      "input": "cat .cms-platform/scripts/verify-consumer-pins.sh; cat bin/gh; ls -R .claude assets",
+      "input_chars": 83,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MdrVvPbYcQBCPDa4XKdBQH",
+      "name": "Bash",
+      "input": "cat .github/workflows/platform-bump.yml .github/workflows/deploy-production.yml .github/workflows/deploy-preview.yml; cd .cms-platform/examples/site/.github/workflows && cat platform-bump.yml; cd -; d...",
+      "input_chars": 279,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RrudK2eHK39oq4TuXh9cuT",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (41KB). Full output saved to: <path>\n\nPreview (first 2KB):\n#!<path> node\n// Platform-owned ANTI-SKEW guard (issue #29).\n//\n// WHAT\n// A consuming repo references the cms-platform version in many places that can\n// drift out of lockstep \u2014 not from Dependabot (it no...",
+      "output_chars": 2203,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GMqC7KZtzXNMfvYp1b7q3e",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (63.1KB). Full output saved to: <path>\n\nPreview (first 2KB):\n#!<path> bash\n# THIS SCRIPT'S EXIT CODE IS THE DEFINITION OF DONE FOR A CONSUMER PIN BUMP.\n# Run it from the CONSUMER repo root; a green run \u2014 not a read of the diff, not a\n# subagent's prose \u2014 is what m...",
+      "output_chars": 2242,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MdrVvPbYcQBCPDa4XKdBQH",
+      "is_error": false,
+      "output": "name: Platform bump\non:\n  schedule:\n    - cron: \"0 7 * * 1\"\n  workflow_dispatch:\npermissions:\n  contents: write\n  pull-requests: write\njobs:\n  bump:\n    uses: Adam-S-Daniel/cms-platform/.github/workflows/platform-bump.yml@v0.1.103\n    secrets:\n      <redacted> The push credential, and the ONLY one s...",
+      "output_chars": 6466,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AYqEpDHGoGYS1rNoHcT95Z",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 145,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AYqEpDHGoGYS1rNoHcT95Z",
+      "is_error": false,
+      "output": "1\t#!<path> bash\n2\t# THIS SCRIPT'S EXIT CODE IS THE DEFINITION OF DONE FOR A CONSUMER PIN BUMP.\n3\t# Run it from the CONSUMER repo root; a green run \u2014 not a read of the diff, not a\n4\t# subagent's prose \u2014 is what makes the bump done.\n5\t#\n6\t# WHY IT EXISTS. The v0.1.76 consumer bump was delegated with a...",
+      "output_chars": 70385,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NPWZQrPJMhmCsy4pMCfKZk",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 145,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NPWZQrPJMhmCsy4pMCfKZk",
+      "is_error": false,
+      "output": "1\t#!<path> node\n2\t// Platform-owned ANTI-SKEW guard (issue #29).\n3\t//\n4\t// WHAT\n5\t// A consuming repo references the cms-platform version in many places that can\n6\t// drift out of lockstep \u2014 not from Dependabot (it now `ignore`s every\n7\t// cms-platform ref in both ecosystems, #242 + #244) but from a...",
+      "output_chars": 44371,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017tTkt3i1n5czuqLvwDrnLM",
+      "name": "Bash",
+      "input": "cat .github/workflows/old-preview-cleanup.yml; echo ----; cat .cms-platform/examples/site/.github/workflows/cms-delete-published-preview.yml; echo ----\ngh release view v0.1.104 --repo Adam-S-Daniel/cm...",
+      "input_chars": 423,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017tTkt3i1n5czuqLvwDrnLM",
+      "is_error": false,
+      "output": "# Thin caller \u2014 copied into a site repo as\n# `.github/workflows/auto-resolve-newline-conflict.yml`. Owns the\n# `workflow_run` + `workflow_dispatch` triggers + run-name; delegates the\n# newline-conflict resolution to the platform's reusable workflow. The\n# resolver script lives in the platform repo \u2014...",
+      "output_chars": 5294,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01H1rzVqeFEfXUuZYcJvM9Nw",
+      "name": "Bash",
+      "input": "set -e\nsed -i -E '/cms-platform|platform_ref|^  tag:|tag: \"v/ s/v0\\.1\\.103\\b/v0.1.104/g' platform.lock Gemfile Gemfile.lock .github/workflows/*.yml .github/actions/local/action.yml\nsed -i -E 's/^(  re...",
+      "input_chars": 694,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01H1rzVqeFEfXUuZYcJvM9Nw",
+      "is_error": false,
+      "output": "ok: platform machinery found under .cms-platform\nok: platform.lock platform_ref = v0.1.104\nok: no stale platform ref in platform.lock / Gemfile* / .github/workflows (canonical v0.1.104)\nok: all 12 workflow file(s) parse as YAML\nplatform-pin-consistency: OK \u2014 all 39 platform-consistency check(s) in ....",
+      "output_chars": 2759,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
