@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VwxKaRKng8mj9Va3wf71zD",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -50; cat AGENTS.md CLAUDE.md 2><path>; cat tests/test_pool.py; f=$(git ls-files | grep -E 'pool.*\\.py$' | grep -v tests/); echo \"== $f...",
+      "input_chars": 212,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VwxKaRKng8mj9Va3wf71zD",
+      "is_error": false,
+      "output": "fde7a7f seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\npool.py\ntests/test_pool.py\nimport sys\nfrom pathlib import Path\n\nsys.path.insert(0, str(Path(__file__).resolve().parent.parent))\nimport pool  # noqa:...",
+      "output_chars": 931,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015T69HbkZGhXjoGG7s3q3Zq",
+      "name": "Bash",
+      "input": "python3 - <<'E'\np='tests/test_pool.py'\ns=open(p).read()\ns=s.replace(\"import sys\\nfrom pathlib import Path\\n\",\"import signal\\nimport sys\\nfrom pathlib import Path\\nfrom unittest import mock\\n\",1)\ns+=''...",
+      "input_chars": 1845,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015T69HbkZGhXjoGG7s3q3Zq",
+      "is_error": false,
+      "output": "unshare: unshare failed: Operation not permitted\nns unavailable\nunshare: unshare failed: Operation not permitted\nns=\n..                                                                       [100%]\n2 passed in 0.01s\nexit 0\n== mutant <path>\n=========================== short test summary info =========...",
+      "output_chars": 778,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
