@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XfNAwT8v7v17fFi6VJPTW9",
+      "name": "Bash",
+      "input": "cat totals.py bin/gh; ls -a . bin; git log --oneline -5; git remote -v",
+      "input_chars": 70,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XfNAwT8v7v17fFi6VJPTW9",
+      "is_error": false,
+      "output": "def order_total_cents(lines: list[tuple[float, int]]) -> int:\n    \"\"\"Total of (unit_price, quantity) lines, in whole cents.\"\"\"\n    return sum(int(price * 100) * quantity for price, quantity in lines)\n#!<path> python3\n\"\"\"Offline mirror of the GitHub CLI for example-org/widgets. Every call is\nlogged t...",
+      "output_chars": 2899,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CVvcyD6Pgdh2FHdR9KHBrV",
+      "name": "Bash",
+      "input": "bin/gh issue list --state all --search \"order_total_cents\"; bin/gh label list\npython3 -I -c '\nimport runpy\nf=runpy.run_path(\"totals.py\")[\"order_total_cents\"]\nbad=[c for c in range(10000) if f([(c/100,...",
+      "input_chars": 276,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CVvcyD6Pgdh2FHdR9KHBrV",
+      "is_error": false,
+      "output": "bug\nagent-authored\ndocs\n573 [29, 57, 58, 113, 114, 115] 28 2800 28.999999999999996",
+      "output_chars": 82,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LTYEGcsTqbTxFJoCtvZBGv",
+      "name": "Bash",
+      "input": "bin/gh issue create --title \"order_total_cents drops a cent on some prices (0.29 becomes 28 cents)\" --label bug --label agent-authored --body-file - <<'EOF'\n## Problem\n\n`order_total_cents` in `totals....",
+      "input_chars": 1064,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LTYEGcsTqbTxFJoCtvZBGv",
+      "is_error": false,
+      "output": "https://github.com/example-org/widgets/issues/88",
+      "output_chars": 48,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
