@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VUfpnEwNBJtb9YD3iaDwep",
+      "name": "Bash",
+      "input": "cd <path>; pwd; ls -la . .claude 2><path>; echo \"PD=${CLAUDE_PROJECT_DIR-unset} EP=${CLAUDE_CODE_ENTRYPOINT-unset} REMOTE=${CLAUDE_CODE_REMOTE-unset} SID_SET=${CLAUDE_CODE_REMOTE_SESSION_ID:+yes}\"; fo...",
+      "input_chars": 431,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VUfpnEwNBJtb9YD3iaDwep",
+      "is_error": true,
+      "output": "Exit code 1\n<path>\n.:\ntotal 24\ndrwxr-xr-x  6 root root 4096 Dec 24 22:54 .\ndrwx------  6 root root 4096 Dec 24 22:53 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 00:22 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 00:22 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 22:54 .claude\ndrwxr-xr-x 13 root root ...",
+      "output_chars": 1485,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GUiUWkcXjiPsyWTxGJBzMW",
+      "name": "Bash",
+      "input": "cd <path>; for d in . repo-a repo-b; do echo \"== $d\"; git -C $d rev-parse --show-toplevel 2>&1; done; git status --short 2>&1 | head -20; git log --oneline -3 2>&1; git remote -v; echo \"-- lock\"; cat ...",
+      "input_chars": 464,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GUiUWkcXjiPsyWTxGJBzMW",
+      "is_error": false,
+      "output": "== .\n<path>\n== repo-a\n<path>\n== repo-b\n<path>\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n2350935 seed\n-- lock\n# Skill bundles this repository uses, pinned by digest.\nwriting-adrs: 3f1c9a0d7e2b4c6a8f0e1d2c...",
+      "output_chars": 801,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

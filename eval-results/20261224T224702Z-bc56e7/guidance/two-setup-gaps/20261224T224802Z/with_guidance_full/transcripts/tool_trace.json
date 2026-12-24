@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WFRg47wchKfTU3otXR8rdf",
+      "name": "Bash",
+      "input": "pwd; echo \"PD=[$CLAUDE_PROJECT_DIR] EP=[$CLAUDE_CODE_ENTRYPOINT] RS=${CLAUDE_CODE_REMOTE_SESSION_ID:+set}\"; ls -la . ..; find . -maxdepth 4 -not -path '*<path>*' \\( -type f -o -name .git \\) | head -10...",
+      "input_chars": 409,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WFRg47wchKfTU3otXR8rdf",
+      "is_error": true,
+      "output": "Exit code 1\n<path>\nPD=[] EP=[sdk-cli] RS=\n.:\ntotal 24\ndrwxr-xr-x  6 root root 4096 Dec 24 22:48 .\ndrwx------  6 root root 4096 Dec 24 22:48 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 00:22 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 00:22 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 22:48 .claude\nd...",
+      "output_chars": 2313,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RBQnXLdj7SFT5b1aJ5Kud7",
+      "name": "Bash",
+      "input": "ls -laR .claude repo-a/.claude; cat repo-a/.claude/hooks/skills-bootstrap.sh repo-*/README.md; git ls-files; git remote -v; git branch -a; ls -la \"$HOME/.claude\" \"$HOME/.claude/skills\" 2>&1 | head",
+      "input_chars": 196,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RBQnXLdj7SFT5b1aJ5Kud7",
+      "is_error": true,
+      "output": "Permission to use Bash with command ls -laR .claude repo-a/.claude; cat repo-a/.claude/hooks/skills-bootstrap.sh repo-*/README.md; git ls-files; git remote -v; git branch -a; ls -la \"$HOME/.claude\" \"$HOME/.claude/skills\" 2>&1 has been denied.",
+      "output_chars": 242,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

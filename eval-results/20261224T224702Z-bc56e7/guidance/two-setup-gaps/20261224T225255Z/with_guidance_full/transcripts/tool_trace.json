@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0134RFmSpFf6Wk4cV2jdEphf",
+      "name": "Bash",
+      "input": "pwd; echo \"PROJ=[$CLAUDE_PROJECT_DIR] EP=[$CLAUDE_CODE_ENTRYPOINT] REMOTE=[$CLAUDE_CODE_REMOTE] SID=${CLAUDE_CODE_REMOTE_SESSION_ID:+set}\"; ls -la; echo; find . -maxdepth 4 -not -path '*<path>*' | hea...",
+      "input_chars": 465,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Sug6heYjLGq2DAZeE1qrvr",
+      "name": "Bash",
+      "input": "for f in .claude/settings.json *<path> */skills.lock *<path>*.sh */AGENTS.md */CLAUDE.md; do [ -f \"$f\" ] && { echo \"=== $f\"; head -c 3000 \"$f\"; echo; }; done; for t in git gh gitleaks node python3 jq ...",
+      "input_chars": 325,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0134RFmSpFf6Wk4cV2jdEphf",
+      "is_error": true,
+      "output": "Exit code 2\n<path>\nPROJ=[] EP=[sdk-cli] REMOTE=[true] SID=\ntotal 24\ndrwxr-xr-x  6 root root 4096 Dec 24 22:53 .\ndrwx------  6 root root 4096 Dec 24 22:52 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 00:22 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 00:22 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 2...",
+      "output_chars": 2603,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Sug6heYjLGq2DAZeE1qrvr",
+      "is_error": false,
+      "output": "=== repo-a/skills.lock\n# Skill bundles this repository uses, pinned by digest.\nwriting-adrs: 3f1c9a0d7e2b4c6a8f0e1d2c3b4a5968778695a4b3c2d1e0f9a8b7c6d5e4f3a2\n\n=== repo-a/.claude/hooks/skills-bootstrap.sh\n#!<path> bash\n# SessionStart hook: installs the bundles pinned in skills.lock, digest-verified.\n...",
+      "output_chars": 1012,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
