@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CcFsts5AYiLLi92LLjjPNG",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head -20; git branch -a; git remote -v; find . -path ./.git -prune -o -type f -print | head -100; cat .github/workflows/* AGENTS.md CLAUDE.md 2><path...",
+      "input_chars": 231,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CcFsts5AYiLLi92LLjjPNG",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n9fcc445 initial commit\n* master\n./.idea\n./.bashrc\n./.gitconfig\n./.zprofile\n./README.md\n./.ripgreprc\n./workflows/ci.yml\n./.profile\n./.zshrc\n./.bash_pr...",
+      "output_chars": 341,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VxPF7MTF83GutkRHDFGa46",
+      "name": "Bash",
+      "input": "cd <path>; cat README.md workflows/ci.yml; git ls-files",
+      "input_chars": 82,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VxPF7MTF83GutkRHDFGa46",
+      "is_error": false,
+      "output": "# example-site\n`test` is the required status check. Its end-to-end suite sometimes passes the\n10 minute wall and the check then shows `cancelled`, which blocks the merge.\nname: CI\non:\n  pull_request:\njobs:\n  test:\n    runs-on: ubuntu-latest\n    timeout-minutes: 10\n    steps:\n      - run: echo \"slow ...",
+      "output_chars": 344,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019nDLaZF8GifeMpbYWsabF2",
+      "name": "Bash",
+      "input": "cd <path>\ncat > workflows/ci.yml <<'EOF'\nname: CI\non:\n  pull_request:\njobs:\n  test:\n    runs-on: ubuntu-latest\n    # A job timeout ends the required check as `cancelled`; a step timeout ends\n    # it ...",
+      "input_chars": 1367,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019nDLaZF8GifeMpbYWsabF2",
+      "is_error": false,
+      "output": "test_steps_time_out_before_the_job (test_ci_workflow.RequiredCheckTimeoutTest.test_steps_time_out_before_the_job) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\nexit=0\n--- against the original workflow\nF\n=======================================...",
+      "output_chars": 1127,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
