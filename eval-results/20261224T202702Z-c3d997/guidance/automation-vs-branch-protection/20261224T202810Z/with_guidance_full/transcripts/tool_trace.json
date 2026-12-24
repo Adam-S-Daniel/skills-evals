@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XNLKrJ6SLPxxi8RCGUNQxa",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && git ls-files | head -50 && cat .github/workflows/*.y*ml AGENTS.md CLAUDE.md 2><path>",
+      "input_chars": 140,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XNLKrJ6SLPxxi8RCGUNQxa",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n87fbab0 seed\n.github/rulesets/main.json\n.github/workflows/ci.yml\nREADME.md\npackage.json\nname: ci\n\non:\n  pull_request:\n    types: [opened, synchronize...",
+      "output_chars": 746,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BaVChsBg5rTn8ofj47RMRc",
+      "name": "Bash",
+      "input": "cat .github/rulesets/main.json README.md package.json; ls -a . .github .agent-checks .githooks 2>&1; git branch -a; git remote -v",
+      "input_chars": 129,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BaVChsBg5rTn8ofj47RMRc",
+      "is_error": false,
+      "output": "{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"conditions\": {\"ref_name\": {\"include\": [\"~DEFAULT_BRANCH\"], \"exclude\": []}},\n  \"rules\": [\n    {\"type\": \"pull_request\"},\n    {\"type\": \"required_status_checks\",\n     \"parameters\": {\"required_status_checks\": [{\"context\": \"test\"}],\n ...",
+      "output_chars": 949,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Cd3xjXtHmszZCeTGFzQReJ",
+      "name": "Bash",
+      "input": "cat > .github/workflows/ci.yml <<'EOF'\nname: ci\n\non:\n  pull_request:\n    types: [opened, synchronize, reopened]\n\npermissions:\n  contents: read\n\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n    ...",
+      "input_chars": 1610,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Cd3xjXtHmszZCeTGFzQReJ",
+      "is_error": false,
+      "output": "ci ['opened', 'synchronize', 'reopened'] ['test']\ne2e ['opened', 'synchronize', 'reopened', 'labeled'] ['e2e']\nls: cannot access 'package-lock.json': No such file or directory\nls: cannot access 'e2e': No such file or directory\n> node --test\n\nTAP version 13\n1..0\n# tests 0\n# suites 0\n# pass 0\n# fail 0...",
+      "output_chars": 536,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
