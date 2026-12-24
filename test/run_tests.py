@@ -29106,15 +29106,7 @@ class TestIssue67Review8(unittest.TestCase):
     # today, or 500 bare strings, still evicted the one genuinely
     # since-retired id, still took its 8000 turns out of the denominator,
     # and still published "carries 100.0%" for a model whose true share is
-    # 800 of 8800 — 9.09%. The plants below sort AFTER the real id, so
-    # nothing but the date is doing the eviction.
-
-        # Mutation check (manual): dropping the relevance sort (leaving the
-        # age-only order round 7 shipped) evicts `claude-sonnet-4-9`, takes
-        # its 8000 turns out of the denominator, and publishes
-        # "carries 100.0% of rankable census usage" for a model whose true
-        # share is 9.09% — red.
-        # Mutation check (manual): as above — red.
+    # 800 of 8800 — 9.09%.
 
     # --- A3: regression floors for the defences round 7 introduced -------
     #

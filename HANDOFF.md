@@ -32,7 +32,7 @@ see `evals/` for what exists now.
 `evals/skills-doctor/bucketed-account-store` merged as
 [#173](https://github.com/Adam-S-Daniel/skills-evals/pull/173) (`7bb71b7`) and got one paid run. It is a
 deliberate one-off for the skill edited under agentskills #157 and #158, not a
-reopening of the lane; everything below still stands. The run,
+reopening of the lane. The run,
 [35812851203](https://github.com/Adam-S-Daniel/skills-evals/actions/runs/35812851203):
 `with_skill` 5/5 objective, judge 10.0, $0.46 (claude-sonnet-5, 17 turns, 91 s);
 `without_skill` hit the 600 s agent timeout, so there is no delta and no
