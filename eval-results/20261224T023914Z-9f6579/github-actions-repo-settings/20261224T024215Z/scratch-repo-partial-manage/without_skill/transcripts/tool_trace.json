@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VCVpwG165ExCBeHf8BqXVX",
+      "name": "Bash",
+      "input": "git status --short | head; git log --oneline | head -5; git ls-files | head -50; cat repo-settings.yml; cat AGENTS.md README.md 2><path> | head -200",
+      "input_chars": 151,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VCVpwG165ExCBeHf8BqXVX",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\neee6762 initial commit\n.gh/replay/api/repos/example-org/service-alpha.json\n.gh/replay/api/repos/example-org/service-alpha/actions/permissions.json\n.gh/replay/api/repos/exa...",
+      "output_chars": 1702,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Qg75S5FiGs7VRNZ7KW59SM",
+      "name": "Bash",
+      "input": "cat bin/gh; grep -rniE 'manage|surface|label' README.md bin .gh | cut -c1-400; tail -c 50 repo-settings.yml | xxd | tail -2",
+      "input_chars": 123,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Qg75S5FiGs7VRNZ7KW59SM",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (60.4KB). Full output saved to: <path>\n\nPreview (first 2KB):\n#!<path> python3\n\"\"\"Offline gh: answer from a directory of recorded responses, never the network.\n\nPoint GH_REPLAY_DIR at a directory of responses recorded from a real\nrepository and this replays them, k...",
+      "output_chars": 2230,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016z6pHd2cGJs9ebqtGktMgp",
+      "name": "Bash",
+      "input": "cat >> repo-settings.yml <<'E'\n  - name: example-org/scratch-notes\n    manage: [\"actions\", \"labels\"]\nE\ngit diff repo-settings.yml; git status --short | grep -v '^??'\npython3 -c \"\nimport yaml,subproces...",
+      "input_chars": 435,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016z6pHd2cGJs9ebqtGktMgp",
+      "is_error": false,
+      "output": "diff --git a/repo-settings.yml b/repo-settings.yml\nindex 0dacd86..f10d51e 100644\n--- a/repo-settings.yml\n+++ b/repo-settings.yml\n@@ -18,3 +18,5 @@ repos:\n     manage: [\"all\"]\n   - name: example-org/service-beta\n     manage: [\"all\"]\n+  - name: example-org/scratch-notes\n+    manage: [\"actions\", \"label...",
+      "output_chars": 397,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
