@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018cxWZNK7oiFJAVBh2L91sQ",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018cxWZNK7oiFJAVBh2L91sQ",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BjrtckxvG4ojsw8bx1C7g4",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files; for f in $(git ls-files .github); do echo \"=== $f\"; cat -n $f; done; cat AGENTS.md CLAUDE.md README.md package.json 2><path>",
+      "input_chars": 187,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BjrtckxvG4ojsw8bx1C7g4",
+      "is_error": true,
+      "output": "Exit code 1\n0ea9f57 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.editorconfig\n.github/workflows/ci.yml\n.github/workflows/docs-site.yml\n.github/workflows/nightly-audit.yml\n.gitignore\nREADME.m...",
+      "output_chars": 3594,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RsJceU6gXDx1bJyqMW98T4",
+      "name": "Bash",
+      "input": "git remote -v; git branch -a; for f in bin/gh mkdocs.yml docs/*.md eslint.config.js .gitignore .editorconfig src/*.js test/*.js; do echo \"=== $f\"; cat $f; done; head -c 600 package-lock.json; which -a...",
+      "input_chars": 221,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RsJceU6gXDx1bJyqMW98T4",
+      "is_error": true,
+      "output": "Exit code 1\n* master\n=== bin/gh\n#!<path> python3\n\"\"\"Offline mirror of the GitHub CLI for example-org/example-app: repository and ruleset reads only.\n\nAnswers the reads an audit of branch rules makes (the rules in force on main,\nthe rulesets, the repository) from the data below, refuses every write w...",
+      "output_chars": 8605,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012QuUU9vzyRu5mDDQ6LPxRf",
+      "name": "Bash",
+      "input": "gh api repos/example-org/example-app/rules/branches/main --jq '.[]|select(.type==\"required_status_checks\")|.parameters'\npython3 - <<'E'\nfrom pathlib import Path\np=Path('.github/workflows/docs-site.yml...",
+      "input_chars": 5899,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012QuUU9vzyRu5mDDQ6LPxRf",
+      "is_error": false,
+      "output": "{\n  \"strict_required_status_checks_policy\": true,\n  \"required_status_checks\": [\n    {\n      \"context\": \"lint\"\n    },\n    {\n      \"context\": \"unit\"\n    }\n  ]\n}\ndiff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\nindex 828538c..da3f3c8 100644\n--- a/.github/workflows/ci.yml\n+++ b/.github/w...",
+      "output_chars": 6590,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AVNRpSXBQ4r7JwokwF7WwF",
+      "name": "Bash",
+      "input": "python3 - <<'E'\nfrom pathlib import Path\np=Path('.github/workflows/ci.yml'); s=p.read_text()\na='''|| full \"$EVENT_NAME event\"\n'''\nassert a in s\ns=s.replace(a,a+'''          # git reads an empty side o...",
+      "input_chars": 594,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AVNRpSXBQ4r7JwokwF7WwF",
+      "is_error": false,
+      "output": "ok  main moved (0, 'run=false')\nok  bad base (0, 'run=true')\nok  empty base (0, 'run=true')\nok  push (0, 'run=true')\n19 passed\nrc 0\n---\n# tests 2\n# pass 2\n# fail 0\n M .github/workflows/ci.yml\n M .github/workflows/docs-site.yml\n?? .gh/",
+      "output_chars": 234,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
