@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WK1itB9EACcJgMDRGWzacP",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && git ls-files && for f in .github/workflows/*; do echo \"=== $f\"; cat \"$f\"; done; cat package.json mkdocs.yml",
+      "input_chars": 160,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GteL1tBHhWNnCTzphrNwtS",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WK1itB9EACcJgMDRGWzacP",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\ncdc72d2 initial commit\n.editorconfig\n.gh/replay/api/repos/example-org/example-service/rules/branches/main.json\n.gh/replay/api/repos/example-org/example-service/r...",
+      "output_chars": 2435,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GteL1tBHhWNnCTzphrNwtS",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Pir4XJqXBC8YbUS2XR67Qs",
+      "name": "Bash",
+      "input": "for f in .github/rulesets/main.json .gh/replay/api/repos/example-org/example-service/rules/branches/main.json .gh/replay/api/repos/example-org/example-service/rulesets.json .gh/replay/api/repos/exampl...",
+      "input_chars": 395,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Pir4XJqXBC8YbUS2XR67Qs",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (57.4KB). Full output saved to: <path>\n\nPreview (first 2KB):\n=== .github/rulesets/main.json\n{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"conditions\": {\n    \"ref_name\": {\n      \"include\": [\n        \"~DEFAULT_BRANCH\"\n      ],\n      \"exclud...",
+      "output_chars": 2219,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Dc1sUPhuWczyNZ9r7CmeKo",
+      "name": "Bash",
+      "input": "for f in src/*.js test/*.js docs/*.md README.md .editorconfig scripts/*.sh; do echo \"=== $f\"; cat \"$f\"; done; grep -nE 'readFile|require\\(|import ' src/*.js test/*.js; git remote -v; git branch -a",
+      "input_chars": 196,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Dc1sUPhuWczyNZ9r7CmeKo",
+      "is_error": false,
+      "output": "=== src/index.js\n\"use strict\";\n\nconst http = require(\"node:http\");\nconst { greeting } = require(\"./util\");\n\nconst PORT = Number(process.env.PORT || 8080);\n\nconst server = http.createServer((req, res) => {\n  if (req.url === \"<path>\") {\n    res.writeHead(204);\n    res.end();\n    return;\n  }\n  res.writ...",
+      "output_chars": 2407,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Arbbm1216AeP3kquAy3HnZ",
+      "name": "Bash",
+      "input": "cat > \"$TMPDIR/edit.py\" <<'EOF'\nfrom pathlib import Path\n\ndef sub(path: str, old: str, new: str) -> None:\n    p = Path(path)\n    text = p.read_text()\n    assert text.count(old) == 1, (path, old)\n    p...",
+      "input_chars": 1129,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Arbbm1216AeP3kquAy3HnZ",
+      "is_error": false,
+      "output": "diff --git a/.github/workflows/docs-site.yml b/.github/workflows/docs-site.yml\nindex cd2c4cc..869c209 100644\n--- a/.github/workflows/docs-site.yml\n+++ b/.github/workflows/docs-site.yml\n@@ -2,8 +2,16 @@ name: Docs site\n \n on:\n   pull_request:\n+    paths:\n+      - \"docs/**\"\n+      - \"mkdocs.yml\"\n+    ...",
+      "output_chars": 3010,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017tb1iVVoTgeF9YHDP6SXhH",
+      "name": "Bash",
+      "input": "node -v; npm test 2>&1 | head -30; echo ---; node --test test/util.test.js 2>&1 | tail -10",
+      "input_chars": 90,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017tb1iVVoTgeF9YHDP6SXhH",
+      "is_error": false,
+      "output": "v22.24.0\n\n> example-service@0.1.0 test\n> node --test test/\n\nTAP version 13\n# node:internal/modules/cjs/loader:1433\n#   throw err;\n#   ^\n# Error: Cannot find module '<path>'\n#     at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\n#     at defaultResolveImpl (node:internal/module...",
+      "output_chars": 1229,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BemXsDeXcJyQQVeNyzR6eb",
+      "name": "Bash",
+      "input": "git diff --stat && git diff --quiet HEAD -- package.json src test && echo \"test inputs unchanged\"",
+      "input_chars": 97,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BemXsDeXcJyQQVeNyzR6eb",
+      "is_error": false,
+      "output": " .github/workflows/docs-site.yml |  8 ++++++++\n .github/workflows/tests.yml     | 12 ++++++++++++\n AGENTS.md                       |  4 ++--\n 3 files changed, 22 insertions(+), 2 deletions(-)\ntest inputs unchanged",
+      "output_chars": 213,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
