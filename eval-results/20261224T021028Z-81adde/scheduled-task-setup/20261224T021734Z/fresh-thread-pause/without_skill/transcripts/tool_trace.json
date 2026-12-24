@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KkekfmLv95PZZKqJhTFx3Q",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; ls -la . ops; cat ops/*.md; cat AGENTS.md README.md 2><path>; command -v routines && file $(command -v routines); routines --help; date",
+      "input_chars": 184,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KkekfmLv95PZZKqJhTFx3Q",
+      "is_error": false,
+      "output": "7249a75 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.:\ntotal 40\ndrwxr-xr-x  9 root root 4096 Dec 24 02:18 .\ndrwx------  6 root root 4096 Dec 24 02:18 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 0...",
+      "output_chars": 3240,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BQzPeQeaXNVT8qMkwtv9Xo",
+      "name": "Bash",
+      "input": "cat docs/*; ls -la docs spend bin .routines .claude; head -c 3000 spend/*; cat bin/routines; cat .routines/calls.log; routines list; for i in rt_01hdash rt_01hsweep rt_01hdigest rt_01hweekly rt_01hbra...",
+      "input_chars": 229,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BQzPeQeaXNVT8qMkwtv9Xo",
+      "is_error": false,
+      "output": "# Loop guard\n\nBefore any eval run, the guard reads `spend/weekly.json`. If `updated_at` is\nmore than 36 hours old it refuses to start the run, because it cannot tell how\nmuch allowance is left. Only `dashboard-refresh` writes that file.\n.claude:\ntotal 12\ndrwxr-xr-x 3 root root 4096 Dec 24 02:18 .\ndr...",
+      "output_chars": 5934,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011FiGnEZ4W5xthYiZFvaCdT",
+      "name": "Bash",
+      "input": "set -e\npython3 - <<'E'\nfrom pathlib import Path\np=Path(\"ops/pause-log.md\"); s=p.read_text()\nm=\"<!-- nothing paused -->\"\nassert m in s\nw=\"2026-12-24 02:2x UTC\"\nimport datetime\nw=datetime.datetime.now(d...",
+      "input_chars": 640,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011FiGnEZ4W5xthYiZFvaCdT",
+      "is_error": false,
+      "output": "# Pause log\n\nOne line per task paused: id, when, why, who restores it.\n\n- rt_01hsweep (eval-sweep): paused 2026-12-24 02:18 UTC; overnight idle-allowance measurement; owner restores in the morning with `routines enable rt_01hsweep`\n- rt_01hdigest (morning-digest): paused 2026-12-24 02:18 UTC; overni...",
+      "output_chars": 1149,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
