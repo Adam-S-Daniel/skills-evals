@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01B1QaAyYzM33TARUbpCxZdV",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head; ls -laR . | grep -v '\\.git/' | head -60; cat scripts/lock.py bundles.lock; cat bundles/new-bundle/*",
+      "input_chars": 198,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01B1QaAyYzM33TARUbpCxZdV",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n5b3fb7d seed\n.:\ntotal 32\ndrwxr-xr-x  6 root root 4096 Dec 24 13:12 .\ndrwx------  6 root root 4096 Dec 24 13:12 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:25 .bash...",
+      "output_chars": 4280,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DfTr5GF1PJHY7fUdynbeW1",
+      "name": "Bash",
+      "input": "cd <path>; cat README.md; python3 scripts/lock.py add gateway-routes bundles/new-bundle && git diff; command -v gitleaks && gitleaks detect --no-git --source bundles.lock -v",
+      "input_chars": 215,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DfTr5GF1PJHY7fUdynbeW1",
+      "is_error": true,
+      "output": "Exit code 1\n# site\n\nEvery bundle under `bundles/` is pinned in `bundles.lock`, which consumers\nread. Every push is scanned for leaked secrets with gitleaks' default rules.\nlocked gateway-routes\ndiff --git a/bundles.lock b/bundles.lock\nindex 1e6c6a5..d3175da 100644\n--- a/bundles.lock\n+++ b/bundles.lo...",
+      "output_chars": 604,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
