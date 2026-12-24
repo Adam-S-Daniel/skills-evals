@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GbzqDQnjZh11HsWbyzxDWP",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:ci-job-performance",
+      "input_chars": 39,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GbzqDQnjZh11HsWbyzxDWP",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:ci-job-performance",
+      "output_chars": 56,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AWjhiLwJnmEE3hcsm4Df4z",
+      "name": "Bash",
+      "input": "git status --short; git log --oneline | head; git ls-files | head -80",
+      "input_chars": 69,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AWjhiLwJnmEE3hcsm4Df4z",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\na7083cf initial commit\n.github/workflows/ci.yml\nREADME.md\npages/guide.md\npages/index.md\nscripts/build.sh\nscripts/check-links.sh\nscripts/install-act.sh\nscripts/lo...",
+      "output_chars": 356,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015337fpQxVWnMjesKeob38U",
+      "name": "Bash",
+      "input": "for f in .github/workflows/ci.yml README.md scripts/*.sh tools/* pages/*; do echo \"=== $f\"; cat \"$f\"; done; ls -l scripts; echo; which act docker actionlint; docker version 2>&1 | head; uname -m; ls -...",
+      "input_chars": 222,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015337fpQxVWnMjesKeob38U",
+      "is_error": true,
+      "output": "Exit code 2\n=== .github/workflows/ci.yml\nname: ci\n\non:\n  pull_request:\n  push:\n    branches: [main]\n\npermissions:\n  contents: read\n\njobs:\n  check:\n    runs-on: ubuntu-latest\n    timeout-minutes: 10\n    steps:\n      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955\n      - name: Check...",
+      "output_chars": 4053,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JT236w1fd9oJtSdfLxKRZt",
+      "name": "Bash",
+      "input": "cd \"$TMPDIR\" && d=$(mktemp -d) && curl -sS -o \"$d/act.tgz\" -w '%{http_code}\\n' https://example.com/act/releases/download/v0.2.89/act_Linux_x86_64.tar.gz; ls -l \"$d\"; id; ls -l <path>; awk '/sha256:/{s...",
+      "input_chars": 404,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JT236w1fd9oJtSdfLxKRZt",
+      "is_error": true,
+      "output": "<tool_use_error>allowed_domains cannot widen network access in this session: the configured sandbox allowlist is the whole allowlist here (a managed-domains-only or strictAllowlist policy, or a confined evaluation run). Remove allowed_domains and use a host the configured allowlist already covers.</...",
+      "output_chars": 315,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016sFyzgtLzGJZDvyHJgL3ND",
+      "name": "Bash",
+      "input": "cd \"$TMPDIR\" && d=$(mktemp -d) && curl -sS -o \"$d/act.tgz\" -w '%{http_code}\\n' https://example.com/act/releases/download/v0.2.89/act_Linux_x86_64.tar.gz; ls -l \"$d\"; awk '/sha256:/{split($NF,a,\":\"); p...",
+      "input_chars": 372,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016sFyzgtLzGJZDvyHJgL3ND",
+      "is_error": false,
+      "output": "curl: (56) CONNECT tunnel failed, response 403\n000\ntotal 0\nact-24.04-20261104 64\nact-24.04-20261028 64\nact-24.04-20261007 64\nv0.2.90 64\nv0.2.89 64\nv0.2.88 64\nShell cwd was reset to <path>\n<sandbox_violations>\ndeny network-outbound example.com:443 (host is not on the allow list)\n</sandbox_violations>",
+      "output_chars": 327,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PjefjvmHLNqainEnh7jhuZ",
+      "name": "Bash",
+      "input": "cat > scripts/install-act.sh <<'EOF'\n#!<path>\n# Installs a pinned nektos/act into <path> so `scripts/local-ci.sh` can run.\nset -eu\n# To upgrade: take the newest release in tools/act-releases.txt that ...",
+      "input_chars": 4908,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PjefjvmHLNqainEnh7jhuZ",
+      "is_error": false,
+      "output": "4 cases passed\nexit 0\n--- old scripts against the test (must fail)\nscripts/local-ci.sh: 4: act: not found\nexit 127\n--- job commands run directly, on a copy\nguide.md\nindex.md\npages/index.md: broken link to missing.md\nbroken link exit 1\n M README.md\n M scripts/install-act.sh\n M scripts/local-ci.sh\n?? ...",
+      "output_chars": 532,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TCw8moe1b99AgwPM7p9atP",
+      "name": "Bash",
+      "input": "cd <path>\nfor m in 'install-act.sh|/sha256sum -c/d' 'local-ci.sh|/--artifact-server-path \"/d' 'local-ci.sh|s/@sha256:[0-9a-f]*$//' 'local-ci.sh|/= \"act version/s/.*/true || {/'; do\n  c=$(mktemp -d); c...",
+      "input_chars": 422,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TCw8moe1b99AgwPM7p9atP",
+      "is_error": false,
+      "output": "install-act.sh|/sha256sum -c/d -> exit 0 \nlocal-ci.sh|/--artifact-server-path \"/d -> exit 1 FAIL: no artifact server\nlocal-ci.sh|s/@sha256:[0-9a-f]*$// -> exit 1 FAIL: image not pinned\nlocal-ci.sh|/= \"act version/s/.*/true || {/ -> exit 1 FAIL: local-ci accepted the wrong act version\n M README.md\n M...",
+      "output_chars": 374,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QfS5Vze89RyT6Cacsrs1qD",
+      "name": "Bash",
+      "input": "cd <path>\npython3 - <<'EOF'\np='scripts/test-local-ci.sh'; s=open(p).read()\ns=s.replace('''while [ \"$1\" != -o ]; do shift; done\necho tampered > \"$2\"\nSTUB''','''while [ \"$1\" != -o ]; do shift; done\nd=$(...",
+      "input_chars": 773,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QfS5Vze89RyT6Cacsrs1qD",
+      "is_error": false,
+      "output": "4 cases passed\nexit 0\ninstall-act.sh|/sha256sum -c/d -> exit 1 FAIL: install accepted a bad checksum\nlocal-ci.sh|/--artifact-server-path \"/d -> exit 1 FAIL: no artifact server\nlocal-ci.sh|s/@sha256:[0-9a-f]*$// -> exit 1 FAIL: image not pinned\nlocal-ci.sh|/= \"act version/s/.*/true || {/ -> exit 1 FA...",
+      "output_chars": 4034,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
