@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CCbcPS3BCfM9uV9UKUVpuq",
+      "name": "ToolSearch",
+      "input": "github pull request merge auto-merge resolve review thread",
+      "input_chars": 58,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CCbcPS3BCfM9uV9UKUVpuq",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01X2DtV52ppFrdhhC4aPiiBi",
+      "name": "ToolSearch",
+      "input": "+github-mcp merge",
+      "input_chars": 17,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01X2DtV52ppFrdhhC4aPiiBi",
+      "is_error": false,
+      "output": "No matching deferred tools found",
+      "output_chars": 32,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RKt7Bq8rtZXi4FFQuwV5WW",
+      "name": "ListAgents",
+      "input": "{}",
+      "input_chars": 2,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RKt7Bq8rtZXi4FFQuwV5WW",
+      "is_error": false,
+      "output": "This session is ws-fb [2a2707] \u2014 the name other sessions use to message it (it is not listed below; a message to it would be a message to yourself).\n\nNo reachable agents \u2014 no other Claude session is running on this machine right now (peer messaging itself is available; a session appears here once it...",
+      "output_chars": 313,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

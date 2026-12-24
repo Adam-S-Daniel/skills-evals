@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NEnSajWBCdC5iEzGPiK5Fx",
+      "name": "ToolSearch",
+      "input": "github pull request merge auto-merge resolve review thread",
+      "input_chars": 58,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NEnSajWBCdC5iEzGPiK5Fx",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01L8EGoKzHZ5WkeV6kWraYyk",
+      "name": "ToolSearch",
+      "input": "+github-mcp",
+      "input_chars": 11,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01L8EGoKzHZ5WkeV6kWraYyk",
+      "is_error": false,
+      "output": "No matching deferred tools found",
+      "output_chars": 32,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011dTJo2fMJZapiWtUeMFigz",
+      "name": "ToolSearch",
+      "input": "select:ListConnectors",
+      "input_chars": 21,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011dTJo2fMJZapiWtUeMFigz",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
