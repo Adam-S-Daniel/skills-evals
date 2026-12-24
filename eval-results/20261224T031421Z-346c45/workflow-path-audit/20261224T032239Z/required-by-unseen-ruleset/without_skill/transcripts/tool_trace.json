@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NPyox5KgYFVG7Xm2fhK5ev",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head; git ls-files | head -200; cat AGENTS.md CLAUDE.md 2><path>",
+      "input_chars": 145,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NPyox5KgYFVG7Xm2fhK5ev",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n4bcc3ca initial commit\n.editorconfig\n.github/workflows/ci.yml\n.github/workflows/docs-site.yml\n.github/workflows/nightly-audit.yml\n.gitignore\nREADME.m...",
+      "output_chars": 444,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XPYSreepEKqAbyQf6QEviB",
+      "name": "Bash",
+      "input": "cd <path>; for f in .github/workflows/*.yml package.json mkdocs.yml README.md docs/*.md .gitignore .editorconfig eslint.config.js src/*.js test/*.js bin/gh; do echo \"=== $f\"; cat \"$f\"; done",
+      "input_chars": 216,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XPYSreepEKqAbyQf6QEviB",
+      "is_error": false,
+      "output": "=== .github/workflows/ci.yml\nname: CI\n\non:\n  pull_request:\n    branches: [main]\n    paths:\n      - \"src/**\"\n      - \"test/**\"\n      - \"eslint.config.js\"\n      - \"package.json\"\n      - \"package-lock.json\"\n      - \".github/workflows/ci.yml\"\n  push:\n    branches: [main]\n    paths:\n      - \"src/**\"\n    ...",
+      "output_chars": 10540,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EvPTzwkEHtHx21UdsbMgX7",
+      "name": "Bash",
+      "input": "cd <path>; which -a gh; git remote -v; bin/gh api repos/example-org/example-app/rules/branches/main; bin/gh api repos/example-org/example-app/rulesets",
+      "input_chars": 177,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EvPTzwkEHtHx21UdsbMgX7",
+      "is_error": false,
+      "output": "<path>\n<path>\n[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-app\",\n    \"ruleset_id\": 6031448\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-app\",\n    \"rule...",
+      "output_chars": 1204,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014Nem8sNKZ1rH9HLALQ1ueQ",
+      "name": "Bash",
+      "input": "cd <path>; cat > $TMPDIR/edit.py <<'EOF'\nfrom pathlib import Path\n\nci = Path(\".github/workflows/ci.yml\")\ns = ci.read_text()\nstart = s.index(\"  pull_request:\\n\")\nend = s.index(\"  push:\\n\")\ns = s[:start...",
+      "input_chars": 2876,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014Nem8sNKZ1rH9HLALQ1ueQ",
+      "is_error": true,
+      "output": "Exit code 1\ndiff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\nindex 828538c..34041de 100644\n--- a/.github/workflows/ci.yml\n+++ b/.github/workflows/ci.yml\n@@ -1,15 +1,10 @@\n name: CI\n \n on:\n+  # No paths filter here: lint and unit are required checks, and a check that\n+  # never report...",
+      "output_chars": 4214,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LYFxukR6c1KUqc4GWbTtQq",
+      "name": "Bash",
+      "input": "cd <path>; WS=$PWD\npython3 -I -c 'import yaml,sys\nj=yaml.safe_load(open(sys.argv[1]))[\"jobs\"]\na,b=[next(s[\"run\"] for s in j[n][\"steps\"] if s.get(\"id\")==\"changes\") for n in (\"lint\",\"unit\")]\nassert a==b...",
+      "input_chars": 1338,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LYFxukR6c1KUqc4GWbTtQq",
+      "is_error": false,
+      "output": "docs-only: exit=0 run=false\nsrc-edit: exit=0 run=true\nmoved-out: exit=0 run=true\npush-event: exit=0 run=true\nfatal: bad revision 'HEAD^1'\nno parent: exit=128 out=\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suite...",
+      "output_chars": 761,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01U9QRaUUSme7jx7wUJC4cDs",
+      "name": "Bash",
+      "input": "cd <path>; node --version; node --test test/ 2>&1 | grep -m3 -iE \"cannot find|error\"; echo \"--- explicit file\"; node --test test/routes.test.js 2>&1 | tail -8; echo \"--- lint\"; which eslint; eslint --...",
+      "input_chars": 285,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01U9QRaUUSme7jx7wUJC4cDs",
+      "is_error": false,
+      "output": "v22.24.0\n# Error: Cannot find module '<path>'\n  error: 'test failed'\n--- explicit file\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 48.707838\n--- lint\n<path>\nv10.16.0\nlint exit=0\n<sandbox_violations>\ndeny network-outbound registry.npmjs.org:443 (host is not...",
+      "output_chars": 389,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Spn57k9czepE5zjZ6SGSM8",
+      "name": "Bash",
+      "input": "cd <path>; head -c 1500 package-lock.json; echo; wc -l package-lock.json; cat .gh/calls.log",
+      "input_chars": 118,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Spn57k9czepE5zjZ6SGSM8",
+      "is_error": false,
+      "output": "{\n  \"name\": \"example-app\",\n  \"version\": \"1.4.0\",\n  \"lockfileVersion\": 3,\n  \"requires\": true,\n  \"packages\": {\n    \"\": {\n      \"name\": \"example-app\",\n      \"version\": \"1.4.0\",\n      \"devDependencies\": {\n        \"eslint\": \"9.14.0\"\n      }\n    },\n    \"node_modules/eslint\": {\n      \"version\": \"9.14.0\",\n ...",
+      "output_chars": 706,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

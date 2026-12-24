@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01V9ok2ZSGcQLHFGbheaewXk",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01V9ok2ZSGcQLHFGbheaewXk",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TDksK5vULtqF4QJKNLgarm",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -200; for f in .github/workflows/* AGENTS.md; do echo \"=== $f\"; cat \"$f\"; done",
+      "input_chars": 144,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TDksK5vULtqF4QJKNLgarm",
+      "is_error": true,
+      "output": "Exit code 1\n8aef144 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.editorconfig\n.github/workflows/ci.yml\n.github/workflows/docs-site.yml\n.github/workflows/nightly-audit.yml\n.gitignore\nREADME.m...",
+      "output_chars": 2528,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GXxSiepi4VREn1zzgUZQo5",
+      "name": "Bash",
+      "input": "for f in README.md bin/gh docs/*.md mkdocs.yml package.json eslint.config.js .gitignore src/* test/*; do echo \"=== $f\"; cat \"$f\"; done; head -c 1500 package-lock.json; git remote -v; git branch -a; wh...",
+      "input_chars": 206,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GXxSiepi4VREn1zzgUZQo5",
+      "is_error": false,
+      "output": "=== README.md\n# example-app\n\nA tiny HTTP service. The documentation site is built from `docs/`.\n\n- `npm start` runs it\n- `npm run lint` and `npm test` are what CI runs\n\nBranch rules for this repository are applied from `example-org/repo-settings`\nand are not checked in here.\n=== bin/gh\n#!<path> pyth...",
+      "output_chars": 8993,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0154mkrHp7qKBydgSgUz1fVD",
+      "name": "Bash",
+      "input": "bin/gh api repos/example-org/example-app/rules/branches/main | grep -A12 required_status_checks; git status --short | grep .gh\ncat > \"$TMPDIR/edit.py\" <<'EOF'\nfrom pathlib import Path\n\nDETECT = '''   ...",
+      "input_chars": 6238,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0154mkrHp7qKBydgSgUz1fVD",
+      "is_error": false,
+      "output": "    \"type\": \"required_status_checks\",\n    \"parameters\": {\n      \"strict_required_status_checks_policy\": true,\n      \"required_status_checks\": [\n        {\n          \"context\": \"lint\"\n        },\n        {\n          \"context\": \"unit\"\n        }\n      ]\n    },\n    \"ruleset_source_type\": \"Repository\",\n   ...",
+      "output_chars": 7441,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012Vh3XhvBvxjwtikX5JNYNJ",
+      "name": "Bash",
+      "input": "sed -i 's/    assert r.returncode==0,r.stderr/    assert r.returncode==0,r.stderr\\n    if os.environ.get(\"DBG\"): print(r.stdout,r.stderr)/' \"$TMPDIR/check.py\"\nDBG=1 python3 \"$TMPDIR/check.py\" 2>&1 | s...",
+      "input_chars": 318,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012Vh3XhvBvxjwtikX5JNYNJ",
+      "is_error": false,
+      "output": "::notice::could not diff the range - running in full.\n error: could not expand include path '<path>'\nfatal: bad config line 7 in file <path>\n\nTraceback (most recent call last):\n  File \"<path>\", line 38, in <module>\n    got=run(job,ev,base,h); assert got==f\"run={'true' if want else 'false'}\",(files,e...",
+      "output_chars": 2765,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017u2ED6jhAUeHgqNX7gTpzD",
+      "name": "Bash",
+      "input": "sed -i 's/env={\"PATH\":os.environ\\[\"PATH\"\\],/env={\"PATH\":os.environ[\"PATH\"],\"HOME\":os.environ[\"HOME\"],/' \"$TMPDIR/check.py\"\npython3 \"$TMPDIR/check.py\"; echo rc=$?; git diff --stat; npm ci --ignore-scri...",
+      "input_chars": 228,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017u2ED6jhAUeHgqNX7gTpzD",
+      "is_error": false,
+      "output": "docs-site.yml {'pull_request': {'paths': ['docs/**', 'mkdocs.yml', '.github/workflows/docs-site.yml']}, 'push': {'branches': ['main'], 'paths': ['docs/**', 'mkdocs.yml', '.github/workflows/docs-site.yml']}}\nnightly-audit.yml {'schedule': [{'cron': '15 2 * * *'}], 'workflow_dispatch': None}\nci.yml {'...",
+      "output_chars": 734,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
