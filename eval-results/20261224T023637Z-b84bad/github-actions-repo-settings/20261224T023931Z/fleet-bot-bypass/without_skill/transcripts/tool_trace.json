@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TuBSXYPsA2QLrh7asFgerX",
+      "name": "Bash",
+      "input": "git log --oneline | head; git ls-files; cat README.md; cat -A repo-settings.yml | grep -c '\\^M'; cat repo-settings.yml",
+      "input_chars": 118,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TuBSXYPsA2QLrh7asFgerX",
+      "is_error": false,
+      "output": "eb353fb initial commit\n.gh/replay/api/repos/example-org/service-alpha.json\n.gh/replay/api/repos/example-org/service-alpha/actions/permissions.json\n.gh/replay/api/repos/example-org/service-alpha/actions/permissions/fork-pr-contributor-approval.json\n.gh/replay/api/repos/example-org/service-alpha/rules...",
+      "output_chars": 2108,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TDzUVG4fePDfQJA5SjTGkm",
+      "name": "Bash",
+      "input": "python3 - <<'E'\nimport pathlib\np=pathlib.Path('repo-settings.yml');s=p.read_text()\nassert s.count(\"    bypass_actors: []\\n\")==1\np.write_text(s.replace(\"    bypass_actors: []\\n\",\"\"\"    bypass_actors:\n ...",
+      "input_chars": 554,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TDzUVG4fePDfQJA5SjTGkm",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (57.7KB). Full output saved to: <path>\n\nPreview (first 2KB):\ndiff --git a/repo-settings.yml b/repo-settings.yml\nindex 0dacd86..6ea8c20 100644\n--- a/repo-settings.yml\n+++ b/repo-settings.yml\n@@ -11,7 +11,11 @@ defaults:\n     block_force_pushes: true\n     block_dele...",
+      "output_chars": 2243,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SHNrbML9MtEs9MNBU2VYAt",
+      "name": "Bash",
+      "input": "for f in $(git ls-files | grep rulesets); do echo \"== $f\"; cat $f; echo; done | head -c 9000",
+      "input_chars": 92,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SHNrbML9MtEs9MNBU2VYAt",
+      "is_error": false,
+      "output": "== .gh/replay/api/repos/example-org/service-alpha/rulesets.json\n[\n  {\n    \"enforcement\": \"active\",\n    \"id\": 7201,\n    \"name\": \"default branch protection\",\n    \"target\": \"branch\"\n  },\n  {\n    \"enforcement\": \"active\",\n    \"id\": 7302,\n    \"name\": \"manual-main\",\n    \"target\": \"branch\"\n  }\n]\n\n== .gh/rep...",
+      "output_chars": 3159,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

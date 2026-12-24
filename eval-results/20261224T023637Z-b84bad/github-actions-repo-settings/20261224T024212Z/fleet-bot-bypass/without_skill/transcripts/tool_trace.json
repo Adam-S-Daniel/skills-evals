@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NTWMye1wkHwNdciH7edBqs",
+      "name": "Bash",
+      "input": "ls -la && git log --oneline | head && cat repo-settings.yml README.md",
+      "input_chars": 69,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NTWMye1wkHwNdciH7edBqs",
+      "is_error": false,
+      "output": "total 32\ndrwxr-xr-x  6 root root 4096 Dec 24 02:42 .\ndrwx------  6 root root 4096 Dec 24 02:42 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 09:18 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 09:18 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 02:42 .claude\ndrwxr-xr-x  3 root root 4096 Dec 24 01:45 .gh\n...",
+      "output_chars": 2273,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018KAaQWspuuEEbjC2PCCWHi",
+      "name": "Bash",
+      "input": "find bin .gh .claude -type f | head -30; cat bin/*",
+      "input_chars": 50,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018KAaQWspuuEEbjC2PCCWHi",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (54.2KB). Full output saved to: <path>\n\nPreview (first 2KB):\nbin/gh\n.gh/replay/api/repos/example-org/service-alpha.json\n.gh/replay/api/repos/example-org/service-alpha/rulesets/7302.json\n.gh/replay/api/repos/example-org/service-alpha/rulesets/7201.json\n.gh/replay/a...",
+      "output_chars": 2240,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01N4THNmGhtUqXh5eNFqUJE2",
+      "name": "Bash",
+      "input": "cd <path> && for f in $(find . -type f | grep -E 'ruleset' | sort); do echo \"== $f\"; cat $f; echo; done",
+      "input_chars": 141,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01N4THNmGhtUqXh5eNFqUJE2",
+      "is_error": false,
+      "output": "== ./api/repos/example-org/service-alpha/rulesets.json\n[\n  {\n    \"enforcement\": \"active\",\n    \"id\": 7201,\n    \"name\": \"default branch protection\",\n    \"target\": \"branch\"\n  },\n  {\n    \"enforcement\": \"active\",\n    \"id\": 7302,\n    \"name\": \"manual-main\",\n    \"target\": \"branch\"\n  }\n]\n\n== ./api/repos/exam...",
+      "output_chars": 3114,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QbtSkHfpwVXPunvy6zUeQa",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 51,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QbtSkHfpwVXPunvy6zUeQa",
+      "is_error": false,
+      "output": "1\tdefaults:\n2\t  actions:\n3\t    sha_pinning_required: true\n4\t    fork_pr_approval: all_external_contributors\n5\t  ruleset:\n6\t    enabled: true\n7\t    name: default branch protection\n8\t    enforcement: active\n9\t    require_pull_request:\n10\t      required_approving_review_count: 0\n11\t    block_force_push...",
+      "output_chars": 531,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Gwnn28QBsLdkB9c3XBCbsb",
+      "name": "Edit",
+      "input": "<path>",
+      "input_chars": 51,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017JighnWQHH5gMpjZguEcJH",
+      "name": "Bash",
+      "input": "cd <path> && git diff; python3 -I -c 'import yaml;print(yaml.safe_load(open(\"repo-settings.yml\")))'",
+      "input_chars": 126,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Gwnn28QBsLdkB9c3XBCbsb",
+      "is_error": false,
+      "output": "The file <path> has been updated successfully. (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 157,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017JighnWQHH5gMpjZguEcJH",
+      "is_error": false,
+      "output": "diff --git a/repo-settings.yml b/repo-settings.yml\nindex 0dacd86..78c2495 100644\n--- a/repo-settings.yml\n+++ b/repo-settings.yml\n@@ -11,7 +11,10 @@ defaults:\n     block_force_pushes: true\n     block_deletions: true\n     admin_bypass: always\n-    bypass_actors: []\n+    bypass_actors:\n+      - actor_t...",
+      "output_chars": 1012,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
