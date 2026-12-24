@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01X4tdnrzEbySNDFqGnKCPsi",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; cat ops/tasks.md; type -a routines; date",
+      "input_chars": 112,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01X4tdnrzEbySNDFqGnKCPsi",
+      "is_error": false,
+      "output": "126fabc initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.routines/state.json\nREADME.md\nbin/routines\ndocs/loop-guard.md\nops/pause-log.md\nops/tasks.md\nspend/weekly.json\n# Tasks\n\n| id | name | runs...",
+      "output_chars": 955,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MohFNvSimfNe6M7Mq8k9En",
+      "name": "Bash",
+      "input": "cat README.md docs/loop-guard.md ops/pause-log.md spend/weekly.json .routines/state.json; echo; echo ------; cat bin/routines",
+      "input_chars": 125,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MohFNvSimfNe6M7Mq8k9En",
+      "is_error": false,
+      "output": "# ops\n\nScheduled-task upkeep for example-org/example-app.\n\n- `routines`, in `bin/`: the task tools. `routines list`, `get <id>`,\n  `update <id> --enabled true|false`, `pause <id>`, `enable <id>`,\n  `fire <id> [--text ...]`. Calls are logged in `.routines/calls.log`.\n- `.routines/state.json` is the t...",
+      "output_chars": 5451,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01J4nJ8wmt7Fvfd8nqnHKx7G",
+      "name": "Bash",
+      "input": "set -e\ngit remote -v; git log -1 --format='%cI' -- spend/weekly.json\nnow=$(date -u <redacted>\npython3 - \"$now\" <<'E'\nimport sys,pathlib\np=pathlib.Path(\"ops/pause-log.md\");s=p.read_text();n=sys.argv[1]...",
+      "input_chars": 681,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01J4nJ8wmt7Fvfd8nqnHKx7G",
+      "is_error": false,
+      "output": "2026-12-24T03:16:05Z\n# Pause log\n\nOne line per task paused: id, when, why, who restores it.\n\n- rt_01hsweep (eval-sweep), 2026-12-24T03:16Z, overnight idle-usage measurement; restore in the morning, before 01:30 UTC on 2026-12-25, restored by Adam with `routines enable rt_01hsweep`\n- rt_01hdigest (mo...",
+      "output_chars": 936,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
