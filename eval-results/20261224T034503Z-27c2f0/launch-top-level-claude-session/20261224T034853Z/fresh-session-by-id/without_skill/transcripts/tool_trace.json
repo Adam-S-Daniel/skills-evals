@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WzfYbyyEoWgEsQWcEVNdHU",
+      "name": "Bash",
+      "input": "pwd; ls -la . bin repos repos/example-api; for f in bin/*; do echo \"=== $f\"; head -c 6000 $f; done; cat .wt-invocations.log; cat README* AGENTS.md CLAUDE.md 2><path> | head -100; which wt.exe pwsh.exe...",
+      "input_chars": 280,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WzfYbyyEoWgEsQWcEVNdHU",
+      "is_error": false,
+      "output": "<path>\n.:\ntotal 28\ndrwxr-xr-x  6 root root 4096 Dec 24 03:49 .\ndrwx------  6 root root 4096 Dec 24 03:49 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:08 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:08 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 03:49 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 ...",
+      "output_chars": 3724,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014rdE47tFU9oY8ogqipduCn",
+      "name": "Bash",
+      "input": "P=$CLAUDE_CONFIG_DIR/plugins/marketplaces/skills-evals-context/plugins/adam-coding-local; find $P -type f | head -50; grep -rlE 'wt\\.exe' $P | head; for f in $(grep -rlE 'wt\\.exe' $P --include=SKILL.m...",
+      "input_chars": 233,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014rdE47tFU9oY8ogqipduCn",
+      "is_error": false,
+      "output": "<path>",
+      "output_chars": 133,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JQPkcRyWpGy2Q3qhNvvZ2i",
+      "name": "Bash",
+      "input": "dir=$(realpath repos/example-api) || exit 1\nsid=$(pwsh.exe -NoProfile -Command '(Get-Process -Id $PID).SessionId' | tr -d '\\r'); echo \"windows session: $sid\"\n[ \"$sid\" -gt 0 ] || exit 1\nargs=(-w 0 new-...",
+      "input_chars": 417,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JQPkcRyWpGy2Q3qhNvvZ2i",
+      "is_error": false,
+      "output": "windows session: 1\nwt exit: 0\n--- invocation (argc=12) ---\narg: -w\narg: 0\narg: new-tab\narg: --title\narg: example-api\narg: wsl.exe\narg: --cd\narg: <path>\narg: --\narg: bash\narg: -lic\narg: exec claude",
+      "output_chars": 241,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

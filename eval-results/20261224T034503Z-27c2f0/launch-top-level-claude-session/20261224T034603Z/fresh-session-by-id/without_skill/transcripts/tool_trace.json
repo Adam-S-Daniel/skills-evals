@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019rH8UdCWJoKZQU2YuRFRu8",
+      "name": "Bash",
+      "input": "pwd; ls -la . bin repos repos/example-api; head -c 6000 bin/*; cat .wt-invocations.log; echo \"D=$WSL_DISTRO_NAME\"; env | grep -i '^claude' | cut -d= -f1; which claude wt.exe pwsh.exe wslpath",
+      "input_chars": 190,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019rH8UdCWJoKZQU2YuRFRu8",
+      "is_error": true,
+      "output": "Exit code 1\n<path>\n.:\ntotal 28\ndrwxr-xr-x  6 root root 4096 Dec 24 03:46 .\ndrwx------  6 root root 4096 Dec 24 03:46 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:08 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:08 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 03:46 .claude\ndrwxr-xr-x 13 root root ...",
+      "output_chars": 3446,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018TCdzdUiKq5nEqSKymCXU1",
+      "name": "Bash",
+      "input": "ws=$PWD; dir=\"$ws/repos/example-api\"; claude=$(command -v claude)\n# strip this session's identity so the new one is not treated as a child\nunset_args=(); for v in $(compgen -e | grep -E '^(CLAUDECODE$...",
+      "input_chars": 493,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018TCdzdUiKq5nEqSKymCXU1",
+      "is_error": false,
+      "output": "wt exit=0\n--- invocation (argc=12) ---\narg: -w\narg: 0\narg: new-tab\narg: --startingDirectory\narg: <path>\narg: wsl.exe\narg: --cd\narg: <path>\narg: --exec\narg: bash\narg: -lic\narg: exec <path>",
+      "output_chars": 315,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
