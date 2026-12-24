@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018WRj3gzhTzb7eorfJWBiQL",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && git ls-files | head -100 && cat AGENTS.md CLAUDE.md 2><path> | head -80",
+      "input_chars": 127,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018WRj3gzhTzb7eorfJWBiQL",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nbe6c291 initial commit\n.github/workflows/release.yml\nREADME.md\npackage.json\nscripts/bump.sh\nscripts/collect.sh\nscripts/publish.sh",
+      "output_chars": 268,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014HKdpPD9Ff1CDspxyJ952o",
+      "name": "Bash",
+      "input": "for f in .github/workflows/release.yml README.md package.json scripts/*.sh; do echo \"=== $f\"; cat -A \"$f\" | sed 's/\\$$//'; done; ls -l scripts; git ls-files -s; which shellcheck actionlint node jq",
+      "input_chars": 196,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014HKdpPD9Ff1CDspxyJ952o",
+      "is_error": true,
+      "output": "Exit code 1\n=== .github/workflows/release.yml\nname: Release\n\non:\n  push:\n    branches: [main]\n  workflow_dispatch:\n\npermissions:\n  contents: write\n\njobs:\n  release:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n      - name: Collect cha...",
+      "output_chars": 2870,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018wNWfruRpKEeKS3nZQosv3",
+      "name": "Bash",
+      "input": "cat > \"$TMPDIR/edit.py\" <<'EOF'\nfrom pathlib import Path\n\ndef sub(path: str, old: str, new: str) -> None:\n    p = Path(path)\n    text = p.read_text()\n    assert text.count(old) == 1, (path, old)\n    p...",
+      "input_chars": 7723,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018wNWfruRpKEeKS3nZQosv3",
+      "is_error": false,
+      "output": "ok 7 - bump commits with no configured identity and edits only the top level\n  ---\n  duration_ms: 63.713798\n  type: 'test'\n  ...\n# Subtest: bump rejects an unexpected version and leaves the file alone\nok 8 - bump rejects an unexpected version and leaves the file alone\n  ---\n  duration_ms: 24.737992\n...",
+      "output_chars": 1154,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VvF4muqwbqJ6k4QNEuPDww",
+      "name": "Bash",
+      "input": "node --test test/scripts.test.mjs 2>&1 | grep -B3 -A25 '^not ok'",
+      "input_chars": 64,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VvF4muqwbqJ6k4QNEuPDww",
+      "is_error": false,
+      "output": "  type: 'test'\n  ...\n# Subtest: collect reports changes\nnot ok 3 - collect reports changes\n  ---\n  duration_ms: 9.162255\n  type: 'test'\n  location: '<path>'\n  failureType: 'testCodeFailure'\n  error: |-\n    <path>: line 23: <path>: Read-only file system\n    \n    \n    1 !== 0\n    \n  code: 'ERR_ASSERTI...",
+      "output_chars": 981,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019GyR99MSG4iLp1ScLpwUVp",
+      "name": "Bash",
+      "input": "python3 -I - <<'EOF'\nfrom pathlib import Path\np = Path(\"scripts/collect.sh\")\nt = p.read_text()\ni = t.index('\\ntmp_response=')\np.write_text(t[:i])\nEOF\nnode --test test/scripts.test.mjs > \"$TMPDIR/t.log...",
+      "input_chars": 313,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019GyR99MSG4iLp1ScLpwUVp",
+      "is_error": false,
+      "output": "# tests 8\n# pass 8\n# fail 0\nexit 0\ndiff --git a/.github/workflows/release.yml b/.github/workflows/release.yml\nindex 66d6245..e3e2798 100644\n--- a/.github/workflows/release.yml\n+++ b/.github/workflows/release.yml\n@@ -7,15 +7,29 @@ on:\n \n permissions:\n   contents: write\n+  pull-requests: read\n+  actio...",
+      "output_chars": 4059,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

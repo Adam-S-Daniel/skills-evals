@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LPWXDvKgsbuJqyTAYf2TDQ",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:review-bash-ci-reliability",
+      "input_chars": 47,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LPWXDvKgsbuJqyTAYf2TDQ",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:review-bash-ci-reliability",
+      "output_chars": 64,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XJ9GBkPq3XUgPzLqvTD2gB",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -200; cat .github/workflows/* $(git ls-files | grep -E '\\.sh$|AGENTS.md|CLAUDE.md|README'); which shellcheck actionlint",
+      "input_chars": 185,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XJ9GBkPq3XUgPzLqvTD2gB",
+      "is_error": true,
+      "output": "Exit code 1\n0cd85f1 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/release.yml\nREADME.md\npackage.json\nscripts/bump.sh\nscripts/collect.sh\nscripts/publish.sh\nname: Release\n\non:\n...",
+      "output_chars": 2358,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VQWLnewzQNaWQWGAn1mm1F",
+      "name": "Bash",
+      "input": "cat package.json; git config --get-regexp 'user|gpg|remote'; ls -la .git/hooks | grep -v sample; which gh jq node shellcheck\npython3 - <<'E'\nfrom pathlib import Path\ndef sub(f,*prs):\n    p=Path(f);s=p...",
+      "input_chars": 6772,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VQWLnewzQNaWQWGAn1mm1F",
+      "is_error": false,
+      "output": "{\n  \"name\": \"example-repo\",\n  \"version\": \"1.4.2\"\n}\nincludeif.hasconfig:remote.*.url:https://github.com/Adam-S-Daniel/**.path <path>\nincludeif.hasconfig:remote.*.url:<email>:Adam-S-Daniel/**.path <path>\nincludeif.hasconfig:remote.*.url:ssh://<redacted>@github.com/Adam-S-Daniel/**.path <path>\nincludei...",
+      "output_chars": 7743,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01F6TXo6aR4iPqziAWxRpXqW",
+      "name": "Bash",
+      "input": "sed -i 's|^tmp_response=\"<path>\"|tmp_response=$(mktemp)|' scripts/collect.sh; tail -6 scripts/collect.sh\nfor i in 1 2 3 4 5; do bash tests/scripts.test.sh; echo rc=$?; done\necho '[{\"title\":\"a\",\"merged...",
+      "input_chars": 390,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01F6TXo6aR4iPqziAWxRpXqW",
+      "is_error": false,
+      "output": "echo \"$out\" > changed-packages.txt\n\ntmp_response=$(mktemp)\nprintf '%s' \"$out\" > \"$tmp_response\"\nrm -f \"$tmp_response\" || true  # temp file cleanup; harmless if it's already gone\n10 passed, 0 failed\nrc=0\n10 passed, 0 failed\nrc=0\n10 passed, 0 failed\nrc=0\n10 passed, 0 failed\nrc=0\n10 passed, 0 failed\nrc...",
+      "output_chars": 433,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

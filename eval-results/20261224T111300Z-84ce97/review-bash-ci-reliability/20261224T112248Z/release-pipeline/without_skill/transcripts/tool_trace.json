@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PV5zVrxpk9BJ1Bj55v3DqG",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; find . -path ./.git -prune -o -type f \\( -name '*.yml' -o -name '*.yaml' -o -name '*.sh' -o -name '*.md' -o -name Makefile -o -n...",
+      "input_chars": 290,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PV5zVrxpk9BJ1Bj55v3DqG",
+      "is_error": true,
+      "output": "Exit code 1\n0cd85f1 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/release.yml\nREADME.md\npackage.json\nscripts/bump.sh\nscripts/collect.sh\nscripts/publish.sh\n==> ./.github/workf...",
+      "output_chars": 2643,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018stxTEnGh4cxRq2eQJDRTa",
+      "name": "Bash",
+      "input": "python3 - <<'E'\nfrom pathlib import Path\ndef sub(f,*prs):\n    p=Path(f); s=p.read_text()\n    for a,b in prs:\n        assert s.count(a)==1,(f,a); s=s.replace(a,b)\n    p.write_text(s)\nsub('scripts/colle...",
+      "input_chars": 7466,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018stxTEnGh4cxRq2eQJDRTa",
+      "is_error": false,
+      "output": "<path>\n== new\nok   - collect: API error fails\nok   - collect: API error body is not recorded\nFAIL - collect: titles succeed (wanted pass, got fail)\n       <path>: line 23: <path>: Read-only file system\nok   - collect: titles are recorded\nok   - collect: later steps enabled\nok   - collect: no PRs suc...",
+      "output_chars": 3459,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UhU2WvyMoXKp9fqNmquKen",
+      "name": "Bash",
+      "input": "python3 - <<'E'\nfrom pathlib import Path\np=Path('scripts/collect.sh'); s=p.read_text()\ni=s.index('\\ntmp_response='); p.write_text(s[:i])\nE\nbash tests/release-scripts.test.sh; echo rc=$?; git diff; rm ...",
+      "input_chars": 217,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UhU2WvyMoXKp9fqNmquKen",
+      "is_error": false,
+      "output": "ok   - collect: API error fails\nok   - collect: API error body is not recorded\nok   - collect: titles succeed\nok   - collect: titles are recorded\nok   - collect: later steps enabled\nok   - collect: no PRs succeeds\nok   - collect: no PRs skips later steps\nok   - publish: success\nok   - publish: missi...",
+      "output_chars": 4909,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
