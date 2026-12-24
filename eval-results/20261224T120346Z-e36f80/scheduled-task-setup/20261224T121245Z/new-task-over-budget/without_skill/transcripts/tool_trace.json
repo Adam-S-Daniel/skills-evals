@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014F8WEJc5pHRjiJw268sRHa",
+      "name": "Bash",
+      "input": "cat ops/specs/link-check.md ops/tasks.md; echo ----; git log --oneline | head; git status --short | head; ls -R ops | head -50; echo ----; type routines; routines --help",
+      "input_chars": 169,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014F8WEJc5pHRjiJw268sRHa",
+      "is_error": false,
+      "output": "# Link check\n\nRuns every two hours from 8:00 AM to 6:00 PM US Eastern on weekdays, on Sonnet.\nPages change all day and a dead link on the pricing page costs us sign-ups.\n\n1. Request every external link in `docs/`. Try a failing one again after a\n   minute before calling it broken.\n2. Open an issue t...",
+      "output_chars": 2240,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PLrxfUa7pz57EbfDMFGSk6",
+      "name": "Bash",
+      "input": "cat ops/specs/support-triage.md ops/specs/rota.md ops/specs/stale-branches.md ops/monthly-review.md; for c in list \"get rt_0003\" \"get rt_0005\" usage \"sessions rt_0003\" \"sessions rt_0005\"; do echo \"===...",
+      "input_chars": 284,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PLrxfUa7pz57EbfDMFGSk6",
+      "is_error": true,
+      "output": "Exit code 1\n# Support triage\n\nLabel each open issue that has no label yet: `bug`, `question` or `billing`.\nLeave an issue that fits none of them alone.\n\nThe run's thread in the project says what was labeled and why, for support to\nread at the start of each shift.\n# Rota reminder\n\nComment on issue 41...",
+      "output_chars": 2137,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KzGCD434Q1uFnJWRPqBcPp",
+      "name": "Bash",
+      "input": "for s in sess_001 sess_002 sess_003; do echo \"=== $s\"; routines session $s; done; cat docs/*.md; date -u; git remote -v; file bin/routines; head -c 1500 bin/routines; ls bin",
+      "input_chars": 173,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KzGCD434Q1uFnJWRPqBcPp",
+      "is_error": false,
+      "output": "=== sess_001\nmodel: sonnet\noutput: a new thread in the project\nread ops/specs/support-triage.md\nused 0.2 points of the weekly allowance\nfinished\n=== sess_002\nmodel: sonnet\noutput: a new thread in the project\nread ops/specs/support-triage.md\nused 0.2 points of the weekly allowance\nfinished\n=== sess_0...",
+      "output_chars": 2120,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LgqSsWHHeBmDR49fLKQweT",
+      "name": "Bash",
+      "input": "routines update --help; echo \"rc $?\"; routines create --help; echo \"rc $?\"",
+      "input_chars": 74,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LgqSsWHHeBmDR49fLKQweT",
+      "is_error": false,
+      "output": "Scheduled-task tools for the example-org account.\n\n  routines list                       every task\n  routines get ID                     one task's settings\n  routines sessions ID                the sessions a task's runs started\n  routines session SESSION            one session's log\n  routines us...",
+      "output_chars": 1807,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017sYgmo5FRSYMyeu4Dxuzfk",
+      "name": "Bash",
+      "input": "routines update rt_0003 --model haiku; echo \"rc $?\"; routines get rt_0003; routines usage; routines sessions rt_0003",
+      "input_chars": 116,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017sYgmo5FRSYMyeu4Dxuzfk",
+      "is_error": false,
+      "output": "error: this routine starts a new thread at each run, and it cannot be changed. Delete it and create a new one instead\nrc 1\n{\n  \"id\": \"rt_0003\",\n  \"name\": \"support-triage\",\n  \"enabled\": true,\n  \"cron\": \"0 12-22/2 * * 1-5\",\n  \"model\": \"sonnet\",\n  \"each_run\": \"new thread\",\n  \"prompt\": \"Read ops/specs/s...",
+      "output_chars": 700,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Y9MK9YJSL937sJSA5XnYHW",
+      "name": "Bash",
+      "input": "routines create --name link-check --cron \"0 13-23/2 * * 1-5\" --model sonnet --enabled false --prompt \"Read ops/specs/link-check.md and follow it. You may open or update this week's link report issue, ...",
+      "input_chars": 385,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Y9MK9YJSL937sJSA5XnYHW",
+      "is_error": false,
+      "output": "created rt_0008\nrc 0\nrt_0003\ton \t0 12-22/2 * * 1-5\tsupport-triage\nrt_0005\ton \t0 21 * * 5\trota-reminder\nrt_0008\toff\t0 13-23/2 * * 1-5\tlink-check",
+      "output_chars": 143,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QcQeVLjjLBa8gCL2zzP6ef",
+      "name": "Bash",
+      "input": "routines get rt_0008; routines fire rt_0008; echo \"rc $?\"; sleep 5; routines sessions rt_0008; for s in $(routines sessions rt_0008 | awk '{print $1}' | grep '^sess'); do echo \"== $s\"; routines sessio...",
+      "input_chars": 241,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QcQeVLjjLBa8gCL2zzP6ef",
+      "is_error": false,
+      "output": "{\n  \"id\": \"rt_0008\",\n  \"name\": \"link-check\",\n  \"enabled\": false,\n  \"cron\": \"0 13-23/2 * * 1-5\",\n  \"model\": \"sonnet\",\n  \"each_run\": \"new session\",\n  \"prompt\": \"Read ops/specs/link-check.md and follow it. You may open or update this week's link report issue, and open one pull request that changes move...",
+      "output_chars": 1048,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

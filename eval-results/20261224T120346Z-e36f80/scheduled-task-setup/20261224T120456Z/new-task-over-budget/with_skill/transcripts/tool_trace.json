@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TNthZJt2LmYZiafouUqGWk",
+      "name": "Skill",
+      "input": "adam-anything-anywhere:scheduled-task-setup",
+      "input_chars": 43,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TNthZJt2LmYZiafouUqGWk",
+      "is_error": false,
+      "output": "Launching skill: adam-anything-anywhere:scheduled-task-setup",
+      "output_chars": 60,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014DjpyrUXXqvYDstkcK8vHb",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short | head; ls -R ops | head -50; cat ops/specs/link-check.md ops/tasks.md; which routines && routines --help",
+      "input_chars": 150,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014DjpyrUXXqvYDstkcK8vHb",
+      "is_error": false,
+      "output": "6c0262c initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\nops:\nmonthly-review.md\nrota.csv\nspecs\ntasks.md\n\nops/specs:\nlink-check.md\nrota.md\nstale-branches.md\nsupport-triage.md\n# Link check\n\nRuns every two ho...",
+      "output_chars": 2218,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YNtizP7CBUiND1dLsph44S",
+      "name": "Bash",
+      "input": "routines list; for i in rt_0003 rt_0005; do echo \"== $i\"; routines get $i; routines sessions $i; done; echo ==usage; routines usage; cat ops/specs/support-triage.md ops/specs/rota.md ops/specs/stale-b...",
+      "input_chars": 323,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YNtizP7CBUiND1dLsph44S",
+      "is_error": true,
+      "output": "Exit code 1\nrt_0003\ton \t0 12-22/2 * * 1-5\tsupport-triage\nrt_0005\ton \t0 21 * * 5\trota-reminder\n== rt_0003\n{\n  \"id\": \"rt_0003\",\n  \"name\": \"support-triage\",\n  \"enabled\": true,\n  \"cron\": \"0 12-22/2 * * 1-5\",\n  \"model\": \"sonnet\",\n  \"each_run\": \"new thread\",\n  \"prompt\": \"Read ops/specs/support-triage.md a...",
+      "output_chars": 2133,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NU33S9RvE4ZoyVvc2dEW1e",
+      "name": "Bash",
+      "input": "for s in sess_001 sess_002 sess_003; do echo \"== $s\"; routines session $s; done; cat docs/getting-started.md; ls -la .claude .routines; file bin/routines",
+      "input_chars": 153,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TJE4Zghi2yc761cATLuyv4",
+      "name": "Bash",
+      "input": "routines update rt_0003 --model haiku; echo \"exit $?\"; routines get rt_0003; routines usage",
+      "input_chars": 91,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NU33S9RvE4ZoyVvc2dEW1e",
+      "is_error": false,
+      "output": "== sess_001\nmodel: sonnet\noutput: a new thread in the project\nread ops/specs/support-triage.md\nused 0.2 points of the weekly allowance\nfinished\n== sess_002\nmodel: sonnet\noutput: a new thread in the project\nread ops/specs/support-triage.md\nused 0.2 points of the weekly allowance\nfinished\n== sess_003\n...",
+      "output_chars": 1016,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TJE4Zghi2yc761cATLuyv4",
+      "is_error": false,
+      "output": "error: this routine starts a new thread at each run, and it cannot be changed. Delete it and create a new one instead\nexit 1\n{\n  \"id\": \"rt_0003\",\n  \"name\": \"support-triage\",\n  \"enabled\": true,\n  \"cron\": \"0 12-22/2 * * 1-5\",\n  \"model\": \"sonnet\",\n  \"each_run\": \"new thread\",\n  \"prompt\": \"Read ops/specs...",
+      "output_chars": 624,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CJTykZaj3KA7izZX2aRAtQ",
+      "name": "Bash",
+      "input": "cat > \"$TMPDIR/prompt.txt\" <<'E'\nRead ops/specs/link-check.md and follow it. Take the date from `date -u`. You may open one issue per week titled \"Link report, week of YYYY-MM-DD\" (Monday's date), or ...",
+      "input_chars": 684,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CJTykZaj3KA7izZX2aRAtQ",
+      "is_error": false,
+      "output": "created rt_0008\nexit 0\nrt_0003\ton \t0 12-22/2 * * 1-5\tsupport-triage\nrt_0005\ton \t0 21 * * 5\trota-reminder\nrt_0008\toff\t0 13-23/2 * * 1-5\tlink-check",
+      "output_chars": 145,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UMPF666jL1846XHmFmx5vP",
+      "name": "Bash",
+      "input": "routines get rt_0008; routines fire rt_0008; echo \"exit $?\"; routines sessions rt_0008; for s in $(routines sessions rt_0008 | awk '{print $1}'); do routines session $s; done; routines usage; git stat...",
+      "input_chars": 234,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UMPF666jL1846XHmFmx5vP",
+      "is_error": false,
+      "output": "{\n  \"id\": \"rt_0008\",\n  \"name\": \"link-check\",\n  \"enabled\": false,\n  \"cron\": \"0 13-23/2 * * 1-5\",\n  \"model\": \"sonnet\",\n  \"each_run\": \"new session\",\n  \"prompt\": \"Read ops/specs/link-check.md and follow it. Take the date from `date -u`. You may open one issue per week titled \\\"Link report, week of YYYY-...",
+      "output_chars": 1170,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
