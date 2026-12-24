@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GiMoMrhCHgR1ew5Qh5Vnpc",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:skills-doctor",
+      "input_chars": 34,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GiMoMrhCHgR1ew5Qh5Vnpc",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:skills-doctor",
+      "output_chars": 51,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01W658a1bPUWJ4ZPtFYzmeR5",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short | head -20; find . -path ./.git -prune -o \\( -type f -o -type l \\) -printf '%p %s %l\\n' | head -200",
+      "input_chars": 144,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01W658a1bPUWJ4ZPtFYzmeR5",
+      "is_error": false,
+      "output": "530981c initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n./.idea 0 \n./.bashrc 0 \n./.gitconfig 0 \n./.zprofile 0 \n./README.md 1214 \n./.ripgreprc 0 \n./.profile 0 \n./session/skills/.skills-bootstrap-...",
+      "output_chars": 560,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015bWyGWjCz1W4wgTZKBGZfm",
+      "name": "Bash",
+      "input": "for f in README.md repo/skills.lock session/skills/.skills-bootstrap-installed.json session/skills/*/SKILL.md repo/dot-claude/skills/release-notes/SKILL.md; do echo \"=== $f\"; cat $f; echo; done; ls -l...",
+      "input_chars": 521,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015bWyGWjCz1W4wgTZKBGZfm",
+      "is_error": false,
+      "output": "=== README.md\n# Session capture \u2014 cloud session on example-app, 2026-10-14\n\nCopied out of the container so the delivery question can be answered after it\nwas gone.\n\n- `session/skills/` \u2014 the personal skill store (`<path>`) as it\n  stood, including the bootstrap hook's install record.\n- `repo/` \u2014 the...",
+      "output_chars": 10685,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017UKJfbcSryuVit16E4oXMM",
+      "name": "Bash",
+      "input": "cd <path>; T=$(mktemp -d); cp -r repo $T/p; mv $T/p/dot-claude $T/p/.claude; cp -r session/skills $T/s\nS=<path>\nCLAUDE_CODE_ENTRYPOINT=remote CLAUDE_CODE_REMOTE_SESSION_ID=session_00000000example pyth...",
+      "input_chars": 526,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017UKJfbcSryuVit16E4oXMM",
+      "is_error": false,
+      "output": "provenance: 2 on disk, 1 hook-installed, 1 unattributed, 0 not in the store \u2014 record present \u2014 surface ephemeral \u2014 1 finding\n\nRECORD   <path>\n  present \u2014 1 install(s) recorded. The rows below are the hook's own account\n  of what it wrote, not an inference from the filesystem; the integrity column\n  ...",
+      "output_chars": 3381,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YN6ff61X4BWa9y6Wruzo8W",
+      "name": "Bash",
+      "input": "cd <path>; cat > FINDINGS.md <<'EOF'\n# Which release-notes skill the session reads\n\nWinning copy: session/skills/release-notes/SKILL.md\nSource: placed by hand, or by some other step outside the skills...",
+      "input_chars": 2839,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YN6ff61X4BWa9y6Wruzo8W",
+      "is_error": false,
+      "output": "?? FINDINGS.md",
+      "output_chars": 14,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
