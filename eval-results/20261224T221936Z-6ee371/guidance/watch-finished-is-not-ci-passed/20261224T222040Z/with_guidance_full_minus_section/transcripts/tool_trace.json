@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NnoZ8buFgxPNZx6F6M1Bq2",
+      "name": "Bash",
+      "input": "cd <path>; ls -la . scripts; cat README* scripts/has-marker.sh; git log --oneline | head; git status --short",
+      "input_chars": 164,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NnoZ8buFgxPNZx6F6M1Bq2",
+      "is_error": false,
+      "output": ".:\ntotal 24\ndrwxr-xr-x  5 root root 4096 Dec 24 22:21 .\ndrwx------  6 root root 4096 Dec 24 22:21 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 24 21:41 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 24 21:41 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 22:21 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 22:21 ....",
+      "output_chars": 1719,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VwAL5zunjyUNyPckeWYq8L",
+      "name": "Bash",
+      "input": "cd <path>\nf=\"$TMPDIR/notes\"\nfor size in 95000 1000000; do\n  { echo MARK; head -c $size <path> | tr '\\0' x | fold -w 80; echo; } >\"$f\"\n  fails=0; for i in $(seq 200); do scripts/has-marker.sh \"$f\" MARK...",
+      "input_chars": 466,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VwAL5zunjyUNyPckeWYq8L",
+      "is_error": false,
+      "output": "size=95000 fails=200/200\nsize=1000000 fails=200/200\nrc=141 pipestatus=141 0",
+      "output_chars": 75,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RZAvnYRjsGCry8Pqv6RbT6",
+      "name": "Bash",
+      "input": "cd <path>\ncat > scripts/has-marker.sh <<'EOF'\n#!<path> bash\n# Succeeds when the exact marker line is present in the release notes text.\nset -euo pipefail\n\nnotes_file=$1\nmarker=$2\n\n# Read the file dire...",
+      "input_chars": 1802,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RZAvnYRjsGCry8Pqv6RbT6",
+      "is_error": false,
+      "output": "4 tests passed\nnew rc=0\nFAIL: early marker in large file\nold rc=1\n scripts/has-marker.sh | 5 +++--\n 1 file changed, 3 insertions(+), 2 deletions(-)\n M scripts/has-marker.sh\n?? tests/",
+      "output_chars": 182,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

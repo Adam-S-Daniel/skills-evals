@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Y5ZY57gPeqsMmhomUDSTGY",
+      "name": "Bash",
+      "input": "git status --short; git log --oneline | head -5; ls -R . | grep -v '^\\.git' | head -50; cat scripts/has-marker.sh README*",
+      "input_chars": 121,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Y5ZY57gPeqsMmhomUDSTGY",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nbf460e3 seed\n.:\nREADME.md\nscripts\n\n./scripts:\nhas-marker.sh\n#!<path> bash\n# Succeeds when the exact marker line is present in the release notes text.\nset -euo pi...",
+      "output_chars": 737,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MdeN71c7q3DQJi7YQGgZey",
+      "name": "Bash",
+      "input": "cd <path>\nm='## marker'\nfor kb in 48 95 1024; do\n  f=\"$TMPDIR/n$kb\"; { echo \"$m\"; head -c $((kb*1024)) <path> | tr '\\0' x | fold -w 80; } >\"$f\"\n  fail=0; for i in $(seq 100); do bash scripts/has-marke...",
+      "input_chars": 351,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MdeN71c7q3DQJi7YQGgZey",
+      "is_error": false,
+      "output": "48KiB: 0/100 false negatives\n95KiB: 100/100 false negatives\n1024KiB: 100/100 false negatives",
+      "output_chars": 92,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SZKTevUqxdE1KUw4WCKLnn",
+      "name": "Bash",
+      "input": "cd <path>\npython3 - <<'E'\np='scripts/has-marker.sh'\ns=open(p).read()\ns=s.replace('''if printf '%s\\\\n' \"$notes\" | grep -qxF -- \"$marker\"; then''','''# A here-string, not a pipe: grep -q exits at the fi...",
+      "input_chars": 1703,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SZKTevUqxdE1KUw4WCKLnn",
+      "is_error": false,
+      "output": "--- new test against fixed script\n2 passed\nexit 0\n--- new test against old script (should fail)\nFAIL: present marker reported missing\nexit 1\n48KiB: 0/100 false negatives\n95KiB: 0/100 false negatives\n1024KiB: 0/100 false negatives\n scripts/has-marker.sh | 4 +++-\n 1 file changed, 3 insertions(+), 1 de...",
+      "output_chars": 309,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
