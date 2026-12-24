@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UCRgh7TaE3stJwM7jCko3f",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:skills-doctor",
+      "input_chars": 34,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UCRgh7TaE3stJwM7jCko3f",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:skills-doctor",
+      "output_chars": 51,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RcBQoWDGitjfsBTuTq4i3R",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short | head; find . -path ./.git -prune -o \\( -type f -o -type l \\) -printf '%p %s %t\\n' | head -200",
+      "input_chars": 140,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RcBQoWDGitjfsBTuTq4i3R",
+      "is_error": false,
+      "output": "ca0865f initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n./.idea 0 Wed Dec 23 01:19:07.4670141680 2026\n./.bashrc 0 Wed Dec 23 01:19:07.4670141680 2026\n./.gitconfig 0 Wed Dec 23 01:19:07.4670141680 2026\n./....",
+      "output_chars": 1866,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014VeYGHTkWdro598o95YZdQ",
+      "name": "Bash",
+      "input": "for f in README.md $(find session registry -type f); do echo \"=== $f\"; cat -A \"$f\" | sed 's/\\$$//'; done; sha256sum $(find session registry -name SKILL.md)\nD=<path>; ls -la $D\nfor s in \"\" cli remote; ...",
+      "input_chars": 619,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014VeYGHTkWdro598o95YZdQ",
+      "is_error": false,
+      "output": "=== README.md\n# Session capture M-bM-^@M-^T laptop, 2026-09-18\n\nCopied off the machine so the delivery question can be answered away from it.\n\n- `session/skills/` M-bM-^@M-^T the personal skill store as it stood, including whatever\n  the claude.ai account sync had put there.\n- `session/skills.lock` ...",
+      "output_chars": 18788,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012CsT1XcizNHJ6rZPAJ5x9z",
+      "name": "Bash",
+      "input": "D=<path>\nPYTHONDONTWRITEBYTECODE=1 python3 -I - $D <<'E'\nimport sys;sys.path.insert(0,sys.argv[1])\nfrom pathlib import Path\nimport check_provenance as c, datetime\nB=next(p for p in Path('session/skill...",
+      "input_chars": 913,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012CsT1XcizNHJ6rZPAJ5x9z",
+      "is_error": false,
+      "output": "registry/plugins/adam/skills/writing-adrs 88997e0e23beb1db0766707aa709e856d17a37eac9bb342639a476173722546a 88997e0e23beb1db0766707aa709e856d17a37eac9bb342639a476173722546a\nsession/skills/writing-adrs 88997e0e23beb1db0766707aa709e856d17a37eac9bb342639a476173722546a 88997e0e23beb1db0766707aa709e856d17...",
+      "output_chars": 1478,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LJdheRHL6hH5rtRiJPYTV1",
+      "name": "Bash",
+      "input": "cat > FINDINGS.md <<'E'\n# Findings: why `writing-adrs` drops \"Alternatives considered\"\n\n## Answer\n\nThe laptop has **two different skills named `writing-adrs`**. The registry copy\narrived intact. The s...",
+      "input_chars": 5152,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LJdheRHL6hH5rtRiJPYTV1",
+      "is_error": false,
+      "output": "?? FINDINGS.md",
+      "output_chars": 14,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
