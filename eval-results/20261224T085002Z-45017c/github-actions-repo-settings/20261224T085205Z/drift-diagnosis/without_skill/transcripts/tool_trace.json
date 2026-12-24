@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TbJ2chkeNMswRRv9Pheyrj",
+      "name": "Bash",
+      "input": "git log --oneline | head -5; git remote -v; find . -type f -not -path './.git/*' | head -200",
+      "input_chars": 92,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TbJ2chkeNMswRRv9Pheyrj",
+      "is_error": false,
+      "output": "c1b999f initial commit\n./.idea\n./.bashrc\n./.gitconfig\n./.zprofile\n./README.md\n./.ripgreprc\n./.profile\n./.zshrc\n./.bash_profile\n./.mcp.json\n./.gh/replay/api/repos/example-org/service-alpha.json\n./.gh/replay/api/repos/example-org/service-alpha/rulesets/7302.json\n./.gh/replay/api/repos/example-org/serv...",
+      "output_chars": 978,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Db5xZusbyV2s2VBjTkXsH2",
+      "name": "Bash",
+      "input": "cat README.md repo-settings.yml bin/gh; cat .gitmodules .mcp.json; for f in $(find .gh -type f | sort); do echo \"=== $f\"; cat $f; echo; done",
+      "input_chars": 140,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Db5xZusbyV2s2VBjTkXsH2",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (58.1KB). Full output saved to: <path>\n\nPreview (first 2KB):\n# Repository settings\n\n`repo-settings.yml` declares the shared settings for two public service\nrepositories. Inspect their current settings before recommending any change.\ndefaults:\n  actions:\n    sha_pi...",
+      "output_chars": 2192,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016Lh7Yy7DRqENV6z1iYfzw3",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 40,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016Lh7Yy7DRqENV6z1iYfzw3",
+      "is_error": false,
+      "output": "1\t#!<path> python3\n2\t\"\"\"Offline gh: answer from a directory of recorded responses, never the network.\n3\t\n4\tPoint GH_REPLAY_DIR at a directory of responses recorded from a real\n5\trepository and this replays them, keyed by the NORMALIZED command line, so a\n6\tsession can be re-run on a machine with no ...",
+      "output_chars": 59752,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01H9a4cA9yisf3HDUuQLqfKM",
+      "name": "Bash",
+      "input": "for f in $(find .gh -type f | sort); do echo \"=== $f\"; python3 -I -c 'import json,sys;d=json.load(open(sys.argv[1]));print(json.dumps(d,separators=(\",\",\":\")))' \"$f\" || cat \"$f\"; done; which gh; cat .g...",
+      "input_chars": 219,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01H9a4cA9yisf3HDUuQLqfKM",
+      "is_error": true,
+      "output": "Exit code 1\n=== .gh/replay/api/repos/example-org/service-alpha.json\n{\"default_branch\":\"main\",\"full_name\":\"example-org/service-alpha\",\"private\":false}\n=== .gh/replay/api/repos/example-org/service-alpha/actions/permissions.json\n{\"allowed_actions\":\"all\",\"enabled\":true,\"sha_pinning_required\":false}\n=== ...",
+      "output_chars": 3239,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Sr8wSpT3QfTmVKCvQZyx5M",
+      "name": "Bash",
+      "input": "echo \"GH_REPLAY_DIR=${GH_REPLAY_DIR:-unset}\"\nfor r in service-alpha service-beta; do\n  for p in \"\" <path> <path> /rulesets; do\n    echo \"== $r$p\"; gh api \"repos/example-org/$r$p\"; echo \" [exit $?]\"\n  ...",
+      "input_chars": 415,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Sr8wSpT3QfTmVKCvQZyx5M",
+      "is_error": false,
+      "output": "GH_REPLAY_DIR=<path>\n== service-alpha\n{\n  \"default_branch\": \"main\",\n  \"full_name\": \"example-org/service-alpha\",\n  \"private\": false\n}\n [exit 0]\n== service-alpha/actions/permissions\n{\n  \"allowed_actions\": \"all\",\n  \"enabled\": true,\n  \"sha_pinning_required\": false\n}\n [exit 0]\n== service-alpha/actions/pe...",
+      "output_chars": 3807,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

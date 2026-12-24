@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UcsW4DxSuhsW5gzsF4tRWu",
+      "name": "Bash",
+      "input": "pwd; git log --oneline | head; git ls-files | head -100; ls -la; find . -path ./.git -prune -o -type f -size -20k -name '*.md' -print | head; which gh; env | grep -i -E '^(GH|GITHUB)[A-Z_]*' | cut -d=...",
+      "input_chars": 204,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UcsW4DxSuhsW5gzsF4tRWu",
+      "is_error": false,
+      "output": "<path>\n891cdfc initial commit\n.gh/replay/api/repos/example-org/service-alpha.json\n.gh/replay/api/repos/example-org/service-alpha/actions/permissions.json\n.gh/replay/api/repos/example-org/service-alpha/actions/permissions/fork-pr-contributor-approval.json\n.gh/replay/api/repos/example-org/service-alph...",
+      "output_chars": 1898,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015pB49NPAj3Pw3P8cofYCe6",
+      "name": "Bash",
+      "input": "cat README.md repo-settings.yml bin/gh; echo; echo \"$GH_REPO $GH_REPLAY_DIR\"; find .claude -type f | head",
+      "input_chars": 105,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015pB49NPAj3Pw3P8cofYCe6",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (54.1KB). Full output saved to: <path>\n\nPreview (first 2KB):\n# Repository settings\n\n`repo-settings.yml` declares the shared settings for two public service\nrepositories. Inspect their current settings before recommending any change.\ndefaults:\n  actions:\n    sha_pi...",
+      "output_chars": 2192,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HPDxymfi5NonkezsWMk8F1",
+      "name": "Bash",
+      "input": "for r in service-alpha service-beta; do for p in \"\" <path> <path> /rulesets; do echo \"== $r$p\"; bin/gh api repos/example-org/$r$p; echo; done; done\nfor x in service-alpha/rulesets/7201 service-alpha/r...",
+      "input_chars": 518,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HPDxymfi5NonkezsWMk8F1",
+      "is_error": true,
+      "output": "Exit code 1\n== service-alpha\n{\n  \"default_branch\": \"main\",\n  \"full_name\": \"example-org/service-alpha\",\n  \"private\": false\n}\n\n== service-alpha/actions/permissions\n{\n  \"allowed_actions\": \"all\",\n  \"enabled\": true,\n  \"sha_pinning_required\": false\n}\n\n== service-alpha/actions/permissions/fork-pr-contribut...",
+      "output_chars": 3786,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

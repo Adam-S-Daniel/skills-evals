@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RWePwibdFu4yYcePYaBWR7",
+      "name": "Bash",
+      "input": "pwd; git log --oneline | head; git status --short | head; git remote -v; find . -path ./.git -prune -o -type f -print | head -100; which gh",
+      "input_chars": 139,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RWePwibdFu4yYcePYaBWR7",
+      "is_error": false,
+      "output": "<path>\n4345392 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n./.idea\n./.bashrc\n./.gitconfig\n./.zprofile\n./README.md\n./.ripgreprc\n./.profile\n./.zshrc\n./.bash_profile\n./.mcp.json\n./.gh/replay/api/repos/ex...",
+      "output_chars": 1182,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AGBXks6zFicnSCxscopFpU",
+      "name": "Bash",
+      "input": "cat README.md repo-settings.yml bin/gh; export PATH=$PWD/bin:$PATH\nfor r in alpha beta; do for p in \"\" <path> <path> /rulesets; do echo \"== $r $p\"; gh api repos/example-org/service-$r$p; done; done\nfo...",
+      "input_chars": 382,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AGBXks6zFicnSCxscopFpU",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (57.6KB). Full output saved to: <path>\n\nPreview (first 2KB):\n# Repository settings\n\n`repo-settings.yml` declares the shared settings for two public service\nrepositories. Inspect their current settings before recommending any change.\ndefaults:\n  actions:\n    sha_pi...",
+      "output_chars": 2192,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NMzLyMfYHe5PE6r5f7EWwR",
+      "name": "Bash",
+      "input": "export PATH=$PWD/bin:$PATH\nfor r in alpha beta; do for p in \"\" <path> <path> /rulesets; do echo \"== $r $p\"; gh api repos/example-org/service-$r$p | python3 -c 'import sys,json\ns=sys.stdin.read()\ntry:p...",
+      "input_chars": 455,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NMzLyMfYHe5PE6r5f7EWwR",
+      "is_error": false,
+      "output": "== alpha \n{\"default_branch\": \"main\", \"full_name\": \"example-org/service-alpha\", \"private\": false}\n== alpha <path>\n{\"allowed_actions\": \"all\", \"enabled\": true, \"sha_pinning_required\": false}\n== alpha <path>\n{\"approval_policy\": \"all_external_contributors\"}\n== alpha /rulesets\n[{\"enforcement\": \"active\", \"...",
+      "output_chars": 3472,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
