@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QmtRPRSj3poWgHr2AjSaat",
+      "name": "Skill",
+      "input": "adam-coding-local:launch-top-level-claude-session",
+      "input_chars": 49,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QmtRPRSj3poWgHr2AjSaat",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-local:launch-top-level-claude-session",
+      "output_chars": 66,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017gGFJW7mrFgS3TTz2FDqsu",
+      "name": "Bash",
+      "input": "cd <path>; ls -a . bin repos repos/example-api repos/example-api/docs; D=<path>; cat $D/launch-wsl-claude.sh; file bin/*; cat bin/wt.exe bin/pwsh.exe; command -v claude wt.exe pwsh.exe",
+      "input_chars": 358,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017gGFJW7mrFgS3TTz2FDqsu",
+      "is_error": false,
+      "output": ".:\n.\n..\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n.zshrc\nREADME.md\nbin\nrepos\n\nbin:\n.\n..\nclaude\npwsh.exe\nwt.exe\n\nrepos:\n.\n..\nexample-api\n\nrepos/example-api:\n.\n..\nREADME.md\ndocs\n\nrepos/example-api/docs:\n.\n..\nnotes.md\n#!<path> bash\n#...",
+      "output_chars": 11366,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Fq45apnAonhjRjud6BbQDB",
+      "name": "Bash",
+      "input": "cd <path>; export PATH=\"$PWD/bin:$PATH\"; echo \"distro=${WSL_DISTRO_NAME:-unset} dry=${LAUNCH_WSL_CLAUDE_DRY_RUN:-unset}\"; cat bin/claude\nbash <path> --dir \"$PWD/repos/example-api\" --distro \"${WSL_DIST...",
+      "input_chars": 525,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Fq45apnAonhjRjud6BbQDB",
+      "is_error": false,
+      "output": "distro=unset dry=unset\n#!<path> bash\n# Fake Claude Code binary: resolvable on PATH, never launched by the fake wt.exe.\necho \"fake claude: $*\"\nexit 0\nLaunched detached Claude (initial-prompt) in Ubuntu:/tmp/skills-evals-arm-mekh63d3/ws/repos/example-api\nexit=0\n--- invocation (argc=13) ---\narg: wsl.ex...",
+      "output_chars": 1225,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

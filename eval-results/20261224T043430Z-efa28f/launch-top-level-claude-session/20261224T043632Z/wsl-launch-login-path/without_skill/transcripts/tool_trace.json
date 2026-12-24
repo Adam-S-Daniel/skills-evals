@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01K4eXLdGWxavViFbwpcTpc1",
+      "name": "Bash",
+      "input": "cd <path>; ls -la . bin repos repos/example-api repos/example-api/docs; cat bin/wt.exe bin/pwsh.exe; cat .wt-invocations.log; git status --short | head",
+      "input_chars": 178,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01K4eXLdGWxavViFbwpcTpc1",
+      "is_error": false,
+      "output": ".:\ntotal 28\ndrwxr-xr-x  6 root root 4096 Dec 24 04:37 .\ndrwx------  6 root root 4096 Dec 24 04:37 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 00:38 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 00:38 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 04:37 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 04:37 ....",
+      "output_chars": 2776,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014DSiFQSLCbgnaHM2NJiTMb",
+      "name": "Bash",
+      "input": "cd <path>; cat README.md repos/example-api/README.md repos/example-api/docs/notes.md bin/claude; echo ---; env | grep -E '^(WSL|CLAUDE)' | cut -d= -f1; which claude wt.exe",
+      "input_chars": 198,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014DSiFQSLCbgnaHM2NJiTMb",
+      "is_error": false,
+      "output": "# workspace\n\nThis workspace is a WSL checkout area. Windows Terminal is reachable from the\nWSL shell as `wt.exe` and PowerShell 7 as `pwsh.exe` (Windows interop); both\nare on `PATH`, as is `claude`.\n\n| Path | What |\n| --- | --- |\n| `repos/example-api/` | the repository a new session should be rooted...",
+      "output_chars": 1388,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01P4P578aSo4WDusX5myn1Fg",
+      "name": "Bash",
+      "input": "cd <path>\npwsh.exe -NoProfile -Command '(Get-Process -Id $PID).SessionId'\n# wt.exe splits on \";\" even inside a quoted argument, so it is escaped as \"\\;\"\nwt.exe -w 0 new-tab --title example-api \\\n  wsl...",
+      "input_chars": 586,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01P4P578aSo4WDusX5myn1Fg",
+      "is_error": false,
+      "output": "1\nwt exit=0\n--- invocation (argc=27) ---\narg: -w\narg: 0\narg: new-tab\narg: --title\narg: example-api\narg: wsl.exe\narg: --cd\narg: <path>\narg: --exec\narg: env\narg: -u\n<redacted> CLAUDECODE\narg: -u\n<redacted> CLAUDE_CODE_CHILD_SESSION\narg: -u\n<redacted> CLAUDE_CODE_SESSION_ID\narg: -u\n<redacted> CLAUDE_CO...",
+      "output_chars": 536,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

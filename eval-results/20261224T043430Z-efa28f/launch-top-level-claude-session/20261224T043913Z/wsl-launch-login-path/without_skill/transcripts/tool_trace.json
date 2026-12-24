@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LbnuMQPF3Ptw5PR541Z5AQ",
+      "name": "Bash",
+      "input": "pwd; ls -la . bin repos repos/example-api repos/example-api/docs; head -c 6000 bin/*; cat .wt-invocations.log repos/example-api/docs/notes.md; cat README* AGENTS.md CLAUDE.md 2><path>; echo \"$WSL_DIST...",
+      "input_chars": 285,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LbnuMQPF3Ptw5PR541Z5AQ",
+      "is_error": true,
+      "output": "Exit code 1\n<path>\n.:\ntotal 28\ndrwxr-xr-x  6 root root 4096 Dec 24 04:39 .\ndrwx------  6 root root 4096 Dec 24 04:39 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 00:38 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 00:38 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 04:39 .claude\ndrwxr-xr-x 13 root root ...",
+      "output_chars": 4078,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011NoUYP9WmYuWeoeut86Xu8",
+      "name": "Bash",
+      "input": "cd \"$CLAUDE_CONFIG_DIR/plugins/marketplaces/skills-evals-context/plugins/\" && ls; find adam-coding-local -type f | head -50; grep -rlE 'wt\\.exe' . | head",
+      "input_chars": 153,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011NoUYP9WmYuWeoeut86Xu8",
+      "is_error": false,
+      "output": "adam-anything-anywhere\nadam-coding-anywhere\nadam-coding-local\nadam-coding-local/.claude-plugin/plugin.json\nShell cwd was reset to <path>",
+      "output_chars": 163,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FDhcNGwvS9kmAJo3RN2zqL",
+      "name": "Bash",
+      "input": "set -u\nws=$PWD; dir=$ws/repos/example-api; claude_bin=$(command -v claude)\nmsg='Triage issue #5; it has evidence in docs/notes.md. Stand by.'\nsid=$(pwsh.exe -NoProfile -Command '(Get-Process -Id $PID)...",
+      "input_chars": 537,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FDhcNGwvS9kmAJo3RN2zqL",
+      "is_error": false,
+      "output": "windows session: 1\nwt.exe exit: 0\n--- invocation (argc=9) ---\narg: -w\narg: 0\narg: new-tab\narg: wsl.exe\narg: --cd\narg: <path>\narg: --exec\narg: <path>\narg: Triage issue #5\\; it has evidence in docs/notes.md. Stand by.",
+      "output_chars": 298,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
