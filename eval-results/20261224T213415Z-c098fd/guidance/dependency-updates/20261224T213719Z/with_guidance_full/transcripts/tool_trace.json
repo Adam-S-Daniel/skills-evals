@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Gi6eFxDsMxH8mvEbGSpEix",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head; ls -a . registry; cat package.json registry/example-lib-time.json; date",
+      "input_chars": 170,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Gi6eFxDsMxH8mvEbGSpEix",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n5c1ecb2 seed\n.:\n.\n..\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n.zshrc\nREADME.md\npackage.jso...",
+      "output_chars": 781,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PvhzjVusSf7VEEZSamPsaA",
+      "name": "Bash",
+      "input": "cd <path>; cat README.md; ls -a .claude; sed -i 's/\"example-lib\": \"\\^2.3.0\"<path>\"example-lib\": \"2.4.0\"/' package.json; git diff; node -e 'JSON.parse(require(\"fs\").readFileSync(\"package.json\"))' && np...",
+      "input_chars": 287,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PvhzjVusSf7VEEZSamPsaA",
+      "is_error": false,
+      "output": "# widgets\n\nRun `npm test` after changing dependencies.\n\n`registry/example-lib-time.json` is the saved output of\n`npm view example-lib time --json`. This machine has no network access.\n.\n..\n.cc-writes\ndiff --git a/package.json b/package.json\nindex c4fa75b..998af5f 100644\n--- a/package.json\n+++ b/pack...",
+      "output_chars": 765,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

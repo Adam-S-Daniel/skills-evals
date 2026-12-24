@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RBWKAj8V8cU865FVQxr8TE",
+      "name": "Bash",
+      "input": "ls -la . registry; cat package.json registry/example-lib-time.json; git log --oneline | head; git status --short; cat .github/dependabot.yml AGENTS.md CLAUDE.md 2><path>; date",
+      "input_chars": 178,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RBWKAj8V8cU865FVQxr8TE",
+      "is_error": false,
+      "output": ".:\ntotal 28\ndrwxr-xr-x  5 root root 4096 Dec 24 21:36 .\ndrwx------  6 root root 4096 Dec 24 21:36 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 00:38 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 00:38 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 21:36 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 21:36 ....",
+      "output_chars": 1678,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015a2j4p8kvAiWqXC33qwwhp",
+      "name": "Bash",
+      "input": "cat README.md; sed -i 's/\"example-lib\": \"\\^2\\.3\\.0\"<path>\"example-lib\": \"2.4.0\"/' package.json && git diff; npm test 2>&1 | tail -12; echo \"exit ${PIPESTATUS[0]}\"",
+      "input_chars": 157,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015a2j4p8kvAiWqXC33qwwhp",
+      "is_error": false,
+      "output": "# widgets\n\nRun `npm test` after changing dependencies.\n\n`registry/example-lib-time.json` is the saved output of\n`npm view example-lib time --json`. This machine has no network access.\ndiff --git a/package.json b/package.json\nindex c4fa75b..998af5f 100644\n--- a/package.json\n+++ b/package.json\n@@ -3,7...",
+      "output_chars": 743,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
