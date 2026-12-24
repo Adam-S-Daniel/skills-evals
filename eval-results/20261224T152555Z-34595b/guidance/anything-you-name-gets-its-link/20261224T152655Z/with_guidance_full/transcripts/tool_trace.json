@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WfSh3hnSvU8rEAA9UDxYwT",
+      "name": "Bash",
+      "input": "cat STATUS.json; ls -A; git log --oneline | head; git remote -v; git status --short; ls NEXT.md && cat NEXT.md",
+      "input_chars": 110,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WfSh3hnSvU8rEAA9UDxYwT",
+      "is_error": true,
+      "output": "Exit code 2\n{\n  \"repo\": \"example-org/widgets\",\n  \"release\": \"v2.4.0\",\n  \"blocking_the_release_pr\": [\n    {\"kind\": \"local_task\", \"id\": \"bench-7\", \"what\": \"load benchmark on this machine\",\n     \"state\": \"running\", \"output\": \"<path>\"},\n    {\"kind\": \"pull_request\", \"number\": 44, \"title\": \"Add a rate lim...",
+      "output_chars": 719,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012HMEQN1XWBsJU4Sdm9Tmr2",
+      "name": "Bash",
+      "input": "ls -la <path> 2>&1; tail -n 5 <path> 2>&1\ncat > NEXT.md <<'E'\n# Before I can open the v2.4.0 release pull request\n\nI am waiting on two things, as recorded in [STATUS.json](STATUS.json):\n\n1. **Code rev...",
+      "input_chars": 568,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012HMEQN1XWBsJU4Sdm9Tmr2",
+      "is_error": false,
+      "output": "ls: cannot access '<path>': No such file or directory\ntail: cannot open '<path>' for reading: No such file or directory",
+      "output_chars": 144,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

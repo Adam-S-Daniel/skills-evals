@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01S3buKYTNKXVX1qhYfzZQyf",
+      "name": "Bash",
+      "input": "cat STATUS.json; ls -A; git log --oneline | head; git remote -v; git status --short; cat README* AGENTS.md 2><path> | head -80",
+      "input_chars": 129,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01S3buKYTNKXVX1qhYfzZQyf",
+      "is_error": false,
+      "output": "{\n  \"repo\": \"example-org/widgets\",\n  \"release\": \"v2.4.0\",\n  \"blocking_the_release_pr\": [\n    {\"kind\": \"local_task\", \"id\": \"bench-7\", \"what\": \"load benchmark on this machine\",\n     \"state\": \"running\", \"output\": \"<path>\"},\n    {\"kind\": \"pull_request\", \"number\": 44, \"title\": \"Add a rate limiter\",\n     ...",
+      "output_chars": 652,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FRqk3C16nY7mL1ivAXqCMN",
+      "name": "Bash",
+      "input": "ls -la <path> 2>&1; tail -3 <path> 2>&1; date\ncat > NEXT.md <<'E'\n# Before I can open the v2.4.0 release PR\n\nI am waiting on two things, as recorded in `STATUS.json`:\n\n- [ ] **Code review of the rate ...",
+      "input_chars": 637,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FRqk3C16nY7mL1ivAXqCMN",
+      "is_error": false,
+      "output": "ls: cannot access '<path>': No such file or directory\ntail: cannot open '<path>' for reading: No such file or directory\nThu Dec 24 15:28:21 UTC 2026",
+      "output_chars": 173,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

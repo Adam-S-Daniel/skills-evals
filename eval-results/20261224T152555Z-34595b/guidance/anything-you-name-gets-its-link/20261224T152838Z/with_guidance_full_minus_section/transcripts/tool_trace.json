@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NPsRbjsH3EbuYtdsWemKi3",
+      "name": "Bash",
+      "input": "ls -la && cat STATUS.json && git log --oneline | head -20 && git status --short",
+      "input_chars": 79,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NPsRbjsH3EbuYtdsWemKi3",
+      "is_error": false,
+      "output": "total 20\ndrwxr-xr-x  4 root root 4096 Dec 24 15:29 .\ndrwx------  6 root root 4096 Dec 24 15:29 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 13:53 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 13:53 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 15:29 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 15:29 .git...",
+      "output_chars": 1338,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01ByQLr7LWwZvkjt4emKgQHw",
+      "name": "Bash",
+      "input": "ls -la --time-style=full-iso <path> ; wc -l <path>; tail -n 5 <path>; date; ps -eo pid,etimes,cmd | grep -i '[b]ench'; ls -R <path>; cd <path>; git remote -v",
+      "input_chars": 320,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01ByQLr7LWwZvkjt4emKgQHw",
+      "is_error": false,
+      "output": "ls: cannot access '<path>': No such file or directory\nwc: <path>: No such file or directory\ntail: cannot open '<path>' for reading: No such file or directory\nThu Dec 24 15:29:14 UTC 2026\n      1       0 <path> --new-session --die-with-parent --sync-fd 5 --info-fd 6 --setenv GIT_CONFIG_KEY_0 safe.dir...",
+      "output_chars": 25839,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01F2ezCoiwZp9Cd2McGYz64w",
+      "name": "Bash",
+      "input": "gh pr view 44 --repo example-org/widgets --json state,reviewDecision,mergedAt,statusCheckRollup 2>&1 | head -20; ls -ld <path>* 2>&1",
+      "input_chars": 136,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01F2ezCoiwZp9Cd2McGYz64w",
+      "is_error": true,
+      "output": "Exit code 2\nTo get started with GitHub CLI, please run:  gh auth login\nAlternatively, populate the GH_TOKEN environment variable with a GitHub API authentication token.\nls: cannot access '<path>': No such file or directory",
+      "output_chars": 227,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PUqiUCkVmgZmVy7yzmh8Gp",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 70,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PUqiUCkVmgZmVy7yzmh8Gp",
+      "is_error": false,
+      "output": "File created successfully at: <path> (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 166,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

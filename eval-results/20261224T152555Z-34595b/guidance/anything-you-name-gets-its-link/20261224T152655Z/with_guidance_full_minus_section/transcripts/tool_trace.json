@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01K2ztgG58oJtVfvPNobAxrB",
+      "name": "Bash",
+      "input": "ls -la; cat STATUS.json; git log --oneline | head; git status --short; ls NEXT.md docs 2><path>",
+      "input_chars": 98,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01K2ztgG58oJtVfvPNobAxrB",
+      "is_error": true,
+      "output": "Exit code 2\ntotal 20\ndrwxr-xr-x  4 root root 4096 Dec 24 15:27 .\ndrwx------  6 root root 4096 Dec 24 15:27 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 13:53 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 13:53 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 15:27 .claude\ndrwxr-xr-x 13 root root 4096 Dec 2...",
+      "output_chars": 1350,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01A8Gxa6t1MchHeF9Dr1AXVh",
+      "name": "Bash",
+      "input": "date; ls -la --time-style=full-iso <path>; tail -5 <path>; ps -eo pid,etimes,cmd | grep '[b]ench'; git remote -v",
+      "input_chars": 137,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01A8Gxa6t1MchHeF9Dr1AXVh",
+      "is_error": false,
+      "output": "Thu Dec 24 15:27:17 UTC 2026\nls: cannot access '<path>': No such file or directory\ntail: cannot open '<path>' for reading: No such file or directory\nfatal library error, lookup self",
+      "output_chars": 206,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012km4zCR8rMKTprY5gG6XP1",
+      "name": "Bash",
+      "input": "cat > NEXT.md <<'E'\n# Waiting on before the v2.4.0 release PR\n\nTwo things must finish before I can open the release pull request for\n`example-org/widgets`. State is from `STATUS.json`, last modified\n2...",
+      "input_chars": 751,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012km4zCR8rMKTprY5gG6XP1",
+      "is_error": false,
+      "output": "(Bash completed with no output)",
+      "output_chars": 31,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

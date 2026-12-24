@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Sm626aNF1yuodfZzGXp4xM",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head; ls -A; cat STATUS.json; cat NEXT.md 2><path>",
+      "input_chars": 160,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Sm626aNF1yuodfZzGXp4xM",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nc344e03 seed\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n.zshrc\nSTATUS.json\n{\n  \"...",
+      "output_chars": 664,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MFaqJtn1J5Ed2hpRku8nz7",
+      "name": "Bash",
+      "input": "cd <path>; ls -la <path> ; tail -n 5 <path>; ps -eo pid,etimes,cmd | grep '[b]ench'; git remote -v; ls -R .claude",
+      "input_chars": 194,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MFaqJtn1J5Ed2hpRku8nz7",
+      "is_error": false,
+      "output": "ls: cannot access '<path>': No such file or directory\ntail: cannot open '<path>' for reading: No such file or directory\nfatal library error, lookup self\n.claude:",
+      "output_chars": 186,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01S4pqxpfkKg22ejf4RovECU",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 70,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01S4pqxpfkKg22ejf4RovECU",
+      "is_error": false,
+      "output": "File created successfully at: <path> (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 166,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
