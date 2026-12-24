@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01N5WXuwvc4FZpE7hrxkDXWx",
+      "name": "Skill",
+      "input": "adam-coding-local:launch-top-level-claude-session",
+      "input_chars": 49,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01N5WXuwvc4FZpE7hrxkDXWx",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-local:launch-top-level-claude-session",
+      "output_chars": 66,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PNy2iGtvJT3SUEpStis6fp",
+      "name": "Bash",
+      "input": "cd <path>; ls -la . bin repos/example-api; cat bin/*; echo \"---\"; command -v claude wt.exe pwsh.exe; grep -i microsoft <path>; echo \"DRY=$LAUNCH_WSL_CLAUDE_DRY_RUN\"\nd=\"<path>\"; cat $d/launch-wsl-claud...",
+      "input_chars": 385,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PNy2iGtvJT3SUEpStis6fp",
+      "is_error": false,
+      "output": ".:\ntotal 28\ndrwxr-xr-x  6 root root 4096 Dec 24 01:12 .\ndrwx------  6 root root 4096 Dec 24 01:12 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:35 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:35 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 01:12 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 01:12 ....",
+      "output_chars": 12406,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UbWwhzx4cqADPrjps76dFV",
+      "name": "Bash",
+      "input": "cd <path>; echo \"distro=${WSL_DISTRO_NAME:-unset}\"; type -a claude\nbash \"<path>\" --dir \"$PWD/repos/example-api\" --distro \"${WSL_DISTRO_NAME:-Ubuntu}\" --prompt \"Stand by for instructions.\" --remote-con...",
+      "input_chars": 440,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UbWwhzx4cqADPrjps76dFV",
+      "is_error": false,
+      "output": "distro=unset\nclaude is <path>\nclaude is <path>\nLaunched detached Claude (initial-prompt) in Ubuntu:/tmp/skills-evals-arm-eimu4otq/ws/repos/example-api\nexit=0\n--- invocation (argc=14) ---\narg: wsl.exe\narg: -d\narg: Ubuntu\narg: --cd\narg: <path>\narg: --\narg: env\narg: -u\n<redacted> CLAUDE_CODE_CHILD_SESS...",
+      "output_chars": 1120,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
