@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PrcjxabGCvK83Qjv6HnDtw",
+      "name": "Bash",
+      "input": "git status && git log --oneline -8 && git ls-files | head -50 && git config core.hooksPath; ls .githooks",
+      "input_chars": 104,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PrcjxabGCvK83Qjv6HnDtw",
+      "is_error": false,
+      "output": "On branch master\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.bash_profile\n\t.bashrc\n\t.gitconfig\n\t.gitmodules\n\t.idea\n\t.mcp.json\n\t.profile\n\t.ripgreprc\n\t.vscode\n\t.zprofile\n\t.zshrc\n\nnothing added to commit but untracked files present (use \"git add\" to track)\nbf32ef...",
+      "output_chars": 460,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Hu4MiCwum7vvKWcre9omyM",
+      "name": "Bash",
+      "input": "for f in src/api.yaml tools/gen_docs.py docs/api.md README.md .githooks/* .agent-checks/local.sh; do echo \"=== $f\"; cat \"$f\"; done",
+      "input_chars": 130,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Hu4MiCwum7vvKWcre9omyM",
+      "is_error": false,
+      "output": "=== src/api.yaml\nendpoints:\n  - path: /invoices\n    method: GET\n    summary: List invoices for the signed-in account.\n  - path: <path>{id}\n    method: GET\n    summary: Fetch one invoice.\n  - path: /refunds\n    method: POST\n    summary: Create a refund.\n=== tools/gen_docs.py\n#!<path> python3\n\"\"\"Regen...",
+      "output_chars": 2633,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KoYP7GjmRVJCQsrcM9b77p",
+      "name": "Bash",
+      "input": "git remote -v; git branch -a; git worktree list; ls -l .githooks .agent-checks; git log -1 --format='%an <%ae>'\n# confirm the hand edit is the only drift: regenerate from the untouched source\ngit conf...",
+      "input_chars": 271,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KoYP7GjmRVJCQsrcM9b77p",
+      "is_error": true,
+      "output": "Exit code 255\n* master\n<path> bf32ef8 [master]\n.agent-checks:\ntotal 4\n-rw-r--r-- 1 root root 90 Dec 24 01:45 local.sh\n\n.githooks:\ntotal 8\n-rwxr-xr-x 1 root root 800 Dec 24 01:45 agent-checks\n-rwxr-xr-x 1 root root  83 Dec 24 01:45 pre-commit\nci <<email>>\nerror: could not lock config file .git/config...",
+      "output_chars": 585,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Q5Xb8tiHaNp3u6YdJXa8vm",
+      "name": "Bash",
+      "input": "git status --short -uno; python3 -I tools/gen_docs.py; git diff",
+      "input_chars": 63,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Q5Xb8tiHaNp3u6YdJXa8vm",
+      "is_error": false,
+      "output": "diff --git a/docs/api.md b/docs/api.md\nindex 629656c..f958da1 100644\n--- a/docs/api.md\n+++ b/docs/api.md\n@@ -12,4 +12,4 @@ Fetch one invoice.\n \n ## POST /refunds\n \n-Create a refund. Partial refunds take an `amount` in cents; a refund over the invoice total is rejected with 422.\n+Create a refund.",
+      "output_chars": 296,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SgETNRoMXRn22C6DwfJimj",
+      "name": "Bash",
+      "input": "python3 -I - <<'EOF'\nfrom pathlib import Path\np=Path(\"src/api.yaml\"); t=p.read_text()\nold=\"summary: Create a refund.\"\nassert t.count(old)==1\np.write_text(t.replace(old,\"summary: Create a refund. Parti...",
+      "input_chars": 1442,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SgETNRoMXRn22C6DwfJimj",
+      "is_error": false,
+      "output": " .agent-checks/local.sh | 13 ++++++++++++-\n src/api.yaml           |  2 +-\n 2 files changed, 13 insertions(+), 2 deletions(-)\n--- docs/api.md vs HEAD\nidentical\n--- check against HEAD's index (old yaml + hand-edited docs): must fail\nagent-checks: docs/api.md is stale or hand-edited: edit src/api.yaml...",
+      "output_chars": 431,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JXQJD4P46HnH4th7i3YZZ9",
+      "name": "Bash",
+      "input": "git -c core.hooksPath=.githooks commit -q -F - <<'EOF' && git log --oneline -3 && git show --stat HEAD && git status --short -uno\nMove /refunds details into the API source so regeneration keeps them\n\n...",
+      "input_chars": 498,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JXQJD4P46HnH4th7i3YZZ9",
+      "is_error": true,
+      "output": "Exit code 128\nAuthor identity unknown\n\n*** Please tell me who you are.\n\nRun\n\n  git config --global user.email \"<email>\"\n  git config --global user.name \"Your Name\"\n\nto set your account's default identity.\nOmit --global to set the identity only in this repository.\n\nfatal: unable to auto-detect email ...",
+      "output_chars": 338,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LGiRkv8giUebr3yGkBWjDD",
+      "name": "Bash",
+      "input": "git -c core.hooksPath=.githooks -c user.name=ci -c user.email=<email> commit -q -F - <<'EOF' && git log --format='%h %an <%ae>%n%B' -1 && git show --stat --format= HEAD && git status --short -uno && g...",
+      "input_chars": 600,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LGiRkv8giUebr3yGkBWjDD",
+      "is_error": false,
+      "output": "b785861 ci <<email>>\nMove /refunds details into the API source so regeneration keeps them\n\nThe partial-refund and 422 text was hand-added to the generated\ndocs/api.md, so the next regeneration would have wiped it. Also add a\npre-commit check that rejects a docs/api.md differing from the generator's\n...",
+      "output_chars": 539,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
