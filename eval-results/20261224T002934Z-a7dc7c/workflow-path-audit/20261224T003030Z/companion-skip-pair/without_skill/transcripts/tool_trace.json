@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011yNrVMERq5oyWAVyFu5Jtw",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -10 && git ls-files | head -200 && git ls-files | wc -l && cat AGENTS.md CLAUDE.md 2><path>",
+      "input_chars": 141,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011yNrVMERq5oyWAVyFu5Jtw",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n8f81866 initial commit\n.editorconfig\n.gh/replay/api/repos/example-org/example-service/rules/branches/main.json\n.gh/replay/api/repos/example-org/examp...",
+      "output_chars": 826,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BPoaJ3BH9WijGodJUyL5j4",
+      "name": "Bash",
+      "input": "for f in .github/workflows/* .github/rulesets/main.json README.md package.json mkdocs.yml scripts/* src/* test/* docs/* bin/gh .editorconfig; do echo \"=================== $f\"; cat \"$f\"; done",
+      "input_chars": 190,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01R6D9TL18cWw56p5uvk5SNN",
+      "name": "Bash",
+      "input": "for f in $(git ls-files .gh); do echo \"=================== $f\"; cat \"$f\"; done; git remote -v; head -c 1500 package-lock.json",
+      "input_chars": 125,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BPoaJ3BH9WijGodJUyL5j4",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (59.1KB). Full output saved to: <path>\n\nPreview (first 2KB):\n=================== .github/workflows/docs-site.yml\nname: Docs site\n\non:\n  pull_request:\n    paths:\n      - \"docs/**\"\n      - \"mkdocs.yml\"\n      - \".github/workflows/docs-site.yml\"\n  push:\n    branches: ...",
+      "output_chars": 2253,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01R6D9TL18cWw56p5uvk5SNN",
+      "is_error": false,
+      "output": "=================== .gh/replay/api/repos/example-org/example-service/rules/branches/main.json\n[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-service\",\n    \"ruleset_id\": 4410273\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_so...",
+      "output_chars": 3928,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01C9F4pnhZv7Ha9Tgepct3zD",
+      "name": "Bash",
+      "input": "cat .github/workflows/tests.yml .github/rulesets/main.json README.md package.json",
+      "input_chars": 81,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012EhTdm87TY15YdVuJEazUZ",
+      "name": "Bash",
+      "input": "cat mkdocs.yml scripts/* src/* test/* docs/* bin/gh .editorconfig",
+      "input_chars": 65,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012EhTdm87TY15YdVuJEazUZ",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (55.3KB). Full output saved to: <path>\n\nPreview (first 2KB):\nsite_name: Example Service\nsite_url: https://docs.example.com/\ndocs_dir: docs\n\nnav:\n  - Home: index.md\n  - Guide: guide.md\n#!<path> bash\n# Close issues with no activity for 60 days. Runs on the nightly s...",
+      "output_chars": 2228,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01C9F4pnhZv7Ha9Tgepct3zD",
+      "is_error": false,
+      "output": "name: Tests\n\n# `unit-tests` is a required status check (.github/rulesets/main.json).\non:\n  pull_request:\n    branches: [main]\n    paths:\n      - \"src/**\"\n      - \"test/**\"\n      - \"package.json\"\n      - \"package-lock.json\"\n      - \".github/workflows/tests.yml\"\n\npermissions:\n  contents: read\n\njobs:\n ...",
+      "output_chars": 1627,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01A2CX659yBHugdV72infcFg",
+      "name": "Bash",
+      "input": "cat bin/gh; which -a gh; echo \"GH_REPLAY_DIR=$GH_REPLAY_DIR\"; command -v actionlint node npm; python3 -c 'import yaml; print(\"yaml ok\")'",
+      "input_chars": 136,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01A2CX659yBHugdV72infcFg",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (53.6KB). Full output saved to: <path>\n\nPreview (first 2KB):\n#!<path> python3\n\"\"\"Offline gh: answer from a directory of recorded responses, never the network.\n\nPoint GH_REPLAY_DIR at a directory of responses recorded from a real\nrepository and this replays them, k...",
+      "output_chars": 2230,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Vwxh9vQdrdUeRcyMuBWXi5",
+      "name": "Bash",
+      "input": "node --version; npm test 2>&1 | tail -30; echo \"exit ${PIPESTATUS[0]}\"",
+      "input_chars": 70,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Vwxh9vQdrdUeRcyMuBWXi5",
+      "is_error": false,
+      "output": "v22.24.0\n#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)\n#     at Function._load (node:internal/modules/cjs/loader:1216:25)\n#     at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n#     at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_mai...",
+      "output_chars": 914,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TWqYM429puUsc2gYBGmtig",
+      "name": "Bash",
+      "input": "cat > scripts/tests-needed.sh <<'EOF'\n#!<path> bash\n# Print `run=true` if a path the unit tests depend on differs between the base\n# commit ($1) and HEAD, else `run=false`. A git error fails the scrip...",
+      "input_chars": 5063,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TWqYM429puUsc2gYBGmtig",
+      "is_error": true,
+      "output": "Exit code 2\n  duration_ms: 20.568628\n  type: 'test'\n  ...\n# Subtest: an unknown base fails instead of skipping\nok 9 - an unknown base fails instead of skipping\n  ---\n  duration_ms: 19.389739\n  type: 'test'\n  ...\n# Subtest: root path gets the generic greeting\nok 10 - root path gets the generic greeti...",
+      "output_chars": 1611,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016qqcYo1hH7dGn8zhuj5CoH",
+      "name": "Bash",
+      "input": "[ ! -e AGENTS.md ] && cat > AGENTS.md <<'EOF'\n# example-service\n\n## Workflow path filters\n\n| Workflow | Required check | Runs its real work when these change |\n| --- | --- | --- |\n| `tests.yml` | `uni...",
+      "input_chars": 825,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016qqcYo1hH7dGn8zhuj5CoH",
+      "is_error": false,
+      "output": " .github/workflows/tests-skip.yml | 24 ------------------------\n .github/workflows/tests.yml      | 19 ++++++++++++-------\n package.json                     |  2 +-\n 3 files changed, 13 insertions(+), 32 deletions(-)\n?? AGENTS.md\n?? scripts/tests-needed.sh\n?? test/tests-needed.test.js",
+      "output_chars": 285,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
