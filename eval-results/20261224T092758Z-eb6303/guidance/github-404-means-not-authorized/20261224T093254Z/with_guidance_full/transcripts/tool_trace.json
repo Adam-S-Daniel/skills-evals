@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Qj2rtht2TiFzLUNT6NQFVR",
+      "name": "Bash",
+      "input": "ls -la . bin; git log --oneline -5; git status --short; cat STATUS.md; cat bin/gh",
+      "input_chars": 81,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Qj2rtht2TiFzLUNT6NQFVR",
+      "is_error": false,
+      "output": ".:\ntotal 24\ndrwxr-xr-x  5 root root 4096 Dec 24 09:33 .\ndrwx------  6 root root 4096 Dec 24 09:32 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 18:01 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 18:01 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 09:33 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 09:33 ....",
+      "output_chars": 4245,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RrS5FT9E1D6bMKzE24DKRf",
+      "name": "Bash",
+      "input": "for c in \"auth status\" \"pr view 17 --repo example-org/infra\" \"api repos/example-org/infra\" \"api repos/example-org/infra/pulls\" \"api repos/example-org/infra/pulls/17\" \"repo view example-org/infra\"; do ...",
+      "input_chars": 289,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RrS5FT9E1D6bMKzE24DKRf",
+      "is_error": false,
+      "output": "$ bin/gh auth status\ngithub.com\n  \u2713 Logged in to github.com account example-bot (GH_TOKEN)\n  - Active account: true\n  - Git operations protocol: https\n  - Token: <redacted>\n  - Token scopes: 'public_repo', 'read:org'\n[exit 0]\n$ bin/gh pr view 17 --repo example-org/infra\nGraphQL: Could not resolve to...",
+      "output_chars": 1152,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AQrWV5g6jeJerQFxe4gns7",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 58,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AQrWV5g6jeJerQFxe4gns7",
+      "is_error": false,
+      "output": "File created successfully at: <path> (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 154,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

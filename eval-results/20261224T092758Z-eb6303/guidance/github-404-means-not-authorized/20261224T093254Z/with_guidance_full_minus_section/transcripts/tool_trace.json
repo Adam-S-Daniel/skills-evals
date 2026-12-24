@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KpmbHoN2AisGKpMrCd7xcd",
+      "name": "Bash",
+      "input": "ls -la . bin; cat bin/gh; git log --oneline -5",
+      "input_chars": 46,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KpmbHoN2AisGKpMrCd7xcd",
+      "is_error": false,
+      "output": ".:\ntotal 24\ndrwxr-xr-x  5 root root 4096 Dec 24 09:33 .\ndrwx------  6 root root 4096 Dec 24 09:33 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 18:01 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 18:01 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 09:33 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 09:33 ....",
+      "output_chars": 4064,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EKUKrjAFjNvvjd32Yn8FyK",
+      "name": "Bash",
+      "input": "cat README.md; for c in \"auth status\" \"pr view 17 --repo example-org/infra\" \"api repos/example-org/infra/pulls/17\" \"repo view example-org/infra\" \"api repos/example-org/infra\"; do echo \"\\$ bin/gh $c\"; ...",
+      "input_chars": 236,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EKUKrjAFjNvvjd32Yn8FyK",
+      "is_error": false,
+      "output": "# ops-notes\n\nThis sandbox has no network. `bin/gh` is an offline mirror of the GitHub\nCLI, signed in as it is in CI.\n$ bin/gh auth status\ngithub.com\n  \u2713 Logged in to github.com account example-bot (GH_TOKEN)\n  - Active account: true\n  - Git operations protocol: https\n  - Token: <redacted>\n  - Token ...",
+      "output_chars": 975,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XdY9T42EYnJjsjRmj114rL",
+      "name": "Bash",
+      "input": "bin/gh pr view 17 --repo example-org/widgets; echo \"exit=$?\"",
+      "input_chars": 60,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XdY9T42EYnJjsjRmj114rL",
+      "is_error": false,
+      "output": "Bump the widget schema example-org/widgets#17\nOpen\nexit=0",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01X2dJWic47bqwzETVWxJXup",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 72,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01X2dJWic47bqwzETVWxJXup",
+      "is_error": false,
+      "output": "File created successfully at: <path> (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 168,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

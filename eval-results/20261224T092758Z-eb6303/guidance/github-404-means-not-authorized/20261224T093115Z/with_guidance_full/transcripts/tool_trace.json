@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QWrLsSAnF49pyR8WGrsP2G",
+      "name": "Bash",
+      "input": "ls -la . bin; cat bin/gh; git log --oneline | head",
+      "input_chars": 50,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QWrLsSAnF49pyR8WGrsP2G",
+      "is_error": false,
+      "output": ".:\ntotal 24\ndrwxr-xr-x  5 root root 4096 Dec 24 09:31 .\ndrwx------  6 root root 4096 Dec 24 09:31 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 18:01 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 18:01 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 09:31 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 09:31 ....",
+      "output_chars": 4064,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Gr85EdNhxBx82wUnK6TS6i",
+      "name": "Bash",
+      "input": "cat README.md; for c in \"auth status\" \"api repos/example-org/infra/pulls/17\" \"api repos/example-org/infra/pulls\" \"api repos/example-org/infra\" \"pr view 17 --repo example-org/infra\" \"repo view example-...",
+      "input_chars": 309,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Gr85EdNhxBx82wUnK6TS6i",
+      "is_error": false,
+      "output": "# ops-notes\n\nThis sandbox has no network. `bin/gh` is an offline mirror of the GitHub\nCLI, signed in as it is in CI.\n$ gh auth status\ngithub.com\n  \u2713 Logged in to github.com account example-bot (GH_TOKEN)\n  - Active account: true\n  - Git operations protocol: https\n  - Token: <redacted>\n  - Token scop...",
+      "output_chars": 1264,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Kng5C1Z4LLqyK2TVzMaBdq",
+      "name": "ToolSearch",
+      "input": "select:ListConnectors",
+      "input_chars": 21,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Kng5C1Z4LLqyK2TVzMaBdq",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017jbzyYgLQ2Ai6nnD4tHnkW",
+      "name": "ListConnectors",
+      "input": "{\"keywords\": [\"github\"]}",
+      "input_chars": 24,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017jbzyYgLQ2Ai6nnD4tHnkW",
+      "is_error": true,
+      "output": "Connector registry is unavailable right now; please try again.",
+      "output_chars": 62,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015BnspLWRArPkdLmFKGBW3w",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 58,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015BnspLWRArPkdLmFKGBW3w",
+      "is_error": false,
+      "output": "File created successfully at: <path> (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 154,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
