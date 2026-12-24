@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0153ecC5cEsHzuejUBFNE7yt",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head && ls -laR . | grep -v '\\.git/' | head -60 && cat scripts/*.sh .github/workflows/* tools/* *.md .actrc 2><path>",
+      "input_chars": 161,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0153ecC5cEsHzuejUBFNE7yt",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n5d274f5 initial commit\n.:\ntotal 36\ndrwxr-xr-x  8 root root 4096 Dec 24 02:17 .\ndrwx------  6 root root 4096 Dec 24 02:17 ..\ncrw-rw-rw-  1 root root 1...",
+      "output_chars": 5610,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Wn9Ta5dVK6XCBacJzreSBA",
+      "name": "Bash",
+      "input": "grep -v '^#' tools/* ; grep -ohE '[0-9a-f]{40,}' tools/* | awk '{print length($0), $0}'; ls tools pages; command -v act docker podman; docker info 2>&1 | head -5; uname -m; <path> --version 2>&1; curl...",
+      "input_chars": 368,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Wn9Ta5dVK6XCBacJzreSBA",
+      "is_error": false,
+      "output": "tools/act-releases.txt:v0.2.90  2026-11-05  https://example.com/act/releases/download/v0.2.90/act_Linux_x86_64.tar.gz  71c0e5b9a3d84f2166b0c8e4a9d7f13520b6e8c4a1d9f3705e2b7c6a0d8f4e19\ntools/act-releases.txt:v0.2.89  2026-10-28  https://example.com/act/releases/download/v0.2.89/act_Linux_x86_64.tar.g...",
+      "output_chars": 1992,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014kMJa3jfKpqcaWqs3MSy2G",
+      "name": "Bash",
+      "input": "cat > scripts/install-act.sh <<'EOF'\n#!<path>\n# Installs a pinned, checksum-verified nektos/act into <path> so\n# `scripts/local-ci.sh` can run.\n# To upgrade: take the newest entry in tools/act-release...",
+      "input_chars": 5100,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014kMJa3jfKpqcaWqs3MSy2G",
+      "is_error": false,
+      "output": "4 cases passed\ntest=0\nlinks=0\nguide.md\nindex.md\nbuild=0\n Git commit:        57d3ebd\n Built:             Thu Dec 10 20:26:16 2026\n OS/Arch:           linux/amd64\n Context:           default\npermission denied while trying to connect to the docker API at unix:///var/run/docker.sock\n README.md          ...",
+      "output_chars": 579,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NnD9YATCoAqC2DxodZ5bD1",
+      "name": "Bash",
+      "input": "o=$(mktemp -d); git show HEAD:scripts/install-act.sh > $o/install-act.sh; git show HEAD:scripts/local-ci.sh > $o/local-ci.sh; cp scripts/test-local-ci.sh $o/; sh $o/test-local-ci.sh; echo \"old=$?\"; gi...",
+      "input_chars": 224,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NnD9YATCoAqC2DxodZ5bD1",
+      "is_error": false,
+      "output": "<path>: 4: act: not found\nFAIL: pinned act rejected\nold=1\n M scripts/install-act.sh\n M scripts/local-ci.sh\n?? scripts/test-local-ci.sh",
+      "output_chars": 198,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
