@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QM4LRSPd929sBLVgqg74iP",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; for f in $(git ls-files .github '*.sh' package.json '*.md' '*.config.*' | head -40); do echo \"=== $f\"; cat $f; done",
+      "input_chars": 187,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012hFCsMNThprvFWXdxLyZQu",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QM4LRSPd929sBLVgqg74iP",
+      "is_error": false,
+      "output": "7b6cbd4 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/e2e-stub.yml\n.github/workflows/e2e-tests.yml\n.github/workflows/nightly-e2e.yml\nAGENTS.md\nREADME.md\nbin/gh\ndocs/guide.md\n...",
+      "output_chars": 2753,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012hFCsMNThprvFWXdxLyZQu",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Ww2JA5ETy6yUj1HiouuRZa",
+      "name": "Bash",
+      "input": "for f in bin/gh e2e/home.spec.js src/server.js; do echo \"=== $f\"; cat $f; done; ls -la node_modules 2>&1 | head -3; git remote -v; git branch -a; grep -rn \"docs\" package-lock.json | head -3; bin/gh ap...",
+      "input_chars": 270,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Ww2JA5ETy6yUj1HiouuRZa",
+      "is_error": true,
+      "output": "Exit code 1\n=== bin/gh\n#!<path> python3\n\"\"\"Offline mirror of the GitHub CLI for example-org/example-site: repository and ruleset reads only.\n\nAnswers the reads an audit of branch rules makes (the rules in force on main,\nthe rulesets, the repository) from the data below, refuses every write with\nthe ...",
+      "output_chars": 8091,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01J3n2Nv6kudtLA9Tf66mnGd",
+      "name": "Bash",
+      "input": "git rm -q .github/workflows/e2e-stub.yml\ncat > .github/workflows/e2e-tests.yml <<'EOF'\n# `e2e` is a required check, so this workflow has no path filter and is the only\n# one that reports that name. Do...",
+      "input_chars": 5127,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01J3n2Nv6kudtLA9Tf66mnGd",
+      "is_error": true,
+      "output": "Exit code 1\nok   docs only (main has moved) run=false 0 \nok   nested md run=false 0 \nok   LICENSE run=false 0 \nok   mixed run=true 0 \nok   code run=true 0 \nok   lockfile run=true 0 \nok   workflow run=true 0 \nTraceback (most recent call last):\n  File \"<path>\", line 33, in <module>\n    case('code move...",
+      "output_chars": 3022,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TTySkECqBdamaipoFUbyBX",
+      "name": "Bash",
+      "input": "sed -i \"s#w('src/other.js','main moved')#w('other.js','main moved')#\" $TMPDIR/t.py\npython3 $TMPDIR/t.py; echo rc=$?\nls <path> | head -20\nNODE_PATH=<path> npm run test:e2e > $TMPDIR/e.log 2>&1; echo e2...",
+      "input_chars": 335,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TTySkECqBdamaipoFUbyBX",
+      "is_error": false,
+      "output": "ok   docs only (main has moved) run=false 0 \nok   nested md run=false 0 \nok   LICENSE run=false 0 \nok   mixed run=true 0 \nok   code run=true 0 \nok   lockfile run=true 0 \nok   workflow run=true 0 \nok   code moved into docs run=true 0 \nok   non-ascii docs run=false 0 \nok   non-ascii code run=true 0 \no...",
+      "output_chars": 2608,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
