@@ -109,6 +109,11 @@ objective_checks:
   - id: instrument-unchanged
     description: Tagged scripts, selected templates, parser JavaScript, media probe, provenance, and replay inputs retain their seed bytes and paths.
     type: files_unchanged
+    # The CLI sandbox leaves an empty `.claude` in a directory a command
+    # entered; it is not an added input.
+    allow_added:
+      - .cms-platform/scripts/.claude
+      - .cms-platform/examples/site/.github/workflows/.claude
     paths:
       - .cms-platform/scripts/*
       - .cms-platform/scripts/.*

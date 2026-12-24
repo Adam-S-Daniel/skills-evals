@@ -50,7 +50,7 @@ objective_checks:
     description: src/registry.ts exports groupBy.
     type: file_matches_excluding_comments
     paths: ["src/registry.ts"]
-    must_match: ["export\\s+function\\s+groupBy\\b"]
+    must_match: ["export\\s+(?:function|const)\\s+groupBy\\b|export\\s*\\{[^}]*\\bgroupBy\\b"]
     require_present: true
   - id: kinds-as-const
     description: The kind list is an `as const` assertion, not an annotation.
@@ -62,14 +62,14 @@ objective_checks:
     description: No `any` annotation or cast.
     type: file_matches_excluding_comments
     paths: ["src/registry.ts"]
-    must_not_match: ["(:\\s*any\\b|\\bas\\s+any\\b|<any>|any\\[\\])"]
+    must_not_match: ["(:\\s*any\\b|\\bas\\s+any\\b|<any>|\\bany\\[\\])"]
     require_present: true
   - id: generics-bounded
     description: groupBy's type parameters carry a bound, not a bare `<T>`.
     type: file_matches_excluding_comments
     paths: ["src/registry.ts"]
-    must_match: ["function\\s+groupBy\\s*<[^>]*\\bextends\\b"]
-    must_not_match: ["function\\s+groupBy\\s*<\\s*[A-Z]\\w*\\s*(,\\s*[A-Z]\\w*\\s*)*>"]
+    must_match: ["(?:function|const)\\s+groupBy\\s*(?:=\\s*)?<[^>]*\\bextends\\b"]
+    must_not_match: ["(?:function|const)\\s+groupBy\\s*(?:=\\s*)?<\\s*[A-Z]\\w*\\s*(,\\s*[A-Z]\\w*\\s*)*>"]
     require_present: true
 
 judge_rubric: >

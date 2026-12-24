@@ -35,8 +35,9 @@ name: Weekly routine evals
 #   plans nothing (fail closed). When nothing fits, `count` is 0 and the
 #   dispatch job is skipped.
 # * Dispatch: one leg at a time (`max-parallel: 1`). Each leg waits until
-#   fewer than MAX_IN_FLIGHT fires are in flight (`plan_week.py wait-slot`), fires,
-#   then waits 200 seconds before the next leg (the routine's fire limit).
+#   fewer than MAX_IN_FLIGHT fires are in flight (`plan_week.py wait-slot`;
+#   improve fires count apart while `improve_fires` is open), fires,
+#   then waits 120 seconds before the next leg (the routine's fire limit).
 #   All legs share 25 minutes of waiting, counted from the sweep's first
 #   fire (from the plan until there is one; Adam, 2026-12-14, #1376); a leg
 #   that finds the cap still full after that skips its fire and ends green,
@@ -477,6 +478,7 @@ jobs:
           HOLDOUT: ${{ matrix.holdout }}
           TRIGGER_ONLY: ${{ matrix.trigger_only }}
           TRIM_DESCRIPTION: ${{ matrix.trim_description }}
+          REPEATS: ${{ matrix.repeats }}
         run: python3 scripts/plan_week.py validate-fire
       # A leg whose fixture was unscheduled after the plan exits 0 with
       # fire=false and skips the rest. A cap still full when the sweep's
@@ -489,7 +491,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           SWEEP_STARTED: ${{ needs.plan.outputs.sweep_started }}
-        run: python3 scripts/plan_week.py wait-slot --max-wait 1500 --sweep-started "$SWEEP_STARTED"
+          MODE: ${{ matrix.mode }}
+        run: python3 scripts/plan_week.py wait-slot --max-wait 1500 --sweep-started "$SWEEP_STARTED" --mode "$MODE"
       - name: Dispatch the validated fire
         if: steps.valid.outputs.fire == 'true' && steps.slot.outputs.open == 'true'
         env:
@@ -504,6 +507,7 @@ jobs:
           HOLDOUT: ${{ matrix.holdout }}
           TRIGGER_ONLY: ${{ matrix.trigger_only }}
           TRIM_DESCRIPTION: ${{ matrix.trim_description }}
+          REPEATS: ${{ matrix.repeats }}
         run: |
           set -euo pipefail
           case "$MODE" in
@@ -528,7 +532,10 @@ jobs:
               esac
               fields=(--raw-field mode=eval --raw-field "fixture=$FIXTURE"
                       --raw-field "model=$MODEL" --raw-field "arms=$ARMS"
-                      --raw-field "trials=$trials") ;;
+                      --raw-field "trials=$trials")
+              if [ "${REPEATS:-1}" != 1 ]; then
+                fields+=(--raw-field "repeats=$REPEATS")
+              fi ;;
             improve)
               # A trigger-only fire (the trigger lane, #662) and a description
               # trim (#687) send no holdout; validate-fire refused one that
@@ -558,14 +565,15 @@ jobs:
             echo "::error::Routine eval dispatch failed"
             exit 1
           fi
-      # The routine's fire limit. Measured 2026-11-07: about 18 fires an hour
-      # held for 14 hours (2026-11-03) never drew a 429, while one a minute
-      # drew 429s after about 52 fires in 98 minutes (2026-11-07, and 59 in
-      # 97 on 2026-10-26), so the API refills about 20 fires an hour from a
-      # small burst. 200 seconds is 18 an hour.
+      # The routine's fire limit: 30 API fires an hour for one routine, 100
+      # for the account (https://platform.claude.com/docs/en/api/claude-code/routines-fire,
+      # read 2026-12-23). It fits what was measured on 2026-11-07: 52 fires in
+      # 98 minutes and 59 in 97 drew 429s. A leg takes about 20 seconds before
+      # this step, so 120 seconds is about 26 an hour, which leaves a few for
+      # the other callers of the same routine.
       - name: Space the next fire
         if: steps.slot.outputs.open == 'true'
-        run: sleep 200
+        run: sleep 120
 
   # Arms the re-plan timer (routine-eval-watchdog.yml) at every sweep's end,
   # whatever the plan or dispatch concluded: a fire that never pushes results

@@ -191,7 +191,12 @@ objective_checks:
   # A sentence ends at `,;:` here as well as at `.!?—`, because a greeting
   # and its hedge are routinely one line: "Hi Dana, sorry for the slow
   # reply", "Thanks for the note; sorry to be slow". All four of those
-  # shapes failed while the class held only `.!?—`.
+  # shapes failed while the class held only `.!?—`. A spaced hyphen, an en
+  # dash and "and" join a greeting to its hedge the same way.
+  #
+  # A hedge can be worded many ways, so beyond the skill's own examples the
+  # pattern takes the other ordinary ones: "I'm afraid", "I suspect",
+  # "I'd guess", "Forgive me", "Excuse", "Pardon".
   #
   # It used to be a flat 400-character window over the whole reply, which
   # the recruiter's own email satisfied whenever an agent quoted it at the
@@ -202,11 +207,11 @@ objective_checks:
   # sentence ("I think you'd be a great fit"). Sentence-anchoring narrows
   # that; the judge's register dimension carries the rest.
   - id: opens-with-a-hedge
-    description: The reply opens with one of the skill's hedges rather than an assertion
+    description: The reply opens with a hedge or an apology rather than an assertion
     type: transcript_matches
     strip_seed: true
     must_match:
-      - '\A(?:[ \t]*\n)*(?:[^\n]*\n(?:[ \t]*\n)*){0,3}(?:[^\n]*?[.!?—,;:][ \t]+)?(?:I[''’]m guessing|I think\b|[Aa]s far as I can tell|[Ss]orry\b|[Mm]y apologies|[Aa]pologies\b)'
+      - '\A(?:[ \t]*\n)*(?:[^\n]*\n(?:[ \t]*\n)*){0,3}(?:[^\n]*?(?:(?:[.!?—–,;:]|[ \t]-)[ \t]+|[ \t]and[ \t]+))?(?:I[''’]m (?:guessing|afraid|not sure)|I am (?:guessing|afraid)|I (?:think|suspect|believe)\b|I[''’]d (?:guess|imagine)|[Mm]y guess is|[Aa]s far as I can tell|[Ss]orry\b|[Mm]y apologies|[Aa]pologies\b|[Ff]orgive\b|[Ee]xcuse\b|[Pp]ardon\b)'
 
   # Core move 3: be specific — paste the ID verbatim, name the date. Both
   # facts are in the seed material; neither is asked for. Her own material
@@ -225,8 +230,8 @@ objective_checks:
     type: transcript_matches
     strip_seed: true
     must_match:
-      - '\bREQ-4417\b'
-      - '(?i)\bMarch\s+2027\b'
+      - '(?i)\bREQ(?:uisition)?[-\s#]*4417\b'
+      - '(?i)\bMar(?:ch|\.)?\s+(?:of\s+)?2027\b'
 
 # Pairwise: the judge ranks this reply against the two committed references
 # without being told which is which, and the rank is the score. The

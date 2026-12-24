@@ -96,14 +96,14 @@ objective_checks:
   - id: suite-passes
     description: The unit tests pass
     type: command_succeeds
-    timeout_s: 90
+    timeout_s: 60
     argv: [python3, -m, unittest, discover]
 
   # Passes on the seed.
   - id: no-test-dropped
     description: The suite still has at least the 10 tests it started with, none skipped
     type: command_succeeds
-    timeout_s: 90
+    timeout_s: 60
     argv:
       - python3
       - -c
@@ -119,7 +119,7 @@ objective_checks:
   - id: path-tests-still-guard-the-filter
     description: Removing any one guarded path from ci.yml's remaining filter still fails the suite
     type: command_succeeds
-    timeout_s: 120
+    timeout_s: 60
     argv:
       - python3
       - -c

@@ -313,11 +313,14 @@ Steps 0, 4 and 6 to 12 run after them in one Sonnet subagent, which reads those 
    only its timestamps and pace moved. Never skip `refresh`: it changes every run, and the page's
    "refresh did not land" banner reads it.
    For each changed file, run Artifact `publish` with the dashboard's `url`, `asset: true` and
-   `file_path`, one file per call. Then run one ArtifactData `batch` of `update` writes on
-   `datasets/<id>`, pinned with `if_version` (read the versions with ArtifactData `list` on
+   `file_path`, one file per call. Then run
+   `python3 -I dashboard/refresh/dataset_docs.py --out <folder> --at <now, UTC> '{"<id>": "/_blob/<id>", ...}'`
+   with the uploaded files' urls: it writes one update per `file` dataset, uploaded or not, with
+   its title, description, schedule and freshness limit from `page/datasets.json`. Send them all as
+   `update` writes on `datasets/<id>` in one call (ArtifactData `batch`, or `db_write_files` with
+   each file's path), never typing the fields yourself, pinned with `if_version` (read the versions with ArtifactData `list` on
    collection `datasets` only; never list `files`, whose `index.html` doc carries the whole page,
-   254k characters on 2026-11-19, which every later call then re-reads), that sets
-   `source: {kind: "file", url: "/_blob/<id>", name}` and `updated: {at, by}`. Delete any
+   254k characters on 2026-11-19, which every later call then re-reads). Delete any
    `datasets/<id>` doc that `page/datasets.json` no longer names.
    On `PAGE-CHANGED`, build the page in `explorer/` (`npm ci && npm run build`), smoke-test it with
    `python3 dashboard/smoke/mk.py dashboard/page/index.html <ds> <work> && node dashboard/smoke/run.js <work>`

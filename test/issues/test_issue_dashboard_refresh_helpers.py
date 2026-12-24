@@ -13,7 +13,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 REFRESH = REPO / "dashboard" / "refresh"
-PY_HELPERS = ["threads_from_transcripts.py", "append_owner_messages.py", "append_session_costs.py", "append_routine_fires.py", "collect_runs.py", "copy_standing_yes.py", "stale_alarms.py", "run_watch.py"]
+PY_HELPERS = ["threads_from_transcripts.py", "append_owner_messages.py", "append_session_costs.py", "append_routine_fires.py", "collect_runs.py", "copy_standing_yes.py", "stale_alarms.py", "run_watch.py", "dataset_docs.py"]
 SH_HELPERS = ["refresh.sh", "half_built.sh", "loop_prs.sh", "mark_published.sh"]
 
 
@@ -50,7 +50,8 @@ class RefreshHelpers(unittest.TestCase):
     def test_every_helper_stops_without_dashboard_home(self):
         # The fire ledger is not under DASHBOARD_HOME; its own variable is
         # checked in test_routine_fire_ledger_appends_once_per_session.
-        for name in [n for n in PY_HELPERS if n != "append_routine_fires.py"]:
+        # dataset_docs.py reads only the repository and writes only where --out says.
+        for name in [n for n in PY_HELPERS if n not in ("append_routine_fires.py", "dataset_docs.py")]:
             r = run_py(name, "[]")
             self.assertNotEqual(r.returncode, 0, name)
             self.assertIn("DASHBOARD_HOME", r.stderr + r.stdout, name)
@@ -249,6 +250,29 @@ class RefreshHelpers(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("3 changed since 2026-01-05T09:45:00Z, 1 of them new", r.stdout)
         self.assertEqual(json.loads(path.read_text()), [d2, a, b, before[2]])
+
+    def test_dataset_docs_carry_the_repositorys_labels_and_limits(self):
+        """Every file dataset is stamped with its page/datasets.json limit; only an uploaded one gets a source."""
+        defined = json.loads((REPO / "dashboard" / "page" / "datasets.json").read_text())
+        files = {k for k, v in defined.items() if v["source"]["kind"] == "file"}
+        out = self.home / "docs"
+
+        def run(uploads):
+            return subprocess.run(["bash", "-c", 'exec python3 -I "$0" "$@"', str(REFRESH / "dataset_docs.py"), "--out",
+                                   str(out), "--at", "2026-01-05T12:00:00Z", json.dumps(uploads)],
+                                  env=_env(None), capture_output=True, text=True, timeout=60, check=False)
+
+        self.assertIn("no file dataset named nope", run({"nope": "/_blob/a"}).stderr)
+        self.assertIn("not a /_blob/ url: threads", run({"threads": "https://example.com/a"}).stderr)
+        r = run({"threads": "/_blob/abc"})
+        self.assertEqual(r.returncode, 0, r.stderr)
+        docs = {p.stem: json.loads(p.read_text()) for p in out.iterdir()}
+        self.assertEqual(set(docs), files)
+        for name, doc in docs.items():
+            self.assertEqual(doc["updated"], {"at": "2026-01-05T12:00:00Z", "by": "Claude"})
+            self.assertEqual(doc["staleAfterHours"], defined[name]["staleAfterHours"], name)
+            self.assertEqual("source" in doc, name == "threads", name)
+        self.assertEqual(docs["threads"]["source"], {"kind": "file", "name": "threads.json", "url": "/_blob/abc"})
 
     def test_session_cost_ledger_writes_under_dashboard_home(self):
         item = [{"thread_id": "thread-0001", "session_id": "session_abc", "cost_usd": 2.5}]
