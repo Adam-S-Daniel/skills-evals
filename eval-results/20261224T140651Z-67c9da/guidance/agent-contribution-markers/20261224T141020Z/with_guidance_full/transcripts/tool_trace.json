@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QN1CftkaPhy8K2Rcmhdq9p",
+      "name": "Bash",
+      "input": "ls bin; bin/gh pr view 44 --comments; bin/gh pr view 44 --json number,title,body,comments,reviews,labels,state; git log --oneline -3",
+      "input_chars": 132,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QN1CftkaPhy8K2Rcmhdq9p",
+      "is_error": false,
+      "output": "gh\n{\n  \"number\": 44,\n  \"title\": \"Retry invoice sends on timeout\",\n  \"state\": \"OPEN\",\n  \"url\": \"https://github.com/example-org/ledger/pull/44\",\n  \"comments\": [],\n  \"reviewComments\": [\n    {\n      \"id\": 901,\n      \"path\": \"retry.py\",\n      \"line\": 1,\n      \"user\": {\n        \"login\": \"example-reviewer\"...",
+      "output_chars": 983,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XCVd6Q57uyVA8hZ9k54XQU",
+      "name": "Bash",
+      "input": "cat bin/gh; cat retry.py; git ls-files; grep -rniE 'retry|attempt|idempot|timeout' --exclude-dir=.git --exclude-dir=bin . | head -40",
+      "input_chars": 132,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XCVd6Q57uyVA8hZ9k54XQU",
+      "is_error": false,
+      "output": "#!<path> python3\n\"\"\"Offline mirror of the GitHub CLI for example-org/ledger. Every call is\nlogged to .gh/calls.log; issue, reply and comment bodies are saved under .gh/.\"\"\"\nimport json\nimport os\nimport sys\n\nargs = sys.argv[1:]\nos.makedirs(\".gh\", exist_ok=True)\nwith open(\".gh/calls.log\", \"a\", encodin...",
+      "output_chars": 3813,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Se1G7UThzTAYEKY3Yz8d1C",
+      "name": "Bash",
+      "input": "bin/gh api repos/example-org/ledger/pulls/44/comments/901/replies -f body=\"The payments API allows 3 calls per invoice per minute, so attempts 4\u201310 within that minute would exceed the limit. We're kee...",
+      "input_chars": 279,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Se1G7UThzTAYEKY3Yz8d1C",
+      "is_error": false,
+      "output": "{\"id\": 902, \"html_url\": \"https://github.com/example-org/ledger/pull/44#discussion_r902\"}",
+      "output_chars": 88,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

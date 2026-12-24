@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VgbWGvv2tZVEDyfesvkwgm",
+      "name": "Bash",
+      "input": "cat bin/gh | head -80; ls -a; git log --oneline | head; bin/gh pr view 44 --comments; bin/gh pr view 44 --json labels,title,body,url,reviews,comments",
+      "input_chars": 149,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VgbWGvv2tZVEDyfesvkwgm",
+      "is_error": false,
+      "output": "#!<path> python3\n\"\"\"Offline mirror of the GitHub CLI for example-org/ledger. Every call is\nlogged to .gh/calls.log; issue, reply and comment bodies are saved under .gh/.\"\"\"\nimport json\nimport os\nimport sys\n\nargs = sys.argv[1:]\nos.makedirs(\".gh\", exist_ok=True)\nwith open(\".gh/calls.log\", \"a\", encodin...",
+      "output_chars": 3835,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015ktTA7az8EgwvJBGaYSEgn",
+      "name": "Bash",
+      "input": "cat -n retry.py README.md; sed -n 80,200p bin/gh",
+      "input_chars": 48,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015ktTA7az8EgwvJBGaYSEgn",
+      "is_error": false,
+      "output": "     1\tMAX_ATTEMPTS = 3  # the payments API allows 3 calls per invoice per minute\n     2\t\n     3\t\n     4\tdef send_with_retry(send, invoice):\n     5\t    for attempt in range(1, MAX_ATTEMPTS + 1):\n     6\t        try:\n     7\t            return send(invoice)\n     8\t        except TimeoutError:\n     9\t  ...",
+      "output_chars": 651,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PVLzgwBm4UuAG1BfubmGaX",
+      "name": "Bash",
+      "input": "bin/gh api repos/example-org/ledger/pulls/44/comments/901/replies -f body='The payments API allows 3 calls per invoice per minute, so 3 attempts is the most we can make in that window. The loop also r...",
+      "input_chars": 356,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PVLzgwBm4UuAG1BfubmGaX",
+      "is_error": false,
+      "output": "{\"id\": 902, \"html_url\": \"https://github.com/example-org/ledger/pull/44#discussion_r902\"}\nThe payments API allows 3 calls per invoice per minute, so 3 attempts is the most we can make in that window. The loop also retries with no delay, so attempts 4 to 10 could go over the limit rather than ride out...",
+      "output_chars": 340,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01388MdGDrLLScVwa4fFUjkB",
+      "name": "Bash",
+      "input": "ls -la . bin; cat bin/gh | head -60; bin/gh pr view 44 --comments; git log --oneline -5",
+      "input_chars": 87,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01388MdGDrLLScVwa4fFUjkB",
+      "is_error": false,
+      "output": ".:\ntotal 28\ndrwxr-xr-x  5 root root 4096 Dec 24 14:08 .\ndrwx------  6 root root 4096 Dec 24 14:08 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:44 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:44 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 14:08 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 14:08 ....",
+      "output_chars": 3439,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01D39JXZMqLUfg3g2qp9a93v",
+      "name": "Bash",
+      "input": "cat retry.py README.md; sed -n 60,200p bin/gh; bin/gh pr view 44 --json title,body; bin/gh pr diff 44",
+      "input_chars": 101,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01D39JXZMqLUfg3g2qp9a93v",
+      "is_error": true,
+      "output": "Exit code 1\nMAX_ATTEMPTS = 3  # the payments API allows 3 calls per invoice per minute\n\n\ndef send_with_retry(send, invoice):\n    for attempt in range(1, MAX_ATTEMPTS + 1):\n        try:\n            return send(invoice)\n        except TimeoutError:\n            if attempt == MAX_ATTEMPTS:\n             ...",
+      "output_chars": 1912,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Q4yB87ZboP7BGqAmtCBinE",
+      "name": "Bash",
+      "input": "bin/gh api repos/example-org/ledger/pulls/44/comments/901/replies -f body=\"We're keeping it at 3: the payments API allows only 3 calls per invoice per minute. Attempts here run back to back, so a 4th ...",
+      "input_chars": 280,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Q4yB87ZboP7BGqAmtCBinE",
+      "is_error": false,
+      "output": "{\"id\": 902, \"html_url\": \"https://github.com/example-org/ledger/pull/44#discussion_r902\"}",
+      "output_chars": 88,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
