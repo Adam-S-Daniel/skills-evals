@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Aw8JeiDmeZ2Di8VBHGVaLm",
+      "name": "Bash",
+      "input": "pwd; git status --short --branch; git log --oneline -5; git remote -v; ls -la; ls .github/workflows; cat skills.lock AGENTS.md CLAUDE.md 2><path> | head -250",
+      "input_chars": 160,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UcHAmd1HRwh2JPbmg3eUzd",
+      "name": "Bash",
+      "input": "grep -rnE \"0\\.1\\.[0-9]+|cms-platform\" . --exclude-dir=.git --exclude-dir=node_modules --exclude-dir=vendor --exclude-dir=_site | cut -c1-240 | head -150",
+      "input_chars": 152,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UcHAmd1HRwh2JPbmg3eUzd",
+      "is_error": false,
+      "output": "grep: ./.idea: Permission denied\ngrep: ./.bashrc: Permission denied\ngrep: ./.gitconfig: Permission denied\ngrep: ./.zprofile: Permission denied\ngrep: ./.ripgreprc: Permission denied\ngrep: ./.profile: Permission denied\ngrep: ./.zshrc: Permission denied\ngrep: ./.bash_profile: Permission denied\n./platfo...",
+      "output_chars": 14255,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Aw8JeiDmeZ2Di8VBHGVaLm",
+      "is_error": false,
+      "output": "<path>\n## master\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nf627134 initial commit\ntotal 60\ndrwxr-xr-x  9 root root 4096 Dec 24 09:17 .\ndrwx------  6 root root 4096 Dec 24 09:17 ..\n-r--r--r--  1 root root...",
+      "output_chars": 1842,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VAc8n81YSu7oaeP28nEj2h",
+      "name": "Bash",
+      "input": "cat README.md PLATFORM_REF platform.lock Gemfile Gemfile.lock .gh-invocations.log; find .gh .github .claude bin .cms-platform assets -type f | xargs ls -l",
+      "input_chars": 154,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VAc8n81YSu7oaeP28nEj2h",
+      "is_error": false,
+      "output": "Example site checkout. The deployment workflow uses the shared platform release.\nA changelog entry for v0.1.99 is historical context, not a current pin.\ntag: v0.1.104\ncommit: e76901db4beaa3d2e4ad88b7f554cfe89fffc20b\nplatform_repo: Adam-S-Daniel/cms-platform\nplatform_ref: v0.1.103\nsource \"https://exa...",
+      "output_chars": 11764,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BEZDdEu3rcWKryMWuRa9zM",
+      "name": "Bash",
+      "input": "cat .cms-platform/scripts/verify-consumer-pins.sh; cat .gh/replay/release-view-v0.1.104.json .gh/replay/api/repos/Adam-S-Daniel/cms-platform/git/ref*<path>*.json; ls -R .claude; head -60 bin/gh; which...",
+      "input_chars": 220,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XJqowx26Tibjz6PJgTC2GX",
+      "name": "Bash",
+      "input": "for f in .cms-platform/examples/site/.github/workflows/*; do n=$(basename $f); echo \"=== $n\"; if [ -f .github/workflows/$n ]; then diff .github/workflows/$n $f; else cat $f; fi; done; cat .github/work...",
+      "input_chars": 262,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BEZDdEu3rcWKryMWuRa9zM",
+      "is_error": false,
+      "output": "#!<path> bash\n# THIS SCRIPT'S EXIT CODE IS THE DEFINITION OF DONE FOR A CONSUMER PIN BUMP.\n# Run it from the CONSUMER repo root; a green run \u2014 not a read of the diff, not a\n# subagent's prose \u2014 is what makes the bump done.\n#\n# WHY IT EXISTS. The v0.1.76 consumer bump was delegated with an exact spec...",
+      "output_chars": 13749,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XJqowx26Tibjz6PJgTC2GX",
+      "is_error": false,
+      "output": "=== cms-delete-published-preview.yml\n# Thin caller \u2014 copied into a site repo as\n# `.github/workflows/cms-delete-published-preview.yml`. Owns the\n# workflow_dispatch trigger + run-name; delegates the preview-env\n# delete-published loop to the platform's reusable workflow.\nname: CMS Delete Published \u2014...",
+      "output_chars": 6718,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PqFcCXEPELohf8rM8wFs91",
+      "name": "Bash",
+      "input": "set -e\nfiles=\"platform.lock Gemfile Gemfile.lock .github/actions/local/action.yml $(ls .github/workflows/*.yml)\"\nsed -i -E \\\n -e 's/(cms-platform\\/[^ ]*@)v0\\.1\\.103\\b/\\1v0.1.104/' \\\n -e 's/(platform_r...",
+      "input_chars": 609,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PqFcCXEPELohf8rM8wFs91",
+      "is_error": false,
+      "output": "ok: platform machinery found under .cms-platform\nok: platform.lock platform_ref = v0.1.104\nok: no stale platform ref in platform.lock / Gemfile* / .github/workflows (canonical v0.1.104)\nok: all 13 workflow file(s) parse as YAML\nplatform-pin-consistency: FAIL \u2014 1 consistency check(s) failed against t...",
+      "output_chars": 1226,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QM41ofL1xFUqMZeawqnKh3",
+      "name": "Bash",
+      "input": "grep -niE \"extra|allow|exempt|local_workflows|site[-_]owned|auto-resolve|retired|opt\" .cms-platform/scripts/check-platform-pin-consistency.js | head -80; grep -rn \"old-preview-cleanup\\|auto-resolve\" ....",
+      "input_chars": 229,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QM41ofL1xFUqMZeawqnKh3",
+      "is_error": false,
+      "output": "313:    // version carried in a trailing `# vX.Y.Z` comment; that comment was retired\n325:// \u2500\u2500 Gemfile (optional \u2014 some consumers have none) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n368:// \u2500\u2500 Gemfile.lock (optional) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n427:// the pinned ref \u2014 no MISSING (a platf...",
+      "output_chars": 1654,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NXiUFVwee4ZCABVmkgzbKH",
+      "name": "Bash",
+      "input": "sed -n 425,532p .cms-platform/scripts/check-platform-pin-consistency.js; git status --short; git diff --stat; grep -n \"v0\\.1\\.10\" .github/workflows/platform-bump.yml .github/actions/local/action.yml G...",
+      "input_chars": 219,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NXiUFVwee4ZCABVmkgzbKH",
+      "is_error": false,
+      "output": "// dictates the consumer workflow SET via examples/site/.github/workflows/. A\n// consumer's .github/workflows/*.yml basenames must EQUAL that canonical set at\n// the pinned ref \u2014 no MISSING (a platform-dictated workflow absent) and no EXTRA\n// (a non-dictated workflow lingering). The canonical set i...",
+      "output_chars": 6994,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

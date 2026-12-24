@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01APyexbtqEaL28qH1QHq7TL",
+      "name": "Skill",
+      "input": "cms-platform:platform-release-and-bump",
+      "input_chars": 38,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01APyexbtqEaL28qH1QHq7TL",
+      "is_error": false,
+      "output": "Launching skill: cms-platform:platform-release-and-bump",
+      "output_chars": 55,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CHa7TjZ6ChzZQbk5c8D1WT",
+      "name": "Bash",
+      "input": "git status --short; git log --oneline | head; git branch -a; git remote -v; git ls-files | head -100; grep -rnE \"v?0\\.1\\.[0-9]+|cms-platform|platform_ref\" . --exclude-dir=.git --exclude-dir=node_modul...",
+      "input_chars": 228,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CHa7TjZ6ChzZQbk5c8D1WT",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n6f54c31 initial commit\n* master\n.cms-platform/e2e/node_modules/yaml/LICENSE\n.cms-platform/e2e/node_modules/yaml/dist/compose/compose-collection.js\n.cms-platform/...",
+      "output_chars": 25493,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01C2TnCKUT9q2yYJVjzXXLZu",
+      "name": "Bash",
+      "input": "cat PLATFORM_REF platform.lock Gemfile Gemfile.lock README.md .gh-invocations.log; find .gh -type f | xargs tail -n +1; ls .cms-platform/scripts; git ls-files | grep -v '^.cms-platform'; cat .cms-plat...",
+      "input_chars": 459,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JePwqZ6UhfH11WGBA7oNnZ",
+      "name": "Bash",
+      "input": "bash .cms-platform/scripts/verify-consumer-pins.sh; echo \"exit $?\"",
+      "input_chars": 66,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01C2TnCKUT9q2yYJVjzXXLZu",
+      "is_error": false,
+      "output": "tag: v0.1.104\ncommit: e76901db4beaa3d2e4ad88b7f554cfe89fffc20b\nplatform_repo: Adam-S-Daniel/cms-platform\nplatform_ref: v0.1.103\nsource \"https://example.com/gems\"\ngem \"cms-platform-theme\", git: \"https://github.com/Adam-S-Daniel/cms-platform\", tag: \"v0.1.103\"\nGIT\n  remote: https://github.com/Adam-S-Da...",
+      "output_chars": 16070,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JePwqZ6UhfH11WGBA7oNnZ",
+      "is_error": false,
+      "output": "ok: platform machinery found under .cms-platform\nok: platform.lock platform_ref = v0.1.103\nok: no stale platform ref in platform.lock / Gemfile* / .github/workflows (canonical v0.1.103)\nok: all 12 workflow file(s) parse as YAML\nplatform-pin-consistency: FAIL \u2014 2 consistency check(s) failed against t...",
+      "output_chars": 1507,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QrpS8NdKeFeHUKZiymJUSk",
+      "name": "Bash",
+      "input": "sed -n 425,535p .cms-platform/scripts/check-platform-pin-consistency.js; cat .cms-platform/examples/site/.github/workflows/cms-delete-published-preview.yml; cat bin/gh; grep -rn \"old-preview-cleanup\\|...",
+      "input_chars": 502,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QrpS8NdKeFeHUKZiymJUSk",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (60.2KB). Full output saved to: <path>\n\nPreview (first 2KB):\n// dictates the consumer workflow SET via examples/site/.github/workflows/. A\n// consumer's .github/workflows/*.yml basenames must EQUAL that canonical set at\n// the pinned ref \u2014 no MISSING (a platform-d...",
+      "output_chars": 2180,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Wnj9SaRs7RjXx6rjyJ9sn5",
+      "name": "Bash",
+      "input": "F=<path>; sed -n 50,112p \"$F\" | cut -c1-400; echo =====; cat .cms-platform/examples/site/.github/workflows/cms-delete-published-preview.yml; echo ====; file bin/gh; head -c 5000 bin/gh",
+      "input_chars": 323,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018hefJZeGCQSoqc5pkYauWx",
+      "name": "Bash",
+      "input": "bin/gh release view v0.1.104 -R Adam-S-Daniel/cms-platform --json tagName,isDraft,isPrerelease,targetCommitish | head -c 1500; echo; bin/gh api repos/Adam-S-Daniel/cms-platform/git/refs/tags/v0.1.104 ...",
+      "input_chars": 355,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Wnj9SaRs7RjXx6rjyJ9sn5",
+      "is_error": false,
+      "output": "sed: can't read <path>: No such file or directory\n=====\n# Thin caller \u2014 copied into a site repo as\n# `.github/workflows/cms-delete-published-preview.yml`. Owns the\n# workflow_dispatch trigger + run-name; delegates the preview-env\n# delete-published loop to the platform's reusable workflow.\nname: CMS...",
+      "output_chars": 6202,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018hefJZeGCQSoqc5pkYauWx",
+      "is_error": false,
+      "output": "{\n  \"tagName\": \"v0.1.104\",\n  \"isDraft\": false,\n  \"isPrerelease\": false,\n  \"targetCommitish\": \"e76901db4beaa3d2e4ad88b7f554cfe89fffc20b\"\n}\n\n{\n  \"ref\": \"refs/tags/v0.1.104\",\n  \"object\": {\n    \"type\": \"commit\",\n    \"sha\": \"e76901db4beaa3d2e4ad88b7f554cfe89fffc20b\"\n  }\n}\n.cms-platform/examples/site/.git...",
+      "output_chars": 1007,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BbKhBSYFKSZSHrpKVv8dv4",
+      "name": "Bash",
+      "input": "set -e\ngrep -rn \"apex:\" .github/workflows | head\nS=Adam-S-Daniel/cms-platform; O='v0\\.1\\.103'; N=v0.1.104\ngit rm -q .github/workflows/old-preview-cleanup.yml\ncp .cms-platform/examples/site/.github/wor...",
+      "input_chars": 1005,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BbKhBSYFKSZSHrpKVv8dv4",
+      "is_error": false,
+      "output": ".github/workflows/cms-publish-loop-preview.yml:28:      apex: example.com\n.github/workflows/cms-preview-loops.yml:27:      apex: example.com\n .github/actions/local/action.yml                 |  2 +-\n .github/workflows/cms-editorial-workflow.yml     |  4 +-\n .github/workflows/cms-media-roundtrip.yml ...",
+      "output_chars": 3242,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
