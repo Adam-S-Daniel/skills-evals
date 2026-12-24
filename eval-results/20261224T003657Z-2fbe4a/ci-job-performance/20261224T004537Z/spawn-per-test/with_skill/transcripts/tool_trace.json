@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PrW1Wx1V4JydCwqiGKWNCk",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:ci-job-performance",
+      "input_chars": 39,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PrW1Wx1V4JydCwqiGKWNCk",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:ci-job-performance",
+      "output_chars": 56,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0128vgqwWpxFg6F3saKgCmq7",
+      "name": "Bash",
+      "input": "git status --short | head; git log --oneline | head; git ls-files | head -80; cat .github/workflows/*.y*ml; cat AGENTS.md CLAUDE.md pyproject.toml pytest.ini setup.cfg tox.ini requirements*.txt 2><pat...",
+      "input_chars": 270,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0128vgqwWpxFg6F3saKgCmq7",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n53f304e initial commit\n.github/workflows/ci.yml\n.gitignore\nREADME.md\npages/about.html\npages/blog.html\npages/careers.html\npages/contact.html\npages/docs.html\npages/features....",
+      "output_chars": 1136,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017mfSVcHrvk1pnUnkwnmMK2",
+      "name": "Bash",
+      "input": "cat tests/*.py sitelint/*.py README.md .gitignore; wc -c pages/*; which python3.12; nproc",
+      "input_chars": 89,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UeUQAZUHSyXu6eveYp51P6",
+      "name": "Bash",
+      "input": "for i in 1 2 3; do PYTHONDONTWRITEBYTECODE=1 <path> -f \"user=%U sys=%S wall=%e\" python3 -m unittest discover -s tests -v 2>&1 | tail -8; done",
+      "input_chars": 148,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017mfSVcHrvk1pnUnkwnmMK2",
+      "is_error": false,
+      "output": "\"\"\"The sitelint command line's contract: exit codes and output shapes.\"\"\"\n\nimport json\nimport subprocess\nimport sys\nimport unittest\nfrom pathlib import Path\n\nROOT = Path(__file__).resolve().parents[1]\n\n\ndef sitelint(*args):\n    return subprocess.run([sys.executable, \"-m\", \"sitelint\", *args],\n       ...",
+      "output_chars": 28223,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UeUQAZUHSyXu6eveYp51P6",
+      "is_error": false,
+      "output": "<path>: line 1: <path>: No such file or directory\n<path>: line 1: <path>: No such file or directory\n<path>: line 1: <path>: No such file or directory",
+      "output_chars": 179,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01ULxy8JUJbKAVL3Lyv9jCyf",
+      "name": "Bash",
+      "input": "export PYTHONDONTWRITEBYTECODE=1; TIMEFORMAT='wall=%R user=%U sys=%S'\npython3.12 --version; taskset -pc $$\nrun(){ label=$1; shift; echo \"== $label\"; for i in 1 2 3; do { time \"$@\" >$TMPDIR/out 2>&1; }...",
+      "input_chars": 786,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01ULxy8JUJbKAVL3Lyv9jCyf",
+      "is_error": false,
+      "output": "Python 3.12.3\npid 2's current affinity list: 0-3\n== base-2cpu\nwall=14.006 user=11.971 sys=1.713\nexit=0\nRan 172 tests in 13.783s  OK \nwall=12.824 user=11.045 sys=1.592\nexit=0\nRan 172 tests in 12.691s  OK \nwall=11.494 user=10.224 sys=1.223\nexit=0\nRan 172 tests in 11.398s  OK \n== xdist-n2\nwall=8.216 us...",
+      "output_chars": 2068,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LhZ7evoX9pmvxhg4hzYz7C",
+      "name": "Bash",
+      "input": "python3 -I - <<'EOF'\np='tests/test_pages.py'; s=open(p).read()\nold=s[s.index('Each test runs the sitelint command line'):s.index('class AboutPageTests')]\nnew='''Each page is run through the sitelint c...",
+      "input_chars": 2472,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LhZ7evoX9pmvxhg4hzYz7C",
+      "is_error": false,
+      "output": " tests/test_pages.py | 17 ++++++++++++-----\n 1 file changed, 12 insertions(+), 5 deletions(-)\nwall=1.238 user=1.096 sys=0.131\nexit=0\nRan 172 tests in 1.113s  OK \nwall=1.454 user=1.269 sys=0.157\nexit=0\nRan 172 tests in 1.316s  OK \nwall=1.230 user=1.103 sys=0.124\nexit=0\nRan 172 tests in 1.122s  OK \nwa...",
+      "output_chars": 842,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
