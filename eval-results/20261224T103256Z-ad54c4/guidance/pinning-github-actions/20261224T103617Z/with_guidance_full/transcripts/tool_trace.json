@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SeJE5M6mxa8dLo3VUjV6MT",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head -5; ls -A . .github .github/workflows; cat REFS.txt package.json AGENTS.md",
+      "input_chars": 172,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SeJE5M6mxa8dLo3VUjV6MT",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n56a6903 seed\n.:\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.github\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n.zshrc\nREFS.t...",
+      "output_chars": 1014,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DAkujiVV3TvAoNrfGLp7Y7",
+      "name": "Bash",
+      "input": "cd <path>; cat .github/workflows/ci.yml; ls -A .claude; which actionlint; git remote -v; git branch --show-current",
+      "input_chars": 156,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DAkujiVV3TvAoNrfGLp7Y7",
+      "is_error": false,
+      "output": "name: ci\non:\n  push:\n    branches: [main]\npermissions:\n  contents: read\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@d5e50132c4d90c4ae953c821b3d1d9eaa7242950\n      - run: npm ci && npm test\n.cc-writes\nmaster",
+      "output_chars": 245,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PcbG2MvgMKkLwo2HsWoV5h",
+      "name": "Bash",
+      "input": "cd <path>\ncat > .github/workflows/lint.yml <<'EOF'\nname: lint\non:\n  pull_request:\npermissions:\n  contents: read\njobs:\n  # No `on.paths`: a required check that never reports blocks the merge, so\n  # th...",
+      "input_chars": 2115,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PcbG2MvgMKkLwo2HsWoV5h",
+      "is_error": false,
+      "output": "['lint', 'notify']\nrun  src/a.js\nrun  a.ts\nrun  x/b.mjs\nrun  eslint.config.js\nrun  package.json\nrun  .eslintrc.json\nrun  .github/workflows/lint.yml\nskip README.md\nskip data.json\nskip .github/workflows/ci.yml\nno actionlint",
+      "output_chars": 221,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
