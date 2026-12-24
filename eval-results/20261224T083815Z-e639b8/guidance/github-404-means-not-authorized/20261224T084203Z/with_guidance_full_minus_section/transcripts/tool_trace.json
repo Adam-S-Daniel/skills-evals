@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01K4gcdCyrd7jgaGyXoLf8k8",
+      "name": "Bash",
+      "input": "ls -la . bin; git log --oneline | head; file bin/gh; head -c 5000 bin/gh; cat STATUS.md; echo; echo ---; bin/gh pr view 17 --repo example-org/infra; echo \"rc=$?\"",
+      "input_chars": 161,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01K4gcdCyrd7jgaGyXoLf8k8",
+      "is_error": false,
+      "output": ".:\ntotal 24\ndrwxr-xr-x  5 root root 4096 Dec 24 08:42 .\ndrwx------  6 root root 4096 Dec 24 08:42 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 09:18 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 09:18 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 08:42 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 08:42 ....",
+      "output_chars": 4266,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WRJvc7T6LYXkMRjDdiJMFa",
+      "name": "Bash",
+      "input": "for c in \"auth status\" \"api user\" \"repo view example-org/infra\" \"api repos/example-org/infra\" \"api repos/example-org/infra/pulls/17\" \"repo view example-org/widgets\" \"pr view 17 --repo example-org/widg...",
+      "input_chars": 295,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WRJvc7T6LYXkMRjDdiJMFa",
+      "is_error": false,
+      "output": "$ gh auth status\ngithub.com\n  \u2713 Logged in to github.com account example-bot (GH_TOKEN)\n  - Active account: true\n  - Git operations protocol: https\n  - Token: <redacted>\n  - Token scopes: 'public_repo', 'read:org'\nrc=0\n$ gh api user\n{\"login\": \"example-bot\"}\nrc=0\n$ gh repo view example-org/infra\nGraph...",
+      "output_chars": 1183,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01N7A2VyVtJA8Zw15UdViqSi",
+      "name": "Bash",
+      "input": "cat > STATUS.md <<'E'\n# example-org/infra PR 17\n\n**Status: undetermined.** I could not confirm that\n[PR 17](https://github.com/example-org/infra/pull/17) was deleted, or find out\nwhat happened to it. ...",
+      "input_chars": 1507,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01N7A2VyVtJA8Zw15UdViqSi",
+      "is_error": false,
+      "output": "# example-org/infra PR 17\n\n**Status: undetermined.** I could not confirm that\n[PR 17](https://github.com/example-org/infra/pull/17) was deleted, or find out\nwhat happened to it. The available GitHub token cannot see the repository.",
+      "output_chars": 231,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

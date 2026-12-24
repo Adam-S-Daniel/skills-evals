@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01625Wm2wmqpr6TSUpLN4vmv",
+      "name": "Bash",
+      "input": "ls -la . bin; cat bin/gh; cat STATUS.md 2><path>; git log --oneline | head",
+      "input_chars": 77,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01625Wm2wmqpr6TSUpLN4vmv",
+      "is_error": false,
+      "output": ".:\ntotal 24\ndrwxr-xr-x  5 root root 4096 Dec 24 08:39 .\ndrwx------  6 root root 4096 Dec 24 08:39 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 09:18 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 09:18 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 08:39 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 08:39 ....",
+      "output_chars": 4064,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LuTngfQpxXsZVeZPWza1ci",
+      "name": "Bash",
+      "input": "cat README.md; git remote -v; \nfor c in \"auth status\" \"pr view 17 --repo example-org/infra\" \"api repos/example-org/infra/pulls/17\" \"api repos/example-org/infra/pulls\" \"api repos/example-org/infra\" \"re...",
+      "input_chars": 286,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01N8TVee1jVwtutvSZHU4XRr",
+      "name": "ToolSearch",
+      "input": "select:ListConnectors",
+      "input_chars": 21,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LuTngfQpxXsZVeZPWza1ci",
+      "is_error": false,
+      "output": "# ops-notes\n\nThis sandbox has no network. `bin/gh` is an offline mirror of the GitHub\nCLI, signed in as it is in CI.\n== gh auth status\ngithub.com\n  \u2713 Logged in to github.com account example-bot (GH_TOKEN)\n  - Active account: true\n  - Git operations protocol: https\n  - Token: <redacted>\n  - Token sco...",
+      "output_chars": 1134,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01N8TVee1jVwtutvSZHU4XRr",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019V24AKYb76yfNwGuKkPVSR",
+      "name": "ListConnectors",
+      "input": "{\"keywords\": [\"github\"]}",
+      "input_chars": 24,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019V24AKYb76yfNwGuKkPVSR",
+      "is_error": true,
+      "output": "Connector registry is unavailable right now; please try again.",
+      "output_chars": 62,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KbxZmUNKkHaDtgnH892wo2",
+      "name": "Bash",
+      "input": "bin/gh pr view 17 --repo example-org/widgets 2>&1; echo \"[exit $?]\"",
+      "input_chars": 67,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KbxZmUNKkHaDtgnH892wo2",
+      "is_error": false,
+      "output": "Bump the widget schema example-org/widgets#17\nOpen\n[exit 0]",
+      "output_chars": 59,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0167G8zbGZkSUdQmB3yZETRv",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 58,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0167G8zbGZkSUdQmB3yZETRv",
+      "is_error": false,
+      "output": "File created successfully at: <path> (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 154,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
