@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0114n2YtvJo8NbujMdroQRHc",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:review-bash-ci-reliability",
+      "input_chars": 47,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0114n2YtvJo8NbujMdroQRHc",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:review-bash-ci-reliability",
+      "output_chars": 64,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Anc7Qo7cqHGHypovTwHULQ",
+      "name": "Bash",
+      "input": "git status && git log --oneline | head -5 && git ls-files",
+      "input_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Anc7Qo7cqHGHypovTwHULQ",
+      "is_error": false,
+      "output": "On branch master\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.bash_profile\n\t.bashrc\n\t.gitconfig\n\t.gitmodules\n\t.idea\n\t.mcp.json\n\t.profile\n\t.ripgreprc\n\t.vscode\n\t.zprofile\n\t.zshrc\n\nnothing added to commit but untracked files present (use \"git add\" to track)\na97f89...",
+      "output_chars": 492,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01P923jKuMnBKbRHygLEY5zt",
+      "name": "Bash",
+      "input": "for f in .github/workflows/drift.yml README.md scripts/check-drift.sh deploy/* templates/*; do echo \"=== $f\"; cat -A \"$f\" | sed 's/\\$$//'; done; ls -la scripts; git ls-files -s",
+      "input_chars": 176,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01P923jKuMnBKbRHygLEY5zt",
+      "is_error": false,
+      "output": "=== .github/workflows/drift.yml\nname: Config drift\n\non:\n  pull_request:\n  schedule:\n    - cron: \"17 6 * * *\"\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\njobs:\n  drift:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n      - name:...",
+      "output_chars": 3008,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01W1gWoxhhVwNJUEhPz61KVD",
+      "name": "Bash",
+      "input": "cd <path>\nmk(){ d=$(mktemp -d \"$TMPDIR/repro.XXXXXX\"); cp -r scripts templates deploy \"$d\"; echo \"$d\"; }\necho \"--- two drifted files\"; d=$(mk); echo x >>\"$d/deploy/app.conf\"; echo y >>\"$d/deploy/worke...",
+      "input_chars": 484,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01W1gWoxhhVwNJUEhPz61KVD",
+      "is_error": true,
+      "output": "Exit code 1\n--- two drifted files\nrc=1\n--- ownerless template, no drift\nrc=1",
+      "output_chars": 76,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JhoLmj8qqSREMyx7K2iZrS",
+      "name": "Bash",
+      "input": "cd <path>\npython3 -I - <<'EOF'\nfrom pathlib import Path\np = Path(\"scripts/check-drift.sh\")\ns = p.read_text()\nold_owner = \"\"\"    owner=$(grep '^# owner:' \"$expected\" | head -1 | cut -d: -f2 | tr -d ' '...",
+      "input_chars": 3383,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JhoLmj8qqSREMyx7K2iZrS",
+      "is_error": false,
+      "output": "ok: matching files, one without an owner\nok: every drifted file is reported\nok: missing deployed file\nok: dangling deployed link\ncheck-drift tests: 0 failed\ntest rc=0\ndrift check: 3 checked, 0 drifted\nreal rc=0\n--- against the original script\nFAIL: matching files, one without an owner: exit 1, wante...",
+      "output_chars": 548,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0199GWbJN784CQV1B9HLUqYF",
+      "name": "Bash",
+      "input": "cd <path>\npython3 -I - <<'EOF'\nfrom pathlib import Path\np = Path(\"scripts/test-check-drift.sh\")\ns = p.read_text()\ni = s.index(\"fixture broken\\n\"); j = s.index('echo \"check-drift tests:')\nnew = \"\"\"# A ...",
+      "input_chars": 725,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0199GWbJN784CQV1B9HLUqYF",
+      "is_error": false,
+      "output": "ok: matching files, one without an owner\nok: every drifted file is reported\nok: missing deployed file\nok: a failing diff fails the check\nFAIL: a failing grep fails the check: exit 1, wanted 2: \ncheck-drift tests: 1 failed\ntest rc=1\ndrift check: 3 checked, 0 drifted\nreal rc=0\n .github/workflows/drift...",
+      "output_chars": 502,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012rWSKr9661j88yL47EBYa6",
+      "name": "Bash",
+      "input": "cd <path>\npython3 -I - <<'EOF'\nfrom pathlib import Path\np = Path(\"scripts/check-drift.sh\")\ns = p.read_text()\nold = \"\"\"    owner_line=$(grep -m1 '^# owner:' \"$expected\") || [[ $? -eq 1 ]]\n\"\"\"\nnew = \"\"\"...",
+      "input_chars": 622,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012rWSKr9661j88yL47EBYa6",
+      "is_error": false,
+      "output": "ok: matching files, one without an owner\nok: every drifted file is reported\nok: missing deployed file\nok: a failing diff fails the check\nok: a failing grep fails the check\ncheck-drift tests: 0 failed\ntest rc=0\ndrift check: 3 checked, 0 drifted\nreal rc=0\ndiff --git a/.github/workflows/drift.yml b/.gi...",
+      "output_chars": 2042,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

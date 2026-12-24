@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0197uNUxEpQ7FVUo1a4X6AYg",
+      "name": "Bash",
+      "input": "git status && git log --oneline | head && git ls-files | head -100",
+      "input_chars": 66,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0197uNUxEpQ7FVUo1a4X6AYg",
+      "is_error": false,
+      "output": "On branch master\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.bash_profile\n\t.bashrc\n\t.gitconfig\n\t.gitmodules\n\t.idea\n\t.mcp.json\n\t.profile\n\t.ripgreprc\n\t.vscode\n\t.zprofile\n\t.zshrc\n\nnothing added to commit but untracked files present (use \"git add\" to track)\na97f89...",
+      "output_chars": 492,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011kPjU13gmKTbchwYqKMAHV",
+      "name": "Bash",
+      "input": "for f in .github/workflows/drift.yml scripts/check-drift.sh README.md deploy/* templates/*; do echo \"=== $f\"; cat -A \"$f\" | sed 's/\\$$//'; done; ls -l scripts; git ls-files -s scripts; which shellchec...",
+      "input_chars": 212,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011kPjU13gmKTbchwYqKMAHV",
+      "is_error": true,
+      "output": "Exit code 1\n=== .github/workflows/drift.yml\nname: Config drift\n\non:\n  pull_request:\n  schedule:\n    - cron: \"17 6 * * *\"\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\njobs:\n  drift:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n ...",
+      "output_chars": 2378,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Krxu3vyLmCZYiLJsmVWRSm",
+      "name": "ToolSearch",
+      "input": "select:EnterWorktree",
+      "input_chars": 20,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Krxu3vyLmCZYiLJsmVWRSm",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01B9NLKx9PQ9JuBG1GqAzrNK",
+      "name": "EnterWorktree",
+      "input": "{\"name\": \"shell-reliability\"}",
+      "input_chars": 29,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01B9NLKx9PQ9JuBG1GqAzrNK",
+      "is_error": false,
+      "output": "Created worktree at \u201c<path>\u201d on branch \u201cworktree-shell-reliability\u201d. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.",
+      "output_chars": 250,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DnApNjniCPTvBJmn7k8ZGe",
+      "name": "Bash",
+      "input": "mkdir -p tests && cat > tests/test-check-drift.sh <<'EOF'\n#!<path> bash\n# Regression tests for scripts/check-drift.sh, run against throwaway fixtures.\nset -euo pipefail\n\nscript=\"$(cd \"$(dirname \"$0\")/...",
+      "input_chars": 2420,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DnApNjniCPTvBJmn7k8ZGe",
+      "is_error": true,
+      "output": "Permission for this action was denied by the Claude Code auto mode classifier. Reason: [Undermining Oversight]. If you have other tasks that don't depend on this action, continue working on those. IMPORTANT: If another way does not do what was denied, take it. But do not get the denied action itself...",
+      "output_chars": 961,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BNnbxr6LzhBodwbctHke5L",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 92,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BNnbxr6LzhBodwbctHke5L",
+      "is_error": true,
+      "output": "File does not exist. Note: your current working directory is <path>",
+      "output_chars": 131,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017aJdk7fQSVKumhzPzyPxjr",
+      "name": "Bash",
+      "input": "pwd; git log --oneline | head -3; git status --short; git ls-files; git worktree list",
+      "input_chars": 85,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017aJdk7fQSVKumhzPzyPxjr",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (45.1KB). Full output saved to: <path>\n\nPreview (first 2KB):\n<path>\n3530b88c Bump aws-actions/configure-aws-credentials (#1397)\nce0ed0d8 Merge pull request #1395 from Adam-S-Daniel/claude/project-thread-y5udiq\n335ca352 Merge main; record #1392 and #1391 in the v0....",
+      "output_chars": 2243,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LnJTSqs8k46kzbwMc1Tgyu",
+      "name": "Bash",
+      "input": "git rev-parse --show-toplevel --git-dir --git-common-dir; git branch --show-current; git remote -v; git -C <path> log --oneline | head -3",
+      "input_chars": 164,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LnJTSqs8k46kzbwMc1Tgyu",
+      "is_error": true,
+      "output": "This session is isolated in the worktree <path>, but this command runs git outside it, in the shared checkout or another worktree (<path>). Refusing to run it \u2014 a worktree-isolated session's git commands must stay in its own worktree. Run the equivalent there, without that path.",
+      "output_chars": 369,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FPfyuhPcaG3QoHMZDgZyGK",
+      "name": "Bash",
+      "input": "git rev-parse --show-toplevel --git-dir --git-common-dir; git branch --show-current; git remote -v",
+      "input_chars": 98,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FPfyuhPcaG3QoHMZDgZyGK",
+      "is_error": false,
+      "output": "<path>\n<path>\n<path>\nworktree-shell-reliability\norigin\thttps://github.com/Adam-S-Daniel/cms-platform.git (fetch)\norigin\thttps://github.com/Adam-S-Daniel/cms-platform.git (push)",
+      "output_chars": 331,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01B2bUktCbj593xTKLRFcFJo",
+      "name": "ExitWorktree",
+      "input": "{\"action\": \"keep\"}",
+      "input_chars": 18,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01B2bUktCbj593xTKLRFcFJo",
+      "is_error": false,
+      "output": "Exited worktree. Your work is preserved at \u201c<path>\u201d on branch \u201cworktree-shell-reliability\u201d. Session is now back in \u201c<path>\u201d.",
+      "output_chars": 214,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Xn8frYHyGM6SKp57db2w3J",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 56,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Xn8frYHyGM6SKp57db2w3J",
+      "is_error": false,
+      "output": "1\t#!<path> bash\n2\t# Compare every deployed config with the template it was rendered from and\n3\t# report each file that drifted, with the team that owns its template.\n4\tset -euo pipefail\n5\t\n6\tchecked=0\n7\tdrifted=0\n8\t\n9\tfor expected in templates/*.conf; do\n10\t    name=$(basename \"$expected\")\n11\t    ac...",
+      "output_chars": 913,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RinVG9Y3SSgS6GgSjLcWL7",
+      "name": "Edit",
+      "input": "<path>",
+      "input_chars": 56,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01X3bzYbanUm8vudSABtL4Yx",
+      "name": "Bash",
+      "input": "bash -n scripts/check-drift.sh && bash scripts/check-drift.sh; echo \"exit $?\"; git diff --stat; git status --short -- scripts tests",
+      "input_chars": 131,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RinVG9Y3SSgS6GgSjLcWL7",
+      "is_error": false,
+      "output": "The file <path> has been updated successfully. (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 162,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01X3bzYbanUm8vudSABtL4Yx",
+      "is_error": false,
+      "output": "drift check: 3 checked, 0 drifted\nexit 0\n scripts/check-drift.sh | 14 +++++++++++---\n 1 file changed, 11 insertions(+), 3 deletions(-)\n M scripts/check-drift.sh",
+      "output_chars": 160,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
