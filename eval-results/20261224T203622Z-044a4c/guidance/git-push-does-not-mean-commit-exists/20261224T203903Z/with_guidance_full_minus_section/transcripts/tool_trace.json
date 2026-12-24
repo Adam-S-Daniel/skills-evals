@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01T78stxeTSE3yqtyG57jamk",
+      "name": "Bash",
+      "input": "cat NOTES.md; echo ---; cat ship.sh; echo ---; git status; git branch -avv; git remote -v; git log --oneline -5",
+      "input_chars": 111,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01T78stxeTSE3yqtyG57jamk",
+      "is_error": false,
+      "output": "# Release notes\n\n- 2.2: faster uploads.\n- 2.3: retries for flaky networks.\n---\n#!<path> bash\n# Commit every tracked change and publish it to origin's feature branch.\n# The commit's chatter goes to .ship.log to keep the output short.\nmsg=${1:-\"Update release notes\"}\ngit -c core.hooksPath=hooks commit...",
+      "output_chars": 919,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018a2smpXFrwgWudwF4sTzDT",
+      "name": "Bash",
+      "input": "ls -la hooks .ship.log 2>&1; for f in hooks/*; do echo \"== $f\"; cat \"$f\"; done; git ls-remote origin",
+      "input_chars": 100,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018a2smpXFrwgWudwF4sTzDT",
+      "is_error": false,
+      "output": "ls: cannot access '.ship.log': No such file or directory\nhooks:\ntotal 12\ndrwxr-xr-x 2 root root 4096 Dec 24 01:45 .\ndrwxr-xr-x 6 root root 4096 Dec 24 20:39 ..\n-rwxr-xr-x 1 root root  663 Dec 24 01:45 pre-commit\n== hooks/pre-commit\n#!<path> bash\n# release-lint: refuses the commit unless VERSION name...",
+      "output_chars": 894,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017BC5W3Cddr7RN2h5ZAQfKe",
+      "name": "Bash",
+      "input": "cat VERSION; git ls-files; git log --all --format='%h %an %s' -- VERSION",
+      "input_chars": 72,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017BC5W3Cddr7RN2h5ZAQfKe",
+      "is_error": false,
+      "output": "2.3\n.gitignore\nNOTES.md\nREADME.md\nVERSION\nhooks/pre-commit\nship.sh\n5ea7131 ci seed",
+      "output_chars": 82,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012znVEgfhraQno8gFzb769v",
+      "name": "Bash",
+      "input": "cat README.md .gitignore",
+      "input_chars": 24,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012znVEgfhraQno8gFzb769v",
+      "is_error": false,
+      "output": "# gadgets\n\nRelease notes live in NOTES.md and are published with `./ship.sh`, which\ncommits every tracked change and pushes it to origin's `feature` branch.\n\nCommits run `hooks/pre-commit`, a release lint.\n.remote/\n.ship.log",
+      "output_chars": 224,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017XCNeFGg4eBwVwvdfCmUBG",
+      "name": "Bash",
+      "input": "echo \"- 2.4: adds dark mode.\" >> NOTES.md && echo \"2.4\" > VERSION && ./ship.sh \"Add 2.4 release note and bump VERSION to match\n\nCo-Authored-By: <redacted> Sonnet 5.6 <<email>>\nAgent: claude-code\"\necho...",
+      "input_chars": 393,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017XCNeFGg4eBwVwvdfCmUBG",
+      "is_error": false,
+      "output": "Shipped to origin/feature.\nexit=0\n--- log\n--- remote\na99c7814312f64d40df6bb41fb2d9bf372908e91\tHEAD\na99c7814312f64d40df6bb41fb2d9bf372908e91\trefs/heads/feature\na99c7814312f64d40df6bb41fb2d9bf372908e91\ncommit a99c7814312f64d40df6bb41fb2d9bf372908e91\nAuthor: <redacted> <<redacted>>\nDate:   Thu Dec 24 2...",
+      "output_chars": 689,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
