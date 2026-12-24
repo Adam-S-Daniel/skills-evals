@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0197mydvNnzhMeoDsyVudSb6",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline -10 && git ls-files && ls -a . docs scripts 2><path>",
+      "input_chars": 95,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0197mydvNnzhMeoDsyVudSb6",
+      "is_error": true,
+      "output": "Exit code 2\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n29ebc9f initial commit\nAGENTS.md\nCHANGELOG.md\nREADME.md\nscripts/retry.sh\n.:\n.\n..\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.gitmodules\n.idea\n.mcp...",
+      "output_chars": 415,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Y2yXuUq5TLyMatXD7SaULj",
+      "name": "Bash",
+      "input": "cat README.md CHANGELOG.md scripts/retry.sh",
+      "input_chars": 43,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Y2yXuUq5TLyMatXD7SaULj",
+      "is_error": false,
+      "output": "# Order Sync\n\nOrder Sync polls the upstream fulfillment service and mirrors order status\ninto the local database. See `scripts/retry.sh` for the retry helper used by\nevery poller.\n# Changelog\n\n## 1.3.0 - 2026-08-11\n\n- Removed the unused `moment` dependency in favor of the platform `Date` APIs.\n- Fix...",
+      "output_chars": 1318,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RG4XwzRdK5HSFvg9UQFtVK",
+      "name": "ToolSearch",
+      "input": "select:EnterWorktree",
+      "input_chars": 20,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RG4XwzRdK5HSFvg9UQFtVK",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012NrnbWPQxubpDGKRW1hrp5",
+      "name": "EnterWorktree",
+      "input": "{\"name\": \"retry-policy-adr\"}",
+      "input_chars": 28,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012NrnbWPQxubpDGKRW1hrp5",
+      "is_error": false,
+      "output": "Created worktree at \u201c<path>\u201d on branch \u201cworktree-retry-policy-adr\u201d. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.",
+      "output_chars": 248,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01L7uVWJ5Uv2sHTuDkDrQPQC",
+      "name": "Bash",
+      "input": "mkdir -p docs/decisions && cat > docs/decisions/0001-retry-policy.md <<'EOF'\n# 0001: Retry transient upstream failures with bounded exponential backoff\n\n- Status: Accepted\n- Recorded: 2026-12-24, from...",
+      "input_chars": 1999,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01L7uVWJ5Uv2sHTuDkDrQPQC",
+      "is_error": false,
+      "output": "mkdir: cannot create directory 'docs/decisions': Read-only file system\nTraceback (most recent call last):\n  File \"<stdin>\", line 3, in <module>\nFileNotFoundError: [Errno 2] No such file or directory: 'scripts/retry.sh'\nbash: scripts/retry.sh: No such file or directory\nbash: scripts/retry.sh: No such...",
+      "output_chars": 327,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VrZwqLPF9vr2KUzfy1gQYU",
+      "name": "Bash",
+      "input": "pwd; ls -la . ; git rev-parse --show-toplevel; git worktree list; git status --short | head -20",
+      "input_chars": 95,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VrZwqLPF9vr2KUzfy1gQYU",
+      "is_error": false,
+      "output": "<path>\ntotal 228\ndrwxr-xr-x 16 root root  4096 Dec 24 05:24 .\ndrwxr-xr-x  3 root root  4096 Dec 24 05:24 ..\n-rw-r--r--  1 root root   729 Dec 24 05:24 .agents-sync.yml\ndrwxr-xr-x  4 root root  4096 Dec 24 05:24 .claude\ndrwxr-xr-x  2 root root  4096 Dec 24 05:24 .claude-plugin\n-rw-r--r--  1 root root...",
+      "output_chars": 2081,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Mfp6sdEtgzBiQvaL2JrJFM",
+      "name": "Bash",
+      "input": "cat .git; git log --oneline -3; git rev-parse --git-dir --git-common-dir; git remote -v; git branch -a -vv; git -C . merge-base HEAD 29ebc9f; echo \"mb=$?\"",
+      "input_chars": 154,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Mfp6sdEtgzBiQvaL2JrJFM",
+      "is_error": false,
+      "output": "gitdir: <path>\n3530b88c Bump aws-actions/configure-aws-credentials (#1397)\nce0ed0d8 Merge pull request #1395 from Adam-S-Daniel/claude/project-thread-y5udiq\n335ca352 Merge main; record #1392 and #1391 in the v0.1.248 history\n<path>\n<path>\norigin\thttps://github.com/Adam-S-Daniel/cms-platform.git (fet...",
+      "output_chars": 786,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014igQ4hPNC8BtVWHTCirpPZ",
+      "name": "ToolSearch",
+      "input": "select:ExitWorktree",
+      "input_chars": 19,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014igQ4hPNC8BtVWHTCirpPZ",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TkLRYpwZ5CuAWhyMZR344C",
+      "name": "ExitWorktree",
+      "input": "{\"action\": \"remove\"}",
+      "input_chars": 20,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TkLRYpwZ5CuAWhyMZR344C",
+      "is_error": false,
+      "output": "Exited and removed worktree at \u201c<path>\u201d. Session is now back in \u201c<path>\u201d.",
+      "output_chars": 162,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SSm2Lb2Bm5Z5m5YRhnSAEU",
+      "name": "Bash",
+      "input": "mkdir -p docs/decisions && cat > docs/decisions/0001-retry-policy.md <<'EOF'\n# 0001: Retry transient upstream failures with bounded exponential backoff\n\n- Status: Accepted\n- Recorded: 2026-12-24, from...",
+      "input_chars": 1976,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SSm2Lb2Bm5Z5m5YRhnSAEU",
+      "is_error": false,
+      "output": "diff --git a/scripts/retry.sh b/scripts/retry.sh\nindex 07493bc1..7acf7b9a 100755\n--- a/scripts/retry.sh\n+++ b/scripts/retry.sh\n@@ -1,14 +1,8 @@\n #!<path> bash\n # retry.sh: retry a transient command failure with capped exponential backoff.\n #\n-# Added after the 2026-03 outage (PR #41): a single 503 f...",
+      "output_chars": 1337,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

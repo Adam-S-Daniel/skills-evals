@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Fa6HfuZHRUBYardEsxRzuR",
+      "name": "Bash",
+      "input": "git status --short | head; git log --oneline | head -20; git ls-files | head -50; ls docs docs/decisions 2><path>",
+      "input_chars": 116,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Fa6HfuZHRUBYardEsxRzuR",
+      "is_error": true,
+      "output": "Exit code 2\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n327d9f4 initial commit\nAGENTS.md\nCHANGELOG.md\nREADME.md\nscripts/retry.sh",
+      "output_chars": 213,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01X7zmPHT2RStKypENa2C7MZ",
+      "name": "Bash",
+      "input": "cat README.md CHANGELOG.md scripts/retry.sh; grep -rn -i retry --exclude-dir=.git . 2><path> | head -30",
+      "input_chars": 106,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NqkLbhLZKE7MwtdYKV7JKJ",
+      "name": "Skill",
+      "input": "adam-anything-anywhere:writing-adrs",
+      "input_chars": 35,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01X7zmPHT2RStKypENa2C7MZ",
+      "is_error": false,
+      "output": "# Order Sync\n\nOrder Sync polls the upstream fulfillment service and mirrors order status\ninto the local database. See `scripts/retry.sh` for the retry helper used by\nevery poller.\n# Changelog\n\n## 1.3.0 - 2026-08-11\n\n- Removed the unused `moment` dependency in favor of the platform `Date` APIs.\n- Fix...",
+      "output_chars": 1972,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NqkLbhLZKE7MwtdYKV7JKJ",
+      "is_error": false,
+      "output": "Launching skill: adam-anything-anywhere:writing-adrs",
+      "output_chars": 52,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0148LN4rWh7YkRhGbZ7kHHry",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 171,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0148LN4rWh7YkRhGbZ7kHHry",
+      "is_error": false,
+      "output": "1\t# Architecture Decision Records\n2\t\n3\tThis folder captures **why** non-obvious decisions were made in this repo \u2014\n4\tcontext that isn't in the code, that `git blame` won't surface, and that a\n5\tcontributor a year from now would otherwise re-derive (badly).\n6\t\n7\tEach ADR is one Markdown file, `NNNN-k...",
+      "output_chars": 3686,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014WcEPJaqzLS6CqWUiGotQQ",
+      "name": "Bash",
+      "input": "mkdir -p docs/decisions && T=docs/decisions/README.md\nsrc=<path>\nsed -e '<path>' -e '<path>' -e 's/^| _none yet_ | | |$/| [0001](0001-cap-upstream-retries-with-exponential-backoff.md) | Cap upstream r...",
+      "input_chars": 2925,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014WcEPJaqzLS6CqWUiGotQQ",
+      "is_error": false,
+      "output": "# Architecture Decision Records\n\nThis folder captures **why** non-obvious decisions were made in this repo \u2014\ncontext that isn't in the code, that `git blame` won't surface, and that a\ncontributor a year from now would otherwise re-derive (badly).\n\nEach ADR is one Markdown file, `NNNN-kebab-title.md`...",
+      "output_chars": 5033,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

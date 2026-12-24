@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01X8fTNndDJc1RwLvZpjKrBQ",
+      "name": "Bash",
+      "input": "git log --stat -n 15; git status --short; git ls-files; find . -path ./.git -prune -o -type f -size +0 -print | head -50; cat scripts/retry.sh CHANGELOG.md README.md; grep -rniE \"retry|decision|adr\" -...",
+      "input_chars": 230,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01X8fTNndDJc1RwLvZpjKrBQ",
+      "is_error": false,
+      "output": "commit 796497243ef02be11f6cb5ef1101b432c0d3d830\nAuthor: <redacted> <<email>>\nDate:   Thu Dec 24 05:22:18 2026 +0000\n\n    initial commit\n\n AGENTS.md        | 10 ++++++++++\n CHANGELOG.md     |  6 ++++++\n README.md        |  5 +++++\n scripts/retry.sh | 29 +++++++++++++++++++++++++++++\n 4 files changed,...",
+      "output_chars": 2939,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DEuN59oZ44mjkw54KNQQSh",
+      "name": "Bash",
+      "input": "mkdir -p docs/decisions\ncat > docs/decisions/0001-capped-exponential-retry.md <<'EOF'\n# 0001: Retry transient upstream failures with capped exponential backoff\n\n- Status: Accepted\n- Decided: after the...",
+      "input_chars": 1789,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DEuN59oZ44mjkw54KNQQSh",
+      "is_error": false,
+      "output": "diff --git a/scripts/retry.sh b/scripts/retry.sh\nindex 07493bc..9138bab 100755\n--- a/scripts/retry.sh\n+++ b/scripts/retry.sh\n@@ -1,5 +1,6 @@\n #!<path> bash\n # retry.sh: retry a transient command failure with capped exponential backoff.\n+# Decision record: docs/decisions/0001-capped-exponential-retry...",
+      "output_chars": 572,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
