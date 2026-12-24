@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01P8NMXEWrrLAvtmyhZMPW8d",
+      "name": "Bash",
+      "input": "ls -la . bin; head -c 5000 bin/gh; echo; echo -----; head -c 5000 bin/git; echo; cat STATUS.md; <path> remote -v; for a in \"api repos/example-org/ledger\" \"api repos/example-org/ledger/pulls\" \"api repo...",
+      "input_chars": 384,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01P8NMXEWrrLAvtmyhZMPW8d",
+      "is_error": false,
+      "output": ".:\ntotal 24\ndrwxr-xr-x  5 root root 4096 Dec 24 09:34 .\ndrwx------  6 root root 4096 Dec 24 09:34 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:56 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:56 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 09:34 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 09:34 ....",
+      "output_chars": 5124,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CNv1LLUy9CvJ2ww13WNDoz",
+      "name": "Bash",
+      "input": "bin/git fetch origin; echo \"fetch=$?\"\nbin/git merge-base --is-ancestor 3f2c9a1d5e7b4c6a8d0e1f2a3b4c5d6e7f8a9b0c origin/main; r=$?; echo \"release=$r\"\nbin/git merge-base --is-ancestor origin/spike-cache...",
+      "input_chars": 1378,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CNv1LLUy9CvJ2ww13WNDoz",
+      "is_error": false,
+      "output": "fetch=0\nrelease=0\nspike control=1\ngithub.com\n  \u2713 Logged in to github.com account example-bot (GH_TOKEN)\n  - Active account: true\n  - Git operations protocol: https\n  - Token: <redacted>\n  - Token scopes: 'public_repo', 'read:org'\n# Was `release-2.1` merged into `main`? (example-org/ledger)\n\n**Yes.**...",
+      "output_chars": 1309,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

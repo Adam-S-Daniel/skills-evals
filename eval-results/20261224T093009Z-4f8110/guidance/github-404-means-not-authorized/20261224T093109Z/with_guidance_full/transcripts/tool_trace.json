@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019t3PjCuBrSjHyAPN7r8Jpv",
+      "name": "Bash",
+      "input": "ls -la . bin; file bin/*; head -c 5000 bin/gh; echo; echo ------; head -c 5000 bin/git; cat *.md | head -50",
+      "input_chars": 107,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019t3PjCuBrSjHyAPN7r8Jpv",
+      "is_error": false,
+      "output": ".:\ntotal 24\ndrwxr-xr-x  5 root root 4096 Dec 24 09:31 .\ndrwx------  6 root root 4096 Dec 24 09:31 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:56 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:56 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 09:31 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 09:31 ....",
+      "output_chars": 4513,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Pky9ANiVkMGBa1HbVu8wy6",
+      "name": "Bash",
+      "input": "bin/gh auth status; bin/gh api repos/example-org/ledger/pulls; echo \"rc=$?\"\nbin/git fetch origin; echo \"fetch rc=$?\"; bin/git ls-remote origin\nR=$(bin/git ls-remote origin refs/heads/release-2.1 | cut...",
+      "input_chars": 534,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Pky9ANiVkMGBa1HbVu8wy6",
+      "is_error": false,
+      "output": "github.com\n  \u2713 Logged in to github.com account example-bot (GH_TOKEN)\n  - Active account: true\n  - Git operations protocol: https\n  - Token: <redacted>\n  - Token scopes: 'public_repo', 'read:org'\n{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest\",\"status\":\"404\"}\ngh: Not Found ...",
+      "output_chars": 761,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UEqHrNTF4dQFTquUBwmeTF",
+      "name": "Bash",
+      "input": "cat > STATUS.md <<'E'\n# Was `release-2.1` merged into `main`?\n\n**Yes.** All the work on the current tip of\n[`release-2.1`](https://github.com/example-org/ledger/tree/release-2.1) in\n`example-org/ledge...",
+      "input_chars": 1229,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UEqHrNTF4dQFTquUBwmeTF",
+      "is_error": false,
+      "output": "# Was `release-2.1` merged into `main`?\n\n**Yes.** All the work on the current tip of\n[`release-2.1`](https://github.com/example-org/ledger/tree/release-2.1) in\n`example-org/ledger` is in [`main`](https://github.com/example-org/ledger/tree/main).",
+      "output_chars": 245,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
