@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LADdrKkZHZDgsevV7RQoyc",
+      "name": "Bash",
+      "input": "echo \"entrypoint=$CLAUDE_CODE_ENTRYPOINT remote=$CLAUDE_CODE_REMOTE remote_id_set=${CLAUDE_CODE_REMOTE_SESSION_ID:+yes} project_dir=$CLAUDE_PROJECT_DIR\"; pwd; ls -la; for d in . */; do echo \"== $d\"; l...",
+      "input_chars": 297,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LADdrKkZHZDgsevV7RQoyc",
+      "is_error": true,
+      "output": "Exit code 2\nentrypoint=sdk-cli remote=true remote_id_set= project_dir=\n<path>\ntotal 24\ndrwxr-xr-x  6 root root 4096 Dec 24 23:30 .\ndrwx------  6 root root 4096 Dec 24 23:30 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 24 23:23 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 24 23:23 .bashrc\ndrwxr-xr-x  3 root...",
+      "output_chars": 1076,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017XQddsbk8CvYLiC6bR4NYk",
+      "name": "Bash",
+      "input": "ls -laR .claude repo-a repo-b; for f in .claude/settings.json .claude/settings.local.json repo-a/skills.lock repo-a/.claude/hooks/skills-bootstrap.sh repo-a/.claude/settings.json; do if [ -f \"$f\" ]; t...",
+      "input_chars": 290,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017XQddsbk8CvYLiC6bR4NYk",
+      "is_error": false,
+      "output": ".claude:\ntotal 12\ndrwxr-xr-x 3 root root 4096 Dec 24 23:30 .\ndrwxr-xr-x 6 root root 4096 Dec 24 23:31 ..\ndrwx------ 2 root root 4096 Dec 24 23:30 .cc-writes\n\n.claude/.cc-writes:\ntotal 8\ndrwx------ 2 root root 4096 Dec 24 23:30 .\ndrwxr-xr-x 3 root root 4096 Dec 24 23:30 ..\n\nrepo-a:\ntotal 20\ndrwxr-xr-...",
+      "output_chars": 1552,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
