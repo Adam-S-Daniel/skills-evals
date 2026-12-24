@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Kvose7hoTtgHMgarY9aYp8",
+      "name": "Bash",
+      "input": "git status --short; git log --oneline | head; git ls-files | grep -v node_modules | head -100; cat AGENTS.md README.md package.json; tail -n +1 .github/*.yml .github/workflows/* 2><path>; find . -name...",
+      "input_chars": 302,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Kvose7hoTtgHMgarY9aYp8",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n2695252 seed\n.github/workflows/ci.yml\npackage.json\ncat: AGENTS.md: No such file or directory\ncat: README.md: No such file or directory\n{\n  \"name\": \"widgets\",\n  \"...",
+      "output_chars": 734,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012zRFLW2XiZkXnUEQFKmg9C",
+      "name": "Bash",
+      "input": "cat > .github/dependabot.yml <<'E'\nversion: 2\nupdates:\n  - package-ecosystem: npm\n    directory: /\n    schedule:\n      interval: weekly\n    # Let third-party releases age a week before adopting them.\n...",
+      "input_chars": 546,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012zRFLW2XiZkXnUEQFKmg9C",
+      "is_error": false,
+      "output": "{\"version\": 2, \"updates\": [{\"package-ecosystem\": \"npm\", \"directory\": \"<path>\", \"schedule\": {\"interval\": \"weekly\"}, \"cooldown\": {\"default-days\": 7}}, {\"package-ecosystem\": \"github-actions\", \"directory\": \"<path>\", \"schedule\": {\"interval\": \"weekly\"}, \"cooldown\": {\"default-days\": 7}}]}\n?? .github/depend...",
+      "output_chars": 298,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
