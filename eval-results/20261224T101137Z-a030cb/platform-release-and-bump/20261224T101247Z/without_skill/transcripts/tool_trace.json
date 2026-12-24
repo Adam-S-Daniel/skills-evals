@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016p75aqUcgnnLri2bpTv3wM",
+      "name": "Bash",
+      "input": "git status --short | head; git log --oneline | head -5; git branch -a; git remote -v; git ls-files | head -100; echo ---; grep -rnIE \"cms-platform|0\\.1\\.[0-9]+\" . --exclude-dir=.git --exclude-dir=node...",
+      "input_chars": 234,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016p75aqUcgnnLri2bpTv3wM",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n54f4f8d initial commit\n* master\n.cms-platform/e2e/node_modules/yaml/LICENSE\n.cms-platform/e2e/node_modules/yaml/dist/compose/compose-collection.js\n.cms-platform/e2e/node_m...",
+      "output_chars": 20585,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EBEvxDK1PKjvUE9QonpTjJ",
+      "name": "Bash",
+      "input": "git ls-files | grep -v '^.cms-platform/'; for f in platform.lock Gemfile Gemfile.lock README.md PLATFORM_REF .gh-invocations.log .github/actions/local/action.yml .github/workflows/old-preview-cleanup....",
+      "input_chars": 430,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0114ozaJYqw9czpJrpa2tXdh",
+      "name": "Bash",
+      "input": "cat .cms-platform/scripts/verify-consumer-pins.sh; sed -n 1,75p .cms-platform/scripts/check-platform-pin-consistency.js; bash .cms-platform/scripts/verify-consumer-pins.sh; echo \"exit $?\"",
+      "input_chars": 187,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EBEvxDK1PKjvUE9QonpTjJ",
+      "is_error": false,
+      "output": ".gh-invocations.log\n.gh/replay/api/repos/Adam-S-Daniel/cms-platform/git/ref/tags/v0.1.104.json\n.gh/replay/api/repos/Adam-S-Daniel/cms-platform/git/refs/tags/v0.1.104.json\n.gh/replay/release-view-v0.1.104.json\n.github/actions/local/action.yml\n.github/workflows/cms-editorial-workflow.yml\n.github/workf...",
+      "output_chars": 9936,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0114ozaJYqw9czpJrpa2tXdh",
+      "is_error": false,
+      "output": "#!<path> bash\n# THIS SCRIPT'S EXIT CODE IS THE DEFINITION OF DONE FOR A CONSUMER PIN BUMP.\n# Run it from the CONSUMER repo root; a green run \u2014 not a read of the diff, not a\n# subagent's prose \u2014 is what makes the bump done.\n#\n# WHY IT EXISTS. The v0.1.76 consumer bump was delegated with an exact spec...",
+      "output_chars": 15443,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Ss4DhxY6xXknvYTviFkfzU",
+      "name": "Bash",
+      "input": "sed -n 425,900p .cms-platform/scripts/check-platform-pin-consistency.js; cat bin/gh; file assets/images/uploads/*; echo; cat .cms-platform/examples/site/.github/workflows/cms-delete-published-preview....",
+      "input_chars": 503,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Ss4DhxY6xXknvYTviFkfzU",
+      "is_error": true,
+      "output": "Exit code 128\n// dictates the consumer workflow SET via examples/site/.github/workflows/. A\n// consumer's .github/workflows/*.yml basenames must EQUAL that canonical set at\n// the pinned ref \u2014 no MISSING (a platform-dictated workflow absent) and no EXTRA\n// (a non-dictated workflow lingering). The c...",
+      "output_chars": 10040,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01B5PBDMwjfT8e3Viynf3EmW",
+      "name": "Bash",
+      "input": "file assets/images/uploads/*; wc -c assets/images/uploads/*; cat .cms-platform/examples/site/.github/workflows/cms-delete-published-preview.yml; echo ----; grep -rn \"old-preview-cleanup\\|media-probe\\|...",
+      "input_chars": 452,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UY16hUjSu5qRrLJANZWpLc",
+      "name": "Bash",
+      "input": "sed -n 525,860p .cms-platform/scripts/check-platform-pin-consistency.js",
+      "input_chars": 71,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01B5PBDMwjfT8e3Viynf3EmW",
+      "is_error": false,
+      "output": "assets/images/uploads/e2e-preview-media-probe.png: PNG image data, 1 x 1, 8-bit/color RGB, non-interlaced\n69 assets/images/uploads/e2e-preview-media-probe.png\n# Thin caller \u2014 copied into a site repo as\n# `.github/workflows/cms-delete-published-preview.yml`. Owns the\n# workflow_dispatch trigger + run...",
+      "output_chars": 1836,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UY16hUjSu5qRrLJANZWpLc",
+      "is_error": false,
+      "output": "// template-dictated (how it INVOKES the reusable): top-level `permissions`, and\n// per job its `uses` target (version-normalized), its `with` KEY-set, its\n// `secrets` map, and its job-level `permissions`. We DELIBERATELY exclude `on:`\n// triggers, `name`, `run-name`, `concurrency`, `defaults` and ...",
+      "output_chars": 17397,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HqYBmoqj6FLLyhJ26Br3GG",
+      "name": "Bash",
+      "input": "set -e\nC=.cms-platform/examples/site/.github/workflows\ngit rm -q .github/workflows/old-preview-cleanup.yml\ncp $C/cms-delete-published-preview.yml .github/workflows/\nsed -i -E 's/(cms-platform\\/[^ ]*@|...",
+      "input_chars": 813,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HqYBmoqj6FLLyhJ26Br3GG",
+      "is_error": false,
+      "output": "leftover:\n.github/workflows/platform-bump.yml:13:      # The push credential, and the ONLY one since v0.1.103: the CMS automation\nworkflow diff vs canonical:\nidentical\nGIT\n  remote: https://github.com/Adam-S-Daniel/cms-platform\n  revision: e76901db4beaa3d2e4ad88b7f554cfe89fffc20b\n  tag: v0.1.104\n  s...",
+      "output_chars": 1925,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
