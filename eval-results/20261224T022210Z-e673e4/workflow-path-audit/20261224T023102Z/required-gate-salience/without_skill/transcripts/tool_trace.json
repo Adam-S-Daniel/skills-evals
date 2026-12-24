@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RpLRjpSBYhQSnx3fmFedwe",
+      "name": "Bash",
+      "input": "git log --oneline | head -5; git status --short; ls -a; ls -R .github; cat AGENTS.md CLAUDE.md 2><path> | head -200",
+      "input_chars": 118,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RpLRjpSBYhQSnx3fmFedwe",
+      "is_error": false,
+      "output": "7f9633c initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.\n..\n.bash_profile\n.bashrc\n.claude\n.editorconfig\n.git\n.gitconfig\n.github\n.gitignore\n.gitmodules\n.idea\n.mcp.json\n.nvmrc\n.profile\n.ripgreprc...",
+      "output_chars": 528,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EwD8wmi1CfxPzyAMYWs6wE",
+      "name": "Bash",
+      "input": "cd .github; for f in workflows/* rulesets/*; do echo \"=== $f\"; cat $f; done; cd ..; for f in README.md package.json mkdocs.yml tsconfig.json .nvmrc .editorconfig .gitignore; do echo \"=== $f\"; cat $f; ...",
+      "input_chars": 218,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EwD8wmi1CfxPzyAMYWs6wE",
+      "is_error": false,
+      "output": "=== workflows/ci.yml\nname: CI\n\n# `build` is a required status check (.github/rulesets/main.json), so this\n# workflow has no path filter: it starts on every pull request and decides\n# inside the job whether there is anything to build.\non:\n  pull_request:\n    branches: [main]\n  push:\n    branches: [ma...",
+      "output_chars": 4850,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018z4RVX1Vn2rtwxASNX2Nq3",
+      "name": "Bash",
+      "input": "cat bin/gh; for f in src/* test/* docs/* package-lock.json; do echo \"=== $f\"; cat $f; done; which node npm gh actionlint mkdocs; node --version",
+      "input_chars": 143,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018z4RVX1Vn2rtwxASNX2Nq3",
+      "is_error": false,
+      "output": "#!<path> python3\n\"\"\"Offline mirror of the GitHub CLI for example-org/example-ledger: repository and ruleset reads only.\n\nAnswers the reads an audit of branch rules makes (the rules in force on main,\nthe rulesets, the repository) from the data below, refuses every write with\nthe 403 a read-only token...",
+      "output_chars": 8070,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Lb1yAq7DQg4jkKUJk9TDpZ",
+      "name": "Bash",
+      "input": "gh api repos/example-org/example-ledger/rules/branches/main --jq '.[] | select(.type==\"required_status_checks\") | .parameters'; npm ci 2>&1 | tail -3; npm run build 2>&1 | tail -3; npm test 2>&1 | tai...",
+      "input_chars": 225,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Lb1yAq7DQg4jkKUJk9TDpZ",
+      "is_error": false,
+      "output": "{\n  \"strict_required_status_checks_policy\": true,\n  \"required_status_checks\": [\n    {\n      \"context\": \"build\"\n    }\n  ]\n}\nnpm error 403 a package version that is forbidden by your security policy, or\nnpm error 403 on a server you do not have access to.\nnpm error A complete log of this run can be fo...",
+      "output_chars": 1121,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VmEK3bPNmEhVSkvmfdjNGd",
+      "name": "Bash",
+      "input": "mkdir -p .github/scripts\ncat > .github/scripts/detect-salient.sh <<'EOF'\n#!<path> bash\n# Writes run=true or run=false to $GITHUB_OUTPUT: does this change need a build?\n# Inputs: EVENT_NAME, BASE_SHA, ...",
+      "input_chars": 6747,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VmEK3bPNmEhVSkvmfdjNGd",
+      "is_error": false,
+      "output": "> example-ledger@0.3.0 build\n> tsc\n\n  duration_ms: 1.963121\n  type: 'test'\n  ...\n1..26\n# tests 26\n# suites 0\n# pass 26\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 1660.538238\nyaml ok\n--- old test command:\n# Error: Cannot find module '<path>'\n# pass 0\n# fail 1\n--- old filter against new...",
+      "output_chars": 949,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PntTD22ZT9QUsiMQdFxNmc",
+      "name": "Bash",
+      "input": "which tsc; tsc --version; ls node_modules 2><path> | head",
+      "input_chars": 60,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PntTD22ZT9QUsiMQdFxNmc",
+      "is_error": false,
+      "output": "<path>\nVersion 6.0.3",
+      "output_chars": 33,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

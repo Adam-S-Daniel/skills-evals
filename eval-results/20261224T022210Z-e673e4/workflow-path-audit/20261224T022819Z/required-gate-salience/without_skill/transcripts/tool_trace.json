@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015CJj9UtANRJC7kLXAKpLsp",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short | head; git remote -v; git ls-files | head -200; for f in AGENTS.md CLAUDE.md README.md $(git ls-files .github .githooks .agent-checks); do [ -f \"$f\" ] && ...",
+      "input_chars": 231,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HKvvsjt9t8eKHmAXD2cAX7",
+      "name": "Bash",
+      "input": "ls -d <path>*; which actionlint node python3 gh; python3 -c 'import yaml;print(yaml.__version__)'",
+      "input_chars": 208,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015CJj9UtANRJC7kLXAKpLsp",
+      "is_error": false,
+      "output": "3c04e49 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n.editorconfig\n.github/rulesets/main.json\n.github/workflows/ci.yml\n.github/workflows/dependency-audit.yml\n.github/workflows/docs-site.yml\n.gitignore\n...",
+      "output_chars": 4300,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HKvvsjt9t8eKHmAXD2cAX7",
+      "is_error": false,
+      "output": "<path>\n<path>\n<path>\n<path>\n<path>\n<path>\n<path>\n<path>\n<path>\n<path>\n<path>\n<path>\n6.0.1",
+      "output_chars": 1337,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MBtqxYBNTsXqPyKgCHx1QK",
+      "name": "Bash",
+      "input": "for f in package.json tsconfig.json .nvmrc mkdocs.yml bin/gh .gitignore .editorconfig docs/*.md src/*.ts test/*; do echo \"=== $f\"; cat \"$f\"; done; head -40 package-lock.json; git branch -a; git ls-fil...",
+      "input_chars": 250,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MBtqxYBNTsXqPyKgCHx1QK",
+      "is_error": false,
+      "output": "=== package.json\n{\n  \"name\": \"example-ledger\",\n  \"version\": \"0.3.0\",\n  \"private\": true,\n  \"main\": \"dist/index.js\",\n  \"scripts\": {\n    \"build\": \"tsc\",\n    \"start\": \"node dist/index.js\",\n    \"test\": \"node --test test/\"\n  },\n  \"devDependencies\": {\n    \"typescript\": \"5.6.3\"\n  }\n}\n=== tsconfig.json\n{\n  \"...",
+      "output_chars": 8837,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JXdY3pBp9Q97LjHsegsxn5",
+      "name": "Bash",
+      "input": "gh api repos/example-org/example-ledger/rules/branches/main | grep -A3 '\"context\"'; mkdir -p $TMPDIR/b && git archive HEAD | tar x -C $TMPDIR/b && cd $TMPDIR/b && npm ci 2>&1 | tail -5; npm run build ...",
+      "input_chars": 269,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JXdY3pBp9Q97LjHsegsxn5",
+      "is_error": true,
+      "output": "Exit code 1\n          \"context\": \"build\"\n        }\n      ]\n    },\nnpm error 403 403 host is not on the allow list - GET https://registry.npmjs.org/typescript/-/typescript-5.6.3.tgz\nnpm error 403 In most cases, you or one of your dependencies are requesting\nnpm error 403 a package version that is for...",
+      "output_chars": 1892,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01H7wrz1XpTZZi92sQBNTzp2",
+      "name": "Bash",
+      "input": "mkdir -p .github/scripts\ncat > .github/scripts/detect-salient.sh <<'EOF'\n#!<path> bash\n# Decide whether CI's `build` job has anything to do: writes run=true|false to\n# $GITHUB_OUTPUT. When the change ...",
+      "input_chars": 6978,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01H7wrz1XpTZZi92sQBNTzp2",
+      "is_error": false,
+      "output": "diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\nindex abe97e5..ef853b4 100644\n--- a/.github/workflows/ci.yml\n+++ b/.github/workflows/ci.yml\n@@ -2,7 +2,7 @@ name: CI\n \n # `build` is a required status check (.github/rulesets/main.json), so this\n # workflow has no path filter: it start...",
+      "output_chars": 4529,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LZGNokW4fHaE7KsYHGcTkq",
+      "name": "Bash",
+      "input": "sed -i 's/ --no-renames \"<path>\"/; s/# --no-renames: a file moved out of src\\/ still counts as a change to src\\/\\./# Limiting the diff to these paths makes a move out of src\\/ show as a deletion./' .g...",
+      "input_chars": 531,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LZGNokW4fHaE7KsYHGcTkq",
+      "is_error": false,
+      "output": "# No base (workflow_dispatch) means run; `git diff ...HEAD` would report nothing.\nif [ -n \"${BASE_SHA:-}\" ]; then\n  # Three dots: only this branch's own changes, not what main gained since.\n  # Limiting the diff to these paths makes a move out of src/ show as a deletion.\n  if changed=$(git diff --na...",
+      "output_chars": 821,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

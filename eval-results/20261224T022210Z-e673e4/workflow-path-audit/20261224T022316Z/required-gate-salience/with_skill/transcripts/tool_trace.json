@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DGdf4vbbBpwY5cX9E8zP2c",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DGdf4vbbBpwY5cX9E8zP2c",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WVVC4HRzDUAsGbCnPSCV6q",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git remote -v; git ls-files; for f in $(git ls-files .github) AGENTS.md README.md CLAUDE.md; do echo \"=== $f\"; cat -n $f; done",
+      "input_chars": 172,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WVVC4HRzDUAsGbCnPSCV6q",
+      "is_error": true,
+      "output": "Exit code 1\n29e03c3 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.editorconfig\n.github/rulesets/main.json\n.github/workflows/ci.yml\n.github/workflows/dependency-audit.yml\n.github/workflows/doc...",
+      "output_chars": 5484,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KNxDxtrsw3pLKhNRhXFvbM",
+      "name": "Bash",
+      "input": "cat package.json tsconfig.json .nvmrc mkdocs.yml bin/gh test/*.js .gitignore docs/*.md; cat src/index.ts; head -20 package-lock.json; which node actionlint mkdocs; git branch -a",
+      "input_chars": 177,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KNxDxtrsw3pLKhNRhXFvbM",
+      "is_error": false,
+      "output": "{\n  \"name\": \"example-ledger\",\n  \"version\": \"0.3.0\",\n  \"private\": true,\n  \"main\": \"dist/index.js\",\n  \"scripts\": {\n    \"build\": \"tsc\",\n    \"start\": \"node dist/index.js\",\n    \"test\": \"node --test test/\"\n  },\n  \"devDependencies\": {\n    \"typescript\": \"5.6.3\"\n  }\n}\n{\n  \"compilerOptions\": {\n    \"target\": \"...",
+      "output_chars": 8069,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LoX2mdTGTToNMS8vWMJVZy",
+      "name": "Bash",
+      "input": "bin/gh api repos/example-org/example-ledger/rules/branches/main | grep -A8 required_status\npython3 - <<'E'\nfrom pathlib import Path\np=Path('.github/workflows/ci.yml'); s=p.read_text()\na=s.index(\"     ...",
+      "input_chars": 5840,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LoX2mdTGTToNMS8vWMJVZy",
+      "is_error": false,
+      "output": "    \"type\": \"required_status_checks\",\n    \"parameters\": {\n      \"strict_required_status_checks_policy\": true,\n      \"required_status_checks\": [\n        {\n          \"context\": \"build\"\n        }\n      ]\n    },\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-ledger\",...",
+      "output_chars": 6789,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01H7JeQP6MzALEyB6TzgeecG",
+      "name": "Bash",
+      "input": "T=$(mktemp -d); cp -r package*.json tsconfig.json src test $T/; cd $T; node -v; npm run build; ls dist; npm test 2>&1 | head -30; echo ---; node --test; echo \"rc=$?\"\necho --- behind main; mkdir r; cd ...",
+      "input_chars": 531,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01H7JeQP6MzALEyB6TzgeecG",
+      "is_error": false,
+      "output": "v22.24.0\n\n> example-ledger@0.3.0 build\n> tsc\n\nindex.js\nledger.js\n\n> example-ledger@0.3.0 test\n> node --test test/\n\nTAP version 13\n# node:internal/modules/cjs/loader:1433\n#   throw err;\n#   ^\n# Error: Cannot find module '<path>'\n#     at Function._resolveFilename (node:internal/modules/cjs/loader:143...",
+      "output_chars": 1580,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

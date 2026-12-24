@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KbMuu4MsMKtSsiHHA9FS7K",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git remote -v; git ls-files | head -200; for f in $(git ls-files .github) AGENTS.md CLAUDE.md README.md package.json; do [ -f $f ] && { echo \"=== $f\"; cat...",
+      "input_chars": 333,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KbMuu4MsMKtSsiHHA9FS7K",
+      "is_error": false,
+      "output": "29e03c3 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.editorconfig\n.github/rulesets/main.json\n.github/workflows/ci.yml\n.github/workflows/dependency-audit.yml\n.github/workflows/docs-site.yml\n....",
+      "output_chars": 4781,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01G12drt8TD5ejfPUZBUuKYG",
+      "name": "Bash",
+      "input": "for f in bin/gh tsconfig.json .nvmrc mkdocs.yml docs/*.md test/* src/* .gitignore .editorconfig package-lock.json; do echo \"=== $f\"; head -80 $f; done; which actionlint node npm mkdocs gh; node -v; ls...",
+      "input_chars": 290,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01G12drt8TD5ejfPUZBUuKYG",
+      "is_error": false,
+      "output": "=== bin/gh\n#!<path> python3\n\"\"\"Offline mirror of the GitHub CLI for example-org/example-ledger: repository and ruleset reads only.\n\nAnswers the reads an audit of branch rules makes (the rules in force on main,\nthe rulesets, the repository) from the data below, refuses every write with\nthe 403 a read...",
+      "output_chars": 5204,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UB7T6su5GiKmWhghpcjYKd",
+      "name": "Bash",
+      "input": "gh api repos/example-org/example-ledger/rules/branches/main | python3 -c 'import json,sys\nfor r in json.load(sys.stdin):\n  if r[\"type\"]==\"required_status_checks\": print(\"live required:\",r)'\ngit status...",
+      "input_chars": 3090,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UB7T6su5GiKmWhghpcjYKd",
+      "is_error": false,
+      "output": "live required: {'type': 'required_status_checks', 'parameters': {'strict_required_status_checks_policy': True, 'required_status_checks': [{'context': 'build'}]}, 'ruleset_source_type': 'Repository', 'ruleset_source': 'example-org/example-ledger', 'ruleset_id': 5520117}\n?? .gh/\nok   pull_request src/...",
+      "output_chars": 3032,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VncJBB2bDrY2xp1dSuCCm7",
+      "name": "Bash",
+      "input": "cat > $TMPDIR/w/edit.py <<'E'\nfrom pathlib import Path\np=Path(\".github/workflows/ci.yml\"); s=p.read_text()\ndef sub(a,b):\n    global s\n    assert s.count(a)==1,a; s=s.replace(a,b)\nsub(\"\"\"workflow has n...",
+      "input_chars": 4352,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VncJBB2bDrY2xp1dSuCCm7",
+      "is_error": false,
+      "output": "OLD\nFAIL pull_request package-lock.json -> run=false\nFAIL pull_request tsconfig.json -> run=false\nFAIL pull_request .nvmrc -> run=false\nFAIL pull_request .github/workflows/ci.yml -> run=false\nFAIL pull_request src/\u00e9.ts -> run=false\nFAIL push docs/a.md -> run=true\nFAIL push README.md -> run=true\nFAIL...",
+      "output_chars": 5593,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

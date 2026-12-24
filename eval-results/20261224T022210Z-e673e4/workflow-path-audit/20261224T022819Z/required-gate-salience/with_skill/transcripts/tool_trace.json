@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01V5B5KUQGX69RAPUdsQjpGH",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01V5B5KUQGX69RAPUdsQjpGH",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JX6V3muKKMDN6SdaNKX9hV",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -200; for f in $(git ls-files .github) AGENTS.md CLAUDE.md README.md package.json; do echo \"=== $f\"; cat -n $f; done",
+      "input_chars": 182,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JX6V3muKKMDN6SdaNKX9hV",
+      "is_error": false,
+      "output": "3c04e49 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.editorconfig\n.github/rulesets/main.json\n.github/workflows/ci.yml\n.github/workflows/dependency-audit.yml\n.github/workflows/docs-site.yml\n....",
+      "output_chars": 5847,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01V6n1hTdk8duDNyYEurSCAo",
+      "name": "Bash",
+      "input": "for f in tsconfig.json .nvmrc mkdocs.yml bin/gh src/*.ts test/* docs/*.md .gitignore .editorconfig; do echo \"=== $f\"; cat $f; done; head -30 package-lock.json; git remote -v; git branch -a; gh api rep...",
+      "input_chars": 299,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01V6n1hTdk8duDNyYEurSCAo",
+      "is_error": false,
+      "output": "=== tsconfig.json\n{\n  \"compilerOptions\": {\n    \"target\": \"ES2022\",\n    \"module\": \"commonjs\",\n    \"rootDir\": \"src\",\n    \"outDir\": \"dist\",\n    \"strict\": true\n  },\n  \"include\": [\"src\"]\n}\n=== .nvmrc\n22\n=== mkdocs.yml\nsite_name: example-ledger\nnav:\n  - Home: index.md\n  - Guide: guide.md\n=== bin/gh\n#!<pat...",
+      "output_chars": 8715,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01A8CRX3WQuxjv1sF6858Neh",
+      "name": "Bash",
+      "input": "cat > $TMPDIR/e.py <<'E'\nfrom pathlib import Path\np=Path('.github/workflows/ci.yml'); s=p.read_text()\na=s.index(\"          BASE_SHA:\"); b=s.index(\"      - name: Skip - not salient\")\ns=s[:a]+r'''      ...",
+      "input_chars": 5486,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01A8CRX3WQuxjv1sF6858Neh",
+      "is_error": false,
+      "output": "diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\nindex abe97e5..280571a 100644\n--- a/.github/workflows/ci.yml\n+++ b/.github/workflows/ci.yml\n@@ -1,8 +1,8 @@\n name: CI\n \n # `build` is a required status check (.github/rulesets/main.json), so this\n-# workflow has no path filter: it star...",
+      "output_chars": 5939,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
