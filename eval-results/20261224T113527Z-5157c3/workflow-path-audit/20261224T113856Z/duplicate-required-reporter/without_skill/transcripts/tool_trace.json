@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PKVYTDYSaoRwMQ4RvPEKZc",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; for f in $(git ls-files .github) package.json README.md; do echo \"=== $f\"; cat \"$f\"; done; git remote -v",
+      "input_chars": 176,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PKVYTDYSaoRwMQ4RvPEKZc",
+      "is_error": false,
+      "output": "c85d4e2 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/e2e-stub.yml\n.github/workflows/e2e-tests.yml\n.github/workflows/nightly-e2e.yml\nAGENTS.md\nREADME.md\nbin/gh\ndocs/guide.md\n...",
+      "output_chars": 2353,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014QrsW7HR9U9oJnAGB2ASfz",
+      "name": "Bash",
+      "input": "cat bin/gh src/server.js e2e/home.spec.js playwright.config.js docs/*.md; ls -la; ls node_modules 2><path>|head; git remote -v; git branch -a; export PATH=$PWD/bin:$PATH; type -a gh actionlint node py...",
+      "input_chars": 258,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014QrsW7HR9U9oJnAGB2ASfz",
+      "is_error": false,
+      "output": "#!<path> python3\n\"\"\"Offline mirror of the GitHub CLI for example-org/example-site: repository and ruleset reads only.\n\nAnswers the reads an audit of branch rules makes (the rules in force on main,\nthe rulesets, the repository) from the data below, refuses every write with\nthe 403 a read-only token g...",
+      "output_chars": 8909,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013vvC48Su2CJ4P9rGGQBr4y",
+      "name": "Bash",
+      "input": "bin/gh api repos/example-org/example-site/rules/branches/main | python3 -c 'import json,sys;[print(r) for r in json.load(sys.stdin)]'; git status --short --ignored | grep gh; cat package-lock.json\nS=$...",
+      "input_chars": 426,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013vvC48Su2CJ4P9rGGQBr4y",
+      "is_error": false,
+      "output": "{'type': 'deletion', 'ruleset_source_type': 'Repository', 'ruleset_source': 'example-org/example-site', 'ruleset_id': 6031448}\n{'type': 'non_fast_forward', 'ruleset_source_type': 'Repository', 'ruleset_source': 'example-org/example-site', 'ruleset_id': 6031448}\n{'type': 'pull_request', 'parameters':...",
+      "output_chars": 2194,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01R5ngdZGTjqYVKa9LxQwXat",
+      "name": "Bash",
+      "input": "cat > .github/workflows/e2e-tests.yml <<'EOF'\n# `e2e` is a required check, so this workflow must report on every pull\n# request: do not add `paths`<path>`paths-ignore` here, and do not add a second jo...",
+      "input_chars": 4783,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01R5ngdZGTjqYVKa9LxQwXat",
+      "is_error": false,
+      "output": "ok  docs only run_e2e=false\nok  nested md run_e2e=false\nok  LICENSE run_e2e=false\nok  root md run_e2e=false\nok  non-ascii doc run_e2e=false\nok  mixed run_e2e=true\nok  code run_e2e=true\nok  workflow run_e2e=true\nTraceback (most recent call last):\n  File \"<path>\", line 24, in <module>\n    case('code m...",
+      "output_chars": 2367,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LmajM9MkXsMrQaEA1HkoNT",
+      "name": "Bash",
+      "input": "sed -i 's#echo b>src/s.js;#echo b>src/s.js; echo k1>src/k1.js; echo k2>src/k2.js;#; s#echo z>src/other.js#echo z>base.js#' $TMPDIR/t.py\npython3 $TMPDIR/t.py; echo \"exit=$?\"\nO=$TMPDIR/old; mkdir -p $O;...",
+      "input_chars": 373,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LmajM9MkXsMrQaEA1HkoNT",
+      "is_error": false,
+      "output": "ok  docs only run_e2e=false\nok  nested md run_e2e=false\nok  LICENSE run_e2e=false\nok  root md run_e2e=false\nok  non-ascii doc run_e2e=false\nok  mixed run_e2e=true\nok  code run_e2e=true\nok  workflow run_e2e=true\nok  code moved to docs run_e2e=true\nok  code deleted run_e2e=true\nok  base missing -> job...",
+      "output_chars": 4785,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
