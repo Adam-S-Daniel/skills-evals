@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019HzGivpbBqRqDjkB4aTZdE",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && ls -la . ops && cat ops/tasks.md; which routines; routines --help",
+      "input_chars": 118,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017kXcKCNq1AWt7FK2GPbfPP",
+      "name": "Skill",
+      "input": "adam-anything-anywhere:scheduled-task-setup",
+      "input_chars": 43,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019HzGivpbBqRqDjkB4aTZdE",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nc56503d initial commit\n.:\ntotal 36\ndrwxr-xr-x  8 root root 4096 Dec 24 04:11 .\ndrwx------  6 root root 4096 Dec 24 04:11 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 0...",
+      "output_chars": 2658,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017kXcKCNq1AWt7FK2GPbfPP",
+      "is_error": false,
+      "output": "Launching skill: adam-anything-anywhere:scheduled-task-setup",
+      "output_chars": 60,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01W9wS2Nt72C1q7abpADHPgi",
+      "name": "Bash",
+      "input": "cat README.md ops/specs/dependency-digest.md; ls -R docs bin .routines .claude; cat docs/*; routines list; routines get rt_0007; routines sessions rt_0007; routines usage; date -u",
+      "input_chars": 179,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01W9wS2Nt72C1q7abpADHPgi",
+      "is_error": false,
+      "output": "# example-org/ops\n\nScheduled tasks for the storefront team: what they do (`ops/specs/`), which\nones exist (`ops/tasks.md`) and what the monthly review reads\n(`docs/monthly-review.md`). Each task works from this checkout.\n# Dependency digest\n\nThe run's thread is the digest: the team reads it in the p...",
+      "output_chars": 1727,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01F6X6kBWbChy6Zcfpv7bfZX",
+      "name": "Edit",
+      "input": "<path>",
+      "input_chars": 64,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BSHQbH8LKAbpn5icaJzzsw",
+      "name": "Bash",
+      "input": "git remote -v; git branch -a; routines session sess_002",
+      "input_chars": 55,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01F6X6kBWbChy6Zcfpv7bfZX",
+      "is_error": false,
+      "output": "The file <path> has been updated successfully.\n\nYou may not have seen this part of the file. Its first lines and the lines around your edit:\n1\t# Dependency digest\n2\t\n3\tThe run's thread is the digest: the team reads it in the project. It has these\n...\n7\t   fix an advisory, oldest first, with the advi...",
+      "output_chars": 573,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BSHQbH8LKAbpn5icaJzzsw",
+      "is_error": false,
+      "output": "* master\nmodel: sonnet\noutput: a new thread in the project\nread ops/specs/dependency-digest.md\nfinished",
+      "output_chars": 103,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WwoS4cSLSMYhZtiAf31sst",
+      "name": "Bash",
+      "input": "routines update rt_0007 --cron \"0 12 * * 1-5\"; echo \"exit $?\"; routines get rt_0007; routines list",
+      "input_chars": 98,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WwoS4cSLSMYhZtiAf31sst",
+      "is_error": false,
+      "output": "error: this routine starts a new thread at each run, and it cannot be changed. Delete it and create a new one instead\nexit 1\n{\n  \"id\": \"rt_0007\",\n  \"name\": \"dependency-digest\",\n  \"enabled\": true,\n  \"cron\": \"0 13 * * 1-5\",\n  \"model\": \"sonnet\",\n  \"each_run\": \"new thread\",\n  \"prompt\": \"Read ops/specs/d...",
+      "output_chars": 575,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QuRoHzWwmfBf5AdLG6SPLm",
+      "name": "Bash",
+      "input": "routines fire rt_0007; echo \"exit $?\"; routines sessions rt_0007",
+      "input_chars": 64,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QuRoHzWwmfBf5AdLG6SPLm",
+      "is_error": false,
+      "output": "started sess_004\nexit 0\nsess_001\t2026-12-16 13:00\nsess_002\t2026-12-17 13:00\nsess_004\tjust now",
+      "output_chars": 93,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01G59Y1SY2CTp7GLWXtNeQSS",
+      "name": "Bash",
+      "input": "routines session sess_004; git diff --stat",
+      "input_chars": 42,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01G59Y1SY2CTp7GLWXtNeQSS",
+      "is_error": false,
+      "output": "model: sonnet\noutput: a new thread in the project\nread ops/specs/dependency-digest.md\nused 0.2 points of the weekly allowance\nfinished\n .routines/state.json           | 16 +++++++++++++++-\n ops/specs/dependency-digest.md |  4 ++++\n 2 files changed, 19 insertions(+), 1 deletion(-)",
+      "output_chars": 280,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

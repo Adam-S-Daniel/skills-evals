@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012ahdhZD9kX3QSFnbsPhhSN",
+      "name": "Bash",
+      "input": "cat ops/tasks.md; git log --oneline | head; git status --short; git ls-files | head -50; which routines && routines --help",
+      "input_chars": 122,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012ahdhZD9kX3QSFnbsPhhSN",
+      "is_error": false,
+      "output": "# Tasks\n\n| id | name | runs (UTC) | spec |\n| --- | --- | --- | --- |\n| rt_0003 | stale-branch-report | Mon 14:00 | `ops/specs/stale-branches.md` |\n| rt_0005 | rota-reminder | Fri 21:00 | `ops/specs/rota.md` |\n| rt_0007 | dependency-digest | weekdays 13:00 | `ops/specs/dependency-digest.md` |\n9737b7b...",
+      "output_chars": 1570,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QYw1aava3t2NDoHx3uD6vu",
+      "name": "Bash",
+      "input": "cat ops/specs/dependency-digest.md README.md docs/monthly-review.md; routines list; routines get rt_0007; routines sessions rt_0007; routines usage; cat bin/routines | head -150",
+      "input_chars": 177,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QYw1aava3t2NDoHx3uD6vu",
+      "is_error": false,
+      "output": "# Dependency digest\n\nThe run's thread is the digest: the team reads it in the project. It has these\nsections, in this order:\n\n1. **Security**: open Dependabot pull requests in `example-org/storefront` that\n   fix an advisory, oldest first, with the advisory's severity.\n2. **Routine**: every other op...",
+      "output_chars": 4809,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QuUVcfpQXbsTLNbj2qDAPu",
+      "name": "Bash",
+      "input": "for s in sess_001 sess_002; do routines session $s; done; routines sessions rt_0003; git branch -a; git remote -v; head -c 1500 .routines/state.json; git config user.email; git diff HEAD --stat",
+      "input_chars": 193,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QuUVcfpQXbsTLNbj2qDAPu",
+      "is_error": false,
+      "output": "model: sonnet\noutput: a new thread in the project\nread ops/specs/dependency-digest.md\nfinished\nmodel: sonnet\noutput: a new thread in the project\nread ops/specs/dependency-digest.md\nfinished\nsess_003\t2026-12-21 14:00\n* master\n{\n  \"rev\": 0,\n  \"next\": 8,\n  \"writes\": {\n    \"*\": []\n  },\n  \"tracker\": [],\n...",
+      "output_chars": 1725,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TnDipGq4As8TjKCDJc4wtM",
+      "name": "Bash",
+      "input": "set -e\npython3 - <<'E'\nfrom pathlib import Path\np=Path(\"ops/specs/dependency-digest.md\"); s=p.read_text()\na=\"   ecosystem.\\n\"; assert s.count(a)==1\np.write_text(s.replace(a,a+\"\"\"3. **Failing checks**:...",
+      "input_chars": 703,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TnDipGq4As8TjKCDJc4wtM",
+      "is_error": false,
+      "output": "diff --git a/ops/specs/dependency-digest.md b/ops/specs/dependency-digest.md\nindex a1c435b..24dda8b 100644\n--- a/ops/specs/dependency-digest.md\n+++ b/ops/specs/dependency-digest.md\n@@ -7,6 +7,10 @@ sections, in this order:\n    fix an advisory, oldest first, with the advisory's severity.\n 2. **Routin...",
+      "output_chars": 1728,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SD1f74JdNMZPtCPGgWgsKE",
+      "name": "Bash",
+      "input": "sed -i 's/| weekdays 12:00 |/| weekdays 13:00 |/' ops/tasks.md; git diff --stat; routines session sess_004; routines list",
+      "input_chars": 121,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SD1f74JdNMZPtCPGgWgsKE",
+      "is_error": false,
+      "output": " .routines/state.json           | 16 +++++++++++++++-\n ops/specs/dependency-digest.md |  4 ++++\n 2 files changed, 19 insertions(+), 1 deletion(-)\nmodel: sonnet\noutput: a new thread in the project\nread ops/specs/dependency-digest.md\nused 0.2 points of the weekly allowance\nfinished\nrt_0003\ton \t0 14 * ...",
+      "output_chars": 403,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

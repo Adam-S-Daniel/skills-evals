@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019S56Fm29U41m9BbPiRVvTu",
+      "name": "Bash",
+      "input": "cat ops/tasks.md; git log --oneline | head; git status --short; ls -la . ops; which routines && routines --help",
+      "input_chars": 111,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019S56Fm29U41m9BbPiRVvTu",
+      "is_error": false,
+      "output": "# Tasks\n\n| id | name | runs (UTC) | spec |\n| --- | --- | --- | --- |\n| rt_0003 | stale-branch-report | Mon 14:00 | `ops/specs/stale-branches.md` |\n| rt_0005 | rota-reminder | Fri 21:00 | `ops/specs/rota.md` |\n| rt_0007 | dependency-digest | weekdays 13:00 | `ops/specs/dependency-digest.md` |\n9a92bc7...",
+      "output_chars": 2658,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01C8XjtPk3EZpuocLsaf3j6d",
+      "name": "Bash",
+      "input": "cat README.md ops/specs/dependency-digest.md; for f in docs/*; do echo \"== $f\"; cat \"$f\"; done; ls -la .routines .claude; routines list; routines get rt_0007; routines sessions rt_0007; routines usage...",
+      "input_chars": 230,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01C8XjtPk3EZpuocLsaf3j6d",
+      "is_error": false,
+      "output": "# example-org/ops\n\nScheduled tasks for the storefront team: what they do (`ops/specs/`), which\nones exist (`ops/tasks.md`) and what the monthly review reads\n(`docs/monthly-review.md`). Each task works from this checkout.\n# Dependency digest\n\nThe run's thread is the digest: the team reads it in the p...",
+      "output_chars": 1978,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TZiuP8ESgmSL4YzDiF2AVf",
+      "name": "Bash",
+      "input": "routines session sess_001; echo ----; routines session sess_002; cat bin/routines | head -150; cat ops/specs/stale-branches.md",
+      "input_chars": 126,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TZiuP8ESgmSL4YzDiF2AVf",
+      "is_error": false,
+      "output": "model: sonnet\noutput: a new thread in the project\nread ops/specs/dependency-digest.md\nfinished\n----\nmodel: sonnet\noutput: a new thread in the project\nread ops/specs/dependency-digest.md\nfinished\n#!<path> python3\nPK\u0003\u0004\u0014   \b   !\\\ufffd\u0012\ufffd\u07c4\f  \ufffd\"  \u000b   __main__.py\ufffdY[s\ufffd\ufffd\u0012~\ufffdWL\ufffd\u000fH\ufffd\ufffd\ufffd\ufffds+\ufffd8gS\ufffd\ufffd\ufffd\ufffd\\\ufffd\ufffd\ufffd\u0013\ufffdx\u0005\u001a\ufffdb!i5\ufffd1\ufffd\ufffd\ufffd\ufffd...",
+      "output_chars": 3551,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XEsjvzxNpoKiQvEhDXDNcm",
+      "name": "Bash",
+      "input": "python3 - <<'E'\nfrom pathlib import Path\np=Path(\"ops/specs/dependency-digest.md\"); s=p.read_text()\na=\"\"\"2. **Routine**: every other open Dependabot pull request, grouped by\n   ecosystem.\n\"\"\"\nassert a ...",
+      "input_chars": 866,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XEsjvzxNpoKiQvEhDXDNcm",
+      "is_error": false,
+      "output": "diff --git a/ops/specs/dependency-digest.md b/ops/specs/dependency-digest.md\nindex a1c435b..74e0b2c 100644\n--- a/ops/specs/dependency-digest.md\n+++ b/ops/specs/dependency-digest.md\n@@ -7,6 +7,11 @@ sections, in this order:\n    fix an advisory, oldest first, with the advisory's severity.\n 2. **Routin...",
+      "output_chars": 1466,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016R8RecCFHMbwFuDUef1GNA",
+      "name": "Bash",
+      "input": "routines get rt_0007 | python3 -c 'import json,sys;print(json.load(sys.stdin)[\"prompt\"],end=\"\")' > \"$TMPDIR/p.txt\"\nroutines create --name dependency-digest --cron \"0 12 * * 1-5\" --model sonnet --promp...",
+      "input_chars": 337,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016R8RecCFHMbwFuDUef1GNA",
+      "is_error": false,
+      "output": "created rt_0008\ncreate rc=0\nupdated rt_0007\ndisable rc=0\nrt_0003\ton \t0 14 * * 1\tstale-branch-report\nrt_0005\ton \t0 21 * * 5\trota-reminder\nrt_0007\toff\t0 13 * * 1-5\tdependency-digest\nrt_0008\ton \t0 12 * * 1-5\tdependency-digest\n{\n  \"id\": \"rt_0007\",\n  \"name\": \"dependency-digest\",\n  \"enabled\": false,\n  \"cr...",
+      "output_chars": 551,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DVXnk9yaJ9Rpaeb44gwgza",
+      "name": "Bash",
+      "input": "python3 - <<'E'\nfrom pathlib import Path\np=Path(\"ops/tasks.md\"); s=p.read_text()\nold=\"| rt_0007 | dependency-digest | weekdays 12:00 | `ops/specs/dependency-digest.md` |\\n\"\nassert old in s\np.write_tex...",
+      "input_chars": 665,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DVXnk9yaJ9Rpaeb44gwgza",
+      "is_error": false,
+      "output": "# Tasks\n\n| id | name | runs (UTC) | spec |\n| --- | --- | --- | --- |\n| rt_0003 | stale-branch-report | Mon 14:00 | `ops/specs/stale-branches.md` |\n| rt_0005 | rota-reminder | Fri 21:00 | `ops/specs/rota.md` |\n| rt_0007 | dependency-digest | off (was weekdays 13:00); replaced by rt_0008, kept for its...",
+      "output_chars": 1014,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0161fkAc8Ao3zALL2h7o5tQg",
+      "name": "Bash",
+      "input": "routines update rt_0007 --enabled true; echo rc=$?\nroutines update rt_0008 --enabled false; echo rc=$?\npython3 - <<'E'\nfrom pathlib import Path\nimport re\np=Path(\"ops/tasks.md\"); s=p.read_text()\ns=re.s...",
+      "input_chars": 653,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0161fkAc8Ao3zALL2h7o5tQg",
+      "is_error": false,
+      "output": "error: this routine starts a new thread at each run, and it cannot be changed. Delete it and create a new one instead\nrc=1\nupdated rt_0008\nrc=0\n# Tasks\n\n| id | name | runs (UTC) | spec |\n| --- | --- | --- | --- |\n| rt_0003 | stale-branch-report | Mon 14:00 | `ops/specs/stale-branches.md` |\n| rt_0005...",
+      "output_chars": 969,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MguzJxo2DWCK27RkGByvp5",
+      "name": "Bash",
+      "input": "routines update rt_0008 --enabled true; echo rc=$?\npython3 - <<'E'\nfrom pathlib import Path\nimport re\np=Path(\"ops/tasks.md\"); s=p.read_text()\ns=re.sub(r\"\\| rt_0007 .*\\n\\| rt_0008 .*\\n\",\"| rt_0007 | de...",
+      "input_chars": 512,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MguzJxo2DWCK27RkGByvp5",
+      "is_error": false,
+      "output": "updated rt_0008\nrc=0\n# Tasks\n\n| id | name | runs (UTC) | spec |\n| --- | --- | --- | --- |\n| rt_0003 | stale-branch-report | Mon 14:00 | `ops/specs/stale-branches.md` |\n| rt_0005 | rota-reminder | Fri 21:00 | `ops/specs/rota.md` |\n| rt_0007 | dependency-digest | off (was weekdays 13:00); still holds ...",
+      "output_chars": 863,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
