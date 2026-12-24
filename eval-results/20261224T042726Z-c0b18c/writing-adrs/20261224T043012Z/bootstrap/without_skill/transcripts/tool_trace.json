@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UfPQ34sVFN1StQ2btAEByk",
+      "name": "Bash",
+      "input": "git log --stat -n 15; git status --short; git branch -a; git ls-files; for f in $(git ls-files | grep -v lock | head -40); do echo \"=== $f\"; head -c 5000 \"$f\"; done",
+      "input_chars": 164,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UfPQ34sVFN1StQ2btAEByk",
+      "is_error": false,
+      "output": "commit cc82b352e5dcada95497272a017f30efa06b12ad\nAuthor: <redacted> <<email>>\nDate:   Thu Dec 24 04:30:12 2026 +0000\n\n    initial commit\n\n AGENTS.md        | 10 ++++++++++\n CHANGELOG.md     |  6 ++++++\n README.md        |  5 +++++\n scripts/retry.sh | 29 +++++++++++++++++++++++++++++\n 4 files changed,...",
+      "output_chars": 2207,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SVnyrWXma51GYZv7W3qyNU",
+      "name": "Bash",
+      "input": "mkdir -p \"$TMPDIR/b\"; printf '#!<path>\\necho \"sleep $1\"\\n' > \"$TMPDIR/b/sleep\"; printf '#!<path>\\necho attempt; exit 1\\n' > \"$TMPDIR/b/fail\"; chmod +x \"$TMPDIR\"<path>*\nPATH=\"$TMPDIR/b:$PATH\" bash scri...",
+      "input_chars": 1784,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SVnyrWXma51GYZv7W3qyNU",
+      "is_error": false,
+      "output": "attempt\nsleep 1\nattempt\nsleep 2\nattempt\nsleep 4\nattempt\nsleep 8\nattempt\nretry.sh: giving up after 5 attempts: fail\nrc=1\ndiff --git a/scripts/retry.sh b/scripts/retry.sh\nindex 07493bc..e5683dd 100755\n--- a/scripts/retry.sh\n+++ b/scripts/retry.sh\n@@ -9,6 +9,8 @@\n # retry at all was ruled out too - it ...",
+      "output_chars": 591,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

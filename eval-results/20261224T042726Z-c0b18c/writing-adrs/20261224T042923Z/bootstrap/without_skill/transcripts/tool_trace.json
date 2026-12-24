@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018ysm3kzzHWiKHivbJiSr36",
+      "name": "Bash",
+      "input": "git status --short; git log --oneline | head -20; ls -la; ls -R docs scripts 2><path>; cat CHANGELOG.md scripts/retry.sh; grep -rniE 'retry|backoff|adr|decision' --exclude-dir=.git . | head -60",
+      "input_chars": 196,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018ysm3kzzHWiKHivbJiSr36",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n627538e initial commit\ntotal 32\ndrwxr-xr-x  5 root root 4096 Dec 24 04:29 .\ndrwx------  7 root root 4096 Dec 24 04:29 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 07:0...",
+      "output_chars": 3417,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012XYzTPQF9Wfdizy22Q5LNM",
+      "name": "Bash",
+      "input": "sleep() { echo \"sleep $1\"; }; export -f sleep; bash scripts/retry.sh false; echo \"exit=$?\"; bash scripts/retry.sh bash -c 'exit 7'; echo \"exit=$?\"",
+      "input_chars": 146,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012XYzTPQF9Wfdizy22Q5LNM",
+      "is_error": false,
+      "output": "sleep 1\nsleep 2\nsleep 4\nsleep 8\nretry.sh: giving up after 5 attempts: false\nexit=1\nsleep 1\nsleep 2\nsleep 4\nsleep 8\nretry.sh: giving up after 5 attempts: bash -c exit 7\nexit=1",
+      "output_chars": 174,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NekBfuN7hMppEUQVwvmmWA",
+      "name": "Bash",
+      "input": "mkdir -p docs/decisions && cat > docs/decisions/0001-retry-policy.md <<'EOF'\n# 0001: Cap retries and back off exponentially\n\n- Status: Accepted\n- Recorded: 2026-12-24, from the header comment of `scri...",
+      "input_chars": 1729,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NekBfuN7hMppEUQVwvmmWA",
+      "is_error": false,
+      "output": "diff --git a/scripts/retry.sh b/scripts/retry.sh\nindex 07493bc..8b3fdb0 100755\n--- a/scripts/retry.sh\n+++ b/scripts/retry.sh\n@@ -1,14 +1,8 @@\n #!<path> bash\n # retry.sh: retry a transient command failure with capped exponential backoff.\n #\n-# Added after the 2026-03 outage (PR #41): a single 503 fro...",
+      "output_chars": 1242,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

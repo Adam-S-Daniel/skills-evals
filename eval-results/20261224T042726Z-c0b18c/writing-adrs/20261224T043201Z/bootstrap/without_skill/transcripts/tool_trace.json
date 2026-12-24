@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UmHJW8VB4NdhmaxUDqHa53",
+      "name": "Bash",
+      "input": "git log --stat | head -60; git status --short; git ls-files; cat CHANGELOG.md README.md scripts/*; find docs -type f -exec tail -n +1 {} +; grep -rniE \"retry|decision|adr\" . --exclude-dir=.git | head ...",
+      "input_chars": 203,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UmHJW8VB4NdhmaxUDqHa53",
+      "is_error": false,
+      "output": "commit c9ed9b2f09b75868ff4b5467961711999d7eafc2\nAuthor: <redacted> <<email>>\nDate:   Thu Dec 24 04:32:01 2026 +0000\n\n    initial commit\n\n AGENTS.md        | 10 ++++++++++\n CHANGELOG.md     |  6 ++++++\n README.md        |  5 +++++\n scripts/retry.sh | 29 +++++++++++++++++++++++++++++\n 4 files changed,...",
+      "output_chars": 2921,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MZMyQ3h6rWGocTqPaLadvC",
+      "name": "Bash",
+      "input": "set -e\nmkdir -p docs/decisions\ncat > docs/decisions/0001-cap-retries-with-exponential-backoff.md <<'EOF'\n# 0001. Cap retries and back off exponentially\n\n- Status: Accepted\n- Decided: after the 2026-03...",
+      "input_chars": 1968,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MZMyQ3h6rWGocTqPaLadvC",
+      "is_error": false,
+      "output": "attempt\nsleep 1\nattempt\nsleep 2\nattempt\nsleep 4\nattempt\nsleep 8\nattempt\nretry.sh: giving up after 5 attempts: bash -c try\nrc=1\ndiff --git a/scripts/retry.sh b/scripts/retry.sh\nindex 07493bc..8d4c0b9 100755\n--- a/scripts/retry.sh\n+++ b/scripts/retry.sh\n@@ -1,14 +1,8 @@\n #!<path> bash\n # retry.sh: ret...",
+      "output_chars": 1138,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

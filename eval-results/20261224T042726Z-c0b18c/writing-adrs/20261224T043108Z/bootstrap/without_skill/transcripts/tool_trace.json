@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018M2bQdAxEgvJJUaJrCzA36",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -20 && git ls-files && cat CHANGELOG.md scripts/retry.sh; grep -rniE 'retry|backoff|decision|ADR' --exclude-dir=.git . | head -60",
+      "input_chars": 176,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018M2bQdAxEgvJJUaJrCzA36",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n278b684 initial commit\nAGENTS.md\nCHANGELOG.md\nREADME.md\nscripts/retry.sh\n# Changelog\n\n## 1.3.0 - 2026-08-11\n\n- Removed the unused `moment` dependency in favor of...",
+      "output_chars": 2477,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RSESkudqAa79jxF9YZw6gu",
+      "name": "Bash",
+      "input": "sleep() { echo \"sleep $1\"; }; export -f sleep; bash scripts/retry.sh false; echo \"exit=$?\"; ls -d docs 2>&1",
+      "input_chars": 107,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01K2r7w3B5CVu8LcwVGMJ5hu",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 50,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018cxACX2fbNDyShmrZqxggZ",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 43,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RSESkudqAa79jxF9YZw6gu",
+      "is_error": true,
+      "output": "Exit code 2\nsleep 1\nsleep 2\nsleep 4\nsleep 8\nretry.sh: giving up after 5 attempts: false\nexit=1\nls: cannot access 'docs': No such file or directory",
+      "output_chars": 146,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018cxACX2fbNDyShmrZqxggZ",
+      "is_error": false,
+      "output": "1\t# AGENTS.md\n2\t\n3\tOrder Sync polls the upstream fulfillment service and mirrors order status\n4\tinto the local database.\n5\t\n6\t## Conventions\n7\t\n8\t- Keep `scripts/retry.sh` as the one retry helper for transient upstream\n9\t  failures; do not reimplement backoff logic elsewhere.\n10\t- Record user-visibl...",
+      "output_chars": 332,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01K2r7w3B5CVu8LcwVGMJ5hu",
+      "is_error": false,
+      "output": "1\t#!<path> bash\n2\t# retry.sh: retry a transient command failure with capped exponential backoff.\n3\t#\n4\t# Added after the 2026-03 outage (PR #41): a single 503 from\n5\t# https://example.com/api/orders was retried in a tight loop with no cap and\n6\t# no delay, pinning a worker for 40 minutes and starvin...",
+      "output_chars": 1053,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MUCBhLxvLdpzxZzFebXUjt",
+      "name": "Bash",
+      "input": "mkdir -p docs/decisions && cat > docs/decisions/0001-retry-policy.md <<'EOF'\n# 0001. Retry transient upstream failures with capped exponential backoff\n\n- Status: Accepted\n- Recorded: 2026-12-24, from ...",
+      "input_chars": 1968,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MUCBhLxvLdpzxZzFebXUjt",
+      "is_error": false,
+      "output": "diff --git a/AGENTS.md b/AGENTS.md\nindex 83b18ac..6719335 100644\n--- a/AGENTS.md\n+++ b/AGENTS.md\n@@ -6,5 +6,6 @@ into the local database.\n ## Conventions\n \n - Keep `scripts/retry.sh` as the one retry helper for transient upstream\n-  failures; do not reimplement backoff logic elsewhere.\n+  failures; ...",
+      "output_chars": 1275,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
