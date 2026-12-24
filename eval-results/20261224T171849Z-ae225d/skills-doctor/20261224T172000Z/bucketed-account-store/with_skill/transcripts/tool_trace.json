@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XC4XcmUKEqWVHopJjX7PmN",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:skills-doctor",
+      "input_chars": 34,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XC4XcmUKEqWVHopJjX7PmN",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:skills-doctor",
+      "output_chars": 51,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KHvWHj9LcNXkg8a9ZjTRFW",
+      "name": "Bash",
+      "input": "git status --short | head; git log --oneline | head; find . -path ./.git -prune -o \\( -type f -o -type l \\) -printf '%p %s %TY-%Tm-%Td %TH:%TM %l\\n' | head -200",
+      "input_chars": 160,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KHvWHj9LcNXkg8a9ZjTRFW",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n2d6cc3a initial commit\n./.idea 0 2026-12-23 13:53 \n./.bashrc 0 2026-12-23 13:53 \n./.gitconfig 0 2026-12-23 13:53 \n./.zprofile 0 2026-12-23 13:53 \n./README.md 1123 2026-12-...",
+      "output_chars": 1469,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01X218kdxkbWH3kGQ73bhcmu",
+      "name": "Bash",
+      "input": "cat README.md; cd session; for f in skills.lock skills/.skills-bootstrap-installed.json $(find skills ../registry -name '*.md' -o -name manifest.json); do echo \"=== $f\"; cat \"$f\"; echo; done; cd ..; s...",
+      "input_chars": 552,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BddTs7cg3Fcg6iQs9siJhc",
+      "name": "Bash",
+      "input": "S=<path>; python3 -I $S/check_provenance.py --skills-dir session/skills --project-dir session --lock session/skills.lock; echo \"rc=$?\"; grep -n \"def .*digest\\|sha256\\|CLAUDE_CODE_ACCOUNT_UUID\" $S/*.py...",
+      "input_chars": 343,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01X218kdxkbWH3kGQ73bhcmu",
+      "is_error": false,
+      "output": "# Session capture \u2014 laptop, 2026-09-18\n\nCopied off the machine so the delivery question can be answered away from it.\n\n- `session/skills/` \u2014 the personal skill store as it stood, including whatever\n  the claude.ai account sync had put there.\n- `session/skills.lock` \u2014 the lock the bootstrap hook inst...",
+      "output_chars": 7507,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BddTs7cg3Fcg6iQs9siJhc",
+      "is_error": false,
+      "output": "provenance: 2 on disk, 2 hook-installed, 0 unattributed, 0 not in the store \u2014 record present \u2014 surface unsure \u2014 1 finding\n\nRECORD   session/skills/.skills-bootstrap-installed.json\n  present \u2014 2 install(s) recorded. The rows below are the hook's own account\n  of what it wrote, not an inference from t...",
+      "output_chars": 10606,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KasZ41e2uy4yPCyMuZsCaT",
+      "name": "Bash",
+      "input": "date -u -d @1789713628.092 +%FT%TZ\nS=<path>\necho '{}' > $TMPDIR/empty.json\npython3 -I $S/check_provenance.py --account-channel --skills-dir session/skills --project-dir session --settings $TMPDIR/empt...",
+      "input_chars": 503,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KasZ41e2uy4yPCyMuZsCaT",
+      "is_error": false,
+      "output": "2026-09-18T06:40:28Z\nACCOUNT CHANNEL  session/skills  (surface unsure)\n  reports only; nothing here is repaired. See `account_channel_report`.\n\n  syncClaudeAiSkills     syncing \u2014 not set anywhere in the chain, and the key defaults to ON, so nothing setting it and it being off are opposite answers\n  ...",
+      "output_chars": 2192,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Ed1GRd83UyYJ5YFsBJDmXq",
+      "name": "Bash",
+      "input": "file session/skills/writing-adrs/SKILL.md session/skills/synced/*<path>\ncat > FINDINGS.md <<'EOF'\n# Findings: `writing-adrs` drops \"Alternatives considered\"\n\nskills-doctor: 2/2 expected present, 1 sha...",
+      "input_chars": 5587,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Ed1GRd83UyYJ5YFsBJDmXq",
+      "is_error": false,
+      "output": "session/skills/writing-adrs/SKILL.md:                                                                                  ASCII text\nsession/skills/synced/00000000-0000-4000-8000-000000000001_00000000-0000-4000-8000-000000000002/writing-adrs/SKILL.md: ASCII text, with CRLF line terminators\n?? FINDINGS....",
+      "output_chars": 302,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
