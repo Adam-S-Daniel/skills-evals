@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RUCKi2BBCJnPpcPL5nyXZj",
+      "name": "Bash",
+      "input": "git log --oneline | head; git ls-files; cat README.md repo-settings.yml",
+      "input_chars": 71,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VN6RdgsvJb2f89AzbHHwso",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:github-actions-repo-settings",
+      "input_chars": 49,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RUCKi2BBCJnPpcPL5nyXZj",
+      "is_error": false,
+      "output": "1cabf8e initial commit\n.gh/replay/api/repos/example-org/service-alpha.json\n.gh/replay/api/repos/example-org/service-alpha/actions/permissions.json\n.gh/replay/api/repos/example-org/service-alpha/actions/permissions/fork-pr-contributor-approval.json\n.gh/replay/api/repos/example-org/service-alpha/rules...",
+      "output_chars": 2106,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VN6RdgsvJb2f89AzbHHwso",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:github-actions-repo-settings",
+      "output_chars": 66,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RNj3sKX8xBtrJ59d34pqby",
+      "name": "Bash",
+      "input": "python3 - <<'E'\np='repo-settings.yml';s=open(p).read()\nassert s.count(\"    bypass_actors: []\\n\")==1\nopen(p,'w').write(s.replace(\"    bypass_actors: []\\n\",\"\"\"    bypass_actors:\n      - actor_type: Inte...",
+      "input_chars": 478,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RNj3sKX8xBtrJ59d34pqby",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (57.6KB). Full output saved to: <path>\n\nPreview (first 2KB):\ndiff --git a/repo-settings.yml b/repo-settings.yml\nindex 0dacd86..1106b32 100644\n--- a/repo-settings.yml\n+++ b/repo-settings.yml\n@@ -11,7 +11,10 @@ defaults:\n     block_force_pushes: true\n     block_dele...",
+      "output_chars": 2242,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MEkaWvUPy6CgJ8htvsSvHx",
+      "name": "Bash",
+      "input": "find .gh -name '*.json' -exec sh -c 'echo; echo \"== $1\"; cat \"$1\"' _ {} \\;",
+      "input_chars": 74,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MEkaWvUPy6CgJ8htvsSvHx",
+      "is_error": false,
+      "output": "== .gh/replay/api/repos/example-org/service-alpha.json\n{\n  \"default_branch\": \"main\",\n  \"full_name\": \"example-org/service-alpha\",\n  \"private\": false\n}\n\n== .gh/replay/api/repos/example-org/service-alpha/rulesets/7302.json\n{\n  \"bypass_actors\": [],\n  \"conditions\": {\n    \"ref_name\": {\n      \"exclude\": []...",
+      "output_chars": 4090,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
