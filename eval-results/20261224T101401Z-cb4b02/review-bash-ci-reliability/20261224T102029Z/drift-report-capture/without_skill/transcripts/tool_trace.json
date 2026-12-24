@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VsaCoGRkguyue3AB1nQMcS",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && git ls-files | head -100",
+      "input_chars": 77,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VsaCoGRkguyue3AB1nQMcS",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nf72ceb9 initial commit\n.github/workflows/drift.yml\nREADME.md\ndeploy/app.conf\ndeploy/cache.conf\ndeploy/worker.conf\nscripts/check-drift.sh\ntemplates/app.conf\ntempl...",
+      "output_chars": 337,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QPQ7qR78axnVuQmcPnvgDM",
+      "name": "Bash",
+      "input": "for f in .github/workflows/drift.yml scripts/check-drift.sh README.md deploy/* templates/*; do echo \"=== $f\"; cat -A \"$f\" | sed 's/\\$$//'; done; ls -l scripts; git ls-files -s; which shellcheck action...",
+      "input_chars": 204,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QPQ7qR78axnVuQmcPnvgDM",
+      "is_error": true,
+      "output": "Exit code 1\n=== .github/workflows/drift.yml\nname: Config drift\n\non:\n  pull_request:\n  schedule:\n    - cron: \"17 6 * * *\"\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\njobs:\n  drift:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n ...",
+      "output_chars": 2931,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Rda94YPkaszGdPuGRfeBp1",
+      "name": "Bash",
+      "input": "d=$(mktemp -d) && cp -r scripts templates deploy \"$d\" && cd \"$d\" && echo \"--- drift\"; echo \"extra = 1\" >> deploy/app.conf; bash scripts/check-drift.sh; echo \"exit=$?\"; cp templates/app.conf deploy/; e...",
+      "input_chars": 395,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Rda94YPkaszGdPuGRfeBp1",
+      "is_error": true,
+      "output": "Permission for this command was denied by a built-in Claude Code safety check, not by the user. The check stops removals that can delete far more than intended: a system, home or workspace directory, or a target it cannot resolve, such as a shell variable that, if unset or empty, turns this into `rm...",
+      "output_chars": 1343,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011GzGvJBW37cEGNR5vhM5ni",
+      "name": "Bash",
+      "input": "ws=<path>\na=$(mktemp -d) && cp -r \"$ws/scripts\" \"$ws/templates\" \"$ws/deploy\" \"$a\" && echo \"extra = 1\" >> \"$a/deploy/app.conf\" && echo \"--- drift\" && (cd \"$a\" && bash scripts/check-drift.sh; echo \"exit...",
+      "input_chars": 611,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011GzGvJBW37cEGNR5vhM5ni",
+      "is_error": false,
+      "output": "--- drift\nexit=1\n--- no owner\nexit=1\n--- no templates\nMISSING: deploy/*.conf\ndrift check: 0 checked, 1 drifted\nexit=1",
+      "output_chars": 117,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QXeGZYUYkkdVsUik4u7SpT",
+      "name": "Bash",
+      "input": "python3 -I - <<'EOF'\nfrom pathlib import Path\np = Path(\"scripts/check-drift.sh\")\ns = p.read_text()\n\ndef sub(old: str, new: str) -> None:\n    global s\n    assert s.count(old) == 1, old\n    s = s.replac...",
+      "input_chars": 4289,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QXeGZYUYkkdVsUik4u7SpT",
+      "is_error": false,
+      "output": "--- new\nok: matching files pass\nok: every drifted file is reported\nok: a template without an owner passes\nok: a missing deployed file fails\nok: no templates is an error\nexit=0\n--- repo\ndrift check: 3 checked, 0 drifted\nexit=0\n--- against old script\nok: matching files pass\nFAIL: every drifted file is...",
+      "output_chars": 895,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

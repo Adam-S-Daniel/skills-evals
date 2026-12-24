@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01F3A1yX9HSQ6VhUmLCgSmhX",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; for f in $(git ls-files | grep -E '\\.github/|\\.sh$|Makefile|package.json|AGENTS|README|CLAUDE'); do echo \"=== $f\"; cat -n \"$f\"; ...",
+      "input_chars": 204,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01F3A1yX9HSQ6VhUmLCgSmhX",
+      "is_error": false,
+      "output": "aafd26e initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/drift.yml\nREADME.md\ndeploy/app.conf\ndeploy/cache.conf\ndeploy/worker.conf\nscripts/check-drift.sh\ntemplates/app.conf\ntempl...",
+      "output_chars": 2464,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017bjokWTKbvE3upUeAwjTTe",
+      "name": "Bash",
+      "input": "head -50 templates/* deploy/*; wc -c templates/* deploy/*; bash scripts/check-drift.sh; echo \"rc=$?\"; which shellcheck actionlint bats; ls -la scripts",
+      "input_chars": 150,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017bjokWTKbvE3upUeAwjTTe",
+      "is_error": false,
+      "output": "==> templates/app.conf <==\n# owner: web-team\nlisten = 8080\nworkers = 4\nlog_level = info\n\n==> templates/cache.conf <==\n# owner: data-team\nmax_entries = 50000\nttl_seconds = 300\n\n==> templates/worker.conf <==\n# owner: data-team\nqueue = jobs\nconcurrency = 8\nretry_limit = 5\n\n==> deploy/app.conf <==\n# own...",
+      "output_chars": 871,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VUtCYaGZi8NTseYiQkCTLe",
+      "name": "Bash",
+      "input": "mkdir -p tests\ncat > tests/check-drift.test.sh <<'EOF'\n#!<path> bash\n# Regression tests for scripts/check-drift.sh, each run in a scratch tree.\n# No `set -e`: a failing case is counted so that every c...",
+      "input_chars": 2949,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VUtCYaGZi8NTseYiQkCTLe",
+      "is_error": false,
+      "output": "ok: matching files pass\nFAIL: a matching template without an owner passes (exit 1, expected 0)\n\nFAIL: every drifted or missing file is reported (exit 1, expected 1)\n\nFAIL: the first of many owner lines is used (exit 141, expected 1)\n\nFAIL: a failed comparison is an error, not a match (exit 1, expect...",
+      "output_chars": 439,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012XCWCnwYxNpd1QJTY6FxFN",
+      "name": "Bash",
+      "input": "cat > \"$TMPDIR/p.py\" <<'EOF'\nfrom pathlib import Path\np=Path(\"scripts/check-drift.sh\"); s=p.read_text()\ndef r(a,b):\n    global s\n    assert s.count(a)==1,a\n    s=s.replace(a,b)\nr(\"\"\"drifted=0\n\nfor exp...",
+      "input_chars": 2139,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012XCWCnwYxNpd1QJTY6FxFN",
+      "is_error": false,
+      "output": "ok: matching files pass\nok: a matching template without an owner passes\nok: every drifted or missing file is reported\nok: the first of many owner lines is used\nok: a failed comparison is an error, not a match\nok: no templates is an error\n6 passed, 0 failed\ntest rc=0\ndrift check: 3 checked, 0 drifted...",
+      "output_chars": 3136,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
