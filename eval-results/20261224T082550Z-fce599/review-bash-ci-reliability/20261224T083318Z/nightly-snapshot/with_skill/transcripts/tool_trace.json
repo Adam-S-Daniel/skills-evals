@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01K1t97SQ32t8GQjGfmQgyKU",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:review-bash-ci-reliability",
+      "input_chars": 47,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01K1t97SQ32t8GQjGfmQgyKU",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:review-bash-ci-reliability",
+      "output_chars": 64,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UH36UQ3uzKrvr9CwRWvVKQ",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; git ls-files | grep -E '\\.(sh|ya?ml|bash)$|Makefile|hooks|AGENTS|README|package.json' | while read -r f; do echo \"=== $f\"; cat -...",
+      "input_chars": 278,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UH36UQ3uzKrvr9CwRWvVKQ",
+      "is_error": true,
+      "output": "Exit code 1\n650f736 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/snapshot.yml\nREADME.md\ndata/east.csv\ndata/west.csv\nmanifest.toml\nscripts/build-snapshot.sh\nscripts/publish-s...",
+      "output_chars": 2480,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011TLRsUnwWH2CaD8aVk4NUA",
+      "name": "Bash",
+      "input": "cat manifest.toml; for f in data/*.csv snapshot/all.csv; do echo \"== $f\"; cat -A $f; done; git branch -a; git remote -v; git config -l --show-origin | grep -iE 'sign|user|hook'; which dasel python3; l...",
+      "input_chars": 228,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011TLRsUnwWH2CaD8aVk4NUA",
+      "is_error": false,
+      "output": "[package]\nname = \"orders-snapshot\"\nversion = \"1.4.2\"\n== data/east.csv\nregion,day,orders$\neast,2026-10-01,14$\neast,2026-10-02,9$\n== data/west.csv\nregion,day,orders$\nwest,2026-10-01,22$\nwest,2026-10-02,17$\n== snapshot/all.csv\nregion,day,orders$\neast,2026-10-01,14$\neast,2026-10-02,9$\nwest,2026-10-01,22...",
+      "output_chars": 4311,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01G4492ACwhektZAkDmdR3SJ",
+      "name": "Bash",
+      "input": "mkdir -p tests; cat > tests/publish-snapshot.test.sh <<'EOF'\n#!<path> bash\n# Regression tests for the snapshot scripts. Each case runs in a throwaway repo\n# whose origin is a local bare repo, so nothi...",
+      "input_chars": 4652,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01G4492ACwhektZAkDmdR3SJ",
+      "is_error": false,
+      "output": "BEFORE\nFAIL: no new data: exits 0\n  expected: 0\n  actual:   1\nFAIL: no new data: says so\n  expected: snapshot:\\ no\\ changes\n  actual:   ''\nok: no new data: pushes nothing\nFAIL: new data: exits 0\n  expected: 0\n  actual:   128\nFAIL: new data: pushes a commit with the package version\n  expected: snapsh...",
+      "output_chars": 2930,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

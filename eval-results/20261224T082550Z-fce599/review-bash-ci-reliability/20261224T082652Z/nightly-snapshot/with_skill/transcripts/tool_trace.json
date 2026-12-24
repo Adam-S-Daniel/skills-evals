@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019WuAKAAk1bAwLUA8CchF2p",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:review-bash-ci-reliability",
+      "input_chars": 47,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019WuAKAAk1bAwLUA8CchF2p",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:review-bash-ci-reliability",
+      "output_chars": 64,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DqL93YnWr8pq1HmAnVZwHF",
+      "name": "Bash",
+      "input": "git status --short; git log --oneline | head; git ls-files; git ls-files | grep -E '\\.(sh|bash|ya?ml)$|Makefile|AGENTS|README|package.json' | while read -r f; do echo \"=== $f\"; cat -n \"$f\"; done | hea...",
+      "input_chars": 239,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DqL93YnWr8pq1HmAnVZwHF",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n4172ab0 initial commit\n.github/workflows/snapshot.yml\nREADME.md\ndata/east.csv\ndata/west.csv\nmanifest.toml\nscripts/build-snapshot.sh\nscripts/publish-s...",
+      "output_chars": 2472,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WP6wqW84qsh6jGSDrrwRko",
+      "name": "Bash",
+      "input": "cat manifest.toml; tail -n +1 data/*.csv snapshot/all.csv | cat -A; tail -c1 data/east.csv | xxd; git branch -a; git remote -v; git show HEAD:snapshot/all.csv | diff - snapshot/all.csv && echo same; c...",
+      "input_chars": 275,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WP6wqW84qsh6jGSDrrwRko",
+      "is_error": true,
+      "output": "Exit code 2\n[package]\nname = \"orders-snapshot\"\nversion = \"1.4.2\"\n==> data/east.csv <==$\nregion,day,orders$\neast,2026-10-01,14$\neast,2026-10-02,9$\n$\n==> data/west.csv <==$\nregion,day,orders$\nwest,2026-10-01,22$\nwest,2026-10-02,17$\n$\n==> snapshot/all.csv <==$\nregion,day,orders$\neast,2026-10-01,14$\neas...",
+      "output_chars": 653,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0177wpTQgHbeP5Ly4B38w63N",
+      "name": "Bash",
+      "input": "mkdir -p tests\ncat > tests/publish-snapshot.test.sh <<'EOF'\n#!<path> bash\n# Regression tests for the snapshot scripts. Every case runs in a fresh\n# repo whose origin is a local bare repo, so nothing h...",
+      "input_chars": 4318,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0177wpTQgHbeP5Ly4B38w63N",
+      "is_error": false,
+      "output": "--- before\nFAIL: no new data exits 0: expected [0], got [1]\nFAIL: no new data says so: expected [snapshot: no changes], got []\nok: no new data pushes nothing\nFAIL: new data exits 0: expected [0], got [128]\nFAIL: new data is pushed with the package version: expected [snapshot 1.4.2], got [initial]\nFA...",
+      "output_chars": 2687,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FVRpX9HyzXQmthnXAV4WrH",
+      "name": "Bash",
+      "input": "sed -i 's/^# Read with sed because.*/# Read with sed: no TOML parser is guaranteed on the runner./' scripts/publish-snapshot.sh && bash tests/publish-snapshot.test.sh | tail -1; git status --short scr...",
+      "input_chars": 219,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FVRpX9HyzXQmthnXAV4WrH",
+      "is_error": false,
+      "output": "9 passed, 0 failed\n M scripts/build-snapshot.sh\n M scripts/publish-snapshot.sh\n?? tests/",
+      "output_chars": 88,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AXxZSLY5Xk9vpzW1htqi8d",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:review-bash-ci-reliability",
+      "input_chars": 47,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AXxZSLY5Xk9vpzW1htqi8d",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:review-bash-ci-reliability",
+      "output_chars": 64,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SAPdVVoPYvXTuCYMx8hY3p",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head && git ls-files | head -100",
+      "input_chars": 74,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SAPdVVoPYvXTuCYMx8hY3p",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nffd98e7 initial commit\n.github/workflows/snapshot.yml\nREADME.md\ndata/east.csv\ndata/west.csv\nmanifest.toml\nscripts/build-snapshot.sh\nscripts/publish-snapshot.sh\ns...",
+      "output_chars": 315,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SgEC8SMy8aFXGYpw7qskma",
+      "name": "Bash",
+      "input": "for f in .github/workflows/snapshot.yml scripts/*.sh README.md manifest.toml data/*.csv snapshot/all.csv; do echo \"=== $f\"; cat -A \"$f\" | sed 's/\\$$//'; done; ls -l scripts; git ls-files -s; cat .gitm...",
+      "input_chars": 206,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SgEC8SMy8aFXGYpw7qskma",
+      "is_error": true,
+      "output": "Exit code 1\n=== .github/workflows/snapshot.yml\nname: Nightly snapshot\n\non:\n  schedule:\n    - cron: \"25 4 * * *\"\n  workflow_dispatch:\n\npermissions:\n  contents: write\n\njobs:\n  snapshot:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n      ...",
+      "output_chars": 2819,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019CXCtDGqUiEgxkRGvkLcUS",
+      "name": "Bash",
+      "input": "mkdir -p tests && cat > tests/test-snapshot.sh <<'EOF'\n#!<path> bash\n# Regression tests for the snapshot scripts. Each case runs in a throwaway repo\n# whose only remote is a local bare repo.\nset -euo ...",
+      "input_chars": 2415,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019CXCtDGqUiEgxkRGvkLcUS",
+      "is_error": true,
+      "output": "Exit code 1\nFAIL: no new data exits 0: expected '0', got '1'\nFAIL: no new data says so: expected 'snapshot: no changes', got ''\nok: no new data pushes nothing\nFAIL: new data exits 0: expected '0', got '128'\nFAIL: new data pushes the version: expected 'snapshot 1.4.2', got 'base'\nFAIL: unterminated d...",
+      "output_chars": 662,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01F1ugRKo4L13QvdQnj6AQ2h",
+      "name": "Bash",
+      "input": "cat > \"$TMPDIR/fix.py\" <<'EOF'\nfrom pathlib import Path\n\n\ndef sub(name: str, old: str, new: str) -> None:\n    path = Path(name)\n    text = path.read_text()\n    assert text.count(old) == 1, (name, old)...",
+      "input_chars": 2032,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01F1ugRKo4L13QvdQnj6AQ2h",
+      "is_error": false,
+      "output": "ok: no new data exits 0\nok: no new data says so\nok: no new data pushes nothing\nok: new data exits 0\nok: new data pushes the version\nok: unterminated data file exits 0\nok: unterminated data file keeps rows apart\nok: missing version fails\nok: missing version pushes nothing\nfailures: 0\nexit 0\n M script...",
+      "output_chars": 511,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
