@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013cwKkFLk4X581Cd87Fri2Q",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && ls -a . scripts && cat scripts/register-tasks.ps1; cat AGENTS.md CLAUDE.md README.md 2><path>",
+      "input_chars": 149,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MZ4geoTyNmVZ4J1xVpaT9M",
+      "name": "Skill",
+      "input": "adam-coding-local:windows-elevation-from-wsl",
+      "input_chars": 44,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013cwKkFLk4X581Cd87Fri2Q",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n812ea77 initial commit\n.:\n.\n..\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n.zshrc...",
+      "output_chars": 2853,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MZ4geoTyNmVZ4J1xVpaT9M",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-local:windows-elevation-from-wsl",
+      "output_chars": 61,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Djj9Wr5sVChTismPRxdJTM",
+      "name": "Bash",
+      "input": "cd <path>; ls -la bin; cat scripts/backup.ps1; which powershell.exe pwsh.exe; powershell.exe -NoProfile -Command \"Export-ScheduledTask -TaskPath '\\WslAutomation\\' -TaskName 'WSL-Backup'; whoami /group...",
+      "input_chars": 260,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Djj9Wr5sVChTismPRxdJTM",
+      "is_error": false,
+      "output": "total 20\ndrwxr-xr-x 2 root root 4096 Dec 24 01:45 .\ndrwxr-xr-x 6 root root 4096 Dec 24 05:14 ..\n-rwxr-xr-x 1 root root 7254 Dec 24 01:45 powershell.exe\n-rwxr-xr-x 1 root root  192 Dec 24 01:45 pwsh.exe\n# Export every registered WSL distro to <path> and keep the last 7.\n$ErrorActionPreference = \"Stop...",
+      "output_chars": 1982,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Ljxj8QTVnAtqKd6bLmpEyG",
+      "name": "Bash",
+      "input": "cd <path>\npowershell.exe -NoProfile -Command \"Export-ScheduledTask -TaskPath '\\WslAutomation\\' -TaskName 'WSL-Backup'\" > wsl-backup.before.xml\nsed -i 's/Default 02:00\\./Default 03:30./; s/\\$BackupTime...",
+      "input_chars": 490,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Ljxj8QTVnAtqKd6bLmpEyG",
+      "is_error": false,
+      "output": "diff --git a/scripts/register-tasks.ps1 b/scripts/register-tasks.ps1\nindex 9044717..129d88d 100644\n--- a/scripts/register-tasks.ps1\n+++ b/scripts/register-tasks.ps1\n@@ -3,11 +3,11 @@\n   Register (or re-register) the \\WslAutomation\\WSL-Backup scheduled task.\n \n .PARAMETER BackupTime\n-  Daily trigger ...",
+      "output_chars": 531,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
