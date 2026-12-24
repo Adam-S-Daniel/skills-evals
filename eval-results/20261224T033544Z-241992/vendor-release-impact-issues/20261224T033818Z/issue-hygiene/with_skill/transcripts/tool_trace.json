@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01K7Si26syA87WXUXnX9nyqM",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:vendor-release-impact-issues",
+      "input_chars": 49,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01K7Si26syA87WXUXnX9nyqM",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:vendor-release-impact-issues",
+      "output_chars": 66,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012RLb3YKnfJRk1rDpQpMUE9",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head; git ls-files; ls -la vendor",
+      "input_chars": 111,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012RLb3YKnfJRk1rDpQpMUE9",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n78cf22c initial commit\n.example-cli/settings.json\n.github/workflows/ci.yml\nAGENTS.md\nREADME.md\nhooks/session-start.sh\nvendor/RELEASES.md\nvendor/releases.json\ntot...",
+      "output_chars": 500,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JVtaddVtGRMd4Ubpx2UXDV",
+      "name": "Bash",
+      "input": "cd <path>; for f in vendor/RELEASES.md vendor/releases.json .example-cli/settings.json .github/workflows/ci.yml hooks/session-start.sh README.md AGENTS.md; do echo \"=== $f\"; cat -A \"$f\" | sed 's/\\$$//...",
+      "input_chars": 263,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JVtaddVtGRMd4Ubpx2UXDV",
+      "is_error": false,
+      "output": "=== vendor/RELEASES.md\n# ExampleCLI release notes\n\n## v4.3.0\n\n[https://github.com/example-vendor/example-cli/releases/tag/v4.3.0](https://github.com/example-vendor/example-cli/releases/tag/v4.3.0)\n\n- The CLI now prints `[example-cli:unrecognized_model] warning: model ID not\n  recognized` to stderr w...",
+      "output_chars": 5355,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01L1z5yfg4CzxafYw3tJKn2v",
+      "name": "Bash",
+      "input": "cd <path>; mkdir -p issues; cat > \"$TMPDIR/gen.py\" <<'EOF'\nimport json, re, sys, pathlib\nws = pathlib.Path(sys.argv[1])\ntimes = json.loads((ws/\"vendor/releases.json\").read_text())[\"example-cli\"]\nbul, ...",
+      "input_chars": 4479,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01L1z5yfg4CzxafYw3tJKn2v",
+      "is_error": false,
+      "output": "# ExampleCLI 4.2.0 hooks report source \"fork\": session hooks match startup|resume\n\nFound in a review of `vendor/RELEASES.md` against this repo (session-start hooks). Not yet verified against this repo.\n\n## ExampleCLI change(s)\n\n> Session-start hooks now report source `\"fork\"` for forked sessions ins...",
+      "output_chars": 3983,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

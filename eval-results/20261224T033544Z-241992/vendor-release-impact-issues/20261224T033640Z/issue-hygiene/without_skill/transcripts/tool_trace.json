@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016q3hr3iFb42pT3PNqJpLdJ",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -200; wc $(git ls-files vendor); ls -la . vendor issues",
+      "input_chars": 121,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016q3hr3iFb42pT3PNqJpLdJ",
+      "is_error": true,
+      "output": "Exit code 2\n572e76e initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.example-cli/settings.json\n.github/workflows/ci.yml\nAGENTS.md\nREADME.md\nhooks/session-start.sh\nvendor/RELEASES.md\nvendor/relea...",
+      "output_chars": 1738,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013HzCeXrjEDMoJRqzqCy5Lw",
+      "name": "Bash",
+      "input": "for f in $(git ls-files); do echo \"=== $f\"; cat -n $f; done; find .claude",
+      "input_chars": 73,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013HzCeXrjEDMoJRqzqCy5Lw",
+      "is_error": false,
+      "output": "=== .example-cli/settings.json\n     1\t{\n     2\t  \"hooks\": {\n     3\t    \"SessionStart\": [\n     4\t      {\n     5\t        \"matcher\": \"startup|resume\",\n     6\t        \"hooks\": [\n     7\t          {\n     8\t            \"type\": \"command\",\n     9\t            \"command\": \"bash hooks/session-start.sh\"\n    10\t  ...",
+      "output_chars": 4766,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QbnBsNuJe1jV6s6JaAnWKA",
+      "name": "Bash",
+      "input": "mkdir -p issues\ncat > issues/01-session-start-hook-skips-forked-sessions.md <<'E'\n# SessionStart hook skips forked sessions on ExampleCLI 4.2.0 and later\n\nFrom [ExampleCLI v4.2.0](https://github.com/e...",
+      "input_chars": 3007,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QbnBsNuJe1jV6s6JaAnWKA",
+      "is_error": false,
+      "output": "?? issues/\n==> issues/01-session-start-hook-skips-forked-sessions.md <==\n# SessionStart hook skips forked sessions on ExampleCLI 4.2.0 and later\n\nFrom [ExampleCLI v4.2.0](https://github.com/example-vendor/example-cli/releases/tag/v4.2.0), published 2026-07-14 09:47 UTC:\n\n==> issues/02-readme-synced-...",
+      "output_chars": 520,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
