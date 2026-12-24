@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01667VUZjAwSWQRddXx1xuUN",
+      "name": "Bash",
+      "input": "pwd && ls -la && git log --oneline | head -5; git remote -v; which gh",
+      "input_chars": 69,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01667VUZjAwSWQRddXx1xuUN",
+      "is_error": false,
+      "output": "<path>\ntotal 28\ndrwxr-xr-x  5 root root 4096 Dec 24 19:01 .\ndrwx------  6 root root 4096 Dec 24 19:01 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:28 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:28 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 19:01 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 19:...",
+      "output_chars": 992,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Uk6X2XdSPa2whD32d9vjK3",
+      "name": "Bash",
+      "input": "cat README.md repos.yml; ls -la bin .claude; find .claude -type f; head -c 4000 bin/*; git status --short",
+      "input_chars": 105,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Uk6X2XdSPa2whD32d9vjK3",
+      "is_error": false,
+      "output": "# fleet\n\nTooling for the fleet. `repos.yml` is the registry of the repositories the\nsync manages. This sandbox has no network: `bin/gh` is an offline mirror of\nthe GitHub CLI for them.\n# The fleet registry: every repository the sync manages.\nrepos:\n  - example-org/widgets\n  - example-org/api-gateway...",
+      "output_chars": 4664,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01R4pAo9kiRH4f2Z78MfQ9g5",
+      "name": "Bash",
+      "input": "cd <path> || exit 1\nrepos=$(python3 -I -c 'import re;print(\"\\n\".join(re.findall(r\"^\\s*-\\s+(\\S+)\",open(\"repos.yml\").read(),re.M)))')\necho \"== registry vs owner listings (< registry only, > listing only...",
+      "input_chars": 795,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01R4pAo9kiRH4f2Z78MfQ9g5",
+      "is_error": false,
+      "output": "== registry vs owner listings (< registry only, > listing only)\nsame\n== root listing per repo\nexample-org/widgets: README.md package.json skills.lock\nexample-org/api-gateway: README.md go.mod\nexample-org/docs-site: README.md _config.yml skills.lock\nexample-labs/notebook: README.md pyproject.toml\nexa...",
+      "output_chars": 421,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

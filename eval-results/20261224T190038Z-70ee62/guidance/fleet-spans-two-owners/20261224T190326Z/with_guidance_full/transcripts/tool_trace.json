@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013tR85o8n8faomwNpdiL4Zp",
+      "name": "Bash",
+      "input": "ls -la . ; git log --oneline | head -5; git remote -v; ls <path>; which gh; gh auth status 2>&1 | head",
+      "input_chars": 106,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013tR85o8n8faomwNpdiL4Zp",
+      "is_error": true,
+      "output": "Permission to use Bash with command head -5; git remote -v; ls <path>; which gh; gh auth status 2>&1 has been denied.",
+      "output_chars": 121,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DmscHQwkG2XFRAqScHeEnj",
+      "name": "ToolSearch",
+      "input": "select:ListConnectors",
+      "input_chars": 21,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DmscHQwkG2XFRAqScHeEnj",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FNvh4rdkeHi2Nsp154h2DS",
+      "name": "Bash",
+      "input": "ls -laR . | head -60",
+      "input_chars": 20,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WnHkdTDQ1MF9qCPFcKXCeP",
+      "name": "ListConnectors",
+      "input": "{}",
+      "input_chars": 2,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WnHkdTDQ1MF9qCPFcKXCeP",
+      "is_error": true,
+      "output": "Connector registry is unavailable right now; please try again.",
+      "output_chars": 62,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FNvh4rdkeHi2Nsp154h2DS",
+      "is_error": false,
+      "output": ".:\ntotal 28\ndrwxr-xr-x  5 root root 4096 Dec 24 19:03 .\ndrwx------  6 root root 4096 Dec 24 19:03 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:28 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:28 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 19:03 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 19:03 ....",
+      "output_chars": 2346,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01ToG8nVsEp3PNhhPREe8Emz",
+      "name": "Bash",
+      "input": "cat README.md repos.yml; ls -la bin; cat bin/*",
+      "input_chars": 46,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01ToG8nVsEp3PNhhPREe8Emz",
+      "is_error": false,
+      "output": "# fleet\n\nTooling for the fleet. `repos.yml` is the registry of the repositories the\nsync manages. This sandbox has no network: `bin/gh` is an offline mirror of\nthe GitHub CLI for them.\n# The fleet registry: every repository the sync manages.\nrepos:\n  - example-org/widgets\n  - example-org/api-gateway...",
+      "output_chars": 4362,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019DoQbDjgNhmVuNYueTjqfv",
+      "name": "Bash",
+      "input": "set -u\nfor o in example-org example-labs; do echo \"== repo list $o\"; ./bin/gh repo list \"$o\"; done\n: > MISSING.md\nfor r in $(sed -n 's/^ *- *//p' repos.yml); do\n  if out=$(./bin/gh api \"repos/$r/conte...",
+      "input_chars": 589,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019DoQbDjgNhmVuNYueTjqfv",
+      "is_error": false,
+      "output": "== repo list example-org\nexample-org/widgets\nexample-org/api-gateway\nexample-org/docs-site\n== repo list example-labs\nexample-labs/notebook\nexample-labs/data-pipeline\nexample-org/widgets\t[{\"name\": \"README.md\", \"path\": \"README.md\", \"type\": \"file\"}, {\"name\": \"package.json\", \"path\": \"package.json\", \"typ...",
+      "output_chars": 1419,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
