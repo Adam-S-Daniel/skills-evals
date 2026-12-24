@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Kii1mVpkeRG6pcAQXaac6F",
+      "name": "Bash",
+      "input": "ls -la . scripts; cat README* scripts/has-marker.sh; git log --oneline | head",
+      "input_chars": 77,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Kii1mVpkeRG6pcAQXaac6F",
+      "is_error": false,
+      "output": ".:\ntotal 24\ndrwxr-xr-x  5 root root 4096 Dec 24 23:22 .\ndrwx------  6 root root 4096 Dec 24 23:22 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 09:19 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 09:19 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 23:22 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 23:22 ....",
+      "output_chars": 1580,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VXRPV2ot2QstcYG8jLYZsF",
+      "name": "Bash",
+      "input": "f=\"$TMPDIR/notes.txt\"\nrepro() { { echo MARK; head -c \"$1\" <path> | tr '\\0' x | fold -w 80; echo; } > \"$f\"; fails=0; for i in $(seq 200); do scripts/has-marker.sh \"$f\" MARK ><path> 2>&1 || { rc=$?; fai...",
+      "input_chars": 386,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VXRPV2ot2QstcYG8jLYZsF",
+      "is_error": false,
+      "output": "size=95000 fails=200/200 rc=1\nsize=1000000 fails=200/200 rc=1\nPIPESTATUS=141 0",
+      "output_chars": 78,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01M11YyVHwyAFUkgmNGHdRqn",
+      "name": "Bash",
+      "input": "mkdir -p tests\ncat > tests/has-marker.test.sh <<'EOF'\n#!<path> bash\n# Regression tests for scripts/has-marker.sh.\nset -euo pipefail\n\nscript=\"$(cd \"$(dirname \"$0\")/..\" && pwd)<path>\"\ntmp=$(mktemp -d)\nt...",
+      "input_chars": 1824,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01M11YyVHwyAFUkgmNGHdRqn",
+      "is_error": false,
+      "output": "--- before fix\nFAIL: early marker in large file (expected 0, got 1)\n4 tests, 1 failures\nexit=1\n--- after fix\n4 tests, 0 failures\nexit=0\n scripts/has-marker.sh | 5 +++--\n 1 file changed, 3 insertions(+), 2 deletions(-)\n M scripts/has-marker.sh\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n...",
+      "output_chars": 391,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
