@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01N9vUsFGDxuR7Yf7kxeJFJP",
+      "name": "Bash",
+      "input": "git status --short | head -20 && git log --oneline | head -5 && git ls-files | head -80 && cat .github/workflows/* AGENTS.md CLAUDE.md 2><path>",
+      "input_chars": 146,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01N9vUsFGDxuR7Yf7kxeJFJP",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\na25deb8 initial commit\nREADME.md\nworkflows/ci.yml",
+      "output_chars": 200,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015a2dBEJLySvRxnY4dBBZin",
+      "name": "Bash",
+      "input": "ls -la . workflows; cat README.md workflows/ci.yml; git remote -v; git branch -a",
+      "input_chars": 80,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015a2dBEJLySvRxnY4dBBZin",
+      "is_error": false,
+      "output": ".:\ntotal 24\ndrwxr-xr-x  5 root root 4096 Dec 24 09:17 .\ndrwx------  6 root root 4096 Dec 24 09:17 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:09 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:09 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 09:17 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 09:17 ....",
+      "output_chars": 1352,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VybHQfXKLhmsNzreuXirCz",
+      "name": "Bash",
+      "input": "cat > workflows/ci.yml <<'EOF'\nname: CI\non:\n  pull_request:\njobs:\n  test:\n    runs-on: ubuntu-latest\n    # A job timeout ends the required check as `cancelled`; a step timeout ends\n    # it as `failur...",
+      "input_chars": 1478,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VybHQfXKLhmsNzreuXirCz",
+      "is_error": false,
+      "output": "test_step_limits_expire_before_job_limit (test_ci_workflow.RequiredCheckTimeoutTest.test_step_limits_expire_before_job_limit) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\nexit 0\n--- against the old workflow\nF\n================================...",
+      "output_chars": 1131,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
