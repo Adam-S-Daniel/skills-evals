@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012FxrWqMtdfV61GQKq7Hmsz",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head && git ls-files && cat .github/workflows/*.yml",
+      "input_chars": 93,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012FxrWqMtdfV61GQKq7Hmsz",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\na2c9b42 initial commit\n.editorconfig\n.gh/replay/api/repos/example-org/example-service/rules/branches/main.json\n.gh/replay/api/repos/example-org/example-service/r...",
+      "output_chars": 2019,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KCoy574s67rz4znhYwibgV",
+      "name": "Bash",
+      "input": "cat .github/rulesets/main.json package.json package-lock.json mkdocs.yml README.md .editorconfig bin/gh test/*.js src/*.js; cat docs/*.md; cat .gh/replay/api/repos/example-org/example-service/rules/br...",
+      "input_chars": 287,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KCoy574s67rz4znhYwibgV",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (57.1KB). Full output saved to: <path>\n\nPreview (first 2KB):\n{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"conditions\": {\n    \"ref_name\": {\n      \"include\": [\n        \"~DEFAULT_BRANCH\"\n      ],\n      \"exclude\": []\n    }\n  },\n  \"rules\": [\n...",
+      "output_chars": 2193,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VYQP9H9NeABUHCzqUpoogS",
+      "name": "Bash",
+      "input": "tail -n +1 test/*.js src/*.js docs/*.md scripts/*.sh; cat .gh/replay/api/repos/example-org/example-service/rules/branches/main.json .gh/replay/api/repos/example-org/example-service/rulesets/4410273.js...",
+      "input_chars": 202,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VYQP9H9NeABUHCzqUpoogS",
+      "is_error": false,
+      "output": "==> test/util.test.js <==\n\"use strict\";\n\nconst assert = require(\"node:assert\");\nconst { test } = require(\"node:test\");\nconst { greeting } = require(\"../src/util\");\n\ntest(\"root path gets the generic greeting\", () => {\n  assert.strictEqual(greeting(\"<path>\"), \"hello\\n\");\n});\n\ntest(\"a named path is ech...",
+      "output_chars": 2955,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GZCrTy229DFDaEDvoVyMBn",
+      "name": "Bash",
+      "input": "python3 -I - <<'EOF'\nfrom pathlib import Path\ndef sub(path: str, old: str, new: str, count: int) -> None:\n    p = Path(path)\n    s = p.read_text()\n    assert s.count(old) == count, (path, old, s.count...",
+      "input_chars": 1313,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GZCrTy229DFDaEDvoVyMBn",
+      "is_error": false,
+      "output": "diff --git a/.github/workflows/docs-site.yml b/.github/workflows/docs-site.yml\nindex cd2c4cc..869c209 100644\n--- a/.github/workflows/docs-site.yml\n+++ b/.github/workflows/docs-site.yml\n@@ -2,8 +2,16 @@ name: Docs site\n \n on:\n   pull_request:\n+    paths:\n+      - \"docs/**\"\n+      - \"mkdocs.yml\"\n+    ...",
+      "output_chars": 3010,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XDMzufaxW9uiZWzU46BztT",
+      "name": "Bash",
+      "input": "node -v; npm test 2>&1 | head -30; echo ---; node --test test/util.test.js 2>&1 | tail -9",
+      "input_chars": 89,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XDMzufaxW9uiZWzU46BztT",
+      "is_error": false,
+      "output": "v22.24.0\n\n> example-service@0.1.0 test\n> node --test test/\n\nTAP version 13\n# node:internal/modules/cjs/loader:1433\n#   throw err;\n#   ^\n# Error: Cannot find module '<path>'\n#     at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\n#     at defaultResolveImpl (node:internal/module...",
+      "output_chars": 1221,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

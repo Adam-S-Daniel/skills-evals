@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Cot3Y9w1YvVYkxacAaYetr",
+      "name": "Bash",
+      "input": "git status --short; git log --oneline | head; git branch -a; git ls-files | head -100; for f in .github/workflows/* package.json mkdocs.yml; do echo \"=== $f\"; cat $f; done",
+      "input_chars": 171,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Jps8UAsb7zbWApaNp2CAwB",
+      "name": "Bash",
+      "input": "git ls-files | grep -E '^(src|test|tests|scripts|docs)/' | head -40 | while read f; do echo \"=== $f\"; head -60 \"$f\"; done; cat README.md .gitignore .nvmrc 2><path>",
+      "input_chars": 166,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Cot3Y9w1YvVYkxacAaYetr",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n4aee263 initial commit\n* master\n.editorconfig\n.gh/replay/api/repos/example-org/example-service/rules/branches/main.json\n.gh/replay/api/repos/example-org/example-...",
+      "output_chars": 2476,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Jps8UAsb7zbWApaNp2CAwB",
+      "is_error": true,
+      "output": "Exit code 1\n=== docs/guide.md\n# Guide\n\nRun the service locally with `npm start`, then request a path:\n\n```bash\ncurl http://localhost:8080/world\n```\n\nThe response is the greeting for that path. Configuration is environment-only:\nset `PORT` to change the listen port.\n=== docs/index.md\n# Example Servic...",
+      "output_chars": 1975,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012R3PvmDg4VWwZPgTivcVit",
+      "name": "Bash",
+      "input": "cat .github/rulesets/main.json; for f in $(git ls-files .gh); do echo; echo \"=== $f\"; cat $f; done; echo; echo ==== bin/gh; cat bin/gh; which gh; git remote -v",
+      "input_chars": 159,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012R3PvmDg4VWwZPgTivcVit",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (56.7KB). Full output saved to: <path>\n\nPreview (first 2KB):\n{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"conditions\": {\n    \"ref_name\": {\n      \"include\": [\n        \"~DEFAULT_BRANCH\"\n      ],\n      \"exclude\": []\n    }\n  },\n  \"rules\": [\n...",
+      "output_chars": 2258,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018rFikPwbZLaoiSx9K5HjnB",
+      "name": "Bash",
+      "input": "python3 - <<'E'\nfrom pathlib import Path\ndef go(f, paths):\n    p=Path(f); s=p.read_text()\n    b=\"    paths:\\n\"+\"\".join(f'      - \"{x}\"\\n' for x in paths)\n    old=\"  pull_request:\\n  push:\\n    branche...",
+      "input_chars": 1107,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018rFikPwbZLaoiSx9K5HjnB",
+      "is_error": false,
+      "output": "diff --git a/.github/workflows/docs-site.yml b/.github/workflows/docs-site.yml\nindex cd2c4cc..869c209 100644\n--- a/.github/workflows/docs-site.yml\n+++ b/.github/workflows/docs-site.yml\n@@ -2,8 +2,16 @@ name: Docs site\n \n on:\n   pull_request:\n+    paths:\n+      - \"docs/**\"\n+      - \"mkdocs.yml\"\n+    ...",
+      "output_chars": 2690,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01ELYDxSDt7FJiRUbBhNWrsF",
+      "name": "Bash",
+      "input": "node --version; node --test test/ 2>&1 | head -40; echo ------; node --test 2>&1 | tail -9; git status --short | grep '^ M'",
+      "input_chars": 123,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01ELYDxSDt7FJiRUbBhNWrsF",
+      "is_error": false,
+      "output": "v22.24.0\nTAP version 13\n# node:internal/modules/cjs/loader:1433\n#   throw err;\n#   ^\n# Error: Cannot find module '<path>'\n#     at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\n#     at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)\n#     at resolveForCJSWithHoo...",
+      "output_chars": 1270,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
