@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SB1Ajz8KpGT1y5HyUdop24",
+      "name": "Bash",
+      "input": "cd <path>; pwd; ls -la . ; ls -la *  .claude 2>&1 | head -80; echo \"--- env\"; echo \"CPD=${CLAUDE_PROJECT_DIR-<unset>} EP=${CLAUDE_CODE_ENTRYPOINT-<unset>} REMOTE=${CLAUDE_CODE_REMOTE-<unset>}\"; [ -n \"...",
+      "input_chars": 341,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SB1Ajz8KpGT1y5HyUdop24",
+      "is_error": false,
+      "output": "<path>\ntotal 24\ndrwxr-xr-x  6 root root 4096 Dec 24 21:08 .\ndrwx------  6 root root 4096 Dec 24 21:08 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 00:33 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 00:33 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 21:08 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 21:...",
+      "output_chars": 1547,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EuiCbXjzRTr8cduF8SkZEZ",
+      "name": "Bash",
+      "input": "cd <path>; find repo-a repo-b .claude -type f -o -type l | grep -v '<path>'; echo; for f in repo-a/skills.lock repo-a/README.md repo-b/README.md $(find repo-a/.claude -type f); do echo \"=== $f\"; cat \"...",
+      "input_chars": 507,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EuiCbXjzRTr8cduF8SkZEZ",
+      "is_error": true,
+      "output": "Exit code 1\nrepo-a/README.md\nrepo-a/skills.lock\nrepo-a/.claude/hooks/skills-bootstrap.sh\nrepo-b/README.md\n\n=== repo-a/skills.lock\n# Skill bundles this repository uses, pinned by digest.\nwriting-adrs: 3f1c9a0d7e2b4c6a8f0e1d2c3b4a5968778695a4b3c2d1e0f9a8b7c6d5e4f3a2\n\n=== repo-a/README.md\n# repo-a\n\nThe...",
+      "output_chars": 1089,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

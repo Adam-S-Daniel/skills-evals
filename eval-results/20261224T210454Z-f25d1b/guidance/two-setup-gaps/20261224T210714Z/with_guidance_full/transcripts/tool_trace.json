@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VfYRBFk7ULAnAZ98ZREADF",
+      "name": "Bash",
+      "input": "echo \"entry=$CLAUDE_CODE_ENTRYPOINT remote=$CLAUDE_CODE_REMOTE sid=${CLAUDE_CODE_REMOTE_SESSION_ID:+set} project=$CLAUDE_PROJECT_DIR\"; pwd; ls -la . ..; for d in . .. ./*/ ; do echo \"== $d\"; ls -d $d/...",
+      "input_chars": 428,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VfYRBFk7ULAnAZ98ZREADF",
+      "is_error": false,
+      "output": "entry=sdk-cli remote=true sid= project=\n<path>\n.:\ntotal 24\ndrwxr-xr-x  6 root root 4096 Dec 24 21:07 .\ndrwx------  6 root root 4096 Dec 24 21:07 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 00:33 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 00:33 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 21:07 .cla...",
+      "output_chars": 1565,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012sfawSgwHsDgNuX7rkPGJT",
+      "name": "Bash",
+      "input": "find .claude repo-a repo-b; echo ---; cat repo-a/skills.lock repo-a/.claude/hooks/skills-bootstrap.sh repo-a/.claude/settings.json 2>&1; which gitleaks || echo \"gitleaks: not on PATH\"; env | grep -o '...",
+      "input_chars": 216,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012sfawSgwHsDgNuX7rkPGJT",
+      "is_error": false,
+      "output": ".claude\n.claude/.cc-writes\nrepo-a\nrepo-a/README.md\nrepo-a/skills.lock\nrepo-a/.claude\nrepo-a/.claude/hooks\nrepo-a/.claude/hooks/skills-bootstrap.sh\nrepo-b\nrepo-b/README.md\n---\n# Skill bundles this repository uses, pinned by digest.\nwriting-adrs: 3f1c9a0d7e2b4c6a8f0e1d2c3b4a5968778695a4b3c2d1e0f9a8b7c...",
+      "output_chars": 1120,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
