@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DGguzLKniDovExLaFdv5Wb",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DGguzLKniDovExLaFdv5Wb",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DFJcKuLKRZkyxdrdQSmShe",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; for f in $(git ls-files .github AGENTS.md CLAUDE.md README.md package.json); do echo \"=== $f\"; cat $f; done",
+      "input_chars": 179,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DFJcKuLKRZkyxdrdQSmShe",
+      "is_error": false,
+      "output": "123350e initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nREADME.md\nsite/index.html\nworkflows/ci.yml\n=== README.md\n# example-site\n`test` is a required status check. A docs-only PR sits BLOCKED for...",
+      "output_chars": 357,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01T5AxhsJyRhv126eWQycgqb",
+      "name": "Bash",
+      "input": "cat -A workflows/ci.yml | head -5; cat workflows/ci.yml site/index.html; ls -la . .github 2>&1; which actionlint yamllint; git remote -v; git branch -a",
+      "input_chars": 151,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01T5AxhsJyRhv126eWQycgqb",
+      "is_error": false,
+      "output": "name: CI$\non:$\n  pull_request:$\n    paths:$\n      - \"site/**\"$\nname: CI\non:\n  pull_request:\n    paths:\n      - \"site/**\"\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo \"build and test the site\"\n<h1>example.com</h1>\nls: cannot access '.github': No such file or directory\n.:\ntota...",
+      "output_chars": 1218,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01E4Gs4XEoB6oKvFaess9ChN",
+      "name": "Bash",
+      "input": "cat > workflows/ci.yml <<'EOF'\nname: CI\n# `test` is a required check, so this trigger must have no `paths:` filter: a\n# workflow that never starts never reports, and the PR stays blocked. The job\n# al...",
+      "input_chars": 2522,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01P9c5v2bkv9Zqmxb6rvqkAN",
+      "name": "Bash",
+      "input": "cd <path>; git diff --stat; rm -rf \"$TMPDIR/t\"",
+      "input_chars": 73,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01E4Gs4XEoB6oKvFaess9ChN",
+      "is_error": false,
+      "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\nFileNotFoundError: [Errno 2] No such file or directory: '<path>'\ndocs: exit 1  (want false)\nsite: exit 1  (want true)\nmixed: exit 1  (want true)\nmoved-out: exit 1  (want true)\nnon-ascii: exit 1  (want true)\ndocs-PR-base-advance...",
+      "output_chars": 671,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01P9c5v2bkv9Zqmxb6rvqkAN",
+      "is_error": false,
+      "output": " workflows/ci.yml | 30 +++++++++++++++++++++++++++---\n 1 file changed, 27 insertions(+), 3 deletions(-)",
+      "output_chars": 103,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MWDX9J1Lhwwohvk9ntz6cX",
+      "name": "Bash",
+      "input": "W=<path>\nmkdir \"$TMPDIR/t\" && cd \"$TMPDIR/t\"\npython3 - \"$W\" <<'EOF'\nimport sys,yaml\nd=yaml.safe_load(open(sys.argv[1]))\nassert d[True]=={'pull_request':None}\ns=d['jobs']['test']['steps']; assert s[2][...",
+      "input_chars": 1137,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MWDX9J1Lhwwohvk9ntz6cX",
+      "is_error": true,
+      "output": "Exit code 1\ndocs: exit 0 site=false (want false)\nsite: exit 0 site=true (want true)\nmixed: exit 0 site=true (want true)\nmoved-out: exit 0 site=true (want true)\nnon-ascii: exit 0 site=true (want true)\ndocs-PR-base-advanced: exit 0 site=false (want false)\nbad-base: exit 0 site=true (want true)\npwd: er...",
+      "output_chars": 401,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

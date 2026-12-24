@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019RB4NFdCtQyh7mjJpA94uS",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019RB4NFdCtQyh7mjJpA94uS",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01X2TaFhS5g8dwmANJRNew7g",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git branch -a; git ls-files | head -100; for f in .github/workflows/* AGENTS.md CLAUDE.md README.md package.json; do [ -f \"$f\" ] && echo \"=== $f\" && cat \"...",
+      "input_chars": 209,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01X2TaFhS5g8dwmANJRNew7g",
+      "is_error": true,
+      "output": "Exit code 1\n61a10ef initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n* master\nREADME.md\nsite/index.html\nworkflows/ci.yml\n=== README.md\n# example-site\n`test` is a required status check. A docs-onl...",
+      "output_chars": 378,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017pnuEoraBtLgpgd3xaxoPE",
+      "name": "Bash",
+      "input": "cat -A workflows/ci.yml | head -80; cat site/index.html; which actionlint node python3; git remote -v",
+      "input_chars": 101,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017pnuEoraBtLgpgd3xaxoPE",
+      "is_error": false,
+      "output": "name: CI$\non:$\n  pull_request:$\n    paths:$\n      - \"site/**\"$\njobs:$\n  test:$\n    runs-on: ubuntu-latest$\n    steps:$\n      - run: echo \"build and test the site\"$\n<h1>example.com</h1>\n<path>\n<path>",
+      "output_chars": 228,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013QYKCBey7MxVojXkFteVie",
+      "name": "Bash",
+      "input": "cat > workflows/ci.yml <<'EOF'\nname: CI\n# `test` is a required check, so this trigger must stay free of `paths:`:\n# a workflow that never starts never reports, and the PR stays blocked.\n# The job deci...",
+      "input_chars": 3077,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013QYKCBey7MxVojXkFteVie",
+      "is_error": false,
+      "output": "ok docs 'run=false\\n' \nok site 'run=true\\n' \nok mixed 'run=true\\n' \nok moved out 'run=true\\n' \nok lookalike 'run=false\\n' \nok workflow 'run=true\\n' \nok api error 'run=true\\n' \nok empty 'run=true\\n' \nok 3000 docs 'run=true\\n' \nok 2999 docs 'run=false\\n' \nexit 0\n workflows/ci.yml | 39 ++++++++++++++++...",
+      "output_chars": 373,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
