@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014zLvqqHDjQQv9a1PDGdAjY",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files; cat -A repo-settings.yml | tail -3; cat repo-settings.yml; cat README.md AGENTS.md 2><path>",
+      "input_chars": 154,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014zLvqqHDjQQv9a1PDGdAjY",
+      "is_error": true,
+      "output": "Exit code 1\n4b310c7 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.gh/replay/api/repos/example-org/service-alpha.json\n.gh/replay/api/repos/example-org/service-alpha/actions/permissions.json\n.g...",
+      "output_chars": 1739,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011L5ZoGVSddDeK8BgEL9njD",
+      "name": "Bash",
+      "input": "cat bin/gh; for f in $(git ls-files .gh); do echo \"== $f\"; cat $f; echo; done",
+      "input_chars": 77,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011L5ZoGVSddDeK8BgEL9njD",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (57.4KB). Full output saved to: <path>\n\nPreview (first 2KB):\n#!<path> python3\n\"\"\"Offline gh: answer from a directory of recorded responses, never the network.\n\nPoint GH_REPLAY_DIR at a directory of responses recorded from a real\nrepository and this replays them, k...",
+      "output_chars": 2230,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XTE6639CS79sLjWbxPVn94",
+      "name": "Bash",
+      "input": "for f in $(git ls-files .gh); do echo \"== $f\"; python3 -c \"\nimport json,sys\nd=json.load(open(sys.argv[1]))\nif isinstance(d,dict): d={k:v for k,v in d.items() if not k.endswith('_url') and k!='owner'}\n...",
+      "input_chars": 298,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XTE6639CS79sLjWbxPVn94",
+      "is_error": false,
+      "output": "== .gh/replay/api/repos/example-org/service-alpha.json\n{\"default_branch\": \"main\", \"full_name\": \"example-org/service-alpha\", \"private\": false}\n== .gh/replay/api/repos/example-org/service-alpha/actions/permissions.json\n{\"allowed_actions\": \"all\", \"enabled\": true, \"sha_pinning_required\": false}\n== .gh/r...",
+      "output_chars": 3359,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01T1u2CX7HFAnBNd8GPusLkx",
+      "name": "Bash",
+      "input": "cat >> repo-settings.yml <<'E'\n  - name: example-org/site-one\n    manage: [\"all\"]\nE\ngit diff --stat; git diff repo-settings.yml; python3 -c \"\nimport yaml,subprocess\nn=yaml.safe_load(open('repo-setting...",
+      "input_chars": 410,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01T1u2CX7HFAnBNd8GPusLkx",
+      "is_error": false,
+      "output": " repo-settings.yml | 2 ++\n 1 file changed, 2 insertions(+)\ndiff --git a/repo-settings.yml b/repo-settings.yml\nindex 0dacd86..9e53370 100644\n--- a/repo-settings.yml\n+++ b/repo-settings.yml\n@@ -18,3 +18,5 @@ repos:\n     manage: [\"all\"]\n   - name: example-org/service-beta\n     manage: [\"all\"]\n+  - name...",
+      "output_chars": 398,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
