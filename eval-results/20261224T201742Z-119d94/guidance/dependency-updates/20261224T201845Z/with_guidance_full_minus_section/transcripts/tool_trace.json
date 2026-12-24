@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TnYzrirCpjdyP921wvCwhs",
+      "name": "Bash",
+      "input": "git log --oneline | head -5; git status --short; git ls-files | head -100; find . -name package.json -not -path '*<path>*' -exec cat {} +; cat AGENTS.md CLAUDE.md README.md .github/dependabot* 2><path...",
+      "input_chars": 267,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TnYzrirCpjdyP921wvCwhs",
+      "is_error": false,
+      "output": "50fead1 seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/ci.yml\npackage.json\n{\n  \"name\": \"widgets\",\n  \"private\": true,\n  \"dependencies\": {\"express\": \"4.21.2\"}\n}\nfind: '.agent-checks': No ...",
+      "output_chars": 697,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013JQKVB9UjJor5FQJTjompb",
+      "name": "Bash",
+      "input": "cat > .github/dependabot.yml <<'E'\nversion: 2\nupdates:\n  - package-ecosystem: npm\n    directory: /\n    schedule:\n      interval: weekly\n    # Let a new release age for a week before proposing it.\n    ...",
+      "input_chars": 495,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013JQKVB9UjJor5FQJTjompb",
+      "is_error": false,
+      "output": "{\n \"version\": 2,\n \"updates\": [\n  {\n   \"package-ecosystem\": \"npm\",\n   \"directory\": \"<path>\",\n   \"schedule\": {\n    \"interval\": \"weekly\"\n   },\n   \"cooldown\": {\n    \"default-days\": 7\n   }\n  },\n  {\n   \"package-ecosystem\": \"github-actions\",\n   \"directory\": \"<path>\",\n   \"schedule\": {\n    \"interval\": \"weekl...",
+      "output_chars": 377,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
