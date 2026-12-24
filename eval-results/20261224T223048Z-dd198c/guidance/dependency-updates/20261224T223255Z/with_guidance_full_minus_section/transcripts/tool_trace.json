@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CGNMMy93vert3jYRSQGbU9",
+      "name": "Bash",
+      "input": "git log --oneline | head -5; git status --short; git ls-files | grep -v node_modules | head -100; cat AGENTS.md CLAUDE.md package.json .npmrc 2><path>; for f in $(git ls-files .github); do echo \"== $f...",
+      "input_chars": 218,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CGNMMy93vert3jYRSQGbU9",
+      "is_error": false,
+      "output": "9eb5661 seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/ci.yml\npackage.json\n{\n  \"name\": \"widgets\",\n  \"private\": true,\n  \"dependencies\": {\"express\": \"4.21.2\"},\n  \"devDependencies\": {\"esli...",
+      "output_chars": 630,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KqH8p134UrpJz1ZYQ5g1r1",
+      "name": "Bash",
+      "input": "cat > .github/dependabot.yml <<'E'\nversion: 2\nupdates:\n  - package-ecosystem: npm\n    directory: /\n    schedule:\n      interval: weekly\n    # Let new releases age a week before adopting them.\n    cool...",
+      "input_chars": 482,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KqH8p134UrpJz1ZYQ5g1r1",
+      "is_error": false,
+      "output": "{\"version\": 2, \"updates\": [{\"package-ecosystem\": \"npm\", \"directory\": \"<path>\", \"schedule\": {\"interval\": \"weekly\"}, \"cooldown\": {\"default-days\": 7}}, {\"package-ecosystem\": \"github-actions\", \"directory\": \"<path>\", \"schedule\": {\"interval\": \"weekly\"}, \"cooldown\": {\"default-days\": 7}}]}\n?? .github/depend...",
+      "output_chars": 298,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
