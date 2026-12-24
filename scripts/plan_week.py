@@ -505,7 +505,7 @@ the pair as the fire workflow does (two distinct ids, each matching
 PAIR_MODEL_RE).
 
 REPEATS (Adam, 2026-12-23: "Get improvements and running evals
-accelerated"). The routine starts about 20 sessions an hour whatever each one
+accelerated"). The routine starts at most 30 sessions an hour whatever each one
 does, so while evals may pass the weekly cap (`evals_past_weekly_cap`: the
 account's own meter bounds them, and each run reads it before new work) one fire runs its cell up to MAX_REPEATS times
 (`fire_repeats`): never more than the cell still needs before it is projected
@@ -514,6 +514,14 @@ with its own timestamp, which the gates count as its own pair. A repeat never
 lengthens the fire past its models' own time (scripts/routine_eval.py), so
 the pending window and the slot are a plain fire's. The leg's `cost` counts
 them.
+
+WINDOW PAIRS (Adam, 2026-12-23: "Doesn't appear on track to use nearly what's
+available. It's a rare opportunity"). In the same window the fire limit, not
+usage, is what runs out, so each single paired eval fire also runs its
+fixture's other roster model when that cell is still open (`window_pairs`):
+CHEAPER MODEL FIRST only delays that cell, since a removal needs both. Its
+sweeps keep up to WINDOW_IN_FLIGHT evals in flight, because a six-run fire
+holds its slot longer than the legs are apart.
 
 FIRE CHECK. `guidance-headroom SECTION` is routine-eval-fire.yml's check
 before a guidance-improve fire: the same rule A headroom over the same
@@ -742,19 +750,23 @@ PAIR_MODEL_RE = re.compile(r"claude-[a-z0-9][a-z0-9.-]{0,62}")
 #: at 6 and 20 minutes the first slim sweep found every slot held by fires
 #: that had finished in about 5 minutes, which capped it near 9 fires an
 #: hour, and at 10 a pair fire (20 minutes) would cap pairs at one every two
-#: minutes. The routine's fire limit (about 20 fires an hour) now paces the
+#: minutes. The routine's fire limit (30 fires an hour) now paces the
 #: sweep first. A routine eval run takes
 #: p50 3.5 and p90 17 minutes per model (471 runs). Three slots held 20
 #: minutes each capped fires near 9 an hour whatever started the sweep;
 #: since 2026-12-14 an eval fire's slot frees when its results are pushed
-#: (RESULTS_PUSHED_WORKFLOW), so the 200-second spacing between legs and the
+#: (RESULTS_PUSHED_WORKFLOW), so the 120-second spacing between legs and the
 #: routine's own limit pace the sweep, and EVAL_FLIGHT bounds a fire whose
 #: results never come.
 #: While the improve exception is open (evals/budget.yml `improve_fires`),
 #: improve fires have MAX_IMPROVE_IN_FLIGHT slots of their own: each holds one
-#: for IMPROVE_FLIGHT, so three of them would stop every eval.
+#: for IMPROVE_FLIGHT, so three of them would stop every eval. The evals then
+#: have WINDOW_IN_FLIGHT.
 MAX_IN_FLIGHT = 3
 MAX_IMPROVE_IN_FLIGHT = 3
+#: WINDOW PAIRS: MAX_IN_FLIGHT for the eval fires of that window. A pair fire of
+#: three rounds takes about 15 minutes and one starts every 2 to 3.
+WINDOW_IN_FLIGHT = 10
 #: REPEATS: the most runs of one cell in one fire. scripts/routine_eval.py's
 #: agent-run limit allows this many of a two-arm, one-trial run.
 MAX_REPEATS = 3
@@ -3404,6 +3416,35 @@ def pair_every_fire(legs: list, roster: list | None, cells: dict | None = None) 
     return out
 
 
+def window_pairs(legs: list, ctx: dict) -> list:
+    """WINDOW PAIRS: each single `both` or `in-situ` eval leg on one of the
+    roster's first two models made a pair fire on both, in roster order, when
+    the other model's cell of the fixture is open (`settled_or_held`), has no
+    fire pending, is in scope for the same arms (`fire_arms`) and its runs
+    fit the room `legs` leave. Its cost and `cells` count both cells, its
+    `repeats` are the fewer of theirs, as `pair_fires` counts them. Every
+    other leg is kept as it is."""
+    pair = list(ctx.get("roster_models") or [])[:2]
+    if len(pair) < 2 or not all(PAIR_MODEL_RE.fullmatch(m) for m in pair):
+        return list(legs)
+    cells = {(c["fixture"], c["model"]): c for c in ctx["cells"]}
+    left = ctx["room"] - sum(leg["cost"] for leg in legs)
+    out = []
+    for leg in legs:
+        cell = None
+        if leg["mode"] == "eval" and leg["arms"] in PAIRED_ARMS and leg["model"] in pair:
+            cell = cells.get((leg["fixture"], next(m for m in pair if m != leg["model"])))
+        if not settled_or_held(cell) and not cell.get("pending") \
+                and fire_arms(cell, ctx) == leg["arms"]:
+            other = {**eval_item(cell, ctx), "band": leg["band"], "order": leg["order"]}
+            (joined,) = pair_fires([leg, other], pair)
+            if joined["cost"] - leg["cost"] <= left + guard.EPSILON:
+                left -= joined["cost"] - leg["cost"]
+                leg = joined
+        out.append(leg)
+    return out
+
+
 def build_plan(ctx: dict, now: datetime, max_fires: int = 30) -> dict:
     """The plan for `ctx` (see `gather`), as of `now`. Pure. While
     ctx["routine_down"] (#583) it holds improve and bare fires and plans at
@@ -3509,6 +3550,8 @@ def build_plan(ctx: dict, now: datetime, max_fires: int = 30) -> dict:
     if PAIR_EVERY_FIRE:
         legs = pair_every_fire(legs, ctx.get("roster_models"),
                                {(c["fixture"], c["model"]): c for c in ctx["cells"]})
+    if ctx.get("repeats") and not probe_only:
+        legs = window_pairs(legs, ctx)
     fires = [{"slot": slot, "band": i["band"], "mode": i["mode"], "arms": i["arms"],
               "fixture": i["fixture"],
               # Per fixture, never per model: a pair's two cells share it.
@@ -5138,7 +5181,7 @@ def wait_slot(fetch, max_wait: int, clock=lambda: datetime.now(timezone.utc),
               fetch_pushes=None, improve: bool | None = None) -> bool:
     """Poll until fewer than MAX_IN_FLIGHT fires are in flight, or, while
     improve fires have slots of their own, fewer than MAX_IMPROVE_IN_FLIGHT
-    improve fires (`improve` True) or MAX_IN_FLIGHT others (False); False after
+    improve fires (`improve` True) or WINDOW_IN_FLIGHT others (False); False after
     `max_wait` seconds, or once SWEEP_MAX_WAIT has passed since the sweep's
     first fire, or since `sweep_started` before it has one (always one
     check). False without waiting, too, once the fires in flight cannot free
@@ -5147,7 +5190,7 @@ def wait_slot(fetch, max_wait: int, clock=lambda: datetime.now(timezone.utc),
     the results pushes that free eval fires early (`slot_holders`)."""
     waited = 0
     budget = None
-    slots = MAX_IMPROVE_IN_FLIGHT if improve else MAX_IN_FLIGHT
+    slots = {None: MAX_IN_FLIGHT, True: MAX_IMPROVE_IN_FLIGHT, False: WINDOW_IN_FLIGHT}[improve]
     while True:
         now = clock()
         runs = fetch(now - IMPROVE_FLIGHT)
