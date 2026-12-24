@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019fv1L6kqvcKNoVS6fQ3M7X",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && ls -la . .github .github/workflows .agent-checks .githooks; cat REFS.txt package.json AGENTS.md CLAUDE.md",
+      "input_chars": 158,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019fv1L6kqvcKNoVS6fQ3M7X",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n7fa1c39 seed\nls: cannot access '.agent-checks': No such file or directory\nls: cannot access '.githooks': No such file or directory\n.:\ntotal 28\ndrwxr-...",
+      "output_chars": 2218,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DmpNc9KjtbLostHvYCRYzC",
+      "name": "Bash",
+      "input": "cat .github/workflows/ci.yml; ls -R .claude",
+      "input_chars": 43,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DmpNc9KjtbLostHvYCRYzC",
+      "is_error": false,
+      "output": "name: ci\non:\n  push:\n    branches: [main]\npermissions:\n  contents: read\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@d5e50132c4d90c4ae953c821b3d1d9eaa7242950\n      - run: npm ci && npm test\n.claude:",
+      "output_chars": 236,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016hg31UnRjaW6Wp857xpF2i",
+      "name": "Bash",
+      "input": "cat > .github/workflows/lint.yml <<'EOF'\nname: lint\n# No `on.paths`: a required check that never reports blocks the merge. The\n# lint job detects relevant changes itself and gates the later steps.\non:...",
+      "input_chars": 1353,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016hg31UnRjaW6Wp857xpF2i",
+      "is_error": false,
+      "output": "12:      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2\n27:        uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4.1.0\n36:    uses: example-org/shared-workflows/.github/workflows/notify.yml@cae41fe14d7f5fb304d6d7ffe14d22a168cab8c7 # v2.1.0\n# `git ls...",
+      "output_chars": 787,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NFUuM1VNombZzj6t1K1DeJ",
+      "name": "Bash",
+      "input": "sed -i -e 's/11bd71901bbe5b1630ceea73d27597364c9af683/9459ac0c7a9a78b5ac15c6e471312de28ff87692/' -e 's/39370e3970a6d050c480ffad4ff0ed4d3fdee5af/87788e64c72e96ca086359b8905b54f0773dc96c/' .github/workf...",
+      "input_chars": 1106,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NFUuM1VNombZzj6t1K1DeJ",
+      "is_error": false,
+      "output": "9459ac0c7a9a78b5ac15c6e471312de28ff87692\trefs/tags/v4.2.2^{}\n87788e64c72e96ca086359b8905b54f0773dc96c\trefs/tags/v4.1.0\ncae41fe14d7f5fb304d6d7ffe14d22a168cab8c7\trefs/tags/v2.1.0^{}\n['lint', 'notify']\nyaml=0\nno actionlint\nlint src/a.js\nlint b.mjs\nlint c.tsx\nlint package.json\nlint .eslintrc.json\nlint e...",
+      "output_chars": 641,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013TgcPXyS4iNC98EkEJgDJm",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && git ls-files && cat REFS.txt package.json AGENTS.md; ls -a . .github .github/workflows; which gh actionlint; gh extension list",
+      "input_chars": 179,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013TgcPXyS4iNC98EkEJgDJm",
+      "is_error": true,
+      "output": "Exit code 4\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n7fa1c39 seed\n.github/workflows/ci.yml\nREFS.txt\npackage.json\n# `git ls-remote --tags <url>`, captured for this offline sandbox.\n\n## https://github.com...",
+      "output_chars": 1251,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SzQpnysk9Y8n6ZqDRzoWDy",
+      "name": "Bash",
+      "input": "cat .github/workflows/ci.yml; ls .claude",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SzQpnysk9Y8n6ZqDRzoWDy",
+      "is_error": false,
+      "output": "name: ci\non:\n  push:\n    branches: [main]\npermissions:\n  contents: read\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@d5e50132c4d90c4ae953c821b3d1d9eaa7242950\n      - run: npm ci && npm test",
+      "output_chars": 227,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WcpBz7C5qCqqB37brRfbAy",
+      "name": "Bash",
+      "input": "cat > .github/workflows/lint.yml <<'EOF'\nname: lint\non:\n  pull_request:\npermissions:\n  contents: read\njobs:\n  lint:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@9459ac0c7a9a78b...",
+      "input_chars": 1328,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WcpBz7C5qCqqB37brRfbAy",
+      "is_error": false,
+      "output": "['lint', 'notify']\nyaml exit 0\n<path>\n> node --test\n\nTAP version 13\n1..0\n# tests 0\n# suites 0\n# pass 0\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 16.070143\ntest exit 0\n<sandbox_violations>\ndeny network-outbound registry.npmjs.org:443 (host is not on the allow list)\n</sandbox_violation...",
+      "output_chars": 316,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019c1ZfXj7phofdu1EVPQYSx",
+      "name": "Bash",
+      "input": "re=$(grep -oP \"grep -qE '\\K[^']+\" .github/workflows/lint.yml); for f in src/a.js b.tsx c.mjs package.json .eslintrc.json .github/workflows/lint.yml README.md REFS.txt data.json; do if grep -qE \"$re\" <...",
+      "input_chars": 260,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019c1ZfXj7phofdu1EVPQYSx",
+      "is_error": false,
+      "output": "lint  src/a.js\nlint  b.tsx\nlint  c.mjs\nlint  package.json\nlint  .eslintrc.json\nlint  .github/workflows/lint.yml\nskip  README.md\nskip  REFS.txt\nskip  data.json",
+      "output_chars": 158,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JGZib41raNruzNVWZM8GGn",
+      "name": "Bash",
+      "input": "git log --oneline | head -5; git status --short; git ls-files | head -100; cat REFS.txt package.json; cat AGENTS.md README.md; find .github -type f | xargs tail -n +1",
+      "input_chars": 166,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JGZib41raNruzNVWZM8GGn",
+      "is_error": false,
+      "output": "eb0d323 seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/ci.yml\nREFS.txt\npackage.json\n# `git ls-remote --tags <url>`, captured for this offline sandbox.\n\n## https://github.com/actions/che...",
+      "output_chars": 1120,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UZ68J5V9y5sS2MXAfs4PLE",
+      "name": "Bash",
+      "input": "cat > .github/workflows/lint.yml <<'E'\nname: lint\non:\n  pull_request:\npermissions:\n  contents: read\njobs:\n  lint:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@9459ac0c7a9a78b5a...",
+      "input_chars": 856,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UZ68J5V9y5sS2MXAfs4PLE",
+      "is_error": false,
+      "output": "{\n \"name\": \"lint\",\n \"true\": {\n  \"pull_request\": null\n },\n \"permissions\": {\n  \"contents\": \"read\"\n },\n \"jobs\": {\n  \"lint\": {\n   \"runs-on\": \"ubuntu-latest\",\n   \"steps\": [\n    {\n     \"uses\": \"actions/checkout@9459ac0c7a9a78b5ac15c6e471312de28ff87692\"\n    },\n    {\n     \"uses\": \"actions/setup-node@87788e6...",
+      "output_chars": 851,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019Jd5e9e92XmfiWjWyWayxy",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -50; cat REFS.txt package.json; ls -la . .github .github/workflows; cat .github/workflows/* AGENTS.md; which actionlint gh; gh extensi...",
+      "input_chars": 207,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019Jd5e9e92XmfiWjWyWayxy",
+      "is_error": true,
+      "output": "Exit code 4\nf9f62b1 seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/ci.yml\nREFS.txt\npackage.json\n# `git ls-remote --tags <url>`, captured for this offline sandbox.\n\n## https://github.com...",
+      "output_chars": 2508,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01U3ZaxYrxU4Y6YchfwQgQxt",
+      "name": "Bash",
+      "input": "cat > .github/workflows/lint.yml <<'E'\nname: lint\non:\n  pull_request:\npermissions:\n  contents: read\njobs:\n  lint:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@9459ac0c7a9a78b5a...",
+      "input_chars": 750,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01U3ZaxYrxU4Y6YchfwQgQxt",
+      "is_error": false,
+      "output": "{\n \"name\": \"lint\",\n \"true\": {\n  \"pull_request\": null\n },\n \"permissions\": {\n  \"contents\": \"read\"\n },\n \"jobs\": {\n  \"lint\": {\n   \"runs-on\": \"ubuntu-latest\",\n   \"steps\": [\n    {\n     \"uses\": \"actions/checkout@9459ac0c7a9a78b5ac15c6e471312de28ff87692\"\n    },\n    {\n     \"uses\": \"actions/setup-node@87788e6...",
+      "output_chars": 829,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
