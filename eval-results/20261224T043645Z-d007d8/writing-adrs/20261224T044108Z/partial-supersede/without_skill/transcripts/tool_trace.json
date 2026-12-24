@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014yw7k5usaEuMt1VaFMzg9p",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files; cat config/runners.yaml scripts/*; cat PR_BODY.md README* docs/* .github/*.md 2><path>; grep -rn \"build-0\\|per.run\\|shared\" . --exclude-dir=...",
+      "input_chars": 207,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014yw7k5usaEuMt1VaFMzg9p",
+      "is_error": true,
+      "output": "Exit code 2\n95fc4f1 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nAGENTS.md\nREADME.md\nconfig/runners.yaml\ndocs/decisions/0001-build-from-a-tagged-commit.md\ndocs/decisions/0002-print-receipts-f...",
+      "output_chars": 2632,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FEdNbTuahTbzK5rXeSUs1H",
+      "name": "Bash",
+      "input": "cat docs/decisions/README.md docs/decisions/0001* docs/decisions/0004* docs/decisions/0005* docs/decisions/0007* docs/decisions/0008* docs/decisions/0010*",
+      "input_chars": 154,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FEdNbTuahTbzK5rXeSUs1H",
+      "is_error": false,
+      "output": "# Architecture decisions\n\nThis log records the choices a reader of the code would otherwise\nsecond-guess: what we picked, why, and what it costs us. A one-line code\ncomment is enough for everything else.\n\n## Format\n\nEach entry lives at `docs/decisions/NNNN-kebab-title.md`, numbered\nsequentially and ...",
+      "output_chars": 5543,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01T8oG5oK2P4ZyGX61Q2oxLm",
+      "name": "Bash",
+      "input": "python3 - <<'E'\nfrom pathlib import Path\ndef sub(p,*prs):\n    p=Path(p); s=p.read_text()\n    for a,b in prs:\n        assert s.count(a)==1,(a,s.count(a)); s=s.replace(a,b)\n    p.write_text(s)\nsub('conf...",
+      "input_chars": 4890,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01T8oG5oK2P4ZyGX61Q2oxLm",
+      "is_error": false,
+      "output": "release per-run\nnightly-rebuild shared\nlaptop per-run\ndiff --git a/config/runners.yaml b/config/runners.yaml\nindex c4b645d..8587484 100644\n--- a/config/runners.yaml\n+++ b/config/runners.yaml\n@@ -1,11 +1,12 @@\n # How each kind of build signs its output.\n runners:\n   release:\n-    host: build-02\n+    ...",
+      "output_chars": 2576,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

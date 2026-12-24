@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YXKC3U3k3tKfWgvhWVTdwP",
+      "name": "Bash",
+      "input": "git status && git log --oneline | head && ls -a . config scripts && cat config/runners.yaml scripts/*.sh PR_BODY.md",
+      "input_chars": 115,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YXKC3U3k3tKfWgvhWVTdwP",
+      "is_error": true,
+      "output": "Exit code 1\nOn branch master\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.bash_profile\n\t.bashrc\n\t.gitconfig\n\t.gitmodules\n\t.idea\n\t.mcp.json\n\t.profile\n\t.ripgreprc\n\t.vscode\n\t.zprofile\n\t.zshrc\n\nnothing added to commit but untracked files present (use \"git add\" to t...",
+      "output_chars": 1380,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TYPNMwTFt5zg9tbYuaTvKg",
+      "name": "Bash",
+      "input": "cat README.md; find docs .claude -type f | xargs tail -n +1",
+      "input_chars": 59,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TYPNMwTFt5zg9tbYuaTvKg",
+      "is_error": false,
+      "output": "# till-builds\n\nBuilds, signs and ships the till software that runs in the stores. The\nrunners are described in `config/runners.yaml`.\n==> docs/decisions/0003-round-each-line-not-the-total.md <==\n# 0003. Round each line, not the total\n\n- **Status:** Accepted\n- **Date:** 2026-02-26\n\n## Context\n\nThe ti...",
+      "output_chars": 8165,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HWGdmw6gXj9RbUiZqfwtvB",
+      "name": "Bash",
+      "input": "python3 - <<'E'\nfrom pathlib import Path\ndef sub(f, a, b):\n    p = Path(f); s = p.read_text(); assert s.count(a) == 1, (f, a); p.write_text(s.replace(a, b))\nc = \"config/runners.yaml\"\nsub(c, \"host: bui...",
+      "input_chars": 3778,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HWGdmw6gXj9RbUiZqfwtvB",
+      "is_error": false,
+      "output": " config/runners.yaml                                   | 4 ++--\n docs/decisions/0004-make-every-signature-traceable.md | 2 +-\n docs/decisions/README.md                              | 3 ++-\n 3 files changed, 5 insertions(+), 4 deletions(-)\ndiff --git a/config/runners.yaml b/config/runners.yaml\nindex ...",
+      "output_chars": 946,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

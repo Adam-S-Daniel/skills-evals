@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018xvgCsFevVH7udf2MNWNXR",
+      "name": "Bash",
+      "input": "git status --short; git log --oneline -8; ls -a . config scripts; cat config/runners.yaml scripts/*; cat PR_BODY.md; ls .github docs 2><path>",
+      "input_chars": 144,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018xvgCsFevVH7udf2MNWNXR",
+      "is_error": true,
+      "output": "Exit code 2\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n1e3d8f3 initial commit\n.:\n.\n..\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n.zshrc...",
+      "output_chars": 1241,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011rQUQHfNKkXNGw3C8s5ro2",
+      "name": "Bash",
+      "input": "cat README.md; ls -R docs .claude; cat docs/decisions/*",
+      "input_chars": 55,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011rQUQHfNKkXNGw3C8s5ro2",
+      "is_error": false,
+      "output": "# till-builds\n\nBuilds, signs and ships the till software that runs in the stores. The\nrunners are described in `config/runners.yaml`.\n.claude:\n\ndocs:\ndecisions\n\ndocs/decisions:\n0001-build-from-a-tagged-commit.md\n0002-print-receipts-from-a-template.md\n0003-round-each-line-not-the-total.md\n0004-make-e...",
+      "output_chars": 7945,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012QdwqukSDpyYox73wkSzQ3",
+      "name": "Bash",
+      "input": "set -e\npython3 -I - <<'E'\nfrom pathlib import Path\ndef sub(path, old, new):\n    p = Path(path); s = p.read_text()\n    assert s.count(old) == 1, (path, old, s.count(old))\n    p.write_text(s.replace(old...",
+      "input_chars": 4393,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012QdwqukSDpyYox73wkSzQ3",
+      "is_error": false,
+      "output": "per-run\nshared\nper-run\ndiff --git a/config/runners.yaml b/config/runners.yaml\nindex c4b645d..d5ca0f9 100644\n--- a/config/runners.yaml\n+++ b/config/runners.yaml\n@@ -1,11 +1,11 @@\n # How each kind of build signs its output.\n runners:\n   release:\n-    host: build-02\n+    host: build-03\n     signing_key...",
+      "output_chars": 3069,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

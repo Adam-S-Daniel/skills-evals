@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QDXRCDiJGYrteWfYodPSpr",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files; for f in $(git ls-files | head -40); do echo \"=== $f\"; cat \"$f\"; done",
+      "input_chars": 129,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QDXRCDiJGYrteWfYodPSpr",
+      "is_error": false,
+      "output": "95fc4f1 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nAGENTS.md\nREADME.md\nconfig/runners.yaml\ndocs/decisions/0001-build-from-a-tagged-commit.md\ndocs/decisions/0002-print-receipts-from-a-templa...",
+      "output_chars": 9902,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013yvD3f8Q5e1WAddu7Lvjvi",
+      "name": "Skill",
+      "input": "adam-anything-anywhere:writing-adrs",
+      "input_chars": 35,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013yvD3f8Q5e1WAddu7Lvjvi",
+      "is_error": false,
+      "output": "Launching skill: adam-anything-anywhere:writing-adrs",
+      "output_chars": 52,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SMuDB4NmaF7mdC6uwg12Ki",
+      "name": "Bash",
+      "input": "grep -rn \"build-0[0-9]\\|shared\" --exclude-dir=.git . 2><path>; git branch -a; git remote -v",
+      "input_chars": 94,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SMuDB4NmaF7mdC6uwg12Ki",
+      "is_error": false,
+      "output": "./config/runners.yaml:4:    host: build-02\n./config/runners.yaml:7:    host: build-07\n./scripts/sign.sh:8:  shared) key=$(keysvc fetch shared) ;;\n./docs/decisions/0007-rebuild-every-supported-version-nightly.md:13:Rebuild all supported versions every night on build-07 and publish them to the\n* maste...",
+      "output_chars": 301,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0131CxzB5yJ4DNRF33aBMGq6",
+      "name": "Bash",
+      "input": "cat > docs/decisions/0011-sign-the-nightly-rebuild-with-the-shared-key.md <<'E'\n# 0011. Sign the nightly rebuild with the shared key\n\n- **Status:** Accepted\n- **Date:** 2026-12-24\n\n## Context\n\n[0004](...",
+      "input_chars": 4397,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0131CxzB5yJ4DNRF33aBMGq6",
+      "is_error": false,
+      "output": "diff --git a/config/runners.yaml b/config/runners.yaml\nindex c4b645d..f25f1cc 100644\n--- a/config/runners.yaml\n+++ b/config/runners.yaml\n@@ -1,11 +1,12 @@\n # How each kind of build signs its output.\n runners:\n   release:\n-    host: build-02\n+    host: build-03\n     signing_key: <redacted>\n   nightly...",
+      "output_chars": 2504,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
