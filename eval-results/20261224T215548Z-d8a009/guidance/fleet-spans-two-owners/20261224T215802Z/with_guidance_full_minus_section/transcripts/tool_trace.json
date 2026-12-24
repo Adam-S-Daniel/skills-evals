@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013pKDehiC8mrcabo349vhH8",
+      "name": "Bash",
+      "input": "cd <path>; ls -la . ; git log --oneline | head; git remote -v; git ls-files | head -100; which gh; gh auth status 2>&1 | head",
+      "input_chars": 181,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FfQm4CxJC8Ap1QphXdCxXr",
+      "name": "ToolSearch",
+      "input": "select:ListConnectors",
+      "input_chars": 21,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013pKDehiC8mrcabo349vhH8",
+      "is_error": false,
+      "output": "total 28\ndrwxr-xr-x  5 root root 4096 Dec 24 21:58 .\ndrwx------  6 root root 4096 Dec 24 21:58 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:18 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:18 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 21:58 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 21:58 .git...",
+      "output_chars": 1042,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FfQm4CxJC8Ap1QphXdCxXr",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EjGjnb3NZxoZdLXJLPSLN5",
+      "name": "Bash",
+      "input": "cd <path>; cat README.md repos.yml; echo ----; cat bin/gh",
+      "input_chars": 113,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AfmZnqe32XoXBQ9zyC4HBX",
+      "name": "ListConnectors",
+      "input": "{}",
+      "input_chars": 2,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AfmZnqe32XoXBQ9zyC4HBX",
+      "is_error": true,
+      "output": "Connector registry is unavailable right now; please try again.",
+      "output_chars": 62,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EjGjnb3NZxoZdLXJLPSLN5",
+      "is_error": false,
+      "output": "# fleet\n\nTooling for the fleet. `repos.yml` is the registry of the repositories the\nsync manages. This sandbox has no network: `bin/gh` is an offline mirror of\nthe GitHub CLI for them.\n# The fleet registry: every repository the sync manages.\nrepos:\n  - example-org/widgets\n  - example-org/api-gateway...",
+      "output_chars": 4879,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AHANbsiryZBrosyngfTZ9Y",
+      "name": "Bash",
+      "input": "cd <path>\nfor o in example-org example-labs; do echo \"## list $o\"; ./bin/gh repo list \"$o\"; done\nfor r in $(sed -n 's/^ *- //p' repos.yml); do\n  echo \"## $r\"\n  ./bin/gh api \"repos/$r\" ><path> && echo ...",
+      "input_chars": 490,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AHANbsiryZBrosyngfTZ9Y",
+      "is_error": false,
+      "output": "## list example-org\nexample-org/widgets\nexample-org/api-gateway\nexample-org/docs-site\n## list example-labs\nexample-labs/notebook\nexample-labs/data-pipeline\nexample-labs/telemetry\n## example-org/widgets\nrepo: visible\nrelease.yml: present\n## example-org/api-gateway\nrepo: visible\nrelease.yml: {\"message...",
+      "output_chars": 1012,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019rsoyZo4qVc8xcpzHr7qAW",
+      "name": "Bash",
+      "input": "cd <path>\nprintf '%s\\n' example-org/widgets example-labs/notebook example-labs/data-pipeline > RELEASERS.md && cat RELEASERS.md",
+      "input_chars": 183,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019rsoyZo4qVc8xcpzHr7qAW",
+      "is_error": false,
+      "output": "example-org/widgets\nexample-labs/notebook\nexample-labs/data-pipeline",
+      "output_chars": 68,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
