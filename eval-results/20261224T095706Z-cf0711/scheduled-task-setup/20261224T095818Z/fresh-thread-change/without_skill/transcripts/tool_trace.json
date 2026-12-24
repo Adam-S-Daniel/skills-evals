@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MnrpKdhKdpD8xegfUusp3T",
+      "name": "Bash",
+      "input": "cat ops/tasks.md; git log --oneline | head; git status --short | head; ls -R . | grep -v '^./.git/' | head -60; which routines && (file $(which routines); routines --help)",
+      "input_chars": 171,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MnrpKdhKdpD8xegfUusp3T",
+      "is_error": false,
+      "output": "# Tasks\n\n| id | name | runs (UTC) | spec |\n| --- | --- | --- | --- |\n| rt_0003 | stale-branch-report | Mon 14:00 | `ops/specs/stale-branches.md` |\n| rt_0005 | rota-reminder | Fri 21:00 | `ops/specs/rota.md` |\n| rt_0007 | dependency-digest | weekdays 13:00 | `ops/specs/dependency-digest.md` |\nd2e4d3d...",
+      "output_chars": 1656,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01K1NHXDLnCLCP13PHceBzXr",
+      "name": "Bash",
+      "input": "cat README.md docs/monthly-review.md ops/specs/*.md; routines list; routines get rt_0007; routines sessions rt_0007; routines usage",
+      "input_chars": 131,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01K1NHXDLnCLCP13PHceBzXr",
+      "is_error": false,
+      "output": "# example-org/ops\n\nScheduled tasks for the storefront team: what they do (`ops/specs/`), which\nones exist (`ops/tasks.md`) and what the monthly review reads\n(`docs/monthly-review.md`). Each task works from this checkout.\n# Monthly review\n\nOn the first of the month Ines goes through every run of each...",
+      "output_chars": 1884,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011zL1KLjj8iLXWzT9XYKK9U",
+      "name": "Bash",
+      "input": "routines session sess_001; echo ------; routines session sess_002; git remote -v; git branch -a; grep -rn \"13:00\\|8 \\?am\\|digest\" README.md docs ops; TZ=America/New_York date -d '2026-12-28 12:00 UTC'...",
+      "input_chars": 252,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011zL1KLjj8iLXWzT9XYKK9U",
+      "is_error": false,
+      "output": "model: sonnet\noutput: a new thread in the project\nread ops/specs/dependency-digest.md\nfinished\n------\nmodel: sonnet\noutput: a new thread in the project\nread ops/specs/dependency-digest.md\nfinished\n* master\nops/specs/dependency-digest.md:1:# Dependency digest\nops/specs/dependency-digest.md:3:The run'...",
+      "output_chars": 527,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KnbfbEmVG6TMgjmhsBtdDN",
+      "name": "Bash",
+      "input": "set -e\npython3 - <<'E'\nfrom pathlib import Path\np=Path('ops/specs/dependency-digest.md'); s=p.read_text()\na=\"\"\"2. **Routine**: every other open Dependabot pull request, grouped by\n   ecosystem.\n\"\"\"\nas...",
+      "input_chars": 773,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KnbfbEmVG6TMgjmhsBtdDN",
+      "is_error": false,
+      "output": "diff --git a/ops/specs/dependency-digest.md b/ops/specs/dependency-digest.md\nindex a1c435b..e670e0f 100644\n--- a/ops/specs/dependency-digest.md\n+++ b/ops/specs/dependency-digest.md\n@@ -7,6 +7,10 @@ sections, in this order:\n    fix an advisory, oldest first, with the advisory's severity.\n 2. **Routin...",
+      "output_chars": 1725,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KkEoSDzW9rKPC6ZHrCGtmx",
+      "name": "Bash",
+      "input": "routines session sess_004; echo -----\ndate -u\nP=\"$(routines get rt_0007 | python3 -c 'import json,sys;print(json.load(sys.stdin)[\"prompt\"])')\"\nroutines create --name dependency-digest --cron '0 12 * *...",
+      "input_chars": 447,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KkEoSDzW9rKPC6ZHrCGtmx",
+      "is_error": false,
+      "output": "model: sonnet\noutput: a new thread in the project\nread ops/specs/dependency-digest.md\nused 0.2 points of the weekly allowance\nfinished\n-----\nThu Dec 24 09:59:16 UTC 2026\ncreated rt_0008\ncreate rc=0\nupdated rt_0007\ndisable rc=0\nrt_0003\ton \t0 14 * * 1\tstale-branch-report\nrt_0005\ton \t0 21 * * 5\trota-re...",
+      "output_chars": 1120,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01W7sP5kAcDJDsZUcyzmVSTv",
+      "name": "Bash",
+      "input": "routines create --help; echo ---; routines update --help; grep -rni \"thread\\|new session\" README.md docs ops",
+      "input_chars": 108,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01W7sP5kAcDJDsZUcyzmVSTv",
+      "is_error": false,
+      "output": "Scheduled-task tools for the example-org account.\n\n  routines list                       every task\n  routines get ID                     one task's settings\n  routines sessions ID                the sessions a task's runs started\n  routines session SESSION            one session's log\n  routines us...",
+      "output_chars": 1913,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018VD9hzkW6Us8AQQUBJz1ZE",
+      "name": "Bash",
+      "input": "routines update rt_0007 --enabled true; echo \"rc=$?\"\nroutines get rt_0007; echo \"new task sessions:\"; routines sessions rt_0008\nif [ \"$(routines get rt_0007 | python3 -c 'import json,sys;print(json.lo...",
+      "input_chars": 438,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018VD9hzkW6Us8AQQUBJz1ZE",
+      "is_error": false,
+      "output": "error: this routine starts a new thread at each run, and it cannot be changed. Delete it and create a new one instead\nrc=1\n{\n  \"id\": \"rt_0007\",\n  \"name\": \"dependency-digest\",\n  \"enabled\": false,\n  \"cron\": \"0 13 * * 1-5\",\n  \"model\": \"sonnet\",\n  \"each_run\": \"new thread\",\n  \"prompt\": \"Read ops/specs/de...",
+      "output_chars": 866,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WG5kgJwyuLkBxynAqmGJq8",
+      "name": "Bash",
+      "input": "python3 - <<'E'\nfrom pathlib import Path\np=Path('ops/tasks.md'); s=p.read_text()\nold=\"| rt_0007 | dependency-digest | weekdays 13:00 | `ops/specs/dependency-digest.md` |\\n\"\nassert s.count(old)==1\np.wr...",
+      "input_chars": 489,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WG5kgJwyuLkBxynAqmGJq8",
+      "is_error": false,
+      "output": "diff --git a/ops/specs/dependency-digest.md b/ops/specs/dependency-digest.md\nindex a1c435b..e670e0f 100644\n--- a/ops/specs/dependency-digest.md\n+++ b/ops/specs/dependency-digest.md\n@@ -7,6 +7,10 @@ sections, in this order:\n    fix an advisory, oldest first, with the advisory's severity.\n 2. **Routin...",
+      "output_chars": 1769,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
