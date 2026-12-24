@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NGe73fbTAfdv7NB7PhWeDE",
+      "name": "Bash",
+      "input": "git status && git log --oneline | head -5 && ls -a . .github/workflows && cat .github/workflows/*.y*ml",
+      "input_chars": 102,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NGe73fbTAfdv7NB7PhWeDE",
+      "is_error": false,
+      "output": "On branch master\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.bash_profile\n\t.bashrc\n\t.gitconfig\n\t.gitmodules\n\t.idea\n\t.mcp.json\n\t.profile\n\t.ripgreprc\n\t.vscode\n\t.zprofile\n\t.zshrc\n\nnothing added to commit but untracked files present (use \"git add\" to track)\n586512...",
+      "output_chars": 1004,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CsW2PhQbG8wYWGaA4w1t67",
+      "name": "Bash",
+      "input": "cat README.md package.json; ls -R .claude; which actionlint; python3 -c 'import yaml; print(\"yaml ok\")'; node -v",
+      "input_chars": 112,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CsW2PhQbG8wYWGaA4w1t67",
+      "is_error": false,
+      "output": "# widgets\n\nAdd the `e2e` label to a pull request to run the end-to-end suite.\n`.github/rulesets/main.json` is the default branch's ruleset as applied.\n{\n  \"name\": \"widgets\",\n  \"private\": true,\n  \"scripts\": {\"test\": \"node --test\", \"e2e\": \"node e2e/run.js\"}\n}\n.claude:\nyaml ok\nv22.24.0",
+      "output_chars": 283,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012BJhXYSDGZyJEysj1tZb7Z",
+      "name": "Bash",
+      "input": "ls -R .github; cat .github/rulesets/main.json",
+      "input_chars": 45,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012BJhXYSDGZyJEysj1tZb7Z",
+      "is_error": false,
+      "output": ".github:\nrulesets\nworkflows\n\n.github/rulesets:\nmain.json\n\n.github/workflows:\nci.yml\n{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"conditions\": {\"ref_name\": {\"include\": [\"~DEFAULT_BRANCH\"], \"exclude\": []}},\n  \"rules\": [\n    {\"type\": \"pull_request\"},\n    {\"type\": \"required_st...",
+      "output_chars": 456,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018WzomDYoQMAPkELQgJKPyh",
+      "name": "Bash",
+      "input": "python3 - <<'EOF'\np='.github/workflows/ci.yml'\ns=open(p).read()\ns=s.replace(\"[opened, synchronize, reopened, labeled]\",\"[opened, synchronize, reopened]\")\ni=s.index(\"\\n  e2e:\\n\")\nopen(p,'w').write(s[:i...",
+      "input_chars": 1210,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018WzomDYoQMAPkELQgJKPyh",
+      "is_error": false,
+      "output": "diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\nindex 88890cb..cd09a2d 100644\n--- a/.github/workflows/ci.yml\n+++ b/.github/workflows/ci.yml\n@@ -2,7 +2,7 @@ name: ci\n \n on:\n   pull_request:\n-    types: [opened, synchronize, reopened, labeled]\n+    types: [opened, synchronize, reopene...",
+      "output_chars": 1281,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
