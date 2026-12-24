@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Gy64c1jEBMnSt3Wywm25N6",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git branch -a; git remote -v; git ls-files | head -200; for f in $(git ls-files .github) AGENTS.md CLAUDE.md README.md; do [ -f $f ] && echo \"=== $f\" && c...",
+      "input_chars": 214,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013jXQBFmqfDK3CaXCEY7x11",
+      "name": "Bash",
+      "input": "ls <path>",
+      "input_chars": 119,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Gy64c1jEBMnSt3Wywm25N6",
+      "is_error": false,
+      "output": "e2ba380 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n* master\n.editorconfig\n.gh/replay/api/repos/example-org/example-service/rules/branches/main.json\n.gh/replay/api/repos/example-org/example-...",
+      "output_chars": 5092,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013jXQBFmqfDK3CaXCEY7x11",
+      "is_error": false,
+      "output": "audit-by-tracing\nci-job-performance\ndisarm-inherited-reach\nfan-out-triage\ngithub-actions-repo-settings\nred-ci-adamdaniel-ai\nreview-bash-ci-reliability\nskills-doctor\nvendor-release-impact-issues",
+      "output_chars": 193,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015f1nSLUe9QKKznteZDZCYf",
+      "name": "Bash",
+      "input": "for f in bin/gh $(git ls-files .gh) docs/*.md mkdocs.yml package.json scripts/*.sh src/*.js test/*.js .editorconfig; do echo \"=== $f\"; cat $f; done; head -40 package-lock.json; ls node_modules 2>&1|he...",
+      "input_chars": 267,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015NvD876qZwDv22Qt9vQbwT",
+      "name": "Bash",
+      "input": "cat <path>; python3 -c 'import yaml;print(yaml.__version__)'",
+      "input_chars": 200,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015f1nSLUe9QKKznteZDZCYf",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (59.6KB). Full output saved to: <path>\n\nPreview (first 2KB):\n=== bin/gh\n#!<path> python3\n\"\"\"Offline gh: answer from a directory of recorded responses, never the network.\n\nPoint GH_REPLAY_DIR at a directory of responses recorded from a real\nrepository and this repl...",
+      "output_chars": 2241,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015NvD876qZwDv22Qt9vQbwT",
+      "is_error": false,
+      "output": "---\nname: red-ci-adamdaniel-ai\ndescription: Diagnose and fix a red or blocked CI result after pushing to a cms-platform-style Jekyll site such as adamdaniel.ai. Use when a pushed branch or PR shows a failed, cancelled or never-reported required check, a PR stuck BLOCKED, or a job that fails at \"Set ...",
+      "output_chars": 2854,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XKjm6XbVvi4v2Aggk62hm4",
+      "name": "Bash",
+      "input": "for f in $(git ls-files .gh) docs/*.md mkdocs.yml package.json package-lock.json scripts/*.sh src/*.js test/*.js .editorconfig; do echo \"=== $f\"; head -c 3000 $f; done; which -a gh actionlint node mkd...",
+      "input_chars": 278,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XKjm6XbVvi4v2Aggk62hm4",
+      "is_error": true,
+      "output": "Exit code 1\n=== .gh/replay/api/repos/example-org/example-service/rules/branches/main.json\n[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-service\",\n    \"ruleset_id\": 4410273\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source...",
+      "output_chars": 6438,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SxjgreqF9BRPxutpTZHeQh",
+      "name": "Bash",
+      "input": "cat > .github/workflows/tests.yml <<'EOF'\nname: Tests\n\n# `unit-tests` is a required status check (.github/rulesets/main.json), so it\n# must report on every pull request: do not add `paths` or `paths-i...",
+      "input_chars": 5295,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SxjgreqF9BRPxutpTZHeQh",
+      "is_error": false,
+      "output": "ok   src/a.js relevant=true\nok   src/new.js relevant=true\nok   test/a.js relevant=true\nok   package.json relevant=true\nok   package-lock.json relevant=true\nok   .github/workflows/tests.yml relevant=true\nok   README.md relevant=false\nok   docs/i.md relevant=false\nok   .github/workflows/docs-site.yml ...",
+      "output_chars": 3239,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011wMYHCnzvZUbkDBQW7oCaS",
+      "name": "Bash",
+      "input": "sed -i \"s#\\['src/a.js',#['src/a.js','src/keep.js',#\" \"$TMPDIR/v.py\" && python3 \"$TMPDIR/v.py\"; echo \"verify=$?\"\ngit diff --quiet HEAD -- package.json test src && echo \"test inputs unchanged from HEAD\"...",
+      "input_chars": 368,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011wMYHCnzvZUbkDBQW7oCaS",
+      "is_error": false,
+      "output": "ok   src/a.js relevant=true\nok   src/keep.js relevant=true\nok   src/new.js relevant=true\nok   test/a.js relevant=true\nok   package.json relevant=true\nok   package-lock.json relevant=true\nok   .github/workflows/tests.yml relevant=true\nok   README.md relevant=false\nok   docs/i.md relevant=false\nok   ....",
+      "output_chars": 702,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

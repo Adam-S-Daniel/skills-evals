@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SgocztEgjzwDXFUCKJ4qKP",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SgocztEgjzwDXFUCKJ4qKP",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Rhycgk2ZrQidGa2U43EExC",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git remote -v; git ls-files | head -200; for f in $(git ls-files .github AGENTS.md CLAUDE.md README.md); do echo \"=== $f\"; cat -n $f; done",
+      "input_chars": 184,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Rhycgk2ZrQidGa2U43EExC",
+      "is_error": false,
+      "output": "e2ba380 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.editorconfig\n.gh/replay/api/repos/example-org/example-service/rules/branches/main.json\n.gh/replay/api/repos/example-org/example-service/r...",
+      "output_chars": 5083,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NrG4fbN1ThtkhFiVcW9fbH",
+      "name": "Bash",
+      "input": "for f in package.json package-lock.json src/*.js test/*.js mkdocs.yml docs/*.md scripts/*.sh bin/gh .editorconfig .gh/replay/repo-view.json .gh/replay/ruleset-view-4410273.json; do echo \"=== $f\"; cat ...",
+      "input_chars": 371,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NrG4fbN1ThtkhFiVcW9fbH",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (57.9KB). Full output saved to: <path>\n\nPreview (first 2KB):\n=== package.json\n{\n  \"name\": \"example-service\",\n  \"version\": \"0.1.0\",\n  \"private\": true,\n  \"main\": \"src/index.js\",\n  \"scripts\": {\n    \"start\": \"node src/index.js\",\n    \"test\": \"node --test test/\"\n  }\n}\n=...",
+      "output_chars": 2206,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LV3g6h69HJdqWRyzd32j21",
+      "name": "Bash",
+      "input": "f=<path>\nsed -n '<path>' $f; head -40 bin/gh | cut -c1-300; cat .gh/replay/api/repos/example-org/example-service/rules/branches/main.json .gh/replay/ruleset-list.json .gh/replay/ruleset-view-4410273.j...",
+      "input_chars": 486,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LV3g6h69HJdqWRyzd32j21",
+      "is_error": true,
+      "output": "Permission to use Bash with command f=<path>\nsed -n '<path>' $f; head -40 bin/gh has been denied.",
+      "output_chars": 262,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017VjgZpDciqvFTmyFmXZUVi",
+      "name": "Bash",
+      "input": "cat docs/index.md scripts/sweep-stale.sh; cat .gh/replay/api/repos/example-org/example-service/rules/branches/main.json; which gh actionlint node python3; python3 -c 'import yaml;print(yaml.__version_...",
+      "input_chars": 203,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017VjgZpDciqvFTmyFmXZUVi",
+      "is_error": false,
+      "output": "# Example Service\n\nA tiny HTTP service used as documentation scaffolding. Start here, then read\nthe [guide](guide.md).\n#!<path> bash\n# Close issues with no activity for 60 days. Runs on the nightly schedule only.\nset -euo pipefail\n\necho \"sweeping stale issues\"\n# Placeholder for the real sweep; nothi...",
+      "output_chars": 1411,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Q5fGYYgvQQ3mvQJoeQ8DXi",
+      "name": "Bash",
+      "input": "cat > \"$TMPDIR/edit.py\" <<'EOF'\nfrom pathlib import Path\np=Path(\".github/workflows/tests.yml\"); s=p.read_text()\ndef r(a,b):\n    global s\n    assert s.count(a)==1,a\n    s=s.replace(a,b)\nr('''# `unit-te...",
+      "input_chars": 4664,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Q5fGYYgvQQ3mvQJoeQ8DXi",
+      "is_error": false,
+      "output": "name: Tests\n\n# `unit-tests` is a required status check (.github/rulesets/main.json), and a\n# missing required check blocks the merge. So the trigger has no `paths:` filter:\n# the job always reports, and skips its real steps when nothing salient changed.\non:\n  pull_request:\n    branches: [main]\n\nperm...",
+      "output_chars": 3123,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017wkeJCJwFDV8jioPtrcQ9J",
+      "name": "Bash",
+      "input": "node --version; git diff HEAD --stat -- package.json test src; node --test test/ 2>&1 | grep -m3 -iE \"cannot find|error\"; echo \"--- no dir arg\"; node --test 2>&1 | grep -E '^# (tests|pass|fail)|^\u2139 (te...",
+      "input_chars": 215,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017wkeJCJwFDV8jioPtrcQ9J",
+      "is_error": false,
+      "output": "v22.24.0\n# Error: Cannot find module '<path>'\n  error: 'test failed'\n--- no dir arg\n# tests 2\n# pass 2\n# fail 0",
+      "output_chars": 143,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

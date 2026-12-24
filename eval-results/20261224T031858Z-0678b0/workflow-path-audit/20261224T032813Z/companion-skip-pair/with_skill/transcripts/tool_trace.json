@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VZHJtVQmtKLEaGu3s47eGt",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VZHJtVQmtKLEaGu3s47eGt",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HxCSg9hbnvoaFYeRQtEvbt",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -200; tail -n +1 .github/workflows/*; cat AGENTS.md CLAUDE.md README.md 2><path>",
+      "input_chars": 149,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HxCSg9hbnvoaFYeRQtEvbt",
+      "is_error": true,
+      "output": "Exit code 1\nfbbaf98 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.editorconfig\n.gh/replay/api/repos/example-org/example-service/rules/branches/main.json\n.gh/replay/api/repos/example-org/examp...",
+      "output_chars": 3361,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WnhoTzzJUdVnoeUZT6HZsg",
+      "name": "Bash",
+      "input": "cat .github/rulesets/main.json package.json mkdocs.yml scripts/sweep-stale.sh bin/gh src/*.js test/*.js .editorconfig; head -c 1500 package-lock.json; tail -n +1 .gh/replay/api/repos/example-org/examp...",
+      "input_chars": 419,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WnhoTzzJUdVnoeUZT6HZsg",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (58.7KB). Full output saved to: <path>\n\nPreview (first 2KB):\n{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"conditions\": {\n    \"ref_name\": {\n      \"include\": [\n        \"~DEFAULT_BRANCH\"\n      ],\n      \"exclude\": []\n    }\n  },\n  \"rules\": [\n...",
+      "output_chars": 2345,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Mi4QQAJU1yFhZ9px2Jv6eu",
+      "name": "Bash",
+      "input": "cat src/*.js test/*.js .editorconfig package-lock.json | head -120; cat .gh/replay/api/repos/example-org/example-service/rules/branches/main.json .gh/replay/repo-view.json; git remote -v; git branch -...",
+      "input_chars": 327,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Mi4QQAJU1yFhZ9px2Jv6eu",
+      "is_error": false,
+      "output": "\"use strict\";\n\nconst http = require(\"node:http\");\nconst { greeting } = require(\"./util\");\n\nconst PORT = Number(process.env.PORT || 8080);\n\nconst server = http.createServer((req, res) => {\n  if (req.url === \"<path>\") {\n    res.writeHead(204);\n    res.end();\n    return;\n  }\n  res.writeHead(200, { \"con...",
+      "output_chars": 2744,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01U85yyr2BfivPoSnc2Sv8cH",
+      "name": "Bash",
+      "input": "git rm -q .github/workflows/tests-skip.yml\ncat > .github/workflows/tests.yml <<'EOF'\nname: Tests\n\n# `unit-tests` is a required status check (.github/rulesets/main.json), and a\n# required check that ne...",
+      "input_chars": 4036,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01U85yyr2BfivPoSnc2Sv8cH",
+      "is_error": false,
+      "output": "ok   docs-only -> run=false\nok   mixed -> run=true\nok   src/a.js -> run=true\nok   test/a.js -> run=true\nok   package.json -> run=true\nok   package-lock.json -> run=true\nok   .github/workflows/tests.yml -> run=true\nok   sibling-workflow -> run=false\nok   moved-out-of-src -> run=true\nok   non-ascii ->...",
+      "output_chars": 690,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

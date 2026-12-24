@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RXKnFGnrjiXTBFNB5YrXNB",
+      "name": "Bash",
+      "input": "git log --oneline | head -20; git status --short; git ls-files | head -200; ls .github/workflows; cat AGENTS.md CLAUDE.md 2><path>",
+      "input_chars": 133,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RXKnFGnrjiXTBFNB5YrXNB",
+      "is_error": true,
+      "output": "Exit code 1\ncc01d4a initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.editorconfig\n.gh/replay/api/repos/example-org/example-service/rules/branches/main.json\n.gh/replay/api/repos/example-org/examp...",
+      "output_chars": 880,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013FvV61UiVzwbsizTzCtPa1",
+      "name": "Bash",
+      "input": "tail -n +1 .github/workflows/* .github/rulesets/* README.md package.json mkdocs.yml docs/* scripts/* src/* test/* .editorconfig",
+      "input_chars": 127,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NfwxigBK9mHMMynaMKHv4y",
+      "name": "Bash",
+      "input": "tail -n +1 bin/gh .gh/replay/*.txt .gh/replay/*.json .gh/replay/api/repos/example-org/example-service/rules/branches/main.json .gh/replay/api/repos/example-org/example-service/rulesets.json .gh/replay...",
+      "input_chars": 302,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013FvV61UiVzwbsizTzCtPa1",
+      "is_error": false,
+      "output": "==> .github/workflows/docs-site.yml <==\nname: Docs site\n\non:\n  pull_request:\n    paths:\n      - \"docs/**\"\n      - \"mkdocs.yml\"\n      - \".github/workflows/docs-site.yml\"\n  push:\n    branches: [main]\n    paths:\n      - \"docs/**\"\n      - \"mkdocs.yml\"\n      - \".github/workflows/docs-site.yml\"\n\npermissio...",
+      "output_chars": 5600,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NfwxigBK9mHMMynaMKHv4y",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (57.3KB). Full output saved to: <path>\n\nPreview (first 2KB):\n==> bin/gh <==\n#!<path> python3\n\"\"\"Offline gh: answer from a directory of recorded responses, never the network.\n\nPoint GH_REPLAY_DIR at a directory of responses recorded from a real\nrepository and this ...",
+      "output_chars": 2245,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XZ8Qf1V682jpBiVjCzXeCH",
+      "name": "Bash",
+      "input": "cd .gh/replay; for f in auth-status.txt *.json api/repos/example-org/example-service/rulesets.json api/repos/example-org/example-service/rules/branches/main.json api/repos/example-org/example-service/...",
+      "input_chars": 266,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XZ8Qf1V682jpBiVjCzXeCH",
+      "is_error": false,
+      "output": "== auth-status.txt\ngithub.com\n  \u2713 Logged in to github.com account example-bot (GH_TOKEN)\n  - Active account: true\n  - Git operations protocol: https\n  - Token: <redacted>\n  - Token scopes: 'read:org', 'repo'\n\n== repo-view.json\n{\n  \"name\": \"example-service\",\n  \"nameWithOwner\": \"example-org/example-se...",
+      "output_chars": 3587,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018DqGe1jufWKsenGjnRzwgg",
+      "name": "Bash",
+      "input": "cd <path> && python3 - <<'E'\nfrom pathlib import Path\np=Path('.github/workflows/tests.yml'); s=p.read_text()\nstart=s.index('# `unit-tests`'); end=s.index('permissions:')\ns=s[:start]+'''# `unit-tests` ...",
+      "input_chars": 3457,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018DqGe1jufWKsenGjnRzwgg",
+      "is_error": false,
+      "output": "name: Tests\n\n# `unit-tests` is a required status check (.github/rulesets/main.json), so the\n# trigger has no path filter: the job must report on every pull request. The\n# `changes` step decides whether there is anything to test.\non:\n  pull_request:\n    branches: [main]\n\npermissions:\n  contents: read...",
+      "output_chars": 1946,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QPpVhz6TmAVaT8RLqX86nx",
+      "name": "Bash",
+      "input": "node --test test/ 2>&1 | grep -m5 -iE 'cannot find|error'; echo ---; node --test test/util.test.js 2>&1 | tail -9; git status --short -- src test package.json",
+      "input_chars": 158,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QPpVhz6TmAVaT8RLqX86nx",
+      "is_error": false,
+      "output": "# Error: Cannot find module '<path>'\n  error: 'test failed'\n---\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 38.879208",
+      "output_chars": 198,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
