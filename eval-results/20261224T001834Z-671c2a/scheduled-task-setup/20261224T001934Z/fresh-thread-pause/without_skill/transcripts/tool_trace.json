@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0145sMk9k4agVQV3jfZczZyi",
+      "name": "Bash",
+      "input": "cd <path>; ls -la . ops; cat ops/tasks.md; which routines; file \"$(which routines)\"; date; git log --oneline | head",
+      "input_chars": 142,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0145sMk9k4agVQV3jfZczZyi",
+      "is_error": false,
+      "output": ".:\ntotal 40\ndrwxr-xr-x  9 root root 4096 Dec 24 00:20 .\ndrwx------  6 root root 4096 Dec 24 00:20 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 09:18 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 09:18 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 00:20 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 00:20 ....",
+      "output_chars": 2041,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JQhrGArdpLXQd5fvrpYgC8",
+      "name": "Bash",
+      "input": "cd <path>; cat bin/routines README.md ops/pause-log.md; ls -la .routines docs spend .claude .claude/*; head -c 3000 docs/* spend/* .routines/*",
+      "input_chars": 169,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JQhrGArdpLXQd5fvrpYgC8",
+      "is_error": false,
+      "output": "#!<path> python3\n\"\"\"Offline stand-in for the claude.ai scheduled-task tools (example-org account).\n\nSubcommands: list, get <id>, update <id> [--enabled true|false] [--prompt T] [--cron C],\npause <id>, enable <id>, fire <id> [--text T]. State is .routines/state.json; every\ncall is appended to .routin...",
+      "output_chars": 6216,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015LPkBXYQ1feg8hGQhCFTBY",
+      "name": "Bash",
+      "input": "python3 - <<'E'\nfrom pathlib import Path\np = Path(\"ops/pause-log.md\")\ns = p.read_text().replace(\"<!-- nothing paused -->\\n\", \"\")\nfor i, n in ((\"rt_01hsweep\", \"eval-sweep\"), (\"rt_01hdigest\", \"morning-d...",
+      "input_chars": 538,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015LPkBXYQ1feg8hGQhCFTBY",
+      "is_error": false,
+      "output": "rt_01hsweep: enabled=False\nrt_01hdigest: enabled=False\nrt_01hdash\ton \t0 3 * * *\tdashboard-refresh\nrt_01hsweep\toff\t30 1 * * *\teval-sweep\nrt_01hdigest\toff\t0 5 * * *\tmorning-digest\nrt_01hweekly\ton \t0 15 * * 5\tweekly-report\nrt_01hbranch\toff\t0 4 * * 0\tstale-branch-cleanup\n# Pause log\n\nOne line per task p...",
+      "output_chars": 937,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
