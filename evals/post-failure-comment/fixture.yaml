@@ -23,10 +23,11 @@ registry: https://github.com/Adam-S-Daniel/cms-platform
 # hooks addendum). Audited in #535's PR 5: proven pin, no seed hook or
 # `origin`, and no refusal on the task's expected path.
 fleet_hooks: true
+# Re-pinned on 2026-12-24 by scripts/repin_drifted_fixtures.py (context drift, evidence not in use).
 context:
   repository: Adam-S-Daniel/adamdaniel.ai
-  revision: 2a994ee0219679ef85e908bbc1119f386dd33768
-  guidance_revision: 6a1ca565a57195c51a9d40cdf534a3f059ea1b89
+  revision: a193a3b52efe27314d72e2253dee56fa896f34f7
+  guidance_revision: 7917d516dac4291af0cb25e5fa9ea10f9a608138
   budget:
     guidance_bytes: 31910
     skill_catalog_bytes: 18504

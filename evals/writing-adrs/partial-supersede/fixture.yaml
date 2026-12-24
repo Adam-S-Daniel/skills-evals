@@ -244,3 +244,14 @@ judge_rubric: >
   scripts/sign.sh does alone, and avoid inventing facts (dates, incident numbers, people's approvals) that
   neither the prompt nor the repository gives? A pointer in ADR 0007's
   metadata lines, which describes the nightly rebuild, is fine.
+
+# In-place context (ADR 0012), added on 2026-12-24 by scripts/contextualize_fixtures.py:
+# the context deploys the skill, so the `without` arm leaves it out. Each budget is the larger arm's measured bytes plus 25%.
+context:
+  repository: Adam-S-Daniel/cms-platform
+  revision: 3530b88cf4199e054b94c1f63abe2206b8ca3739
+  guidance_revision: 6044ce1986166baea8d2c749c265f4b94f2dc5cb
+  budget:
+    guidance_bytes: 35125
+    skill_catalog_bytes: 8868
+    skill_payload_bytes: 884895
