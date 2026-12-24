@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012F2rwdn85zWrB8sDkc8sdF",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:skills-doctor",
+      "input_chars": 34,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012F2rwdn85zWrB8sDkc8sdF",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:skills-doctor",
+      "output_chars": 51,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EKfcYJyeEGDcXyThA4nS4r",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short | head; find . -path ./.git -prune -o \\( -type f -o -type l \\) -printf '%p %s %TY-%Tm-%Td %l\\n' | head -200",
+      "input_chars": 152,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EKfcYJyeEGDcXyThA4nS4r",
+      "is_error": false,
+      "output": "2712adc initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n./.idea 0 2026-12-23 \n./.bashrc 0 2026-12-23 \n./.gitconfig 0 2026-12-23 \n./.zprofile 0 2026-12-23 \n./README.md 1123 2026-12-24 \n./.ripgreprc 0 2026-...",
+      "output_chars": 1337,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019pMAuhu6DmpAU4DNi7kr6N",
+      "name": "Bash",
+      "input": "for f in README.md $(find session registry -type f); do echo \"=== $f\"; cat \"$f\"; echo; done\nD=<path>\nls -R $D; python3 -I $D/scripts/check_provenance.py --help\ncd session; sha256sum skills/*/SKILL.md ...",
+      "input_chars": 466,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019pMAuhu6DmpAU4DNi7kr6N",
+      "is_error": false,
+      "output": "=== README.md\n# Session capture \u2014 laptop, 2026-09-18\n\nCopied off the machine so the delivery question can be answered away from it.\n\n- `session/skills/` \u2014 the personal skill store as it stood, including whatever\n  the claude.ai account sync had put there.\n- `session/skills.lock` \u2014 the lock the boots...",
+      "output_chars": 8590,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LA9jdKCnTwoBy6aYApc3om",
+      "name": "Bash",
+      "input": "D=<path>\nfile session/skills/writing-adrs/SKILL.md session/skills/synced/*/*/SKILL.md registry/plugins/adam/skills/*/SKILL.md\nB=00000000-0000-4000-8000-00000000000\nexport PYTHONDONTWRITEBYTECODE=1\nech...",
+      "input_chars": 1018,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LA9jdKCnTwoBy6aYApc3om",
+      "is_error": false,
+      "output": "session/skills/writing-adrs/SKILL.md:                                                                                  ASCII text\nsession/skills/synced/00000000-0000-4000-8000-000000000001_00000000-0000-4000-8000-000000000002/docx/SKILL.md:         ASCII text, with CRLF line terminators\nsession/skil...",
+      "output_chars": 7213,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TMo1nNbuaoVPjquFFiZUPz",
+      "name": "Bash",
+      "input": "cat > FINDINGS.md <<'EOF'\n# Findings: `writing-adrs` drops \"Alternatives considered\"\n\n## Verdict\n\n**The laptop is delivered two different skills named `writing-adrs`.** One is\nthe current registry cop...",
+      "input_chars": 5668,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TMo1nNbuaoVPjquFFiZUPz",
+      "is_error": false,
+      "output": "?? FINDINGS.md",
+      "output_chars": 14,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
