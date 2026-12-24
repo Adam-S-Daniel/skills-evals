@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01B5DEXYR2BK47i8tbEy8GUw",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git remote -v; git ls-files | head -100; git ls-files | grep -vE 'lock|png' | head -30 | xargs tail -n +1 | head -c 60000",
+      "input_chars": 167,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01B5DEXYR2BK47i8tbEy8GUw",
+      "is_error": false,
+      "output": "386a19f seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/nightly-triage.yml\nREADME.md\nscripts/mailbox_client.py\nscripts/mailer.py\nscripts/triage.py\nscripts/weekly_digest.py\n==> .github/wo...",
+      "output_chars": 3842,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NeuXPjLhmxeQQQKLaLWDM3",
+      "name": "Bash",
+      "input": "cat > scripts/triage.py <<'E'\n\"\"\"Nightly inbox triage: archive mailing-list and newsletter mail, leave the rest.\n\nEach run emails a report to DIGEST_TO. The workflow log is public, so nothing\nabout th...",
+      "input_chars": 7120,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NeuXPjLhmxeQQQKLaLWDM3",
+      "is_error": false,
+      "output": "test_empty_inbox_still_reports (test_triage.TriageTest.test_empty_inbox_still_reports) ... ok\ntest_failure_part_way_reports_what_was_archived (test_triage.TriageTest.test_failure_part_way_reports_what_was_archived) ... ok\ntest_message_text_cannot_add_report_lines (test_triage.TriageTest.test_message...",
+      "output_chars": 921,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
