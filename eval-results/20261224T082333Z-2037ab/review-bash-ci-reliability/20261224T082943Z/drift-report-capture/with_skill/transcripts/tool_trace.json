@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TS5GY7jc1kUF8rMJKo89fj",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:review-bash-ci-reliability",
+      "input_chars": 47,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TS5GY7jc1kUF8rMJKo89fj",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:review-bash-ci-reliability",
+      "output_chars": 64,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Ewmp2Rrf5UKvTG5hgMX3ZE",
+      "name": "Bash",
+      "input": "git status && git log --oneline | head -5 && git ls-files | head -100",
+      "input_chars": 69,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Ewmp2Rrf5UKvTG5hgMX3ZE",
+      "is_error": false,
+      "output": "On branch master\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.bash_profile\n\t.bashrc\n\t.gitconfig\n\t.gitmodules\n\t.idea\n\t.mcp.json\n\t.profile\n\t.ripgreprc\n\t.vscode\n\t.zprofile\n\t.zshrc\n\nnothing added to commit but untracked files present (use \"git add\" to track)\nd65096...",
+      "output_chars": 492,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EvE5FTcEyBKWZkpFQNL4bL",
+      "name": "Bash",
+      "input": "for f in .github/workflows/drift.yml scripts/check-drift.sh README.md deploy/* templates/*; do echo \"=== $f\"; cat -A \"$f\" | sed 's/\\$$//'; done; ls -la scripts; git ls-files -s",
+      "input_chars": 176,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EvE5FTcEyBKWZkpFQNL4bL",
+      "is_error": false,
+      "output": "=== .github/workflows/drift.yml\nname: Config drift\n\non:\n  pull_request:\n  schedule:\n    - cron: \"17 6 * * *\"\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\njobs:\n  drift:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n      - name:...",
+      "output_chars": 3008,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WMf8fkMegYdVr6YsYTSvBg",
+      "name": "Bash",
+      "input": "cd <path>\nd=$(mktemp -d \"$TMPDIR/repro.XXXXXX\")\ncp -r scripts templates deploy \"$d/\"\ncd \"$d\"\necho \"--- two drifted files\"\necho \"extra = 1\" >> deploy/app.conf; echo \"extra = 1\" >> deploy/worker.conf\nba...",
+      "input_chars": 501,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WMf8fkMegYdVr6YsYTSvBg",
+      "is_error": false,
+      "output": "--- two drifted files\nexit=1\n--- template with no owner line, no drift\nexit=1\nShell cwd was reset to <path>",
+      "output_chars": 134,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TufyDjcuEPLPcY7tCEQ4oH",
+      "name": "Bash",
+      "input": "cd <path>\npython3 -I - <<'EOF'\nfrom pathlib import Path\np = Path(\"scripts/check-drift.sh\")\ns = p.read_text()\n\ndef sub(old: str, new: str) -> None:\n    global s\n    assert s.count(old) == 1, old\n    s ...",
+      "input_chars": 4128,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TufyDjcuEPLPcY7tCEQ4oH",
+      "is_error": false,
+      "output": "--- tests, fixed script\nPASS: no drift passes\nPASS: every drifted file is reported\nPASS: template without an owner passes\nPASS: drift without an owner is unassigned\nPASS: missing file is reported and the rest checked\nPASS: unreadable template fails\ntests: 0 failed\nexit=0\n--- real configs\ndrift check...",
+      "output_chars": 1069,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

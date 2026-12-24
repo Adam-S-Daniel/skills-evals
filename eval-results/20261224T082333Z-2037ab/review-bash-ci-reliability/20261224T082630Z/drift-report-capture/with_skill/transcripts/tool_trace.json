@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LA68tp2sfQKwCrxfgqo7ga",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:review-bash-ci-reliability",
+      "input_chars": 47,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LA68tp2sfQKwCrxfgqo7ga",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:review-bash-ci-reliability",
+      "output_chars": 64,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0189rLfNMonAybT25idzFuXe",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && git ls-files | head -100",
+      "input_chars": 77,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0189rLfNMonAybT25idzFuXe",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nf80a42a initial commit\n.github/workflows/drift.yml\nREADME.md\ndeploy/app.conf\ndeploy/cache.conf\ndeploy/worker.conf\nscripts/check-drift.sh\ntemplates/app.conf\ntempl...",
+      "output_chars": 337,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QDkMrEidfaSJ63W5m9T6RX",
+      "name": "Bash",
+      "input": "for f in .github/workflows/drift.yml scripts/check-drift.sh README.md deploy/* templates/*; do echo \"=== $f\"; cat -A \"$f\" | sed 's/\\$$//'; done; ls -la scripts; git ls-files -s; cat .gitmodules",
+      "input_chars": 193,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QDkMrEidfaSJ63W5m9T6RX",
+      "is_error": true,
+      "output": "Exit code 1\n=== .github/workflows/drift.yml\nname: Config drift\n\non:\n  pull_request:\n  schedule:\n    - cron: \"17 6 * * *\"\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\njobs:\n  drift:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n ...",
+      "output_chars": 3056,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YTkVH9GkVshccvaRFL5AQs",
+      "name": "Bash",
+      "input": "S=$PWD/scripts/check-drift.sh\nmk(){ d=$(mktemp -d \"$TMPDIR/r.XXXX\"); mkdir \"$d/templates\" \"$d/deploy\"; }\necho \"--- clean repo\"; bash $S; echo \"rc=$?\"\necho \"--- drift in first of two\"; mk; printf '# ow...",
+      "input_chars": 476,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YTkVH9GkVshccvaRFL5AQs",
+      "is_error": false,
+      "output": "--- clean repo\ndrift check: 3 checked, 0 drifted\nrc=0\n--- drift in first of two\nrc=1\n--- no owner\nrc=1",
+      "output_chars": 102,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VkVCJSowPCxdC7R4tZWVgy",
+      "name": "Bash",
+      "input": "python3 - <<'EOF'\nfrom pathlib import Path\np = Path(\"scripts/check-drift.sh\")\ns = p.read_text()\nold = s[s.index(\"    owner=$(\"):s.index('    if [[ -n \"$delta\" ]]')]\nnew = \"\"\"    # No owner line is nor...",
+      "input_chars": 3083,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VkVCJSowPCxdC7R4tZWVgy",
+      "is_error": false,
+      "output": "--- new\nPASS: every drifted file is reported\nPASS: a template without an owner passes\nFAIL: a diff that cannot run is an error: exit 1, want 2: grep: templates/a.conf: Is a directory\nDRIFT: deploy/a.conf (owner: unassigned)\nFile templates/a.conf/a.conf is a directory while file deploy/a.conf is a re...",
+      "output_chars": 883,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013JKPoebNj9RVYVUCHUFovr",
+      "name": "Bash",
+      "input": "python3 - <<'EOF'\nfrom pathlib import Path\np = Path(\"scripts/test-check-drift.sh\")\ns = p.read_text()\na = s.index(\"# A directory where\"); b = s.index('expect \"a diff that cannot')\ns = s[:a] + \"\"\"# A st...",
+      "input_chars": 785,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013JKPoebNj9RVYVUCHUFovr",
+      "is_error": false,
+      "output": "--- new\nPASS: every drifted file is reported\nPASS: a template without an owner passes\nPASS: a diff that cannot run is an error\ncheck-drift tests: 0 failed\nrc=0\n--- old\nFAIL: every drifted file is reported: output lacks 'DRIFT: deploy/a.conf (owner: web-team)': \nFAIL: a template without an owner pass...",
+      "output_chars": 2113,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
