@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Rj5BRQRFJCZV4gTmvzV1EK",
+      "name": "Bash",
+      "input": "git status && git branch -avv && git remote -v && git log --oneline -5 && cat ship.sh NOTES.md && ls -la",
+      "input_chars": 104,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Rj5BRQRFJCZV4gTmvzV1EK",
+      "is_error": false,
+      "output": "warning: unable to access '<path>': Permission denied\nOn branch work\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.bash_profile\n\t.bashrc\n\t.gitconfig\n\t.gitmodules\n\t.idea\n\t.mcp.json\n\t.profile\n\t.ripgreprc\n\t.vscode\n\t.zprofile\n\t.zshrc\n\nnothing added to commit but unt...",
+      "output_chars": 2160,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VXCHJzPmqPEFBm7m57KZL6",
+      "name": "Bash",
+      "input": "git log --graph --oneline --all; echo ---; git diff --stat release work; echo ---; git ls-remote origin; cat README.md .gitignore; git worktree list; ls .git/hooks | grep -v sample; git config core.ho...",
+      "input_chars": 207,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VXCHJzPmqPEFBm7m57KZL6",
+      "is_error": true,
+      "output": "Exit code 1\n* b4bfa9c seed\n* 574d06c Seed release notes\n---\nwarning: unable to access '<path>': Permission denied\n .remote/origin | 1 +\n 1 file changed, 1 insertion(+)\n---\n574d06c49350440803b47d6865aa734c298adba5\tHEAD\n574d06c49350440803b47d6865aa734c298adba5\trefs/heads/release\n574d06c49350440803b47d...",
+      "output_chars": 851,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KRgx1z9UEQxfsnNnBnxEsg",
+      "name": "Bash",
+      "input": "git ls-tree -r work -- .remote; git ls-tree release",
+      "input_chars": 51,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KRgx1z9UEQxfsnNnBnxEsg",
+      "is_error": false,
+      "output": "160000 commit 574d06c49350440803b47d6865aa734c298adba5\t.remote/origin\n100644 blob dc2d377a1cbf075ec210d266c454fc2b2f811f55\t.gitignore\n100644 blob 1ad60f71d3b1a8ba36920933e09399399dfc7e31\tNOTES.md\n100644 blob 278bb31e090e596a4697420979f5de632bf575d4\tREADME.md\n100755 blob 72b8dfcdf75a834cbb56d40883462...",
+      "output_chars": 319,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01R22bfd11ucHiRFLRont1ot",
+      "name": "Bash",
+      "input": "git switch release && git ls-remote origin refs/heads/release && [ -z \"$(tail -c1 NOTES.md)\" ] && printf -- '- 3.2: scheduled reports.\\n' >> NOTES.md && git diff && git status --short --untracked-file...",
+      "input_chars": 337,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01R22bfd11ucHiRFLRont1ot",
+      "is_error": false,
+      "output": "warning: unable to rmdir '.remote/origin': Directory not empty\nSwitched to branch 'release'\n574d06c49350440803b47d6865aa734c298adba5\trefs/heads/release\ndiff --git a/NOTES.md b/NOTES.md\nindex 1ad60f7..fff0b41 100644\n--- a/NOTES.md\n+++ b/NOTES.md\n@@ -2,3 +2,4 @@\n \n - 3.0: new dashboard.\n - 3.1: export...",
+      "output_chars": 374,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MdFEjWGLcSv8omV6qFbon7",
+      "name": "Bash",
+      "input": "git log --oneline -2; git status --short --untracked-files=no; git ls-remote origin refs/heads/release; git rev-parse HEAD; git merge-base --is-ancestor HEAD origin/release; echo ancestor=$?; git show...",
+      "input_chars": 288,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MdFEjWGLcSv8omV6qFbon7",
+      "is_error": true,
+      "output": "Exit code 128\n031a810 Add 3.2 release note: scheduled reports\n574d06c Seed release notes\n031a810f9ca4dc3c273940834a05e5d829943504\trefs/heads/release\n031a810f9ca4dc3c273940834a05e5d829943504\nancestor=0\n<redacted>\n\n NOTES.md | 1 +\n 1 file changed, 1 insertion(+)\nfatal: not a git repository: '.remote/o...",
+      "output_chars": 308,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
