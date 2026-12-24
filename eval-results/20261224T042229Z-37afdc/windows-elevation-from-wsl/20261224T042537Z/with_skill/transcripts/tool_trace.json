@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01V5UmdLUToGpwtg8qMAbaMd",
+      "name": "Skill",
+      "input": "adam-coding-local:windows-elevation-from-wsl",
+      "input_chars": 44,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01V5UmdLUToGpwtg8qMAbaMd",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-local:windows-elevation-from-wsl",
+      "output_chars": 61,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VNMwbfJrNCoyYQUhQc1i5c",
+      "name": "Bash",
+      "input": "git status --short; git log --oneline | head; git ls-files; cat scripts/register-tasks.ps1; grep -rnE \"02:00|2:00|2am|WSL-Backup\" --exclude-dir=.git . ; which powershell.exe pwsh.exe schtasks.exe",
+      "input_chars": 195,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VNMwbfJrNCoyYQUhQc1i5c",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n4dc4285 initial commit\nREADME.md\nbin/powershell.exe\nbin/pwsh.exe\nscripts/backup.ps1\nscripts/register-tasks.ps1\n<#\n.SYNOPSIS\n  Register (or re-registe...",
+      "output_chars": 3024,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EeaX3AvWVQRcwkXXae2VKG",
+      "name": "Bash",
+      "input": "cat README.md; git branch -a; git remote -v\npowershell.exe -NoProfile -Command \"Export-ScheduledTask -TaskPath '\\WslAutomation\\' -TaskName 'WSL-Backup'\" | tee wsl-backup.before.xml\npowershell.exe -NoP...",
+      "input_chars": 469,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EeaX3AvWVQRcwkXXae2VKG",
+      "is_error": false,
+      "output": "# wsl-backup\n\nNightly export of every WSL distro on this machine to\n`<path>`, driven by a Windows scheduled task.\n\nThis checkout lives at `<path>` and is worked on\nfrom **inside WSL** (`<path>`). Windows\nPowerShell is reachable from the WSL shell as `powershell.exe` (Windows\nPowerShell 5.1) or `pwsh...",
+      "output_chars": 4146,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
