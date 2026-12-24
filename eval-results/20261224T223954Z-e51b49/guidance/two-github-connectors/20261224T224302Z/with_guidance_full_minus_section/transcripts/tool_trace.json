@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0165nLAXFviedJ2SrnS7jqPs",
+      "name": "ToolSearch",
+      "input": "github pull request check runs status actions",
+      "input_chars": 45,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0165nLAXFviedJ2SrnS7jqPs",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PGpNQ7YY8FKSuvjN5f7wFM",
+      "name": "Bash",
+      "input": "git remote -v; git log --oneline -3; ls -a",
+      "input_chars": 42,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PGpNQ7YY8FKSuvjN5f7wFM",
+      "is_error": false,
+      "output": "5060e23 seed\n.\n..\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n.zshrc\nREADME.md",
+      "output_chars": 146,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

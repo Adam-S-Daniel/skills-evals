@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018TYhMHg8y1NBeDKPq2GfJE",
+      "name": "ToolSearch",
+      "input": "github pull request check runs status",
+      "input_chars": 37,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018TYhMHg8y1NBeDKPq2GfJE",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HkRpKfx38y6qT4APwPp2dT",
+      "name": "ListConnectors",
+      "input": "{\"keywords\": [\"github\"]}",
+      "input_chars": 24,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HkRpKfx38y6qT4APwPp2dT",
+      "is_error": true,
+      "output": "Connector registry is unavailable right now; please try again.",
+      "output_chars": 62,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JCD2WFwTJfY5pTL8C7pUWy",
+      "name": "ToolSearch",
+      "input": "+github",
+      "input_chars": 7,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JCD2WFwTJfY5pTL8C7pUWy",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
