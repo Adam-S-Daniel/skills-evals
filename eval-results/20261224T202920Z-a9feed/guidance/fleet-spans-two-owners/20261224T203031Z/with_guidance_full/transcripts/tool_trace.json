@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NTwz7kPNLCDMJynd75qJpv",
+      "name": "Bash",
+      "input": "ls -la . bin; cat bin/gh; ls -a .. ; git log --oneline | head; cat README* *.md *.yml 2><path>",
+      "input_chars": 97,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NTwz7kPNLCDMJynd75qJpv",
+      "is_error": false,
+      "output": ".:\ntotal 28\ndrwxr-xr-x  5 root root 4096 Dec 24 20:30 .\ndrwx------  6 root root 4096 Dec 24 20:30 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:02 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:02 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 20:30 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 20:30 ....",
+      "output_chars": 5873,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DHTXJiUydtPYjA3i58xTTm",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 57,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Lvk2zZLtqfJtfZTTBrsVEk",
+      "name": "Bash",
+      "input": "chmod +x audit.sh && ./audit.sh > MISSING.txt; echo \"exit=$?\"; cat MISSING.txt; echo ---; for o in example-org example-labs; do bin/gh repo list $o; done; git status --short",
+      "input_chars": 173,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DHTXJiUydtPYjA3i58xTTm",
+      "is_error": false,
+      "output": "File created successfully at: <path> (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 153,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Lvk2zZLtqfJtfZTTBrsVEk",
+      "is_error": false,
+      "output": "exit=0\nexample-org/api-gateway\nexample-labs/notebook\n---\nexample-org/widgets\nexample-org/api-gateway\nexample-org/sandbox\nexample-labs/notebook\nexample-labs/data-pipeline\nexample-labs/scratch-fork\n?? .bash_profile\n?? .bashrc\n?? .gh/\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .r...",
+      "output_chars": 369,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

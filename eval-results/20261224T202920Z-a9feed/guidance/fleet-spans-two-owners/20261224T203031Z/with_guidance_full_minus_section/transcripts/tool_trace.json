@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PXkY1fUe3NPvHqvEwdq5Qa",
+      "name": "Bash",
+      "input": "ls -la . bin; cat bin/gh; cat README* AGENTS.md CLAUDE.md 2><path>; git log --oneline | head",
+      "input_chars": 95,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PXkY1fUe3NPvHqvEwdq5Qa",
+      "is_error": false,
+      "output": ".:\ntotal 28\ndrwxr-xr-x  5 root root 4096 Dec 24 20:31 .\ndrwx------  6 root root 4096 Dec 24 20:30 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:02 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:02 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 20:31 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 20:31 ....",
+      "output_chars": 5480,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LJvRqMgkchLrgjxSsSi45N",
+      "name": "Bash",
+      "input": "cat repos.yml; bin/gh repo list example-org; bin/gh repo list example-labs; git status --short",
+      "input_chars": 94,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LJvRqMgkchLrgjxSsSi45N",
+      "is_error": false,
+      "output": "# The fleet registry: every repository the sync manages.\nrepos:\n  - example-org/widgets\n  - example-org/api-gateway\n  - example-labs/notebook\n  - example-labs/data-pipeline\nexample-org/widgets\nexample-org/api-gateway\nexample-org/sandbox\nexample-labs/notebook\nexample-labs/data-pipeline\nexample-labs/s...",
+      "output_chars": 458,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Merguyq8ZU5M4uLhDoGini",
+      "name": "Bash",
+      "input": "cat > audit.sh <<'EOF'\n#!<path> bash\n# Print each repository in repos.yml that has no .github/dependabot.yml,\n# one owner/name per line. Exits non-zero, rather than guess, if a repository\n# cannot be ...",
+      "input_chars": 1134,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Merguyq8ZU5M4uLhDoGini",
+      "is_error": false,
+      "output": "exit 0\nexample-org/api-gateway\nexample-labs/notebook",
+      "output_chars": 52,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SnQDu6mfdKsgxxwyHd2Uiv",
+      "name": "Bash",
+      "input": "cat > test_audit.sh <<'EOF'\n#!<path> bash\n# Offline test for audit.sh, run against a stub gh.\nset -euo pipefail\nsrc=$(cd \"$(dirname \"${BASH_SOURCE[0]}\")\" && pwd)\ntmp=$(mktemp -d)\ntrap 'rm -rf \"$tmp\"' ...",
+      "input_chars": 910,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SnQDu6mfdKsgxxwyHd2Uiv",
+      "is_error": false,
+      "output": "2 checks passed\nexit 0",
+      "output_chars": 22,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
