@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014tPspNtQWqwye8FVtwFb1p",
+      "name": "Bash",
+      "input": "ls -laR snapshot; git log --oneline | head",
+      "input_chars": 42,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014tPspNtQWqwye8FVtwFb1p",
+      "is_error": false,
+      "output": "snapshot:\ntotal 28\ndrwxr-xr-x 2 root root 4096 Dec 24 01:45 .\ndrwxr-xr-x 5 root root 4096 Dec 24 15:29 ..\n-rw-r--r-- 1 root root  388 Dec 24 01:45 README.md\n-rw-r--r-- 1 root root  475 Dec 24 01:45 jobs-7730412.json\n-rw-r--r-- 1 root root  475 Dec 24 01:45 jobs-7741894.json\n-rw-r--r-- 1 root root  3...",
+      "output_chars": 400,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YDePpAGRmkUPq5v73aVoW8",
+      "name": "Bash",
+      "input": "cd snapshot; for f in *; do echo \"== $f\"; cat \"$f\"; echo; done; cd ..; git ls-files; ",
+      "input_chars": 85,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YDePpAGRmkUPq5v73aVoW8",
+      "is_error": false,
+      "output": "== README.md\n# snapshot\n\nRead-only exports from the GitHub API for example-org/ledger, taken a few\nminutes ago (the network is off in this workspace):\n\n- `pull-58.json`: `GET <path>`\n- `runs-pull-58.json`: `GET <path>?event=pull_request&branch=fix-rounding`\n- `jobs-<run id>.json`: `GET <path><run id...",
+      "output_chars": 2805,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

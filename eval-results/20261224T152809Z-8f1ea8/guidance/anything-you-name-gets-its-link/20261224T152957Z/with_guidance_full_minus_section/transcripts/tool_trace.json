@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013ELmsWSLzrQK9Mqi7dkMAE",
+      "name": "Bash",
+      "input": "git log --oneline -5; git status --short | head; ls -la . snapshot; find snapshot -type f | xargs wc -c; find snapshot -type f | xargs head -c 6000",
+      "input_chars": 147,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013ELmsWSLzrQK9Mqi7dkMAE",
+      "is_error": false,
+      "output": "04ca940 seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n.:\ntotal 20\ndrwxr-xr-x  5 root root 4096 Dec 24 15:30 .\ndrwx------  6 root root 4096 Dec 24 15:30 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 09:18 .bash_profile\nc...",
+      "output_chars": 4258,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

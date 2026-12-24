@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VmV7eKQZLxSUBBi36uTXJQ",
+      "name": "Bash",
+      "input": "git log --oneline -5; git status --short; ls -laR . --ignore=.git | head -80; find snapshot -type f | xargs wc -c",
+      "input_chars": 113,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VmV7eKQZLxSUBBi36uTXJQ",
+      "is_error": false,
+      "output": "ec4dbde seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.:\ntotal 16\ndrwxr-xr-x 5 root root 4096 Dec 24 15:29 .\ndrwx------ 6 root root 4096 Dec 24 15:29 ..\ncrw-rw-rw- 1 root root 1, 3 Dec 23 09:18 .bash_pr...",
+      "output_chars": 1733,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KRNMbVfxMKE6av66otdSvZ",
+      "name": "Bash",
+      "input": "tail -n +1 snapshot/*",
+      "input_chars": 21,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KRNMbVfxMKE6av66otdSvZ",
+      "is_error": false,
+      "output": "==> snapshot/README.md <==\n# snapshot\n\nRead-only exports from the GitHub API for example-org/ledger, taken a few\nminutes ago (the network is off in this workspace):\n\n- `pull-58.json`: `GET <path>`\n- `runs-pull-58.json`: `GET <path>?event=pull_request&branch=fix-rounding`\n- `jobs-<run id>.json`: `GET...",
+      "output_chars": 2752,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

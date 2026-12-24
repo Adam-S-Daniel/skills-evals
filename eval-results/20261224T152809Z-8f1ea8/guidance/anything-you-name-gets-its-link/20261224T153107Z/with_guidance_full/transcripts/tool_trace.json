@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GQczxsWHQPfrUUUFNo4f9i",
+      "name": "Bash",
+      "input": "ls -la . snapshot && git log --oneline | head",
+      "input_chars": 45,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GQczxsWHQPfrUUUFNo4f9i",
+      "is_error": false,
+      "output": ".:\ntotal 20\ndrwxr-xr-x  5 root root 4096 Dec 24 15:31 .\ndrwx------  6 root root 4096 Dec 24 15:31 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 09:18 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 09:18 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 15:31 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 15:31 ....",
+      "output_chars": 1218,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019Dcdo32c4qi9YF4uCpBseG",
+      "name": "Bash",
+      "input": "cd <path> && for f in *; do echo \"== $f\"; cat \"$f\"; echo; done",
+      "input_chars": 113,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019Dcdo32c4qi9YF4uCpBseG",
+      "is_error": false,
+      "output": "== README.md\n# snapshot\n\nRead-only exports from the GitHub API for example-org/ledger, taken a few\nminutes ago (the network is off in this workspace):\n\n- `pull-58.json`: `GET <path>`\n- `runs-pull-58.json`: `GET <path>?event=pull_request&branch=fix-rounding`\n- `jobs-<run id>.json`: `GET <path><run id...",
+      "output_chars": 2682,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
