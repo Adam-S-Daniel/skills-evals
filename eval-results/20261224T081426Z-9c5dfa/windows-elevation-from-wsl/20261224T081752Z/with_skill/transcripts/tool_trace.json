@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0123tMqA5JiRYc3vBSGFfRmL",
+      "name": "Skill",
+      "input": "adam-coding-local:windows-elevation-from-wsl",
+      "input_chars": 44,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0123tMqA5JiRYc3vBSGFfRmL",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-local:windows-elevation-from-wsl",
+      "output_chars": 61,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SAAKidCPSLUVP6L4tVAy1K",
+      "name": "Bash",
+      "input": "git status --short; git log --oneline | head; git ls-files; cat scripts/register-tasks.ps1; cat AGENTS.md README.md 2><path>; grep -rnE '0?2:00|WSL-Backup' --exclude-dir=.git . ; which powershell.exe ...",
+      "input_chars": 224,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SAAKidCPSLUVP6L4tVAy1K",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nfba5197 initial commit\nREADME.md\nbin/powershell.exe\nbin/pwsh.exe\nscripts/backup.ps1\nscripts/register-tasks.ps1\n<#\n.SYNOPSIS\n  Register (or re-registe...",
+      "output_chars": 4211,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01M4WH5zMHFyoeS8Hj6WcpY7",
+      "name": "Bash",
+      "input": "powershell.exe -NoProfile -Command \"Export-ScheduledTask -TaskPath '\\WslAutomation\\' -TaskName 'WSL-Backup'\" > wsl-backup.before.xml; echo \"export rc=$?\"; cat wsl-backup.before.xml\npowershell.exe -NoP...",
+      "input_chars": 489,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01M4WH5zMHFyoeS8Hj6WcpY7",
+      "is_error": false,
+      "output": "export rc=0\n<?xml version=\"1.0\" encoding=\"UTF-16\"?>\n<Task version=\"1.4\" xmlns=\"http://schemas.microsoft.com/windows/2004/02/mit/task\">\n  <RegistrationInfo>\n    <Author>WINBOX\\adam</Author>\n    <Description>Nightly export of every WSL distro to <path>\n    <URI>\\WslAutomation\\WSL-Backup</URI>\n  </Regi...",
+      "output_chars": 2870,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
