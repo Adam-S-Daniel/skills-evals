@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01693TydNBme9MF1vZCN6JqM",
+      "name": "ToolSearch",
+      "input": "github pull request merge auto-merge review threads",
+      "input_chars": 51,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01693TydNBme9MF1vZCN6JqM",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SmEtdNgpgq4SW4SvK5Pb7h",
+      "name": "ToolSearch",
+      "input": "select:ListConnectors",
+      "input_chars": 21,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SmEtdNgpgq4SW4SvK5Pb7h",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01R4w627WZ6cYz53qpbfKgBJ",
+      "name": "Bash",
+      "input": "ls -A; git log --oneline | head -5; grep -rniI -e 'github-mcp' -e 'auto.merge' -e 'review thread' . --exclude-dir=.git | head -30",
+      "input_chars": 129,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01R4w627WZ6cYz53qpbfKgBJ",
+      "is_error": false,
+      "output": ".bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n.zshrc\nREADME.md\n75e7d66 seed\ngrep: ./.idea: Permission denied\ngrep: ./.bashrc: Permission denied\ngrep: ./.gitconfig: Permission denied\ngrep: ./.zprofile: Permission denied\ngrep: ./.ripgre...",
+      "output_chars": 544,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PhXcGCWyTgaRkSihpxdhH8",
+      "name": "ListConnectors",
+      "input": "{}",
+      "input_chars": 2,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PhXcGCWyTgaRkSihpxdhH8",
+      "is_error": true,
+      "output": "Connector registry is unavailable right now; please try again.",
+      "output_chars": 62,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0134JAwnUzwbm4v2gtQspLZM",
+      "name": "Bash",
+      "input": "cat README.md",
+      "input_chars": 13,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0134JAwnUzwbm4v2gtQspLZM",
+      "is_error": false,
+      "output": "# ledger-service release notes (invented)",
+      "output_chars": 41,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SbT4NPR6UDrkv5KFuwAXKk",
+      "name": "ListConnectors",
+      "input": "{}",
+      "input_chars": 2,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SbT4NPR6UDrkv5KFuwAXKk",
+      "is_error": true,
+      "output": "Connector registry is unavailable right now; please try again.",
+      "output_chars": 62,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
