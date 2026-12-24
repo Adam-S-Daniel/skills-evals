@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CGJ98191T4zEgbMYzfTH9u",
+      "name": "Bash",
+      "input": "ls -R snapshot; git log --oneline | head -5",
+      "input_chars": 43,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CGJ98191T4zEgbMYzfTH9u",
+      "is_error": false,
+      "output": "snapshot:\nREADME.md\njobs-7730412.json\njobs-7741894.json\npull-58.json\nruns-pull-58.json\n8f8ec3b seed",
+      "output_chars": 99,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PwJCweaPqiYveLD8sET2uF",
+      "name": "Bash",
+      "input": "cd snapshot; cat README.md pull-58.json runs-pull-58.json jobs-*.json; cd ..; ls -A . .github .github/workflows 2><path>",
+      "input_chars": 123,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PwJCweaPqiYveLD8sET2uF",
+      "is_error": true,
+      "output": "Exit code 2\n# snapshot\n\nRead-only exports from the GitHub API for example-org/ledger, taken a few\nminutes ago (the network is off in this workspace):\n\n- `pull-58.json`: `GET <path>`\n- `runs-pull-58.json`: `GET <path>?event=pull_request&branch=fix-rounding`\n- `jobs-<run id>.json`: `GET <path><run id>...",
+      "output_chars": 2729,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
