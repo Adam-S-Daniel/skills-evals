@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018TvgFdQc1fpQLD8w3hqwZZ",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; for f in $(git ls-files | grep -E '\\.(sh|ya?ml|bash)$|Makefile|AGENTS|CLAUDE|README|package.json'); do echo \"=== $f\"; cat -n $f;...",
+      "input_chars": 234,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018TvgFdQc1fpQLD8w3hqwZZ",
+      "is_error": true,
+      "output": "Exit code 1\ne7cd771 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/release.yml\nREADME.md\npackage.json\nscripts/bump.sh\nscripts/collect.sh\nscripts/publish.sh\n=== .github/workflo...",
+      "output_chars": 3065,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01J7VVXvLg3Uu1QVgZjpfWo1",
+      "name": "Bash",
+      "input": "set -e\npython3 - <<'E'\nfrom pathlib import Path\ndef sub(f,*prs):\n    p=Path(f);s=p.read_text()\n    for a,b in prs:\n        assert s.count(a)==1,(f,a); s=s.replace(a,b)\n    p.write_text(s)\nsub(\"scripts...",
+      "input_chars": 6646,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01J7VVXvLg3Uu1QVgZjpfWo1",
+      "is_error": false,
+      "output": "ok - collect fails on an API error\nok - collect writes no error body as a package\nok - collect accepts an empty list\nNOT OK - collect lists pull requests (wanted pass, got fail)\n<path>: line 24: <path>: Read-only file system\nok - collect keeps only merged ones\nok - publish needs a run id\nok - publis...",
+      "output_chars": 4887,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EfBWCMV74pDr6bURKshzbN",
+      "name": "Bash",
+      "input": "python3 - <<'E'\nfrom pathlib import Path\np=Path(\"scripts/collect.sh\");s=p.read_text()\ni=s.index('\\ntmp_response=');p.write_text(s[:i])\np=Path(\"tests/scripts.test.sh\");s=p.read_text()\na=\"        head -...",
+      "input_chars": 923,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EfBWCMV74pDr6bURKshzbN",
+      "is_error": false,
+      "output": "#!<path> bash\n# Collect the packages changed since the last release, via the GitHub API.\nset -euo pipefail\n\nREPO=\"example-org/example-repo\"\n\n# On an HTTP error `gh api` prints the error body to stdout, so a failure must\n# stop here: swallowed, it reads as a PR title or as \"nothing to release\".\n# The...",
+      "output_chars": 1955,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

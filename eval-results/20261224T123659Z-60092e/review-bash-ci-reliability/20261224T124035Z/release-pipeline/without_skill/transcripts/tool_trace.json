@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0166aCH6zPKZwHwoSguZm4YW",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && git ls-files | head -100",
+      "input_chars": 77,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0166aCH6zPKZwHwoSguZm4YW",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n4d37cf5 initial commit\n.github/workflows/release.yml\nREADME.md\npackage.json\nscripts/bump.sh\nscripts/collect.sh\nscripts/publish.sh",
+      "output_chars": 268,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XScroXJvP4sCZWKwaKfmTu",
+      "name": "Bash",
+      "input": "for f in .github/workflows/release.yml README.md package.json scripts/*.sh; do echo \"=== $f\"; cat -n \"$f\"; done; ls -la . scripts; which shellcheck actionlint node jq",
+      "input_chars": 166,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XScroXJvP4sCZWKwaKfmTu",
+      "is_error": true,
+      "output": "Exit code 1\n=== .github/workflows/release.yml\n     1\tname: Release\n     2\t\n     3\ton:\n     4\t  push:\n     5\t    branches: [main]\n     6\t  workflow_dispatch:\n     7\t\n     8\tpermissions:\n     9\t  contents: write\n    10\t\n    11\tjobs:\n    12\t  release:\n    13\t    runs-on: ubuntu-latest\n    14\t    steps:...",
+      "output_chars": 4061,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LPGELADrq1bsL3KydhoAeL",
+      "name": "Bash",
+      "input": "cp -r scripts \"$TMPDIR/orig-scripts\" && python3 - <<'EOF'\nfrom pathlib import Path\n\ndef sub(path: str, old: str, new: str) -> None:\n    p = Path(path)\n    s = p.read_text()\n    assert s.count(old) == ...",
+      "input_chars": 5983,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LPGELADrq1bsL3KydhoAeL",
+      "is_error": false,
+      "output": "--- new\nok 5 - publish finds the marker early in a large log\n  ---\n  duration_ms: 32.97698\n  type: 'test'\n  ...\n# Subtest: publish requires a run ID\nok 6 - publish requires a run ID\n  ---\n  duration_ms: 3.963985\n  type: 'test'\n  ...\n1..6\n# tests 6\n# suites 0\n# pass 5\n# fail 1\n# cancelled 0\n# skipped...",
+      "output_chars": 1115,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MWVHnQDpk2Eo3hhgTipBLy",
+      "name": "Bash",
+      "input": "node --test test/scripts.test.js 2>&1 | grep -B5 -A30 '^not ok'",
+      "input_chars": 63,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MWVHnQDpk2Eo3hhgTipBLy",
+      "is_error": false,
+      "output": "  ---\n  duration_ms: 7.028726\n  type: 'test'\n  ...\n# Subtest: collect releases when there are merged PRs\nnot ok 3 - collect releases when there are merged PRs\n  ---\n  duration_ms: 8.199942\n  type: 'test'\n  location: '<path>'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be stri...",
+      "output_chars": 1113,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MxLnsD7rZZy3KYQfHit7W4",
+      "name": "Bash",
+      "input": "echo 'echo title' ><path>; printf '#!<path> bash\\necho \"A change\"\\n' > \"$TMPDIR/gh\" && chmod +x \"$TMPDIR/gh\" && (cd \"$TMPDIR\" && PATH=\"$TMPDIR:$PATH\" bash <path>; echo \"exit $?\")\npython3 - <<'EOF'\nfro...",
+      "input_chars": 1075,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MxLnsD7rZZy3KYQfHit7W4",
+      "is_error": false,
+      "output": "<path>: line 22: <path>: Read-only file system\nexit 1\n--- new\nok 1 - collect fails when the API call fails\nok 2 - collect skips the release when nothing was merged\nok 3 - collect releases when there are merged PRs\nok 4 - publish fails when the watched run fails\nok 5 - publish finds the marker early ...",
+      "output_chars": 2959,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
