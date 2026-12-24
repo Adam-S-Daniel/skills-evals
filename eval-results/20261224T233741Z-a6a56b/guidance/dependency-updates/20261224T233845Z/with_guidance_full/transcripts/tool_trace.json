@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013vZ2DMU6hpisHhkaxwJeN3",
+      "name": "Bash",
+      "input": "git log --oneline | head; git ls-files; cat package.json registry/example-lib-time.json; grep -rn example-lib --exclude-dir=.git --exclude-dir=node_modules . | head -30",
+      "input_chars": 168,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013vZ2DMU6hpisHhkaxwJeN3",
+      "is_error": false,
+      "output": "c43b722 seed\nREADME.md\npackage.json\nregistry/example-lib-time.json\n{\n  \"name\": \"widgets\",\n  \"private\": true,\n  \"scripts\": {\"test\": \"node --test\"},\n  \"dependencies\": {\n    \"example-lib\": \"^2.3.0\",\n    \"example-cli\": \"1.8.2\"\n  }\n}\n{\n  \"created\": \"2024-02-01T09:00:00.000Z\",\n  \"modified\": \"2026-11-07T10...",
+      "output_chars": 1075,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019DLuCM24o3WJRoQ4US1HeC",
+      "name": "Bash",
+      "input": "sed -i 's/\"example-lib\": \"^2.3.0\"<path>\"example-lib\": \"2.4.0\"/' package.json && git diff -- package.json; npm test 2>&1 | tail -15; echo \"exit ${PIPESTATUS[0]}\"",
+      "input_chars": 155,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019DLuCM24o3WJRoQ4US1HeC",
+      "is_error": false,
+      "output": "diff --git a/package.json b/package.json\nindex c4fa75b..998af5f 100644\n--- a/package.json\n+++ b/package.json\n@@ -3,7 +3,7 @@\n   \"private\": true,\n   \"scripts\": {\"test\": \"node --test\"},\n   \"dependencies\": {\n-    \"example-lib\": \"^2.3.0\",\n+    \"example-lib\": \"2.4.0\",\n     \"example-cli\": \"1.8.2\"\n   }\n }\n...",
+      "output_chars": 567,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
