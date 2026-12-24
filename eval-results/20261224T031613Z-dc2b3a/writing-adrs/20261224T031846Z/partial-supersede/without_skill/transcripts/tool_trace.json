@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01H4Mp8DqUL4cELutbc8hy9r",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head; git ls-files; cat config/runners.yaml; cat scripts/*.sh",
+      "input_chars": 103,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01H4Mp8DqUL4cELutbc8hy9r",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n54a9e3b initial commit\nAGENTS.md\nREADME.md\nconfig/runners.yaml\ndocs/decisions/0001-build-from-a-tagged-commit.md\ndocs/decisions/0002-print-receipts-from-a-templa...",
+      "output_chars": 1654,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01T2rUxrt4PaDWnfZhG1gCv6",
+      "name": "Bash",
+      "input": "cat docs/decisions/0004* docs/decisions/0007* docs/decisions/README.md README.md",
+      "input_chars": 80,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01T2rUxrt4PaDWnfZhG1gCv6",
+      "is_error": false,
+      "output": "# 0004. Make every signature traceable\n\n- **Status:** Accepted\n- **Date:** 2026-03-17\n\n## Context\n\nA contractor's laptop with the shared signing key on it was stolen. The key\ncould sign anything for any store, nobody could say what it had signed, and\nreplacing it meant a visit to every till.\n\n## Dec...",
+      "output_chars": 3695,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01M8Y7Nr9fyD1TpX1CYhCUhQ",
+      "name": "Bash",
+      "input": "python3 - <<'E'\nfrom pathlib import Path\ndef sub(f: str, a: str, b: str) -> None:\n    p = Path(f); s = p.read_text(); assert s.count(a) == 1, (f, a); p.write_text(s.replace(a, b))\nc = \"config/runners....",
+      "input_chars": 2537,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01M8Y7Nr9fyD1TpX1CYhCUhQ",
+      "is_error": false,
+      "output": "diff --git a/config/runners.yaml b/config/runners.yaml\nindex c4b645d..fd96a18 100644\n--- a/config/runners.yaml\n+++ b/config/runners.yaml\n@@ -1,11 +1,11 @@\n # How each kind of build signs its output.\n runners:\n   release:\n-    host: build-02\n+    host: build-03\n     signing_key: <redacted>\n   nightly...",
+      "output_chars": 3171,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
