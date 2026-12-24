@@ -761,7 +761,8 @@ PAIR_MODEL_RE = re.compile(r"claude-[a-z0-9][a-z0-9.-]{0,62}")
 #: While the improve exception is open (evals/budget.yml `improve_fires`),
 #: improve fires have MAX_IMPROVE_IN_FLIGHT slots of their own: each holds one
 #: for IMPROVE_FLIGHT, so three of them would stop every eval. The evals then
-#: have WINDOW_IN_FLIGHT.
+#: have WINDOW_IN_FLIGHT, for as long as `own_slots` says; the guard still
+#: holds each fire in flight in full, and refuses what its caps refuse.
 MAX_IN_FLIGHT = 3
 MAX_IMPROVE_IN_FLIGHT = 3
 #: WINDOW PAIRS: MAX_IN_FLIGHT for the eval fires of that window. A pair fire of
@@ -3420,8 +3421,8 @@ def window_pairs(legs: list, ctx: dict) -> list:
     """WINDOW PAIRS: each single `both` or `in-situ` eval leg on one of the
     roster's first two models made a pair fire on both, in roster order, when
     the other model's cell of the fixture is open (`settled_or_held`), has no
-    fire pending, is in scope for the same arms (`fire_arms`) and its runs
-    fit the room `legs` leave. Its cost and `cells` count both cells, its
+    fire pending, is in scope for the same arms (`fire_arms`), its runs fit
+    the room `legs` leave, and the pair makes more runs than the leg alone. Its cost and `cells` count both cells, its
     `repeats` are the fewer of theirs, as `pair_fires` counts them. Every
     other leg is kept as it is."""
     pair = list(ctx.get("roster_models") or [])[:2]
@@ -3438,7 +3439,8 @@ def window_pairs(legs: list, ctx: dict) -> list:
                 and fire_arms(cell, ctx) == leg["arms"]:
             other = {**eval_item(cell, ctx), "band": leg["band"], "order": leg["order"]}
             (joined,) = pair_fires([leg, other], pair)
-            if joined["cost"] - leg["cost"] <= left + guard.EPSILON:
+            if 2 * joined["repeats"] > leg.get("repeats", 1) \
+                    and joined["cost"] - leg["cost"] <= left + guard.EPSILON:
                 left -= joined["cost"] - leg["cost"]
                 leg = joined
         out.append(leg)

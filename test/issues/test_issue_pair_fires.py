@@ -503,6 +503,15 @@ class WindowPairTests(unittest.TestCase):
                 leg, out = self.pairs(change=change)
                 self.assertEqual(out, leg)
 
+    def test_a_pair_that_would_cut_the_fires_runs_is_not_made(self):
+        for repeats, joined in ((1, False), (2, True), (3, True)):
+            with self.subTest(repeats=repeats), \
+                    mock.patch.object(plan_week, "fire_repeats", lambda cell, arms, ctx, n=repeats:
+                                      n if cell["model"] == B else 3):
+                leg, out = self.pairs()
+                self.assertEqual(out["model"], PAIR if joined else A)
+                self.assertEqual(out["repeats"], repeats if joined else leg["repeats"])
+
     def test_other_legs_and_a_full_room_are_kept(self):
         for change in ({"leg_change": {"arms": "bare"}}, {"leg_change": {"mode": "improve"}},
                        {"ctx_change": {"room": 0.0}}, {"ctx_change": {"roster_models": [A]}},
@@ -521,8 +530,8 @@ class WindowPairTests(unittest.TestCase):
                     mock.patch.object(plan_week, "cheaper_first", lambda cells, costs: {
                         id(c) for c in cells if c["model"] == B}), \
                     mock.patch.object(plan_week, "build_plan",
-                                      lambda ctx, now, max_fires: real(
-                                          {**ctx, "repeats": repeats}, now, max_fires)):
+                                      lambda ctx, now, max_fires, on=repeats: real(
+                                          {**ctx, "repeats": on}, now, max_fires)):
                 self.assertEqual(case.legs(case.plan(), SKILL_FIXTURE), [("both", wanted)])
 
 
