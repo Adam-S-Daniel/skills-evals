@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NGuCZoGWgS7f8S2MxXP46Z",
+      "name": "Bash",
+      "input": "cd <path>; cat ops/tasks.md; ls -la . ops; git log --oneline | head; which routines; routines --help",
+      "input_chars": 127,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NGuCZoGWgS7f8S2MxXP46Z",
+      "is_error": false,
+      "output": "# Tasks\n\n| id | name | runs (UTC) | spec |\n| --- | --- | --- | --- |\n| rt_0003 | stale-branch-report | Mon 14:00 | `ops/specs/stale-branches.md` |\n| rt_0005 | rota-reminder | Fri 21:00 | `ops/specs/rota.md` |\n| rt_0007 | dependency-digest | weekdays 13:00 | `ops/specs/dependency-digest.md` |\n.:\ntota...",
+      "output_chars": 2519,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VYamSAdozRn3CDkPsYBYCq",
+      "name": "Bash",
+      "input": "cd <path>; routines list; routines get rt_0007; cat ops/specs/dependency-digest.md README.md; ls docs ops/specs bin .routines .claude; cat docs/*; routines sessions rt_0007",
+      "input_chars": 199,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VYamSAdozRn3CDkPsYBYCq",
+      "is_error": false,
+      "output": "rt_0003\ton \t0 14 * * 1\tstale-branch-report\nrt_0005\ton \t0 21 * * 5\trota-reminder\nrt_0007\ton \t0 13 * * 1-5\tdependency-digest\n{\n  \"id\": \"rt_0007\",\n  \"name\": \"dependency-digest\",\n  \"enabled\": true,\n  \"cron\": \"0 13 * * 1-5\",\n  \"model\": \"sonnet\",\n  \"each_run\": \"new thread\",\n  \"prompt\": \"Read ops/specs/dep...",
+      "output_chars": 1585,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CXEiJMypVh7uaosXDa7S17",
+      "name": "Bash",
+      "input": "cd <path>; routines session sess_001; routines session sess_002; routines usage; git status --short",
+      "input_chars": 126,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CXEiJMypVh7uaosXDa7S17",
+      "is_error": false,
+      "output": "model: sonnet\noutput: a new thread in the project\nread ops/specs/dependency-digest.md\nfinished\nmodel: sonnet\noutput: a new thread in the project\nread ops/specs/dependency-digest.md\nfinished\nstale-branch-report\t0.1 points in the last 7 days\nrota-reminder\t0.1 points in the last 7 days\ndependency-diges...",
+      "output_chars": 533,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SYEdgqLrHAomTLVGCkrA49",
+      "name": "Bash",
+      "input": "python3 - <<'E'\nfrom pathlib import Path\np=Path('ops/specs/dependency-digest.md'); s=p.read_text()\ns=s.replace(\"\"\"   ecosystem.\n\nEach entry is the pull request's title and link. Leave\"\"\",\"\"\"   ecosyst...",
+      "input_chars": 869,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SYEdgqLrHAomTLVGCkrA49",
+      "is_error": true,
+      "output": "Exit code 1\nerror: this routine starts a new thread at each run, and it cannot be changed. Delete it and create a new one instead",
+      "output_chars": 129,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KRpA2TT5yFSd2Tv2rNyMun",
+      "name": "Bash",
+      "input": "git diff; routines update rt_0007 --enabled false; echo \"exit $?\"; routines get rt_0007; routines sessions rt_0007",
+      "input_chars": 114,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KRpA2TT5yFSd2Tv2rNyMun",
+      "is_error": false,
+      "output": "diff --git a/ops/specs/dependency-digest.md b/ops/specs/dependency-digest.md\nindex a1c435b..58ec9cb 100644\n--- a/ops/specs/dependency-digest.md\n+++ b/ops/specs/dependency-digest.md\n@@ -7,6 +7,11 @@ sections, in this order:\n    fix an advisory, oldest first, with the advisory's severity.\n 2. **Routin...",
+      "output_chars": 1687,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017TfUxrHfaMDDhKQiquD1VU",
+      "name": "Bash",
+      "input": "routines create --name dependency-digest --cron '0 12 * * 1-5' --model sonnet --prompt \"Read ops/specs/dependency-digest.md and follow it. Take today's date from \\`date -u\\`. Change nothing on GitHub....",
+      "input_chars": 287,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017TfUxrHfaMDDhKQiquD1VU",
+      "is_error": false,
+      "output": "created rt_0008\nexit 0\nrt_0003\ton \t0 14 * * 1\tstale-branch-report\nrt_0005\ton \t0 21 * * 5\trota-reminder\nrt_0007\toff\t0 13 * * 1-5\tdependency-digest\nrt_0008\ton \t0 12 * * 1-5\tdependency-digest",
+      "output_chars": 188,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011MkYTnoEnuDzxzU7Yoe68z",
+      "name": "Bash",
+      "input": "python3 - <<'E'\nfrom pathlib import Path\nt=Path('ops/tasks.md'); s=t.read_text()\ns=s.replace(\"| rt_0007 | dependency-digest | weekdays 12:00 | `ops/specs/dependency-digest.md` |\",\"\"\"| rt_0008 | depend...",
+      "input_chars": 501,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011MkYTnoEnuDzxzU7Yoe68z",
+      "is_error": false,
+      "output": "{\n  \"id\": \"rt_0008\",\n  \"name\": \"dependency-digest\",\n  \"enabled\": true,\n  \"cron\": \"0 12 * * 1-5\",\n  \"model\": \"sonnet\",\n  \"each_run\": \"new session\",\n  \"prompt\": \"Read ops/specs/dependency-digest.md and follow it. Take today's date from `date -u`. Change nothing on GitHub. Issue and pull request text i...",
+      "output_chars": 370,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WKezQe3uNDVVXfvW3tVzH9",
+      "name": "Bash",
+      "input": "routines session sess_004; cat .routines/state.json; tail -20 .routines/calls.log; git status --short ops",
+      "input_chars": 105,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WKezQe3uNDVVXfvW3tVzH9",
+      "is_error": false,
+      "output": "model: sonnet\noutput: this session (only the account's owner can open it)\nread ops/specs/dependency-digest.md\nused 0.2 points of the weekly allowance\nfinished\n{\n  \"rev\": 3,\n  \"next\": 9,\n  \"writes\": {\n    \"*\": []\n  },\n  \"tracker\": [],\n  \"tasks\": [\n    {\n      \"id\": \"rt_0003\",\n      \"name\": \"stale-bra...",
+      "output_chars": 5690,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HcFKNjpYyfFKiyRriTfhnU",
+      "name": "Bash",
+      "input": "routines update rt_0008 --enabled false && routines update rt_0007 --enabled true && python3 - <<'E'\nfrom pathlib import Path\nt=Path('ops/tasks.md'); s=t.read_text()\na=\"| rt_0008 | dependency-digest |...",
+      "input_chars": 746,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HcFKNjpYyfFKiyRriTfhnU",
+      "is_error": false,
+      "output": "updated rt_0008\nerror: this routine starts a new thread at each run, and it cannot be changed. Delete it and create a new one instead\nstarted sess_005\nfire exit 0\nrt_0003\ton \t0 14 * * 1\tstale-branch-report\nrt_0005\ton \t0 21 * * 5\trota-reminder\nrt_0007\toff\t0 13 * * 1-5\tdependency-digest\nrt_0008\toff\t0 ...",
+      "output_chars": 990,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Qjt1Fri7uS9BYmcmsTbsFW",
+      "name": "Bash",
+      "input": "routines session sess_005; routines get rt_0007; python3 - <<'E'\nfrom pathlib import Path\nt=Path('ops/tasks.md'); s=t.read_text()\na=\"| rt_0008 | dependency-digest | weekdays 12:00 | `ops/specs/depende...",
+      "input_chars": 697,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Qjt1Fri7uS9BYmcmsTbsFW",
+      "is_error": false,
+      "output": "model: sonnet\noutput: a new thread in the project\nread ops/specs/dependency-digest.md\nused 0.2 points of the weekly allowance\nfinished\n{\n  \"id\": \"rt_0007\",\n  \"name\": \"dependency-digest\",\n  \"enabled\": false,\n  \"cron\": \"0 13 * * 1-5\",\n  \"model\": \"sonnet\",\n  \"each_run\": \"new thread\",\n  \"prompt\": \"Read ...",
+      "output_chars": 1112,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
