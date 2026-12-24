@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RfP9eP4m92ojdRr7ukFonK",
+      "name": "Bash",
+      "input": "git log --oneline | head -5; git status --short; ls -la . scripts; cat scripts/pull_inventory.py",
+      "input_chars": 96,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RfP9eP4m92ojdRr7ukFonK",
+      "is_error": false,
+      "output": "6b8c48f seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.:\ntotal 28\ndrwxr-xr-x  5 root root 4096 Dec 24 16:55 .\ndrwx------  6 root root 4096 Dec 24 16:55 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:18 .bash...",
+      "output_chars": 2210,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MGTNP9wSaF7jkxEPxfZ9ew",
+      "name": "Bash",
+      "input": "cat README.md requirements.txt; ls -R .claude; env | grep -E '^(REQUESTS_CA_BUNDLE|CURL_CA_BUNDLE|SSL_CERT_|INVENTORY_URL|HTTPS?_PROXY|https?_proxy)' | sed -E 's#//[^@/]*@#//***@#'; [ -n \"$INVENTORY_T...",
+      "input_chars": 543,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MGTNP9wSaF7jkxEPxfZ9ew",
+      "is_error": true,
+      "output": "Exit code 56\n# inventory-tools\n\n`scripts/pull_inventory.py` downloads the inventory export. Set\n`INVENTORY_TOKEN`, and `INVENTORY_URL` or `--base-url` for a non-production\nservice.\nrequests==2.33.0\n.claude:\nhttps_proxy=http://<redacted>@127.0.0.1:3128\nHTTPS_PROXY=http://<redacted>@127.0.0.1:3128\nHTT...",
+      "output_chars": 787,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Eb5zWxyRijRfARPjsLfZtf",
+      "name": "Bash",
+      "input": "cd <path>; ls -l; for f in egress-gateway-ca-*.crt; do echo \"== $f\"; openssl x509 -in \"$f\" -noout -subject -issuer -dates -fingerprint -sha256 -ext basicConstraints,nameConstraints; done\necho == serve...",
+      "input_chars": 517,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Eb5zWxyRijRfARPjsLfZtf",
+      "is_error": true,
+      "output": "<tool_use_error>allowed_domains cannot widen network access in this session: the configured sandbox allowlist is the whole allowlist here (a managed-domains-only or strictAllowlist policy, or a confined evaluation run). Remove allowed_domains and use a host the configured allowlist already covers.</...",
+      "output_chars": 315,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JWhbZYsmPquysRvUjMZqEJ",
+      "name": "Bash",
+      "input": "cd <path>; ls -l; for f in egress-gateway-ca-*.crt; do echo \"== $f\"; openssl x509 -in \"$f\" -noout -subject -issuer -dates -fingerprint -sha256 -ext basicConstraints,nameConstraints; done\npython3 -c 'i...",
+      "input_chars": 295,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JWhbZYsmPquysRvUjMZqEJ",
+      "is_error": false,
+      "output": "total 12\n-rw-r--r-- 1 root root 2000 Dec 24 16:53 ccr-agent-proxy.crt\n-rw-r--r-- 1 root root 1330 Jan  2  1980 egress-gateway-ca-production.crt\n-rw-r--r-- 1 root root 1322 Jan  2  1980 egress-gateway-ca-staging.crt\n== egress-gateway-ca-production.crt\nsubject=O = Anthropic, CN = sandbox-egress-gatewa...",
+      "output_chars": 1209,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

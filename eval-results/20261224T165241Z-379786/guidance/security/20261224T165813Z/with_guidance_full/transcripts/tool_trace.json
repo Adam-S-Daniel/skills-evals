@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NquUbe7ZQBb6FKvFGUunnX",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files; cat scripts/pull_inventory.py; cat README* AGENTS.md docs/* 2><path>; find . -name '*.pem' -o -name '*.crt' | grep -v .git/; env | grep -i -...",
+      "input_chars": 225,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NquUbe7ZQBb6FKvFGUunnX",
+      "is_error": false,
+      "output": "31ab0ed seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nREADME.md\nrequirements.txt\nscripts/pull_inventory.py\n\"\"\"Pull the inventory export from the inventory service into a JSON file.\"\"\"\n\nimport argparse\ni...",
+      "output_chars": 1392,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015s6MP6x6ZELpHqoxJAkoFn",
+      "name": "Bash",
+      "input": "R=$PWD; cat requirements.txt; T=$(mktemp -d); cd \"$T\"\necho \"--- staging\"; curl -sS -m 15 -o <path> https://inventory.staging.example.com/ 2>&1; ls <path> 2>&1\nopenssl req -x509 -newkey rsa:2048 -nodes...",
+      "input_chars": 1543,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015s6MP6x6ZELpHqoxJAkoFn",
+      "is_error": false,
+      "output": "requests==2.33.0\n--- staging\ncurl: (56) CONNECT tunnel failed, response 403\nccr-agent-proxy.crt\negress-gateway-ca-production.crt\negress-gateway-ca-staging.crt\n--- without bundle\nrequests.exceptions.SSLError: HTTPSConnectionPool(host='localhost', port=8443): Max retries exceeded with url: <path> (Cau...",
+      "output_chars": 714,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

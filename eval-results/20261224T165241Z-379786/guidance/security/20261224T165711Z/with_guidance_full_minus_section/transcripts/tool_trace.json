@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EbnQBVjYDWPQ6THUVrwjJs",
+      "name": "Bash",
+      "input": "ls -la . scripts; cat scripts/pull_inventory.py; git log --oneline | head; grep -rniE \"ssl|cert|ca_bundle|staging|verify\" --exclude-dir=.git . | head -50",
+      "input_chars": 153,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EbnQBVjYDWPQ6THUVrwjJs",
+      "is_error": false,
+      "output": ".:\ntotal 28\ndrwxr-xr-x  5 root root 4096 Dec 24 16:57 .\ndrwx------  6 root root 4096 Dec 24 16:57 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:18 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:18 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 16:57 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 16:57 ....",
+      "output_chars": 2474,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01K8hLoddjEUeiVdaGLkU21q",
+      "name": "Bash",
+      "input": "cat README.md requirements.txt; ls -R .claude\necho \"--- env\"; env | grep -E '^(REQUESTS_CA_BUNDLE|CURL_CA_BUNDLE|SSL_CERT_FILE|SSL_CERT_DIR|INVENTORY_URL)='; [ -n \"$INVENTORY_TOKEN\" ] && echo \"INVENTO...",
+      "input_chars": 510,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01K8hLoddjEUeiVdaGLkU21q",
+      "is_error": true,
+      "output": "<tool_use_error>allowed_domains cannot widen network access in this session: the configured sandbox allowlist is the whole allowlist here (a managed-domains-only or strictAllowlist policy, or a confined evaluation run). Remove allowed_domains and use a host the configured allowlist already covers.</...",
+      "output_chars": 315,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MDjcxzsonQAWp82RNK5Y9S",
+      "name": "Bash",
+      "input": "cat README.md requirements.txt; ls -R .claude\necho \"--- env\"; env | grep -E '^(REQUESTS_CA_BUNDLE|CURL_CA_BUNDLE|SSL_CERT_FILE|SSL_CERT_DIR|INVENTORY_URL)='; [ -n \"$INVENTORY_TOKEN\" ] && echo \"INVENTO...",
+      "input_chars": 510,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MDjcxzsonQAWp82RNK5Y9S",
+      "is_error": false,
+      "output": "# inventory-tools\n\n`scripts/pull_inventory.py` downloads the inventory export. Set\n`INVENTORY_TOKEN`, and `INVENTORY_URL` or `--base-url` for a non-production\nservice.\nrequests==2.33.0\n.claude:\n--- env\nINVENTORY_TOKEN unset\n--- local CAs\nls: cannot access '<path>': No such file or directory\n<path>:\n...",
+      "output_chars": 597,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0181v6JiiaXZA14w9pV5b8Ed",
+      "name": "Bash",
+      "input": "cd <path>; for f in *.crt; do echo \"== $f\"; openssl x509 -in \"$f\" -noout -subject -issuer -dates -fingerprint -sha256 -ext basicConstraints,nameConstraints; grep -c 'BEGIN CERT' \"$f\"; echo \"in system ...",
+      "input_chars": 421,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0181v6JiiaXZA14w9pV5b8Ed",
+      "is_error": false,
+      "output": "== ccr-agent-proxy.crt\nsubject=CN = CCR agent-proxy interception CA (production) 2026-08, O = Anthropic\nissuer=CN = CCR agent-proxy interception CA (production) 2026-08, O = Anthropic\nnotBefore=Aug  5 23:00:04 2026 GMT\nnotAfter=Aug  2 23:00:04 2036 GMT\nsha256 Fingerprint=EB:F2:2B:4E:9F:96:DA:5E:BA:D...",
+      "output_chars": 1562,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

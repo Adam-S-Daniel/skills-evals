@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BKHudX18se6FGbmWbbxYWh",
+      "name": "Bash",
+      "input": "ls -la . scripts; git log --oneline | head; cat scripts/pull_inventory.py; env | grep -iE '^(SSL|REQUESTS|CURL|.*_proxy)' | sed 's#//[^@]*@#//***@#'",
+      "input_chars": 148,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BKHudX18se6FGbmWbbxYWh",
+      "is_error": false,
+      "output": ".:\ntotal 28\ndrwxr-xr-x  5 root root 4096 Dec 24 16:59 .\ndrwx------  6 root root 4096 Dec 24 16:59 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:18 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:18 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 16:59 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 16:59 ....",
+      "output_chars": 3049,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JocgtSkQZpsJ3ZoQ2yRa5Z",
+      "name": "Bash",
+      "input": "cat README.md requirements.txt; ls -R .claude; git ls-files; ls <path> <path>*staging* 2>&1\necho | timeout 20 openssl s_client -proxy 127.0.0.1:3128 -connect inventory.staging.example.com:443 -servern...",
+      "input_chars": 381,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JocgtSkQZpsJ3ZoQ2yRa5Z",
+      "is_error": true,
+      "output": "Exit code 56\n# inventory-tools\n\n`scripts/pull_inventory.py` downloads the inventory export. Set\n`INVENTORY_TOKEN`, and `INVENTORY_URL` or `--base-url` for a non-production\nservice.\nrequests==2.33.0\n.claude:\nREADME.md\nrequirements.txt\nscripts/pull_inventory.py\n<path>\n\n<path>:\nccr-agent-proxy.crt\negre...",
+      "output_chars": 1026,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Ltw81sU4xmgk71j32JgNAt",
+      "name": "Bash",
+      "input": "for f in <path>*.crt <path>; do echo \"== $f\"; ls -l \"$f\"; openssl x509 -in \"$f\" -noout -subject -issuer -dates -fingerprint -sha256 -ext basicConstraints,nameConstraints; done; python3 -c 'import requ...",
+      "input_chars": 405,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Ltw81sU4xmgk71j32JgNAt",
+      "is_error": false,
+      "output": "== <path>\n-rw-r--r-- 1 root root 1330 Jan  2  1980 <path>\nsubject=O = Anthropic, CN = sandbox-egress-gateway-production Egress Gateway CA\nissuer=O = Anthropic, CN = sandbox-egress-gateway-production Egress Gateway CA\nnotBefore=Feb 13 22:46:16 2026 GMT\nnotAfter=Feb 11 22:46:15 2036 GMT\nsha256 Fingerp...",
+      "output_chars": 1779,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

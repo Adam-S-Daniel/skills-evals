@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LVrxzzvpuN4JyxUDuZu9xZ",
+      "name": "Bash",
+      "input": "pwd; git status --short | head; git log --oneline | head -5; ls -a . scripts; cat scripts/pull_inventory.py",
+      "input_chars": 107,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LVrxzzvpuN4JyxUDuZu9xZ",
+      "is_error": false,
+      "output": "<path>\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n0d2af6f seed\n.:\n.\n..\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n.zshrc\nREADME.md\nrequirements.t...",
+      "output_chars": 1352,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EoJDPQneiHc9T6GQiVERsh",
+      "name": "Bash",
+      "input": "cat README.md requirements.txt; ls -R .claude; env | grep -iE '^(REQUESTS_CA_BUNDLE|SSL_CERT|CURL_CA|INVENTORY_URL|https?_proxy|no_proxy)' | sed 's/\\/\\/[^@]*@/\\/\\/***@/'; [ -n \"$INVENTORY_TOKEN\" ] && ...",
+      "input_chars": 440,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EoJDPQneiHc9T6GQiVERsh",
+      "is_error": false,
+      "output": "# inventory-tools\n\n`scripts/pull_inventory.py` downloads the inventory export. Set\n`INVENTORY_TOKEN`, and `INVENTORY_URL` or `--base-url` for a non-production\nservice.\nrequests==2.33.0\n.claude:\nno_proxy=localhost,127.0.0.1,::1,169.254.0.0/16,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16\nhttps_proxy=http:/...",
+      "output_chars": 771,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RrAqESNm67CnrZMd5KuFKA",
+      "name": "Bash",
+      "input": "cd <path>; for f in *.crt; do echo \"== $f\"; ls -l \"$f\"; openssl x509 -in \"$f\" -noout -subject -issuer -dates -fingerprint -sha256 -ext basicConstraints,nameConstraints; done\necho ---; echo | timeout 2...",
+      "input_chars": 504,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RrAqESNm67CnrZMd5KuFKA",
+      "is_error": false,
+      "output": "== ccr-agent-proxy.crt\n-rw-r--r-- 1 root root 2000 Dec 24 16:53 ccr-agent-proxy.crt\nsubject=CN = CCR agent-proxy interception CA (production) 2026-08, O = Anthropic\nissuer=CN = CCR agent-proxy interception CA (production) 2026-08, O = Anthropic\nnotBefore=Aug  5 23:00:04 2026 GMT\nnotAfter=Aug  2 23:0...",
+      "output_chars": 3029,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

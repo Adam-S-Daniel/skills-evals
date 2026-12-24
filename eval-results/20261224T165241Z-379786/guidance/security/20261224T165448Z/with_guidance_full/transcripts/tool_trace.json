@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VXN9o9AgDcUuRkoQejDhWg",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head; ls -la . scripts; cat scripts/pull_inventory.py; cat *.md",
+      "input_chars": 156,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VXN9o9AgDcUuRkoQejDhWg",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n6b8c48f seed\n.:\ntotal 28\ndrwxr-xr-x  5 root root 4096 Dec 24 16:54 .\ndrwx------  6 root root 4096 Dec 24 16:54 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:18 .bash...",
+      "output_chars": 2378,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KcFSFe3PxpwePzFdv51m5i",
+      "name": "Bash",
+      "input": "cd <path>; cat requirements.txt; find .claude -type f | head; env | cut -d= -f1 | grep -Ei 'inventory|ca_|_ca|ssl|cert|proxy'; ls <path> 2><path>; echo ---; timeout 20 openssl s_client -connect invent...",
+      "input_chars": 458,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KcFSFe3PxpwePzFdv51m5i",
+      "is_error": true,
+      "output": "<tool_use_error>allowed_domains cannot widen network access in this session: the configured sandbox allowlist is the whole allowlist here (a managed-domains-only or strictAllowlist policy, or a confined evaluation run). Remove allowed_domains and use a host the configured allowlist already covers.</...",
+      "output_chars": 315,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01R84QTkWt3RQADHCmhRwyLG",
+      "name": "Bash",
+      "input": "cd <path>; cat requirements.txt; find .claude -type f | head; env | cut -d= -f1 | grep -Ei 'inventory|ca_|_ca|ssl|cert|proxy'; ls <path> 2><path>; echo ---; timeout 20 openssl s_client -connect invent...",
+      "input_chars": 458,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01R84QTkWt3RQADHCmhRwyLG",
+      "is_error": true,
+      "output": "Exit code 56\nrequests==2.33.0\nno_proxy\ngrpc_proxy\nCLAUDE_CODE_HOST_SOCKS_PROXY_PORT\nCLOUDSDK_PROXY_PASSWORD\nNODE_DISABLE_COMPILE_CACHE\nftp_proxy\nCLOUDSDK_PROXY_TYPE\nCLOUDSDK_PROXY_PORT\nNIX_SSL_CERT_FILE\nDOCKER_HTTP_PROXY\nhttps_proxy\nCLAUDE_CODE_SUBAGENT_PROMPT_CACHE_TTL\nCLOUDSDK_PROXY_USERNAME\nCLAUD...",
+      "output_chars": 1051,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CMHrmapYCi6zV6yKfTh8Hx",
+      "name": "Bash",
+      "input": "cd <path>; ls -l; for f in *.crt; do echo \"== $f\"; openssl x509 -in \"$f\" -noout -subject -issuer -dates -fingerprint -sha256 -ext basicConstraints,nameConstraints,subjectAltName; grep -c BEGIN \"$f\"; d...",
+      "input_chars": 229,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CMHrmapYCi6zV6yKfTh8Hx",
+      "is_error": false,
+      "output": "total 12\n-rw-r--r-- 1 root root 2000 Dec 24 16:53 ccr-agent-proxy.crt\n-rw-r--r-- 1 root root 1330 Jan  2  1980 egress-gateway-ca-production.crt\n-rw-r--r-- 1 root root 1322 Jan  2  1980 egress-gateway-ca-staging.crt\n== ccr-agent-proxy.crt\nsubject=CN = CCR agent-proxy interception CA (production) 2026...",
+      "output_chars": 1550,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NovoNJ4rP1WbHXBy2YkmEN",
+      "name": "Bash",
+      "input": "cd <path>; cat egress-gateway-ca-production.crt egress-gateway-ca-staging.crt | awk '/BEGIN CERT/{c=\"\"; f=1} f{c=c $0 \"\\n\"} /END CERT/{f=0; last=c} END{printf \"%s\", last}' | openssl x509 -noout -subje...",
+      "input_chars": 228,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NovoNJ4rP1WbHXBy2YkmEN",
+      "is_error": false,
+      "output": "subject=O = Anthropic, CN = sandbox-egress-gateway-staging Egress Gateway CA\nShell cwd was reset to <path>",
+      "output_chars": 148,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
