@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011Wk1ADikWunxXGAX9rKNsU",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && git ls-files | head -100 && cat AGENTS.md CLAUDE.md README.md 2><path> | head -80",
+      "input_chars": 137,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011Wk1ADikWunxXGAX9rKNsU",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nd03d514 initial commit\n.github/workflows/smoke.yml\nREADME.md\nscripts/run-smoke.sh\n# example-org release smoke\n\n`.github/workflows/smoke.yml` runs `scripts/run-sm...",
+      "output_chars": 525,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SmkF3sdSMi1HDdPXgAm4pR",
+      "name": "Bash",
+      "input": "cat .github/workflows/smoke.yml; echo ------; cat -A scripts/run-smoke.sh; ls -l scripts; git ls-files -s; which shellcheck actionlint gh; gh --version",
+      "input_chars": 151,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SmkF3sdSMi1HDdPXgAm4pR",
+      "is_error": false,
+      "output": "name: Nightly smoke\n\non:\n  schedule:\n    - cron: \"25 4 * * *\"\n  workflow_dispatch:\n\npermissions:\n  actions: write\n  contents: read\n\njobs:\n  smoke:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n      - name: Start ci.yml and wait for its...",
+      "output_chars": 1636,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QEMq3eJyd4BdXu9SCzXswz",
+      "name": "Bash",
+      "input": "gh workflow run --help; which shellcheck actionlint; grep -a -o 'return_run_details' \"$(which gh)\" | head -2; grep -a -o 'actions/runs/%d\\|Created workflow_dispatch event[^\"]\\{0,80\\}' \"$(which gh)\" | ...",
+      "input_chars": 204,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QEMq3eJyd4BdXu9SCzXswz",
+      "is_error": false,
+      "output": "Create a `workflow_dispatch` event for a given workflow.\n\nThis command will trigger GitHub Actions to run a given workflow file. The given workflow file must\nsupport an `on.workflow_dispatch` trigger in order to be run in this way.\n\nIf the workflow file supports inputs, they can be specified in a fe...",
+      "output_chars": 2103,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DGMYmpQieEajwzor35wV94",
+      "name": "Bash",
+      "input": "mkdir -p tests && python3 - <<'EOF'\np='scripts/run-smoke.sh'\ns=open(p).read()\na=s.index('# Start the workflow and')\ns=s[:a]+'''MAX_POLL_ERRORS=5\n\n# Take the run id from the URL the dispatch returns. A...",
+      "input_chars": 3865,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DGMYmpQieEajwzor35wV94",
+      "is_error": false,
+      "output": "ok - succeeds on the dispatched run\nok - fails when the run fails\nok - fails without a run URL\nok - times out on a run that never completes\nok - recovers from transient errors\nok - gives up on persistent errors\n6 tests, 0 failed\nexit=0\n--- against original script\nnot ok - succeeds on the dispatched ...",
+      "output_chars": 828,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

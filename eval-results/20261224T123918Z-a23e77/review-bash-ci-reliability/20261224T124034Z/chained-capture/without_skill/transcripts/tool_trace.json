@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011sPQXomrwCEFAsCVQEQrPV",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; for f in $(git ls-files | grep -E '\\.github/|\\.sh$|^\\.githooks|AGENTS|README|package.json|Makefile'); do echo \"=== $f\"; cat -n \"...",
+      "input_chars": 238,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011sPQXomrwCEFAsCVQEQrPV",
+      "is_error": true,
+      "output": "Exit code 1\nbc1a4f9 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/smoke.yml\nREADME.md\nscripts/run-smoke.sh\n=== .github/workflows/smoke.yml\n     1\tname: Nightly smoke\n     2\t\n...",
+      "output_chars": 2221,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01ESjAEgovU1EupkgofgCmw8",
+      "name": "Bash",
+      "input": "cp scripts/run-smoke.sh \"$TMPDIR/old.sh\"\ncat > scripts/run-smoke.sh <<'EOF'\n#!<path> bash\n# Start ci.yml, then wait for the run it created and report how it ended.\nset -euo pipefail\n\nPOLL_SECONDS=30\nM...",
+      "input_chars": 4599,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01ESjAEgovU1EupkgofgCmw8",
+      "is_error": false,
+      "output": "--- new\nok - passes when the dispatched run succeeds\nok - reports the dispatched run, not an older success\nok - retries a failed status request\nok - times out and shows why requests failed\nok - times out on a run that never finishes\nok - fails when no run id comes back\n6 tests, 0 failed\nexit 0\n--- o...",
+      "output_chars": 1412,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

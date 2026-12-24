@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017NRJf8Yr3jzJbzR48PtbDE",
+      "name": "Bash",
+      "input": "git log --oneline | head -20 && git status --short && git ls-files | head -100",
+      "input_chars": 78,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017NRJf8Yr3jzJbzR48PtbDE",
+      "is_error": false,
+      "output": "da40edc initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/smoke.yml\nREADME.md\nscripts/run-smoke.sh",
+      "output_chars": 220,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LMvdoPTVYpXD12GCDLn8Dz",
+      "name": "Bash",
+      "input": "cat .github/workflows/smoke.yml; echo ------; cat scripts/run-smoke.sh; echo ------; cat README.md; ls -la scripts; which shellcheck actionlint",
+      "input_chars": 143,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LMvdoPTVYpXD12GCDLn8Dz",
+      "is_error": true,
+      "output": "Exit code 1\nname: Nightly smoke\n\non:\n  schedule:\n    - cron: \"25 4 * * *\"\n  workflow_dispatch:\n\npermissions:\n  actions: write\n  contents: read\n\njobs:\n  smoke:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n      - name: Start ci.yml and ...",
+      "output_chars": 1715,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014eg7iAarghdt7H63yNXpew",
+      "name": "Bash",
+      "input": "which gh jq; gh --version; gh workflow run --help; gh api --help | head -60",
+      "input_chars": 75,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014eg7iAarghdt7H63yNXpew",
+      "is_error": false,
+      "output": "<path>\n<path>\ngh version 2.89.0 (2026-03-26)\nhttps://github.com/cli/cli/releases/tag/v2.89.0\nCreate a `workflow_dispatch` event for a given workflow.\n\nThis command will trigger GitHub Actions to run a given workflow file. The given workflow file must\nsupport an `on.workflow_dispatch` trigger in orde...",
+      "output_chars": 5277,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019J4o5AA88N8zsGRt4kBzmA",
+      "name": "Bash",
+      "input": "cp scripts/run-smoke.sh \"$TMPDIR/orig.sh\" && python3 -I - <<'EOF'\np='scripts/run-smoke.sh'\ns=open(p).read()\na=s.index(\"# Start the workflow and\")\ns=s[:a]+'''# Take the run id from the URL that the dis...",
+      "input_chars": 3736,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019J4o5AA88N8zsGRt4kBzmA",
+      "is_error": false,
+      "output": "== new\n5 tests, 0 failed\nexit 0\n== original\nFAIL new run succeeds: exit 0, output: started run https://github.com/example-org/repo/actions/runs/222\n111\nconcluded: success\nFAIL new run fails, older run passed: exit 0, output: started run https://github.com/example-org/repo/actions/runs/222\n111\nconclu...",
+      "output_chars": 1114,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QmmPFL2nGpuDTwoqSkBeEF",
+      "name": "Bash",
+      "input": "d=$(mktemp -d \"$TMPDIR/mock.XXXX\"); cd \"$d\" && cat > mock.py <<'EOF'\nimport json, socketserver, http.server, sys\nclass H(http.server.BaseHTTPRequestHandler):\n    def address_string(self): return \"loca...",
+      "input_chars": 1362,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QmmPFL2nGpuDTwoqSkBeEF",
+      "is_error": true,
+      "output": "Exit code 1\nexit 1\nstdout=[]\nGet \"https://api.github.com/repos/example-org/repo/actions/workflows/ci.yml\": dial unix <path>: socket: operation not permitted\nTraceback (most recent call last):\n  File \"<path>\", line 14, in <module>\n    socketserver.UnixStreamServer(\"s\",H).serve_forever()\n    ~~~~~~~~~...",
+      "output_chars": 1004,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GVkQ4absgpc65gwiGpb6NN",
+      "name": "Bash",
+      "input": "d=$(mktemp -d \"$TMPDIR/mock.XXXX\"); cd \"$d\" && openssl req -x509 -newkey rsa:2048 -nodes -days 1 -keyout k.pem -out c.pem -subj /CN=api.github.com -addext \"subjectAltName=DNS:api.github.com\" 2><path>\n...",
+      "input_chars": 2081,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GVkQ4absgpc65gwiGpb6NN",
+      "is_error": false,
+      "output": "exit 0\nstdout=[https://github.com/example-org/repo/actions/runs/222]\n127.0.0.1 - - [24/Dec/2026 12:53:58] \"CONNECT api.github.com:443 HTTP/1.1\" 200 -\nMOCK GET <path> \n127.0.0.1 - - [24/Dec/2026 12:53:59] \"GET <path> HTTP/1.1\" 200 -\n127.0.0.1 - - [24/Dec/2026 12:53:59] \"CONNECT api.github.com:443 HTT...",
+      "output_chars": 685,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

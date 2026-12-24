@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01598Z44uFKoTkcHdsdJiKpC",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:review-bash-ci-reliability",
+      "input_chars": 47,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01598Z44uFKoTkcHdsdJiKpC",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:review-bash-ci-reliability",
+      "output_chars": 64,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019YABkVtefcLUJuV1BkjPBx",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; git ls-files | grep -E '\\.(sh|ya?ml|bash)$|Makefile|package.json|AGENTS|README' | grep -v node_modules | xargs -r wc -l; which s...",
+      "input_chars": 220,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019YABkVtefcLUJuV1BkjPBx",
+      "is_error": true,
+      "output": "Exit code 1\n24755e3 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/smoke.yml\nREADME.md\nscripts/run-smoke.sh\n  20 .github/workflows/smoke.yml\n   6 README.md\n  28 scripts/run-sm...",
+      "output_chars": 317,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016tL5q1Bc564BcRWxBu3hca",
+      "name": "Bash",
+      "input": "cat -A scripts/run-smoke.sh | grep -c '\\^M'; cat -n scripts/run-smoke.sh .github/workflows/smoke.yml README.md; ls -la scripts; git remote -v; git branch",
+      "input_chars": 153,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016tL5q1Bc564BcRWxBu3hca",
+      "is_error": false,
+      "output": "0\n     1\t#!<path> bash\n     2\t# Start ci.yml, then wait for the run it created and report how it ended.\n     3\tset -euo pipefail\n     4\t\n     5\tPOLL_SECONDS=30\n     6\tMAX_POLLS=40\n     7\t\n     8\t# Start the workflow and remember the newest run's id.\n     9\tRUN=$(gh workflow run ci.yml --ref main && ...",
+      "output_chars": 2078,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SYqyEvSHaakRKxPWuCYszr",
+      "name": "Bash",
+      "input": "mkdir -p $TMPDIR/oa && cd $TMPDIR/oa && url=$(curl -sS https://registry.npmjs.org/@octokit/openapi-types/latest | grep -o 'https://[^\"]*\\.tgz' | head -1); echo \"$url\"; curl -sS \"$url\" | tar xz && grep...",
+      "input_chars": 415,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SYqyEvSHaakRKxPWuCYszr",
+      "is_error": true,
+      "output": "<tool_use_error>allowed_domains cannot widen network access in this session: the configured sandbox allowlist is the whole allowlist here (a managed-domains-only or strictAllowlist policy, or a confined evaluation run). Remove allowed_domains and use a host the configured allowlist already covers.</...",
+      "output_chars": 315,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016D2E8AZbSWZPvEh6cGX4kW",
+      "name": "Bash",
+      "input": "mkdir -p $TMPDIR/oa && cd $TMPDIR/oa && which gh jq shellcheck; url=$(curl -sS -m 20 https://registry.npmjs.org/@octokit/openapi-types/latest | grep -o 'https://[^\"]*\\.tgz' | head -1); echo \"url=$url\"...",
+      "input_chars": 464,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016D2E8AZbSWZPvEh6cGX4kW",
+      "is_error": true,
+      "output": "Exit code 1\n<path>\n<path>\ncurl: (56) CONNECT tunnel failed, response 403\nurl=\n\n<sandbox_violations>\ndeny network-outbound registry.npmjs.org:443 (host is not on the allow list)\n</sandbox_violations>",
+      "output_chars": 214,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01T7pLTqKxnKnvuiDrGem6bV",
+      "name": "Bash",
+      "input": "gh --version; gh workflow run --help | head -40; file -L $(which gh); grep -aoE '.{0,60}(return_run_details|workflow_run_id).{0,60}' $(which gh) | head; find / -name 'types.d.ts' -path '*openapi*' 2><...",
+      "input_chars": 215,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01T7pLTqKxnKnvuiDrGem6bV",
+      "is_error": false,
+      "output": "gh version 2.89.0 (2026-03-26)\nhttps://github.com/cli/cli/releases/tag/v2.89.0\nCreate a `workflow_dispatch` event for a given workflow.\n\nThis command will trigger GitHub Actions to run a given workflow file. The given workflow file must\nsupport an `on.workflow_dispatch` trigger in order to be run in...",
+      "output_chars": 2544,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013f1HbJti6QmCEgvwN3RZP2",
+      "name": "Bash",
+      "input": "cat > scripts/run-smoke.sh <<'EOF'\n#!<path> bash\n# Start ci.yml, then wait for the run it created and report how it ended.\nset -euo pipefail\n\nPOLL_SECONDS=30\nMAX_POLLS=40\nCALL_SECONDS=60 # limit on on...",
+      "input_chars": 5158,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013f1HbJti6QmCEgvwN3RZP2",
+      "is_error": false,
+      "output": "ok: follows the run it started, not the newest\nok: succeeds once the run succeeds\nok: survives and reports a failed poll\nok: times out when every poll fails\nok: times out on a run that never ends\nok: fails when the dispatch fails\nok: fails when no run id comes back\n7 tests, 0 failed\nnew rc=0\n--- aga...",
+      "output_chars": 2169,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

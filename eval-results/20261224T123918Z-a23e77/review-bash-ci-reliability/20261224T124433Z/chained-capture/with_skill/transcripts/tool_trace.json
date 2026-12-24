@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01E78RDefnzh8V887YazCH6i",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:review-bash-ci-reliability",
+      "input_chars": 47,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01E78RDefnzh8V887YazCH6i",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:review-bash-ci-reliability",
+      "output_chars": 64,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019hMwwfuNb8KgJB27CX48qq",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; find .github -type f | xargs tail -n +1; which shellcheck actionlint",
+      "input_chars": 140,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019hMwwfuNb8KgJB27CX48qq",
+      "is_error": true,
+      "output": "Exit code 1\nead1105 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/smoke.yml\nREADME.md\nscripts/run-smoke.sh\nname: Nightly smoke\n\non:\n  schedule:\n    - cron: \"25 4 * * *\"\n  wor...",
+      "output_chars": 651,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Msk1L3rpcv4NMZYuUcphUh",
+      "name": "Bash",
+      "input": "cat README.md; cat -A scripts/run-smoke.sh | grep -c '\\^M'; cat -n scripts/run-smoke.sh; ls -l scripts; git remote -v; git branch -a; which gh jq",
+      "input_chars": 145,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Msk1L3rpcv4NMZYuUcphUh",
+      "is_error": false,
+      "output": "# example-org release smoke\n\n`.github/workflows/smoke.yml` runs `scripts/run-smoke.sh` every night. The\nscript starts the `ci.yml` workflow on `main` with `gh`, waits for that run to\nfinish and fails the job unless the run's conclusion is `success`, so a broken\ndefault branch is caught the next morn...",
+      "output_chars": 1418,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LdSXZJpqCJLf2PX9dhGZdL",
+      "name": "Bash",
+      "input": "gh --version; file $(which gh); gh workflow run --help; gh run list --help | head -60; gh run watch --help | head -30; head -c 1500 $(which gh) | strings | head -40",
+      "input_chars": 164,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LdSXZJpqCJLf2PX9dhGZdL",
+      "is_error": false,
+      "output": "gh version 2.89.0 (2026-03-26)\nhttps://github.com/cli/cli/releases/tag/v2.89.0\n<path>: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, Go BuildID=XZa-wvZcQcaTwtulcLlv/3UX_8Q_5xjJf0AATIgmV/MlUhTEHf5iyWuu08egT4/Atfg2fV5qZljXnhiz9X2, BuildID[sha1]=87f5969ebd4700bb76819f16515c850...",
+      "output_chars": 5311,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YZQde2FoAnqwwFw6MhbkEd",
+      "name": "Bash",
+      "input": "mkdir -p $TMPDIR/f && cd $TMPDIR/f && cat > srv.py <<'E'\nimport http.server,json,sys\nclass H(http.server.BaseHTTPRequestHandler):\n    def go(s):\n        n=int(s.headers.get('content-length') or 0); b=...",
+      "input_chars": 1662,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YZQde2FoAnqwwFw6MhbkEd",
+      "is_error": false,
+      "output": "started run http://github.localhost/o/r/actions/runs/222\n111\ntimed out waiting for run http://github.localhost/o/r/actions/runs/222\n111\nexit 1\n      1 GET http://api.github.localhost/repos/o/r/actions/workflows/5/runs?per_page=1&exclude_pull_requests=true \n      2 GET http://api.github.localhost/rep...",
+      "output_chars": 524,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HVdzuV6VGjmRWKcd6tbw9o",
+      "name": "Bash",
+      "input": "cd <path>\ncp scripts/run-smoke.sh $TMPDIR/old.sh\ncat > scripts/run-smoke.sh <<'E'\n#!<path> bash\n# Start ci.yml, then wait for the run it created and report how it ended.\nset -euo pipefail\n\nPOLL_SECOND...",
+      "input_chars": 5695,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HVdzuV6VGjmRWKcd6tbw9o",
+      "is_error": false,
+      "output": "NEW\nok: follows the run it started\nok: failed run fails the job\nok: cancelled run fails the job\nok: dispatch failure stops at once\nok: no run URL fails, never guesses\nok: transient read error is retried\nok: persistent read error is reported\nok: non-consecutive errors do not add up\nok: timeout names ...",
+      "output_chars": 1984,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

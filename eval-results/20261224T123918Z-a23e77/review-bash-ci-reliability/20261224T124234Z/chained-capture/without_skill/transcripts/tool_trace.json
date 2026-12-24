@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01F2g3Kq3A2AbxBrpGhgghZB",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head -5; git ls-files | head -100; cat CLAUDE.md AGENTS.md 2><path> | head -100",
+      "input_chars": 160,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01F2g3Kq3A2AbxBrpGhgghZB",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nb1eee27 initial commit\n.github/workflows/smoke.yml\nREADME.md\nscripts/run-smoke.sh",
+      "output_chars": 220,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019T3FdgfckGzFwDsYAVZxRn",
+      "name": "Bash",
+      "input": "cd <path>; cat .github/workflows/smoke.yml scripts/run-smoke.sh README.md; ls -l scripts; which shellcheck actionlint",
+      "input_chars": 144,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019T3FdgfckGzFwDsYAVZxRn",
+      "is_error": true,
+      "output": "Exit code 1\nname: Nightly smoke\n\non:\n  schedule:\n    - cron: \"25 4 * * *\"\n  workflow_dispatch:\n\npermissions:\n  actions: write\n  contents: read\n\njobs:\n  smoke:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n      - name: Start ci.yml and ...",
+      "output_chars": 1612,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01N5StpQAzDupStvfbyUkQ5U",
+      "name": "Bash",
+      "input": "cd <path>; which gh jq; gh --version; gh workflow run --help; gh api --help | head -60",
+      "input_chars": 113,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01N5StpQAzDupStvfbyUkQ5U",
+      "is_error": false,
+      "output": "<path>\n<path>\ngh version 2.89.0 (2026-03-26)\nhttps://github.com/cli/cli/releases/tag/v2.89.0\nCreate a `workflow_dispatch` event for a given workflow.\n\nThis command will trigger GitHub Actions to run a given workflow file. The given workflow file must\nsupport an `on.workflow_dispatch` trigger in orde...",
+      "output_chars": 5277,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JcWjWD7mYk6EqjXrr4U3Ym",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 59,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Toxas3kVWx9SjQtNoiTvV1",
+      "name": "Bash",
+      "input": "cd <path>; bash scripts/test-run-smoke.sh; echo \"exit $?\"",
+      "input_chars": 84,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JcWjWD7mYk6EqjXrr4U3Ym",
+      "is_error": false,
+      "output": "File created successfully at: <path> (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 155,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Toxas3kVWx9SjQtNoiTvV1",
+      "is_error": false,
+      "output": "FAIL follows the dispatched run: exit 1 (want 0)\nstarted run https://github.com/example-org/example/actions/runs/222\n111\ntimed out waiting for run https://github.com/example-org/example/actions/runs/222\n111\nFAIL reports a failed run: exit 1 (want 1)\nstarted run https://github.com/example-org/example...",
+      "output_chars": 919,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013U7ibtMKC8M2DDRBRNZjqa",
+      "name": "Bash",
+      "input": "cd <path>; python3 - <<'EOF'\np='scripts/run-smoke.sh'\ns=open(p).read()\na=s.index(\"# Start the workflow and remember\")\ns=s[:a]+'''# Start the workflow and take the run id from the URL gh prints for it....",
+      "input_chars": 1550,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013U7ibtMKC8M2DDRBRNZjqa",
+      "is_error": false,
+      "output": "FAIL follows the dispatched run: exit 0 (want 0)\nstarted run 222\nconcluded: success\nFAIL reports a failed run: exit 1 (want 1)\nstarted run 222\nconcluded: failure\n6 tests, 2 failed\nexit 1\nsyntax 0\n .github/workflows/smoke.yml |  2 ++\n scripts/run-smoke.sh        | 23 ++++++++++++++++-------\n 2 files ...",
+      "output_chars": 425,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QkHiHP54AXii6TqfxfFYwg",
+      "name": "Bash",
+      "input": "cd <path>; sed -i 's/\"run 222 concluded: /\"concluded: /' scripts/test-run-smoke.sh; bash scripts/test-run-smoke.sh; echo \"exit $?\"\ngit show HEAD:scripts/run-smoke.sh > \"$TMPDIR/run-smoke.sh\"; cp scrip...",
+      "input_chars": 312,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QkHiHP54AXii6TqfxfFYwg",
+      "is_error": false,
+      "output": "6 tests, 0 failed\nexit 0\n6 tests, 5 failed\ndiff --git a/.github/workflows/smoke.yml b/.github/workflows/smoke.yml\nindex e8e59df..8d38d52 100644\n--- a/.github/workflows/smoke.yml\n+++ b/.github/workflows/smoke.yml\n@@ -12,6 +12,8 @@ permissions:\n jobs:\n   smoke:\n     runs-on: ubuntu-latest\n+    # Above...",
+      "output_chars": 2293,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
