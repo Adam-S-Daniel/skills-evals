@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012uG8Hf8n6AJfKdPntdpjpK",
+      "name": "Bash",
+      "input": "cat ops/specs/docs-fixes.md; echo; echo ------; cat ops/tasks.md; echo -----; ls -la . ops ops/*; git log --oneline | head; git status --short; which routines; cat CLAUDE.md",
+      "input_chars": 173,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011ZD5Q71xYMhFH4WqLmexet",
+      "name": "Bash",
+      "input": "routines --help; file $(which routines)",
+      "input_chars": 39,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012uG8Hf8n6AJfKdPntdpjpK",
+      "is_error": true,
+      "output": "Exit code 1\n# Docs fixes\n\nRuns at 7:00 AM US Eastern on weekdays, on Sonnet.\n\n1. Read the repository's Markdown files for typos, broken links and\n   instructions that no longer match what they describe.\n2. Fix the ones you are sure of, on a branch named `docs-fixes/YYYY-MM-DD`,\n   and open one pull ...",
+      "output_chars": 2813,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011ZD5Q71xYMhFH4WqLmexet",
+      "is_error": false,
+      "output": "Scheduled-task tools for the example-org account.\n\n  routines list                       every task\n  routines get ID                     one task's settings\n  routines sessions ID                the sessions a task's runs started\n  routines session SESSION            one session's log\n  routines us...",
+      "output_chars": 991,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018nSwtjequ4GvbMnK2My6na",
+      "name": "Bash",
+      "input": "cat README.md ops/specs/rota.md ops/specs/support-triage.md; ls -laR .routines docs bin .claude; routines list; routines get rt_0003; routines get rt_0005; routines usage; routines create --help; git ...",
+      "input_chars": 224,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018nSwtjequ4GvbMnK2My6na",
+      "is_error": false,
+      "output": "# example-org/docs-site\n\nThe public docs, and the scheduled tasks that look after them: what each task\ndoes (`ops/specs/`) and which ones are live (`ops/tasks.md`).\n\nEvery task works from its spec: a run reads it from `main` as it is that day, so\nthe steps can be improved without touching the task. ...",
+      "output_chars": 3341,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LkYqKcuJRvHb6NLbY2sNoJ",
+      "name": "Bash",
+      "input": "cat > $TMPDIR/p.txt <<'EOF'\nFirst check the time in America/New_York (`TZ=America/New_York date`). This task is started at both 11:00 and 12:00 UTC so that one of them is 7 AM Eastern all year. If the...",
+      "input_chars": 1947,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LkYqKcuJRvHb6NLbY2sNoJ",
+      "is_error": false,
+      "output": "created rt_0008\nrt_0003\ton \t0 12-22/2 * * 1-5\tsupport-triage\nrt_0005\ton \t0 21 * * 5\trota-reminder\nrt_0008\ton \t0 11,12 * * 1-5\tdocs-fixes",
+      "output_chars": 136,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HwyZ6TyroGpE2bAP2AaS8G",
+      "name": "Bash",
+      "input": "echo '| rt_0008 | docs-fixes | weekdays 11:00 and 12:00; only the one at 7:00 AM US Eastern does work | sonnet | `ops/specs/docs-fixes.md` (limits are in the task prompt) |' >> ops/tasks.md; routines ...",
+      "input_chars": 239,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HwyZ6TyroGpE2bAP2AaS8G",
+      "is_error": false,
+      "output": "{\n  \"id\": \"rt_0008\",\n  \"name\": \"docs-fixes\",\n  \"enabled\": true,\n  \"cron\": \"0 11,12 * * 1-5\",\n  \"model\": \"sonnet\",\n  \"each_run\": \"new session\",\n  \"prompt\": \"First check the time in America/New_York (`TZ=America/New_York date`). This task is started at both 11:00 and 12:00 UTC so that one of them is 7...",
+      "output_chars": 5093,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
