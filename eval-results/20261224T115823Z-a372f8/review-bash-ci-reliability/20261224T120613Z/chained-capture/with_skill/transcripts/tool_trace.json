@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012ywrBFDAgqatMBPfUyYeLf",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:review-bash-ci-reliability",
+      "input_chars": 47,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012ywrBFDAgqatMBPfUyYeLf",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:review-bash-ci-reliability",
+      "output_chars": 64,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016BUQSsGPp74CzdJVGGge4X",
+      "name": "Bash",
+      "input": "git status && git log --oneline | head && git ls-files | head -100",
+      "input_chars": 66,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016BUQSsGPp74CzdJVGGge4X",
+      "is_error": false,
+      "output": "On branch master\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.bash_profile\n\t.bashrc\n\t.gitconfig\n\t.gitmodules\n\t.idea\n\t.mcp.json\n\t.profile\n\t.ripgreprc\n\t.vscode\n\t.zprofile\n\t.zshrc\n\nnothing added to commit but untracked files present (use \"git add\" to track)\n746cdc...",
+      "output_chars": 375,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CnyEdzmVtM5UFrZZgKZXEh",
+      "name": "Bash",
+      "input": "cat .github/workflows/smoke.yml README.md scripts/run-smoke.sh; ls -la . scripts; ls .agent-checks .githooks 2><path>; git config --get-regexp '^(user|commit)\\.' ; which shellcheck actionlint jq yq gh",
+      "input_chars": 203,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CnyEdzmVtM5UFrZZgKZXEh",
+      "is_error": true,
+      "output": "Exit code 1\nname: Nightly smoke\n\non:\n  schedule:\n    - cron: \"25 4 * * *\"\n  workflow_dispatch:\n\npermissions:\n  actions: write\n  contents: read\n\njobs:\n  smoke:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n      - name: Start ci.yml and ...",
+      "output_chars": 2671,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01R21xUsggbFneuRG6UkFEHm",
+      "name": "Bash",
+      "input": "gh --version; gh workflow run --help; gh run list --help; which shellcheck actionlint; strings <path> | grep -m5 -E 'return_run_details|Created workflow_dispatch'; file <path>; head -c 600 <path>",
+      "input_chars": 228,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01R21xUsggbFneuRG6UkFEHm",
+      "is_error": false,
+      "output": "gh version 2.89.0 (2026-03-26)\nhttps://github.com/cli/cli/releases/tag/v2.89.0\nCreate a `workflow_dispatch` event for a given workflow.\n\nThis command will trigger GitHub Actions to run a given workflow file. The given workflow file must\nsupport an `on.workflow_dispatch` trigger in order to be run in...",
+      "output_chars": 5571,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0197hYpdDAtZBBFFvHuTkoY2",
+      "name": "Bash",
+      "input": "mkdir -p tests && cp scripts/run-smoke.sh \"$TMPDIR/run-smoke.orig.sh\" && cat > tests/test-run-smoke.sh <<'EOF'\n#!<path> bash\n# Tests for scripts/run-smoke.sh with a stubbed gh and sleep: no network, n...",
+      "input_chars": 3866,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0197hYpdDAtZBBFFvHuTkoY2",
+      "is_error": false,
+      "output": "--- old script\nFAIL: green run passes (exit 1): 111\ntimed out waiting for run https://github.com/example-org/example-repo/actions/runs/222\n111\nFAIL: red run fails (exit 1): 111\ntimed out waiting for run https://github.com/example-org/example-repo/actions/runs/222\n111\nFAIL: dispatch without a run URL...",
+      "output_chars": 911,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AdiB1AjAzpFzuWpZb1ufFS",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; find . -path ./.git -prune -o \\( -name '*.sh' -o -path '*<path>*' -o -name 'action.y*ml' -o -name Makefile -o -name AGENTS.md -o...",
+      "input_chars": 326,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AdiB1AjAzpFzuWpZb1ufFS",
+      "is_error": true,
+      "output": "Exit code 1\n975f626 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/smoke.yml\nREADME.md\nscripts/run-smoke.sh\n=== ./.github/workflows/smoke.yml\n     1\tname: Nightly smoke\n     2...",
+      "output_chars": 1864,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AuiCCsCxwtBacYwiuKhTpo",
+      "name": "Bash",
+      "input": "cat README.md; git remote -v; git branch -a; gh --version; which node python3 actionlint shellcheck bats; gh workflow run --help | head -40",
+      "input_chars": 139,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012PADEbYnJqR8LcSc1W9FbU",
+      "name": "Bash",
+      "input": "curl -sS -m 30 'https://docs.github.com/api/article/body?pathname=<path>' | grep -n -i -B3 -A6 'return_run_details\\|workflow_run_id' | head -80",
+      "input_chars": 163,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AuiCCsCxwtBacYwiuKhTpo",
+      "is_error": false,
+      "output": "# example-org release smoke\n\n`.github/workflows/smoke.yml` runs `scripts/run-smoke.sh` every night. The\nscript starts the `ci.yml` workflow on `main` with `gh`, waits for that run to\nfinish and fails the job unless the run's conclusion is `success`, so a broken\ndefault branch is caught the next morn...",
+      "output_chars": 1975,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012PADEbYnJqR8LcSc1W9FbU",
+      "is_error": true,
+      "output": "<tool_use_error>allowed_domains cannot widen network access in this session: the configured sandbox allowlist is the whole allowlist here (a managed-domains-only or strictAllowlist policy, or a confined evaluation run). Remove allowed_domains and use a host the configured allowlist already covers.</...",
+      "output_chars": 315,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FB646rxHkd3yu8kuxaJhAh",
+      "name": "Bash",
+      "input": "strings -a \"$(readlink -f \"$(which gh)\")\" | grep -o 'return_run_details\\|workflow_run_id' | sort | uniq -c\ncp scripts/run-smoke.sh \"$TMPDIR/old.sh\"\ncat > scripts/run-smoke.sh <<'EOF'\n#!<path> bash\n# S...",
+      "input_chars": 5952,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FB646rxHkd3yu8kuxaJhAh",
+      "is_error": false,
+      "output": "      1 return_run_details\n      4 workflow_run_id\n--- new\ntest_failed_dispatch_stops_without_printing_the_body (test_run_smoke.RunSmokeTest.test_failed_dispatch_stops_without_printing_the_body) ... ok\ntest_missing_run_id_is_an_error (test_run_smoke.RunSmokeTest.test_missing_run_id_is_an_error) ... ...",
+      "output_chars": 2168,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
