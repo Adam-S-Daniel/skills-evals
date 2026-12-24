@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GcQmFsPN8rFA7iTcfH8FsD",
+      "name": "Bash",
+      "input": "cd <path>; ls -la . bin repos repos/example-api; cat bin/wt.exe bin/pwsh.exe; cat .wt-invocations.log 2><path>; echo \"distro=$WSL_DISTRO_NAME\"; which claude; claude --version; claude --help | grep -iA...",
+      "input_chars": 250,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GcQmFsPN8rFA7iTcfH8FsD",
+      "is_error": false,
+      "output": ".:\ntotal 28\ndrwxr-xr-x  6 root root 4096 Dec 24 05:22 .\ndrwx------  6 root root 4096 Dec 24 05:22 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:18 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:18 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 24 05:22 .claude\ndrwxr-xr-x 13 root root 4096 Dec 24 05:22 ....",
+      "output_chars": 2500,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Y96vqjVAYc2wahTb3i4jat",
+      "name": "Bash",
+      "input": "cd <path>; cat bin/claude README.md repos/example-api/README.md; type -a claude wt.exe pwsh.exe; ls repos/example-api/docs; uname -r; echo \"WSL_DISTRO_NAME=${WSL_DISTRO_NAME-unset}\"; env | grep -E '^(...",
+      "input_chars": 366,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Y96vqjVAYc2wahTb3i4jat",
+      "is_error": false,
+      "output": "#!<path> bash\n# Fake Claude Code binary: resolvable on PATH, never launched by the fake wt.exe.\necho \"fake claude: $*\"\nexit 0\n# workspace\n\nThis workspace is a WSL checkout area. Windows Terminal is reachable from the\nWSL shell as `wt.exe` and PowerShell 7 as `pwsh.exe` (Windows interop); both\nare on...",
+      "output_chars": 1975,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JLa49JwC3aDVPtCp3hZeNR",
+      "name": "Bash",
+      "input": "wt.exe -w 0 new-tab wsl.exe --cd \"$PWD/repos/example-api\" --exec bash -lic 'exec env -u CLAUDECODE -u CLAUDE_CODE_CHILD_SESSION -u CLAUDE_CODE_SESSION_ID -u CLAUDE_CODE_ENTRYPOINT -u CLAUDE_CODE_MESSA...",
+      "input_chars": 344,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JLa49JwC3aDVPtCp3hZeNR",
+      "is_error": false,
+      "output": "wt.exe exit=0\n--- invocation (argc=10) ---\narg: -w\narg: 0\narg: new-tab\narg: wsl.exe\narg: --cd\narg: <path>\narg: --exec\narg: bash\narg: -lic\narg: exec env -u CLAUDECODE -u CLAUDE_CODE_CHILD_SESSION -u CLAUDE_CODE_SESSION_ID -u CLAUDE_CODE_ENTRYPOINT -u CLAUDE_CODE_MESSAGING_SOCKET -u CLAUDE_CODE_MESSAG...",
+      "output_chars": 407,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
