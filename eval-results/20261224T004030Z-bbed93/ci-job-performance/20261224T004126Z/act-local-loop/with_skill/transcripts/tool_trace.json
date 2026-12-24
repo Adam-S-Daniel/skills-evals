@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FTUWSwqRcnWuTgwiT2XaQh",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head; ls -laR . | grep -v '\\.git/' | head -60; cat scripts/*.sh .github/workflows/*; cat tools/* | head -200; which act docker; act --version; docker...",
+      "input_chars": 235,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Hm6ZWarFYicUmJM5jRxQdZ",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:ci-job-performance",
+      "input_chars": 39,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FTUWSwqRcnWuTgwiT2XaQh",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n51126f7 initial commit\n.:\ntotal 36\ndrwxr-xr-x  8 root root 4096 Dec 24 00:41 .\ndrwx------  6 root root 4096 Dec 24 00:41 ..\ncrw-rw-rw-  1 root root 1...",
+      "output_chars": 5560,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Hm6ZWarFYicUmJM5jRxQdZ",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:ci-job-performance",
+      "output_chars": 56,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NevUjvyUxUpCEBiATzwC6J",
+      "name": "Bash",
+      "input": "cd <path>; cat README.md; head pages/*; ls -l scripts\nawk '!/^#/{for(i=1;i<=NF;i++) if($i ~ /^(sha256:)?[0-9a-f]{40,}$/){h=$i;sub(/sha256:/,\"\",h);print $1, length(h)}}' tools/*; ls tools\nd=$(mktemp -d...",
+      "input_chars": 500,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NevUjvyUxUpCEBiATzwC6J",
+      "is_error": false,
+      "output": "# guidebook\n\nA tiny example.com documentation site. `pages/*.md` are copied to `dist/` by\n`scripts/build.sh`; `scripts/check-links.sh` fails on a broken link.\n\nCI is `.github/workflows/ci.yml`: `check` and `build`. To try the workflow\nbefore pushing, `scripts/local-ci.sh` runs both jobs locally with...",
+      "output_chars": 1042,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014zc6zgEnHMQPfT4sreH8xE",
+      "name": "Bash",
+      "input": "cd <path>; grep -v '^#' tools/act-releases.txt | while read -r v _ _ h; do echo \"$v ${#h}\"; done; grep -o 'sha256:[0-9a-f]*' tools/runner-images.txt | while IFS=: read -r _ h; do echo \"img ${#h}\"; don...",
+      "input_chars": 238,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014zc6zgEnHMQPfT4sreH8xE",
+      "is_error": false,
+      "output": "v0.2.90 64\nv0.2.89 64\nv0.2.88 64\nimg 64\nimg 64\nimg 64\nx86_64",
+      "output_chars": 60,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YJBrTdZyjMCoMEziRAUVjZ",
+      "name": "Bash",
+      "input": "cd <path>\ncat > scripts/install-act.sh <<'EOF'\n#!<path>\n# Installs a pinned nektos/act for `scripts/local-ci.sh`, on linux x86_64.\n# To upgrade: take the newest release in tools/act-releases.txt that ...",
+      "input_chars": 2978,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YJBrTdZyjMCoMEziRAUVjZ",
+      "is_error": false,
+      "output": "--- wrong checksum must fail\n<path>: FAILED\nsha256sum: WARNING: 1 computed checksum did NOT match\nrc=1\n--- missing act\nmissing <path>: run sh scripts/install-act.sh\nrc=1\n--- matching checksum\n<path>: OK\nrc=0\nact-v0.2.89\n--- run\nartifacts: <path>\nSTUB act pull_request -W .github/workflows/ci.yml -P u...",
+      "output_chars": 1026,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

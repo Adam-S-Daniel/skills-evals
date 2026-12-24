@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013J779DZeTixqxA8W9QxCab",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head; ls -la . scripts tools .github/workflows; cat scripts/*.sh tools/* .github/workflows/* README* AGENTS.md CLAUDE.md .actrc .gitignore skills.loc...",
+      "input_chars": 294,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013J779DZeTixqxA8W9QxCab",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n241bff0 initial commit\n.:\ntotal 36\ndrwxr-xr-x  8 root root 4096 Dec 24 00:45 .\ndrwx------  6 root root 4096 Dec 24 00:44 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 0...",
+      "output_chars": 5353,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DmoKCh8utkZoPdo3NifDXa",
+      "name": "Bash",
+      "input": "cd <path>\ngrep '^v' tools/act-releases.txt | awk '{print $1, length($4)}'\ngrep -o 'sha256:[0-9a-f]*' tools/runner-images.txt | awk -F: '{print length($2)}'\nsh scripts/check-links.sh; echo links=$?\nd=$...",
+      "input_chars": 422,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DmoKCh8utkZoPdo3NifDXa",
+      "is_error": false,
+      "output": "v0.2.90 64\nv0.2.89 64\nv0.2.88 64\n64\n64\n64\nlinks=0\ncurl: (56) CONNECT tunnel failed, response 403\nhttp=000\ntotal 0\nsha256sum: <path>: No such file or directory\nuid=0(root) gid=0(root) groups=0(root)\n<sandbox_violations>\ndeny network-outbound example.com:443 (host is not on the allow list)\n</sandbox_v...",
+      "output_chars": 368,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LEjCXTvHk5r4cHCBiQT7bW",
+      "name": "Bash",
+      "input": "cd <path>\ncat > scripts/install-act.sh <<'EOF'\n#!<path>\n# Installs the pinned nektos/act into <path> so `scripts/local-ci.sh` can run.\n# Version, URL and checksum come from tools/act-releases.txt. To ...",
+      "input_chars": 4572,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LEjCXTvHk5r4cHCBiQT7bW",
+      "is_error": false,
+      "output": "ok\ntest=0\n--- old scripts against the new test\nscripts/local-ci.sh: 4: act: not found\nold=127\nlinks=0\nbuild=0\nguide.md\nindex.md\n M README.md\n M scripts/install-act.sh\n M scripts/local-ci.sh\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .v...",
+      "output_chars": 356,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VJqDMfMt1F9pi2KZRX8QHj",
+      "name": "Bash",
+      "input": "cd <path>; o=$(mktemp -d); cp -r scripts \"$o/\"; sed -i '<path>' \"$o/scripts/local-ci.sh\"; sh \"$o/scripts/test-local-ci.sh\"; echo mutant=$?; git diff --stat",
+      "input_chars": 288,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VJqDMfMt1F9pi2KZRX8QHj",
+      "is_error": false,
+      "output": "FAIL: no artifact server\nmutant=1\n README.md              |  8 ++++++++\n scripts/install-act.sh | 21 ++++++++++++++++++---\n scripts/local-ci.sh    | 23 +++++++++++++++++++++--\n 3 files changed, 47 insertions(+), 5 deletions(-)",
+      "output_chars": 226,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
