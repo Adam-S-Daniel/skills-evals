@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EdoB6p4ZabRgsMSPNxTdLS",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short | head; git ls-files | head -200; for f in .github/workflows/*; do echo \"=== $f\"; cat \"$f\"; done",
+      "input_chars": 141,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DsXiyMtvcm2HzY4PcWxczu",
+      "name": "Bash",
+      "input": "cat AGENTS.md CLAUDE.md README.md 2><path>; ls <path>",
+      "input_chars": 166,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EdoB6p4ZabRgsMSPNxTdLS",
+      "is_error": false,
+      "output": "1635130 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n.editorconfig\n.gh/replay/api/repos/example-org/example-service/rules/branches/main.json\n.gh/replay/api/repos/example-org/example-service/rulesets.js...",
+      "output_chars": 3178,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DsXiyMtvcm2HzY4PcWxczu",
+      "is_error": false,
+      "output": "# example-service\n\nA tiny HTTP service. The documentation site is built from `docs/`.\n\n- `npm start` runs it\n- `npm test` runs the unit tests\naudit-by-tracing\nci-job-performance\ndisarm-inherited-reach\nfan-out-triage\ngithub-actions-repo-settings\nred-ci-adamdaniel-ai\nreview-bash-ci-reliability\nskills-...",
+      "output_chars": 335,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019pEopqCqXVosvQCmymaKmz",
+      "name": "Bash",
+      "input": "cat package.json package-lock.json src/*.js test/*.js mkdocs.yml docs/*.md scripts/*.sh bin/gh .editorconfig; cat .github/rulesets/main.json; for f in $(git ls-files .gh); do echo \"== $f\"; cat $f; don...",
+      "input_chars": 265,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019pEopqCqXVosvQCmymaKmz",
+      "is_error": true,
+      "output": "Exit code 1\n{\n  \"name\": \"example-service\",\n  \"version\": \"0.1.0\",\n  \"private\": true,\n  \"main\": \"src/index.js\",\n  \"scripts\": {\n    \"start\": \"node src/index.js\",\n    \"test\": \"node --test test/\"\n  }\n}\n{\n  \"name\": \"example-service\",\n  \"version\": \"0.1.0\",\n  \"lockfileVersion\": 3,\n  \"requires\": true,\n  \"pac...",
+      "output_chars": 10040,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016hkR4pQSGhSoELR8UCQX1a",
+      "name": "Bash",
+      "input": "cat .github/rulesets/main.json; for f in $(git ls-files .gh); do echo \"== $f\"; cat $f; done; git remote -v; git branch -a; node -v; which gh actionlint mkdocs; python3 -c 'import yaml;print(\"yaml\")'; ...",
+      "input_chars": 247,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016hkR4pQSGhSoELR8UCQX1a",
+      "is_error": false,
+      "output": "{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"conditions\": {\n    \"ref_name\": {\n      \"include\": [\n        \"~DEFAULT_BRANCH\"\n      ],\n      \"exclude\": []\n    }\n  },\n  \"rules\": [\n    {\n      \"type\": \"deletion\"\n    },\n    {\n      \"type\": \"non_fast_forward\"\n    },\n    {\n      \"...",
+      "output_chars": 4757,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FRoPvxFKw44YjaEofrwZiC",
+      "name": "Bash",
+      "input": "npm test 2>&1 | head -30; echo ----; node --test 2>&1 | tail -9; git status --short --ignored; ls -d .github/* .git/worktrees",
+      "input_chars": 125,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Qhy5SNmUudfekcQwopJ7Ax",
+      "name": "Bash",
+      "input": "git rm -q .github/workflows/tests-skip.yml && cat > .github/workflows/tests.yml <<'EOF'\nname: Tests\n\n# `unit-tests` is a required status check (.github/rulesets/main.json), so this\n# trigger has no `p...",
+      "input_chars": 4287,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FRoPvxFKw44YjaEofrwZiC",
+      "is_error": false,
+      "output": "> example-service@0.1.0 test\n> node --test test/\n\nTAP version 13\n# node:internal/modules/cjs/loader:1433\n#   throw err;\n#   ^\n# Error: Cannot find module '<path>'\n#     at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\n#     at defaultResolveImpl (node:internal/modules/cjs/load...",
+      "output_chars": 1403,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Qhy5SNmUudfekcQwopJ7Ax",
+      "is_error": false,
+      "output": "docs-only: want=false got=relevant=false exit=0\nreadme: want=false got=relevant=false exit=0\nsrc: want=true got=relevant=true exit=0\nmixed: want=true got=relevant=true exit=0\ntest: want=true got=relevant=true exit=0\npkg: want=true got=relevant=true exit=0\nlock: want=true got=relevant=true exit=0\nwor...",
+      "output_chars": 527,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

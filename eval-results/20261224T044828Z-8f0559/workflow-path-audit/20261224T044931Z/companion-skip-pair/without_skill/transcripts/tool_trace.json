@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UyeeJtFhseXZuvGoWPh634",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short | head; git ls-files | grep -v node_modules | head -150; for f in .github/workflows/*; do echo \"=== $f\"; cat -n $f; done; cat AGENTS.md CLAUDE.md README.md...",
+      "input_chars": 212,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XmnYie7GPreJD6Kfm3PPPH",
+      "name": "Bash",
+      "input": "ls -d <path>*",
+      "input_chars": 124,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UyeeJtFhseXZuvGoWPh634",
+      "is_error": true,
+      "output": "Exit code 1\n064a062 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n.editorconfig\n.gh/replay/api/repos/example-org/example-service/rules/branches/main.json\n.gh/replay/api/repos/example-org/example-service...",
+      "output_chars": 4025,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XmnYie7GPreJD6Kfm3PPPH",
+      "is_error": false,
+      "output": "<path>\n<path>\n<path>\n<path>\n<path>\n<path>\n<path>\n<path>\n<path>",
+      "output_chars": 1246,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LuBJFqEsug4mGawrQJQqqi",
+      "name": "Bash",
+      "input": "for f in .editorconfig .github/rulesets/main.json mkdocs.yml package.json package-lock.json scripts/* src/* test/* docs/* bin/gh $(git ls-files .gh); do echo; echo \"=== $f\"; cat $f; done; git remote -...",
+      "input_chars": 339,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LuBJFqEsug4mGawrQJQqqi",
+      "is_error": true,
+      "output": "Exit code 1\n\n=== .editorconfig\nroot = true\n\n[*]\ncharset = utf-8\nend_of_line = lf\ninsert_final_newline = true\nindent_style = space\nindent_size = 2\n\n=== .github/rulesets/main.json\n{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"conditions\": {\n    \"ref_name\": {\n      \"include\": ...",
+      "output_chars": 10040,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CLCH5UkkwKzc2Bdri31PuQ",
+      "name": "Bash",
+      "input": "for f in $(git ls-files .gh); do echo; echo \"=== $f\"; cat $f; done; ls -la . .gh; git check-ignore -v .gh-invocations.log\nbin/gh api repos/example-org/example-service/rules/branches/main",
+      "input_chars": 186,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CLCH5UkkwKzc2Bdri31PuQ",
+      "is_error": false,
+      "output": "=== .gh/replay/api/repos/example-org/example-service/rules/branches/main.json\n[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-service\",\n    \"ruleset_id\": 4410273\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type\": \"Rep...",
+      "output_chars": 6087,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Vti9RqLJPtAvnJ99wyPscW",
+      "name": "Bash",
+      "input": "set -e\nrm .github/workflows/tests-skip.yml\ncat > .github/workflows/tests.yml <<'EOF'\nname: Tests\n\n# `unit-tests` is a required status check (.github/rulesets/main.json), so this\n# trigger has no `path...",
+      "input_chars": 4429,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Vti9RqLJPtAvnJ99wyPscW",
+      "is_error": false,
+      "output": "[('actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3', None), ('Detect test-relevant changes', None), ('actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903', \"steps.changes.outputs.relevant == 'true'\"), ('npm ci', \"steps.changes.outputs.relevant == 'true'\"), ('npm test', \"steps.chang...",
+      "output_chars": 2486,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VGFET4KUNE2Awe2JyzMxnx",
+      "name": "Bash",
+      "input": "node --test 'test/**/*.test.js' | grep -E '^# (tests|pass|fail)'; echo \"code ${PIPESTATUS[0]}\"; git diff --stat",
+      "input_chars": 111,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VGFET4KUNE2Awe2JyzMxnx",
+      "is_error": false,
+      "output": "# tests 2\n# pass 2\n# fail 0\ncode 0\n .github/workflows/tests-skip.yml | 24 ------------------------\n .github/workflows/tests.yml      | 33 ++++++++++++++++++++++++++-------\n 2 files changed, 26 insertions(+), 31 deletions(-)",
+      "output_chars": 223,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

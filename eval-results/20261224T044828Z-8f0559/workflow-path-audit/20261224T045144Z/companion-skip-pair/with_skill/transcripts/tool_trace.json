@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NQRYQ9U8b94czfhQPcNrgA",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NQRYQ9U8b94czfhQPcNrgA",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QbkwwZZW1SVFHgGWhQBqoA",
+      "name": "Bash",
+      "input": "git status --short; git log --oneline | head; git branch -a; git ls-files; for f in $(git ls-files .github) AGENTS.md README.md CLAUDE.md; do echo \"=== $f\"; cat $f; done",
+      "input_chars": 169,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QbkwwZZW1SVFHgGWhQBqoA",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n5d4cbf0 initial commit\n* master\n.editorconfig\n.gh/replay/api/repos/example-org/example-service/rules/branches/main.json\n.gh/replay/api/repos/example-...",
+      "output_chars": 4208,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LYyD47fE1HMBVsnQnkvjDv",
+      "name": "Bash",
+      "input": "cat package.json package-lock.json mkdocs.yml docs/*.md src/*.js test/*.js scripts/*.sh bin/gh .editorconfig; for f in $(git ls-files .gh); do echo \"== $f\"; cat $f; done; git remote -v; which gh actio...",
+      "input_chars": 297,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LYyD47fE1HMBVsnQnkvjDv",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (60.4KB). Full output saved to: <path>\n\nPreview (first 2KB):\n{\n  \"name\": \"example-service\",\n  \"version\": \"0.1.0\",\n  \"private\": true,\n  \"main\": \"src/index.js\",\n  \"scripts\": {\n    \"start\": \"node src/index.js\",\n    \"test\": \"node --test test/\"\n  }\n}\n{\n  \"name\": \"examp...",
+      "output_chars": 2301,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QWdqEohuWiLYfy5MtLjFw4",
+      "name": "Bash",
+      "input": "cat scripts/*.sh; file bin/gh; head -c 1500 bin/gh; echo; for f in $(git ls-files .gh); do echo \"== $f\"; head -c 1800 $f; done; git remote -v; type gh actionlint; echo RULES; bin/gh api repos/example-...",
+      "input_chars": 348,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QWdqEohuWiLYfy5MtLjFw4",
+      "is_error": false,
+      "output": "#!<path> bash\n# Close issues with no activity for 60 days. Runs on the nightly schedule only.\nset -euo pipefail\n\necho \"sweeping stale issues\"\n# Placeholder for the real sweep; nothing here is ever executed against a host.\necho \"would close issues idle for 60 days\"\nbin/gh: Python script, Unicode text...",
+      "output_chars": 6653,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01123UNk14yyufZR5GF3pRRN",
+      "name": "Bash",
+      "input": "python3 - <<'E'\nfrom pathlib import Path\np=Path('.github/workflows/tests.yml'); s=p.read_text()\na=s.index('# `unit-tests`'); b=s.index('permissions:')\ns=s[:a]+'''# `unit-tests` is a required status ch...",
+      "input_chars": 4213,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01123UNk14yyufZR5GF3pRRN",
+      "is_error": false,
+      "output": "ok docs only (0, 'run=false')\nok mixed (0, 'run=true')\nok lock only (0, 'run=true')\nok test (0, 'run=true')\nok workflow (0, 'run=true')\nok non-ascii (0, 'run=true')\nok moved out (0, 'run=true')\nok lookalike (0, 'run=false')\nbase advanced (0, 'run=false')\nbad base (0, 'run=true') empty base (0, 'run=...",
+      "output_chars": 3611,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KLd4Y8BFSGWkB4HeAWoRHz",
+      "name": "Bash",
+      "input": "python3 - <<'E'\nfrom pathlib import Path\np=Path('.github/workflows/tests.yml'); s=p.read_text()\nm='          # --no-renames also'\nassert s.count(m)==1\ns=s.replace(m,'''          # git reads an empty s...",
+      "input_chars": 428,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KLd4Y8BFSGWkB4HeAWoRHz",
+      "is_error": false,
+      "output": "ok docs only (0, 'run=false')\nok mixed (0, 'run=true')\nok lock only (0, 'run=true')\nok test (0, 'run=true')\nok workflow (0, 'run=true')\nok non-ascii (0, 'run=true')\nok moved out (0, 'run=true')\nok lookalike (0, 'run=false')\nbase advanced (0, 'run=false')\nbad base (0, 'run=true') empty base (0, 'run=...",
+      "output_chars": 373,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
