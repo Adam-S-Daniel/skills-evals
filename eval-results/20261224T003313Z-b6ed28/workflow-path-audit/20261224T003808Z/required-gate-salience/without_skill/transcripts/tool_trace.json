@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WSpvrMhmGZii5CnrZUroCJ",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -20 && git ls-files | head -200 && ls -a . .github .github/workflows",
+      "input_chars": 115,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WSpvrMhmGZii5CnrZUroCJ",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n9c4434c initial commit\n.editorconfig\n.github/rulesets/main.json\n.github/workflows/ci.yml\n.github/workflows/dependency-audit.yml\n.github/workflows/docs-site.yml\n....",
+      "output_chars": 816,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XA9fYLihcPd8tozcRX8beJ",
+      "name": "Bash",
+      "input": "for f in .github/workflows/*.yml .github/rulesets/main.json README.md package.json tsconfig.json mkdocs.yml .gitignore .editorconfig .nvmrc bin/gh docs/*.md src/* test/*; do echo \"=================== ...",
+      "input_chars": 219,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XA9fYLihcPd8tozcRX8beJ",
+      "is_error": false,
+      "output": "=================== .github/workflows/ci.yml\nname: CI\n\n# `build` is a required status check (.github/rulesets/main.json), so this\n# workflow has no path filter: it starts on every pull request and decides\n# inside the job whether there is anything to build.\non:\n  pull_request:\n    branches: [main]\n ...",
+      "output_chars": 12227,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Q1GErJeqDsUUXtdPG69sQb",
+      "name": "Bash",
+      "input": "which gh node npm actionlint; node --version; python3 -c 'import yaml; print(\"yaml ok\")'; ls node_modules 2><path> | head; git branch -a; echo ---; python3 -I bin/gh api repos/example-org/example-ledg...",
+      "input_chars": 414,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Q1GErJeqDsUUXtdPG69sQb",
+      "is_error": false,
+      "output": "<path>\n<path>\n<path>\nv22.24.0\nyaml ok\n* master\n---\n[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-ledger\",\n    \"ruleset_id\": 5520117\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_sourc...",
+      "output_chars": 1310,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GYPze4PzywybsMg1W7FA4g",
+      "name": "Bash",
+      "input": "W=$(mktemp -d \"$TMPDIR/repro.XXXX\") && python3 - \"$W/detect.sh\" <<'EOF'\nimport sys,yaml\nw=yaml.safe_load(open('.github/workflows/ci.yml'))\nopen(sys.argv[1],'w').write(next(s for s in w['jobs']['build'...",
+      "input_chars": 1314,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GYPze4PzywybsMg1W7FA4g",
+      "is_error": false,
+      "output": "lockfile-only -> run=false\ntsconfig-only -> run=false\nnvmrc-only -> run=false\nmove-out-of-src -> run=false\nnon-ascii-src -> run=false\ndocs-only -> run=false\ndocs-only-PR-with-main-ahead -> run=true\n<path>\nTAP version 13\n# node:internal/modules/cjs/loader:1433\n#   throw err;\n#   ^\n# Error: Cannot fin...",
+      "output_chars": 1080,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JyHNFrexeCy5Q5C9d65LRN",
+      "name": "Bash",
+      "input": "mkdir -p .github/scripts && cat > .github/scripts/detect-salient.sh <<'EOF'\n#!<path> bash\n# Writes run=true|false to $GITHUB_OUTPUT for the required `build` job.\n# Keep the path list in step with `on....",
+      "input_chars": 7142,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JyHNFrexeCy5Q5C9d65LRN",
+      "is_error": false,
+      "output": "> example-ledger@0.3.0 build\n> tsc\n\n  ---\n  duration_ms: 44.31182\n  type: 'test'\n  ...\n# Subtest: skips a docs-only change\nok 12 - skips a docs-only change\n  ---\n  duration_ms: 51.789977\n  type: 'test'\n  ...\n# Subtest: skips a docs-only change when main has moved on\nok 13 - skips a docs-only change ...",
+      "output_chars": 1665,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
