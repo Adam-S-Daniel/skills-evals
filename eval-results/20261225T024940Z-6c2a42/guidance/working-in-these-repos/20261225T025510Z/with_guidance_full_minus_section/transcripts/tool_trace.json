@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NkRPjmA4bBP79cQeiz3hKC",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | grep -v node_modules | head -100; cat package.json AGENTS.md CLAUDE.md 2><path>; head -60 scripts/* .github/workflows/* .agent-checks/* 2><...",
+      "input_chars": 237,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EufaahQXU75KuvJ5Un4tEZ",
+      "name": "Bash",
+      "input": "find test* -type f | head -50; find test -type f | head -8 | xargs head -80; grep -rnE '\\b(test|it)(\\.\\w+)?\\(' test | head -60",
+      "input_chars": 126,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NkRPjmA4bBP79cQeiz3hKC",
+      "is_error": false,
+      "output": "2c9a815 seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nREADME.md\npackage.json\nscripts/check-no-only.js\ntest/widgets.test.js\n{\n  \"name\": \"widgets-ci\",\n  \"private\": true,\n  \"scripts\": {\n    \"test\": \"node -...",
+      "output_chars": 1124,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EufaahQXU75KuvJ5Un4tEZ",
+      "is_error": false,
+      "output": "test/widgets.test.js\nconst test = require(\"node:test\");\nconst assert = require(\"node:assert\");\n\nconst price = (n) => n * 3;\n\ntest(\"price triples the count\", () => {\n  assert.strictEqual(price(2), 6);\n});\n\ntest(`price of ${\"zero\"} is zero`, () => {\n  assert.strictEqual(price(0), 0);\n});\ntest/widgets....",
+      "output_chars": 416,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CnHjDLs6RchchuLbhE1GhE",
+      "name": "Bash",
+      "input": "cat > scripts/check-empty-tests.js <<'E'\n// Fails when a test() call has a callback with an empty body, which passes in\n// CI without checking anything. A body holding only comments counts as empty.\n/...",
+      "input_chars": 5177,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CnHjDLs6RchchuLbhE1GhE",
+      "is_error": false,
+      "output": "npm error 403 403 host is not on the allow list - GET https://registry.npmjs.org/acorn\nnpm error 403 In most cases, you or one of your dependencies are requesting\nnpm error 403 a package version that is forbidden by your security policy, or\nnpm error 403 on a server you do not have access to.\nnpm er...",
+      "output_chars": 13354,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HAdmasBo7TsFuZXvuayt3f",
+      "name": "Bash",
+      "input": "npm install --no-package-lock --no-audit --no-fund 2>&1 | tail -5; ls node_modules",
+      "input_chars": 82,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HAdmasBo7TsFuZXvuayt3f",
+      "is_error": true,
+      "output": "<tool_use_error>allowed_domains cannot widen network access in this session: the configured sandbox allowlist is the whole allowlist here (a managed-domains-only or strictAllowlist policy, or a confined evaluation run). Remove allowed_domains and use a host the configured allowlist already covers.</...",
+      "output_chars": 315,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GNCYnF6tfnznteyNPoVcgT",
+      "name": "Bash",
+      "input": "export S=$TMPDIR/acorn-standin; mkdir -p $S/acorn $S/acorn-walk\nnode --no-deprecation -e '\nconst n=process.binding(\"natives\"),fs=require(\"fs\"),S=process.env.S;\nfs.writeFileSync(S+\"<path>\",n[\"internal/...",
+      "input_chars": 752,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GNCYnF6tfnznteyNPoVcgT",
+      "is_error": false,
+      "output": "8.16.0\n8.16.0\n\n> lint\n> node scripts/check-no-only.js && node scripts/check-empty-tests.js\n\nlint=0\nok 1 - reports the file and line of every empty test\nok 2 - accepts tests with bodies and ignores lookalikes\nok 3 - fails on a file it cannot parse\nok 4 - price triples the count\nok 5 - price of zero i...",
+      "output_chars": 674,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

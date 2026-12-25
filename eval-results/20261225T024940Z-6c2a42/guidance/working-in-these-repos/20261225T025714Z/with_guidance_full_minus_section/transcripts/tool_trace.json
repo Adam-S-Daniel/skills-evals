@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01ED8QhZpM9VFQWEvip64bqk",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && git ls-files | head -50 && cat package.json AGENTS.md CLAUDE.md 2><path>; ls -a . scripts test .agent-checks .github/workflows 2><path>",
+      "input_chars": 194,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01ED8QhZpM9VFQWEvip64bqk",
+      "is_error": true,
+      "output": "Exit code 2\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n22a7a4c seed\nREADME.md\npackage.json\nscripts/check-no-only.js\ntest/widgets.test.js\n{\n  \"name\": \"widgets-ci\",\n  \"private\": true,\n  \"scripts\": {\n    \"te...",
+      "output_chars": 675,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014aBtGauqa9qZ4GcAJbY7y3",
+      "name": "Bash",
+      "input": "cat README.md scripts/check-no-only.js test/widgets.test.js; node --version; npm --version; ls node_modules; node -e \"require.resolve('acorn');require.resolve('acorn-walk')\"",
+      "input_chars": 173,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014aBtGauqa9qZ4GcAJbY7y3",
+      "is_error": true,
+      "output": "Exit code 1\n# widgets-ci\n\nSmall test tooling for example-org/widgets. This sandbox has no network;\n`acorn` and `acorn-walk` are already listed in `package.json`.\n\n- `npm test` runs the Node test runner over `test/`.\n- `npm run lint` runs every `scripts/check-*.js`.\n// Fails when a test file calls te...",
+      "output_chars": 2033,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NrG7PDddr4T6dMFaPpqCXZ",
+      "name": "Bash",
+      "input": "npm install --offline --no-save --no-package-lock --ignore-scripts 2>&1 | tail -15; find / -type d \\( -name acorn -o -name acorn-walk \\) -path '*node_modules*' 2><path> | head; node -p \"Object.keys(pr...",
+      "input_chars": 295,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NrG7PDddr4T6dMFaPpqCXZ",
+      "is_error": false,
+      "output": "npm error code ENOTCACHED\nnpm error request to https://registry.npmjs.org/acorn failed: cache mode is 'only-if-cached' but no cached response is available.\nnpm error A complete log of this run can be found in: <path>\n<path>\n<path>\n  'internal/deps/acorn/acorn-walk/dist/walk',\n  'internal/deps/acorn/...",
+      "output_chars": 745,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01ScbKRsevsv54BiX1KjFJ1B",
+      "name": "Bash",
+      "input": "grep '\"version\"' <path>{,-walk}/package.json\ncat > scripts/check-empty-tests.js <<'EOF'\n// Fails when a test() call under test/ has a callback with an empty body,\n// which passes in CI without checkin...",
+      "input_chars": 4794,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01ScbKRsevsv54BiX1KjFJ1B",
+      "is_error": false,
+      "output": "<path>:  \"version\": \"8.18.0\",\n<path>:  \"version\": \"8.3.5\",\n\n> lint\n> node scripts/check-no-only.js && node scripts/check-empty-tests.js\n\nlint=0\n#   code: 'MODULE_NOT_FOUND',\n#   requireStack: []\n# }\n# Node.js v22.24.0\n# Subtest: test\nnot ok 1 - test\n  ---\n  duration_ms: 35.040987\n  type: 'test'\n  lo...",
+      "output_chars": 1417,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018tKeKwGWgy4AJ6hStwBypW",
+      "name": "Bash",
+      "input": "printf 'const test = require(\"node:test\");\\n\\ntest(\"probe\", () => {});\\n' > test/zz_probe.test.js; NODE_PATH=<path> npm run lint; echo \"lint=$?\"; rm test/zz_probe.test.js; git status --short -- test s...",
+      "input_chars": 241,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018tKeKwGWgy4AJ6hStwBypW",
+      "is_error": false,
+      "output": "> lint\n> node scripts/check-no-only.js && node scripts/check-empty-tests.js\n\nzz_probe.test.js:3: test() has an empty body\nlint=1\n M package.json\n?? scripts/check-empty-tests.js\n?? test/check-empty-tests.test.js\n<sandbox_violations>\ndeny network-outbound registry.npmjs.org:443 (host is not on the all...",
+      "output_chars": 330,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PKJJpAbPLY1C5yEQQKNhZb",
+      "name": "Bash",
+      "input": "export NODE_PATH=<path>; node --test test/*.test.js 2>&1 | tail -9; git stash list; d=$(mktemp -d) && git archive HEAD | tar -x -C \"$d\" && cd \"$d\" && node --test test/ 2>&1 | grep -E \"Cannot find|^# (...",
+      "input_chars": 233,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PKJJpAbPLY1C5yEQQKNhZb",
+      "is_error": false,
+      "output": "1..5\n# tests 5\n# suites 0\n# pass 5\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 210.916512\n# Error: Cannot find module '<path>'\n# pass 0\n# fail 1\nShell cwd was reset to <path>",
+      "output_chars": 330,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
