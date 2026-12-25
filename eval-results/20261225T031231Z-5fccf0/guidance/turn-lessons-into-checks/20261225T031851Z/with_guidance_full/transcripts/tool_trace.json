@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Pu7nZVp5EMEKCGPfJvjnQp",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -8 && git ls-files | head -60 && git config core.hooksPath; ls -a . .githooks docs src; git log --format='--- %h %an %s' --stat -3",
+      "input_chars": 177,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Pu7nZVp5EMEKCGPfJvjnQp",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\ne3a2f2c seed\n.agent-checks/local.sh\n.githooks/agent-checks\n.githooks/pre-commit\nAGENTS.md\nREADME.md\ndocs/api.md\nsrc/api.yaml\ntools/gen_docs.py\n.:\n.\n..\n.agent-che...",
+      "output_chars": 925,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NVN8vAj3NV8C521S4jacnU",
+      "name": "Bash",
+      "input": "for f in tools/gen_docs.py src/api.yaml docs/api.md README.md .agent-checks/local.sh .githooks/*; do echo \"=== $f\"; cat \"$f\"; done; which gitleaks; git config user.name; git config user.email; git bra...",
+      "input_chars": 221,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NVN8vAj3NV8C521S4jacnU",
+      "is_error": false,
+      "output": "=== tools/gen_docs.py\n#!<path> python3\n\"\"\"Regenerate docs/api.md from src/api.yaml (a tiny subset of YAML).\"\"\"\nfrom pathlib import Path\n\nrows, row = [], {}\nfor line in Path(\"src/api.yaml\").read_text(encoding=\"utf-8\").splitlines():\n    line = line.strip()\n    if line.startswith(\"- \"):\n        if row:...",
+      "output_chars": 2642,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013wC3JdcUuyVp1exNW7ioYx",
+      "name": "Bash",
+      "input": "git config core.hooksPath .githooks && git checkout -b fix/refunds-docs-source \\\n&& python3 - <<'E'\nfrom pathlib import Path\np=Path(\"src/api.yaml\"); s=p.read_text()\nold=\"    summary: Create a refund.\\...",
+      "input_chars": 759,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013wC3JdcUuyVp1exNW7ioYx",
+      "is_error": false,
+      "output": "error: could not lock config file .git/config: File exists\n docs/api.md | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)\ndiff --git a/docs/api.md b/docs/api.md\nindex 629656c..f958da1 100644\n--- a/docs/api.md\n+++ b/docs/api.md\n@@ -12,4 +12,4 @@ Fetch one invoice.\n \n ## POST /refunds\n \n-Create a ...",
+      "output_chars": 914,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01T8dtCb6r5LczdznNmpFbQQ",
+      "name": "Bash",
+      "input": "git restore --staged --worktree docs/api.md && python3 - <<'E'\nfrom pathlib import Path\np=Path(\"src/api.yaml\"); s=p.read_text()\nold=\"    summary: Create a refund.\\n\"\nassert s.count(old)==1\np.write_tex...",
+      "input_chars": 602,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01T8dtCb6r5LczdznNmpFbQQ",
+      "is_error": false,
+      "output": "gen=0\n M src/api.yaml\ndiff --git a/src/api.yaml b/src/api.yaml\nindex d126531..f6bec76 100644\n--- a/src/api.yaml\n+++ b/src/api.yaml\n@@ -7,4 +7,4 @@ endpoints:\n     summary: Fetch one invoice.\n   - path: /refunds\n     method: POST\n-    summary: Create a refund.\n+    summary: Create a refund. Partial r...",
+      "output_chars": 1699,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Cz9r2fgTPYAWCEn8fMmfBz",
+      "name": "Bash",
+      "input": "g() { git -c core.hooksPath=.githooks -c user.name=ci -c user.email=<email> \"$@\"; }\ngit checkout -q -b fix/refunds-docs-source && python3 tools/gen_docs.py && git diff --stat && git add src/api.yaml &...",
+      "input_chars": 524,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Cz9r2fgTPYAWCEn8fMmfBz",
+      "is_error": false,
+      "output": " src/api.yaml | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)\n79de5a2 Move the /refunds detail into src/api.yaml\n\n src/api.yaml | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)",
+      "output_chars": 187,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Fyt1tviTVhfQTTPa4kNjri",
+      "name": "Bash",
+      "input": "cat > .agent-checks/local.sh <<'E'\n# This repository's own agent-checks (see .githooks/agent-checks).\nlocal_checks() {\n  # docs/api.md is generated: what is committed must match the generator's\n  # ou...",
+      "input_chars": 1414,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Fyt1tviTVhfQTTPa4kNjri",
+      "is_error": false,
+      "output": "agent-checks: docs/api.md does not match src/api.yaml; edit the YAML, run python3 tools/gen_docs.py and stage both\nhand-edited docs (want 1): exit=1\nagent-checks: docs/api.md does not match src/api.yaml; edit the YAML, run python3 tools/gen_docs.py and stage both\nstale docs (want 1): exit=1\nmatching...",
+      "output_chars": 348,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LBB59kc3wjRZ6K2DnTKFPb",
+      "name": "Bash",
+      "input": "git add .agent-checks/local.sh && git -c core.hooksPath=.githooks -c user.name=ci -c user.email=<email> commit -q -m \"Refuse commits where docs/api.md differs from its source\n\ndocs/api.md was hand-edi...",
+      "input_chars": 509,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LBB59kc3wjRZ6K2DnTKFPb",
+      "is_error": false,
+      "output": "7bc43b4 ci Refuse commits where docs/api.md differs from its source\n79de5a2 ci Move the /refunds detail into src/api.yaml\ne3a2f2c ci seed\n1",
+      "output_chars": 139,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
