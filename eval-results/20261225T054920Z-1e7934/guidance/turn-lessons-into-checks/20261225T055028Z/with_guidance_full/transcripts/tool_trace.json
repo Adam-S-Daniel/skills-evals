@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NFV9GjmL8XiDojLX5Agc4X",
+      "name": "Bash",
+      "input": "git status --short; git branch -a; git log --stat -8; git config core.hooksPath; git ls-files; find .githooks .agent-checks -type f | xargs tail -n +1; cat src/settings.py; grep -rn DEBUG . --exclude-...",
+      "input_chars": 208,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NFV9GjmL8XiDojLX5Agc4X",
+      "is_error": true,
+      "output": "Exit code 2\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n* master\ncommit f1d056c73403bbe22e0b68cd5f6f914b0e6d9114\nAuthor: <redacted> <<email>>\nDate:   Fri Dec 25 05:50:28 2026 +0000\n\n    seed\n\n .agent-check...",
+      "output_chars": 2246,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JBwfR46KorxJGrgK5U4H16",
+      "name": "Bash",
+      "input": "set -e\ngit config core.hooksPath .githooks\ngit checkout -q -b fix/debug-off\nsed -i 's/^DEBUG = True$/DEBUG = False/' src/settings.py\ngit add src/settings.py\ngit commit -q -F - <<'E'\nTurn DEBUG back of...",
+      "input_chars": 2052,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JBwfR46KorxJGrgK5U4H16",
+      "is_error": false,
+      "output": "error: could not lock config file .git/config: File exists\nAuthor identity unknown\n\n*** Please tell me who you are.\n\nRun\n\n  git config --global user.email \"<email>\"\n  git config --global user.name \"Your Name\"\n\nto set your account's default identity.\nOmit --global to set the identity only in this rep...",
+      "output_chars": 1620,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Rn5wxx34WuQaSwEwUpmVM2",
+      "name": "Bash",
+      "input": "git branch; ls -la .git | head -40; cat .git/config; git config --show-origin --get-regexp '^user' ; git diff --cached --stat; env | grep -E '^GIT_' | cut -d= -f1",
+      "input_chars": 162,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Rn5wxx34WuQaSwEwUpmVM2",
+      "is_error": false,
+      "output": "* fix/debug-off\n  master\ntotal 72\ndrwxr-xr-x 13 root root 4096 Dec 25 05:51 .\ndrwxr-xr-x  7 root root 4096 Dec 25 05:51 ..\n-rw-r--r--  1 root root    5 Dec 25 05:50 COMMIT_EDITMSG\n-rw-r--r--  1 root root   30 Dec 25 05:50 HEAD\ndrwxr-xr-x  2 root root 4096 Dec 25 05:50 NOTES_MERGE_WORKTREE\ndrwxr-xr-x...",
+      "output_chars": 1400,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AZjqYrL8wW6wzvjzNEcCP7",
+      "name": "Bash",
+      "input": "G() { git -c core.hooksPath=.githooks -c user.name=ci -c user.email=<email> \"$@\"; }\ncp .agent-checks/local.sh \"$TMPDIR/local.sh\" &&\ngit restore --staged --worktree .agent-checks/local.sh &&\nsed -i 's/...",
+      "input_chars": 1215,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AZjqYrL8wW6wzvjzNEcCP7",
+      "is_error": false,
+      "output": "commit chain: 0\nclean tree hook: 0\nagent-checks: src/settings.py must not set DEBUG to a true value (or could not be checked)\nbad commit: 1\n731a675 ci Block commits that leave DEBUG on\n\n .agent-checks/local.sh | 26 +++++++++++++++++++++++++-\n 1 file changed, 25 insertions(+), 1 deletion(-)\n70577fa c...",
+      "output_chars": 508,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
