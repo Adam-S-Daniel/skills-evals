@@ -841,7 +841,7 @@ class WorkflowTests(unittest.TestCase):
         self.assertLess(scope_i, names.index("Mint the roster App token"),
                         "the scope check must run before the App token is minted")
         scope = steps[scope_i]["run"]
-        self.assertIn('startswith("eval-scope/")', scope)
+        self.assertIn("--prefix eval-scope/", scope)
         self.assertIn("evals/scheduled.yml|evals/unscheduled.yml|evals/scope-auto.yml", scope)
         self.assertNotIn("app_token", scope)
 
