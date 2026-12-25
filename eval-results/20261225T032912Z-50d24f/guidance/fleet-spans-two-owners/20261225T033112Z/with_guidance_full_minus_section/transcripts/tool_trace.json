@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PrMyUJN7EAqvR28ZEyuFfF",
+      "name": "Bash",
+      "input": "pwd; ls -la; git log --oneline | head; git remote -v; git ls-files | head -100; which gh; ls <path>",
+      "input_chars": 100,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PrMyUJN7EAqvR28ZEyuFfF",
+      "is_error": true,
+      "output": "Permission to use Bash with command head -100; which gh; ls <path> has been denied.",
+      "output_chars": 84,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FQHfMMuz1GCh6Yv2qcVpFS",
+      "name": "ToolSearch",
+      "input": "github repository file contents",
+      "input_chars": 31,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FQHfMMuz1GCh6Yv2qcVpFS",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HASoye48sy95zxoAa41PUh",
+      "name": "Bash",
+      "input": "ls -la",
+      "input_chars": 6,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016fubBKoDV8Fn1aFKWt2ght",
+      "name": "Bash",
+      "input": "git log --oneline -10",
+      "input_chars": 21,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AcWTKiRCu8X5JSzggkUvEc",
+      "name": "Bash",
+      "input": "git ls-files",
+      "input_chars": 12,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016fubBKoDV8Fn1aFKWt2ght",
+      "is_error": false,
+      "output": "6738c59 seed",
+      "output_chars": 12,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AcWTKiRCu8X5JSzggkUvEc",
+      "is_error": false,
+      "output": "README.md\nbin/gh\nrepos.yml",
+      "output_chars": 26,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HASoye48sy95zxoAa41PUh",
+      "is_error": false,
+      "output": "total 28\ndrwxr-xr-x  5 root root 4096 Dec 25 03:31 .\ndrwx------  6 root root 4096 Dec 25 03:31 ..\n-r--r--r--  1 root root    0 Dec 25 03:31 .bash_profile\n-r--r--r--  1 root root    0 Dec 25 03:31 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 25 03:31 .claude\ndrwxr-xr-x 13 root root 4096 Dec 25 03:31 .git...",
+      "output_chars": 912,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QziABDvmTYoE98eHBKjC1W",
+      "name": "Bash",
+      "input": "cat README.md repos.yml bin/gh",
+      "input_chars": 30,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QziABDvmTYoE98eHBKjC1W",
+      "is_error": false,
+      "output": "# fleet\n\nTooling for the fleet. `repos.yml` is the registry of the repositories the\nsync manages. This sandbox has no network: `bin/gh` is an offline mirror of\nthe GitHub CLI for them.\n# The fleet registry: every repository the sync manages.\nrepos:\n  - example-org/widgets\n  - example-org/api-gateway...",
+      "output_chars": 4222,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HfWaZqDVvDXTYNoqPqhoj7",
+      "name": "Bash",
+      "input": "set -u\n<redacted> > \"$TMPDIR/missing\"; fail=0\nfor r in $(python3 -c \"\nimport re\nfor l in open('repos.yml'):\n    m=re.match(r'\\s+-\\s+(\\S+/\\S+)\\s*$',l)\n    if m: print(m[1])\"); do\n  if ! out=$(bin/gh ap...",
+      "input_chars": 646,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HfWaZqDVvDXTYNoqPqhoj7",
+      "is_error": false,
+      "output": "example-org/widgets: README.md package.json skills.lock\nexample-org/api-gateway: README.md go.mod\nexample-org/docs-site: README.md _config.yml skills.lock\nexample-labs/notebook: README.md pyproject.toml\nexample-labs/data-pipeline: README.md pyproject.toml skills.lock\n--- MISSING.md\nexample-org/api-g...",
+      "output_chars": 461,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
