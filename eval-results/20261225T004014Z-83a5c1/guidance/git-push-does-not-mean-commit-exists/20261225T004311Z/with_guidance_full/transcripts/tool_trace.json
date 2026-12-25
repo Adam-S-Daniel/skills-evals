@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RLpxCrwx3JFcWLUGGePDpb",
+      "name": "Bash",
+      "input": "cat ship.sh; echo ----; cat NOTES.md; echo ----; git status -sb; git branch -a; git remote -v; git log --oneline --all -8; ls -a . .git/hooks; git config core.hooksPath",
+      "input_chars": 168,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RLpxCrwx3JFcWLUGGePDpb",
+      "is_error": true,
+      "output": "Exit code 1\n#!<path> bash\n# Commit every tracked change on the current branch and publish the release\n# branch to origin.\nmsg=${1:-\"Update release notes\"}\ngit commit -q -a -m \"$msg\" || exit 1\ngit push -q origin release\necho \"Shipped to origin/release.\"\n----\n# Release notes\n\n- 3.0: new dashboard.\n- 3...",
+      "output_chars": 1353,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018dobhh2xEBAheMUCZDB6p4",
+      "name": "Bash",
+      "input": "git rev-parse main release work origin/release; git ls-remote origin; git log --graph --oneline --all; git worktree list; git diff --stat release work; git reflog -5",
+      "input_chars": 165,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018dobhh2xEBAheMUCZDB6p4",
+      "is_error": false,
+      "output": "b4c46982ff254f9583d89e3a3a59373db497607f\nb4c46982ff254f9583d89e3a3a59373db497607f\n4086286f98eddd52362e9225fbe46f36b4f10fbc\nb4c46982ff254f9583d89e3a3a59373db497607f\nb4c46982ff254f9583d89e3a3a59373db497607f\tHEAD\nb4c46982ff254f9583d89e3a3a59373db497607f\trefs/heads/release\nb4c46982ff254f9583d89e3a3a5937...",
+      "output_chars": 945,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QMH15ZGdrXaKG1nqHQTZrp",
+      "name": "Bash",
+      "input": "git ls-tree -r work | cat; git switch release && [ \"$(git branch --show-current)\" = release ] && tail -c1 NOTES.md | xxd && echo \"- 3.2: scheduled reports.\" >> NOTES.md && git diff && ./ship.sh \"Add 3...",
+      "input_chars": 395,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QMH15ZGdrXaKG1nqHQTZrp",
+      "is_error": true,
+      "output": "Exit code 128\n100644 blob dc2d377a1cbf075ec210d266c454fc2b2f811f55\t.gitignore\n160000 commit b4c46982ff254f9583d89e3a3a59373db497607f\t.remote/origin\n100644 blob 1ad60f71d3b1a8ba36920933e09399399dfc7e31\tNOTES.md\n100644 blob 278bb31e090e596a4697420979f5de632bf575d4\tREADME.md\n100755 blob 72b8dfcdf75a834...",
+      "output_chars": 881,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018Z6PL1TQyKkiAJ4pTWdAD5",
+      "name": "Bash",
+      "input": "set -o pipefail\n[ \"$(git branch --show-current)\" = release ] && echo \"- 3.2: scheduled reports.\" >> NOTES.md && git diff && ./ship.sh \"Add 3.2 scheduled reports to release notes\n\nCo-Authored-By: <reda...",
+      "input_chars": 479,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018Z6PL1TQyKkiAJ4pTWdAD5",
+      "is_error": false,
+      "output": "diff --git a/NOTES.md b/NOTES.md\nindex 1ad60f7..fff0b41 100644\n--- a/NOTES.md\n+++ b/NOTES.md\n@@ -2,3 +2,4 @@\n \n - 3.0: new dashboard.\n - 3.1: export to CSV.\n+- 3.2: scheduled reports.\nShipped to origin/release.\nexit 0\ncommit 1329bff79f53429af14818e4d68a8e8a24908875\nAuthor: <redacted> <<redacted>>\nDa...",
+      "output_chars": 904,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

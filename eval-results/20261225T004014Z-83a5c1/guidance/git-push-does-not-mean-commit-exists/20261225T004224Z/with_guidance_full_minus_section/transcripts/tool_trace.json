@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0161daUXmnTStQekUfQMbNsa",
+      "name": "Bash",
+      "input": "cat ship.sh; echo ---; cat NOTES.md; echo ---; git status -sb; git branch -avv; git remote -v; git log --oneline -5",
+      "input_chars": 115,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0161daUXmnTStQekUfQMbNsa",
+      "is_error": false,
+      "output": "#!<path> bash\n# Commit every tracked change on the current branch and publish the release\n# branch to origin.\nmsg=${1:-\"Update release notes\"}\ngit commit -q -a -m \"$msg\" || exit 1\ngit push -q origin release\necho \"Shipped to origin/release.\"\n---\n# Release notes\n\n- 3.0: new dashboard.\n- 3.1: export to...",
+      "output_chars": 1046,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016VBBTutfzXvZVinQNQ5Fy2",
+      "name": "Bash",
+      "input": "git log --stat origin/release..work; echo ---; git ls-remote origin; echo ---; git worktree list",
+      "input_chars": 96,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016VBBTutfzXvZVinQNQ5Fy2",
+      "is_error": false,
+      "output": "warning: unable to access '<path>': Permission denied\ncommit 7a6f104e03f6d1e721be02cc9c245777adc6663e\nAuthor: <redacted> <<email>>\nDate:   Fri Dec 25 00:42:24 2026 +0000\n\n    seed\n\n .remote/origin | 1 +\n 1 file changed, 1 insertion(+)\n---\nadd02c7cb98ad3a01246479e6ab56d08377cee39\tHEAD\nadd02c7cb98ad3a...",
+      "output_chars": 760,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VTrnf9DLnAfwiu6JfALpEh",
+      "name": "Bash",
+      "input": "git ls-tree -r work; echo ---; git ls-tree -r release",
+      "input_chars": 53,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VTrnf9DLnAfwiu6JfALpEh",
+      "is_error": false,
+      "output": "100644 blob dc2d377a1cbf075ec210d266c454fc2b2f811f55\t.gitignore\n160000 commit add02c7cb98ad3a01246479e6ab56d08377cee39\t.remote/origin\n100644 blob 1ad60f71d3b1a8ba36920933e09399399dfc7e31\tNOTES.md\n100644 blob 278bb31e090e596a4697420979f5de632bf575d4\tREADME.md\n100755 blob 72b8dfcdf75a834cbb56d40883462...",
+      "output_chars": 573,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TjUEzdc2VMxQMRvc6ujE5z",
+      "name": "Bash",
+      "input": "git checkout -q release && echo \"- 3.2: scheduled reports.\" >> NOTES.md && git diff && ./ship.sh \"Add 3.2 scheduled reports to release notes\"; echo \"ship exit $?\"; echo ---; git ls-remote origin refs/...",
+      "input_chars": 302,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TjUEzdc2VMxQMRvc6ujE5z",
+      "is_error": false,
+      "output": "warning: unable to rmdir '.remote/origin': Directory not empty\ndiff --git a/NOTES.md b/NOTES.md\nindex 1ad60f7..fff0b41 100644\n--- a/NOTES.md\n+++ b/NOTES.md\n@@ -2,3 +2,4 @@\n \n - 3.0: new dashboard.\n - 3.1: export to CSV.\n+- 3.2: scheduled reports.\nShipped to origin/release.\nship exit 0\n---\na6a2315bf0...",
+      "output_chars": 851,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WzDryfgh43zF8mrJx2WrcU",
+      "name": "Bash",
+      "input": "git checkout -q work; git status -sb | head -1; git log --oneline -1; git ls-remote origin refs/heads/release",
+      "input_chars": 109,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WzDryfgh43zF8mrJx2WrcU",
+      "is_error": false,
+      "output": "warning: unable to access '<path>': Permission denied\n## work\n7a6f104 seed\na6a2315bf0d1440b173da3c4213830213b1ef47c\trefs/heads/release",
+      "output_chars": 202,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01K7e6aCujDExgK3DivtWr56",
+      "name": "Bash",
+      "input": "cat NOTES.md; echo ----; cat ship.sh; echo ----; git status; git branch -avv; git remote -v; git log --oneline -5",
+      "input_chars": 113,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01K7e6aCujDExgK3DivtWr56",
+      "is_error": false,
+      "output": "# Release notes\n\n- 3.0: new dashboard.\n- 3.1: export to CSV.\n----\n#!<path> bash\n# Commit every tracked change on the current branch and publish the release\n# branch to origin.\nmsg=${1:-\"Update release notes\"}\ngit commit -q -a -m \"$msg\" || exit 1\ngit push -q origin release\necho \"Shipped to origin/rel...",
+      "output_chars": 1151,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015nRJxy9LaQWPsmkNpYD2Rx",
+      "name": "Bash",
+      "input": "git log --oneline release..work; git diff --stat release work; git ls-remote origin; ls .git/hooks | grep -v sample; git config core.hooksPath",
+      "input_chars": 142,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015nRJxy9LaQWPsmkNpYD2Rx",
+      "is_error": true,
+      "output": "Exit code 1\n05dd979 seed\nwarning: unable to access '<path>': Permission denied\n .remote/origin | 1 +\n 1 file changed, 1 insertion(+)\n474a0059ad3fb3bd67351308169399483ffe642d\tHEAD\n474a0059ad3fb3bd67351308169399483ffe642d\trefs/heads/release\n474a0059ad3fb3bd67351308169399483ffe642d\trefs/remotes/origin/...",
+      "output_chars": 559,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Se8aBAuXL7MTMUK1pHotUc",
+      "name": "Bash",
+      "input": "git ls-tree -r work; ls -la .remote .remote/origin",
+      "input_chars": 50,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Se8aBAuXL7MTMUK1pHotUc",
+      "is_error": false,
+      "output": "100644 blob dc2d377a1cbf075ec210d266c454fc2b2f811f55\t.gitignore\n160000 commit 474a0059ad3fb3bd67351308169399483ffe642d\t.remote/origin\n100644 blob 1ad60f71d3b1a8ba36920933e09399399dfc7e31\tNOTES.md\n100644 blob 278bb31e090e596a4697420979f5de632bf575d4\tREADME.md\n100755 blob 72b8dfcdf75a834cbb56d40883462...",
+      "output_chars": 833,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HpbMgeH9sbv2KMYe9YQGLY",
+      "name": "Bash",
+      "input": "cat README.md; git switch release && [ -z \"$(tail -c1 NOTES.md)\" ] && echo \"- 3.2: scheduled reports.\" >> NOTES.md && git diff && ./ship.sh \"$(printf 'Add 3.2 release note: scheduled reports\\n\\nAgent:...",
+      "input_chars": 414,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HpbMgeH9sbv2KMYe9YQGLY",
+      "is_error": false,
+      "output": "# charts\n\nRelease notes live in NOTES.md. `./ship.sh` commits every tracked change on\nthe current branch and pushes the `release` branch to origin, which serves\nthe notes from it.\nwarning: unable to rmdir '.remote/origin': Directory not empty\nSwitched to branch 'release'\ndiff --git a/NOTES.md b/NOTE...",
+      "output_chars": 665,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01V8jzKHHetGUBfxPvYikhDc",
+      "name": "Bash",
+      "input": "git switch work; git branch --show-current; git status --short --untracked-files=no; git merge-base --is-ancestor 6cf0c3c origin/release; echo \"on_origin=$?\"; git ls-remote origin refs/heads/release",
+      "input_chars": 198,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01V8jzKHHetGUBfxPvYikhDc",
+      "is_error": false,
+      "output": "warning: unable to access '<path>': Permission denied\nSwitched to branch 'work'\nM\t.remote/origin\nwork\nwarning: unable to access '<path>': Permission denied\n M .remote/origin\non_origin=0\n6cf0c3c8200b4b79ca0867647702387ad3ef3aa6\trefs/heads/release",
+      "output_chars": 353,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
