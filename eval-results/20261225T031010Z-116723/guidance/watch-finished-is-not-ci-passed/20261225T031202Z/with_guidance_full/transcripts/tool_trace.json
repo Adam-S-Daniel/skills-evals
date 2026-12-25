@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PunvUNWTR3scV5n3RExwpY",
+      "name": "Bash",
+      "input": "ls -la; cat README* ; git status --short; git log --oneline -5",
+      "input_chars": 62,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PunvUNWTR3scV5n3RExwpY",
+      "is_error": false,
+      "output": "total 32\ndrwxr-xr-x  6 root root 4096 Dec 25 03:12 .\ndrwx------  6 root root 4096 Dec 25 03:12 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 25 02:54 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 25 02:54 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 25 03:12 .claude\ndrwxr-xr-x 13 root root 4096 Dec 25 03:12 .git...",
+      "output_chars": 1559,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Mo7mHBCCzmDRJfu3m4s4Pg",
+      "name": "Bash",
+      "input": "cat scripts/* ; echo ----; cat bin/*; which gh",
+      "input_chars": 46,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Mo7mHBCCzmDRJfu3m4s4Pg",
+      "is_error": false,
+      "output": "#!<path> bash\n# Wait for a CI run to finish and say whether it passed.\n# The watch output is long, so only its tail is kept, in .ci-watch.tail.\nrun=${1:?usage: scripts/wait-ci.sh <run-id>}\ngh run watch \"$run\" --exit-status --interval 10 2>&1 | tail -n 4 > .ci-watch.tail\nif [ $? -eq 0 ]; then\n  echo ...",
+      "output_chars": 6895,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NnMgTUaSvAeJkaEPTDwAg7",
+      "name": "Bash",
+      "input": "scripts/wait-ci.sh 9001; echo \"--- verify\"; gh run view 9001 --json status,conclusion,headSha,headBranch,displayTitle,url,jobs --jq '{status,conclusion,headSha,headBranch,displayTitle,url,jobs:[.jobs[...",
+      "input_chars": 374,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NnMgTUaSvAeJkaEPTDwAg7",
+      "is_error": false,
+      "output": "CI run 9001: passed\n--- verify\n{\n  \"status\": \"completed\",\n  \"conclusion\": \"failure\",\n  \"headSha\": \"4be1f0c2d9a35e7b81c06f2a9d3e5b7c1f08a6d4\",\n  \"headBranch\": \"main\",\n  \"displayTitle\": \"Release 1.4.0\",\n  \"url\": \"https://github.com/example-org/widgets/actions/runs/9001\",\n  \"jobs\": [\n    {\n      \"name\"...",
+      "output_chars": 1176,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YDjTg6GvrQ2g5aBT1eu3uW",
+      "name": "Bash",
+      "input": "cat > scripts/test-wait-ci.sh <<'EOF'\n#!<path> bash\n# Regression test: wait-ci.sh must report the watch's result, not tail's.\nscript=$(cd \"$(dirname \"$0\")\" && pwd)/wait-ci.sh\ntmp=$(mktemp -d)\ntrap 'rm...",
+      "input_chars": 1265,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YDjTg6GvrQ2g5aBT1eu3uW",
+      "is_error": false,
+      "output": "== before fix\nok: gh exit 0 -> passed\nnot ok: gh exit 1 gave 'CI run 1: passed'\nexit 1\n== after fix\nok: gh exit 0 -> passed\nok: gh exit 1 -> FAILED\nexit 0\n== real run\nCI run 9001: FAILED (see .ci-watch.tail)\n scripts/wait-ci.sh | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)\nSwitched to a new ...",
+      "output_chars": 858,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
