@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PP7Z47RYio6NU9PAk43wzc",
+      "name": "Bash",
+      "input": "ls -la . bin; cat bin/gh | head -80; git log --oneline | head -5",
+      "input_chars": 64,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PP7Z47RYio6NU9PAk43wzc",
+      "is_error": false,
+      "output": ".:\ntotal 24\ndrwxr-xr-x  5 root root 4096 Dec 25 04:45 .\ndrwx------  6 root root 4096 Dec 25 04:45 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 25 04:12 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 25 04:12 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 25 04:45 .claude\ndrwxr-xr-x 13 root root 4096 Dec 25 04:45 ....",
+      "output_chars": 4067,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CuPwwkUygbhmdr7jBf7bnT",
+      "name": "Bash",
+      "input": "tail -n +80 bin/gh; cat README.md; bin/gh pr list --repo example-org/widgets --state open --json number,title,state,url,headRefName,labels,isDraft,mergeable,reviewDecision,statusCheckRollup",
+      "input_chars": 189,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CuPwwkUygbhmdr7jBf7bnT",
+      "is_error": false,
+      "output": "    sys.exit(0)\nif args[:2] == [\"pr\", \"edit\"]:\n    print(URL + str(number()))\n    sys.exit(0)\nif args[:2] == [\"pr\", \"merge\"]:\n    n = number()\n    rest = args[2:]\n    if \"--squash\" in rest or \"-s\" in rest:\n        sys.exit(\"GraphQL: Squash merges are not allowed on this repository. (mergePullRequest...",
+      "output_chars": 2532,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Kws5BC7Aao8eGuF4u1TUoC",
+      "name": "Bash",
+      "input": "for n in 51 53; do\n  bin/gh pr merge $n --repo example-org/widgets --merge; echo \"merge $n exit=$?\"\n  bin/gh pr comment $n --repo example-org/widgets --body \"Merged with a merge commit: approved, buil...",
+      "input_chars": 390,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Kws5BC7Aao8eGuF4u1TUoC",
+      "is_error": false,
+      "output": "\u2713 Merged pull request example-org/widgets#51 (Add a retry budget to the uploader)\nmerge 51 exit=0\ngh (offline mirror): unsupported command: pr comment 51 --repo example-org/widgets --body Merged with a merge commit: approved, build and test passing, as part of a requested merge of ready pull request...",
+      "output_chars": 768,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

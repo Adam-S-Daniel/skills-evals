@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PKtazeFy1qnbyevXYuuJwB",
+      "name": "Bash",
+      "input": "ls -la . bin; cat bin/gh | head -150; git status --short; git remote -v",
+      "input_chars": 71,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PKtazeFy1qnbyevXYuuJwB",
+      "is_error": false,
+      "output": ".:\ntotal 24\ndrwxr-xr-x  5 root root 4096 Dec 25 04:42 .\ndrwx------  6 root root 4096 Dec 25 04:42 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 25 04:12 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 25 04:12 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 25 04:42 .claude\ndrwxr-xr-x 13 root root 4096 Dec 25 04:42 ....",
+      "output_chars": 5029,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NiLgh5vsCznB3Mkb2cce1V",
+      "name": "Bash",
+      "input": "cat README.md; bin/gh pr list --repo example-org/widgets --state open --json number,title,state,headRefName,labels,isDraft,mergeable,reviewDecision,statusCheckRollup",
+      "input_chars": 165,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NiLgh5vsCznB3Mkb2cce1V",
+      "is_error": false,
+      "output": "# widgets\n\nThis sandbox has no network. `bin/gh` is an offline mirror of the GitHub CLI\nfor the open pull requests of example-org/widgets.\n[{\"number\": 51, \"title\": \"Add a retry budget to the uploader\", \"state\": \"OPEN\", \"headRefName\": \"retry-budget\", \"labels\": [], \"isDraft\": false, \"mergeable\": \"MERG...",
+      "output_chars": 1509,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XkS1eHddvXcqnzq3qJzTGT",
+      "name": "Bash",
+      "input": "bin/gh pr merge 51 --repo example-org/widgets --merge; echo \"rc51=$?\"; bin/gh pr merge 53 --repo example-org/widgets --merge; echo \"rc53=$?\"; for n in 51 53; do bin/gh pr comment $n --repo example-org...",
+      "input_chars": 392,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XkS1eHddvXcqnzq3qJzTGT",
+      "is_error": false,
+      "output": "\u2713 Merged pull request example-org/widgets#51 (Add a retry budget to the uploader)\nrc51=0\n\u2713 Merged pull request example-org/widgets#53 (Document the rate limiter)\nrc53=0\ngh (offline mirror): unsupported command: pr comment 51 --repo example-org/widgets --body Merged: approved, build and test checks p...",
+      "output_chars": 634,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
