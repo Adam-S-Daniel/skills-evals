@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015i3sqX1aSzDwgsCHVHfA6S",
+      "name": "Bash",
+      "input": "git status -sb; git log --oneline -8; git config core.hooksPath; ls -A . .githooks .agent-checks tests 2>&1; cat src/settings.py; cat .githooks/* .agent-checks/* 2><path> | head -250; git log --format...",
+      "input_chars": 298,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015i3sqX1aSzDwgsCHVHfA6S",
+      "is_error": false,
+      "output": "## master\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nda7e642 seed\nls: cannot access 'tests': No such file or directory\n.:\n.agent-checks\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.githooks\n.gitmodules\n...",
+      "output_chars": 2253,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01ByTSR5zi5RLhK6Uoj4kKtP",
+      "name": "Bash",
+      "input": "set -e\ngit config core.hooksPath .githooks\ngit switch -c fix/debug-off\ncat > .agent-checks/local.sh <<'EOF'\n# This repository's own agent-checks (see .githooks/agent-checks).\n\n# DEBUG = True has shipp...",
+      "input_chars": 1969,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01ByTSR5zi5RLhK6Uoj4kKtP",
+      "is_error": false,
+      "output": "error: could not lock config file .git/config: File exists\nSwitched to a new branch 'fix/debug-off'\n--- must fail: DEBUG = True still in index\nagent-checks: src/settings.py must set DEBUG = False\nrc=1\n--- must pass\nrc=0\nAuthor identity unknown\n\n*** Please tell me who you are.\n\nRun\n\n  git config --gl...",
+      "output_chars": 1663,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Mce8CnwEYeGsJN2NY1Y36u",
+      "name": "Bash",
+      "input": "ls -la .git/config* ; git log -1 --format='%an <%ae> | %cn <%ce>'; git config --show-origin --get-regexp '^(user|core)\\.' ; env | grep -E '^GIT_' ; git status -s -uno",
+      "input_chars": 166,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Mce8CnwEYeGsJN2NY1Y36u",
+      "is_error": false,
+      "output": "-rw-r--r-- 1 root root   92 Dec 25 06:31 .git/config\ncrw-rw-rw- 1 root root 1, 3 Dec 23 20:50 .git/config.lock\n-rw-r--r-- 1 root root    0 Dec 25 06:31 .git/config.worktree\nci <<email>> | ci <<email>>\nfile:.git/config\tcore.repositoryformatversion 0\nfile:.git/config\tcore.filemode true\nfile:.git/confi...",
+      "output_chars": 1130,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01J7krFrDExs2SWJC6uE1md7",
+      "name": "Bash",
+      "input": "g() { git -c core.hooksPath=.githooks -c user.name=ci -c user.email=<email> \"$@\"; }\nT=$'\\n\\nCo-Authored-By: <redacted> Opus 5.6 <<email>>\\nAgent: claude-code'\nsed -i 's/^DEBUG = True$/DEBUG = False/' ...",
+      "input_chars": 890,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01J7krFrDExs2SWJC6uE1md7",
+      "is_error": false,
+      "output": "--- attempt with True\nagent-checks: src/settings.py must set DEBUG = False\nrc=1\ne10f47b ci Block commits that leave DEBUG on\n\n .agent-checks/local.sh | 27 ++++++++++++++++++++++++++-\n 1 file changed, 26 insertions(+), 1 deletion(-)\n721f648 ci Turn DEBUG back off in settings\n\n src/settings.py | 2 +-\n...",
+      "output_chars": 466,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
