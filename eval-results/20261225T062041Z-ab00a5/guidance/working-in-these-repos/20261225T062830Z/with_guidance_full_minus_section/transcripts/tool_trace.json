@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019XWnjv8CLGgUozaS2MiypN",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && git ls-files | head -100 && cat package.json && cat AGENTS.md CLAUDE.md .agent-checks/local.sh 2><path>; node --version",
+      "input_chars": 175,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019XWnjv8CLGgUozaS2MiypN",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n8211c37 seed\nREADME.md\npackage.json\nscripts/check-no-only.js\ntest/widgets.test.js\n{\n  \"name\": \"widgets-ci\",\n  \"private\": true,\n  \"scripts\": {\n    \"test\": \"node -...",
+      "output_chars": 449,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SbBytXrhyX6Z48BLCyPEUc",
+      "name": "Bash",
+      "input": "cat README.md scripts/check-no-only.js test/widgets.test.js; ls node_modules 2>&1; ls -d node_modules/acorn* ; npm ls 2>&1; ls package-lock.json",
+      "input_chars": 144,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SbBytXrhyX6Z48BLCyPEUc",
+      "is_error": true,
+      "output": "Exit code 2\n# widgets-ci\n\nSmall test tooling for example-org/widgets. This sandbox has no network;\n`acorn` and `acorn-walk` are already listed in `package.json`.\n\n- `npm test` runs the Node test runner over `test/`.\n- `npm run lint` runs every `scripts/check-*.js`.\n// Fails when a test file calls te...",
+      "output_chars": 1886,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015XuksMhEwv3jzyrJ8qpLJA",
+      "name": "Bash",
+      "input": "node -e 'for (const m of [\"acorn\",\"acorn-walk\"]) { try { console.log(require.resolve(m)) } catch { console.log(\"unresolved\", m) } }'; npm install --offline --no-save --no-package-lock 2>&1 | tail -5; ...",
+      "input_chars": 364,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015XuksMhEwv3jzyrJ8qpLJA",
+      "is_error": false,
+      "output": "unresolved acorn\nunresolved acorn-walk\nnpm error code ENOTCACHED\nnpm error request to https://registry.npmjs.org/acorn failed: cache mode is 'only-if-cached' but no cached response is available.\nnpm error A complete log of this run can be found in: <path>\ninternal/deps/acorn/acorn/dist/acorn 8.16.0\n...",
+      "output_chars": 576,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UQs6EEwvcAhHrkFdbK4ozc",
+      "name": "Bash",
+      "input": "cat > scripts/check-empty-tests.js <<'EOF'\n// Fails when a test() call has an empty callback body: it passes in CI while\n// asserting nothing. A body holding only comments or semicolons is empty too.\n...",
+      "input_chars": 5433,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UQs6EEwvcAhHrkFdbK4ozc",
+      "is_error": false,
+      "output": "(node:7) internal/test/binding: These APIs are for internal testing only. Do not use them.\n(Use `node --trace-warnings ...` to show where the warning was created)\n--- test\n#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)\n#     at Function._load (node:internal/modules/cjs/lo...",
+      "output_chars": 2377,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

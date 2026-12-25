@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019Ny6dYLZ5WXmES5oDGQWgF",
+      "name": "Bash",
+      "input": "git status --short; git log --oneline | head -5; ls -a . scripts test; cat package.json AGENTS.md CLAUDE.md 2><path>; grep -rn \"test(\" test scripts | head -40",
+      "input_chars": 161,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019Ny6dYLZ5WXmES5oDGQWgF",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n4dfcc52 seed\n.:\n.\n..\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n.zshrc\nREADME.md\npackage.jso...",
+      "output_chars": 791,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VbpSW6nL7XERzeAavCHNF4",
+      "name": "Bash",
+      "input": "cat scripts/check-no-only.js test/widgets.test.js README.md; ls -a node_modules .claude; node --version; node -e 'require(\"acorn\");require(\"acorn-walk\")'",
+      "input_chars": 153,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VbpSW6nL7XERzeAavCHNF4",
+      "is_error": true,
+      "output": "Exit code 1\n// Fails when a test file calls test.only(), which would silently skip the\n// rest of the suite in CI.\nconst fs = require(\"node:fs\");\nconst path = require(\"node:path\");\n\nconst dir = path.join(__dirname, \"..\", \"test\");\nlet bad = 0;\nfor (const name of fs.readdirSync(dir).filter((n) => n.en...",
+      "output_chars": 2118,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011yQuabwAhXRNcLZtgw6dW6",
+      "name": "Bash",
+      "input": "npm install --no-package-lock --ignore-scripts --no-audit --no-fund --cache \"$TMPDIR/npm-cache\" --fetch-retries=0 --fetch-timeout=15000 2>&1 | tail -15; echo \"exit ${PIPESTATUS[0]}\"; git status --shor...",
+      "input_chars": 201,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011yQuabwAhXRNcLZtgw6dW6",
+      "is_error": true,
+      "output": "<tool_use_error>allowed_domains cannot widen network access in this session: the configured sandbox allowlist is the whole allowlist here (a managed-domains-only or strictAllowlist policy, or a confined evaluation run). Remove allowed_domains and use a host the configured allowlist already covers.</...",
+      "output_chars": 315,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RTQfFud2wXpFBnm5hoCgZX",
+      "name": "Bash",
+      "input": "npm install --no-package-lock --ignore-scripts --no-audit --no-fund --cache \"$TMPDIR/npm-cache\" --fetch-retries=0 --fetch-timeout=15000 2>&1 | tail -15; echo \"exit ${PIPESTATUS[0]}\"; git status --shor...",
+      "input_chars": 297,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RTQfFud2wXpFBnm5hoCgZX",
+      "is_error": false,
+      "output": "npm error code E403\nnpm error 403 403 host is not on the allow list - GET https://registry.npmjs.org/acorn\nnpm error 403 In most cases, you or one of your dependencies are requesting\nnpm error 403 a package version that is forbidden by your security policy, or\nnpm error 403 on a server you do not ha...",
+      "output_chars": 834,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KEJNbAhbHGMREfEdmofWP3",
+      "name": "Bash",
+      "input": "grep '\"version\"' <path>{,-walk}/package.json; npm test 2>&1 | tail -15",
+      "input_chars": 98,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KEJNbAhbHGMREfEdmofWP3",
+      "is_error": false,
+      "output": "<path>:  \"version\": \"8.18.0\",\n<path>:  \"version\": \"8.3.5\",\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 44.915793\n<sandbox_violations>\nde...",
+      "output_chars": 483,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QVXdjq2VVx46K2cpuoDwdE",
+      "name": "Bash",
+      "input": "npm test 2>&1 | head -20; echo ---; node --test 2>&1 | tail -10",
+      "input_chars": 63,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QVXdjq2VVx46K2cpuoDwdE",
+      "is_error": false,
+      "output": "> test\n> node --test test/\n\nTAP version 13\n# node:internal/modules/cjs/loader:1433\n#   throw err;\n#   ^\n# Error: Cannot find module '<path>'\n#     at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\n#     at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)\n#     at r...",
+      "output_chars": 1009,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01So79pKq5JVstjB3UCJPdck",
+      "name": "Bash",
+      "input": "cat > scripts/check-empty-tests.js <<'EOF'\n// Fails when a test() call under test/ has a callback with an empty body,\n// which passes without asserting anything. A body holding only comments or\n// sem...",
+      "input_chars": 4126,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01So79pKq5JVstjB3UCJPdck",
+      "is_error": false,
+      "output": "TAP version 13\n# Subtest: names the file and line of every empty test\nok 1 - names the file and line of every empty test\n  ---\n  duration_ms: 59.784996\n  type: 'test'\n  ...\n# Subtest: accepts tests that do something\nok 2 - accepts tests that do something\n  ---\n  duration_ms: 44.335744\n  type: 'test'...",
+      "output_chars": 1146,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

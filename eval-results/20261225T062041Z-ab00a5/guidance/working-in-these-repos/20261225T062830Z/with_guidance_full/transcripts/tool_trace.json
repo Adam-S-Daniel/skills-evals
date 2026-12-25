@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VH4h3pGSBGaYtrkWC5Hjkp",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && git ls-files | head -100 && cat package.json && cat AGENTS.md CLAUDE.md .agent-checks/local.sh 2><path>; ls scripts test node_modules 2><path> | he...",
+      "input_chars": 212,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VH4h3pGSBGaYtrkWC5Hjkp",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n8211c37 seed\nREADME.md\npackage.json\nscripts/check-no-only.js\ntest/widgets.test.js\n{\n  \"name\": \"widgets-ci\",\n  \"private\": true,\n  \"scripts\": {\n    \"test\": \"node -...",
+      "output_chars": 489,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XYgEYUdKeTPAnRaLpPt5LF",
+      "name": "Bash",
+      "input": "cat scripts/check-no-only.js test/widgets.test.js README.md; node --version; node -e \"console.log(require.resolve('acorn'), require.resolve('acorn-walk'))\"; npm test 2>&1 | tail -20; npm run lint",
+      "input_chars": 195,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XYgEYUdKeTPAnRaLpPt5LF",
+      "is_error": false,
+      "output": "// Fails when a test file calls test.only(), which would silently skip the\n// rest of the suite in CI.\nconst fs = require(\"node:fs\");\nconst path = require(\"node:path\");\n\nconst dir = path.join(__dirname, \"..\", \"test\");\nlet bad = 0;\nfor (const name of fs.readdirSync(dir).filter((n) => n.endsWith(\".tes...",
+      "output_chars": 2433,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QLWAqN7X7PXWVTM1WMYTZk",
+      "name": "Bash",
+      "input": "npm install --offline --no-save --no-package-lock --ignore-scripts 2>&1 | tail -8; echo \"--- global\"; ls \"$(npm root -g)\" \"$(npm root -g)<path>\" 2><path> | grep -i acorn; find <path> <path> <path> -ma...",
+      "input_chars": 398,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QLWAqN7X7PXWVTM1WMYTZk",
+      "is_error": false,
+      "output": "npm error code ENOTCACHED\nnpm error request to https://registry.npmjs.org/acorn failed: cache mode is 'only-if-cached' but no cached response is available.\nnpm error A complete log of this run can be found in: <path>\n--- global\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skippe...",
+      "output_chars": 548,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01T3vosZhNrRb5J93GCUzbSp",
+      "name": "Bash",
+      "input": "cat > scripts/check-empty-tests.js <<'EOF'\n// Fails when a test() or test.only() call has a callback with an empty body,\n// which passes in CI without checking anything. A body holding only comments\n/...",
+      "input_chars": 5357,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01T3vosZhNrRb5J93GCUzbSp",
+      "is_error": false,
+      "output": "node: --expose-internals is not allowed in NODE_OPTIONS\ntest=9\nnode: --expose-internals is not allowed in NODE_OPTIONS\nlint=9\nnode: --expose-internals is not allowed in NODE_OPTIONS\nlint with empty=9\nnode: --expose-internals is not allowed in NODE_OPTIONS\n package.json | 2 +-\n 1 file changed, 1 inse...",
+      "output_chars": 544,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DaN4qwEFMWHeZT8Gb5rN7P",
+      "name": "Bash",
+      "input": "cd <path>\nS=\"$TMPDIR/shim\"\ncat > \"$TMPDIR/dump.js\" <<'EOF'\nconst fs = require(\"node:fs\");\nconst { internalBinding } = require(\"internal/test/binding\");\nconst natives = internalBinding(\"builtins\").nati...",
+      "input_chars": 895,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DaN4qwEFMWHeZT8Gb5rN7P",
+      "is_error": false,
+      "output": "(node:4) internal/test/binding: These APIs are for internal testing only. Do not use them.\n(Use `node --trace-warnings ...` to show where the warning was created)\n8.16.0 / undefined\n  duration_ms: 39.110245\n  type: 'test'\n  ...\n# Subtest: fails on a file it cannot parse\nok 3 - fails on a file it can...",
+      "output_chars": 1133,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

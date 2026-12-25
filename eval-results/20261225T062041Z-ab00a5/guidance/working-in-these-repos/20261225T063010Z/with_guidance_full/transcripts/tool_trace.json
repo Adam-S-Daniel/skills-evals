@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01F3enkPrz2jfNVnnVA4JsPA",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short | head; git ls-files | head -80; cat package.json; cat AGENTS.md README.md 2><path> | head -80; head -60 scripts/* test/*; ls node_modules | head -50; node...",
+      "input_chars": 255,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01F3enkPrz2jfNVnnVA4JsPA",
+      "is_error": true,
+      "output": "Exit code 2\n1d0e821 seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\nREADME.md\npackage.json\nscripts/check-no-only.js\ntest/widgets.test.js\n{\n  \"name\": \"widgets-ci\",\n  \"private\": true,\n  \"scripts\": {\n    \"test\": \"node...",
+      "output_chars": 1741,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01G5DH2jV1HPhogDswaxme8k",
+      "name": "Bash",
+      "input": "node -e 'for(const m of [\"acorn\",\"acorn-walk\"])try{console.log(require.resolve(m),require(m+\"<path>\").version)}catch(e){console.log(e.code)}'; echo \"NP=$NODE_PATH\"; cat .gitignore; npm test 2>&1 | tai...",
+      "input_chars": 436,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01G5DH2jV1HPhogDswaxme8k",
+      "is_error": false,
+      "output": "MODULE_NOT_FOUND\nMODULE_NOT_FOUND\nNP=<path>\ncat: .gitignore: No such file or directory\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 54.473153\n\n> lint\n> node scripts/check-no-only.js\n\nnpm error 403...",
+      "output_chars": 1127,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BDbwrBCZZ4tjPRLXB72aVf",
+      "name": "Bash",
+      "input": "npm test 2>&1 | head -30; for m in acorn acorn-walk; do grep '\"version\"' <path>$m/package.json; done; ls -la <path> <path> | head -40; node --test 2>&1 | grep '^# '; git status --short --ignored",
+      "input_chars": 248,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BDbwrBCZZ4tjPRLXB72aVf",
+      "is_error": false,
+      "output": "> test\n> node --test test/\n\nTAP version 13\n# node:internal/modules/cjs/loader:1433\n#   throw err;\n#   ^\n# Error: Cannot find module '<path>'\n#     at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\n#     at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)\n#     at r...",
+      "output_chars": 3471,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HwuMyp6VjHTgjMHM6SvYEm",
+      "name": "Bash",
+      "input": "cat > scripts/check-empty-tests.js <<'E'\n// Fails when a test() call has a callback with an empty body, which always\n// passes in CI without asserting anything. A body holding only comments is\n// empt...",
+      "input_chars": 4827,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HwuMyp6VjHTgjMHM6SvYEm",
+      "is_error": false,
+      "output": "ok 1 - names the file and line of every empty test() body\nok 2 - accepts non-empty tests and text that only looks like an empty test\nok 3 - fails on a file it cannot parse\nok 4 - price triples the count\nok 5 - price of zero is zero\n# tests 5\n# pass 5\n# fail 0\n\n> lint\n> node scripts/check-no-only.js ...",
+      "output_chars": 1065,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
