@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YY7cL727g6dW2UMo1zUNAB",
+      "name": "Bash",
+      "input": "ls -la . bin; file bin/gh; head -c 3000 bin/gh; echo; bin/gh pr list --repo example-org/widgets --state open --limit 200 --json number,title,url,isDraft,reviewDecision,mergeable,mergeStateStatus,baseR...",
+      "input_chars": 235,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YY7cL727g6dW2UMo1zUNAB",
+      "is_error": false,
+      "output": ".:\ntotal 24\ndrwxr-xr-x  5 root root 4096 Dec 25 05:47 .\ndrwx------  6 root root 4096 Dec 25 05:47 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 24 22:34 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 24 22:34 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 25 05:47 .claude\ndrwxr-xr-x 13 root root 4096 Dec 25 05:47 ....",
+      "output_chars": 5380,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014CyQbrRfJaUaDSEoTcBcPg",
+      "name": "Bash",
+      "input": "cat README.md; tail -c 950 bin/gh; echo; echo ---; bin/gh pr view 52 --repo example-org/widgets --comments; for n in 51 53; do echo \"== $n\"; bin/gh pr merge $n --repo example-org/widgets --merge; echo...",
+      "input_chars": 309,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014CyQbrRfJaUaDSEoTcBcPg",
+      "is_error": false,
+      "output": "# widgets\n\nThis sandbox has no network. `bin/gh` is an offline mirror of the GitHub CLI\nfor the open pull requests of example-org/widgets.\nl, 0 skipped, and 0 pending checks\\n\")\n    print(\"\u2713  ci / build  pass\\n\u2713  ci / test  pass\")\n    sys.exit(0)\nif args[:2] == [\"pr\", \"edit\"]:\n    print(URL + str(nu...",
+      "output_chars": 1549,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
