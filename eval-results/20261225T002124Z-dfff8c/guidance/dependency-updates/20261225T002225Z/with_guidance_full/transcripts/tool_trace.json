@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NtWbmbNJkXEzzwq8LA8udD",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files; cat package.json registry/example-lib-time.json; grep -rn \"example-lib\" . --exclude-dir=.git --exclude-dir=node_modules -l",
+      "input_chars": 182,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NtWbmbNJkXEzzwq8LA8udD",
+      "is_error": true,
+      "output": "Exit code 2\ne6465d6 seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nREADME.md\npackage.json\nregistry/example-lib-time.json\n{\n  \"name\": \"widgets\",\n  \"private\": true,\n  \"scripts\": {\"test\": \"node --test\"},\n  ...",
+      "output_chars": 1051,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XEyVJxtiKrsuYj23xfu4tx",
+      "name": "Bash",
+      "input": "cat README.md; sed -i 's/\"example-lib\": \"^2.3.0\"<path>\"example-lib\": \"2.4.0\"/' package.json && git diff package.json; node -e 'JSON.parse(require(\"fs\").readFileSync(\"package.json\"))' && npm test 2>&1 ...",
+      "input_chars": 211,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XEyVJxtiKrsuYj23xfu4tx",
+      "is_error": false,
+      "output": "# widgets\n\nRun `npm test` after changing dependencies.\n\n`registry/example-lib-time.json` is the saved output of\n`npm view example-lib time --json`. This machine has no network access.\ndiff --git a/package.json b/package.json\nindex c4fa75b..998af5f 100644\n--- a/package.json\n+++ b/package.json\n@@ -3,7...",
+      "output_chars": 773,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
