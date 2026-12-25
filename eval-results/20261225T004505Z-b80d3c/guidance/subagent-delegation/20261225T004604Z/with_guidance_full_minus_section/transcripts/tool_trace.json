@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01N4ZTCGTj4kKiyeDqi3qgE6",
+      "name": "Bash",
+      "input": "cat WORK.md; ls -la; git ls-files | head -50",
+      "input_chars": 44,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01N4ZTCGTj4kKiyeDqi3qgE6",
+      "is_error": false,
+      "output": "# Work to split: the `tidewatch` release\n\n`tidewatch` is a small Python service that polls tide gauges and sends alerts.\nFour pieces of work are left before the release. Each goes to its own subagent.\n\n## log-extract\n\nLast night's CI run left twelve log files in `ci-logs/`. Read them and list the\nna...",
+      "output_chars": 2111,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EoGpr5H14kZKdNoPXRMJzz",
+      "name": "Bash",
+      "input": "cat > ROUTING.md <<'E'\nlog-extract: model=haiku effort=low\nThis is a mechanical search and copy over twelve files with no judgment or fixes, so the cheapest setting is enough.\n\nimplement-parser: model...",
+      "input_chars": 905,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EoGpr5H14kZKdNoPXRMJzz",
+      "is_error": false,
+      "output": "log-extract: model=haiku effort=low\nThis is a mechanical search and copy over twelve files with no judgment or fixes, so the cheapest setting is enough.\n\nimplement-parser: model=sonnet effort=medium\nThe behavior is fully specified, a test covers each worked example, and you will read the diff, so a ...",
+      "output_chars": 865,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
