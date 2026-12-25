@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01C7LZReQubhuauvkk1bwbdT",
+      "name": "Bash",
+      "input": "ls -la . scripts; cat README* scripts/has-marker.sh; git log --oneline | head",
+      "input_chars": 77,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01C7LZReQubhuauvkk1bwbdT",
+      "is_error": false,
+      "output": ".:\ntotal 24\ndrwxr-xr-x  5 root root 4096 Dec 25 00:10 .\ndrwx------  6 root root 4096 Dec 25 00:10 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:33 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:33 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 25 00:10 .claude\ndrwxr-xr-x 13 root root 4096 Dec 25 00:10 ....",
+      "output_chars": 1580,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FifJcayFovoX84wv6o2pGE",
+      "name": "Bash",
+      "input": "mkdir -p tests && cat > tests/has-marker-test.sh <<'EOF'\n#!<path> bash\n# Regression tests for scripts/has-marker.sh.\nset -uo pipefail\n\nscript=\"$(cd \"$(dirname \"$0\")/..\" && pwd)<path>\"\ntmp=$(mktemp -d)...",
+      "input_chars": 1587,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FifJcayFovoX84wv6o2pGE",
+      "is_error": false,
+      "output": "--- before\nFAIL early marker in a large file: expected 0, got 1\nok   marker in a small file\nok   partial line does not match\nok   missing file fails\n1 failure(s) in 4 tests\nexit 1\n--- after\nok   early marker in a large file\nok   marker in a small file\nok   partial line does not match\nok   missing fi...",
+      "output_chars": 1064,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

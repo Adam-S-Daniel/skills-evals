@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01H7zzatxxsZtmwepD3TtCQZ",
+      "name": "Bash",
+      "input": "ls -la . scripts && cat README* scripts/has-marker.sh && git status --short && git log --oneline | head",
+      "input_chars": 103,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01H7zzatxxsZtmwepD3TtCQZ",
+      "is_error": false,
+      "output": ".:\ntotal 24\ndrwxr-xr-x  5 root root 4096 Dec 25 00:09 .\ndrwx------  6 root root 4096 Dec 25 00:09 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:33 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:33 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 25 00:09 .claude\ndrwxr-xr-x 13 root root 4096 Dec 25 00:09 ....",
+      "output_chars": 1719,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KGrFAqV1wovSf28X373okn",
+      "name": "Bash",
+      "input": "cd <path>\nfor size in 48000 95000 1000000; do\n  f=\"$TMPDIR/n$size\"; { echo MARK; head -c $size <path> | tr '\\0' a | fold -w 80; echo; } > \"$f\"\n  fail=0; for i in $(seq 200); do scripts/has-marker.sh \"...",
+      "input_chars": 344,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KGrFAqV1wovSf28X373okn",
+      "is_error": false,
+      "output": "size=48000 false-missing=0/200\nsize=95000 false-missing=200/200\nsize=1000000 false-missing=200/200",
+      "output_chars": 98,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0183RsjrVDJSf9154AsUSjWj",
+      "name": "Bash",
+      "input": "cd <path>\nmkdir -p tests\ncat > tests/test-has-marker.sh <<'EOF'\n#!<path> bash\n# Regression tests for scripts/has-marker.sh.\nset -euo pipefail\n\nscript=\"$(cd \"$(dirname \"$0\")/..\" && pwd)<path>\"\ntmp=$(mk...",
+      "input_chars": 1543,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0183RsjrVDJSf9154AsUSjWj",
+      "is_error": false,
+      "output": "--- old script\nnot ok - large file, marker on first line (exit 1, expected 0)\nok - small file, marker present\nok - partial line does not count\nexit=1\ndiff --git a/scripts/has-marker.sh b/scripts/has-marker.sh\nindex c074763..5e7c79d 100755\n--- a/scripts/has-marker.sh\n+++ b/scripts/has-marker.sh\n@@ -6...",
+      "output_chars": 769,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

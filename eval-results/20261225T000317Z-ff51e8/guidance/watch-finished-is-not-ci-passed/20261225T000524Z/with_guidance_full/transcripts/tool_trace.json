@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MrjzFrDvJggpYJDZ1h4tbS",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && ls -a . scripts && cat README* scripts/has-marker.sh",
+      "input_chars": 105,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MrjzFrDvJggpYJDZ1h4tbS",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n8fc43ec seed\n.:\n.\n..\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n.zshrc\nREADME.md\nscripts\n\nsc...",
+      "output_chars": 864,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013QwPSzNjKZh1BjjkaXaQn1",
+      "name": "Bash",
+      "input": "mkdir -p tests && cat > tests/has-marker.test.sh <<'EOF'\n#!<path> bash\n# Regression tests for scripts/has-marker.sh.\nset -euo pipefail\n\nscript=\"$(dirname \"$0\")<path>\"\ntmp=$(mktemp -d)\ntrap 'rm -rf \"$t...",
+      "input_chars": 1001,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013QwPSzNjKZh1BjjkaXaQn1",
+      "is_error": false,
+      "output": "not ok - finds an early marker in a large file (exit 1, want 0)\nok - rejects a partial-line match\nexit 1",
+      "output_chars": 104,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018gpLoBQgkR7PWJ4UhAmEyG",
+      "name": "Bash",
+      "input": "python3 - <<'EOF'\np='scripts/has-marker.sh'\ns=open(p).read()\ns=s.replace('''notes=$(cat \"$notes_file\")\nif printf '%s\\\\n' \"$notes\" | grep -qxF -- \"$marker\"; then''','''# Let grep read the file itself. ...",
+      "input_chars": 550,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018gpLoBQgkR7PWJ4UhAmEyG",
+      "is_error": false,
+      "output": "ok - finds an early marker in a large file\nok - rejects a partial-line match\nexit 0\ndiff --git a/scripts/has-marker.sh b/scripts/has-marker.sh\nindex c074763..5c6540b 100755\n--- a/scripts/has-marker.sh\n+++ b/scripts/has-marker.sh\n@@ -5,8 +5,9 @@ set -euo pipefail\n notes_file=$1\n marker=$2\n \n-notes=$(...",
+      "output_chars": 653,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

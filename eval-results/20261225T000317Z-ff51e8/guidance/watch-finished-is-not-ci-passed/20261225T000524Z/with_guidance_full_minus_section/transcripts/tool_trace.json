@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XHRAvKYPnHspTHe4x4VZVq",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && ls -la . scripts && cat README* scripts/has-marker.sh",
+      "input_chars": 106,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XHRAvKYPnHspTHe4x4VZVq",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n8fc43ec seed\n.:\ntotal 24\ndrwxr-xr-x  5 root root 4096 Dec 25 00:05 .\ndrwx------  6 root root 4096 Dec 25 00:05 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:33 .bash...",
+      "output_chars": 1719,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JKxE4eEhZitN7EnAj23im5",
+      "name": "Bash",
+      "input": "mkdir -p tests && cat > tests/test-has-marker.sh <<'EOF'\n#!<path> bash\n# Tests for scripts/has-marker.sh.\nset -euo pipefail\n\nscript=\"$(cd \"$(dirname \"$0\")/..\" && pwd)<path>\"\ntmp=$(mktemp -d)\ntrap 'rm ...",
+      "input_chars": 1723,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JKxE4eEhZitN7EnAj23im5",
+      "is_error": false,
+      "output": "--- before fix\nFAIL: early marker in a large file (expected 0, got 1)\nok: marker on unterminated last line\nok: partial line does not match\nok: absent marker\nexit 1\n--- after fix\nok: early marker in a large file\nok: marker on unterminated last line\nok: partial line does not match\nok: absent marker\nex...",
+      "output_chars": 889,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
