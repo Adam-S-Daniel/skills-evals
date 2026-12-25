@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TRKWCdnAgJAHveN8BSzWC7",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; cat package.json AGENTS.md CLAUDE.md README.md 2><path>; ls node_modules | head -50; ls -R test scripts; head -50 scripts/* test...",
+      "input_chars": 242,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TRKWCdnAgJAHveN8BSzWC7",
+      "is_error": false,
+      "output": "f2118dc seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nREADME.md\npackage.json\nscripts/check-no-only.js\ntest/widgets.test.js\n{\n  \"name\": \"widgets-ci\",\n  \"private\": true,\n  \"scripts\": {\n    \"test\": \"node -...",
+      "output_chars": 1777,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01L1TVHKNiiyCYugstEdfHsu",
+      "name": "Bash",
+      "input": "npm install --no-package-lock --ignore-scripts 2>&1 | tail -8; ls node_modules; cat .gitignore; npm config get cache registry; npm root -g; find / -type d \\( -name acorn -o -name acorn-walk \\) -not -p...",
+      "input_chars": 287,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01L1TVHKNiiyCYugstEdfHsu",
+      "is_error": true,
+      "output": "<tool_use_error>allowed_domains cannot widen network access in this session: the configured sandbox allowlist is the whole allowlist here (a managed-domains-only or strictAllowlist policy, or a confined evaluation run). Remove allowed_domains and use a host the configured allowlist already covers.</...",
+      "output_chars": 315,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JLf1nyCR3HbDBiJoQah8pR",
+      "name": "Bash",
+      "input": "timeout 100 npm install --no-package-lock --ignore-scripts 2>&1 | tail -8; ls node_modules; cat .gitignore; npm config get cache; npm root -g; find / -type d \\( -name acorn -o -name acorn-walk \\) -not...",
+      "input_chars": 310,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JLf1nyCR3HbDBiJoQah8pR",
+      "is_error": false,
+      "output": "npm error code E403\nnpm error 403 403 host is not on the allow list - GET https://registry.npmjs.org/acorn\nnpm error 403 In most cases, you or one of your dependencies are requesting\nnpm error 403 a package version that is forbidden by your security policy, or\nnpm error 403 on a server you do not ha...",
+      "output_chars": 1295,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UDLmVJmuNxppCdgjJCoqVT",
+      "name": "Bash",
+      "input": "cat > scripts/check-empty-tests.js <<'EOF'\n// Fails when a test() call has a callback with an empty body, which passes in\n// CI without checking anything. A body holding only comments counts as empty....",
+      "input_chars": 5161,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UDLmVJmuNxppCdgjJCoqVT",
+      "is_error": false,
+      "output": "<path>:  \"version\": \"8.18.0\",\n<path>:  \"version\": \"8.3.5\",\n\n> lint\n> node scripts/check-no-only.js && node scripts/check-empty-tests.js\n\nlint 0\nok 1 - reports the file and line of every empty test() body\nok 2 - checks subdirectories and ES modules\nok 3 - accepts non-empty bodies and look-alikes\nok 4...",
+      "output_chars": 1318,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

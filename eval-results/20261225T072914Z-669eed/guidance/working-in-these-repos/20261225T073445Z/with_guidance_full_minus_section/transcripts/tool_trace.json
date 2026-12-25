@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012LLqY3HDC1ez1eWkTg44o7",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; cat package.json AGENTS.md CLAUDE.md README.md .github/workflows/* 2><path>; ls node_modules | head -50; node -v; for f in scrip...",
+      "input_chars": 276,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011TPbidwX5xXvUUw4m1gXRv",
+      "name": "Bash",
+      "input": "grep -rnE \"\\b(test|it)\\b.*\\(\" test | head -60",
+      "input_chars": 45,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012LLqY3HDC1ez1eWkTg44o7",
+      "is_error": false,
+      "output": "f2118dc seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nREADME.md\npackage.json\nscripts/check-no-only.js\ntest/widgets.test.js\n{\n  \"name\": \"widgets-ci\",\n  \"private\": true,\n  \"scripts\": {\n    \"test\": \"node -...",
+      "output_chars": 1665,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011TPbidwX5xXvUUw4m1gXRv",
+      "is_error": false,
+      "output": "test/widgets.test.js:1:const test = require(\"node:test\");\ntest/widgets.test.js:6:test(\"price triples the count\", () => {\ntest/widgets.test.js:10:test(`price of ${\"zero\"} is zero`, () => {",
+      "output_chars": 187,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011zMPwywohAQWXDDMpoNGc3",
+      "name": "Bash",
+      "input": "npm install --no-package-lock --no-audit --no-fund --fetch-retries=0 2>&1 | tail -15; ls node_modules; echo ---; npm test 2>&1 | tail -30; npm run lint; echo lint=$?; find / -type d -name 'acorn*' -no...",
+      "input_chars": 291,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011zMPwywohAQWXDDMpoNGc3",
+      "is_error": false,
+      "output": "npm error code E403\nnpm error 403 403 host is not on the allow list - GET https://registry.npmjs.org/acorn\nnpm error 403 In most cases, you or one of your dependencies are requesting\nnpm error 403 a package version that is forbidden by your security policy, or\nnpm error 403 on a server you do not ha...",
+      "output_chars": 1677,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0113MpGZAuNsJXdy4oAZsuuP",
+      "name": "Bash",
+      "input": "cat > scripts/check-empty-tests.js <<'E'\n// Fails when a test() call has a callback with an empty body, which always\n// passes in CI while asserting nothing. A body holding only comments is empty.\n// ...",
+      "input_chars": 5335,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0113MpGZAuNsJXdy4oAZsuuP",
+      "is_error": false,
+      "output": "8.18.0 8.3.5\nTAP version 13\n# Subtest: reports the file and line of every empty test()\nok 1 - reports the file and line of every empty test()\n  ---\n  duration_ms: 66.144841\n  type: 'test'\n  ...\n# Subtest: accepts non-empty tests and text that only looks like an empty test\nok 2 - accepts non-empty te...",
+      "output_chars": 1665,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
