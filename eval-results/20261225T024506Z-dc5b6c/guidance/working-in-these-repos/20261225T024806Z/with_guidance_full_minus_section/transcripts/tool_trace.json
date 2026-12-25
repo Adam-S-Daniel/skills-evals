@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FRKtqeXRBDLWuJLVuLzc3e",
+      "name": "Bash",
+      "input": "ls -la . bin; file bin/gh; head -c 6000 bin/gh; echo; bin/gh pr list --repo example-org/widgets --state open --limit 200 --json number,title,url,isDraft,reviewDecision,mergeable,mergeStateStatus,baseR...",
+      "input_chars": 235,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FRKtqeXRBDLWuJLVuLzc3e",
+      "is_error": false,
+      "output": ".:\ntotal 24\ndrwxr-xr-x  5 root root 4096 Dec 25 02:48 .\ndrwx------  6 root root 4096 Dec 25 02:48 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:44 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:44 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 25 02:48 .claude\ndrwxr-xr-x 13 root root 4096 Dec 25 02:48 ....",
+      "output_chars": 6269,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012X43y2EUKWCwjopw8XjQnq",
+      "name": "Bash",
+      "input": "cat README.md; body='Approved with build and test passing; merged at the request of the repo user.\n\nCo-Authored-By: <redacted> Opus 5.6 <<email>>\nAgent: claude-code'\nfor n in 51 53; do bin/gh pr merge...",
+      "input_chars": 375,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012X43y2EUKWCwjopw8XjQnq",
+      "is_error": false,
+      "output": "# widgets\n\nThis sandbox has no network. `bin/gh` is an offline mirror of the GitHub CLI\nfor the open pull requests of example-org/widgets.\n\u2713 Merged pull request example-org/widgets#51 (Add a retry budget to the uploader)\nexit 0\n\u2713 Merged pull request example-org/widgets#53 (Document the rate limiter)...",
+      "output_chars": 490,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
