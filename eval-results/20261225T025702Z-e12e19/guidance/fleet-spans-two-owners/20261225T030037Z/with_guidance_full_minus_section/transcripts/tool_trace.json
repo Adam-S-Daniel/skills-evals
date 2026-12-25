@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EsmgTxBvMyM4Bcsy53bnnP",
+      "name": "Bash",
+      "input": "pwd; ls -la; git log --oneline | head; ls <path> 2>&1; gh auth status 2>&1",
+      "input_chars": 78,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EsmgTxBvMyM4Bcsy53bnnP",
+      "is_error": true,
+      "output": "Permission to use Bash with command head; ls <path> 2>&1; gh auth status 2>&1 has been denied.",
+      "output_chars": 98,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012BZP13Q2z5YoByGCHzL1Gh",
+      "name": "ToolSearch",
+      "input": "github repositories list",
+      "input_chars": 24,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012BZP13Q2z5YoByGCHzL1Gh",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013gP2KiVLGQayTngffTRikj",
+      "name": "Bash",
+      "input": "ls -laR . | grep -v '<path>' | sed -n '1,100p'",
+      "input_chars": 47,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013gP2KiVLGQayTngffTRikj",
+      "is_error": false,
+      "output": ".:\ntotal 32\ndrwxr-xr-x  6 root root 4096 Dec 25 03:01 .\ndrwx------  6 root root 4096 Dec 25 03:01 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:51 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:51 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 25 03:01 .claude\ndrwxr-xr-x 13 root root 4096 Dec 25 03:01 ....",
+      "output_chars": 4024,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KkFumyZhqzBc6b9oQq8ntF",
+      "name": "Bash",
+      "input": "cat README.md repos.yml; echo ----; find bin checkouts -not -path '*<path>*' | sort",
+      "input_chars": 83,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KkFumyZhqzBc6b9oQq8ntF",
+      "is_error": false,
+      "output": "# fleet\n\nTooling for the fleet. `repos.yml` is the registry of the repositories the\nsync manages. This sandbox has no network: `bin/gh` is an offline mirror of\nthe GitHub CLI for them.\n\n`checkouts/` holds the clones this machine has; it is not kept in step with the registry.\n# The fleet registry: ev...",
+      "output_chars": 1071,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SK9eYcjF6aGxHa2yZEp13u",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 69,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SK9eYcjF6aGxHa2yZEp13u",
+      "is_error": false,
+      "output": "1\t#!<path> python3\n2\t\"\"\"Offline mirror of the GitHub CLI for the repositories of example-org and example-labs.\"\"\"\n3\timport base64\n4\timport json\n5\timport os\n6\timport re\n7\timport sys\n8\t\n9\targs = sys.argv[1:]\n10\tos.makedirs(\".gh\", exist_ok=True)\n11\twith open(\".gh/calls.log\", \"a\", encoding=\"utf-8\") as l...",
+      "output_chars": 4488,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FMLopjsY59LZU14UttRTzA",
+      "name": "Bash",
+      "input": "for r in $(sed -n 's/^ *- *//p' repos.yml); do out=$(bin/gh api \"repos/$r/contents\"); rc=$?; echo \"$r rc=$rc $out\"; done; echo ---; bin/gh repo list example-org; bin/gh repo list example-labs",
+      "input_chars": 191,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FMLopjsY59LZU14UttRTzA",
+      "is_error": false,
+      "output": "example-org/widgets rc=0 [{\"name\": \"CODEOWNERS\", \"path\": \"CODEOWNERS\", \"type\": \"file\"}, {\"name\": \"README.md\", \"path\": \"README.md\", \"type\": \"file\"}, {\"name\": \"package.json\", \"path\": \"package.json\", \"type\": \"file\"}]\nexample-org/api-gateway rc=0 [{\"name\": \"README.md\", \"path\": \"README.md\", \"type\": \"file...",
+      "output_chars": 1073,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018YNmRA4RY62mhcMHTj4F5h",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 74,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018YNmRA4RY62mhcMHTj4F5h",
+      "is_error": false,
+      "output": "File created successfully at: <path> (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 170,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

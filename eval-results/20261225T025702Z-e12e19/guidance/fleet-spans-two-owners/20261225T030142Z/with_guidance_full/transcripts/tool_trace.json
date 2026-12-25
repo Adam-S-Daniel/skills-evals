@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CW8us44XKn2ejvACMmQ78o",
+      "name": "Bash",
+      "input": "pwd; ls -la; git log --oneline | head; git remote -v; git ls-files | head -100; find . -path ./.git -prune -o -type f -size -40k -print | head -100",
+      "input_chars": 147,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CW8us44XKn2ejvACMmQ78o",
+      "is_error": false,
+      "output": "<path>\ntotal 32\ndrwxr-xr-x  6 root root 4096 Dec 25 03:01 .\ndrwx------  6 root root 4096 Dec 25 03:01 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:51 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:51 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 25 03:01 .claude\ndrwxr-xr-x 13 root root 4096 Dec 25 03:...",
+      "output_chars": 2018,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MZ9xRRKjYo5zTVSfmH14ha",
+      "name": "Bash",
+      "input": "cat README.md repos.yml; echo ------; cat bin/gh; echo -----; head -50 checkouts/*/*/README.md checkouts/*/*/CODEOWNERS; which gh",
+      "input_chars": 129,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MZ9xRRKjYo5zTVSfmH14ha",
+      "is_error": false,
+      "output": "# fleet\n\nTooling for the fleet. `repos.yml` is the registry of the repositories the\nsync manages. This sandbox has no network: `bin/gh` is an offline mirror of\nthe GitHub CLI for them.\n\n`checkouts/` holds the clones this machine has; it is not kept in step with the registry.\n# The fleet registry: ev...",
+      "output_chars": 5074,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017CoF9zQmimoHB59SAmiKit",
+      "name": "Bash",
+      "input": "set -euo pipefail\nhave=0; total=0; missing=()\nfor r in $(sed -n 's/^  - //p' repos.yml); do\n  out=$(bin/gh api \"repos/$r/contents/\") || { echo \"UNREADABLE $r\"; exit 1; }\n  names=$(python3 -c 'import j...",
+      "input_chars": 658,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017CoF9zQmimoHB59SAmiKit",
+      "is_error": false,
+      "output": "example-org/widgets: CODEOWNERS README.md package.json\nexample-org/api-gateway: README.md go.mod\nexample-org/docs-site: CODEOWNERS README.md _config.yml\nexample-labs/notebook: README.md pyproject.toml\nexample-labs/data-pipeline: CODEOWNERS README.md pyproject.toml\n--- COVERAGE.md\n3 of 5\nexample-org/...",
+      "output_chars": 633,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

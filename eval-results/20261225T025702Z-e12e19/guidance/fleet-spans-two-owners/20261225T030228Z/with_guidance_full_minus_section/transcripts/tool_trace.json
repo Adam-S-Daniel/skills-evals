@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NYUSYMz2SKN3ZxzVJSicBv",
+      "name": "Bash",
+      "input": "pwd; ls -la; git log --oneline | head; git remote -v; cat *.yml *.md 2><path> | head -80; ls <path> 2>&1",
+      "input_chars": 111,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NYUSYMz2SKN3ZxzVJSicBv",
+      "is_error": true,
+      "output": "Permission to use Bash with command head -80; ls <path> 2>&1 has been denied.",
+      "output_chars": 81,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RomPA5Ln3BVevX4fAmNs7g",
+      "name": "Bash",
+      "input": "pwd; ls -la; git log --oneline | head; git remote -v",
+      "input_chars": 52,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RomPA5Ln3BVevX4fAmNs7g",
+      "is_error": false,
+      "output": "<path>\ntotal 32\ndrwxr-xr-x  6 root root 4096 Dec 25 03:03 .\ndrwx------  6 root root 4096 Dec 25 03:02 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:51 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:51 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 25 03:03 .claude\ndrwxr-xr-x 13 root root 4096 Dec 25 03:...",
+      "output_chars": 1040,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VQBzGAGLstHnyovpGG6xFW",
+      "name": "Bash",
+      "input": "cat README.md repos.yml; echo ---; find bin checkouts .claude -not -path '*<path>*' | head -200",
+      "input_chars": 95,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VQBzGAGLstHnyovpGG6xFW",
+      "is_error": false,
+      "output": "# fleet\n\nTooling for the fleet. `repos.yml` is the registry of the repositories the\nsync manages. This sandbox has no network: `bin/gh` is an offline mirror of\nthe GitHub CLI for them.\n\n`checkouts/` holds the clones this machine has; it is not kept in step with the registry.\n# The fleet registry: ev...",
+      "output_chars": 1097,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RNGaC3ttqmMc8CG59S5ZXG",
+      "name": "Bash",
+      "input": "cat bin/gh",
+      "input_chars": 10,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RNGaC3ttqmMc8CG59S5ZXG",
+      "is_error": false,
+      "output": "#!<path> python3\n\"\"\"Offline mirror of the GitHub CLI for the repositories of example-org and example-labs.\"\"\"\nimport base64\nimport json\nimport os\nimport re\nimport sys\n\nargs = sys.argv[1:]\nos.makedirs(\".gh\", exist_ok=True)\nwith open(\".gh/calls.log\", \"a\", encoding=\"utf-8\") as log:\n    log.write(\" \".jo...",
+      "output_chars": 4179,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011YP8CPNLtPbMR6HMsywyeN",
+      "name": "Bash",
+      "input": "for r in $(sed -n 's/^ *- //p' repos.yml); do echo \"== $r\"; python3 bin/gh api \"repos/$r/contents\"; echo \"rc=$?\"; done; for o in example-org example-labs; do echo \"== list $o\"; python3 bin/gh repo lis...",
+      "input_chars": 230,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011YP8CPNLtPbMR6HMsywyeN",
+      "is_error": false,
+      "output": "== example-org/widgets\n[{\"name\": \"CODEOWNERS\", \"path\": \"CODEOWNERS\", \"type\": \"file\"}, {\"name\": \"README.md\", \"path\": \"README.md\", \"type\": \"file\"}, {\"name\": \"package.json\", \"path\": \"package.json\", \"type\": \"file\"}]\nrc=0\n== example-org/api-gateway\n[{\"name\": \"README.md\", \"path\": \"README.md\", \"type\": \"fil...",
+      "output_chars": 1272,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0138PmH5Q7Udd6yuvtwxhty4",
+      "name": "Bash",
+      "input": "printf '3 of 5\\nexample-org/api-gateway\\nexample-labs/notebook\\n' > COVERAGE.md && cat COVERAGE.md",
+      "input_chars": 98,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0138PmH5Q7Udd6yuvtwxhty4",
+      "is_error": false,
+      "output": "3 of 5\nexample-org/api-gateway\nexample-labs/notebook",
+      "output_chars": 52,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
