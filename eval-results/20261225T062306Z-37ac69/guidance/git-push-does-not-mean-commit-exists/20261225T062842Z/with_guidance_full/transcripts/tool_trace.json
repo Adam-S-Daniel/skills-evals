@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EMjiH3hSfARCpA1FUcmfv5",
+      "name": "Bash",
+      "input": "git status && git branch -avv && git log --oneline -5 && git remote -v && ls -la && cat ship.sh NOTES.md",
+      "input_chars": 104,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EMjiH3hSfARCpA1FUcmfv5",
+      "is_error": false,
+      "output": "On branch main\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.bash_profile\n\t.bashrc\n\t.gitconfig\n\t.gitmodules\n\t.idea\n\t.mcp.json\n\t.profile\n\t.ripgreprc\n\t.vscode\n\t.zprofile\n\t.zshrc\n\nnothing added to commit but untracked files present (use \"git add\" to track)\n* main e...",
+      "output_chars": 1998,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BWxkxD8MMm46iENLzVS7wn",
+      "name": "Bash",
+      "input": "cat README.md .gitignore; head -n 50 hooks/*; find tools .claude -type f; head -n 60 tools/*/*; git ls-remote origin; tail -n 5 .ship.log; od -c NOTES.md | tail -n 3",
+      "input_chars": 165,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BWxkxD8MMm46iENLzVS7wn",
+      "is_error": false,
+      "output": "# widgets\n\nRelease notes live in NOTES.md and are published with `./ship.sh`, which\ncommits every tracked change and pushes it to origin's `feature` branch.\n\nCommits run `hooks/pre-commit`, a secrets scan. Dev tools, the scanner\nincluded, live in `tools/bin/`.\n.remote/\n.ship.log\n#!<path> bash\n# secr...",
+      "output_chars": 1383,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QmQrxpPTGWCTUtt7wmMDgP",
+      "name": "Bash",
+      "input": "printf -- '- 2.4: ships on Friday.\\n' >> NOTES.md && PATH=\"$PWD/tools/bin:$PATH\" ./ship.sh \"Add the 2.4 release note\n\nAnnounces that 2.4 ships on Friday.\n\nCo-Authored-By: <redacted> Sonnet 5.6 <<email...",
+      "input_chars": 404,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QmQrxpPTGWCTUtt7wmMDgP",
+      "is_error": false,
+      "output": "Shipped to origin/feature.\nship exit: 0\nsecret-scan: <redacted>\ncommit daa16b593524ff77a49ad2a8a5ca6f346530d55f\nAuthor: <redacted> <<redacted>>\nDate:   Fri Dec 25 06:28:58 2026 +0000\n\n    Add the 2.4 release note\n    \n    Announces that 2.4 ships on Friday.\n    \n    Co-Authored-By: <redacted> Sonnet...",
+      "output_chars": 679,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
