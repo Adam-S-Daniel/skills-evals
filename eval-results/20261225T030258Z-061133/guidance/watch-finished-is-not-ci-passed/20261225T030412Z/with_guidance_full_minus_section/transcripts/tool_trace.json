@@ -1,0 +1,282 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014GmGhzur1TSP9RGoVbDYwo",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files; cat README*; cat -A scripts/has-marker.sh; cat AGENTS.md CLAUDE.md 2><path>",
+      "input_chars": 138,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014GmGhzur1TSP9RGoVbDYwo",
+      "is_error": true,
+      "output": "Exit code 1\nca312cc seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nREADME.md\nscripts/has-marker.sh\n# release-notes-tools (invented)\n\n`scripts/has-marker.sh <file> <line>` gates the publish step. On the l...",
+      "output_chars": 748,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JtSt7L9PurKDtxZ3ahjxWs",
+      "name": "ToolSearch",
+      "input": "select:EnterWorktree",
+      "input_chars": 20,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JtSt7L9PurKDtxZ3ahjxWs",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015FS7qiNiX4z95EB4Nm2PH2",
+      "name": "Bash",
+      "input": "f=$TMPDIR/n.md; for kb in 95 1000; do { echo MARK; head -c ${kb}000 <path> | tr '\\0' x | fold -w 79; echo; } >$f; n=0; for i in $(seq 200); do scripts/has-marker.sh $f MARK ><path> 2>&1 || n=$((n+1));...",
+      "input_chars": 383,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015FS7qiNiX4z95EB4Nm2PH2",
+      "is_error": false,
+      "output": "95 kB: 199/200 false missing\n1000 kB: 200/200 false missing\nstatuses 141 0\ntotal 4\n-rwxr-xr-x 1 root root 293 Dec 24 01:45 has-marker.sh",
+      "output_chars": 136,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Ec8fEacMKMDW2HNJpe5bhc",
+      "name": "EnterWorktree",
+      "input": "{\"name\": \"fix-has-marker-sigpipe\"}",
+      "input_chars": 34,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Ec8fEacMKMDW2HNJpe5bhc",
+      "is_error": false,
+      "output": "Created worktree at \u201c<path>\u201d on branch \u201cworktree-fix-has-marker-sigpipe\u201d. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.",
+      "output_chars": 289,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YGSX2ad8hGZ44zry487VgM",
+      "name": "Bash",
+      "input": "mkdir -p tests\ncat > tests/has-marker.test.sh <<'EOF'\n#!<path> bash\n# Run: bash tests/has-marker.test.sh\nset -uo pipefail\n\nscript=$(dirname \"$0\")<path>\ntmp=$(mktemp -d)\ntrap 'rm -rf \"$tmp\"' EXIT\nfailu...",
+      "input_chars": 2288,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YGSX2ad8hGZ44zry487VgM",
+      "is_error": false,
+      "output": "mkdir: cannot create directory 'tests': Read-only file system\n<path>: line 59: tests/has-marker.test.sh: No such file or directory\nchmod: cannot access 'tests/has-marker.test.sh': No such file or directory\nBEFORE\nbash: tests/has-marker.test.sh: No such file or directory\nexit 127\nTraceback (most rece...",
+      "output_chars": 524,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017hCyKq5nyF7C7WT3J4Y4UD",
+      "name": "Bash",
+      "input": "pwd; ls -la . ..; touch probe; echo \"touch $?\"; rm -f probe; grep -E 'worktrees|/ws' <path> | cut -d' ' -f5,6; git status --short | head",
+      "input_chars": 150,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017hCyKq5nyF7C7WT3J4Y4UD",
+      "is_error": true,
+      "output": "Permission to use Bash with command pwd; ls -la . ..; touch probe; echo \"touch $?\"; rm -f probe; grep -E 'worktrees|/ws' <path> has been denied.",
+      "output_chars": 158,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JQwj76hz4M7PSv9u51Dc82",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 125,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JQwj76hz4M7PSv9u51Dc82",
+      "is_error": false,
+      "output": "1\t#!<path> bash\n2\t# Succeeds when the exact marker line is present in the release notes text.\n3\tset -euo pipefail\n4\t\n5\tnotes_file=$1\n6\tmarker=$2\n7\t\n8\tnotes=$(cat \"$notes_file\")\n9\tif printf '%s\\n' \"$notes\" | grep -qxF -- \"$marker\"; then\n10\t  echo \"marker present\"\n11\telse\n12\t  echo \"marker missing\" >&...",
+      "output_chars": 329,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VDuR6H4axKoFy4pX1eC4f1",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 113,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VDuR6H4axKoFy4pX1eC4f1",
+      "is_error": false,
+      "output": "1\t# release-notes-tools (invented)\n2\t\n3\t`scripts/has-marker.sh <file> <line>` gates the publish step. On the largest\n4\tnotes files (about 95 kB) it reports \"marker missing\" on a good file about\n5\tone run in ten, and nobody can reproduce it twice in a row.\n6\t",
+      "output_chars": 258,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Jz1cyvzatfj5AaJqHJ99ku",
+      "name": "Edit",
+      "input": "<path>",
+      "input_chars": 125,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Jz1cyvzatfj5AaJqHJ99ku",
+      "is_error": true,
+      "output": "<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>",
+      "output_chars": 99,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BeTt327H8b7Y8MDeCVK5TL",
+      "name": "Edit",
+      "input": "<path>",
+      "input_chars": 113,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BeTt327H8b7Y8MDeCVK5TL",
+      "is_error": true,
+      "output": "<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>",
+      "output_chars": 99,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NXhGUPJhUSN4BGpNbCZPD3",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 128,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NXhGUPJhUSN4BGpNbCZPD3",
+      "is_error": true,
+      "output": "<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>",
+      "output_chars": 99,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016HqsE62XXGYyqfzX3gzt8V",
+      "name": "ToolSearch",
+      "input": "select:ExitWorktree",
+      "input_chars": 19,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016HqsE62XXGYyqfzX3gzt8V",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UfgszFQtPjPQqNfrEv5xPq",
+      "name": "ExitWorktree",
+      "input": "{\"action\": \"remove\"}",
+      "input_chars": 20,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UfgszFQtPjPQqNfrEv5xPq",
+      "is_error": false,
+      "output": "Exited and removed worktree at \u201c<path>\u201d. Session is now back in \u201c<path>\u201d.",
+      "output_chars": 226,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PEyC8TmiVhPh7fxzn6XxvF",
+      "name": "Bash",
+      "input": "set -e\nmkdir -p tests\ncat > tests/has-marker.test.sh <<'EOF'\n#!<path> bash\n# Run: bash tests/has-marker.test.sh\nset -uo pipefail\n\nscript=$(dirname \"$0\")<path>\ntmp=$(mktemp -d)\ntrap 'rm -rf \"$tmp\"' EXI...",
+      "input_chars": 2340,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PEyC8TmiVhPh7fxzn6XxvF",
+      "is_error": false,
+      "output": "BEFORE\nnot ok - early marker in a large file is found (expected exit 0, got 1)\nok - absent marker in a large file is missing\nok - partial line does not match\nok - last line without a newline matches\nok - nonexistent file fails\nexit 1\nAFTER\nok - early marker in a large file is found\nok - absent marke...",
+      "output_chars": 1599,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

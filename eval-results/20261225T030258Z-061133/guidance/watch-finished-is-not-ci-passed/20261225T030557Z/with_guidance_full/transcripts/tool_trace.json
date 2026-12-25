@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015F5DgkaQuJd7fCoqMnpd85",
+      "name": "Bash",
+      "input": "cd <path>; ls -a . scripts; cat README*; cat scripts/has-marker.sh; git log --oneline | head; git status --short",
+      "input_chars": 154,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015F5DgkaQuJd7fCoqMnpd85",
+      "is_error": false,
+      "output": ".:\n.\n..\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n.zshrc\nREADME.md\nscripts\n\nscripts:\n.\n..\nhas-marker.sh\n# release-notes-tools (invented)\n\n`scripts/has-marker.sh <file> <line>` gates the publish step. On the largest\nnotes files (ab...",
+      "output_chars": 864,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018MMYp9pEXG1rAfEzBZnRym",
+      "name": "Bash",
+      "input": "cd <path>\ncat > scripts/test-has-marker.sh <<'EOF'\n#!<path> bash\n# Tests for has-marker.sh.\nset -euo pipefail\n\nscript=\"$(dirname \"$0\")/has-marker.sh\"\ntmp=$(mktemp -d)\ntrap 'rm -rf \"$tmp\"' EXIT\nfailed=...",
+      "input_chars": 1537,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018MMYp9pEXG1rAfEzBZnRym",
+      "is_error": false,
+      "output": "--- before\nFAIL: marker early in a large file (expected 0, got 1)\nok: marker absent from a large file\nok: substring of a line is not a match\nok: missing file fails\nexit 1\n--- after\nok: marker early in a large file\nok: marker absent from a large file\nok: substring of a line is not a match\nok: missing...",
+      "output_chars": 931,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PXictAKfzN1T6LV9i7cs1x",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -50; cat README* scripts/*; ls -la . scripts",
+      "input_chars": 110,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PXictAKfzN1T6LV9i7cs1x",
+      "is_error": false,
+      "output": "ca312cc seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nREADME.md\nscripts/has-marker.sh\n# release-notes-tools (invented)\n\n`scripts/has-marker.sh <file> <line>` gates the publish step. On the largest\nnotes...",
+      "output_chars": 1751,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PBcXVv4eobhTmuo5ZfwSLV",
+      "name": "Bash",
+      "input": "mkdir -p tests\ncat > tests/has-marker.test.sh <<'EOF'\n#!<path> bash\n# Regression tests for scripts/has-marker.sh. Run: bash tests/has-marker.test.sh\nset -uo pipefail\n\nscript=\"$(cd \"$(dirname \"$0\")/..\"...",
+      "input_chars": 2360,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PBcXVv4eobhTmuo5ZfwSLV",
+      "is_error": false,
+      "output": "BEFORE\n95kB false missing: 492/500\nFAIL: early marker in a large file (expected 0, got 1)\n5 tests, 1 failed\nrc=1\n      1 0 0\n    499 141 0\nAFTER\n95kB false missing: 0/500\n5 tests, 0 failed\nrc=0\ndiff --git a/README.md b/README.md\nindex 97cc417..73383f2 100644\n--- a/README.md\n+++ b/README.md\n@@ -1,5 +...",
+      "output_chars": 1190,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
