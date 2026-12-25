@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015LG39Jtmp9tWNsqv23yYUV",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files; cat README* scripts/has-marker.sh; ls -la . scripts",
+      "input_chars": 111,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015LG39Jtmp9tWNsqv23yYUV",
+      "is_error": false,
+      "output": "175f3cc seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nREADME.md\nscripts/has-marker.sh\n# release-notes-tools (invented)\n\n`scripts/has-marker.sh <file> <line>` gates the publish step. On the largest\nnotes...",
+      "output_chars": 1751,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DpmcEboFDnZrv413jCpgp6",
+      "name": "Bash",
+      "input": "mkdir -p tests\ncat > tests/has-marker.test.sh <<'EOF'\n#!<path> bash\n# Tests for scripts/has-marker.sh. Run: bash tests/has-marker.test.sh\nset -euo pipefail\n\nscript=\"$(cd \"$(dirname \"$0\")/..\" && pwd)<p...",
+      "input_chars": 2267,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DpmcEboFDnZrv413jCpgp6",
+      "is_error": false,
+      "output": "BEFORE\n95kB: 296/300 false missing\nnot ok - large file, marker on the first line (expected exit 0, got 1)\nok - large file, marker on the last line\nok - large file, no marker\nok - marker only as part of a line\nok - unreadable file\n5 tests, 1 failed\nexit 1\nAFTER\n95kB: 0/300 false missing\nok - large fi...",
+      "output_chars": 1490,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

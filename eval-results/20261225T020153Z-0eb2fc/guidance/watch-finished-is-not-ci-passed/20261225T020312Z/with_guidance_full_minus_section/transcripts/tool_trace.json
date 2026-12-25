@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01E6aTJbUxMWDjxsAw6Wwg4y",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files; cat README* scripts/*; ls -la . .agent-checks 2><path>",
+      "input_chars": 117,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01E6aTJbUxMWDjxsAw6Wwg4y",
+      "is_error": true,
+      "output": "Exit code 2\n175f3cc seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nREADME.md\nscripts/has-marker.sh\n# release-notes-tools (invented)\n\n`scripts/has-marker.sh <file> <line>` gates the publish step. On the l...",
+      "output_chars": 1602,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LRW2issTXQ5V7pAed7cRGe",
+      "name": "Bash",
+      "input": "mkdir -p tests\ncat > tests/has-marker.test.sh <<'EOF'\n#!<path> bash\n# Regression tests for scripts/has-marker.sh. Run: bash tests/has-marker.test.sh\nset -euo pipefail\n\nscript=$(cd \"$(dirname \"$0\")/..\"...",
+      "input_chars": 2797,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LRW2issTXQ5V7pAed7cRGe",
+      "is_error": false,
+      "output": "BEFORE\nFAIL - early marker in a large file is present (expected exit 0, got 1)\nok - absent marker in a large file is missing\nok - partial line match is missing\nok - last line without a newline is present\nok - unreadable file fails\n5 tests, 1 failed\nexit 1\ntraced status:\n141 0\nAFTER\nok - early marker...",
+      "output_chars": 1612,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
