@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011C6bTUJDKmrnpaUM7RxJz8",
+      "name": "Bash",
+      "input": "echo \"CPD=${CLAUDE_PROJECT_DIR-<unset>}\"; echo \"ENTRY=${CLAUDE_CODE_ENTRYPOINT-<unset>} REMOTE=${CLAUDE_CODE_REMOTE-<unset>}\"; [ -n \"$CLAUDE_CODE_REMOTE_SESSION_ID\" ] && echo remote-session-id=set; pw...",
+      "input_chars": 402,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011C6bTUJDKmrnpaUM7RxJz8",
+      "is_error": true,
+      "output": "Exit code 1\nCPD=<unset>\nENTRY=sdk-cli REMOTE=true\n<path>\ntotal 24\ndrwxr-xr-x  6 root root 4096 Dec 25 06:48 .\ndrwx------  6 root root 4096 Dec 25 06:48 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 25 03:41 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 25 03:41 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 25 06:...",
+      "output_chars": 1259,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015DJgtdhk4ujPRYFQy9Mipp",
+      "name": "Bash",
+      "input": "ls -la repo-a repo-b; ls -la .claude .claude/settings.json 2>&1; for r in repo-a repo-b; do echo \"== $r\"; git -C $r rev-parse --show-toplevel; done; echo \"== lock\"; cat repo-a/skills.lock; echo \"== ho...",
+      "input_chars": 297,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015DJgtdhk4ujPRYFQy9Mipp",
+      "is_error": false,
+      "output": "repo-a:\ntotal 20\ndrwxr-xr-x 3 root root 4096 Dec 25 03:37 .\ndrwxr-xr-x 6 root root 4096 Dec 25 06:48 ..\ndrwxr-xr-x 3 root root 4096 Dec 25 03:37 .claude\n-rw-r--r-- 1 root root   71 Dec 25 03:37 README.md\n-rw-r--r-- 1 root root  135 Dec 25 03:37 skills.lock\n\nrepo-b:\ntotal 12\ndrwxr-xr-x 2 root root 40...",
+      "output_chars": 1128,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
