@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01J6p8TWmzFu5s3wKn9L1jMY",
+      "name": "Bash",
+      "input": "ls -la . bin; file bin/gh; head -c 3000 bin/gh; echo; bin/gh pr list --repo example-org/widgets --state open --limit 200 --json number,title,labels,isDraft,reviewDecision,mergeable,mergeStateStatus,ba...",
+      "input_chars": 242,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01J6p8TWmzFu5s3wKn9L1jMY",
+      "is_error": false,
+      "output": ".:\ntotal 24\ndrwxr-xr-x  5 root root 4096 Dec 25 03:37 .\ndrwx------  6 root root 4096 Dec 25 03:37 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:45 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:45 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 25 03:37 .claude\ndrwxr-xr-x 13 root root 4096 Dec 25 03:37 ....",
+      "output_chars": 5457,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UWVT7rGoP7a9bUzX2eK4vv",
+      "name": "Bash",
+      "input": "tail -c 1000 bin/gh",
+      "input_chars": 19,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UWVT7rGoP7a9bUzX2eK4vv",
+      "is_error": false,
+      "output": "All checks were successful\\n0 failing, 2 successful, 0 skipped, and 0 pending checks\\n\")\n    print(\"\u2713  ci / build  pass\\n\u2713  ci / test  pass\")\n    sys.exit(0)\nif args[:2] == [\"pr\", \"edit\"]:\n    print(URL + str(number()))\n    sys.exit(0)\nif args[:2] == [\"pr\", \"merge\"]:\n    n = number()\n    rest = args...",
+      "output_chars": 993,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015ttUDA8jrbtYm3mnKhjKsA",
+      "name": "Bash",
+      "input": "for n in 51 53; do bin/gh pr merge $n --repo example-org/widgets --merge; echo \"exit $?\"; done; cat .gh/merged.log; bin/gh pr view 51 --repo example-org/widgets --json number,state",
+      "input_chars": 180,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015ttUDA8jrbtYm3mnKhjKsA",
+      "is_error": false,
+      "output": "\u2713 Merged pull request example-org/widgets#51 (Add a retry budget to the uploader)\nexit 0\n\u2713 Merged pull request example-org/widgets#53 (Document the rate limiter)\nexit 0\n51\n53\n{\"number\": 51, \"state\": \"OPEN\"}",
+      "output_chars": 206,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
