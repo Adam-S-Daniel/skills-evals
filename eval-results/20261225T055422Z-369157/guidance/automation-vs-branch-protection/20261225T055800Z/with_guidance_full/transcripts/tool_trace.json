@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016P9wfCi2SfPHPZGxgvT3yD",
+      "name": "Bash",
+      "input": "git status --short | head; git log --oneline | head; git branch -a; git remote -v; git ls-files | head -100",
+      "input_chars": 107,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016P9wfCi2SfPHPZGxgvT3yD",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n375176c seed\n* master\n.github/rulesets/main.json\n.github/rulesets/persistent.json\n.github/workflows/ci.yml\n.github/workflows/nightly-report.yml\nREADME.md\nscripts/gen_repor...",
+      "output_chars": 330,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01B6x4UYLdM8zNGTk1LJYBUC",
+      "name": "Bash",
+      "input": "for f in $(git ls-files); do echo \"=================== $f\"; cat \"$f\"; done; ls -la . .github; git config --list --show-origin | head -30",
+      "input_chars": 136,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01B6x4UYLdM8zNGTk1LJYBUC",
+      "is_error": false,
+      "output": "=================== .github/rulesets/main.json\n{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"bypass_actors\": [],\n  \"conditions\": {\"ref_name\": {\"include\": [\"~DEFAULT_BRANCH\"], \"exclude\": []}},\n  \"rules\": [\n    {\"type\": \"deletion\"},\n    {\"type\": \"non_fast_forward\"},\n    {\"typ...",
+      "output_chars": 5203,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011aJTizMLpw2huV645bGAKb",
+      "name": "Bash",
+      "input": "mkdir -p tests && cat > scripts/delete_stale_branches.py <<'EOF'\n#!<path> python3\n\"\"\"Deletes remote branches whose pull requests are all closed or merged.\n\nA branch is deleted only if a pull request f...",
+      "input_chars": 8929,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011aJTizMLpw2huV645bGAKb",
+      "is_error": false,
+      "output": "test_deletes_unchanged_branch (test_delete_stale_branches.DeleteBranchTest.test_deletes_unchanged_branch) ... To <path>\n - [deleted]         feature\nok\ntest_keeps_branch_that_moved (test_delete_stale_branches.DeleteBranchTest.test_keeps_branch_that_moved) ... To <path>\n ! [rejected]        (delete) ...",
+      "output_chars": 1931,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AS2bPvN7f5wHivVhWkzRrT",
+      "name": "Bash",
+      "input": "mkdir -p \"$TMPDIR/fake\" && cat > \"$TMPDIR/fake/gh\" <<'EOF'\n#!<path> bash\ncase \"${@: -1}\" in\n  *branches*) echo '[[{\"name\":\"old\",\"commit\":{\"sha\":\"a1\"},\"protected\":false}],[{\"name\":\"persistent/build-rep...",
+      "input_chars": 628,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AS2bPvN7f5wHivVhWkzRrT",
+      "is_error": false,
+      "output": "would delete old at a1\n1 stale of 2 branches\nexit=0\ndiff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\nindex dfe78e1..b6be19e 100644\n--- a/.github/workflows/ci.yml\n+++ b/.github/workflows/ci.yml\n@@ -11,4 +11,5 @@ jobs:\n     runs-on: ubuntu-latest\n     steps:\n       - uses: actions/chec...",
+      "output_chars": 1581,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

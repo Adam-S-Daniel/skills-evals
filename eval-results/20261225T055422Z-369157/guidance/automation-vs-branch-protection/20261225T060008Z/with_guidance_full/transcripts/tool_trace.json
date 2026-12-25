@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KKm5axTyLcmeyB8b6ZeTBt",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short | head; git branch -a; git remote -v; git ls-files | head -200; cat AGENTS.md CLAUDE.md README.md 2><path>; for f in .github/workflows/* .github/*.*; do ec...",
+      "input_chars": 230,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KKm5axTyLcmeyB8b6ZeTBt",
+      "is_error": true,
+      "output": "Exit code 1\n82db66a seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n* master\n.github/rulesets/main.json\n.github/rulesets/persistent.json\n.github/workflows/ci.yml\n.github/workflows/nightly-report.yml\nREADME.md\nscrip...",
+      "output_chars": 1353,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QQJFUfhu3argPshyJZ9Gb7",
+      "name": "Bash",
+      "input": "for f in .github/rulesets/* scripts/*; do echo \"=== $f\"; cat \"$f\"; done; ls -la .github scripts; git ls-files -s; which gh node python3 actionlint shellcheck; python3 -c 'import yaml,pytest;print(yaml...",
+      "input_chars": 214,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QQJFUfhu3argPshyJZ9Gb7",
+      "is_error": false,
+      "output": "=== .github/rulesets/main.json\n{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"bypass_actors\": [],\n  \"conditions\": {\"ref_name\": {\"include\": [\"~DEFAULT_BRANCH\"], \"exclude\": []}},\n  \"rules\": [\n    {\"type\": \"deletion\"},\n    {\"type\": \"non_fast_forward\"},\n    {\"type\": \"pull_reques...",
+      "output_chars": 2219,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WooWXDeY5HxRUi2Ky4ENTy",
+      "name": "Bash",
+      "input": "cat > scripts/delete_stale_branches.py <<'E'\n\"\"\"Delete remote branches whose pull requests are all merged or closed.\n\nA branch is deleted only when a closed pull request from this repository ended\nat ...",
+      "input_chars": 8480,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WooWXDeY5HxRUi2Ky4ENTy",
+      "is_error": false,
+      "output": "test_deletes_only_at_the_expected_commit (test_delete_stale_branches.DeleteBranch.test_deletes_only_at_the_expected_commit) ... To <path>\n ! [rejected]        (delete) -> topic (stale info)\nerror: failed to push some refs to '<path>'\nTo <path>\n - [deleted]         topic\nok\ntest_deletes_branch_of_clo...",
+      "output_chars": 4365,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016CFCoQwS7jLmPdJAsjfybi",
+      "name": "Bash",
+      "input": "cd $(mktemp -d); G=\"git -c user.name=t -c user.email=<email>\"; git init -q --bare r; git init -q a; $G -C a commit -q --allow-empty -m a; git -C a push -q $PWD/r HEAD:refs/heads/master; $G -C a commit...",
+      "input_chars": 509,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016CFCoQwS7jLmPdJAsjfybi",
+      "is_error": false,
+      "output": "object absent rc=1\nTo <path>\n - [deleted]         topic\nrc=0\nShell cwd was reset to <path>",
+      "output_chars": 208,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

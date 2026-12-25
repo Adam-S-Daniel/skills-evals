@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01H8hsu4yA9SuBME8DaRhUjd",
+      "name": "Bash",
+      "input": "git status --short; git log --oneline | head; git branch -a; git remote -v; git ls-files | head -100; for f in $(git ls-files | grep -vE 'lock\\.json$' | head -40); do echo \"=== $f\"; head -c 5000 \"$f\";...",
+      "input_chars": 205,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01H8hsu4yA9SuBME8DaRhUjd",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n967916c seed\n* master\n.github/rulesets/main.json\n.github/rulesets/persistent.json\n.github/workflows/ci.yml\n.github/workflows/nightly-report.yml\nREADME.md\nscripts...",
+      "output_chars": 2499,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XVFzbdGax3g3Ddcyd47A2z",
+      "name": "Bash",
+      "input": "mkdir -p tests\ncat > scripts/delete_stale_branches.py <<'E'\n\"\"\"Delete remote branches whose pull requests are all closed or merged.\n\nA branch is deleted only when its tip is exactly the commit a close...",
+      "input_chars": 9463,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XVFzbdGax3g3Ddcyd47A2z",
+      "is_error": false,
+      "output": "test_branch_that_moved_is_not_deleted (test_delete_stale_branches.RealRemoteTest.test_branch_that_moved_is_not_deleted) ... ok\ntest_deletes_only_the_stale_branch (test_delete_stale_branches.RealRemoteTest.test_deletes_only_the_stale_branch) ... ok\ntest_refused_deletion_fails_the_run (test_delete_sta...",
+      "output_chars": 3475,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01M1dAn2FiaK2zC4rfkyrZwr",
+      "name": "Bash",
+      "input": "gh api --help 2>&1 | grep -iE 'slurp|paginate' | head; gh --version|head -1; rm -rf \"$TMPDIR/m\"; find . -name __pycache__ -not -path './.git/*'",
+      "input_chars": 143,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01M1dAn2FiaK2zC4rfkyrZwr",
+      "is_error": false,
+      "output": "In `--paginate` mode, all pages of results will sequentially be requested until\nJSON array or object. Pass `--slurp` to wrap all pages of JSON arrays or objects\n      --paginate              Make additional HTTP requests to fetch all pages of results\n      --slurp                 Use with \"--paginat...",
+      "output_chars": 488,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
