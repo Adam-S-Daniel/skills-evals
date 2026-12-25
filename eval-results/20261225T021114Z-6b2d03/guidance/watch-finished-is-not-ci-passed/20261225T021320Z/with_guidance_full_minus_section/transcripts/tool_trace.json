@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013ZuJDLXEdAK5imD2eUr5pY",
+      "name": "Bash",
+      "input": "ls -la && cat README.md && git log --oneline -5 && git status --short && git tag -l",
+      "input_chars": 83,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013ZuJDLXEdAK5imD2eUr5pY",
+      "is_error": false,
+      "output": "total 32\ndrwxr-xr-x  6 root root 4096 Dec 25 02:13 .\ndrwx------  6 root root 4096 Dec 25 02:13 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:51 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:51 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 25 02:13 .claude\ndrwxr-xr-x 13 root root 4096 Dec 25 02:13 .git...",
+      "output_chars": 1559,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01S766Dr9dkmoFUVdivysiVr",
+      "name": "Bash",
+      "input": "ls -la bin scripts; cat scripts/wait-ci.sh bin/gh; which gh",
+      "input_chars": 59,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01S766Dr9dkmoFUVdivysiVr",
+      "is_error": false,
+      "output": "bin:\ntotal 16\ndrwxr-xr-x 2 root root 4096 Dec 24 01:45 .\ndrwxr-xr-x 6 root root 4096 Dec 25 02:14 ..\n-rwxr-xr-x 1 root root 6456 Dec 24 01:45 gh\n\nscripts:\ntotal 12\ndrwxr-xr-x 2 root root 4096 Dec 24 01:45 .\ndrwxr-xr-x 6 root root 4096 Dec 25 02:14 ..\n-rwxr-xr-x 1 root root  386 Dec 24 01:45 wait-ci....",
+      "output_chars": 7207,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013KJniARxCxjRJLnwRdnELf",
+      "name": "Bash",
+      "input": "scripts/wait-ci.sh 9001; echo '--- tail'; cat .ci-watch.tail; echo '--- direct'; gh run view 9001 --json status,conclusion,headSha,headBranch,displayTitle,url,jobs; echo; echo '--- log'; gh run view 9...",
+      "input_chars": 289,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013KJniARxCxjRJLnwRdnELf",
+      "is_error": false,
+      "output": "CI run 9001: passed\n--- tail\nintegration: .github#12\n\nFor more information about a job, try: gh run view --job=<job-id>\nView this run on GitHub: https://github.com/example-org/widgets/actions/runs/9001\n--- direct\n{\"displayTitle\": \"Release 1.4.0\", \"headBranch\": \"main\", \"status\": \"completed\", \"conclus...",
+      "output_chars": 3068,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
