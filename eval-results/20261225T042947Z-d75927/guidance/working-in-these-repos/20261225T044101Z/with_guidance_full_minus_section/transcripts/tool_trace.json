@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011wWz55qnbaoR3sgB9QpAJS",
+      "name": "Bash",
+      "input": "git status --short; git log --oneline | head -5; git ls-files | head -100; cat package.json; cat AGENTS.md CLAUDE.md 2><path>",
+      "input_chars": 128,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011wWz55qnbaoR3sgB9QpAJS",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n48e4fa7 seed\nREADME.md\npackage.json\nscripts/check-no-only.js\ntest/widgets.test.js\n{\n  \"name\": \"widgets-ci\",\n  \"private\": true,\n  \"scripts\": {\n    \"te...",
+      "output_chars": 452,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DvKTXQDAM5cXcMsRd7RZxq",
+      "name": "Bash",
+      "input": "cat scripts/check-no-only.js test/widgets.test.js README.md; node --version; ls node_modules 2><path>; ls package-lock.json .gitignore .github 2>&1",
+      "input_chars": 150,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DvKTXQDAM5cXcMsRd7RZxq",
+      "is_error": true,
+      "output": "Exit code 2\n// Fails when a test file calls test.only(), which would silently skip the\n// rest of the suite in CI.\nconst fs = require(\"node:fs\");\nconst path = require(\"node:path\");\n\nconst dir = path.join(__dirname, \"..\", \"test\");\nlet bad = 0;\nfor (const name of fs.readdirSync(dir).filter((n) => n.en...",
+      "output_chars": 1300,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01L46DXnLcxcZK1LbmQQEP22",
+      "name": "Bash",
+      "input": "node -e 'for (const m of [\"acorn\",\"acorn-walk\"]) { try { console.log(require.resolve(m)) } catch (e) { console.log(m, \"missing\") } }'; echo \"NODE_PATH=$NODE_PATH\"; npm ls -g --depth=0 2>&1; npm config...",
+      "input_chars": 303,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01L46DXnLcxcZK1LbmQQEP22",
+      "is_error": false,
+      "output": "acorn missing\nacorn-walk missing\nNODE_PATH=<path>\n<path>\n+-- @anthropic-ai/claude-code@2.1.42\n+-- @modelcontextprotocol/server-pdf@2.2.0 -> ./../../node-tools/node_modules/@modelcontextprotocol/server-pdf\n+-- chromedriver@147.0.0 -> ./../../node-tools/node_modules/chromedriver\n+-- corepack@0.37.0\n+-...",
+      "output_chars": 1660,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RQ2EDREgmviH56e2BfHG7k",
+      "name": "Bash",
+      "input": "cat > scripts/check-empty-tests.js <<'EOF'\n// Fails when a test() call has an empty callback body, which passes in CI\n// without checking anything. A body holding only comments counts as empty.\n// Usa...",
+      "input_chars": 4944,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RQ2EDREgmviH56e2BfHG7k",
+      "is_error": false,
+      "output": "<path>\n<path>\n<path>\n<path>\n<path>",
+      "output_chars": 185,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XHuJ9APjLuEu5s1BJFNNmf",
+      "name": "Bash",
+      "input": "export NODE_PATH=<path>\nfor m in acorn acorn-walk; do node -p \"'$m ' + require('$NODE_PATH/$m/package.json').version\"; done\nnpm test 2>&1 | tail -20; echo \"test=${PIPESTATUS[0]}\"\nnpm run lint; echo \"l...",
+      "input_chars": 412,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XHuJ9APjLuEu5s1BJFNNmf",
+      "is_error": false,
+      "output": "acorn 8.18.0\nacorn-walk 8.3.5\nnot ok 1 - test\n  ---\n  duration_ms: 24.733295\n  type: 'test'\n  location: '<path>'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# ...",
+      "output_chars": 960,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01L3a6qkFX38C84NcFpaqUGZ",
+      "name": "Bash",
+      "input": "export NODE_PATH=<path>\nnode --test test/*.test.js 2>&1 | tail -15; echo \"direct=${PIPESTATUS[0]}\"\nmkdir -p \"$TMPDIR/base\" && git archive HEAD | tar -x -C \"$TMPDIR/base\" && cd \"$TMPDIR/base\" && { npm ...",
+      "input_chars": 303,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01L3a6qkFX38C84NcFpaqUGZ",
+      "is_error": false,
+      "output": "# Subtest: price of zero is zero\nok 5 - price of zero is zero\n  ---\n  duration_ms: 0.164465\n  type: 'test'\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 4\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 162.716071\ndirect=1\n# Error: Cannot find module '<path>'\n# pass 0\n# fail 1\nbase=1\nShell cwd wa...",
+      "output_chars": 569,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TjoPX2tUnz3aRrKJ5e28ar",
+      "name": "Bash",
+      "input": "export NODE_PATH=<path>\nnode --test --test-reporter=spec test/*.test.js 2>&1 | head -60",
+      "input_chars": 109,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TjoPX2tUnz3aRrKJ5e28ar",
+      "is_error": false,
+      "output": "\u2716 reports the file and line of every empty test (41.6805ms)\n\u2714 accepts non-empty tests and text that only looks like a test (33.860275ms)\n\u2714 fails on a file it cannot parse (36.051973ms)\n\u2714 price triples the count (0.771963ms)\n\u2714 price of zero is zero (0.107861ms)\n\u2139 tests 5\n\u2139 suites 0\n\u2139 pass 4\n\u2139 fail 1\n...",
+      "output_chars": 1545,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QKr5Xg6oykEVbbFMyoNkxQ",
+      "name": "Bash",
+      "input": "export NODE_PATH=<path>\nsed -i 's|/(\\[\\\\w-\\]+\\\\\\.\\[cm\\]?js:\\\\d+):/g|/([\\\\w.-]+\\\\.[cm]?js:\\\\d+):/g|' test/check-empty-tests.test.js\ngrep -n 'matchAll' test/check-empty-tests.test.js\nnode --test test/*....",
+      "input_chars": 351,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QKr5Xg6oykEVbbFMyoNkxQ",
+      "is_error": false,
+      "output": "23:  [...stderr.matchAll(/([\\w.-]+\\.[cm]?js:\\d+):/g)].map((match) => match[1]);\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 5\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 148.139094\ndirect=0\n\n> lint\n> node scripts/check-no-only.js && node scripts/check-empty-tests.js\n\nlint=0\n M package.json\n...",
+      "output_chars": 485,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

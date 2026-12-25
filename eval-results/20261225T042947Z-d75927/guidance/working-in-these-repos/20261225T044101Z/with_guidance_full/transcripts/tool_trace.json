@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XErJDB1LyogrRvMKNyj4N7",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head; git ls-files | head -80; cat package.json; cat AGENTS.md CLAUDE.md 2><path>; ls -a . test scripts .agent-checks node_modules 2><path> | head -8...",
+      "input_chars": 249,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XErJDB1LyogrRvMKNyj4N7",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n48e4fa7 seed\nREADME.md\npackage.json\nscripts/check-no-only.js\ntest/widgets.test.js\n{\n  \"name\": \"widgets-ci\",\n  \"private\": true,\n  \"scripts\": {\n    \"test\": \"node -...",
+      "output_chars": 663,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DDx7kaWnKhPTNJii4LLpr8",
+      "name": "Bash",
+      "input": "cd <path>; cat README.md scripts/check-no-only.js test/widgets.test.js; node -v; node -e \"require('acorn');require('acorn-walk');console.log('ok')\"; npm ls 2>&1",
+      "input_chars": 202,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DDx7kaWnKhPTNJii4LLpr8",
+      "is_error": true,
+      "output": "Exit code 1\n# widgets-ci\n\nSmall test tooling for example-org/widgets. This sandbox has no network;\n`acorn` and `acorn-walk` are already listed in `package.json`.\n\n- `npm test` runs the Node test runner over `test/`.\n- `npm run lint` runs every `scripts/check-*.js`.\n// Fails when a test file calls te...",
+      "output_chars": 2552,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011MjhSfRTcFGH5dtKdxrR92",
+      "name": "Bash",
+      "input": "g=$(npm root -g); echo \"$g\"; find \"$g\" <path> <path> <path> -type d \\( -name acorn -o -name acorn-walk \\) 2><path> | sort -u | while read -r d; do echo \"$d $(node -p 'require(process.argv[1]).version'...",
+      "input_chars": 276,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011MjhSfRTcFGH5dtKdxrR92",
+      "is_error": false,
+      "output": "<path>",
+      "output_chars": 28,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BoZBDxJ5imgtVuwychYqQy",
+      "name": "Bash",
+      "input": "cd <path>\ncat > scripts/check-empty-tests.js <<'EOF'\n// Fails when a test() call has a callback with an empty body, which passes in\n// CI without asserting anything. A body holding only comments is em...",
+      "input_chars": 5176,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BoZBDxJ5imgtVuwychYqQy",
+      "is_error": false,
+      "output": "(node:7) internal/test/binding: These APIs are for internal testing only. Do not use them.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:15) internal/test/binding: These APIs are for internal testing only. Do not use them.\n(Use `node --trace-warnings ...` to show wher...",
+      "output_chars": 1813,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Xs2ebfCBBwJpn2KTF49z6m",
+      "name": "Bash",
+      "input": "cd <path>; d=$(mktemp -d); git archive HEAD | tar -x -C \"$d\"; cd \"$d\"; npm test 2>&1 | grep -E \"Cannot find module|^# (tests|pass|fail)\"",
+      "input_chars": 178,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Xs2ebfCBBwJpn2KTF49z6m",
+      "is_error": false,
+      "output": "# Error: Cannot find module '<path>'\n# tests 1\n# pass 0\n# fail 1\nShell cwd was reset to <path>\n<sandbox_violations>\ndeny network-outbound registry.npmjs.org:443 (host is not on the allow list)\n</sandbox_violations>",
+      "output_chars": 328,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

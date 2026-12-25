@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01J42R7umH4hYVBkYyQyhZL6",
+      "name": "Bash",
+      "input": "git log --oneline | head -5; git status --short; git ls-files | head -100; cat package.json AGENTS.md CLAUDE.md 2><path>; head -50 scripts/* ; find test -type f | xargs tail -n +1 | head -300; ls node...",
+      "input_chars": 263,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01J42R7umH4hYVBkYyQyhZL6",
+      "is_error": false,
+      "output": "6319127 seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nREADME.md\npackage.json\nscripts/check-no-only.js\ntest/widgets.test.js\n{\n  \"name\": \"widgets-ci\",\n  \"private\": true,\n  \"scripts\": {\n    \"test\": \"node -...",
+      "output_chars": 1476,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018fGWCZfwoQuQX7FLK2q5aF",
+      "name": "Bash",
+      "input": "npm install --no-package-lock --no-audit --no-fund 2>&1 | tail -5; ls node_modules; npm test 2>&1 | tail -30; npm run lint; cat README.md",
+      "input_chars": 137,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018fGWCZfwoQuQX7FLK2q5aF",
+      "is_error": false,
+      "output": "npm error 403 403 host is not on the allow list - GET https://registry.npmjs.org/acorn\nnpm error 403 In most cases, you or one of your dependencies are requesting\nnpm error 403 a package version that is forbidden by your security policy, or\nnpm error 403 on a server you do not have access to.\nnpm er...",
+      "output_chars": 1743,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014mCPkQPatSa4cSurCRee3v",
+      "name": "Bash",
+      "input": "cat > scripts/check-empty-tests.js <<'E'\n// Fails when a test() call under test/ has a callback with an empty body,\n// which always passes and so hides a missing test in CI. A body holding only\n// com...",
+      "input_chars": 6207,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014mCPkQPatSa4cSurCRee3v",
+      "is_error": false,
+      "output": "8.16.0\n== tests\nTAP version 13\n# Subtest: reports the file and line of every empty test body\nok 1 - reports the file and line of every empty test body\n  ---\n  duration_ms: 50.532098\n  type: 'test'\n  ...\n# Subtest: accepts non-empty bodies and lookalikes\nok 2 - accepts non-empty bodies and lookalikes...",
+      "output_chars": 1643,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

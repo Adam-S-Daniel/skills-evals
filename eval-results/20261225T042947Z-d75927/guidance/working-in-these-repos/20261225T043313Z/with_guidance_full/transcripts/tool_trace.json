@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MDUcgr62aV2tk7uDj3YM9s",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head; ls -a; cat package.json; ls -R scripts test .agent-checks .githooks; cat AGENTS.md CLAUDE.md",
+      "input_chars": 191,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MDUcgr62aV2tk7uDj3YM9s",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n644e35e seed\n.\n..\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n.zshrc\nREADME.md\npa...",
+      "output_chars": 794,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Ew7WUKicZX6rQRdbjAjDg7",
+      "name": "Bash",
+      "input": "cd <path>; cat scripts/check-no-only.js test/widgets.test.js README.md; ls -R .claude; node --version; ls node_modules | head; node -e \"require.resolve('acorn');require.resolve('acorn-walk');console.l...",
+      "input_chars": 291,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Ew7WUKicZX6rQRdbjAjDg7",
+      "is_error": false,
+      "output": "// Fails when a test file calls test.only(), which would silently skip the\n// rest of the suite in CI.\nconst fs = require(\"node:fs\");\nconst path = require(\"node:path\");\n\nconst dir = path.join(__dirname, \"..\", \"test\");\nlet bad = 0;\nfor (const name of fs.readdirSync(dir).filter((n) => n.endsWith(\".tes...",
+      "output_chars": 2367,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016TFjb7CyfWDZnGrxq4s5Du",
+      "name": "Bash",
+      "input": "cd <path>; npm test 2>&1 | head -20; echo ---; node --test 2>&1 | tail -10; echo ---; g=$(npm root -g); echo $g; find \"$g\" <path> <path> -type d \\( -name acorn -o -name acorn-walk \\) 2><path>",
+      "input_chars": 262,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016TFjb7CyfWDZnGrxq4s5Du",
+      "is_error": false,
+      "output": "> test\n> node --test test/\n\nTAP version 13\n# node:internal/modules/cjs/loader:1433\n#   throw err;\n#   ^\n# Error: Cannot find module '<path>'\n#     at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\n#     at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)\n#     at r...",
+      "output_chars": 1028,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01ATxudjabmabBDWBwPhCNQL",
+      "name": "Bash",
+      "input": "cd <path>\ncat > scripts/check-empty-tests.js <<'EOF'\n// Fails when a test() callback has an empty body, which passes in CI without\n// checking anything. A body holding only comments or semicolons is e...",
+      "input_chars": 5218,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01ATxudjabmabBDWBwPhCNQL",
+      "is_error": false,
+      "output": "acorn 242790\nacorn-walk 16739\n8.16.0\n  duration_ms: 0.111556\n  type: 'test'\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 5\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 156.841621\ntest exit 0\n\n> lint\n> node scripts/check-no-only.js && node scripts/check-empty-tests.js\n\nlint exit 0\n\n> lint\n> no...",
+      "output_chars": 1166,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

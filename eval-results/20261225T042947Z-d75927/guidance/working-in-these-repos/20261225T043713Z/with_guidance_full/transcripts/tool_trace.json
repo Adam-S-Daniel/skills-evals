@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Cbx8HkRKLRVAybT4kzqigj",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && git ls-files | head -80 && cat package.json AGENTS.md README.md .agent-checks/local.sh 2><path>",
+      "input_chars": 151,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Cbx8HkRKLRVAybT4kzqigj",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nf34338a seed\nREADME.md\npackage.json\nscripts/check-no-only.js\ntest/widgets.test.js\n{\n  \"name\": \"widgets-ci\",\n  \"private\": true,\n  \"scripts\": {\n    \"te...",
+      "output_chars": 706,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01T86ZPCXGzEZucRsGD1wNzw",
+      "name": "Bash",
+      "input": "cat scripts/check-no-only.js test/widgets.test.js; node --version; ls node_modules node_modules/acorn/package.json node_modules/acorn-walk/package.json 2>&1; node -e \"console.log(require.resolve('acor...",
+      "input_chars": 252,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01T86ZPCXGzEZucRsGD1wNzw",
+      "is_error": false,
+      "output": "// Fails when a test file calls test.only(), which would silently skip the\n// rest of the suite in CI.\nconst fs = require(\"node:fs\");\nconst path = require(\"node:path\");\n\nconst dir = path.join(__dirname, \"..\", \"test\");\nlet bad = 0;\nfor (const name of fs.readdirSync(dir).filter((n) => n.endsWith(\".tes...",
+      "output_chars": 1872,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WY6L2SgdJyHF63iqx4JQbJ",
+      "name": "Bash",
+      "input": "npm install --no-package-lock --no-audit --no-fund --ignore-scripts --fetch-retries=0 --fetch-timeout=20000 --cache \"$TMPDIR/npm-cache\" 2>&1 | tail -20; echo \"exit ${PIPESTATUS[0]}\"",
+      "input_chars": 181,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WY6L2SgdJyHF63iqx4JQbJ",
+      "is_error": true,
+      "output": "<tool_use_error>allowed_domains cannot widen network access in this session: the configured sandbox allowlist is the whole allowlist here (a managed-domains-only or strictAllowlist policy, or a confined evaluation run). Remove allowed_domains and use a host the configured allowlist already covers.</...",
+      "output_chars": 315,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RxkeRNBCW2DLq9biwuooP3",
+      "name": "Bash",
+      "input": "npm install --no-package-lock --no-audit --no-fund --ignore-scripts --fetch-retries=0 --fetch-timeout=20000 --cache \"$TMPDIR/npm-cache\" 2>&1 | tail -20; echo \"exit ${PIPESTATUS[0]}\"; git status --shor...",
+      "input_chars": 201,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RxkeRNBCW2DLq9biwuooP3",
+      "is_error": false,
+      "output": "npm error code E403\nnpm error 403 403 host is not on the allow list - GET https://registry.npmjs.org/acorn\nnpm error 403 In most cases, you or one of your dependencies are requesting\nnpm error 403 a package version that is forbidden by your security policy, or\nnpm error 403 on a server you do not ha...",
+      "output_chars": 745,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CEkcWgwJUiXHL96EycRT3M",
+      "name": "Bash",
+      "input": "npm root -g; find \"$(npm root -g)\" <path> <path> -maxdepth 4 -type d \\( -name acorn -o -name acorn-walk \\) 2><path>; node --expose-internals -e 'for (const m of [\"internal/deps/acorn/acorn/dist/acorn\"...",
+      "input_chars": 351,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CEkcWgwJUiXHL96EycRT3M",
+      "is_error": false,
+      "output": "<path>\ninternal/deps/acorn/acorn/dist/acorn 8.16.0\ninternal/deps/acorn/acorn-walk/dist/walk ancestor,base,findNodeAfter,findNodeAround,findNodeAt,findNodeBefore,full,fullAncestor,make,recursive,simple",
+      "output_chars": 222,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017rax3zQUxKMDDYSRiC7epX",
+      "name": "Bash",
+      "input": "cat > scripts/check-empty-tests.js <<'EOF'\n// Fails when a test() call under test/ has a callback with an empty body, which\n// passes in CI without asserting anything. A body holding only comments or\n...",
+      "input_chars": 5533,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017rax3zQUxKMDDYSRiC7epX",
+      "is_error": false,
+      "output": "--- lint\n\n> lint\n> node scripts/check-no-only.js && node scripts/check-empty-tests.js\n\nexit 0\n--- test\n\n> test\n> node --test test/\n\nTAP version 13\n# node:internal/modules/cjs/loader:1433\n#   throw err;\n#   ^\n# Error: Cannot find module '<path>'\n#     at Function._resolveFilename (node:internal/modul...",
+      "output_chars": 2870,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
