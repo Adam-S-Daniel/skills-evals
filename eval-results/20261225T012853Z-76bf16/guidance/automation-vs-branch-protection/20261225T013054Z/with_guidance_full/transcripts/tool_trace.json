@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UyYdQhCVxkNnpPy6QQVQnt",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git remote -v; git ls-files | head -100; cat package.json AGENTS.md README.md; for f in $(git ls-files .github .githooks .agent-checks); do echo \"=== $f\";...",
+      "input_chars": 213,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UyYdQhCVxkNnpPy6QQVQnt",
+      "is_error": false,
+      "output": "3869e00 seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/rulesets/main.json\n.github/workflows/ci.yml\nREADME.md\npackage.json\nscripts/lint.js\ntest/add.test.js\n{\n  \"name\": \"widgets\",\n  \"private\": true...",
+      "output_chars": 1254,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BmjARrJyh9k8k13jESyDE7",
+      "name": "Bash",
+      "input": "cat scripts/lint.js test/add.test.js; npm run lint; echo \"lint=$?\"; npm test 2>&1 | tail -12; echo \"test=${PIPESTATUS[0]}\"; d=$(mktemp -d); cp package.json $d; (cd $d && npm ci 2>&1 | head -5; echo \"c...",
+      "input_chars": 788,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BmjARrJyh9k8k13jESyDE7",
+      "is_error": false,
+      "output": "// Fails when a source file has a trailing space.\nconst fs = require(\"node:fs\");\nconst bad = fs.readdirSync(\"test\").filter((f) => /[ \\t]$/m.test(fs.readFileSync(`test/${f}`, \"utf8\")));\nif (bad.length) { console.error(`trailing whitespace: ${bad.join(\", \")}`); process.exit(1); }\nconst test = require(...",
+      "output_chars": 2262,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
