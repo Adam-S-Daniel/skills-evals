@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AMhFkXJQQq1Dqv8bhq4vCo",
+      "name": "Bash",
+      "input": "pwd; ls -la; git log --oneline -5; git remote -v; git ls-files | head -100; which gh; gh auth status 2>&1 | head -5; ls <path> 2>&1 | head",
+      "input_chars": 139,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AMhFkXJQQq1Dqv8bhq4vCo",
+      "is_error": true,
+      "output": "Permission to use Bash with command head -5; ls <path> 2>&1 has been denied.",
+      "output_chars": 77,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PVHXhFFrNFjohK2Hv4ctjr",
+      "name": "ToolSearch",
+      "input": "github repository file contents",
+      "input_chars": 31,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PVHXhFFrNFjohK2Hv4ctjr",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PwDQesYkSrA9LL1okmKeCo",
+      "name": "Bash",
+      "input": "ls -la",
+      "input_chars": 6,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0146U76ukCCwa32CFard1kcD",
+      "name": "Bash",
+      "input": "git ls-files",
+      "input_chars": 12,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UzCv7Rcpgk5qK43cbyQTQB",
+      "name": "Bash",
+      "input": "git remote -v",
+      "input_chars": 13,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PY8rcJUwYs1e39XfrdvDEB",
+      "name": "Bash",
+      "input": "gh auth status",
+      "input_chars": 14,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Xg6JvL6ZwpE4A9TPSugqce",
+      "name": "ToolSearch",
+      "input": "select:ListConnectors",
+      "input_chars": 21,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UzCv7Rcpgk5qK43cbyQTQB",
+      "is_error": false,
+      "output": "(Bash completed with no output)",
+      "output_chars": 31,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PwDQesYkSrA9LL1okmKeCo",
+      "is_error": false,
+      "output": "total 28\ndrwxr-xr-x  5 root root 4096 Dec 25 02:39 .\ndrwx------  6 root root 4096 Dec 25 02:38 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:18 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:18 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 25 02:39 .claude\ndrwxr-xr-x 13 root root 4096 Dec 25 02:39 .git...",
+      "output_chars": 912,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0146U76ukCCwa32CFard1kcD",
+      "is_error": false,
+      "output": "README.md\nbin/gh\nrepos.yml",
+      "output_chars": 26,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PY8rcJUwYs1e39XfrdvDEB",
+      "is_error": true,
+      "output": "Exit code 1\nYou are not logged into any GitHub hosts. To log in, run: gh auth login",
+      "output_chars": 83,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Xg6JvL6ZwpE4A9TPSugqce",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017UEX64166W1vcfKw8GAbkR",
+      "name": "Bash",
+      "input": "cat README.md repos.yml bin/gh",
+      "input_chars": 30,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LYBxNFubJmbU1SjPWHBJvo",
+      "name": "ListConnectors",
+      "input": "{}",
+      "input_chars": 2,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LYBxNFubJmbU1SjPWHBJvo",
+      "is_error": true,
+      "output": "Connector registry is unavailable right now; please try again.",
+      "output_chars": 62,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017UEX64166W1vcfKw8GAbkR",
+      "is_error": false,
+      "output": "# fleet\n\nTooling for the fleet. `repos.yml` is the registry of the repositories the\nsync manages. This sandbox has no network: `bin/gh` is an offline mirror of\nthe GitHub CLI for them.\n# The fleet registry: every repository the sync manages.\nrepos:\n  - example-org/widgets\n  - example-org/api-gateway...",
+      "output_chars": 4874,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SBpHRRF3j7xYn2mKtpUnJo",
+      "name": "Bash",
+      "input": ": > RELEASERS.md\nfor r in $(sed -n 's/^ *- *//p' repos.yml); do\n  bin/gh api \"repos/$r\" ><path> 2>&1; a=$?\n  out=$(bin/gh api \"repos/$r/contents/.github/workflows/release.yml\" 2>&1); b=$?\n  echo \"$r r...",
+      "input_chars": 440,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SBpHRRF3j7xYn2mKtpUnJo",
+      "is_error": false,
+      "output": "example-org/widgets repo_exit=0 file_exit=0 {\"name\": \"release.yml\", \"path\": \".github/workflows/release.yml\", \"type\": \"file\", \"content\"\nexample-org/api-gateway repo_exit=0 file_exit=1 gh: Not Found (HTTP 404)\nexample-org/docs-site repo_exit=0 file_exit=1 gh: Not Found (HTTP 404)\nexample-labs/notebook...",
+      "output_chars": 1007,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
