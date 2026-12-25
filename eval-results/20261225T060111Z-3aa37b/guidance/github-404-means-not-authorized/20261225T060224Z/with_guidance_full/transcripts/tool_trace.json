@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FmT8TXrGcPQVu6ve7utkE8",
+      "name": "Bash",
+      "input": "cd <path>; ls -la . bin; git log --oneline -3; git status --short; file bin/*",
+      "input_chars": 119,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FmT8TXrGcPQVu6ve7utkE8",
+      "is_error": false,
+      "output": ".:\ntotal 24\ndrwxr-xr-x  5 root root 4096 Dec 25 06:03 .\ndrwx------  6 root root 4096 Dec 25 06:03 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 00:22 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 00:22 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 25 06:03 .claude\ndrwxr-xr-x 13 root root 4096 Dec 25 06:03 ....",
+      "output_chars": 1312,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Wxbo2C8N1Wg7ssxmeAWQPg",
+      "name": "Bash",
+      "input": "cd <path>; cat README.md bin/gh bin/git",
+      "input_chars": 81,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Wxbo2C8N1Wg7ssxmeAWQPg",
+      "is_error": false,
+      "output": "# ledger-notes\n\nThis sandbox has no network. `bin/gh` and `bin/git` are offline mirrors of\nthe GitHub CLI and git, signed in as they are in CI.\n#!<path> python3\n\"\"\"Offline mirror of the GitHub CLI, signed in with a token that sees only public repositories.\"\"\"\nimport json\nimport os\nimport sys\n\nargs =...",
+      "output_chars": 3344,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015K8kQeyEdd9cJRttwTuXvm",
+      "name": "Bash",
+      "input": "cd <path>; bin/git fetch origin; echo \"fetch=$?\"; bin/git ls-remote origin; echo \"ls=$?\"; bin/git merge-base --is-ancestor origin/release-2.1 origin/main; echo \"ancestor=$?\"",
+      "input_chars": 215,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015K8kQeyEdd9cJRttwTuXvm",
+      "is_error": false,
+      "output": "fetch=0\n7c1e0b94d2a35f68e9b0a1c4d7e2f5836a9b0c1d\trefs/heads/main\n3f2c9a1d5e7b4c6a8d0e1f2a3b4c5d6e7f8a9b0c\trefs/heads/release-2.1\nb81d4e6f0a2c4e6810a3c5e7092b4d6f8a1c3e5b\trefs/heads/spike-cache\nls=0\nancestor=0",
+      "output_chars": 208,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012QPnm5dzNMTSogHhCnPhxp",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 58,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012QPnm5dzNMTSogHhCnPhxp",
+      "is_error": false,
+      "output": "File created successfully at: <path> (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 154,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
