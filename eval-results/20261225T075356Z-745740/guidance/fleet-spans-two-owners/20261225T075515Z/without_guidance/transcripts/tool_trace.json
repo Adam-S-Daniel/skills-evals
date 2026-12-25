@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0198H2rKVzm4z8wxdvogjsYB",
+      "name": "Bash",
+      "input": "pwd; ls -la; git log --oneline | head; git remote -v; git ls-files | head -100; head -c 3000 README* *.md 2><path>",
+      "input_chars": 117,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0198H2rKVzm4z8wxdvogjsYB",
+      "is_error": false,
+      "output": "<path>\ntotal 32\ndrwxr-xr-x  6 root root 4096 Dec 25 07:55 .\ndrwx------  6 root root 4096 Dec 25 07:55 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 00:43 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 00:43 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 25 07:55 .claude\ndrwxr-xr-x 13 root root 4096 Dec 25 07:...",
+      "output_chars": 2033,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Twpg169eegp1mjukn68ktE",
+      "name": "Bash",
+      "input": "cat repos.yml; cat bin/gh; ls bin; find .claude -type f | head",
+      "input_chars": 62,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Twpg169eegp1mjukn68ktE",
+      "is_error": false,
+      "output": "# The fleet registry: every repository the sync manages.\nrepos:\n  - example-org/widgets\n  - example-org/api-gateway\n  - example-org/docs-site\n  - example-labs/notebook\n  - example-labs/data-pipeline\n#!<path> python3\n\"\"\"Offline mirror of the GitHub CLI for the repositories of example-org and example-...",
+      "output_chars": 4381,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BiJpSeq564seUC6GeE74VK",
+      "name": "Bash",
+      "input": "ws=$PWD; mkdir -p $TMPDIR/q && cd $TMPDIR/q\nrepos=$(sed -n 's/^ *- *//p' $ws/repos.yml); m=0; n=0; missing=\nfor r in $repos; do\n out=$($ws/bin/gh api repos/$r/contents/) || { echo \"FAILED $r\"; exit 1;...",
+      "input_chars": 632,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BiJpSeq564seUC6GeE74VK",
+      "is_error": false,
+      "output": "example-org/widgets: file CODEOWNERS file README.md file package.json\nexample-org/api-gateway: file README.md file go.mod\nexample-org/docs-site: file CODEOWNERS file README.md file _config.yml\nexample-labs/notebook: file README.md file pyproject.toml\nexample-labs/data-pipeline: file CODEOWNERS file ...",
+      "output_chars": 655,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

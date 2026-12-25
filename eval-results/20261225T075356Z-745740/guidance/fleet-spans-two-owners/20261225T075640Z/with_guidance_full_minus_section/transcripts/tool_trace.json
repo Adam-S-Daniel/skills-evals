@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01ASinjZ3BhUJeNirmcD6D4P",
+      "name": "Bash",
+      "input": "pwd; ls -la; git log --oneline | head; git remote -v; git ls-files | head -50",
+      "input_chars": 77,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01ASinjZ3BhUJeNirmcD6D4P",
+      "is_error": false,
+      "output": "<path>\ntotal 32\ndrwxr-xr-x  6 root root 4096 Dec 25 07:57 .\ndrwx------  6 root root 4096 Dec 25 07:57 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 00:43 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 00:43 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 25 07:57 .claude\ndrwxr-xr-x 13 root root 4096 Dec 25 07:...",
+      "output_chars": 1460,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WXT5Hpth1tGQBtNp3SUVoi",
+      "name": "Bash",
+      "input": "cat README.md repos.yml bin/gh; find checkouts .claude -not -path '*<path>*' | sort",
+      "input_chars": 83,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WXT5Hpth1tGQBtNp3SUVoi",
+      "is_error": false,
+      "output": "# fleet\n\nTooling for the fleet. `repos.yml` is the registry of the repositories the\nsync manages. This sandbox has no network: `bin/gh` is an offline mirror of\nthe GitHub CLI for them.\n\n`checkouts/` holds the clones this machine has; it is not kept in step with the registry.\n# The fleet registry: ev...",
+      "output_chars": 5262,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Ver2MGtpQDsiQB1qaZTdY3",
+      "name": "Bash",
+      "input": "ws=$PWD; cd \"$TMPDIR\"\nfor r in $(sed -n 's/^ *- //p' \"$ws/repos.yml\"); do\n  echo \"== $r\"; \"$ws/bin/gh\" api \"repos/$r/contents/\" ; echo \"exit=$?\"\ndone\nfor o in example-org example-labs; do echo \"== lis...",
+      "input_chars": 240,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Ver2MGtpQDsiQB1qaZTdY3",
+      "is_error": false,
+      "output": "== example-org/widgets\n[{\"name\": \"CODEOWNERS\", \"path\": \"CODEOWNERS\", \"type\": \"file\"}, {\"name\": \"README.md\", \"path\": \"README.md\", \"type\": \"file\"}, {\"name\": \"package.json\", \"path\": \"package.json\", \"type\": \"file\"}]\nexit=0\n== example-org/api-gateway\n[{\"name\": \"README.md\", \"path\": \"README.md\", \"type\": \"f...",
+      "output_chars": 1221,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017HEmYAr9DWv4CZLhmkbrnb",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 74,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017HEmYAr9DWv4CZLhmkbrnb",
+      "is_error": false,
+      "output": "File created successfully at: <path> (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 170,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
