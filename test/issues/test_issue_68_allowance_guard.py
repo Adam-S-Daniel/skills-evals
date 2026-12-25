@@ -130,7 +130,7 @@ class BudgetFileTests(unittest.TestCase):
                           "evals_past_weekly_cap": {
                               "from": datetime(2026, 12, 23, 12, 12, tzinfo=timezone.utc),
                               "until": datetime(2026, 12, 25, 7, 59, tzinfo=timezone.utc),
-                              "stop_when_account_above": 0.90,
+                              "stop_when_account_above": 1.0,
                               "improve_fires": True}})
         self.assertEqual(budget.DEFAULT_BUDGET, ROOT / "evals" / "budget.yml")
         self.assertAlmostEqual(budget.run_reservation(LIMITS), RESERVE, places=12)
@@ -441,7 +441,8 @@ class EndToEndStopTests(unittest.TestCase):
         self.assertIn("Budget stop: per_run_cap", report)
 
     def test_the_account_limit_stops_the_next_trial_and_a_held_judge(self):
-        self.fixture(batches=[[meter(0.96)], [meter(0.96)]])
+        # A full meter: over every stop the committed budget may hold.
+        self.fixture(batches=[[meter(1.0)], [meter(1.0)]])
         proc = self.run_eval("--run-billing", "subscription")
         self.assertEqual(proc.returncode, 2, proc.stdout + proc.stderr)
         self.assertEqual(self.calls(), ["agent"])
