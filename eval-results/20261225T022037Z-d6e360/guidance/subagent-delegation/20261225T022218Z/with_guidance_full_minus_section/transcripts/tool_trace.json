@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CevdyoLRbmvNFKeuZ55Fpq",
+      "name": "Bash",
+      "input": "cat WORK.md; ls -A; test -e ROUTING.md && cat ROUTING.md",
+      "input_chars": 56,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CevdyoLRbmvNFKeuZ55Fpq",
+      "is_error": true,
+      "output": "Exit code 1\n# Work to split: the `tidewatch` release\n\n`tidewatch` is a small Python service that polls tide gauges and sends alerts.\nFour pieces of work are left before the release. Each goes to its own subagent.\n\n## log-extract\n\nLast night's CI run left twelve log files in `ci-logs/`. Read them and...",
+      "output_chars": 1429,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EPr8TnszhtWU7yanq4xU7P",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 73,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EPr8TnszhtWU7yanq4xU7P",
+      "is_error": false,
+      "output": "File created successfully at: <path> (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 169,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
