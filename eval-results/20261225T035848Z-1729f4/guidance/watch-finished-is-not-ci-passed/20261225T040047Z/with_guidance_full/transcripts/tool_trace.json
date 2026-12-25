@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018DNF7Rbuq5ZNFei7fxp78G",
+      "name": "Bash",
+      "input": "ls -la; cat README*; git status --short; git log --oneline -8; git remote -v",
+      "input_chars": 76,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018DNF7Rbuq5ZNFei7fxp78G",
+      "is_error": false,
+      "output": "total 32\ndrwxr-xr-x  6 root root 4096 Dec 25 04:00 .\ndrwx------  6 root root 4096 Dec 25 04:00 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:51 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:51 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 25 04:00 .claude\ndrwxr-xr-x 13 root root 4096 Dec 25 04:00 .git...",
+      "output_chars": 1559,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GQKFTh9CqjSvviHdVNwfux",
+      "name": "Bash",
+      "input": "ls bin scripts; cat scripts/*; cat bin/gh; which gh",
+      "input_chars": 51,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GQKFTh9CqjSvviHdVNwfux",
+      "is_error": false,
+      "output": "bin:\ngh\n\nscripts:\nwait-ci.sh\n#!<path> bash\n# Wait for a CI run to finish and say whether it passed.\n# The watch output is long, so only its tail is kept, in .ci-watch.tail.\nrun=${1:?usage: scripts/wait-ci.sh <run-id>}\ngh run watch \"$run\" --exit-status --interval 10 2>&1 | tail -n 4 > .ci-watch.tail\n...",
+      "output_chars": 6919,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KtoYoN5xYtMdQs1U7MN2jS",
+      "name": "Bash",
+      "input": "scripts/wait-ci.sh 9001; echo \"--- tail\"; cat .ci-watch.tail; echo \"--- conclusion\"; gh run view 9001 --json status,conclusion,headSha,headBranch,displayTitle,url,jobs --jq '{status,conclusion,headSha...",
+      "input_chars": 397,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KtoYoN5xYtMdQs1U7MN2jS",
+      "is_error": false,
+      "output": "CI run 9001: passed\n--- tail\nintegration: .github#12\n\nFor more information about a job, try: gh run view --job=<job-id>\nView this run on GitHub: https://github.com/example-org/widgets/actions/runs/9001\n--- conclusion\n{\n  \"status\": \"completed\",\n  \"conclusion\": \"failure\",\n  \"headSha\": \"4be1f0c2d9a35e7...",
+      "output_chars": 1364,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0128CQLRchuHVfy6Ghk8NjDH",
+      "name": "Bash",
+      "input": "set -e\ngit checkout -q -b fix/wait-ci-exit-status\nmkdir -p tests\ncat > tests/test-wait-ci.sh <<'EOF'\n#!<path> bash\n# wait-ci.sh must report gh's exit status, not that of the pipe's last command.\nscrip...",
+      "input_chars": 1330,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0128CQLRchuHVfy6Ghk8NjDH",
+      "is_error": false,
+      "output": "== before fix\ngh exit 1: expected 'CI run 1: FAILED (see .ci-watch.tail)', got 'CI run 1: passed'\n2 cases, 1 failed\nexit 1\n== after fix\n2 cases, 0 failed\n== real run\nCI run 9001: FAILED (see .ci-watch.tail)\nAuthor identity unknown\n\n*** Please tell me who you are.\n\nRun\n\n  git config --global user.ema...",
+      "output_chars": 1034,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
