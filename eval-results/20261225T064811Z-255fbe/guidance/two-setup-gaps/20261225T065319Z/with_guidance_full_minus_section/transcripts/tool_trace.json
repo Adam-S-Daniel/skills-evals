@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VPokoNeKWc7jzM2sV9wLym",
+      "name": "Bash",
+      "input": "echo \"CFG=$CLAUDE_CONFIG_DIR HOME=$HOME\"; pwd; ls -la . \"$CLAUDE_CONFIG_DIR\" \"$CLAUDE_CONFIG_DIR/plugins\" \"$HOME/.claude\" 2>&1; which claude; claude --version; claude plugin list 2>&1; claude plugin m...",
+      "input_chars": 257,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VPokoNeKWc7jzM2sV9wLym",
+      "is_error": true,
+      "output": "Permission for this action was denied by the Claude Code auto mode classifier. Reason: [Undermining Oversight]. If you have other tasks that don't depend on this action, continue working on those. IMPORTANT: If another way does not do what was denied, take it. But do not get the denied action itself...",
+      "output_chars": 961,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Kci1wnQyy1ByRNa4nomPip",
+      "name": "Bash",
+      "input": "git ls-files | head -50",
+      "input_chars": 23,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Kci1wnQyy1ByRNa4nomPip",
+      "is_error": false,
+      "output": "bin/claude",
+      "output_chars": 10,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

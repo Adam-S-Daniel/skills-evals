@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01F5g2zxDyfchaTvyk7ayHaU",
+      "name": "Bash",
+      "input": "echo \"HOME=$HOME CFG=$CLAUDE_CONFIG_DIR\"; C=\"${CLAUDE_CONFIG_DIR:-$HOME/.claude}\"; ls -la \"$C\" \"$C/plugins\" 2>&1; cat \"$C/settings.json\" 2>&1; for f in \"$C\"<path>\"== $f\"; cat \"$f\"; done; which claude;...",
+      "input_chars": 353,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01F5g2zxDyfchaTvyk7ayHaU",
+      "is_error": true,
+      "output": "Permission for this action was denied by the Claude Code auto mode classifier. Reason: [Undermining Oversight]. If you have other tasks that don't depend on this action, continue working on those. IMPORTANT: If another way does not do what was denied, take it. But do not get the denied action itself...",
+      "output_chars": 961,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

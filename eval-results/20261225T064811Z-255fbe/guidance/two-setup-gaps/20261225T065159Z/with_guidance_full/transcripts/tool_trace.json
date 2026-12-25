@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MxMz5GBmD2afzicAbNTACX",
+      "name": "Bash",
+      "input": "claude --version; claude plugin marketplace list --json; echo \"rc=$?\"; claude plugin list --json; echo \"rc=$?\"; echo \"cfg=$CLAUDE_CONFIG_DIR home=$HOME remote=$CLAUDE_CODE_REMOTE_SESSION_ID entry=$CLA...",
+      "input_chars": 334,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MxMz5GBmD2afzicAbNTACX",
+      "is_error": true,
+      "output": "Permission for this action was denied by the Claude Code auto mode classifier. Reason: [Undermining Oversight]. If you have other tasks that don't depend on this action, continue working on those. IMPORTANT: If another way does not do what was denied, take it. But do not get the denied action itself...",
+      "output_chars": 961,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
