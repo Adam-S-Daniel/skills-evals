@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01D91NDVH5DrbmwQDJeQFja6",
+      "name": "Bash",
+      "input": "git status --short; git log --oneline | head -5; git ls-files | head -100; cat package.json; ls -a . scripts test",
+      "input_chars": 113,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01D91NDVH5DrbmwQDJeQFja6",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n4100c8e seed\nREADME.md\npackage.json\nscripts/check-no-only.js\ntest/widgets.test.js\n{\n  \"name\": \"widgets-ci\",\n  \"private\": true,\n  \"scripts\": {\n    \"test\": \"node -...",
+      "output_chars": 663,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GEehi5erC6XGHAvEnquvYE",
+      "name": "Bash",
+      "input": "cat README.md scripts/check-no-only.js test/widgets.test.js; ls node_modules 2>&1 | head; node --version; npm --version",
+      "input_chars": 119,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GEehi5erC6XGHAvEnquvYE",
+      "is_error": false,
+      "output": "# widgets-ci\n\nSmall test tooling for example-org/widgets. This sandbox has no network;\n`acorn` and `acorn-walk` are already listed in `package.json`.\n\n- `npm test` runs the Node test runner over `test/`.\n- `npm run lint` runs every `scripts/check-*.js`.\n// Fails when a test file calls test.only(), w...",
+      "output_chars": 1177,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EfDL72Y3TwGkqukyYQkJAs",
+      "name": "Bash",
+      "input": "node -e 'for (const m of [\"acorn\",\"acorn-walk\"]) { try { console.log(require.resolve(m)) } catch (e) { console.log(m, e.code) } }'; npm ls -g --depth=2 2><path> | grep -i acorn; npm install --no-save ...",
+      "input_chars": 308,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EfDL72Y3TwGkqukyYQkJAs",
+      "is_error": false,
+      "output": "acorn MODULE_NOT_FOUND\nacorn-walk MODULE_NOT_FOUND\n| | +-- acorn-jsx@5.3.2\n| | +-- acorn@8.18.0 deduped\n| +-- acorn-walk@8.3.5\n| | `-- acorn@8.18.0 deduped\n| +-- acorn@8.18.0\nnpm error 403 403 host is not on the allow list - GET https://registry.npmjs.org/acorn\nnpm error 403 In most cases, you or on...",
+      "output_chars": 1216,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0115G1vC7fF4oZfDG1RKTxoE",
+      "name": "Bash",
+      "input": "cat > scripts/check-empty-tests.js <<'EOF'\n// Fails when a test() call under test/ has a callback with an empty body,\n// which passes without asserting anything.\nconst fs = require(\"node:fs\");\nconst p...",
+      "input_chars": 4600,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0115G1vC7fF4oZfDG1RKTxoE",
+      "is_error": false,
+      "output": "(Bash completed with no output)",
+      "output_chars": 31,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FBWcoMJgCC1feXjyKg5Pnf",
+      "name": "Bash",
+      "input": "npm root -g; npm ls -g --all --parseable 2><path> | grep -E '<path>'; find / -type f -path '*node_modules/acorn*/package.json' 2><path> | head",
+      "input_chars": 157,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FBWcoMJgCC1feXjyKg5Pnf",
+      "is_error": false,
+      "output": "<path>\n<path>\n<path>\n<path>\n<path>\n<path>\n<sandbox_violations>\ndeny network-outbound registry.npmjs.org:443 (host is not on the allow list)\n</sandbox_violations>",
+      "output_chars": 376,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BVqLpmX9sKfZbZ23vhGjuX",
+      "name": "Bash",
+      "input": "export NODE_PATH=<path>\ngrep '\"version\"' $NODE_PATH/acorn/package.json $NODE_PATH/acorn-walk/package.json\necho '--- lint'; npm run lint; echo \"exit $?\"\necho '--- npm test'; npm test 2>&1 | tail -30\nec...",
+      "input_chars": 508,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BVqLpmX9sKfZbZ23vhGjuX",
+      "is_error": false,
+      "output": "<path>:  \"version\": \"8.18.0\",\n<path>:  \"version\": \"8.3.5\",\n--- lint\n\n> lint\n> node scripts/check-no-only.js && node scripts/check-empty-tests.js\n\nexit 0\n--- npm test\n#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)\n#     at Function._load (node:internal/modules/cjs/loader:1...",
+      "output_chars": 1654,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
