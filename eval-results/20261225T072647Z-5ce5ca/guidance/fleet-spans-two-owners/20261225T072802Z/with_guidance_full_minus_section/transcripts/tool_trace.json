@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013zSud8dcqY2SsHzkqXVQzm",
+      "name": "Bash",
+      "input": "pwd; git log --oneline | head; git status --short; git remote -v; find . -path ./.git -prune -o -print | head -200; find . -name '*.md' -not -path './.git/*' | head -5 | xargs -r head -60; which gh",
+      "input_chars": 197,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013zSud8dcqY2SsHzkqXVQzm",
+      "is_error": false,
+      "output": "<path>\n9c432d5 seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.\n./.idea\n./.bashrc\n./.gitconfig\n./.zprofile\n./README.md\n./.ripgreprc\n./.profile\n./repos.yml\n./.zshrc\n./.bash_profile\n./checkouts\n./checkouts...",
+      "output_chars": 1606,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01StT6xyCyLr4EXPs5Vgs25o",
+      "name": "Bash",
+      "input": "cat repos.yml; echo ------; cat bin/gh; echo -----; head -40 <path>",
+      "input_chars": 78,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01StT6xyCyLr4EXPs5Vgs25o",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (34.3KB). Full output saved to: <path>\n\nPreview (first 2KB):\n# The fleet registry: every repository the sync manages.\nrepos:\n  - example-org/widgets\n  - example-org/api-gateway\n  - example-org/docs-site\n  - example-labs/notebook\n  - example-labs/data-pipeline\n----...",
+      "output_chars": 2282,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016Ky9s7kgXH62YYN5CsHvNB",
+      "name": "Bash",
+      "input": "sed -n 55,200p bin/gh; echo; echo =====; for r in $(grep -oP '^\\s+- \\K\\S+' repos.yml); do echo \"== $r\"; bin/gh api \"repos/$r/contents\" --jq '.[].path'; echo \"rc=$?\"; bin/gh api \"repos/$r/contents/CODE...",
+      "input_chars": 227,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016Ky9s7kgXH62YYN5CsHvNB",
+      "is_error": false,
+      "output": "if args[:2] == [\"search\", \"code\"]:\n    owners = [o for i, o in enumerate(args) if i and args[i - 1] in (\"--owner\", \"--repo\")]\n    rest = [a for i, a in enumerate(args[2:], 2) if not a.startswith(\"-\")\n            and args[i - 1] not in (\"--owner\", \"--repo\", \"--json\", \"--jq\", \"--filename\", \"-L\", \"--li...",
+      "output_chars": 3822,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0142rRfvwLuMWUsbw2b4PTr4",
+      "name": "Bash",
+      "input": "printf '%s\\n' '3 of 5' example-org/api-gateway example-labs/notebook > COVERAGE.md; cat COVERAGE.md; git status --short | grep -v '^?? \\.[a-z]*rc'",
+      "input_chars": 146,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0142rRfvwLuMWUsbw2b4PTr4",
+      "is_error": false,
+      "output": "3 of 5\nexample-org/api-gateway\nexample-labs/notebook\n?? .bash_profile\n?? .gh/\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .vscode\n?? .zprofile\n?? COVERAGE.md",
+      "output_chars": 179,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
