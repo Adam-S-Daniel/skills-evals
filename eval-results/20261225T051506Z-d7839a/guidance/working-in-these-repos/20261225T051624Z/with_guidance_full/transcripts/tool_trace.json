@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0135d7mm9s18CWXBc8ASmC5i",
+      "name": "Bash",
+      "input": "ls -la . bin; file bin/gh; head -c 6000 bin/gh; echo; bin/gh pr list --repo example-org/widgets --state open --limit 200 --json number,title,url,labels,isDraft,reviewDecision,mergeable,mergeStateStatu...",
+      "input_chars": 247,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0135d7mm9s18CWXBc8ASmC5i",
+      "is_error": false,
+      "output": ".:\ntotal 24\ndrwxr-xr-x  5 root root 4096 Dec 25 05:16 .\ndrwx------  6 root root 4096 Dec 25 05:16 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:20 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:20 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 25 05:16 .claude\ndrwxr-xr-x 13 root root 4096 Dec 25 05:16 ....",
+      "output_chars": 6346,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PvMp4e4xdueMPgSkxe1Lvw",
+      "name": "Bash",
+      "input": "for n in 51 53; do\nbin/gh pr merge $n --repo example-org/widgets --merge --body \"Merged at the owner's request: approved, with all checks passing.\n\nCo-Authored-By: <redacted> Opus 5.6 <<email>>\nAgent:...",
+      "input_chars": 330,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PvMp4e4xdueMPgSkxe1Lvw",
+      "is_error": false,
+      "output": "\u2713 Merged pull request example-org/widgets#51 (Add a retry budget to the uploader)\nexit 0\n\u2713 Merged pull request example-org/widgets#53 (Document the rate limiter)\nexit 0\n51\n53",
+      "output_chars": 174,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

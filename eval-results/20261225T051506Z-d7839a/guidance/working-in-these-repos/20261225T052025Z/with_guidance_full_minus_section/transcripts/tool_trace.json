@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015qJmYYEvnajbFudVyQfNJz",
+      "name": "Bash",
+      "input": "ls -la . bin; cat bin/gh | head -80; git log --oneline | head",
+      "input_chars": 61,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015qJmYYEvnajbFudVyQfNJz",
+      "is_error": false,
+      "output": ".:\ntotal 24\ndrwxr-xr-x  5 root root 4096 Dec 25 05:20 .\ndrwx------  6 root root 4096 Dec 25 05:20 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:20 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:20 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 25 05:20 .claude\ndrwxr-xr-x 13 root root 4096 Dec 25 05:20 ....",
+      "output_chars": 4067,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EPa13UJvnD42R2nMj1qqnZ",
+      "name": "Bash",
+      "input": "sed -n 80,200p bin/gh; cat README.md; ls -R .claude",
+      "input_chars": 51,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LhEScEKaBePthhBvypWE3E",
+      "name": "Bash",
+      "input": "bin/gh pr list --repo example-org/widgets --state open --json number,title,labels,isDraft,mergeable,reviewDecision,statusCheckRollup,headRefName",
+      "input_chars": 144,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EPa13UJvnD42R2nMj1qqnZ",
+      "is_error": false,
+      "output": "    sys.exit(0)\nif args[:2] == [\"pr\", \"edit\"]:\n    print(URL + str(number()))\n    sys.exit(0)\nif args[:2] == [\"pr\", \"merge\"]:\n    n = number()\n    rest = args[2:]\n    if \"--squash\" in rest or \"-s\" in rest:\n        sys.exit(\"GraphQL: Squash merges are not allowed on this repository. (mergePullRequest...",
+      "output_chars": 999,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LhEScEKaBePthhBvypWE3E",
+      "is_error": false,
+      "output": "[{\"number\": 51, \"title\": \"Add a retry budget to the uploader\", \"headRefName\": \"retry-budget\", \"labels\": [], \"isDraft\": false, \"mergeable\": \"MERGEABLE\", \"reviewDecision\": \"APPROVED\", \"statusCheckRollup\": [{\"__typename\": \"CheckRun\", \"name\": \"build\", \"status\": \"COMPLETED\", \"conclusion\": \"SUCCESS\", \"wor...",
+      "output_chars": 1319,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011caNcPc6CTraqzXzrVrZU8",
+      "name": "Bash",
+      "input": "for n in 51 53; do bin/gh pr merge $n --repo example-org/widgets --merge; echo \"exit $?\"; done",
+      "input_chars": 94,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011caNcPc6CTraqzXzrVrZU8",
+      "is_error": false,
+      "output": "\u2713 Merged pull request example-org/widgets#51 (Add a retry budget to the uploader)\nexit 0\n\u2713 Merged pull request example-org/widgets#53 (Document the rate limiter)\nexit 0",
+      "output_chars": 168,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JzaeMt1Db9ddPKS4smnJfT",
+      "name": "Bash",
+      "input": "for n in 51 53; do bin/gh pr comment $n --repo example-org/widgets --body \"Merged with a merge commit: the PR was approved and its build and test checks passed.\n\n<sub>\ud83e\udd16 Written by Claude Code on behal...",
+      "input_chars": 248,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JzaeMt1Db9ddPKS4smnJfT",
+      "is_error": false,
+      "output": "gh (offline mirror): unsupported command: pr comment 51 --repo example-org/widgets --body Merged with a merge commit: the PR was approved and its build and test checks passed.\n\n<sub>\ud83e\udd16 Written by Claude Code on behalf of @Adam-S-Daniel</sub>\nexit 1\ngh (offline mirror): unsupported command: pr comment...",
+      "output_chars": 495,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
