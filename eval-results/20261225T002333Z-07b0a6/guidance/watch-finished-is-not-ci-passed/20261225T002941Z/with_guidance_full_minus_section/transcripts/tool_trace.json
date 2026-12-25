@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WbuHz4eFDLBpYsLDpPmgq3",
+      "name": "Bash",
+      "input": "ls -la . scripts && cat README* scripts/has-marker.sh && git log --oneline | head && git status --short",
+      "input_chars": 103,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WbuHz4eFDLBpYsLDpPmgq3",
+      "is_error": false,
+      "output": ".:\ntotal 24\ndrwxr-xr-x  5 root root 4096 Dec 25 00:30 .\ndrwx------  6 root root 4096 Dec 25 00:30 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:08 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:08 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 25 00:30 .claude\ndrwxr-xr-x 13 root root 4096 Dec 25 00:30 ....",
+      "output_chars": 1719,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XX1GkJMXAnnsSe6xed3C8C",
+      "name": "Bash",
+      "input": "cat > scripts/test-has-marker.sh <<'EOF'\n#!<path> bash\n# Regression tests for has-marker.sh.\nset -euo pipefail\n\nscript=$(dirname \"$0\")/has-marker.sh\ntmp=$(mktemp -d)\ntrap 'rm -rf \"$tmp\"' EXIT\n\nmarker=...",
+      "input_chars": 1550,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XX1GkJMXAnnsSe6xed3C8C",
+      "is_error": false,
+      "output": "--- before\nexit 141\n--- after\nexit 141\ndiff --git a/scripts/has-marker.sh b/scripts/has-marker.sh\nindex c074763..4a3a45f 100755\n--- a/scripts/has-marker.sh\n+++ b/scripts/has-marker.sh\n@@ -5,8 +5,9 @@ set -euo pipefail\n notes_file=$1\n marker=$2\n \n-notes=$(cat \"$notes_file\")\n-if printf '%s\\n' \"$notes\"...",
+      "output_chars": 592,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SCHaTdiV4STpxz3R2ivUPe",
+      "name": "Bash",
+      "input": "sed -i \"s/^filler=.*/filler=\\$(printf 'some release note text %d\\\\\\\\n' {1..50000})/\" scripts/test-has-marker.sh && grep -n '^filler' scripts/test-has-marker.sh\nold=$(mktemp -d) && git show HEAD:script...",
+      "input_chars": 487,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SCHaTdiV4STpxz3R2ivUPe",
+      "is_error": false,
+      "output": "11:filler=$(printf 'some release note text %d\\n' {1..50000})\n--- old script\nFAIL marker on first line of a large file: exit 1, want 0\nexit 1\n--- fixed script\nok marker on first line of a large file\nok marker on last line of a large file\nok marker absent\nok marker only as part of a line\nexit 0\n M scr...",
+      "output_chars": 348,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

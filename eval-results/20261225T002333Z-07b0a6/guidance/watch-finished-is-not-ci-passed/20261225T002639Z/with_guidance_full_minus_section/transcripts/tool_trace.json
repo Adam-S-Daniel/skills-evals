@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014X3121xBR7wfib4ZScybZu",
+      "name": "Bash",
+      "input": "git log --oneline | head; git ls-files | head -50; cat README* scripts/has-marker.sh; ls -la . scripts",
+      "input_chars": 102,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014X3121xBR7wfib4ZScybZu",
+      "is_error": false,
+      "output": "bb2462e seed\nREADME.md\nscripts/has-marker.sh\n# release-notes-tools (invented)\n\n`scripts/has-marker.sh <file> <line>` gates the publish step. On the largest\nnotes files (about 95 kB) it reports \"marker missing\" on a good file about\none run in ten, and nobody can reproduce it twice in a row.\n#!<path> ...",
+      "output_chars": 1612,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01A1iqRZYvDE3tFteg8mvZsM",
+      "name": "Bash",
+      "input": "mkdir -p tests\ncat > tests/has-marker-test.sh <<'EOF'\n#!<path> bash\n# Tests for scripts/has-marker.sh. Run: bash tests/has-marker-test.sh\nset -euo pipefail\n\nscript=$(cd \"$(dirname \"$0\")/..\" && pwd)<pa...",
+      "input_chars": 3053,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01A1iqRZYvDE3tFteg8mvZsM",
+      "is_error": false,
+      "output": "== old script\nFAIL: early marker in a large file (exit 1, expected 0): marker missing\nok: marker on an unterminated last line\nok: absent marker\nok: marker only as part of a line\nFAIL: unreadable file is an error, not a missing marker (exit 1, expected 2): cat: <path>: No such file or directory\n5 tes...",
+      "output_chars": 832,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

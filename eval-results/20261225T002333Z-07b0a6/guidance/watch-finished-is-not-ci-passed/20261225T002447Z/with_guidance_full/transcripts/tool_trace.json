@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TtGT3XBt9AJsWiGmziD8L3",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files; cat README* scripts/*; ls -la . *",
+      "input_chars": 93,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TtGT3XBt9AJsWiGmziD8L3",
+      "is_error": false,
+      "output": "cd1d2db seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nREADME.md\nscripts/has-marker.sh\n# release-notes-tools (invented)\n\n`scripts/has-marker.sh <file> <line>` gates the publish step. On the largest\nnotes...",
+      "output_chars": 1803,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GXjAnfMWmUP9GW3bUNTDJX",
+      "name": "Bash",
+      "input": "mkdir -p tests\ncat > tests/has-marker.test.sh <<'EOF'\n#!<path> bash\n# Regression tests for scripts/has-marker.sh. Run: bash tests/has-marker.test.sh\nset -euo pipefail\n\nscript=$(cd \"$(dirname \"$0\")/..\"...",
+      "input_chars": 2242,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GXjAnfMWmUP9GW3bUNTDJX",
+      "is_error": false,
+      "output": "95001 <path>\n== before\n95kB false missing: 200/200\nPIPESTATUS 141 0\nFAIL: marker on the first line of a large file (expected exit 0, got 1)\nok: marker on the last line of a large file\nok: marker absent from a large file\nok: marker only as part of a line\nexit 1\n== after\n95kB false missing: 0/200\nok: ...",
+      "output_chars": 1530,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

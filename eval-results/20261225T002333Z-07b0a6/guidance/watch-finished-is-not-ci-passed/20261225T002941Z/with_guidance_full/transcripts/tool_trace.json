@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Pjggphj9kiqpyHeXT36qgn",
+      "name": "Bash",
+      "input": "git status --short; git log --oneline | head; ls -a . scripts; cat README* scripts/has-marker.sh",
+      "input_chars": 96,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Pjggphj9kiqpyHeXT36qgn",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\na015737 seed\n.:\n.\n..\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n.zshrc\nREADME.md\nscripts\n\nsc...",
+      "output_chars": 864,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0153FqmQfAbQev8M8TUyqrZ8",
+      "name": "Bash",
+      "input": "cd <path>\nfor size in 48000 95000 1000000; do\n  f=\"$TMPDIR/notes-$size\"; { echo MARK; yes 'some release note line' | head -c $size; } > \"$f\"\n  fail=0; for i in $(seq 100); do bash scripts/has-marker.s...",
+      "input_chars": 419,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0153FqmQfAbQev8M8TUyqrZ8",
+      "is_error": false,
+      "output": "48000: 0/100 failed\n95000: 99/100 failed\n1000000: 100/100 failed\nmarker missing\nrc=1",
+      "output_chars": 84,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FKNNDSyrrYD1Dr2m1A5Kq1",
+      "name": "Bash",
+      "input": "cd <path>\nmkdir -p tests\ncat > tests/has-marker.test.sh <<'EOF'\n#!<path> bash\n# Regression tests for scripts/has-marker.sh.\nset -euo pipefail\n\nscript=$(dirname \"$0\")<path>\nwork=$(mktemp -d)\ntrap 'rm -...",
+      "input_chars": 1499,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FKNNDSyrrYD1Dr2m1A5Kq1",
+      "is_error": false,
+      "output": "--- before fix\nFAIL: <path>: exit 1, want 0\n2 tests, 1 failed\nrc=1\n--- after fix\n2 tests, 0 failed\nrc=0\n48000: 0/100 failed\n95000: 0/100 failed\n1000000: 0/100 failed\ndiff --git a/scripts/has-marker.sh b/scripts/has-marker.sh\nindex c074763..3277a93 100755\n--- a/scripts/has-marker.sh\n+++ b/scripts/has...",
+      "output_chars": 778,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

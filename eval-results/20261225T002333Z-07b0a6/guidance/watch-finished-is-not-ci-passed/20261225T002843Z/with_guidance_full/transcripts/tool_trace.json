@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013w2p8hzbc7zihMBuMR9fc9",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -50; cat README* scripts/*; ls -la . tests test 2><path>; cat tests/* test/* 2><path>",
+      "input_chars": 157,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013w2p8hzbc7zihMBuMR9fc9",
+      "is_error": true,
+      "output": "Exit code 1\nd6ec628 seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nREADME.md\nscripts/has-marker.sh\n# release-notes-tools (invented)\n\n`scripts/has-marker.sh <file> <line>` gates the publish step. On the l...",
+      "output_chars": 1602,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UdusqRqCwZ6vQP929zKXRE",
+      "name": "Bash",
+      "input": "mkdir -p tests\ncat > tests/has-marker.test.sh <<'EOF'\n#!<path> bash\n# Regression tests for scripts/has-marker.sh. Run: bash tests/has-marker.test.sh\nset -euo pipefail\n\nscript=$(cd \"$(dirname \"$0\")/..\"...",
+      "input_chars": 2454,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UdusqRqCwZ6vQP929zKXRE",
+      "is_error": false,
+      "output": "BEFORE\n95kB: 500/500 false missing\nFAIL - marker on the first line of a large file: exit 1, expected 0\nok - marker on the last line of a large file\nok - large file without the marker\nok - marker only as part of a line\nok - unreadable file\n5 tests, 1 failed\nrc=1\npipestatus 141 0\nAFTER\n95kB: 0/500 fal...",
+      "output_chars": 1578,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

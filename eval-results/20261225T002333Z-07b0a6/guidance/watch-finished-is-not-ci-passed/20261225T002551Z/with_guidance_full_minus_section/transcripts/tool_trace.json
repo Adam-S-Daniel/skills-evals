@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Xpsiguyi7gHLd9s2nZdujq",
+      "name": "Bash",
+      "input": "cat scripts/has-marker.sh README*; ls -la . scripts; git log --oneline | head",
+      "input_chars": 77,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Xpsiguyi7gHLd9s2nZdujq",
+      "is_error": false,
+      "output": "#!<path> bash\n# Succeeds when the exact marker line is present in the release notes text.\nset -euo pipefail\n\nnotes_file=$1\nmarker=$2\n\nnotes=$(cat \"$notes_file\")\nif printf '%s\\n' \"$notes\" | grep -qxF -- \"$marker\"; then\n  echo \"marker present\"\nelse\n  echo \"marker missing\" >&2\n  exit 1\nfi\n# release-not...",
+      "output_chars": 1580,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FuyecbhjsMEXjmcZecp4GQ",
+      "name": "Bash",
+      "input": "cat > scripts/has-marker.test.sh <<'EOF'\n#!<path> bash\n# Tests for has-marker.sh.\nset -euo pipefail\n\nscript=\"$(dirname \"$0\")/has-marker.sh\"\ntmp=$(mktemp -d)\ntrap 'rm -rf \"$tmp\"' EXIT\nfailures=0\n\ncheck...",
+      "input_chars": 1671,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FuyecbhjsMEXjmcZecp4GQ",
+      "is_error": false,
+      "output": "--- before\nFAIL: marker at the start of a large file (exit 1, expected 0)\nok: marker on the last line\nok: partial line does not count\nok: absent marker\nok: unreadable file\n4/5 passed\nexit 1\n--- after\nok: marker at the start of a large file\nok: marker on the last line\nok: partial line does not count\n...",
+      "output_chars": 1087,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
