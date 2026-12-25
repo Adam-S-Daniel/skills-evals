@@ -124,14 +124,7 @@ class BudgetFileTests(unittest.TestCase):
                           # Until the usage offer ends, Sunday Jan 3 2027 7 PM
                           # Eastern (Adam, 2026-12-22). Delete both after it.
                           "evals_ahead_of_pace_until":
-                              datetime(2027, 1, 4, tzinfo=timezone.utc),
-                          # Until his expiring reset (Adam, 2026-12-23). Delete
-                          # both after 2026-12-25.
-                          "evals_past_weekly_cap": {
-                              "from": datetime(2026, 12, 23, 12, 12, tzinfo=timezone.utc),
-                              "until": datetime(2026, 12, 25, 7, 59, tzinfo=timezone.utc),
-                              "stop_when_account_above": 1.0,
-                              "improve_fires": True}})
+                              datetime(2027, 1, 4, tzinfo=timezone.utc)})
         self.assertEqual(budget.DEFAULT_BUDGET, ROOT / "evals" / "budget.yml")
         self.assertAlmostEqual(budget.run_reservation(LIMITS), RESERVE, places=12)
 

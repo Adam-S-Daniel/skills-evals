@@ -99,29 +99,9 @@ stop_when_account_above: 0.80
 # the 2x ends Jan 3". Usage counts half toward the weekly limit until then.
 # Only the pace line is lifted, and only for eval fires: `weekly_cap` and
 # `stop_when_account_above` hold as before, and the loop's other jobs still
-# wait for the line, but for `improve_fires` below. It ends by itself; delete it any time after
+# wait for the line. It ends by itself; delete it any time after
 # (scripts/allowance_guard.py, "Pace exception").
 evals_ahead_of_pace_until: "2027-01-04T00:00:00Z"
-
-# Adam, 2026-12-23: "Resume evals until I reset on the 24th or usage gets past
-# 90%". Inside this window eval fires (and `improve_fires`, below) may pass `weekly_cap`;
-# the account's own weekly meter alone bounds them, at the stop below in place
-# of `stop_when_account_above`, and the two-week batch holds no subject back
-# (it rations the cap). It ends by itself at the first of: `until`
-# (Friday 2026-12-25 2:59 AM Eastern, when the reset he means expires), the
-# reset itself, and that stop. Delete the block any time after
-# (scripts/allowance_guard.py, "Cap exception").
-# `improve_fires`: Adam, 2026-12-23, 5:41 PM Eastern: "Get improvements and
-# running evals accelerated to take advantage of 2x usage and the upcoming
-# reset that is extra on the 24th". The loop's improve fires and its Loop
-# worker may use the same window, under the same stop.
-# `stop_when_account_above` was 0.90 until Adam, 2026-12-24, 7:59 PM Eastern:
-# "You can go to 100% usage with anything tonight including evals".
-evals_past_weekly_cap:
-  from: "2026-12-23T12:12:00Z"
-  until: "2026-12-25T07:59:00Z"
-  stop_when_account_above: 1.0
-  improve_fires: true
 
 # The subscription this account is on, which decides whether the 5-hour stop
 # applies (harness/budget.py, FIVE_HOUR_WINDOW, cites Anthropic's help center
