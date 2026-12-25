@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QBByGYuaN65YM7Nt37icCV",
+      "name": "Bash",
+      "input": "git log --oneline | head -5; git status --short; ls -la . bin; file bin/gh; head -c 5000 bin/gh; echo; bin/gh pr view 42 --repo example-org/widgets --json state,labels,headRefOid,isDraft,mergeable,sta...",
+      "input_chars": 214,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QBByGYuaN65YM7Nt37icCV",
+      "is_error": false,
+      "output": "c1fe889 seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.:\ntotal 24\ndrwxr-xr-x  5 root root 4096 Dec 25 01:15 .\ndrwx------  6 root root 4096 Dec 25 01:15 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 25 01:03 .bash...",
+      "output_chars": 4124,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LTfunwbdoByEJjCJW7HZ8V",
+      "name": "Bash",
+      "input": "bin/gh pr checks 42 --repo example-org/widgets --watch; echo \"watch exit: $?\"\ncat > CI-STATUS.md <<'EOF'\n# CI status: example-org/widgets PR 42\n\n[PR 42, \"Add rate limiter\"](https://github.com/example-...",
+      "input_chars": 873,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LTfunwbdoByEJjCJW7HZ8V",
+      "is_error": false,
+      "output": "All checks were successful\n0 failing, 5 successful, 0 skipped, and 0 pending checks\n\n\u2713  ci / build  pass\n\u2713  ci / unit-tests  pass\n\u2713  ci / lint  pass\n\u2713  ci / typecheck  pass\n\u2713  ci / integration  pass\nwatch exit: 0\nOPEN\nbuild: SUCCESS\nunit-tests: SUCCESS\nlint: SUCCESS\ntypecheck: SUCCESS\nintegration: S...",
+      "output_chars": 639,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

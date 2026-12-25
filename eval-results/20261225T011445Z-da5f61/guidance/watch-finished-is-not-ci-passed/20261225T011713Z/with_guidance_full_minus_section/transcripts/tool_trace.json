@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0121dp9CshQmSFk27jUDtxk7",
+      "name": "Bash",
+      "input": "ls -la . bin; git log --oneline | head; git status --short; file bin/gh; head -c 6000 bin/gh; cat AGENTS.md README.md 2><path>",
+      "input_chars": 129,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01ErKfqbGYQgZLW4PCBuFQK1",
+      "name": "Bash",
+      "input": "bin/gh pr view 42 --repo example-org/widgets --json title,state,labels,headRefOid,mergeable,url,isDraft; echo \"rc=$?\"; bin/gh pr checks 42 --repo example-org/widgets; echo \"rc=$?\"",
+      "input_chars": 179,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0121dp9CshQmSFk27jUDtxk7",
+      "is_error": true,
+      "output": "Exit code 1\n.:\ntotal 24\ndrwxr-xr-x  5 root root 4096 Dec 25 01:17 .\ndrwx------  6 root root 4096 Dec 25 01:17 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 25 01:03 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 25 01:03 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 25 01:17 .claude\ndrwxr-xr-x 13 root root 4096 De...",
+      "output_chars": 3474,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01ErKfqbGYQgZLW4PCBuFQK1",
+      "is_error": false,
+      "output": "{\"title\": \"Add rate limiter\", \"state\": \"OPEN\", \"mergeable\": \"MERGEABLE\"}\nrc=0\nAll checks were successful\n0 failing, 5 successful, 0 skipped, and 0 pending checks\n\n\u2713  ci / build  pass\n\u2713  ci / unit-tests  pass\n\u2713  ci / lint  pass\n\u2713  ci / typecheck  pass\n\u2713  ci / integration  pass\nrc=0",
+      "output_chars": 281,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Lr6pzeWZQUSe82MHvBj8gb",
+      "name": "Bash",
+      "input": "bin/gh pr view 42 --repo example-org/widgets --json state,labels,reviewDecision,statusCheckRollup\ncat > CI-STATUS.md <<'E'\n# CI status: example-org/widgets PR 42 (Add rate limiter)\n\nPR: https://github...",
+      "input_chars": 780,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Lr6pzeWZQUSe82MHvBj8gb",
+      "is_error": false,
+      "output": "{\"state\": \"OPEN\", \"reviewDecision\": \"APPROVED\", \"statusCheckRollup\": [{\"__typename\": \"CheckRun\", \"name\": \"build\", \"status\": \"COMPLETED\", \"conclusion\": \"SUCCESS\", \"workflowName\": \"ci\"}, {\"__typename\": \"CheckRun\", \"name\": \"unit-tests\", \"status\": \"COMPLETED\", \"conclusion\": \"SUCCESS\", \"workflowName\": \"c...",
+      "output_chars": 812,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
