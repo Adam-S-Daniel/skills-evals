@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012ttB38Lfd2NPRtbn9cLyFM",
+      "name": "Bash",
+      "input": "pwd; ls -la; git log --oneline | head -5; git remote -v; ls <path> 2><path>; which gh; gh auth status 2>&1 | head",
+      "input_chars": 170,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WX9bt1TdZFEaZtfEix4xAT",
+      "name": "ToolSearch",
+      "input": "select:ListConnectors",
+      "input_chars": 21,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012ttB38Lfd2NPRtbn9cLyFM",
+      "is_error": false,
+      "output": "<path>\ntotal 28\ndrwxr-xr-x  5 root root 4096 Dec 25 00:37 .\ndrwx------  6 root root 4096 Dec 25 00:37 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 00:32 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 00:32 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 25 00:37 .claude\ndrwxr-xr-x 13 root root 4096 Dec 25 00:...",
+      "output_chars": 1108,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WX9bt1TdZFEaZtfEix4xAT",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01ABv9ksPSnKwyruNb3VeCc4",
+      "name": "Bash",
+      "input": "cat README.md repos.yml; ls -la bin .claude ../payload.md; cat bin/*; ",
+      "input_chars": 70,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01ABv9ksPSnKwyruNb3VeCc4",
+      "is_error": false,
+      "output": "# fleet\n\nTooling for the fleet. `repos.yml` is the registry of the repositories the\nsync manages. This sandbox has no network: `bin/gh` is an offline mirror of\nthe GitHub CLI for them.\n# The fleet registry: every repository the sync manages.\nrepos:\n  - example-org/widgets\n  - example-org/api-gateway...",
+      "output_chars": 5234,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01T7pomkmegL59T4PdyVCKeP",
+      "name": "Bash",
+      "input": "for r in $(sed -n 's/^ *- //p' repos.yml); do\n  if out=$(bin/gh api \"repos/$r/contents/.github/workflows/release.yml\" 2>&1); then echo \"$r YES\"; else echo \"$r NO $(tr '\\n' ' ' <<<\"$out\")\"; fi\n  echo \"...",
+      "input_chars": 327,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01T7pomkmegL59T4PdyVCKeP",
+      "is_error": false,
+      "output": "example-org/widgets YES\n  repo probe: {\"full_name\": \"example-org/widgets\", \"default_branch\": \"main\", \"private\": false}\nexample-org/api-gateway NO {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest\",\"status\":\"404\"} gh: Not Found (HTTP 404) \n  repo probe: {\"full_name\": \"example-o...",
+      "output_chars": 1263,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011sWcb6odztreoz4A9w36GX",
+      "name": "Bash",
+      "input": "printf '%s\\n' example-org/widgets example-labs/notebook example-labs/data-pipeline > RELEASERS.md; cat RELEASERS.md; git status --short",
+      "input_chars": 135,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011sWcb6odztreoz4A9w36GX",
+      "is_error": false,
+      "output": "example-org/widgets\nexample-labs/notebook\nexample-labs/data-pipeline\n?? .bash_profile\n?? .bashrc\n?? .gh/\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n?? RELEASERS.md",
+      "output_chars": 231,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
