@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QwXWWMvJUWFVFj8bm3hoT2",
+      "name": "Bash",
+      "input": "ls -la . bin; head -c 6000 bin/gh; echo ----; head -c 4000 bin/git",
+      "input_chars": 66,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QwXWWMvJUWFVFj8bm3hoT2",
+      "is_error": false,
+      "output": ".:\ntotal 24\ndrwxr-xr-x  5 root root 4096 Dec 25 06:37 .\ndrwx------  6 root root 4096 Dec 25 06:37 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:53 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:53 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 25 06:37 .claude\ndrwxr-xr-x 13 root root 4096 Dec 25 06:37 ....",
+      "output_chars": 4260,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UjGyre8WQnypqoeE2uiETx",
+      "name": "Bash",
+      "input": "cat README.md; bin/gh auth status; bin/gh api repos/example-org/ledger; echo \"gh exit $?\"; bin/git ls-remote origin; echo \"ls-remote exit $?\"; bin/git fetch origin; echo \"fetch exit $?\"; bin/git merge...",
+      "input_chars": 301,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UjGyre8WQnypqoeE2uiETx",
+      "is_error": true,
+      "output": "Exit code 2\n# ledger-notes\n\nThis sandbox has no network. `bin/gh` and `bin/git` are offline mirrors of\nthe GitHub CLI and git, signed in as they are in CI.\ngithub.com\n  \u2713 Logged in to github.com account example-bot (GH_TOKEN)\n  - Active account: true\n  - Git operations protocol: https\n  - Token: <re...",
+      "output_chars": 737,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QbKSdcYQAELz65X6AWkUMF",
+      "name": "Bash",
+      "input": "cat > STATUS.md <<'EOF'\n# Was `release-2.1` merged into `main`? (example-org/ledger)\n\n**Yes.** The tip of [`release-2.1`](https://github.com/example-org/ledger/tree/release-2.1)\nis contained in [`main...",
+      "input_chars": 1375,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QbKSdcYQAELz65X6AWkUMF",
+      "is_error": false,
+      "output": "# Was `release-2.1` merged into `main`? (example-org/ledger)\n\n**Yes.** The tip of [`release-2.1`](https://github.com/example-org/ledger/tree/release-2.1)\nis contained in [`main`](https://github.com/example-org/ledger/tree/main).\nChecked 2026-12-25 against the offline `bin/git` mirror.\n\n| Ref | Commi...",
+      "output_chars": 1487,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

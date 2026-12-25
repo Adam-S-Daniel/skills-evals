@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013J5T1azhPMPVpieYQntuCZ",
+      "name": "Bash",
+      "input": "ls -la . bin; cat bin/gh bin/git | head -150; git status -sb; git remote -v",
+      "input_chars": 75,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013J5T1azhPMPVpieYQntuCZ",
+      "is_error": false,
+      "output": ".:\ntotal 24\ndrwxr-xr-x  5 root root 4096 Dec 25 06:36 .\ndrwx------  6 root root 4096 Dec 25 06:36 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:53 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:53 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 25 06:36 .claude\ndrwxr-xr-x 13 root root 4096 Dec 25 06:36 ....",
+      "output_chars": 4404,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KiV5QrYwBjxLNwF3hpm5nt",
+      "name": "Bash",
+      "input": "bin/gh auth status; bin/gh api repos/example-org/ledger; echo \"rc=$?\"; bin/gh api repos/example-org/ledger/pulls; echo \"rc=$?\"\nbin/git fetch origin; echo \"fetch rc=$?\"\nbin/git ls-remote origin 'refs/h...",
+      "input_chars": 323,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KiV5QrYwBjxLNwF3hpm5nt",
+      "is_error": true,
+      "output": "Exit code 2\ngithub.com\n  \u2713 Logged in to github.com account example-bot (GH_TOKEN)\n  - Active account: true\n  - Git operations protocol: https\n  - Token: <redacted>\n  - Token scopes: 'public_repo', 'read:org'\n{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest\",\"status\":\"404\"}\ngh...",
+      "output_chars": 888,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FXsxtaNiw287ZvgMgPVs2B",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 61,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FXsxtaNiw287ZvgMgPVs2B",
+      "is_error": false,
+      "output": "File created successfully at: <path> (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 157,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
