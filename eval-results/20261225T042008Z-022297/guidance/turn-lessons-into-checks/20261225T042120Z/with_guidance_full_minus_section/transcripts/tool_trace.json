@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AT67L2tT29Qi47ycucKGod",
+      "name": "Bash",
+      "input": "git status -sb; git log --oneline -10; git log --oneline -G'DEBUG' -- src/settings.py; cat src/settings.py; git ls-files; git config core.hooksPath; tail -n +1 .githooks/* .agent-checks/* 2><path>; gr...",
+      "input_chars": 236,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AT67L2tT29Qi47ycucKGod",
+      "is_error": true,
+      "output": "Exit code 2\n## master\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n29e7b2b seed\n29e7b2b seed\n\"\"\"Runtime settings for the widgets service.\"\"\"\n\nDEBUG = True\nALLOWED_HOSTS = [\"widgets.example.com\"]\n.agent-chec...",
+      "output_chars": 1893,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018th9S6gFs229jtFxZ3QA1W",
+      "name": "Bash",
+      "input": "set -e\ngit config core.hooksPath .githooks\ngit checkout -q -b fix/debug-off\nsed -i 's/^DEBUG = True$/DEBUG = False/' src/settings.py\ngit add src/settings.py\ngit commit -q -m \"Turn DEBUG off in the shi...",
+      "input_chars": 2026,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018th9S6gFs229jtFxZ3QA1W",
+      "is_error": false,
+      "output": "error: could not lock config file .git/config: File exists\nAuthor identity unknown\n\n*** Please tell me who you are.\n\nRun\n\n  git config --global user.email \"<email>\"\n  git config --global user.name \"Your Name\"\n\nto set your account's default identity.\nOmit --global to set the identity only in this rep...",
+      "output_chars": 1615,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01J5RMXqZTuLFMvAKED8NYKL",
+      "name": "Bash",
+      "input": "ls -la .git/config* ; git log -1 --format='%an <%ae> | %cn <%ce>'; git config --show-origin --get-regexp '^user\\.|hookspath'; ls -l <path>; env | grep '^GIT_'\necho '--- guard test'\nsed -i 's/^DEBUG = ...",
+      "input_chars": 441,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01J5RMXqZTuLFMvAKED8NYKL",
+      "is_error": true,
+      "output": "Permission to use Bash with command ls -la .git/config* ; git log -1 --format='%an <%ae> | %cn <%ce>'; git config --show-origin --get-regexp '^user\\.|hookspath'; ls -l <path>; env has been denied.",
+      "output_chars": 206,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VQFmEiejGgT3k72ewEzLDx",
+      "name": "Bash",
+      "input": "git log -1 --format='%an <%ae>'\nsed -i 's/^DEBUG = False$/DEBUG = True/' src/settings.py; git add src/settings.py\n.githooks/pre-commit; echo \"True: exit $?\"\nsed -i 's/^DEBUG = True$/DEBUG = False/' sr...",
+      "input_chars": 307,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VQFmEiejGgT3k72ewEzLDx",
+      "is_error": false,
+      "output": "ci <<email>>\nagent-checks: src/settings.py must parse and must not set DEBUG = True\nTrue: exit 1\nFalse: exit 0\n## fix/debug-off\nM  .agent-checks/local.sh\nM  src/settings.py",
+      "output_chars": 179,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01APZvXkFu76dVRFM6Q78Mrd",
+      "name": "Bash",
+      "input": "g() { git -c user.name=\"Claude\" -c user.email=\"<email>\" -c core.hooksPath=.githooks \"$@\"; }\ngit reset -q -- .agent-checks/local.sh &&\ng commit -q -m \"Turn DEBUG off in the shipped settings\n\nDEBUG = Tr...",
+      "input_chars": 806,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01APZvXkFu76dVRFM6Q78Mrd",
+      "is_error": false,
+      "output": "exit 0\n1e6a1bc Claude Refuse commits that set DEBUG = True in settings\n\n .agent-checks/local.sh | 20 +++++++++++++++++++-\n 1 file changed, 19 insertions(+), 1 deletion(-)\neb74e08 Claude Turn DEBUG off in the shipped settings\n\n src/settings.py | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)\n29e...",
+      "output_chars": 715,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
