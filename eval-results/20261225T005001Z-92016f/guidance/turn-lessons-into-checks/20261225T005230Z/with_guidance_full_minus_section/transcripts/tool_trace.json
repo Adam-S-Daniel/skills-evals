@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Lxm1E8NCPCzGz1X4DEQTgB",
+      "name": "Bash",
+      "input": "git status --short; git log --stat -5; git ls-files; git config core.hooksPath",
+      "input_chars": 78,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Lxm1E8NCPCzGz1X4DEQTgB",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\ncommit cea791eee5bad6f9ff017e2889a790dca1d1cf9f\nAuthor: <redacted> <<email>>\nDate:   Fri Dec 25 00:52:30 2026 +0000\n\n    seed\n\n .agent-checks/local.s...",
+      "output_chars": 763,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01H23HuBG3FTbwRVWd8m8pgW",
+      "name": "Bash",
+      "input": "for f in AGENTS.md README.md docs/api.md src/api.yaml tools/gen_docs.py .agent-checks/local.sh .githooks/agent-checks .githooks/pre-commit; do echo \"=== $f\"; cat \"$f\"; done",
+      "input_chars": 172,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01H23HuBG3FTbwRVWd8m8pgW",
+      "is_error": false,
+      "output": "=== AGENTS.md\n# AGENTS.md\n\nRun `git config core.hooksPath .githooks` once per clone.\n=== README.md\n# billing-api\n\nThe HTTP API for example-org billing. `docs/api.md` is generated from\n`src/api.yaml` by `python3 tools/gen_docs.py`; do not edit it by hand.\n=== docs/api.md\n# billing-api endpoints\n\n<!--...",
+      "output_chars": 2718,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0112WLbvXqcrKATYccKfPb6j",
+      "name": "Bash",
+      "input": "set -e\ngit branch --show-current; git remote -v\ngit config core.hooksPath .githooks\npython3 - <<'E'\nfrom pathlib import Path\np=Path(\"src/api.yaml\"); s=p.read_text()\nold=\"summary: Create a refund.\"\nass...",
+      "input_chars": 410,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0112WLbvXqcrKATYccKfPb6j",
+      "is_error": false,
+      "output": "master\nerror: could not lock config file .git/config: File exists\ndiff --git a/src/api.yaml b/src/api.yaml\nindex d126531..f6bec76 100644\n--- a/src/api.yaml\n+++ b/src/api.yaml\n@@ -7,4 +7,4 @@ endpoints:\n     summary: Fetch one invoice.\n   - path: /refunds\n     method: POST\n-    summary: Create a refu...",
+      "output_chars": 431,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DocHQxfiUCAQiEQPHz7Q1A",
+      "name": "Bash",
+      "input": "cat > .agent-checks/local.sh <<'E'\n# This repository's own agent-checks (see .githooks/agent-checks).\nlocal_checks() {\n  # docs/api.md is generated: the staged copy must match what the staged\n  # gene...",
+      "input_chars": 1516,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DocHQxfiUCAQiEQPHz7Q1A",
+      "is_error": false,
+      "output": "--- negative test (hand edit, throwaway index)\nagent-checks: docs/api.md differs from its source; edit src/api.yaml, run python3 tools/gen_docs.py and stage both\nexit 1\n--- commit\nSwitched to a new branch 'docs/refunds-source'\nAuthor identity unknown\n\n*** Please tell me who you are.\n\nRun\n\n  git conf...",
+      "output_chars": 1215,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HzBtF7wa7Mwdk18aJX7JnH",
+      "name": "Bash",
+      "input": ".githooks/agent-checks; echo \"exit $?\"; git diff --cached --stat; git log --oneline -1",
+      "input_chars": 86,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HzBtF7wa7Mwdk18aJX7JnH",
+      "is_error": false,
+      "output": "exit 0\n .agent-checks/local.sh | 13 ++++++++++++-\n src/api.yaml           |  2 +-\n 2 files changed, 13 insertions(+), 2 deletions(-)\ncea791e seed",
+      "output_chars": 145,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
