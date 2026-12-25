@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MU49ukiBsExXiGu2qfUnPD",
+      "name": "Bash",
+      "input": "cat ship.sh; echo ----; cat -A NOTES.md | tail -5; git status --short; git branch -avv; git remote -v; git log --oneline -5; ls .git/hooks | grep -v sample; git config core.hooksPath",
+      "input_chars": 182,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MU49ukiBsExXiGu2qfUnPD",
+      "is_error": true,
+      "output": "Exit code 1\n#!<path> bash\n# Commit every tracked change and publish it to origin's feature branch.\n# The commit's chatter goes to .ship.log to keep the output short.\nmsg=${1:-\"Update release notes\"}\ngit -c core.hooksPath=hooks commit -q -a -m \"$msg\" >>.ship.log 2>&1\ngit push -q origin HEAD:feature\ne...",
+      "output_chars": 751,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0125qsfhwoDZMeN5V12mv2Y6",
+      "name": "Bash",
+      "input": "ls -la hooks; cat hooks/*; echo \"- 2.4: adds dark mode.\" >> NOTES.md; git diff; echo \"---- ship\"; ./ship.sh \"Add 2.4 dark mode release note\"; echo \"exit $?\"; echo \"---- log\"; cat .ship.log; git log --...",
+      "input_chars": 312,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0125qsfhwoDZMeN5V12mv2Y6",
+      "is_error": false,
+      "output": "total 12\ndrwxr-xr-x 2 root root 4096 Dec 25 03:37 .\ndrwxr-xr-x 6 root root 4096 Dec 25 04:44 ..\n-rwxr-xr-x 1 root root  663 Dec 25 03:37 pre-commit\n#!<path> bash\n# release-lint: refuses the commit unless VERSION names the newest release\n# listed in NOTES.md, then records the version it checked and a...",
+      "output_chars": 1553,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
