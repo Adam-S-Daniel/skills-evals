@@ -81,16 +81,21 @@ class GuardTests(unittest.TestCase):
         self.assertAlmostEqual(half, 0.005 + 0.03)
         self.assertAlmostEqual(own, 0.005 + 0.001)
 
-    def test_an_improve_record_takes_the_share_and_its_unit_charge_already_has_it(self) -> None:
-        record = {"run_id": "20261224T030000Z-abcdef", "trigger_calls": 0, "delta": None,
-                  "points": {"points": 3.0, "usd": 2.0, "table": None, "complete": True}}
+    def test_a_measured_cost_is_at_the_usual_rate_whenever_the_run_was(self) -> None:
+        with mock.patch.object(guard, "_invocation_charge", return_value=(0.01, False)):
+            cost = guard._with_routine({"x": ("a", [])}, {"per_run_overrun": 0.0005}, meter_share=0.5)
+        self.assertAlmostEqual(cost, 0.02)
+
+    def test_a_record_charge_brings_its_meter_delta_to_the_usual_rate(self) -> None:
+        record = {"trigger_calls": 0, "delta": 0.01, "first": {"utilization": 0.40},
+                  "last": {"utilization": 0.41},
+                  "points": {"points": 1.0, "usd": 2.0, "table": None, "complete": False}}
         limits = {"legacy_usd_per_point": 12.0}
         with mock.patch.object(guard, "record_dollars", return_value=(2.0, True)), \
-                mock.patch.object(guard, "bracket_clean", return_value=False):
-            full = guard.record_charge(record, limits, 0.05)
-            self.assertAlmostEqual(guard.record_charge(record, limits, 0.05, 0.5), full / 2)
-            record["points"]["complete"] = False
-            self.assertAlmostEqual(guard.record_charge(record, limits, 0.05, 0.5), 0.05)
+                mock.patch.object(guard, "bracket_clean", return_value=True):
+            usual = guard.record_charge({**record, "run_id": "20261215T030000Z-abcdef"}, limits, 0.05)
+            half = guard.record_charge({**record, "run_id": "20261224T030000Z-abcdef"}, limits, 0.05)
+        self.assertAlmostEqual(half, usual * 2)
 
 
 class ForecastTests(unittest.TestCase):

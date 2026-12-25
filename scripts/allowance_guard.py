@@ -619,16 +619,17 @@ def run_cost(run_dir: Path, limits: dict) -> float:
 
 
 def _with_routine(blocks: dict, limits: dict, table_id: str | None = None,
-                  share: float = 1.0) -> float:
+                  share: float = 1.0, meter_share: float = 1.0) -> float:
     """The invocations' charges summed, plus the eval routine session's
     per-run charge (`ROUTINE_CHARGE`, else `per_run_overrun`) once when every
     invocation was priced from its own calls: otherwise some invocation
     already carries `per_run_overrun`, which covers the session. `share`
     (`run_share`) multiplies what is priced from tokens; a charge from the
-    meter's own movement already has it."""
+    meter's own movement already has it. For a figure at the usual rate the
+    other way round: `share` stays 1 and `meter_share` divides the movement."""
     charges = [_invocation_charge(usage, limits, measured, table_id)
                for usage, measured in blocks.values()]
-    total = sum(cost * share if own else cost for cost, own in charges)
+    total = sum(cost * share if own else cost / meter_share for cost, own in charges)
     if all(own for _, own in charges):
         total += limits.get(ROUTINE_CHARGE, limits["per_run_overrun"]) * share
     return total
@@ -648,7 +649,8 @@ def measured_cost(run_dir: Path, limits: dict, table_id: str | None = None) -> f
     """`run_cost` of one ingested run when every invocation in it carries a
     measured weekly delta, else None: the runs a historical cost is taken
     from. For a figure that looks forward or compares runs, so priced at
-    `table_id`, the current table without it (not the run's own)."""
+    `table_id`, the current table without it (not the run's own), and at the
+    usual rate whenever it ran (`run_share`)."""
     blocks = {}
     for path in _summary_paths(run_dir):
         summary = _load_summary(path)
@@ -658,7 +660,7 @@ def measured_cost(run_dir: Path, limits: dict, table_id: str | None = None) -> f
         _add_invocation(blocks, usage)
     if not blocks:
         return None
-    return _with_routine(blocks, limits, table_id)
+    return _with_routine(blocks, limits, table_id, meter_share=run_share(run_dir))
 
 
 def run_points(run_dir: Path, legacy_usd_per_point, scale=1,
@@ -865,15 +867,16 @@ def bracket_clean(record: dict) -> bool:
         and busy / span >= CLEAN_BRACKET
 
 
-def record_charge(record: dict, limits: dict, unit_charge: float,
-                  share: float = 1.0) -> float | None:
+def record_charge(record: dict, limits: dict, unit_charge: float) -> float | None:
     """What a matched fire is charged, as a fraction of the week, or None
     when dollars are left to price and there is no rate. The record's
     `points` (priced from token counts by type) plus its other dollars at
     `legacy_usd_per_point`; when that is only a floor, the larger of it and
     the top of a clean bracket's meter delta range (an account-wide figure,
     so a ceiling on the run's own use; a sub-point delta alone never sets the
-    charge below it), and with no clean bracket the unit charge."""
+    charge below it), and with no clean bracket the unit charge. At the usual
+    rate, `unit_charge` too: a meter delta is divided by the share the limits
+    counted the run at, and `account` multiplies the result by it."""
     rate = limits.get(budget_file.LEGACY_RATE)
     scale = budget_file.allowance_scale(limits)
     if isinstance(rate, bool) or not isinstance(rate, (int, float)) \
@@ -900,9 +903,6 @@ def record_charge(record: dict, limits: dict, unit_charge: float,
         return None
     else:
         charge = dollars / rate * scale / 100
-    # `share`: the rate the limits counted the fire at (`account_week.rate_share`);
-    # a meter delta and the caller's unit charge already have it.
-    charge *= share
     if complete:
         return charge
     if bracket_clean(record) and record["delta"] is not None:
@@ -911,7 +911,7 @@ def record_charge(record: dict, limits: dict, unit_charge: float,
         _, high = allowance_points.delta_range(
             record["first"]["utilization"] * 100, record["last"]["utilization"] * 100,
             allowance_points.CLI)
-        return max(charge, high / 100)
+        return max(charge, high / 100 / account_week.rate_share(_parse_stamp(record["run_id"][:16])))
     return max(charge, unit_charge)
 
 
@@ -1435,8 +1435,10 @@ def account(tree: Path, limits: dict, now: datetime,
         if _parse_stamp(RUN_ID_RE.fullmatch(run_dir.name).group("stamp"))
         >= held_since)
     recent = max(0, min(fires_24h - recent_runs, unresulted))
-    charge = improve_charge(tree, limits, allowance_points.current_table(now)) \
-        * account_week.rate_share(now)
+    # A fire with no cost record is charged at the share now in force: for one from
+    # just before a rate period ends that is the larger charge, never the smaller.
+    unit = improve_charge(tree, limits, allowance_points.current_table(now))
+    charge = unit * account_week.rate_share(now)
     room, used, elapsed = pace(runs, limits, now)
     # What `used` holds beyond the reading itself (`reset_carry`), so a text
     # can say so instead of showing the sum as a reading.
@@ -1445,10 +1447,10 @@ def account(tree: Path, limits: dict, now: datetime,
     matched = []
     if improve_fires:
         for fire_row, found in match_fires(improve_fires, improve_records(tree)):
-            cost = None if found is None else record_charge(
-                found, limits, charge, account_week.rate_share(fire_row["started"]))
+            cost = None if found is None else record_charge(found, limits, unit)
             if cost is not None:
-                matched.append((fire_row["started"], cost))
+                matched.append((fire_row["started"],
+                                cost * account_week.rate_share(fire_row["started"])))
         unmatched = sorted(row["started"] for row in improve_fires)
         for started, _ in matched:
             unmatched.remove(started)

@@ -1746,10 +1746,11 @@ def estimate(tree: Path, run_id: str) -> dict:
     calibration = calibrate(tree, run_id)
     rate = calibration["points_per_usd"]
     legacy_rate = _legacy_rate()
-    # As charged: the table in force, and the share of the usual rate the limits
-    # counted, when the run fired, not when it was ingested.
-    share = _rate_share(run_id)
-    scale = _allowance_scale() * share
+    scale = _allowance_scale()
+    # As charged: the table in force when the run fired, not when it was ingested.
+    # At the usual rate though, also in a `rate_periods` row of the account week:
+    # the figure is what a run like it costs, and the planner budgets later weeks
+    # from it (plan_week.pair_costs).
     allowance_points = _harness()[0]
     try:
         fired = datetime.strptime(run_id[:16], "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc)
@@ -1767,7 +1768,7 @@ def estimate(tree: Path, run_id: str) -> dict:
         if rate is None:
             reasons.update(points_per_usd=why, points=why)
         invocations.append({**block, "points_per_usd": rate,
-                            "points": None if rate is None else block["usd"] * rate * share,
+                            "points": None if rate is None else block["usd"] * rate,
                             "estimated_points": _estimated_points(measured, legacy_rate, scale, table_id),
                             "reasons": reasons})
     doc = {"schema_version": ESTIMATE_SCHEMA_VERSION, "run_id": run_id,

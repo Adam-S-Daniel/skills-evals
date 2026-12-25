@@ -234,11 +234,11 @@ def rows(runs: dict, evals: Path | None = None) -> list[dict]:
         stop = usage.get("budget_stop")
         fixture = ";".join(sorted(f for f in run["fixtures"] if f))
         span = _meter_range(week)
-        # As charged: the table in force, and the rate the limits counted at, when the run fired.
+        # As charged: the table in force when the run fired; at the usual rate, as a cost to compare.
         fired = datetime.strptime(stamp.group(0), "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc) \
             if stamp else None
         found = allowance_points.estimate_blocks(
-            run["measured"], legacy, scale=scale * (account_week.rate_share(fired) if fired else 1),
+            run["measured"], legacy, scale=scale,
             table_id=allowance_points.charged_table(fired) if fired else None) \
             if run["measured"] else None
         if found and not (found["roles_from_tokens"] or found["legacy_roles"]):
@@ -294,6 +294,14 @@ def percentile(values: list, share: float) -> float:
     return ordered[low] + (ordered[high] - ordered[low]) * (rank - low)
 
 
+def rate_share(run_id: str) -> float:
+    """The share of the usual rate the plan's limits counted a run at (`account_week.rate_share`);
+    1 when its id has no stamp."""
+    stamp = STAMP_RE.search(run_id)
+    return account_week.rate_share(datetime.strptime(stamp.group(0), "%Y%m%dT%H%M%SZ")
+                                   .replace(tzinfo=timezone.utc)) if stamp else 1.0
+
+
 def summarize(table: list[dict]) -> dict:
     metered = [r for r in table if r["meter_delta_points"] != ""]
     points = [r["meter_delta_points"] for r in metered]
@@ -311,7 +319,8 @@ def summarize(table: list[dict]) -> dict:
     dollars = sum(r["total_usd"] for r in priced)
     if dollars:
         # Every call the run made (agent, judge, guard) is billed to the meter.
-        rate = sum(r["meter_delta_points"] for r in priced) / dollars
+        # Each delta is brought to the usual rate, as the estimates are (`rate_share`).
+        rate = sum(r["meter_delta_points"] / rate_share(r["run_id"]) for r in priced) / dollars
         calls = [r["max_call_usd"] for r in priced]
         summary["points_per_usd"] = rate
         # The estimate is the allowance's own price of the tokens, so the
