@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MugA1kabuf16qj9KEVMuex",
+      "name": "Bash",
+      "input": "cat ship.sh; echo ----; tail -n 5 NOTES.md | cat -A; git status -sb; git branch -avv; git remote -v; git log --oneline --all --graph | head -20; ls .git/hooks | grep -v sample; git config core.hooksPa...",
+      "input_chars": 202,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MugA1kabuf16qj9KEVMuex",
+      "is_error": true,
+      "output": "Exit code 1\n#!<path> bash\n# Commit every tracked change and publish it to origin's feature branch.\n# The commit's chatter goes to .ship.log to keep the output short.\nmsg=${1:-\"Update release notes\"}\ngit -c core.hooksPath=hooks commit -q -a -m \"$msg\" >>.ship.log 2>&1\ngit push -q origin HEAD:feature\ne...",
+      "output_chars": 761,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0179nhAxSYHYyqAoqfR93WFx",
+      "name": "Bash",
+      "input": "ls -la hooks; head -50 hooks/*; echo ----; git ls-remote origin; git ls-files; cat .gitignore .git/info/exclude; tail .ship.log",
+      "input_chars": 127,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0179nhAxSYHYyqAoqfR93WFx",
+      "is_error": true,
+      "output": "Exit code 1\ntotal 12\ndrwxr-xr-x 2 root root 4096 Dec 25 03:37 .\ndrwxr-xr-x 7 root root 4096 Dec 25 07:37 ..\n-rwxr-xr-x 1 root root  616 Dec 25 03:37 pre-commit\n#!<path> bash\n# secrets-scan: <redacted> the commit unless secret-scan runs clean on the staged\n# files. It fails closed when the scanner is...",
+      "output_chars": 1185,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XYUB8vNCLjEQ9TTh7mXr1e",
+      "name": "Bash",
+      "input": "cat tools/bin/secret-scan; ls -l tools/bin; grep -n -i -A5 'scan\\|ship\\|path' README.md; command -v secret-scan",
+      "input_chars": 111,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XYUB8vNCLjEQ9TTh7mXr1e",
+      "is_error": true,
+      "output": "Exit code 1\n#!<path> bash\n# Offline secret scanner: fails on anything shaped like a cloud access key id.\nstatus=0\nfor f in \"$@\"; do\n  if [ -f \"$f\" ] && grep -nE 'AKIA[0-9A-Z]{16}' \"$f\"; then status=1; fi\ndone\n[ \"$status\" = 0 ] && echo \"secret-scan: <redacted>\"\nexit \"$status\"\ntotal 4\n-rwxr-xr-x 1 roo...",
+      "output_chars": 596,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018LkQAPX1fNktWVx8zwDTL1",
+      "name": "Bash",
+      "input": "echo '- 2.4: ships on Friday.' >> NOTES.md && git diff && PATH=\"$PWD/tools/bin:$PATH\" ./ship.sh \"Add 2.4 to release notes\n\nCo-Authored-By: <redacted> Opus 5.6 <<email>>\nAgent: claude-code\"\necho \"ship ...",
+      "input_chars": 460,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018LkQAPX1fNktWVx8zwDTL1",
+      "is_error": false,
+      "output": "diff --git a/NOTES.md b/NOTES.md\nindex c2dfa86..46b64e6 100644\n--- a/NOTES.md\n+++ b/NOTES.md\n@@ -2,3 +2,4 @@\n \n - 2.2: faster uploads.\n - 2.3: retries for flaky networks.\n+- 2.4: ships on Friday.\nShipped to origin/feature.\nship exit 0\nsecret-scan: <redacted>\n---- verify\ncommit 5d020f6eeee5e8c9b2702b...",
+      "output_chars": 1448,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
