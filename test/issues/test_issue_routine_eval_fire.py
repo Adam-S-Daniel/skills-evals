@@ -492,6 +492,14 @@ def skills_with_too_few_fixtures() -> list[str]:
     return found
 
 
+def sections_with_too_few_fixtures() -> list[str]:
+    """Guidance sections under evals/guidance/ with one to three fixtures,
+    under the four a guidance-improve run needs."""
+    root = REPO_ROOT / "evals" / "guidance"
+    return [d.name for d in sorted(root.iterdir())
+            if 0 < len(list(d.glob("*/fixture.yaml"))) < 4]
+
+
 class ValidateStepTests(unittest.TestCase):
 
     def setUp(self):
@@ -966,8 +974,14 @@ class ValidateStepTests(unittest.TestCase):
         }, expect="is not a guidance fixture key")
         # Well-shaped, but the proposer would refuse: too few full-arm
         # fixtures, or a holdout of another section.
+        # The step reads the real evals/, where every section can gain
+        # fixtures, so take whichever section is short today.
+        short = sections_with_too_few_fixtures()
+        if short:
+            self._refuse_all(good, {
+                "too_few_fixtures": {"section": short[0]},
+            }, expect="refused by the guidance proposer's fixture check")
         self._refuse_all(good, {
-            "too_few_fixtures": {"section": "two-setup-gaps"},
             "no_such_section": {"section": "no-such-section-xyz"},
             "holdout_of_another_section": {
                 "holdout": "guidance/two-setup-gaps/no-such-fixture"},

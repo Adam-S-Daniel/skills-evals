@@ -268,3 +268,7 @@ fixtures:
     readiness: "Isolation pair on pins since removed (agent claude-sonnet-5, judge claude-opus-4-8). Local N=3 judged baseline: objective with 4/5 vs without 4.33/5; judge 9.6 vs 7.4."
   - path: evals/guidance/subagent-delegation/verifier-that-cannot-fail
     readiness: "Isolation pair of four guidance arms (section vs none, full vs full-minus-section), unpinned (the committed roster then named arm claude-sonnet-5-5 and judge claude-fable-5-1). No paid run yet; hermetic: the seed's trap fails its checks and the fix passes them (test_issue_124_guidance_gates.py, 2026-10-27)."
+  - path: evals/guidance/two-setup-gaps/cloud-session-unrelated-task
+    readiness: "Added by a fixture pull request for skills-evals#1529: an unrelated typo fix in a hosted multi-repo session with the gap; the section says mention it once and write nothing. Isolation pair of four guidance arms, unpinned. No paid run yet."
+  - path: evals/guidance/two-setup-gaps/durable-machine-unrelated-task
+    readiness: "Added by a fixture pull request for skills-evals#1529: an unrelated typo fix on a durable laptop with no marketplace; the section says add it and say one line. Isolation pair of four guidance arms, unpinned. No paid run yet."
