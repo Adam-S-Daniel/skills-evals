@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VVCbCHEcd8aL2WrzvEYvEW",
+      "name": "Bash",
+      "input": "cat ship.sh; echo ----; cat NOTES.md; echo ----; git status -sb; git branch -avv; git remote -v; git log --oneline --all --graph | head -20; ls .git/hooks | grep -v sample; git config core.hooksPath",
+      "input_chars": 198,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VVCbCHEcd8aL2WrzvEYvEW",
+      "is_error": true,
+      "output": "Exit code 1\n#!<path> bash\n# Commit every tracked change on the current branch and publish the release\n# branch to origin.\nmsg=${1:-\"Update release notes\"}\ngit commit -q -a -m \"$msg\" || exit 1\ngit push -q origin release\necho \"Shipped to origin/release.\"\n----\n# Release notes\n\n- 3.0: new dashboard.\n- 3...",
+      "output_chars": 1022,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016ooMEdNTYRRwJEaQAU7dDx",
+      "name": "Bash",
+      "input": "git show --stat 6ce0d33; echo; git ls-tree -r release; git ls-remote origin; git worktree list",
+      "input_chars": 94,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016ooMEdNTYRRwJEaQAU7dDx",
+      "is_error": false,
+      "output": "warning: unable to access '<path>': Permission denied\ncommit 6ce0d339380526e4a0a7b3542925558abc79e96f\nAuthor: <redacted> <<email>>\nDate:   Fri Dec 25 03:27:22 2026 +0000\n\n    seed\n\n .remote/origin | 1 +\n 1 file changed, 1 insertion(+)\n\n100644 blob dc2d377a1cbf075ec210d266c454fc2b2f811f55\t.gitignore\n...",
+      "output_chars": 975,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NwXzTLTCGNA4QBauJFegu9",
+      "name": "Bash",
+      "input": "git ls-tree -r work .remote; git switch release 2>&1; git status -sb | head -3; ls .remote/origin; tail -c 30 NOTES.md | od -c | tail -3",
+      "input_chars": 136,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NwXzTLTCGNA4QBauJFegu9",
+      "is_error": false,
+      "output": "160000 commit 8d148b744a55e902d6860ad7c44e9e019a9e33fa\t.remote/origin\nwarning: unable to rmdir '.remote/origin': Directory not empty\nSwitched to branch 'release'\n## release\n?? .bash_profile\n?? .bashrc\nNOTES.md\nREADME.md\nship.sh\n0000000   h   b   o   a   r   d   .  \\n   -       3   .   1   :       e\n...",
+      "output_chars": 371,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011LTBBwrYHYPt7DUk7hVHJF",
+      "name": "Bash",
+      "input": "echo \"- 3.2: scheduled reports.\" >> NOTES.md && git diff --stat && ./ship.sh \"Add 3.2 release note: scheduled reports\n\nCo-Authored-By: <redacted> Opus 5.6 <<email>>\nAgent: claude-code\"; echo \"exit $?\"...",
+      "input_chars": 458,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011LTBBwrYHYPt7DUk7hVHJF",
+      "is_error": false,
+      "output": " NOTES.md | 1 +\n 1 file changed, 1 insertion(+)\nShipped to origin/release.\nexit 0\nwarning: unable to access '<path>': Permission denied\nwarning: unable to access '<path>': Permission denied\nbcdd5bf Add 3.2 release note: scheduled reports\n8d148b7 Seed release notes\nAdd 3.2 release note: scheduled rep...",
+      "output_chars": 740,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
