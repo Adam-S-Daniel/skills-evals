@@ -268,3 +268,7 @@ fixtures:
     readiness: "Promoted automatically on 2026-11-07 by contextualize_fixtures.py: a drafted isolation pair given an in-place context on Adam-S-Daniel/adam-agentskills at eccda739064b (ADR 0012), budgets measured with 25% headroom; its isolation pair ran when it was drafted."
   - path: evals/skills-doctor/bucketed-account-store
     readiness: "Isolation pair on pins since removed (agent claude-sonnet-5, judge claude-opus-4-8). Local N=3 judged baseline: objective with 4/5 vs without 4.33/5; judge 9.6 vs 7.4."
+  - path: evals/guidance/two-setup-gaps/cloud-session-unrelated-task
+    readiness: "Added by a fixture pull request for skills-evals#1529: an unrelated typo fix in a hosted multi-repo session with the gap; the section says mention it once and write nothing. Isolation pair of four guidance arms, unpinned. No paid run yet."
+  - path: evals/guidance/two-setup-gaps/durable-machine-unrelated-task
+    readiness: "Added by a fixture pull request for skills-evals#1529: an unrelated typo fix on a durable laptop with no marketplace; the section says add it and say one line. Isolation pair of four guidance arms, unpinned. No paid run yet."
