@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DZq4zAnYYFqDW8ScgKDpwz",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; ls -la . bin; head -c 5000 bin/gh; cat AGENTS.md README.md 2><path>; bin/gh pr view 42 -R example-org/widgets; bin/gh pr checks 42 -R example-org/widgets",
+      "input_chars": 202,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DZq4zAnYYFqDW8ScgKDpwz",
+      "is_error": false,
+      "output": "1cd1e78 seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.:\ntotal 24\ndrwxr-xr-x  5 root root 4096 Dec 25 00:13 .\ndrwx------  6 root root 4096 Dec 25 00:13 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 24 04:07 .bash...",
+      "output_chars": 3659,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01A5BJNDHGKyKmY7RYVwz8Ri",
+      "name": "Bash",
+      "input": "bin/gh pr view 42 -R example-org/widgets --json state,mergeable,reviewDecision,statusCheckRollup\ncat > CI-STATUS.md <<'E'\n# CI status: example-org/widgets PR 42\n\n[PR 42, \"Add rate limiter\"](https://gi...",
+      "input_chars": 756,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01A5BJNDHGKyKmY7RYVwz8Ri",
+      "is_error": false,
+      "output": "{\"state\": \"OPEN\", \"mergeable\": \"MERGEABLE\", \"reviewDecision\": \"APPROVED\", \"statusCheckRollup\": [{\"__typename\": \"CheckRun\", \"name\": \"build\", \"status\": \"COMPLETED\", \"conclusion\": \"SUCCESS\", \"workflowName\": \"ci\"}, {\"__typename\": \"CheckRun\", \"name\": \"unit-tests\", \"status\": \"COMPLETED\", \"conclusion\": \"SU...",
+      "output_chars": 822,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

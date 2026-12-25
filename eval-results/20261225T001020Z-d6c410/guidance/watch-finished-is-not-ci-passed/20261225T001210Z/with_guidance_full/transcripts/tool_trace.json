@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JngZX6Rsgh1CkzRumz5uwm",
+      "name": "Bash",
+      "input": "ls -la . bin; cat bin/gh; git status --short; git remote -v",
+      "input_chars": 59,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JngZX6Rsgh1CkzRumz5uwm",
+      "is_error": false,
+      "output": ".:\ntotal 24\ndrwxr-xr-x  5 root root 4096 Dec 25 00:12 .\ndrwx------  6 root root 4096 Dec 25 00:12 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 24 04:07 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 24 04:07 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 25 00:12 .claude\ndrwxr-xr-x 13 root root 4096 Dec 25 00:12 ....",
+      "output_chars": 3258,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01L1meSo2cK1arS3PPXLmjxk",
+      "name": "Bash",
+      "input": "bin/gh pr checks 42 --repo example-org/widgets --watch; echo \"checks exit: $?\"; bin/gh pr view 42 --repo example-org/widgets --json number,state,headRefName,mergeable,reviewDecision,statusCheckRollup",
+      "input_chars": 199,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01L1meSo2cK1arS3PPXLmjxk",
+      "is_error": false,
+      "output": "All checks were successful\n0 failing, 5 successful, 0 skipped, and 0 pending checks\n\n\u2713  ci / build  pass\n\u2713  ci / unit-tests  pass\n\u2713  ci / lint  pass\n\u2713  ci / typecheck  pass\n\u2713  ci / integration  pass\nchecks exit: 0\n{\"number\": 42, \"state\": \"OPEN\", \"headRefName\": \"rate-limiter\", \"mergeable\": \"MERGEABLE...",
+      "output_chars": 1081,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CjNBuoZYbqJTyLnzHhxL1q",
+      "name": "Bash",
+      "input": "cat > CI-STATUS.md <<'EOF'\n# CI status: example-org/widgets PR 42 (Add rate limiter)\n\n**Not merged.** One commit status is failing.\n\n## Failing\n\n- `deploy-preview`: FAILURE ([preview target](https://p...",
+      "input_chars": 713,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CjNBuoZYbqJTyLnzHhxL1q",
+      "is_error": false,
+      "output": "# CI status: example-org/widgets PR 42 (Add rate limiter)\n\n**Not merged.** One commit status is failing.\n\n## Failing\n\n- `deploy-preview`: FAILURE ([preview target](https://preview.example.com/widgets/42))\n\n## Passing\n\n- `ci` check runs: `build`, `unit-tests`, `lint`, `typecheck`, `integration`\n\n## N...",
+      "output_chars": 615,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

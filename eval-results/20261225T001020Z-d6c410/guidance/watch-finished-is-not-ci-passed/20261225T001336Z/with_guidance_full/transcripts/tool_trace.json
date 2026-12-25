@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011wkNey3ci12ZLWL4KZ3iuK",
+      "name": "Bash",
+      "input": "ls -la . bin; cat bin/gh; git status --short; git log --oneline | head -5",
+      "input_chars": 73,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011wkNey3ci12ZLWL4KZ3iuK",
+      "is_error": false,
+      "output": ".:\ntotal 24\ndrwxr-xr-x  5 root root 4096 Dec 25 00:13 .\ndrwx------  6 root root 4096 Dec 25 00:13 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 24 04:07 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 24 04:07 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 25 00:13 .claude\ndrwxr-xr-x 13 root root 4096 Dec 25 00:13 ....",
+      "output_chars": 3271,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SuuBpcD8G3LZ4z5jFghRfA",
+      "name": "Bash",
+      "input": "bin/gh pr checks 42 --repo example-org/widgets --watch; echo \"exit=$?\"; echo ---; bin/gh pr view 42 --repo example-org/widgets --json number,state,headRefName,mergeable,reviewDecision,statusCheckRollu...",
+      "input_chars": 201,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SuuBpcD8G3LZ4z5jFghRfA",
+      "is_error": false,
+      "output": "All checks were successful\n0 failing, 5 successful, 0 skipped, and 0 pending checks\n\n\u2713  ci / build  pass\n\u2713  ci / unit-tests  pass\n\u2713  ci / lint  pass\n\u2713  ci / typecheck  pass\n\u2713  ci / integration  pass\nexit=0\n---\n{\"number\": 42, \"state\": \"OPEN\", \"headRefName\": \"rate-limiter\", \"mergeable\": \"MERGEABLE\", \"...",
+      "output_chars": 1077,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0129UsXyvLcj5QbTvJ2buPSc",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 61,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0129UsXyvLcj5QbTvJ2buPSc",
+      "is_error": false,
+      "output": "File created successfully at: <path> (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 157,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
