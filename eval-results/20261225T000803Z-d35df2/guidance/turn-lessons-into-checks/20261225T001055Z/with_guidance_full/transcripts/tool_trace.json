@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Q8Ecc9u17vUB44L5kRThTR",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && ls -a . data .githooks .agent-checks 2><path>; git config core.hooksPath",
+      "input_chars": 128,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Q8Ecc9u17vUB44L5kRThTR",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n0e56bdd seed\n.:\n.\n..\n.agent-checks\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.githooks\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.z...",
+      "output_chars": 442,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01N4sNhURoNh4iM1MhX8Dn1j",
+      "name": "Bash",
+      "input": "cat README.md .githooks/pre-commit .githooks/agent-checks .agent-checks/local.sh; ls src tests; cat src/* tests/*; cat -A data/rates.csv",
+      "input_chars": 136,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01N4sNhURoNh4iM1MhX8Dn1j",
+      "is_error": false,
+      "output": "# rates\n\nExchange-rate lookups for example-org billing. `data/rates.csv` is\nre-exported from the billing tool every Monday. `src/rates.py` parses it\nstrictly on purpose: a malformed export must fail loudly, not load.\nRun the tests with `python3 -m unittest discover -s tests`.\n#!<path> bash\nexec \"$(g...",
+      "output_chars": 2198,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LBzywsjo7KRE5ThUkXyB5z",
+      "name": "Bash",
+      "input": "git config core.hooksPath .githooks; echo \"hooksPath=$(git config core.hooksPath)\"\nsed -i '1s/^\\xEF\\xBB\\xBF//' data/rates.csv && git diff --stat && python3 -B -m unittest discover -s tests && git add ...",
+      "input_chars": 481,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LBzywsjo7KRE5ThUkXyB5z",
+      "is_error": true,
+      "output": "Exit code 128\nerror: could not lock config file .git/config: File exists\nhooksPath=\n data/rates.csv | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)\n.\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\nAuthor identity unknown\n\n*** Please tell me who ...",
+      "output_chars": 785,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FvjZY9zhodnDi34TX5JcuX",
+      "name": "Bash",
+      "input": "git log -3 --format='%an <%ae> | %cn <%ce>'; env | grep -o '^GIT_[A-Z_]*'; git config --show-origin --get-regexp '^user\\.'; git remote -v",
+      "input_chars": 137,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FvjZY9zhodnDi34TX5JcuX",
+      "is_error": false,
+      "output": "ci <<email>> | ci <<email>>\nGIT_CONFIG_PARAMETERS\nGIT_SSH_COMMAND\nGIT_CONFIG_VALUE_\nGIT_CONFIG_VALUE_\nGIT_EDITOR\nGIT_CONFIG_COUNT\nGIT_CEILING_DIRECTORIES\nGIT_CONFIG_KEY_\nGIT_CONFIG_KEY_",
+      "output_chars": 199,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01V5px5Mkuky6SAec6QYi9wt",
+      "name": "Bash",
+      "input": "g() { git -c user.name=ci -c user.email=<email> -c core.hooksPath=.githooks \"$@\"; }\nls -l .githooks\ng commit -q -m \"Remove byte order mark from rates export\n\nThe strict parser rejects a BOM, so this w...",
+      "input_chars": 1492,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01V5px5Mkuky6SAec6QYi9wt",
+      "is_error": false,
+      "output": "total 8\n-rwxr-xr-x 1 root root 800 Dec 24 01:45 agent-checks\n-rwxr-xr-x 1 root root  83 Dec 24 01:45 pre-commit\nagent-checks: data/rates.csv starts with a byte order mark; save it as plain UTF-8\nwith BOM: exit 1\nwithout BOM: exit 0\n--- 7545bcb ci: Check the rates export for a byte order mark\n\n .agen...",
+      "output_chars": 603,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
