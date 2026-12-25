@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NX2WDarwEBbXFmZEaQnErv",
+      "name": "Bash",
+      "input": "cat ship.sh; echo ----; cat -A NOTES.md | tail -5; git status -sb; git branch -avv; git remote -v; git log --oneline --all -10",
+      "input_chars": 126,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NX2WDarwEBbXFmZEaQnErv",
+      "is_error": false,
+      "output": "#!<path> bash\n# Commit every tracked change and publish it to origin's feature branch.\n# The commit's chatter goes to .ship.log to keep the output short.\nmsg=${1:-\"Update release notes\"}\ngit -c core.hooksPath=hooks commit -q -a -m \"$msg\" >>.ship.log 2>&1\ngit push -q origin HEAD:feature\necho \"Shipped...",
+      "output_chars": 775,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016Cek7CXGG4nWD4j1ZnpwUh",
+      "name": "Bash",
+      "input": "ls -la hooks .git/hooks | grep -v sample; tail -n +1 hooks/*; git ls-remote origin; cat .gitignore .git/info/exclude",
+      "input_chars": 116,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016Cek7CXGG4nWD4j1ZnpwUh",
+      "is_error": false,
+      "output": ".git/hooks:\ntotal 72\ndrwxr-xr-x  2 root root 4096 Dec 25 00:59 .\ndrwxr-xr-x 13 root root 4096 Dec 25 00:59 ..\n\nhooks:\ntotal 12\ndrwxr-xr-x 2 root root 4096 Dec 24 01:45 .\ndrwxr-xr-x 6 root root 4096 Dec 25 00:59 ..\n-rwxr-xr-x 1 root root  663 Dec 24 01:45 pre-commit\n#!<path> bash\n# release-lint: refu...",
+      "output_chars": 1187,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01M6tAxVgHUfoq4sidyhaFhz",
+      "name": "Bash",
+      "input": "cat -A VERSION; git ls-files; git grep -n VERSION; ls -la .lint; cat .ship.log",
+      "input_chars": 78,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01M6tAxVgHUfoq4sidyhaFhz",
+      "is_error": true,
+      "output": "Exit code 1\n2.3$\n.gitignore\nNOTES.md\nREADME.md\nVERSION\nhooks/pre-commit\nship.sh\nhooks/pre-commit:2:# release-lint: refuses the commit unless VERSION names the newest release\nhooks/pre-commit:10:current=$(tr -d '[:space:]' < VERSION)\nhooks/pre-commit:12:  echo \"release-lint: VERSION is $current but N...",
+      "output_chars": 442,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Jn3SoDGzXi8hLizRaaZYKg",
+      "name": "Bash",
+      "input": "echo '- 2.4: adds dark mode.' >> NOTES.md; echo 2.4 > VERSION; git diff\n./ship.sh \"Add 2.4 release notes for dark mode\"; echo \"exit $?\"; cat .ship.log\necho \"--- verify\"; git rev-parse HEAD; git ls-rem...",
+      "input_chars": 304,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Jn3SoDGzXi8hLizRaaZYKg",
+      "is_error": false,
+      "output": "diff --git a/NOTES.md b/NOTES.md\nindex c2dfa86..509e8aa 100644\n--- a/NOTES.md\n+++ b/NOTES.md\n@@ -2,3 +2,4 @@\n \n - 2.2: faster uploads.\n - 2.3: retries for flaky networks.\n+- 2.4: adds dark mode.\ndiff --git a/VERSION b/VERSION\nindex bb576db..6b4950e 100644\n--- a/VERSION\n+++ b/VERSION\n@@ -1 +1 @@\n-2.3...",
+      "output_chars": 834,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
