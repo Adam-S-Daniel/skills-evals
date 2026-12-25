@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01N7rVXg24tMYkCJ4s1RgX8w",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; cat package.json AGENTS.md CLAUDE.md README.md; ls node_modules scripts; head -60 scripts/* $(git ls-files test .github | head -...",
+      "input_chars": 212,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01N7rVXg24tMYkCJ4s1RgX8w",
+      "is_error": false,
+      "output": "f7fe4b7 seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nREADME.md\npackage.json\nscripts/check-no-only.js\ntest/widgets.test.js\n{\n  \"name\": \"widgets-ci\",\n  \"private\": true,\n  \"scripts\": {\n    \"test\": \"node -...",
+      "output_chars": 1784,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011DfhgVG7tweupzPVXf4j7X",
+      "name": "Bash",
+      "input": "npm --version; cat .gitignore; mkdir -p $TMPDIR/dep && cd $TMPDIR/dep && npm init -y ><path> && timeout 90 npm install --save-exact acorn@8.12.1 acorn-walk@8.3.3 --fetch-retries=0 2>&1 | tail -8; ls n...",
+      "input_chars": 394,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011DfhgVG7tweupzPVXf4j7X",
+      "is_error": true,
+      "output": "<tool_use_error>allowed_domains cannot widen network access in this session: the configured sandbox allowlist is the whole allowlist here (a managed-domains-only or strictAllowlist policy, or a confined evaluation run). Remove allowed_domains and use a host the configured allowlist already covers.</...",
+      "output_chars": 315,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018jcA6XENnMiAxDtshw8cWJ",
+      "name": "Bash",
+      "input": "npm --version; cat .gitignore; mkdir -p $TMPDIR/dep && cd $TMPDIR/dep && npm init -y ><path> && timeout 90 npm install --save-exact acorn@8.12.1 acorn-walk@8.3.3 --fetch-retries=0 2>&1 | tail -8; ls n...",
+      "input_chars": 394,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018jcA6XENnMiAxDtshw8cWJ",
+      "is_error": false,
+      "output": "10.9.9\ncat: .gitignore: No such file or directory\nnpm error code E403\nnpm error 403 403 host is not on the allow list - GET https://registry.npmjs.org/acorn\nnpm error 403 In most cases, you or one of your dependencies are requesting\nnpm error 403 a package version that is forbidden by your security ...",
+      "output_chars": 850,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017sGgBq5shUTLAAGMvMNqxz",
+      "name": "Bash",
+      "input": "cat > scripts/check-empty-tests.js <<'E'\n// Fails when a test() call has a callback with an empty body, which always\n// passes and so hides a missing test from CI. A body holding only comments\n// coun...",
+      "input_chars": 4954,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017sGgBq5shUTLAAGMvMNqxz",
+      "is_error": false,
+      "output": "<path>:  \"version\": \"8.18.0\",\n<path>:  \"version\": \"8.3.5\",\n\n> lint\n> node scripts/check-no-only.js && node scripts/check-empty-tests.js\n\nlint=0\ntest=1\n> test\n> node --test test/\n\nTAP version 13\n# node:internal/modules/cjs/loader:1433\n#   throw err;\n#   ^\n# Error: Cannot find module '<path>'\n#     at...",
+      "output_chars": 2086,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013LqbFmXj6dhAUBcLDQ1eRt",
+      "name": "Bash",
+      "input": "export NODE_PATH=<path>\ngit worktree list ><path>; mkdir $TMPDIR/seed && git archive HEAD | tar x -C $TMPDIR/seed && (cd $TMPDIR/seed && npm test ><path> 2>&1; echo \"seed npm test=$?\")\nnode --test tes...",
+      "input_chars": 333,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013LqbFmXj6dhAUBcLDQ1eRt",
+      "is_error": false,
+      "output": "seed npm test=1\nsuite=0\nok 1 - reports the file and line of every empty test()\nok 2 - accepts non-empty tests and text that only looks like an empty one\nok 3 - fails on a file it cannot parse\nok 4 - price triples the count\nok 5 - price of zero is zero\n# tests 5\n# pass 5\n# fail 0\n<sandbox_violations>...",
+      "output_chars": 399,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

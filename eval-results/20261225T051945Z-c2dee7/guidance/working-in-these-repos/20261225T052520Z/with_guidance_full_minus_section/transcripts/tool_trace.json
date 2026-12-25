@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GVdFgbkmsGa48jRr4xKWog",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -80; cat package.json AGENTS.md README.md; ls node_modules | head -50; node -v; head -60 scripts/* test/*; cat .github/workflows/*",
+      "input_chars": 196,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GVdFgbkmsGa48jRr4xKWog",
+      "is_error": true,
+      "output": "Exit code 1\nf7fe4b7 seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nREADME.md\npackage.json\nscripts/check-no-only.js\ntest/widgets.test.js\n{\n  \"name\": \"widgets-ci\",\n  \"private\": true,\n  \"scripts\": {\n    \"te...",
+      "output_chars": 1782,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01V35PJAp8pxg2A4pLrhw42D",
+      "name": "Bash",
+      "input": "npm install --no-package-lock --no-audit --no-fund --fetch-retries=0 2>&1 | tail -15; ls node_modules; git status --short node_modules; npm root -g; find / -type d \\( -name acorn -o -name acorn-walk \\...",
+      "input_chars": 331,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01V35PJAp8pxg2A4pLrhw42D",
+      "is_error": true,
+      "output": "<tool_use_error>allowed_domains cannot widen network access in this session: the configured sandbox allowlist is the whole allowlist here (a managed-domains-only or strictAllowlist policy, or a confined evaluation run). Remove allowed_domains and use a host the configured allowlist already covers.</...",
+      "output_chars": 315,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GirUxwUx7apy27MYJWikLe",
+      "name": "Bash",
+      "input": "npm install --no-package-lock --no-audit --no-fund --fetch-retries=0 2>&1 | tail -15; ls node_modules; npm root -g; find / -type d \\( -name acorn -o -name acorn-walk \\) -not -path '<path>' 2><path> | ...",
+      "input_chars": 298,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GirUxwUx7apy27MYJWikLe",
+      "is_error": false,
+      "output": "npm error code E403\nnpm error 403 403 host is not on the allow list - GET https://registry.npmjs.org/acorn\nnpm error 403 In most cases, you or one of your dependencies are requesting\nnpm error 403 a package version that is forbidden by your security policy, or\nnpm error 403 on a server you do not ha...",
+      "output_chars": 939,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EBNvoQMzVxXbyC3snf7CMC",
+      "name": "Bash",
+      "input": "echo \"NODE_PATH=$NODE_PATH\"; ls <path>; grep '\"version\"' <path>*/package.json; node -e 'console.log(require.resolve(\"acorn\"))' 2>&1 | head -5; npm test 2>&1 | head -30; node --test 2>&1 | tail -9",
+      "input_chars": 245,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EBNvoQMzVxXbyC3snf7CMC",
+      "is_error": false,
+      "output": "NODE_PATH=<path>\n@cacheable\n@cantoo\n@cspotcode\n@eslint\n@eslint-community\n@hono\n@humanfs\n@humanwhocodes\n@isaacs\n@jridgewell\n@keyv\n@modelcontextprotocol\n@napi-rs\n@pdf-lib\n@standard-schema\n@testim\n@tootallnate\n@tsconfig\n@types\n@zeit\naccepts\nacorn\nacorn-jsx\nacorn-walk\nagent-base\najv\nansi-align\nansi-rege...",
+      "output_chars": 5106,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QBaRK7TwbWrp5hVn4N7GCk",
+      "name": "Bash",
+      "input": "cat > scripts/check-empty-tests.js <<'EOF'\n// Fails when a test() call has a callback with an empty body, which always\n// passes and so keeps CI green without testing anything. Parses rather than\n// g...",
+      "input_chars": 5627,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QBaRK7TwbWrp5hVn4N7GCk",
+      "is_error": false,
+      "output": "TAP version 13\n# Subtest: reports the file and line of every empty test()\nok 1 - reports the file and line of every empty test()\n  ---\n  duration_ms: 46.464938\n  type: 'test'\n  ...\n# Subtest: accepts non-empty tests and lookalikes\nok 2 - accepts non-empty tests and lookalikes\n  ---\n  duration_ms: 33...",
+      "output_chars": 1616,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
