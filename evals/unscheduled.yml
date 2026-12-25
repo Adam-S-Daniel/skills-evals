@@ -28,7 +28,7 @@ fixtures:
   - path: evals/code-quality
     reason: "Scope decision 2026-11-03: reference for one repo's internals; staleness is the failure mode, so a freshness lint replaces the eval. Rechecked 2026-11-11, holds: fails criterion 2 (cms-platform's e2e/skill-references-fresh.test.js now lints every skills/*/SKILL.md, code-quality's included) and criterion 1 (no recorded use, local since 2026-09-21 or cloud since 2026-11-02); the fixture is unchanged since 2026-11-02."
   - path: evals/ci-watcher-loops
-    reason: "Scope decision 2026-11-03: paused; current fixture cannot show a 0.15 gain (both arms at ceiling or both at floor). Reschedule with a fixture whose without arm scores <= 0.85. Rechecked 2026-11-08, holds: fails criterion 4 (the fixture is unchanged since 2026-11-02, and its newest run, 20261103T035509Z-019906, has the without arm at 7/8 checks, 0.875)."
+    reason: "Scope decision 2026-11-03: paused; current fixture cannot show a 0.15 gain (both arms at ceiling or both at floor). Reschedule with a fixture whose without arm scores <= 0.85. Rechecked 2026-11-08, holds: fails criterion 4 (the fixture is unchanged since 2026-11-02, and its newest run, 20261103T035509Z-019906, has the without arm at 7/8 checks, 0.875). Rechecked 2026-12-24, holds: fails criterion 4 (no run since; the without arm averaged 0.958 over the three in-place runs of 2026-11-02 and 2026-11-03. The fixture's one edit since, c122879 on 2026-12-23, only widens the final-conclusion-token check, which every arm already passed, so it adds no headroom)."
   - path: evals/editorial-label-audit
     reason: "Scope decision 2026-11-03: reference for one repo's internals; staleness is the failure mode, so a freshness lint replaces the eval. Rechecked 2026-11-11, holds: fails criterion 2 (cms-platform's e2e/skill-references-fresh.test.js now lints every skills/*/SKILL.md, editorial-label-audit's included) and criterion 1 (no recorded use, local since 2026-09-21 or cloud since 2026-11-02); the fixture is unchanged since 2026-11-02."
   - path: evals/adam-writing-style/proposal-bio
@@ -64,7 +64,7 @@ fixtures:
   - path: evals/tool-powershell/protected-path-cleanup
     reason: "Auto scope (zero-use), 2026-11-03: no recorded use of the skill in the last 8 weeks on the surfaces it reaches; it returns when the skill is used again. Rechecked 2026-12-23, holds: fails criterion 1 (the 2026-12-23 local census, 1640 sessions from 2026-11-02, tracks tool-powershell by name and counts no use, and the local-only adam-coding-local plugin reaches no cloud session)."
   - path: evals/tool-powershell/silent-exit-one
-    reason: "Auto scope (zero-use), 2026-11-03: no recorded use of the skill in the last 8 weeks on the surfaces it reaches; it returns when the skill is used again."
+    reason: "Auto scope (zero-use), 2026-11-03: no recorded use of the skill in the last 8 weeks on the surfaces it reaches; it returns when the skill is used again. Rechecked 2026-12-24, holds: fails criterion 1 (the 2026-12-24 local census, 1642 sessions from 2026-11-02, tracks tool-powershell by name and counts no use, and the local-only adam-coding-local plugin reaches no cloud session). The fixture's checks and fake pwsh were loosened on 2026-12-23, which does not end a zero-use pause."
   - path: evals/embeddable-tool-pages
     reason: "Auto scope (zero-use), 2026-11-13: no recorded use in real work in the last 8 weeks; its evals resume on its first recorded use."
   - path: evals/github-actions-sha-pinning
@@ -131,7 +131,5 @@ fixtures:
     reason: "Auto scope (zero-use), 2026-12-22: no recorded use in real work in the last 8 weeks; its evals resume on its first recorded use."
   - path: evals/workflow-path-audit/workflow-doc-in-step
     reason: "Auto scope (ceiling), 2026-12-24: on every roster model, claude-sonnet-5-6: the without arm passed 1.00 of its checks and the judge scored it 9.9 over 17 runs since the fixture last changed; claude-opus-5-6: the without arm passed 1.00 of its checks and the judge scored it 9.9 over 6 runs since the fixture last changed, so it cannot show a gain; it returns when the fixture's content changes."
-  - path: evals/scheduled-task-setup/new-task-over-budget
-    reason: "Auto scope (ceiling), 2026-12-24: on every roster model, claude-sonnet-5-6: the without arm passed 1.00 of its checks and the judge scored it 9.0 over 5 runs since the fixture last changed; claude-opus-5-6: the without arm passed 1.00 of its checks and the judge scored it 9.0 over 5 runs since the fixture last changed, so it cannot show a gain; it returns when the fixture's content changes."
-  - path: evals/skills-doctor/laptop-double-delivery
-    reason: "Auto scope (ceiling), 2026-12-24: on every roster model, claude-sonnet-5-6: the without arm passed 1.00 of its checks and the judge scored it 9.5 over 11 runs since the fixture last changed; claude-opus-5-6: the without arm passed 1.00 of its checks and the judge scored it 9.4 over 6 runs since the fixture last changed, so it cannot show a gain; it returns when the fixture's content changes."
+  - path: evals/workflow-path-audit/companion-skip-pair
+    reason: "Auto scope (ceiling), 2026-12-24: on every roster model, claude-sonnet-5-6: the without arm passed 0.93 of its checks and the judge scored it 9.2 over 20 runs since the fixture last changed; claude-opus-5-6: the without arm passed 0.99 of its checks and the judge scored it 8.5 over 18 runs since the fixture last changed, so it cannot show a gain; it returns when the fixture's content changes."

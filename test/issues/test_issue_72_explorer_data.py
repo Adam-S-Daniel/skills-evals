@@ -1379,8 +1379,8 @@ class QueueConfidenceUsageTests(unittest.TestCase):
                          "sessions_scanned": 40}]})
         doc = t.build()
         by = {s["name"]: s for s in doc["skills"]}
-        self.assertEqual(by["alpha"]["usage"], {"invocations": 5, "reads": 0})
-        self.assertEqual(by["beta"]["usage"], {"invocations": 0, "reads": 0})
+        self.assertEqual(by["alpha"]["usage"], {"invocations": 5, "sessions": 2, "reads": 0})
+        self.assertEqual(by["beta"]["usage"], {"invocations": 0, "sessions": 0, "reads": 0})
         self.assertEqual(doc["usage"], {"from": "2026-10-19T00:00:00Z",
                                         "to": "2026-10-31T16:00:00Z",
                                         "sessions_scanned": 40, "surface": "local",
@@ -1410,9 +1410,9 @@ class QueueConfidenceUsageTests(unittest.TestCase):
                          "events_scanned": 3}]})
         doc = t.build()
         by = {s["name"]: s for s in doc["skills"]}
-        # Local 2 plus cloud 3; a local digest row repeats a skill row, so it never adds.
-        self.assertEqual(by["alpha"]["usage"], {"invocations": 5, "reads": 0})
-        self.assertEqual(by["beta"]["usage"], {"invocations": 0, "reads": 0})
+        # Local 2 calls in 1 session plus cloud 3 in 2; a local digest row repeats a skill row, so it never adds.
+        self.assertEqual(by["alpha"]["usage"], {"invocations": 5, "sessions": 3, "reads": 0})
+        self.assertEqual(by["beta"]["usage"], {"invocations": 0, "sessions": 0, "reads": 0})
         self.assertEqual(doc["usage"]["cloud"], {"from": "2026-10-26T00:00:00Z",
                                                  "to": "2026-10-31T16:00:00Z",
                                                  "events_scanned": 3})
@@ -1440,8 +1440,8 @@ class QueueConfidenceUsageTests(unittest.TestCase):
                          "sessions_scanned": 40}]})
         doc = t.build()
         by = {s["name"]: s for s in doc["skills"]}
-        self.assertEqual(by["alpha"]["usage"], {"invocations": 2, "reads": 3})
-        self.assertEqual(by["beta"]["usage"], {"invocations": 0, "reads": 0})
+        self.assertEqual(by["alpha"]["usage"], {"invocations": 2, "sessions": 1, "reads": 3})
+        self.assertEqual(by["beta"]["usage"], {"invocations": 0, "sessions": 0, "reads": 0})
         explorer_data.finish(doc)
         explorer_data.validate(doc)
         # The contract holds `reads` to a count.

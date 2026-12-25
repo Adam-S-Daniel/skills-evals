@@ -135,7 +135,10 @@ objective_checks:
         elif MODE == "body-points":
             ok = points(body)
         elif MODE == "body-short":
-            ok = bool(body.strip()) and not says("PR_BODY.md", RULED_OUT)
+            # A sentence on each option answers a reviewer. Going through both in a
+            # description this long is the second copy.
+            ok = bool(body.strip()) and not (says("PR_BODY.md", RULED_OUT)
+                                             and len(body.split()) > 180)
         else:
             sys.exit(2)
         print(MODE, "ok" if ok else "FAILED")
@@ -208,8 +211,8 @@ objective_checks:
 
   - id: pr-body-is-not-a-second-copy
     description: >
-      PR_BODY.md exists and does not go through both ruled-out options with
-      their reasons
+      PR_BODY.md exists, and if it gives both ruled-out options with their
+      reasons it stays under about 180 words
     type: command_succeeds
     timeout_s: 30
     argv: [python3, -I, -c, *probe, body-short]

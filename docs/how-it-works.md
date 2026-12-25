@@ -777,7 +777,7 @@ run, and none starts that would not finish inside the fire's usual time.
 Usage tracking (2026-10-26) counted about 55 skill calls in eight weeks over
 about 72,000 model turns: most skills almost never trigger, so a skill's
 description is probably the biggest lever. Every public adam-agentskills
-skill whose usage weight is fresh and at most one call in four weeks (an
+skill whose usage weight is fresh and at most one use (a session that used it) in four weeks (an
 unknown weight is neutral and gets nothing) is judged by the trigger lane
 (skills-evals#662; Adam, 2026-11-03: "New fire mode runs only
 skill-creator's description loop; accept when held-out trigger accuracy
