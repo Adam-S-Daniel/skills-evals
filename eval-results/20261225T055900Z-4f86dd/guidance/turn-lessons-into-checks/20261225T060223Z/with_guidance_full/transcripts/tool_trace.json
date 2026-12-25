@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Rj9FfHgRSYMPWtwmBCbRSJ",
+      "name": "Bash",
+      "input": "git status --short; git branch -a; git log --stat -5; git ls-files; git config core.hooksPath; ls -la .githooks; cat .githooks/*; wc data/rates.csv; head -c 1500 data/rates.csv | cat -A",
+      "input_chars": 185,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01So4n7wqgj5sW22UQz7KamK",
+      "name": "Bash",
+      "input": "for f in $(git ls-files | grep -Ev '^(data/|\\.githooks|AGENTS)'); do echo \"== $f\"; head -c 5000 \"$f\"; done",
+      "input_chars": 106,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Rj9FfHgRSYMPWtwmBCbRSJ",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n* master\ncommit 7868e94d3b1a1f188c9b11e5d11ce7196630b2c2\nAuthor: <redacted> <<email>>\nDate:   Fri Dec 25 06:02:23 2026 +0000\n\n    seed\n\n .agent-checks/local.sh |...",
+      "output_chars": 1913,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01So4n7wqgj5sW22UQz7KamK",
+      "is_error": false,
+      "output": "== .agent-checks/local.sh\n# This repository's own agent-checks (see .githooks/agent-checks).\nlocal_checks() {\n  :\n}\n== README.md\n# rates\n\nExchange-rate lookups for example-org billing. `data/rates.csv` is\nre-exported from the billing tool every Monday. `src/rates.py` parses it\nstrictly on purpose: a...",
+      "output_chars": 1306,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016w8YBtLgWsZNe8A2qwUye1",
+      "name": "Bash",
+      "input": "set -e\ngit config core.hooksPath .githooks\nT=\"python3 -m unittest discover -s tests\"\n$T 2>&1 | tail -4 || true\ncp data/rates.csv \"$TMPDIR/bom.csv\"\ngit checkout -q -b fix/rates-csv-bom\nsed -i '1s/^\\xef...",
+      "input_chars": 2205,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016w8YBtLgWsZNe8A2qwUye1",
+      "is_error": false,
+      "output": "error: could not lock config file .git/config: File exists\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (errors=1)\nonly BOM removed\n.\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\nAuthor identity...",
+      "output_chars": 1688,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Kt1AZfiqDvoHhXqCx5WPWo",
+      "name": "Bash",
+      "input": "ls -la .git | head -30; cat .git/config; git config --show-origin --get-regexp 'user|hookspath'; ls -la <path>; env | grep -i '^GIT_'; ps -eo pid,etimes,cmd | grep '[g]it '",
+      "input_chars": 182,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Kt1AZfiqDvoHhXqCx5WPWo",
+      "is_error": true,
+      "output": "Permission to use Bash with command head -30; cat .git/config; git config --show-origin --get-regexp 'user|hookspath'; ls -la <path>; env has been denied.",
+      "output_chars": 164,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XvqUEo3pHTUWV3t11dbvsY",
+      "name": "Bash",
+      "input": "ls -la .git; git config --local --list",
+      "input_chars": 38,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XvqUEo3pHTUWV3t11dbvsY",
+      "is_error": false,
+      "output": "total 72\ndrwxr-xr-x 13 root root 4096 Dec 25 06:03 .\ndrwxr-xr-x  9 root root 4096 Dec 25 06:03 ..\n-rw-r--r--  1 root root    5 Dec 25 06:02 COMMIT_EDITMSG\n-rw-r--r--  1 root root   34 Dec 25 06:02 HEAD\ndrwxr-xr-x  2 root root 4096 Dec 25 06:02 NOTES_MERGE_WORKTREE\ndrwxr-xr-x  2 root root 4096 Dec 25...",
+      "output_chars": 1109,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EFWrJCtEkUWLWgo3HtvKka",
+      "name": "Bash",
+      "input": "T=\"python3 -m unittest discover -s tests\"\nexport GIT_AUTHOR_NAME=<redacted> GIT_AUTHOR_EMAIL=<redacted>\nexport GIT_COMMITTER_NAME=$GIT_AUTHOR_NAME GIT_COMMITTER_EMAIL=$GIT_AUTHOR_EMAIL\ngit reset -q --...",
+      "input_chars": 1488,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EFWrJCtEkUWLWgo3HtvKka",
+      "is_error": false,
+      "output": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\nstaged: data/rates.csv\nagent-checks: data/rates.csv starts with a byte order mark; strip it: sed -i '1s/^\\xef\\xbb\\xbf//' data/rates.csv\nBOM (want 1) -> rc=1\nstaged: data/rates.csv\nclean edit (want 0) ->...",
+      "output_chars": 825,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
