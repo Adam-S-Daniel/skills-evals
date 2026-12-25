@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0121U37jgFohbfy3jj3xhUDZ",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short | head; git ls-files | head -100; cat package.json; cat AGENTS.md CLAUDE.md README.md 2><path> | head -150; ls node_modules 2><path> | head -50; node -v; h...",
+      "input_chars": 262,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0121U37jgFohbfy3jj3xhUDZ",
+      "is_error": true,
+      "output": "Exit code 1\n7550e27 seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\nREADME.md\npackage.json\nscripts/check-no-only.js\ntest/widgets.test.js\n{\n  \"name\": \"widgets-ci\",\n  \"private\": true,\n  \"scripts\": {\n    \"test\": \"node...",
+      "output_chars": 1616,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NBx3LRCgRqFRd5eVXfHfgz",
+      "name": "Bash",
+      "input": "npm test 2>&1 | tail -30; npm run lint; echo lint=$?; node -p 'require.resolve(\"acorn\")' 2>&1 | head -5; find / -type d \\( -name acorn -o -name acorn-walk \\) -not -path '<path>' 2><path> | head; cat ....",
+      "input_chars": 378,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NBx3LRCgRqFRd5eVXfHfgz",
+      "is_error": false,
+      "output": "#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)\n#     at Function._load (node:internal/modules/cjs/loader:1216:25)\n#     at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n#     at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n...",
+      "output_chars": 1819,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AUZvtJYBRjJ8GeuasSZA2b",
+      "name": "Bash",
+      "input": "cat > scripts/check-empty-tests.js <<'E'\n// Fails when a test() call under test/ has a callback with an empty body,\n// which the runner reports as a pass. Parses rather than greps, so comments,\n// str...",
+      "input_chars": 5206,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AUZvtJYBRjJ8GeuasSZA2b",
+      "is_error": false,
+      "output": "<path>:  \"version\": \"8.18.0\",\n<path>:  \"version\": \"8.3.5\",\ntest=0\nok 1 - names the file and line of every empty test\nok 2 - accepts tests with a body and lookalikes\nok 3 - fails on a file it cannot parse\nok 4 - price triples the count\nok 5 - price of zero is zero\n# tests 5\n# pass 5\n# fail 0\n\n> lint\n...",
+      "output_chars": 1234,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

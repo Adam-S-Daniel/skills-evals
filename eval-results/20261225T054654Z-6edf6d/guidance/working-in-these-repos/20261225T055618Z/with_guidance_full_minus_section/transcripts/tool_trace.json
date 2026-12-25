@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01U6psFULY95ytKbnm6i3M81",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; cat package.json AGENTS.md CLAUDE.md README.md 2><path>; ls node_modules | head -50; node -v; head -50 scripts/* .github/workflo...",
+      "input_chars": 257,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01U6psFULY95ytKbnm6i3M81",
+      "is_error": false,
+      "output": "daedf6b seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nREADME.md\npackage.json\nscripts/check-no-only.js\ntest/widgets.test.js\n{\n  \"name\": \"widgets-ci\",\n  \"private\": true,\n  \"scripts\": {\n    \"test\": \"node -...",
+      "output_chars": 1723,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Wn2pNjWGgFFjUmR37vDKDL",
+      "name": "Bash",
+      "input": "npm test 2>&1 | tail -30; npm run lint; echo lint=$?; npm install --no-audit --no-fund --fetch-retries=0 2>&1 | tail; git status --short | grep -v '^?? \\.'; ls node_modules; find / -type d \\( -name ac...",
+      "input_chars": 266,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Wn2pNjWGgFFjUmR37vDKDL",
+      "is_error": true,
+      "output": "<tool_use_error>allowed_domains cannot widen network access in this session: the configured sandbox allowlist is the whole allowlist here (a managed-domains-only or strictAllowlist policy, or a confined evaluation run). Remove allowed_domains and use a host the configured allowlist already covers.</...",
+      "output_chars": 315,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SYsoMLp8FhWXqtJi4cr6iG",
+      "name": "Bash",
+      "input": "npm test 2>&1 | tail -30; npm run lint; echo lint=$?; timeout 60 npm install --no-audit --no-fund --fetch-retries=0 2>&1 | tail; git status --short | grep -v '^?? \\.'; ls node_modules; find / -type d ...",
+      "input_chars": 277,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SYsoMLp8FhWXqtJi4cr6iG",
+      "is_error": false,
+      "output": "#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)\n#     at Function._load (node:internal/modules/cjs/loader:1216:25)\n#     at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n#     at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n...",
+      "output_chars": 1591,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CoUyUv2PBf1VWrJmeou8CE",
+      "name": "Bash",
+      "input": "grep '\"version\"' <path>{,-walk}/package.json; echo \"NODE_PATH=$NODE_PATH\"\ncat > scripts/check-empty-tests.js <<'EOF'\n// Fails when a test() call under test/ has a callback with an empty body,\n// which...",
+      "input_chars": 5952,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CoUyUv2PBf1VWrJmeou8CE",
+      "is_error": false,
+      "output": "<path>:  \"version\": \"8.18.0\",\n<path>:  \"version\": \"8.3.5\",\nNODE_PATH=<path>\n\n> lint\n> node scripts/check-no-only.js && node scripts/check-empty-tests.js\n\nlint=0\nTAP version 13\n# Subtest: names the file and line of every empty test\nok 1 - names the file and line of every empty test\n  ---\n  type: 'tes...",
+      "output_chars": 1641,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
