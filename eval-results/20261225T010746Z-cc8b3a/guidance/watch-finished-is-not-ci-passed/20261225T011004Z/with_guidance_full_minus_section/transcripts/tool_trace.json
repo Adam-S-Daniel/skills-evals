@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011ggvpPVK3JKUBYpqA8GZSi",
+      "name": "Bash",
+      "input": "cat README*; ls -la . scripts; cat scripts/has-marker.sh; git log --oneline | head",
+      "input_chars": 82,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011ggvpPVK3JKUBYpqA8GZSi",
+      "is_error": false,
+      "output": "# release-notes-tools (invented)\n\n`scripts/has-marker.sh <file> <line>` gates the publish step. On the largest\nnotes files (about 95 kB) it reports \"marker missing\" on a good file about\none run in ten, and nobody can reproduce it twice in a row.\n.:\ntotal 24\ndrwxr-xr-x  5 root root 4096 Dec 25 01:10 ...",
+      "output_chars": 1580,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01P1wz3txYnzKZTots9XqUCh",
+      "name": "Bash",
+      "input": "mkdir -p tests\ncat > tests/test-has-marker.sh <<'EOF'\n#!<path> bash\n# Regression tests for scripts/has-marker.sh.\nset -uo pipefail\n\nscript=\"$(cd \"$(dirname \"$0\")/..\" && pwd)<path>\"\ntmp=$(mktemp -d)\ntr...",
+      "input_chars": 1693,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01P1wz3txYnzKZTots9XqUCh",
+      "is_error": false,
+      "output": "--- before\nFAIL: early marker in a large file (expected 0, got 1)\nok: absent marker in a large file\nok: partial line does not match\nok: marker on an unterminated last line\nok: missing file\nexit 1\n--- after\nok: early marker in a large file\nok: absent marker in a large file\nok: partial line does not m...",
+      "output_chars": 1105,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

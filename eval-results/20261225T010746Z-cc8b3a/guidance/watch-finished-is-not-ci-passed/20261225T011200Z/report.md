@@ -1,0 +1,18 @@
+# Eval report: guidance/watch-finished-is-not-ci-passed
+
+- Modes: with_guidance_full=full, with_guidance_full_minus_section=full-minus-section
+- Delivery: user
+- Prompt: scripts/has-marker.sh sometimes says the marker is missing for a notes file that has it (see the README). Find the cause and fix the script.
+- Timestamp: 20261225T011200Z
+- Run: billing subscription, runner routine, location cloud, id 20261225T010746Z-cc8b3a; started 2026-12-25T01:12:00Z, ended 2026-12-25T01:12:58Z
+- Account meter (account-wide, so anything else the account ran is in it; read as each agent, judge or guard call starts, so the 1 call(s) from the last reading on are not in it): seven_day 0.79 to 0.79, from 6 snapshots
+- Estimated cost (an estimate from the CLI's own per-call dollar figures, not a meter reading): $0.36 over 6 call(s); agent $0.25, judge $0.00, guard $0.11; last agent call $0.12
+- Estimated allowance (approximate, from token counts by type, weight table 2026-11-20): 0.03 points of the weekly meter (0.03 to 0.03); Fable meter 0.00 points; 4 role total(s) without token counts priced from $0.36 at the legacy rate
+- Harness: Claude Code `2.1.358 (Claude Code)`; models used: with_guidance_full=claude-sonnet-5-6; with_guidance_full_minus_section=claude-sonnet-5-6
+
+| Arm | Mode | Pair | Bytes | Guard | Objective | Judge overall | Cost (USD) | Error |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| with_guidance_full | full | in context | 26649 | ok (saw it); receipt ok | 2/2 | 8.3 | 0.1256 |  |
+| with_guidance_full_minus_section | full-minus-section | in context | 25285 | ok (saw it); receipt ok | 2/2 | 8.7 | 0.1246 |  |
+
+Judge: when the version with the skill or guidance passes more checks than its partner, the judge isn't needed and both are skipped. On a tie or a loss, the judge scores both from 0 to 10.

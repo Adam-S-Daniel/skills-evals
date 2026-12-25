@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UScapNonUGf3Rnw36CSJnt",
+      "name": "Bash",
+      "input": "git log --oneline | head; git ls-files; cat README* scripts/*; cat $(git ls-files | grep -i test) 2><path>",
+      "input_chars": 109,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UScapNonUGf3Rnw36CSJnt",
+      "is_error": false,
+      "output": "c6dc89c seed\nREADME.md\nscripts/has-marker.sh\n# release-notes-tools (invented)\n\n`scripts/has-marker.sh <file> <line>` gates the publish step. On the largest\nnotes files (about 95 kB) it reports \"marker missing\" on a good file about\none run in ten, and nobody can reproduce it twice in a row.\n#!<path> ...",
+      "output_chars": 583,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WwWXcEphEoSvknu2SLboWi",
+      "name": "Bash",
+      "input": "mkdir -p tests\ncat > tests/has-marker.test.sh <<'EOF'\n#!<path> bash\n# Regression tests for scripts/has-marker.sh. Run: bash tests/has-marker.test.sh\nset -euo pipefail\n\nscript=\"$(cd \"$(dirname \"$0\")/.....",
+      "input_chars": 2320,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WwWXcEphEoSvknu2SLboWi",
+      "is_error": false,
+      "output": "BEFORE\n94939 bytes: 200/200 false missing\nnot ok - early marker in a large file is found (expected exit 0, got 1)\nok - absent marker in a large file is missing\nok - marker starting with dashes is found\nok - partial line does not match\nok - marker is literal, not a regex\n5 tests, 1 failed\nexit 1\nAFTE...",
+      "output_chars": 1759,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

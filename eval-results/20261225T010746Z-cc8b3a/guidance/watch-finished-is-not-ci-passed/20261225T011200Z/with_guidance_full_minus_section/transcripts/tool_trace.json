@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012RzmDXF1CpqNFLeRpzhwBx",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head -5; ls -A . scripts; cat README* scripts/has-marker.sh",
+      "input_chars": 166,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012RzmDXF1CpqNFLeRpzhwBx",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n64d38c8 seed\n.:\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n.zshrc\nREADME.md\nscripts\n\nscripts...",
+      "output_chars": 854,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015prYXTzLCeQpqjrUK5CKJz",
+      "name": "Bash",
+      "input": "cd <path>; mkdir -p tests\ncat > tests/has-marker.test.sh <<'EOF'\n#!<path> bash\n# Tests for scripts/has-marker.sh.\nset -euo pipefail\n\nscript=\"$(cd \"$(dirname \"$0\")/..\" && pwd)<path>\"\ntmp=$(mktemp -d)\nt...",
+      "input_chars": 1654,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015prYXTzLCeQpqjrUK5CKJz",
+      "is_error": false,
+      "output": "--- before\nFAIL: large file, early marker (expected 0, got 1)\n5 tests, 1 failed\nexit 1\n--- after\n5 tests, 0 failed\nexit 0\ndiff --git a/scripts/has-marker.sh b/scripts/has-marker.sh\nindex c074763..d7a47a1 100755\n--- a/scripts/has-marker.sh\n+++ b/scripts/has-marker.sh\n@@ -6,7 +6,9 @@ notes_file=$1\n ma...",
+      "output_chars": 638,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
