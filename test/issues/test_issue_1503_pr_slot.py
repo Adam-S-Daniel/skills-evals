@@ -82,6 +82,20 @@ class WorkflowTests(unittest.TestCase):
                 self.assertIn('app_gh pr close "$number"', runs)
                 self.assertEqual(runs.count("gh pr close"), runs.count("app_gh pr close"))
 
+    def test_the_slot_check_never_holds_the_app_token(self):
+        for name in WORKFLOWS:
+            doc = yaml.safe_load((REPO_ROOT / ".github" / "workflows" / name)
+                                 .read_text(encoding="utf-8"))
+            steps = [step for job in doc["jobs"].values() for step in job["steps"]
+                     if "scripts/pr_slot.py" in step.get("run", "")]
+            self.assertEqual(len(steps), 1, name)
+            with self.subTest(workflow=name):
+                if "APP_TOKEN" in steps[0].get("env", {}):
+                    calls = [line for line in steps[0]["run"].splitlines()
+                             if "scripts/pr_slot.py" in line]
+                    for call in calls:
+                        self.assertIn("env -u APP_TOKEN python3 scripts/pr_slot.py", call)
+
 
 if __name__ == "__main__":
     unittest.main()

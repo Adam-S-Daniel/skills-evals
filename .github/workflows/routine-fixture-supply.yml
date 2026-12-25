@@ -288,7 +288,8 @@ jobs:
             exit 1
           fi
           COUNT=$((PROMOTED + CONTEXTUALIZED + REPINNED))
-          slot="$(python3 scripts/pr_slot.py --repo "$REPO" --base "$BASE" --prefix fixture-promotion/)" || slot=""
+          # The App token reaches only `gh` and the one push (ADR 0003), never Python.
+          slot="$(env -u APP_TOKEN python3 scripts/pr_slot.py --repo "$REPO" --base "$BASE" --prefix fixture-promotion/)" || slot=""
           stale=""
           case "$slot" in
             free) ;;

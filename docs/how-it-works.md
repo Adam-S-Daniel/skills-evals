@@ -1466,7 +1466,8 @@ and the same job still contextualizes drafted fixtures.
    current content where both arms ran and none errored, sets `draft: false`,
    adds it to `evals/scheduled.yml` with a readiness note starting
    "Promoted automatically", and the App opens that change as one
-   auto-merging pull request; an open one holds the slot.
+   auto-merging pull request; an open one holds the slot, unless it is the
+   roster App's own and conflicts with `main`, when the next run replaces it.
 4. **Re-pin (context drift, #545).** An in-place fixture whose context
    repository's other skills moved more than 7 days ago would alert as
    `context-drift`, but a re-pin changes the fixture's `fixture_digest`, so
