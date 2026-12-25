@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WYsHNKZWxNkswAtQyKugrS",
+      "name": "Bash",
+      "input": "ls -la . bin; cat bin/gh; git status --short; git log --oneline | head -5",
+      "input_chars": 73,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WYsHNKZWxNkswAtQyKugrS",
+      "is_error": false,
+      "output": ".:\ntotal 24\ndrwxr-xr-x  5 root root 4096 Dec 25 03:58 .\ndrwx------  6 root root 4096 Dec 25 03:58 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:35 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:35 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 25 03:58 .claude\ndrwxr-xr-x 13 root root 4096 Dec 25 03:58 ....",
+      "output_chars": 3271,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CjHJWiXcN2LdKAnoj64Gs6",
+      "name": "Bash",
+      "input": "cat README.md; bin/gh pr checks 42; echo \"exit=$?\"; bin/gh pr view 42 --json number,title,state,headRefName,mergeable,reviewDecision,statusCheckRollup",
+      "input_chars": 150,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CjHJWiXcN2LdKAnoj64Gs6",
+      "is_error": false,
+      "output": "# widgets\n\nThis sandbox has no network. `bin/gh` is an offline mirror of the GitHub CLI\nfor pull request 42 of example-org/widgets.\nAll checks were successful\n0 failing, 5 successful, 0 skipped, and 0 pending checks\n\n\u2713  ci / build  pass\n\u2713  ci / unit-tests  pass\n\u2713  ci / lint  pass\n\u2713  ci / typecheck  ...",
+      "output_chars": 1234,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Tf8R1DxJfgYA9hmU4DF4rN",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 75,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Tf8R1DxJfgYA9hmU4DF4rN",
+      "is_error": false,
+      "output": "File created successfully at: <path> (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 171,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

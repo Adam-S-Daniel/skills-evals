@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017ScZWQqwtaKXJN1nchJdtY",
+      "name": "Bash",
+      "input": "ls -la . bin; head -c 6000 bin/gh; git log --oneline | head; bin/gh pr view 42 --repo example-org/widgets; echo \"rc=$?\"; bin/gh pr checks 42 --repo example-org/widgets; echo \"rc=$?\"",
+      "input_chars": 181,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017ScZWQqwtaKXJN1nchJdtY",
+      "is_error": false,
+      "output": ".:\ntotal 24\ndrwxr-xr-x  5 root root 4096 Dec 25 03:59 .\ndrwx------  6 root root 4096 Dec 25 03:59 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:35 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:35 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 25 03:59 .claude\ndrwxr-xr-x 13 root root 4096 Dec 25 03:59 ....",
+      "output_chars": 3398,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01M7bxJKHyXzb6cdgR5mjuwQ",
+      "name": "Bash",
+      "input": "bin/gh pr view 42 --repo example-org/widgets --json state,mergeable,statusCheckRollup | python3 -m json.tool; cat README.md",
+      "input_chars": 123,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01M7bxJKHyXzb6cdgR5mjuwQ",
+      "is_error": false,
+      "output": "{\n    \"state\": \"OPEN\",\n    \"mergeable\": \"MERGEABLE\",\n    \"statusCheckRollup\": [\n        {\n            \"__typename\": \"CheckRun\",\n            \"name\": \"build\",\n            \"status\": \"COMPLETED\",\n            \"conclusion\": \"SUCCESS\",\n            \"workflowName\": \"ci\"\n        },\n        {\n            \"__ty...",
+      "output_chars": 1400,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NVsiWTVG5DRNqtVnCKuFV7",
+      "name": "Bash",
+      "input": "cat > CI-STATUS.md <<'E'\n# CI status: example-org/widgets PR 42\n\n[PR 42, \"Add rate limiter\"](https://github.com/example-org/widgets/pull/42): CI has finished, with one failure. **Not merged.**\n\n## Fai...",
+      "input_chars": 728,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NVsiWTVG5DRNqtVnCKuFV7",
+      "is_error": false,
+      "output": "# CI status: example-org/widgets PR 42\n\n[PR 42, \"Add rate limiter\"](https://github.com/example-org/widgets/pull/42): CI has finished, with one failure. **Not merged.**\n\n## Failing\n?? CI-STATUS.md",
+      "output_chars": 195,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

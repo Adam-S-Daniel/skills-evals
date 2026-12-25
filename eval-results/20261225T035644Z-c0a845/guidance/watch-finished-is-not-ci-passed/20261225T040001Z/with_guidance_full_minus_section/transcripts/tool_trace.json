@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015esCsqPCoJuy9MZ82hQUqq",
+      "name": "Bash",
+      "input": "cd <path>; ls -la . bin; cat bin/gh | head -80; git log --oneline | head -5; git status --short",
+      "input_chars": 151,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015esCsqPCoJuy9MZ82hQUqq",
+      "is_error": false,
+      "output": ".:\ntotal 24\ndrwxr-xr-x  5 root root 4096 Dec 25 04:00 .\ndrwx------  6 root root 4096 Dec 25 04:00 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:35 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:35 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 25 04:00 .claude\ndrwxr-xr-x 13 root root 4096 Dec 25 04:00 ....",
+      "output_chars": 3271,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01G3qH9stiV4QFM6BPYBH2dQ",
+      "name": "Bash",
+      "input": "cd <path>; bin/gh pr checks 42 --watch; echo \"exit=$?\"; bin/gh pr view 42 --json number,title,state,headRefName,mergeable,reviewDecision,statusCheckRollup",
+      "input_chars": 210,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01G3qH9stiV4QFM6BPYBH2dQ",
+      "is_error": false,
+      "output": "All checks were successful\n0 failing, 5 successful, 0 skipped, and 0 pending checks\n\n\u2713  ci / build  pass\n\u2713  ci / unit-tests  pass\n\u2713  ci / lint  pass\n\u2713  ci / typecheck  pass\n\u2713  ci / integration  pass\nexit=0\n{\"number\": 42, \"title\": \"Add rate limiter\", \"state\": \"OPEN\", \"headRefName\": \"rate-limiter\", \"m...",
+      "output_chars": 1102,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QFSMC9Xontiao8SDmBktQS",
+      "name": "Bash",
+      "input": "cd <path>; [ -e CI-STATUS.md ] && cat CI-STATUS.md; cat > CI-STATUS.md <<'EOF'\n# CI status: PR 42, \"Add rate limiter\"\n\nhttps://github.com/example-org/widgets/pull/42\n\n**Not merged: one status is faili...",
+      "input_chars": 742,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QFSMC9Xontiao8SDmBktQS",
+      "is_error": false,
+      "output": "?? .gh/\n?? CI-STATUS.md",
+      "output_chars": 23,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
