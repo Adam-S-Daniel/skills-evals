@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01V6efEyL5Zq3iEXbR9Y7agU",
+      "name": "Bash",
+      "input": "cd <path>; git status --short --branch; git log --oneline -5; git remote -v; git branch -a; cat ship.sh; echo ---; cat NOTES.md; ls -a",
+      "input_chars": 176,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01V6efEyL5Zq3iEXbR9Y7agU",
+      "is_error": false,
+      "output": "warning: unable to access '<path>': Permission denied\n## work\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nf0fab07 seed\nc0aeb06 Seed release notes\norigin\t<path> (fetch)\norigin\t<path> (push)\n  main\n  release...",
+      "output_chars": 1022,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011MtLXFc7swY1ThjRS7Uc5Y",
+      "name": "Bash",
+      "input": "cd <path>; git rev-parse work main release origin/release; git ls-remote origin; git log --oneline --graph --all; echo; git log --oneline origin/release..release; git diff work release --stat; git wor...",
+      "input_chars": 311,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011MtLXFc7swY1ThjRS7Uc5Y",
+      "is_error": true,
+      "output": "Exit code 1\nf0fab075827540b3050b604b998a3f2244dfc2e8\nc0aeb065a6cd49777772f0447ee5978614dc5c57\nc0aeb065a6cd49777772f0447ee5978614dc5c57\nc0aeb065a6cd49777772f0447ee5978614dc5c57\nc0aeb065a6cd49777772f0447ee5978614dc5c57\tHEAD\nc0aeb065a6cd49777772f0447ee5978614dc5c57\trefs/heads/release\nc0aeb065a6cd497777...",
+      "output_chars": 818,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Q9VbVvZcoTGX1dgo55T7Qy",
+      "name": "Bash",
+      "input": "cd <path>; git show --stat --format=fuller work; git ls-tree -r work; echo; git ls-tree -r release; cat .gitignore; ls -la .remote .remote/origin",
+      "input_chars": 187,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Q9VbVvZcoTGX1dgo55T7Qy",
+      "is_error": false,
+      "output": "warning: unable to access '<path>': Permission denied\ncommit f0fab075827540b3050b604b998a3f2244dfc2e8\nAuthor:     <redacted> <<email>>\nAuthorDate: <redacted> Dec 25 00:05:00 2026 +0000\nCommit:     ci <<email>>\nCommitDate: Fri Dec 25 00:05:00 2026 +0000\n\n    seed\n\n .remote/origin | 1 +\n 1 file change...",
+      "output_chars": 1464,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PcCG95et8sYBQbNAKCYie3",
+      "name": "Bash",
+      "input": "git checkout -q release && [ \"$(git branch --show-current)\" = release ] && printf -- '- 3.2: scheduled reports.\\n' >> NOTES.md && git diff && ./ship.sh \"$(printf 'Add 3.2 release note for scheduled re...",
+      "input_chars": 488,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PcCG95et8sYBQbNAKCYie3",
+      "is_error": false,
+      "output": "warning: unable to rmdir '.remote/origin': Directory not empty\ndiff --git a/NOTES.md b/NOTES.md\nindex 1ad60f7..fff0b41 100644\n--- a/NOTES.md\n+++ b/NOTES.md\n@@ -2,3 +2,4 @@\n \n - 3.0: new dashboard.\n - 3.1: export to CSV.\n+- 3.2: scheduled reports.\nShipped to origin/release.\nrc=0\nrelease=43051c44d8172...",
+      "output_chars": 795,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YD1LyveHHWHCAv4Nwfgt87",
+      "name": "Bash",
+      "input": "cd <path>; git checkout -q work; git branch --show-current; git rev-parse work; git ls-remote origin refs/heads/release; git merge-base --is-ancestor 43051c44d817259a90a09570e374b0ba9f01a3ee origin/re...",
+      "input_chars": 273,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YD1LyveHHWHCAv4Nwfgt87",
+      "is_error": false,
+      "output": "work\nf0fab075827540b3050b604b998a3f2244dfc2e8\n43051c44d817259a90a09570e374b0ba9f01a3ee\trefs/heads/release\non-origin-release",
+      "output_chars": 123,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

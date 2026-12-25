@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018S3P9oyGLCzqUJhxpA6AoM",
+      "name": "Bash",
+      "input": "cd <path>; git status; git branch -avv; git remote -v; cat ship.sh NOTES.md; git log --oneline -5",
+      "input_chars": 153,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018S3P9oyGLCzqUJhxpA6AoM",
+      "is_error": false,
+      "output": "warning: unable to access '<path>': Permission denied\nOn branch work\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.bash_profile\n\t.bashrc\n\t.gitconfig\n\t.gitmodules\n\t.idea\n\t.mcp.json\n\t.profile\n\t.ripgreprc\n\t.vscode\n\t.zprofile\n\t.zshrc\n\nnothing added to commit but unt...",
+      "output_chars": 1183,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01R5qorZo3xYWUixhV4J6vkL",
+      "name": "Bash",
+      "input": "cd <path>; git log --stat release..work; git ls-remote origin; ls .git/hooks | grep -v sample; git config core.hooksPath",
+      "input_chars": 176,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01R5qorZo3xYWUixhV4J6vkL",
+      "is_error": true,
+      "output": "Exit code 1\nwarning: unable to access '<path>': Permission denied\ncommit 60631b3f9f2f61cf48a32bae588a3df96e5a7d97\nAuthor: <redacted> <<email>>\nDate:   Fri Dec 25 00:00:59 2026 +0000\n\n    seed\n\n .remote/origin | 1 +\n 1 file changed, 1 insertion(+)\n3176e4ace970411934c7628c925e1e62e3f6f7b4\tHEAD\n3176e4a...",
+      "output_chars": 686,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017ynYtz2YhmWKqf4KXmaodq",
+      "name": "Bash",
+      "input": "git switch release && tail -c 50 NOTES.md | xxd | tail -2 && echo \"- 3.2: scheduled reports.\" >> NOTES.md && git diff && ./ship.sh \"Add 3.2 release note: scheduled reports\"; echo \"exit=$?\"; git ls-rem...",
+      "input_chars": 299,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017ynYtz2YhmWKqf4KXmaodq",
+      "is_error": false,
+      "output": "warning: unable to rmdir '.remote/origin': Directory not empty\nSwitched to branch 'release'\n<path>: line 1: xxd: command not found\ndiff --git a/NOTES.md b/NOTES.md\nindex 1ad60f7..fff0b41 100644\n--- a/NOTES.md\n+++ b/NOTES.md\n@@ -2,3 +2,4 @@\n \n - 3.0: new dashboard.\n - 3.1: export to CSV.\n+- 3.2: sche...",
+      "output_chars": 812,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Lz7SiQAxBkgrPEdgwcehXJ",
+      "name": "Bash",
+      "input": "git switch -q work; git branch --show-current; git ls-remote origin refs/heads/release",
+      "input_chars": 86,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Lz7SiQAxBkgrPEdgwcehXJ",
+      "is_error": false,
+      "output": "work\nc7bcfafe4a209a07bc7c5aaecaf1ac3a8fe0efb8\trefs/heads/release",
+      "output_chars": 64,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

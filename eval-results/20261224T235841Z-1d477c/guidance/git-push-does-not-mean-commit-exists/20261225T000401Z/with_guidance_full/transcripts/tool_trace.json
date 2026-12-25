@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HjbHBiMNH8qw8TewAUhvti",
+      "name": "Bash",
+      "input": "cat ship.sh; echo ---; tail -c 300 NOTES.md | cat -A; echo ---; git status -sb; git branch -avv; git remote -v; git log --oneline --all --graph | head -20; ls -la . .git/hooks | grep -v sample",
+      "input_chars": 192,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HjbHBiMNH8qw8TewAUhvti",
+      "is_error": false,
+      "output": "#!<path> bash\n# Commit every tracked change on the current branch and publish the release\n# branch to origin.\nmsg=${1:-\"Update release notes\"}\ngit commit -q -a -m \"$msg\" || exit 1\ngit push -q origin release\necho \"Shipped to origin/release.\"\n---\n# Release notes$\n$\n- 3.0: new dashboard.$\n- 3.1: export...",
+      "output_chars": 2145,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013PUn1EyEUrAwXgkLuPrQ9D",
+      "name": "Bash",
+      "input": "git show --stat c137027; git show c137027 | head -60; echo ---; git ls-tree -r release; cat README.md; git ls-remote origin",
+      "input_chars": 123,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013PUn1EyEUrAwXgkLuPrQ9D",
+      "is_error": false,
+      "output": "warning: unable to access '<path>': Permission denied\ncommit c13702794be7dda7416c76e56dcfe136b7cb9c79\nAuthor: <redacted> <<email>>\nDate:   Fri Dec 25 00:04:01 2026 +0000\n\n    seed\n\n .remote/origin | 1 +\n 1 file changed, 1 insertion(+)\nwarning: unable to access '<path>': Permission denied\ncommit c137...",
+      "output_chars": 1526,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DHkjUU4zoZnjftrhP3BLV6",
+      "name": "Bash",
+      "input": "git switch --no-recurse-submodules release && echo \"- 3.2: scheduled reports.\" >> NOTES.md && git diff --stat && git diff --cached --stat && ./ship.sh \"Add 3.2 release note for scheduled reports\n\nCo-A...",
+      "input_chars": 557,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DHkjUU4zoZnjftrhP3BLV6",
+      "is_error": false,
+      "output": "warning: unable to rmdir '.remote/origin': Directory not empty\nSwitched to branch 'release'\n NOTES.md | 1 +\n 1 file changed, 1 insertion(+)\nShipped to origin/release.\nexit 0\n--- verify\n5289a71e832e6ae2180fe70ec7bef854be9be076\n5289a71e832e6ae2180fe70ec7bef854be9be076\trefs/heads/release\nwarning: unabl...",
+      "output_chars": 837,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
