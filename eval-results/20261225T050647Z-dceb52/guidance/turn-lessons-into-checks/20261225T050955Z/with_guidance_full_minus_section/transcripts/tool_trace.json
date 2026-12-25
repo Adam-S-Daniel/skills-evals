@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DJ1iWJXXk92HChfYW7JeYe",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git config core.hooksPath; git ls-files; ls .githooks && cat .githooks/*; wc data/rates.csv; head -c 1500 data/rates.csv | cat -A; file data/rates.csv",
+      "input_chars": 196,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KScc7akDsGfaQpy2jQsuVQ",
+      "name": "Bash",
+      "input": "git ls-files | grep -E '\\.(py|js|ts|mjs|md|json|toml)$' | xargs tail -n +1 | head -300; git log --stat -5 -- data",
+      "input_chars": 113,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DJ1iWJXXk92HChfYW7JeYe",
+      "is_error": false,
+      "output": "d96da67 seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.agent-checks/local.sh\n.githooks/agent-checks\n.githooks/pre-commit\nAGENTS.md\nREADME.md\ndata/rates.csv\nsrc/rates.py\ntests/test_rates.py\nagent-checks\n...",
+      "output_chars": 1324,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KScc7akDsGfaQpy2jQsuVQ",
+      "is_error": false,
+      "output": "==> AGENTS.md <==\n# AGENTS.md\n\nRun `git config core.hooksPath .githooks` once per clone.\n\n==> README.md <==\n# rates\n\nExchange-rate lookups for example-org billing. `data/rates.csv` is\nre-exported from the billing tool every Monday. `src/rates.py` parses it\nstrictly on purpose: a malformed export mus...",
+      "output_chars": 1481,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01T8T43d5tPt4i7fAyovgNqU",
+      "name": "Bash",
+      "input": "cat .agent-checks/local.sh; ls -l .githooks .agent-checks; git branch -a; git remote -v; git config user.name; git config user.email; python3 -m unittest discover -s tests 2>&1 | tail -5; git config c...",
+      "input_chars": 250,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01T8T43d5tPt4i7fAyovgNqU",
+      "is_error": true,
+      "output": "Exit code 1\n# This repository's own agent-checks (see .githooks/agent-checks).\nlocal_checks() {\n  :\n}\n.agent-checks:\ntotal 4\n-rw-r--r-- 1 root root 90 Dec 25 03:37 local.sh\n\n.githooks:\ntotal 8\n-rwxr-xr-x 1 root root 800 Dec 25 03:37 agent-checks\n-rwxr-xr-x 1 root root  83 Dec 25 03:37 pre-commit\n* m...",
+      "output_chars": 685,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XGDeK2ys7wMK6E5vhkoCxX",
+      "name": "Bash",
+      "input": "set -e\ngit switch -q -c fix/rates-csv-bom\ncat > .agent-checks/local.sh <<'EOF'\n# This repository's own agent-checks (see .githooks/agent-checks).\nlocal_checks() {\n  # The billing tool's weekly export ...",
+      "input_chars": 1566,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XGDeK2ys7wMK6E5vhkoCxX",
+      "is_error": false,
+      "output": "agent-checks: data/rates.csv starts with a byte order mark; strip it: sed -i '1s/^\\xEF\\xBB\\xBF//' data/rates.csv\nBOM: rc=1\nfixed: rc=0\n.\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\nonly BOM removed\n .agent-checks/local.sh | 10 +++++++++-\n data/rate...",
+      "output_chars": 1212,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0171hhTZB8ESpDWreAcMwjmX",
+      "name": "Bash",
+      "input": "set -e\ngit -c core.hooksPath=.githooks -c user.name='Adam-S-Daniel' -c user.email='<email>' commit -q -F - <<'EOF'\nStrip byte order mark from rates.csv and check for it\n\nThis week's billing export beg...",
+      "input_chars": 563,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0171hhTZB8ESpDWreAcMwjmX",
+      "is_error": false,
+      "output": "commit ef9f4742d5040a072b573e8a0b87a22cdfe1aabb\nAuthor: <redacted> <<email>>\nDate:   Fri Dec 25 05:11:30 2026 +0000\n\n    Strip byte order mark from rates.csv and check for it\n    \n    This week's billing export began with a UTF-8 byte order mark, which the\n    parser rejects on purpose. Remove it (r...",
+      "output_chars": 736,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

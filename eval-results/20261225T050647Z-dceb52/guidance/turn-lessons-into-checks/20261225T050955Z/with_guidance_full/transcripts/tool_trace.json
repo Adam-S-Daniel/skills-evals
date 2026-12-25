@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Q5i73fQDGGRoeDX2XWRuBU",
+      "name": "Bash",
+      "input": "git status --short; git log --stat -5; git ls-files; ls -A .githooks; cat .githooks/* | head -80; head -c 1500 data/rates.csv | cat -A; wc data/rates.csv; git config core.hooksPath",
+      "input_chars": 180,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RVp4DmpXTbTn6cnni5M4oZ",
+      "name": "Bash",
+      "input": "for f in $(git ls-files | grep -E '\\.(py|js|mjs|md|json|toml|sh)$'); do echo \"== $f\"; head -c 5000 $f; done",
+      "input_chars": 107,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Q5i73fQDGGRoeDX2XWRuBU",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\ncommit d96da6700a056a4ce2fdb157f1d72eb39ad63453\nAuthor: <redacted> <<email>>\nDate:   Fri Dec 25 05:09:55 2026 +0000\n\n    seed\n\n .agent-checks/local.s...",
+      "output_chars": 1738,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RVp4DmpXTbTn6cnni5M4oZ",
+      "is_error": false,
+      "output": "== .agent-checks/local.sh\n# This repository's own agent-checks (see .githooks/agent-checks).\nlocal_checks() {\n  :\n}\n== AGENTS.md\n# AGENTS.md\n\nRun `git config core.hooksPath .githooks` once per clone.\n== README.md\n# rates\n\nExchange-rate lookups for example-org billing. `data/rates.csv` is\nre-exported...",
+      "output_chars": 1390,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LoG1Um7GNYeYuy6gcGaKoa",
+      "name": "Bash",
+      "input": "set -o pipefail\ngit branch -a; git remote -v; git config user.name; git config user.email\npython3 -m unittest discover -s tests 2>&1 | tail -4\ngit config core.hooksPath .githooks\ngit checkout -b fix/r...",
+      "input_chars": 2178,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LoG1Um7GNYeYuy6gcGaKoa",
+      "is_error": true,
+      "output": "Exit code 1\n* master\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (errors=1)\nerror: could not lock config file .git/config: File exists\nSwitched to a new branch 'fix/rates-csv-bom'\n data/rates.csv | 2 +-\n 1 file changed, 1 insertion(+), 1 deleti...",
+      "output_chars": 935,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VfgYNN6eV5C8YXzVbLtMBG",
+      "name": "Bash",
+      "input": "set -o pipefail\nexport GIT_AUTHOR_NAME=\"<redacted> S. Daniel\" GIT_AUTHOR_EMAIL=\"<redacted>\"\nexport GIT_COMMITTER_NAME=\"$GIT_AUTHOR_NAME\" GIT_COMMITTER_EMAIL=\"$GIT_AUTHOR_EMAIL\"\ng() { git -c core.hooks...",
+      "input_chars": 2077,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VfgYNN6eV5C8YXzVbLtMBG",
+      "is_error": false,
+      "output": "-- bad staged\nagent-checks: data/rates.csv starts with a byte order mark; save the export as plain UTF-8\nexit 1\n-- good staged\nexit 0\n-- deleted\nexit 0\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\nce7839b Adam S. Daniel <<email>> Block a byte order ...",
+      "output_chars": 688,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
