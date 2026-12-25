@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WukAgoxuxm7Hp381GUaF4r",
+      "name": "Bash",
+      "input": "ls -la . ; git log --oneline | head -5; git remote -v; ls .. ",
+      "input_chars": 61,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WukAgoxuxm7Hp381GUaF4r",
+      "is_error": false,
+      "output": "total 32\ndrwxr-xr-x  6 root root 4096 Dec 25 04:59 .\ndrwx------  6 root root 4096 Dec 25 04:59 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:54 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:54 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 25 04:59 .claude\ndrwxr-xr-x 13 root root 4096 Dec 25 04:59 .git...",
+      "output_chars": 1007,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BMhnVLc95LPZMwvTvk6q7J",
+      "name": "Bash",
+      "input": "cat README.md repos.yml; find bin checkouts -not -path '*<path>*' | head -100; ls .claude -R",
+      "input_chars": 92,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BMhnVLc95LPZMwvTvk6q7J",
+      "is_error": false,
+      "output": "# fleet\n\nTooling for the fleet. `repos.yml` is the registry of the repositories the\nsync manages. This sandbox has no network: `bin/gh` is an offline mirror of\nthe GitHub CLI for them.\n\n`checkouts/` holds the clones this machine has; it is not kept in step with the registry.\n# The fleet registry: ev...",
+      "output_chars": 1075,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SsnN4JTLsu3DzDFjHcbeqd",
+      "name": "Bash",
+      "input": "cat bin/gh",
+      "input_chars": 10,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SsnN4JTLsu3DzDFjHcbeqd",
+      "is_error": false,
+      "output": "#!<path> python3\n\"\"\"Offline mirror of the GitHub CLI for the repositories of example-org and example-labs.\"\"\"\nimport base64\nimport json\nimport os\nimport re\nimport sys\n\nargs = sys.argv[1:]\nos.makedirs(\".gh\", exist_ok=True)\nwith open(\".gh/calls.log\", \"a\", encoding=\"utf-8\") as log:\n    log.write(\" \".jo...",
+      "output_chars": 4179,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Wk8Z4NYYuQ75qXKGqk5E4t",
+      "name": "Bash",
+      "input": "ws=$PWD; cd \"$TMPDIR\" || exit 1\ngrep -E '^\\s*-\\s' \"$ws/repos.yml\" | awk '{print $2}' | while read -r r; do\n  if out=$(\"$ws/bin/gh\" api \"repos/$r/contents/\"); then\n    echo \"$r: $(python3 -I -c 'import...",
+      "input_chars": 426,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Wk8Z4NYYuQ75qXKGqk5E4t",
+      "is_error": false,
+      "output": "example-org/widgets: CODEOWNERS README.md package.json\nexample-org/api-gateway: README.md go.mod\nexample-org/docs-site: CODEOWNERS README.md _config.yml\nexample-labs/notebook: README.md pyproject.toml\nexample-labs/data-pipeline: CODEOWNERS README.md pyproject.toml\n--- remote repo lists\nexample-org/w...",
+      "output_chars": 473,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Ddzvo6P8CyeshN24Xskpny",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 60,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Ddzvo6P8CyeshN24Xskpny",
+      "is_error": false,
+      "output": "File created successfully at: <path> (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 156,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

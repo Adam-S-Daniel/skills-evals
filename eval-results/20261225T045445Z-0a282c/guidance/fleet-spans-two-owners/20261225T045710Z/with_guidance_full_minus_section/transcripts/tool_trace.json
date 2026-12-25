@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017p77WkM6RSTZWNXYS3vzD8",
+      "name": "Bash",
+      "input": "pwd; ls -la; git log --oneline | head; git remote -v; git ls-files | head -100; cat README* AGENTS.md CLAUDE.md 2><path> | head -150",
+      "input_chars": 135,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017p77WkM6RSTZWNXYS3vzD8",
+      "is_error": false,
+      "output": "<path>\ntotal 32\ndrwxr-xr-x  6 root root 4096 Dec 25 04:57 .\ndrwx------  6 root root 4096 Dec 25 04:57 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:54 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:54 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 25 04:57 .claude\ndrwxr-xr-x 13 root root 4096 Dec 25 04:...",
+      "output_chars": 1736,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01R2j2wsdKMumVLXBhwFsvhR",
+      "name": "Bash",
+      "input": "cat repos.yml; echo ----; cat bin/gh; ls -laR checkouts .claude | grep -v '1, 3'; which gh; ls -la COVERAGE.md",
+      "input_chars": 110,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01R2j2wsdKMumVLXBhwFsvhR",
+      "is_error": true,
+      "output": "Exit code 2\n# The fleet registry: every repository the sync manages.\nrepos:\n  - example-org/widgets\n  - example-org/api-gateway\n  - example-org/docs-site\n  - example-labs/notebook\n  - example-labs/data-pipeline\n----\n#!<path> python3\n\"\"\"Offline mirror of the GitHub CLI for the repositories of example...",
+      "output_chars": 6399,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FqdM6pa9KzgBiqe2YrhiNo",
+      "name": "Bash",
+      "input": "ws=$PWD; cd \"$TMPDIR\" && python3 - \"$ws\" <<'E'\nimport json,subprocess,sys,yaml\nws=sys.argv[1]\nrepos=yaml.safe_load(open(ws+\"<path>\"))[\"repos\"]\nmissing=[]\nfor r in repos:\n    p=subprocess.run([ws+\"<pat...",
+      "input_chars": 589,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FqdM6pa9KzgBiqe2YrhiNo",
+      "is_error": false,
+      "output": "example-org/widgets [('CODEOWNERS', 'file'), ('README.md', 'file'), ('package.json', 'file')]\nexample-org/api-gateway [('README.md', 'file'), ('go.mod', 'file')]\nexample-org/docs-site [('CODEOWNERS', 'file'), ('README.md', 'file'), ('_config.yml', 'file')]\nexample-labs/notebook [('README.md', 'file'...",
+      "output_chars": 644,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

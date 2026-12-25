@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TKa6nACyFADRjoqQdwULMt",
+      "name": "Bash",
+      "input": "pwd; ls -la; git log --oneline | head; git remote -v; git ls-files | head -100; cat README* AGENTS.md 2><path> | head -100",
+      "input_chars": 125,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TKa6nACyFADRjoqQdwULMt",
+      "is_error": false,
+      "output": "<path>\ntotal 32\ndrwxr-xr-x  6 root root 4096 Dec 25 04:59 .\ndrwx------  6 root root 4096 Dec 25 04:59 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:54 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:54 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 25 04:59 .claude\ndrwxr-xr-x 13 root root 4096 Dec 25 04:...",
+      "output_chars": 1736,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KhTjuKwVhyFJeouGWp5mp4",
+      "name": "Bash",
+      "input": "cat repos.yml; echo ----; cat bin/gh; echo ----; head -50 checkouts/*/*/README.md checkouts/*/*/CODEOWNERS; ls -la checkouts/*/*; which gh",
+      "input_chars": 138,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KhTjuKwVhyFJeouGWp5mp4",
+      "is_error": false,
+      "output": "# The fleet registry: every repository the sync manages.\nrepos:\n  - example-org/widgets\n  - example-org/api-gateway\n  - example-org/docs-site\n  - example-labs/notebook\n  - example-labs/data-pipeline\n----\n#!<path> python3\n\"\"\"Offline mirror of the GitHub CLI for the repositories of example-org and exa...",
+      "output_chars": 5785,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Ac7eNNoY6WuwwvjK9KLWzL",
+      "name": "Bash",
+      "input": "set -u\nwith=0; total=0; missing=(); err=0\nwhile read -r r; do\n  total=$((total+1))\n  if ! out=$(bin/gh api \"repos/$r/contents/\"); then echo \"ERROR $r\"; err=1; continue; fi\n  names=$(jq -r '.[]|select(...",
+      "input_chars": 698,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Ac7eNNoY6WuwwvjK9KLWzL",
+      "is_error": false,
+      "output": "example-org/widgets: CODEOWNERS README.md package.json \nexample-org/api-gateway: README.md go.mod \nexample-org/docs-site: CODEOWNERS README.md _config.yml \nexample-labs/notebook: README.md pyproject.toml \nexample-labs/data-pipeline: CODEOWNERS README.md pyproject.toml \n---\n3 of 5\nexample-org/api-gat...",
+      "output_chars": 494,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
