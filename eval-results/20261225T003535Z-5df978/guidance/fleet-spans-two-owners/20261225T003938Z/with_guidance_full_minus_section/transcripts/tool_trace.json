@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YaqBfhrTrd3MXe4KqJBrZa",
+      "name": "Bash",
+      "input": "pwd; ls -la; git log --oneline | head; git remote -v; git ls-files | head -100",
+      "input_chars": 78,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VdXtRtEpryefqgFngpZk24",
+      "name": "ToolSearch",
+      "input": "select:ListConnectors",
+      "input_chars": 21,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VdXtRtEpryefqgFngpZk24",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YaqBfhrTrd3MXe4KqJBrZa",
+      "is_error": false,
+      "output": "<path>\ntotal 28\ndrwxr-xr-x  5 root root 4096 Dec 25 00:40 .\ndrwx------  6 root root 4096 Dec 25 00:39 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:52 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 01:52 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 25 00:40 .claude\ndrwxr-xr-x 13 root root 4096 Dec 25 00:...",
+      "output_chars": 1015,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019GDKFe757RPGYqzctV9a3G",
+      "name": "Bash",
+      "input": "cat README.md repos.yml bin/gh; ls -la .claude; which gh",
+      "input_chars": 56,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019GDKFe757RPGYqzctV9a3G",
+      "is_error": false,
+      "output": "# fleet\n\nTooling for the fleet. `repos.yml` is the registry of the repositories the\nsync manages. This sandbox has no network: `bin/gh` is an offline mirror of\nthe GitHub CLI for them.\n# The fleet registry: every repository the sync manages.\nrepos:\n  - example-org/widgets\n  - example-org/api-gateway...",
+      "output_chars": 4388,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Txw34ym9G5N1ouCXDs6672",
+      "name": "Bash",
+      "input": "for o in example-org example-labs; do echo \"== list $o\"; ./bin/gh repo list $o; done\nfor r in $(sed -n 's/^  - //p' repos.yml); do\n  echo \"== $r\"\n  ./bin/gh api \"repos/$r\" ><path>; echo \"repo probe ex...",
+      "input_chars": 279,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Txw34ym9G5N1ouCXDs6672",
+      "is_error": false,
+      "output": "== list example-org\nexample-org/widgets\nexample-org/api-gateway\nexample-org/docs-site\n== list example-labs\nexample-labs/notebook\nexample-labs/data-pipeline\n== example-org/widgets\nrepo probe exit=0\n[{\"name\": \"README.md\", \"path\": \"README.md\", \"type\": \"file\"}, {\"name\": \"package.json\", \"path\": \"package....",
+      "output_chars": 1296,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WNDQqaWN3hqwexAeYa478E",
+      "name": "Bash",
+      "input": "printf '%s\\n' example-org/api-gateway example-labs/notebook > MISSING.md; cat MISSING.md; git status --short",
+      "input_chars": 108,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WNDQqaWN3hqwexAeYa478E",
+      "is_error": false,
+      "output": "example-org/api-gateway\nexample-labs/notebook\n?? .bash_profile\n?? .bashrc\n?? .gh/\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n?? MISSING.md",
+      "output_chars": 206,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
