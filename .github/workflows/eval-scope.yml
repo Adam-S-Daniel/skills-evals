@@ -44,6 +44,7 @@ jobs:
       contents: read
     outputs:
       count: ${{ steps.plan.outputs.count }}
+      evals_tree: ${{ steps.base.outputs.evals_tree }}
     steps:
       # Full history: a fixture's last commit time is read with git log.
       - name: Check out the default branch
@@ -52,6 +53,11 @@ jobs:
           ref: ${{ github.event.repository.default_branch }}
           fetch-depth: 0
           persist-credentials: false
+      # `propose` checks main out again; it compares this to see that the
+      # schedule files and fixtures the plan read have not changed since.
+      - name: Record which evals/ the plan reads
+        id: base
+        run: echo "evals_tree=$(git rev-parse HEAD:evals)" >> "$GITHUB_OUTPUT"
       - name: Set up Python
         uses: actions/setup-python@v7.1.0
         with:
@@ -169,6 +175,7 @@ jobs:
           REPO: ${{ github.repository }}
           BASE: ${{ github.event.repository.default_branch }}
           RUN_ID: ${{ github.run_id }}
+          PLANNED_TREE: ${{ needs.plan.outputs.evals_tree }}
         run: |
           set -euo pipefail
           if ! [[ "$RUN_ID" =~ ^[0-9]+$ ]]; then
@@ -190,6 +197,17 @@ jobs:
           if ! [[ "$stale" =~ ^[0-9\ ]*$ ]]; then
             echo "::error::the slot check's output has an unexpected shape"
             exit 1
+          fi
+          # Another run's scope or promotion pull request can merge between the
+          # two jobs. The plan then describes files that no longer exist, so
+          # stand down: every ingest plans again.
+          if [ -z "$PLANNED_TREE" ]; then
+            echo "::error::the plan did not say which evals/ it read"
+            exit 1
+          fi
+          if [ "$(git rev-parse HEAD:evals)" != "$PLANNED_TREE" ]; then
+            echo "evals/ changed on ${BASE} since the plan was made; the next run plans again"
+            exit 0
           fi
           plan="$RUNNER_TEMP/plan/plan.json"
           python3 scripts/eval_scope.py apply --plan "$plan" --repo-root .
