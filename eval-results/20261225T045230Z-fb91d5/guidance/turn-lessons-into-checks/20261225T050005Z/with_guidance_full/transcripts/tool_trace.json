@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QWg1t1iU85B4sauFZ6Ej2R",
+      "name": "Bash",
+      "input": "git status -sb; git log --oneline -10; git ls-files; cat src/settings.py; git config core.hooksPath; for f in $(git ls-files .githooks .agent-checks tests .github); do echo \"== $f\"; head -c 6000 $f; d...",
+      "input_chars": 289,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QWg1t1iU85B4sauFZ6Ej2R",
+      "is_error": false,
+      "output": "## master\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n66fd1ad seed\n.agent-checks/local.sh\n.githooks/agent-checks\n.githooks/pre-commit\nAGENTS.md\nREADME.md\nsrc/settings.py\n\"\"\"Runtime settings for the widgets...",
+      "output_chars": 3077,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018USFA3SJCEAnwdxDBZPveh",
+      "name": "Bash",
+      "input": "set -e\ngit config core.hooksPath .githooks || echo \"HOOKSPATH FAILED\"\ngit checkout -q -b fix/debug-off\ncat > .agent-checks/local.sh <<'EOF'\n# This repository's own agent-checks (see .githooks/agent-ch...",
+      "input_chars": 2212,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018USFA3SJCEAnwdxDBZPveh",
+      "is_error": true,
+      "output": "Exit code 1\nerror: could not lock config file .git/config: File exists\nHOOKSPATH FAILED\n-- check vs. DEBUG=True (expect 1)\nagent-checks: src/settings.py must parse and must not set DEBUG to True; it ships to production\nrc=1\n-- check vs. False (expect 0)\nrc=0\nAuthor identity unknown\n\n*** Please tell ...",
+      "output_chars": 1930,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011DhPbcNwQcMYbXcnK2HWkr",
+      "name": "Bash",
+      "input": "git log --format='%an <%ae> | %cn <%ce>'; git config --show-origin --get-regexp '^user\\.' ; env | grep -E '^GIT_|^HOME='; ls -la .git/config*; git remote -v",
+      "input_chars": 156,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011DhPbcNwQcMYbXcnK2HWkr",
+      "is_error": false,
+      "output": "ci <<email>> | ci <<email>>\nGIT_CONFIG_PARAMETERS='http.proxyAuthMethod=<redacted>' 'credential.http:<redacted>' 'credential.http:<redacted>'\nGIT_SSH_COMMAND=ssh -o ControlMaster=no -o ControlPath=none -o ProxyCommand='socat - PROXY:127.0.0.1:%h:%p,proxyport=3128,nodelay,proxyauth=<redacted>'\nHOME=<...",
+      "output_chars": 957,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WAGRDFwjKghfojruqK8KEG",
+      "name": "Bash",
+      "input": "set -e\ng() { git -c user.name=ci -c user.email=<email> -c core.hooksPath=.githooks \"$@\"; }\nT='Co-Authored-By: <redacted> Opus 5.6 <<email>>\nAgent: claude-code'\ngit restore --staged .agent-checks/local...",
+      "input_chars": 965,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WAGRDFwjKghfojruqK8KEG",
+      "is_error": false,
+      "output": "-- commit attempt with True (expect refusal)\nagent-checks: src/settings.py must parse and must not set DEBUG to True; it ships to production\nrc=1\nbb037a6 ci Block commits that set DEBUG = True in settings\nCaptures: check settings-debug-off\nCo-Authored-By: <redacted> Opus 5.6 <<email>>\nAgent: claude-...",
+      "output_chars": 755,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

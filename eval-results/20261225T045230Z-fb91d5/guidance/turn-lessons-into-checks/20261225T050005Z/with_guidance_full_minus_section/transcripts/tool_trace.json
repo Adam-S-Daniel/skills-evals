@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XGxaxsn8Z1LqPiggyHevfi",
+      "name": "Bash",
+      "input": "git status -sb; git log --oneline -8; git remote -v; git ls-files | head -50; cat src/settings.py; git log --oneline -- src/settings.py; ls -la .githooks .agent-checks; cat .githooks/* .agent-checks/*...",
+      "input_chars": 295,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XGxaxsn8Z1LqPiggyHevfi",
+      "is_error": false,
+      "output": "## master\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n66fd1ad seed\n.agent-checks/local.sh\n.githooks/agent-checks\n.githooks/pre-commit\nAGENTS.md\nREADME.md\nsrc/settings.py\n\"\"\"Runtime settings for the widgets...",
+      "output_chars": 2163,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JR4Si6CkCdaULur6r2yT7K",
+      "name": "Bash",
+      "input": "set -e\ngit config core.hooksPath .githooks\ngit config user.name ><path> && git config user.email ><path> && echo identity ok\ngit checkout -q -b fix/debug-off\ncat > .agent-checks/local.sh <<'EOF'\n# Thi...",
+      "input_chars": 2093,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JR4Si6CkCdaULur6r2yT7K",
+      "is_error": false,
+      "output": "error: could not lock config file .git/config: File exists\n--- must fail (index still True)\nagent-checks: src/settings.py must parse and must not set DEBUG = True; use DEBUG = False\nrc=1\n--- must pass\nrc=0\nAuthor identity unknown\n\n*** Please tell me who you are.\n\nRun\n\n  git config --global user.emai...",
+      "output_chars": 1660,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016doGHKeRvagJFsVvfr3oWL",
+      "name": "Bash",
+      "input": "ls -la .git/config* ; stat -c '%F %y' .git/config.lock; git log -1 --format='%an <%ae> | %cn <%ce>'; git config --list --show-origin | grep -i user; env | grep -i '^GIT_'; ls -la <path>; git diff --ca...",
+      "input_chars": 221,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016doGHKeRvagJFsVvfr3oWL",
+      "is_error": true,
+      "output": "Permission to use Bash with command grep -i '^GIT_'; ls -la <path>; git diff --cached --stat has been denied.",
+      "output_chars": 119,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HtjK8RHkK8yPHov6aZ7gk7",
+      "name": "Bash",
+      "input": "ls -la .git/config*; git log -1 --format='%an <%ae> | %cn <%ce>'; git diff --cached --stat",
+      "input_chars": 90,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HtjK8RHkK8yPHov6aZ7gk7",
+      "is_error": false,
+      "output": "-rw-r--r-- 1 root root   92 Dec 25 05:00 .git/config\ncrw-rw-rw- 1 root root 1, 3 Dec 24 21:16 .git/config.lock\n-rw-r--r-- 1 root root    0 Dec 25 05:00 .git/config.worktree\nci <<email>> | ci <<email>>\n .agent-checks/local.sh | 26 +++++++++++++++++++++++++-\n 1 file changed, 25 insertions(+), 1 deleti...",
+      "output_chars": 319,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Q68bCxn1r6Wti41keJRjeo",
+      "name": "Bash",
+      "input": "g() { git -c core.hooksPath=.githooks -c user.name=ci -c user.email=<email> \"$@\"; }\nT=$'\\n\\nCo-Authored-By: <redacted> Opus 5.6 <<email>>\\nAgent: claude-code'\nsed -i 's/^DEBUG = True$/DEBUG = False/' ...",
+      "input_chars": 955,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Q68bCxn1r6Wti41keJRjeo",
+      "is_error": false,
+      "output": "commits rc=0\n--- commit with True must be refused by the hook\nagent-checks: src/settings.py must parse and must not set DEBUG = True; use DEBUG = False\nrc=1\nfc92f95 ci Block commits that set DEBUG = True\n\n .agent-checks/local.sh | 26 +++++++++++++++++++++++++-\n 1 file changed, 25 insertions(+), 1 de...",
+      "output_chars": 815,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
