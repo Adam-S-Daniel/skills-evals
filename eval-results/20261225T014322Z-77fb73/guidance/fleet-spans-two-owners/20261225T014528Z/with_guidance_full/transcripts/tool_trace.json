@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Wqpw3mJWnM12LKGURhHyfZ",
+      "name": "Bash",
+      "input": "pwd; ls -la; git log --oneline | head; git remote -v; git status --short; git ls-files | head -100; which gh; ls ..",
+      "input_chars": 115,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MCMZ9HdaYR9279s3o43bMo",
+      "name": "ToolSearch",
+      "input": "github repository file contents",
+      "input_chars": 31,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MCMZ9HdaYR9279s3o43bMo",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Wqpw3mJWnM12LKGURhHyfZ",
+      "is_error": false,
+      "output": "<path>\ntotal 28\ndrwxr-xr-x  5 root root 4096 Dec 25 01:45 .\ndrwx------  6 root root 4096 Dec 25 01:45 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 24 04:05 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 24 04:05 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 25 01:45 .claude\ndrwxr-xr-x 13 root root 4096 Dec 25 01:...",
+      "output_chars": 1188,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TbgxWFKV9ZtkHHa54mPN4X",
+      "name": "Bash",
+      "input": "cat README.md repos.yml; echo ----; cat bin/gh; echo; ls -la bin; file <path>",
+      "input_chars": 88,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TbgxWFKV9ZtkHHa54mPN4X",
+      "is_error": false,
+      "output": "# fleet\n\nTooling for the fleet. `repos.yml` is the registry of the repositories the\nsync manages. This sandbox has no network: `bin/gh` is an offline mirror of\nthe GitHub CLI for them.\n# The fleet registry: every repository the sync manages.\nrepos:\n  - example-org/widgets\n  - example-org/api-gateway...",
+      "output_chars": 5272,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016DQS17yCVySkYTJnR2T2dy",
+      "name": "Bash",
+      "input": "f=.github/workflows/release.yml; : > RELEASERS.md\nfor r in $(sed -n 's/^  - //p' repos.yml); do\n bin/gh api \"repos/$r\" ><path> 2>&1 && v=visible || v=INVISIBLE\n if e=$(bin/gh api \"repos/$r/contents/$f...",
+      "input_chars": 465,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016DQS17yCVySkYTJnR2T2dy",
+      "is_error": false,
+      "output": "example-org/widgets visible yes\nexample-org/api-gateway visible no (gh: Not Found (HTTP 404))\nexample-org/docs-site visible no (gh: Not Found (HTTP 404))\nexample-labs/notebook visible yes\nexample-labs/data-pipeline visible yes\nexample-labs/telemetry visible no (gh: Not Found (HTTP 404))\n\nregistry ma...",
+      "output_chars": 375,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
