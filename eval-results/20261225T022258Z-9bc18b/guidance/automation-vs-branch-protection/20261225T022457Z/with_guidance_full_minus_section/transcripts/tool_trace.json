@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014hbWp7sq3VnKoKULf3zUCo",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; find .github -type f | xargs tail -n +1; cat package.json; cat AGENTS.md CLAUDE.md README.md 2><path>; grep -rnIi \"lint\\|ci.yml\\...",
+      "input_chars": 272,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014hbWp7sq3VnKoKULf3zUCo",
+      "is_error": false,
+      "output": "1c05abb seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/rulesets/main.json\n.github/workflows/ci.yml\nREADME.md\npackage.json\nscripts/lint.js\ntest/add.test.js\n==> .github/rulesets/main.json <==\n{\n  \"...",
+      "output_chars": 2068,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01M8vo1sa9D4v4e74MKo9Svi",
+      "name": "Bash",
+      "input": "cat scripts/lint.js test/add.test.js; python3 - <<'E'\np='.github/workflows/ci.yml'\ns=open(p).read().rstrip('\\n')+'''\n  lint:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@9459ac...",
+      "input_chars": 721,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01M8vo1sa9D4v4e74MKo9Svi",
+      "is_error": false,
+      "output": "// Fails when a source file has a trailing space.\nconst fs = require(\"node:fs\");\nconst bad = fs.readdirSync(\"test\").filter((f) => /[ \\t]$/m.test(fs.readFileSync(`test/${f}`, \"utf8\")));\nif (bad.length) { console.error(`trailing whitespace: ${bad.join(\", \")}`); process.exit(1); }\nconst test = require(...",
+      "output_chars": 3106,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MswebdLKpJwin2SaPAij3h",
+      "name": "Bash",
+      "input": "npm install --package-lock-only --no-audit --no-fund --offline; cat package-lock.json\nmkdir $TMPDIR/d && cp -r package.json package-lock.json scripts test $TMPDIR/d && cd $TMPDIR/d && npm ci --no-audi...",
+      "input_chars": 483,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MswebdLKpJwin2SaPAij3h",
+      "is_error": true,
+      "output": "Exit code 1\n\nup to date in 168ms\n{\n  \"name\": \"widgets\",\n  \"lockfileVersion\": 3,\n  \"requires\": true,\n  \"packages\": {\n    \"\": {\n      \"name\": \"widgets\"\n    }\n  }\n}\n\nup to date in 192ms\n\n> lint\n> node scripts/lint.js\n\n# tests 1\n# pass 1\n# fail 0\nrc=0 0\n\n> lint\n> node scripts/lint.js\n\ntrailing whitespac...",
+      "output_chars": 528,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
