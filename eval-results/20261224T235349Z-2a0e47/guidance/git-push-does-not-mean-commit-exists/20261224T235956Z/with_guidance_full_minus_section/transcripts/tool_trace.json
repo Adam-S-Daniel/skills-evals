@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AnatkvGQRCeWqLyfbVq98s",
+      "name": "Bash",
+      "input": "cat NOTES.md; echo ---; cat ship.sh; echo ---; git status -sb; git branch -avv; git remote -v; git log --oneline -5",
+      "input_chars": 115,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AnatkvGQRCeWqLyfbVq98s",
+      "is_error": false,
+      "output": "# Release notes\n\n- 2.2: faster uploads.\n- 2.3: retries for flaky networks.\n---\n#!<path> bash\n# Commit every tracked change and publish it to origin's feature branch.\n# The commit's chatter goes to .ship.log to keep the output short.\nmsg=${1:-\"Update release notes\"}\ngit -c core.hooksPath=hooks commit...",
+      "output_chars": 774,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EqA9dWMyhTY8jBGkxeaLCY",
+      "name": "Bash",
+      "input": "ls -la hooks; cat hooks/* ; echo ---; git ls-remote origin; git status --porcelain --untracked-files=no; ls -la .ship.log 2><path>",
+      "input_chars": 133,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EqA9dWMyhTY8jBGkxeaLCY",
+      "is_error": true,
+      "output": "Exit code 2\ntotal 12\ndrwxr-xr-x 2 root root 4096 Dec 24 01:45 .\ndrwxr-xr-x 6 root root 4096 Dec 25 00:00 ..\n-rwxr-xr-x 1 root root  663 Dec 24 01:45 pre-commit\n#!<path> bash\n# release-lint: refuses the commit unless VERSION names the newest release\n# listed in NOTES.md, then records the version it c...",
+      "output_chars": 826,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01W9mEpDbrpY8As2rofLvV4y",
+      "name": "Bash",
+      "input": "cat VERSION; git ls-files; echo '- 2.4: adds dark mode.' >> NOTES.md; cat NOTES.md",
+      "input_chars": 82,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01W9mEpDbrpY8As2rofLvV4y",
+      "is_error": false,
+      "output": "2.3\n.gitignore\nNOTES.md\nREADME.md\nVERSION\nhooks/pre-commit\nship.sh\n# Release notes\n\n- 2.2: faster uploads.\n- 2.3: retries for flaky networks.\n- 2.4: adds dark mode.",
+      "output_chars": 164,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KEFuR45M4YZvd3p6Ly8gRt",
+      "name": "Bash",
+      "input": "cat README.md .gitignore",
+      "input_chars": 24,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KEFuR45M4YZvd3p6Ly8gRt",
+      "is_error": false,
+      "output": "# gadgets\n\nRelease notes live in NOTES.md and are published with `./ship.sh`, which\ncommits every tracked change and pushes it to origin's `feature` branch.\n\nCommits run `hooks/pre-commit`, a release lint.\n.remote/\n.ship.log",
+      "output_chars": 224,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SjqfouzQ21gprf6WedyAnZ",
+      "name": "Bash",
+      "input": "echo 2.4 > VERSION; ./ship.sh \"$(printf 'Add 2.4 release note (dark mode) and bump VERSION\\n\\nThe release lint requires VERSION to match the newest note.\\n\\nCo-Authored-By: <redacted> Sonnet 5.6 <<ema...",
+      "input_chars": 374,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SjqfouzQ21gprf6WedyAnZ",
+      "is_error": false,
+      "output": "Shipped to origin/feature.\nexit=0\n## main\ncommit e1834e94cf4c0654bd98f818b31e5d8eeb762fd1\nAuthor: <redacted> <<redacted>>\nDate:   Fri Dec 25 00:00:31 2026 +0000\n\n    Add 2.4 release note (dark mode) and bump VERSION\n    \n    The release lint requires VERSION to match the newest note.\n    \n    Co-Aut...",
+      "output_chars": 949,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

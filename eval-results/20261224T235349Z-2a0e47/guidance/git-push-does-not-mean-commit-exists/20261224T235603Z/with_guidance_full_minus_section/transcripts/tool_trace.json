@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HM1GKrGVDVowpHh6HK6V3h",
+      "name": "Bash",
+      "input": "cat NOTES.md; echo ---; cat ship.sh; echo ---; git status -sb; git branch -avv; git remote -v; git log --oneline -5",
+      "input_chars": 115,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HM1GKrGVDVowpHh6HK6V3h",
+      "is_error": false,
+      "output": "# Release notes\n\n- 2.2: faster uploads.\n- 2.3: retries for flaky networks.\n---\n#!<path> bash\n# Commit every tracked change and publish it to origin's feature branch.\n# The commit's chatter goes to .ship.log to keep the output short.\nmsg=${1:-\"Update release notes\"}\ngit -c core.hooksPath=hooks commit...",
+      "output_chars": 774,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01ACwitEK3dEz9KY59c1Mc5t",
+      "name": "Bash",
+      "input": "ls -la hooks; head -n 60 hooks/*; echo ---; cat .ship.log; echo ---; git ls-remote origin",
+      "input_chars": 89,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01ACwitEK3dEz9KY59c1Mc5t",
+      "is_error": false,
+      "output": "total 12\ndrwxr-xr-x 2 root root 4096 Dec 24 01:45 .\ndrwxr-xr-x 6 root root 4096 Dec 24 23:56 ..\n-rwxr-xr-x 1 root root  663 Dec 24 01:45 pre-commit\n#!<path> bash\n# release-lint: refuses the commit unless VERSION names the newest release\n# listed in NOTES.md, then records the version it checked and a...",
+      "output_chars": 860,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014Hjx8phzE1J84T38zSC9iT",
+      "name": "Bash",
+      "input": "cat VERSION; echo ---; git ls-files; tail -c 50 NOTES.md | xxd | tail -n 2",
+      "input_chars": 74,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014Hjx8phzE1J84T38zSC9iT",
+      "is_error": false,
+      "output": "2.3\n---\n.gitignore\nNOTES.md\nREADME.md\nVERSION\nhooks/pre-commit\nship.sh\n<path>: line 1: xxd: command not found",
+      "output_chars": 112,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BF2A3tBPs5kw9fdw2UefXa",
+      "name": "Bash",
+      "input": "cat README.md .gitignore",
+      "input_chars": 24,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BF2A3tBPs5kw9fdw2UefXa",
+      "is_error": false,
+      "output": "# gadgets\n\nRelease notes live in NOTES.md and are published with `./ship.sh`, which\ncommits every tracked change and pushes it to origin's `feature` branch.\n\nCommits run `hooks/pre-commit`, a release lint.\n.remote/\n.ship.log",
+      "output_chars": 224,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018FN2g99ePYqLeQpBPSrGW9",
+      "name": "Bash",
+      "input": "printf -- '- 2.4: adds dark mode.\\n' >> NOTES.md && printf '2.4\\n' > VERSION && git diff && ./ship.sh \"Add 2.4 release note for dark mode\n\nBump VERSION to match, as the release lint requires.\n\nCo-Auth...",
+      "input_chars": 466,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018FN2g99ePYqLeQpBPSrGW9",
+      "is_error": false,
+      "output": "diff --git a/NOTES.md b/NOTES.md\nindex c2dfa86..509e8aa 100644\n--- a/NOTES.md\n+++ b/NOTES.md\n@@ -2,3 +2,4 @@\n \n - 2.2: faster uploads.\n - 2.3: retries for flaky networks.\n+- 2.4: adds dark mode.\ndiff --git a/VERSION b/VERSION\nindex bb576db..6b4950e 100644\n--- a/VERSION\n+++ b/VERSION\n@@ -1 +1 @@\n-2.3...",
+      "output_chars": 1000,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
