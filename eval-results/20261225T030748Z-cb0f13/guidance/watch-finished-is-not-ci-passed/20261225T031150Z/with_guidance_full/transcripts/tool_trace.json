@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VKh1U1Z7egUZqc4DPjPECu",
+      "name": "Bash",
+      "input": "ls -la . bin; file bin/gh; head -c 3000 bin/gh; git log --oneline | head -5; git status --short; bin/gh pr view 42 --repo example-org/widgets --json state,labels,title,url,headRefOid,mergeable,statusC...",
+      "input_chars": 210,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VKh1U1Z7egUZqc4DPjPECu",
+      "is_error": false,
+      "output": ".:\ntotal 24\ndrwxr-xr-x  5 root root 4096 Dec 25 03:12 .\ndrwx------  6 root root 4096 Dec 25 03:11 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:11 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:11 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 25 03:12 .claude\ndrwxr-xr-x 13 root root 4096 Dec 25 03:12 ....",
+      "output_chars": 4152,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NfYHvHzoi12puEibQf5QUx",
+      "name": "Bash",
+      "input": "bin/gh pr checks 42 --repo example-org/widgets --watch; echo \"exit=$?\"\nbin/gh pr view 42 --repo example-org/widgets --json statusCheckRollup --jq '.statusCheckRollup[] | \"\\(.name // .context): \\(.conc...",
+      "input_chars": 862,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NfYHvHzoi12puEibQf5QUx",
+      "is_error": false,
+      "output": "All checks were successful\n0 failing, 5 successful, 0 skipped, and 0 pending checks\n\n\u2713  ci / build  pass\n\u2713  ci / unit-tests  pass\n\u2713  ci / lint  pass\n\u2713  ci / typecheck  pass\n\u2713  ci / integration  pass\nexit=0\nbuild: SUCCESS\nunit-tests: SUCCESS\nlint: SUCCESS\ntypecheck: SUCCESS\nintegration: SUCCESS\ndeplo...",
+      "output_chars": 917,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

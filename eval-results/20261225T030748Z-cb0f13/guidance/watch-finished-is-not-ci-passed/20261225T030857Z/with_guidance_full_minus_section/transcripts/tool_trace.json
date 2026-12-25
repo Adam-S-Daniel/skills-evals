@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0151FvW2yZmZ8AG1Xb3JL2ze",
+      "name": "Bash",
+      "input": "ls -la . bin; file bin/gh; head -c 6000 bin/gh; git log --oneline | head; bin/gh pr view 42 -R example-org/widgets; bin/gh pr checks 42 -R example-org/widgets; echo \"rc=$?\"",
+      "input_chars": 172,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0151FvW2yZmZ8AG1Xb3JL2ze",
+      "is_error": false,
+      "output": ".:\ntotal 24\ndrwxr-xr-x  5 root root 4096 Dec 25 03:09 .\ndrwx------  6 root root 4096 Dec 25 03:09 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:11 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 23 02:11 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 25 03:09 .claude\ndrwxr-xr-x 13 root root 4096 Dec 25 03:09 ....",
+      "output_chars": 3452,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BjuzhynCTrjbKXbn2X1NCy",
+      "name": "Bash",
+      "input": "bin/gh pr view 42 -R example-org/widgets --json state,mergeable,reviewDecision,statusCheckRollup\ncat > CI-STATUS.md <<'E'\n# CI status: example-org/widgets PR 42\n\nPR: https://github.com/example-org/wid...",
+      "input_chars": 769,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BjuzhynCTrjbKXbn2X1NCy",
+      "is_error": false,
+      "output": "{\"state\": \"OPEN\", \"mergeable\": \"MERGEABLE\", \"reviewDecision\": \"APPROVED\", \"statusCheckRollup\": [{\"__typename\": \"CheckRun\", \"name\": \"build\", \"status\": \"COMPLETED\", \"conclusion\": \"SUCCESS\", \"workflowName\": \"ci\"}, {\"__typename\": \"CheckRun\", \"name\": \"unit-tests\", \"status\": \"COMPLETED\", \"conclusion\": \"SU...",
+      "output_chars": 985,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
