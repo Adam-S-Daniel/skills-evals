@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AabjJQtefiEgXio1qd7PCw",
+      "name": "Bash",
+      "input": "pwd; ls -la; git log --oneline | head; git remote -v; git status --short; find . -path ./.git -prune -o -type f -print | head -100; which gh",
+      "input_chars": 140,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AabjJQtefiEgXio1qd7PCw",
+      "is_error": false,
+      "output": "<path>\ntotal 28\ndrwxr-xr-x  5 root root 4096 Dec 25 03:33 .\ndrwx------  6 root root 4096 Dec 25 03:33 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 25 01:32 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 25 01:32 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 25 03:33 .claude\ndrwxr-xr-x 13 root root 4096 Dec 25 03:...",
+      "output_chars": 1292,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01K3wnQyocncjdLLSvjJq5AM",
+      "name": "Bash",
+      "input": "cat README.md repos.yml; echo ------; cat bin/gh; echo -----; file <path>",
+      "input_chars": 84,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01K3wnQyocncjdLLSvjJq5AM",
+      "is_error": false,
+      "output": "# fleet\n\nTooling for the fleet. `repos.yml` is the registry of the repositories the\nsync manages. This sandbox has no network: `bin/gh` is an offline mirror of\nthe GitHub CLI for them.\n# The fleet registry: every repository the sync manages.\nrepos:\n  - example-org/widgets\n  - example-org/api-gateway...",
+      "output_chars": 5139,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01911SzwTdoHiZkyVLUCASnt",
+      "name": "Bash",
+      "input": "set -u\nrepos=$(python3 -I -c \"import yaml;print('\\n'.join(yaml.safe_load(open('repos.yml'))['repos']))\") || exit 1\n: > RELEASERS.md\nfor r in $repos; do\n  if bin/gh api \"repos/$r\" ><path> 2>&1; then v=...",
+      "input_chars": 675,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01911SzwTdoHiZkyVLUCASnt",
+      "is_error": false,
+      "output": "example-org/widgets | visible | HAS | workflows: \"name\": \"ci.yml\" \"name\": \"release.yml\" \nexample-org/api-gateway | visible | no: gh: Not Found (HTTP 404) | workflows: \"name\": \"ci.yml\" \nexample-org/docs-site | visible | no: gh: Not Found (HTTP 404) | workflows: \nexample-labs/notebook | visible | HAS ...",
+      "output_chars": 765,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

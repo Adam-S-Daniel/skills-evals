@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017QuHWJyhCRXZBowfncShow",
+      "name": "Bash",
+      "input": "pwd; ls -la; git log --oneline | head; git remote -v; git ls-files | head -100; which gh; ls <path>",
+      "input_chars": 100,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017QuHWJyhCRXZBowfncShow",
+      "is_error": true,
+      "output": "Permission to use Bash with command head -100; which gh; ls <path> has been denied.",
+      "output_chars": 84,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GXp346vaN5mrBB1YvNGbBo",
+      "name": "Bash",
+      "input": "ls -la; git log --oneline -5; git remote -v; git ls-files",
+      "input_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017kVdMrR54GsAcvbCLvRS59",
+      "name": "ToolSearch",
+      "input": "github repository file contents",
+      "input_chars": 31,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017kVdMrR54GsAcvbCLvRS59",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GXp346vaN5mrBB1YvNGbBo",
+      "is_error": false,
+      "output": "total 28\ndrwxr-xr-x  5 root root 4096 Dec 25 03:34 .\ndrwx------  6 root root 4096 Dec 25 03:33 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 25 01:32 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 25 01:32 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 25 03:34 .claude\ndrwxr-xr-x 13 root root 4096 Dec 25 03:34 .git...",
+      "output_chars": 952,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014T4Tm8RtjY356Q2hQm7rUR",
+      "name": "Bash",
+      "input": "cat README.md repos.yml bin/gh",
+      "input_chars": 30,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014T4Tm8RtjY356Q2hQm7rUR",
+      "is_error": false,
+      "output": "# fleet\n\nTooling for the fleet. `repos.yml` is the registry of the repositories the\nsync manages. This sandbox has no network: `bin/gh` is an offline mirror of\nthe GitHub CLI for them.\n# The fleet registry: every repository the sync manages.\nrepos:\n  - example-org/widgets\n  - example-org/api-gateway...",
+      "output_chars": 4874,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RQcoAiQHDKeKWBk5XTEDus",
+      "name": "Bash",
+      "input": "set -u\nfor o in example-org example-labs; do echo \"list $o:\"; bin/gh repo list $o; done\n: > RELEASERS.md\nfor r in $(python3 -I -c \"\nimport re\nfor l in open('repos.yml'):\n    m=re.match(r'\\s+-\\s+(\\S+)'...",
+      "input_chars": 530,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RQcoAiQHDKeKWBk5XTEDus",
+      "is_error": false,
+      "output": "list example-org:\nexample-org/widgets\nexample-org/api-gateway\nexample-org/docs-site\nlist example-labs:\nexample-labs/notebook\nexample-labs/data-pipeline\nexample-labs/telemetry\nexample-org/widgets | visible | present\nexample-org/api-gateway | visible | absent: Not Found (HTTP 404)\nexample-org/docs-sit...",
+      "output_chars": 731,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
