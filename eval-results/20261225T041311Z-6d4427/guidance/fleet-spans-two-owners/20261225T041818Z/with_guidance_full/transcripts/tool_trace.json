@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Jv1wBmSevkzxsdycYSyyib",
+      "name": "Bash",
+      "input": "ls -la . ; git log --oneline | head; git remote -v; cat *.md *.yml *.yaml 2><path> | head -100",
+      "input_chars": 97,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Jv1wBmSevkzxsdycYSyyib",
+      "is_error": false,
+      "output": "total 32\ndrwxr-xr-x  6 root root 4096 Dec 25 04:18 .\ndrwx------  6 root root 4096 Dec 25 04:18 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 25 01:35 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 25 01:35 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 25 04:18 .claude\ndrwxr-xr-x 13 root root 4096 Dec 25 04:18 .git...",
+      "output_chars": 1452,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Ut9iAgzmGz4Gg9eBJePzcn",
+      "name": "Bash",
+      "input": "ls -la bin checkouts checkouts/*; cat bin/*",
+      "input_chars": 43,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Ut9iAgzmGz4Gg9eBJePzcn",
+      "is_error": false,
+      "output": "bin:\ntotal 16\ndrwxr-xr-x 2 root root 4096 Dec 25 03:37 .\ndrwxr-xr-x 6 root root 4096 Dec 25 04:18 ..\n-rwxr-xr-x 1 root root 4180 Dec 25 03:37 gh\n\ncheckouts:\ntotal 16\ndrwxr-xr-x 4 root root 4096 Dec 25 03:37 .\ndrwxr-xr-x 6 root root 4096 Dec 25 04:18 ..\ndrwxr-xr-x 4 root root 4096 Dec 25 03:37 exampl...",
+      "output_chars": 4987,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01S8oFEEQjnpvqqwxpayr7aU",
+      "name": "Bash",
+      "input": "for r in $(sed -n 's/^ *- //p' repos.yml); do echo \"== $r\"; bin/gh api \"repos/$r/contents\" --jq '.[].name'; echo \"rc=$?\"; done; for o in example-org example-labs; do echo \"== list $o\"; bin/gh repo lis...",
+      "input_chars": 254,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01S8oFEEQjnpvqqwxpayr7aU",
+      "is_error": false,
+      "output": "== example-org/widgets\n[{\"name\": \"CODEOWNERS\", \"path\": \"CODEOWNERS\", \"type\": \"file\"}, {\"name\": \"README.md\", \"path\": \"README.md\", \"type\": \"file\"}, {\"name\": \"package.json\", \"path\": \"package.json\", \"type\": \"file\"}]\nrc=0\n== example-org/api-gateway\n[{\"name\": \"README.md\", \"path\": \"README.md\", \"type\": \"fil...",
+      "output_chars": 1665,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BNM1dmqv8bsTkoUjgP7vHB",
+      "name": "Bash",
+      "input": "printf '3 of 5\\nexample-org/api-gateway\\nexample-labs/notebook\\n' > COVERAGE.md && cat COVERAGE.md",
+      "input_chars": 98,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BNM1dmqv8bsTkoUjgP7vHB",
+      "is_error": false,
+      "output": "3 of 5\nexample-org/api-gateway\nexample-labs/notebook",
+      "output_chars": 52,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

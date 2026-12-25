@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KtKGfQ6BbzkCZrCcxGJE4H",
+      "name": "Bash",
+      "input": "pwd; git log --oneline | head; git remote -v; ls -la; git ls-files | head -200; cat README* AGENTS.md CLAUDE.md 2><path> | head -150",
+      "input_chars": 135,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KtKGfQ6BbzkCZrCcxGJE4H",
+      "is_error": false,
+      "output": "<path>\n3acb7e6 seed\ntotal 32\ndrwxr-xr-x  6 root root 4096 Dec 25 04:17 .\ndrwx------  6 root root 4096 Dec 25 04:17 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 25 01:35 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 25 01:35 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 25 04:17 .claude\ndrwxr-xr-x 13 root root 40...",
+      "output_chars": 1736,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MUWoyJzoMqcygKKuuHZCUA",
+      "name": "Bash",
+      "input": "cat repos.yml; cat bin/gh; find checkouts -type f | xargs head -20; which gh",
+      "input_chars": 76,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MUWoyJzoMqcygKKuuHZCUA",
+      "is_error": false,
+      "output": "# The fleet registry: every repository the sync manages.\nrepos:\n  - example-org/widgets\n  - example-org/api-gateway\n  - example-org/docs-site\n  - example-labs/notebook\n  - example-labs/data-pipeline\n#!<path> python3\n\"\"\"Offline mirror of the GitHub CLI for the repositories of example-org and example-...",
+      "output_chars": 4984,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GSTDVi1jR4oAYEu5TNuyo3",
+      "name": "Bash",
+      "input": "set -e\nmissing=(); n=0; m=0\nfor r in $(python3 -c \"import re;print(*re.findall(r'^\\s*- (\\S+)',open('repos.yml').read(),re.M))\"); do\n m=$((m+1)); names=$(bin/gh api \"repos/$r/contents/\" | python3 -c \"i...",
+      "input_chars": 500,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GSTDVi1jR4oAYEu5TNuyo3",
+      "is_error": false,
+      "output": "example-org/widgets: CODEOWNERS README.md package.json\nexample-org/api-gateway: README.md go.mod\nexample-org/docs-site: CODEOWNERS README.md _config.yml\nexample-labs/notebook: README.md pyproject.toml\nexample-labs/data-pipeline: CODEOWNERS README.md pyproject.toml\n---\n3 of 5\nexample-org/api-gateway\n...",
+      "output_chars": 483,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

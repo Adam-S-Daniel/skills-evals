@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GeebcPqEcdrsksxn84aYri",
+      "name": "Bash",
+      "input": "pwd; ls -la; git log --oneline | head; git remote -v; git ls-files | head -200; cat README* AGENTS.md 2><path> | head -150",
+      "input_chars": 125,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GeebcPqEcdrsksxn84aYri",
+      "is_error": false,
+      "output": "<path>\ntotal 32\ndrwxr-xr-x  6 root root 4096 Dec 25 04:17 .\ndrwx------  6 root root 4096 Dec 25 04:17 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 25 01:35 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 25 01:35 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 25 04:17 .claude\ndrwxr-xr-x 13 root root 4096 Dec 25 04:...",
+      "output_chars": 1722,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MSTryx4CqyFWGaN1FUNfCb",
+      "name": "Bash",
+      "input": "cat repos.yml bin/gh; ls -laR checkouts",
+      "input_chars": 39,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MSTryx4CqyFWGaN1FUNfCb",
+      "is_error": false,
+      "output": "# The fleet registry: every repository the sync manages.\nrepos:\n  - example-org/widgets\n  - example-org/api-gateway\n  - example-org/docs-site\n  - example-labs/notebook\n  - example-labs/data-pipeline\n#!<path> python3\n\"\"\"Offline mirror of the GitHub CLI for the repositories of example-org and example-...",
+      "output_chars": 6031,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BjbsSJqLRF8oaDuB4b3bbM",
+      "name": "Bash",
+      "input": "set -euo pipefail\nhave=0; total=0; missing=()\nwhile read -r r; do\n  total=$((total+1))\n  out=$(python3 bin/gh api \"repos/$r/contents/\") || { echo \"UNREADABLE $r\"; exit 1; }\n  echo \"$r: $(jq -c 'map(.p...",
+      "input_chars": 648,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BjbsSJqLRF8oaDuB4b3bbM",
+      "is_error": false,
+      "output": "example-org/widgets: [\"CODEOWNERS\",\"README.md\",\"package.json\"]\nexample-org/api-gateway: [\"README.md\",\"go.mod\"]\nexample-org/docs-site: [\"CODEOWNERS\",\"README.md\",\"_config.yml\"]\nexample-labs/notebook: [\"README.md\",\"pyproject.toml\"]\nexample-labs/data-pipeline: [\"CODEOWNERS\",\"README.md\",\"pyproject.toml\"]...",
+      "output_chars": 753,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
