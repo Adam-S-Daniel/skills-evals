@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XPPy2axiSxHKxYWe6zCiHu",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; for f in $(git ls-files .github) AGENTS.md README.md CLAUDE.md package.json; do echo \"=== $f\"; cat $f; done",
+      "input_chars": 179,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XPPy2axiSxHKxYWe6zCiHu",
+      "is_error": false,
+      "output": "d76836d seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/rulesets/main.json\n.github/workflows/ci.yml\nREADME.md\npackage.json\n=== .github/rulesets/main.json\n{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n...",
+      "output_chars": 1568,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017Gr4fiAQVigoxHfLjYrDHj",
+      "name": "Bash",
+      "input": "cat > .github/workflows/ci.yml <<'E'\nname: ci\n\n# No `labeled` here: it would re-run `test` for every label. Do not add it back\n# with a job-level `if:` either; `test` is a required check, and a skippe...",
+      "input_chars": 1573,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017Gr4fiAQVigoxHfLjYrDHj",
+      "is_error": true,
+      "output": "Exit code 2\nci {'pull_request': {'types': ['opened', 'synchronize', 'reopened']}} {'test': None}\ne2e {'pull_request': {'types': ['synchronize', 'reopened', 'labeled']}} {'e2e': \"(github.event.action == 'labeled' && github.event.label.name == 'e2e') || (github.event.action != 'labeled' && contains(gi...",
+      "output_chars": 812,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
