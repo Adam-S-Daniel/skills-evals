@@ -246,6 +246,12 @@ meter, and so does its `until`. With `improve_fires: true` in the block
 bound, with no pace hold and no improve cap, and `hold` lets the Loop worker
 fire while the meter is under the plain account stop. Every other mode keeps the cap.
 
+While the plan's limits count use at a share of the usual rate (`rate_periods`
+in `evals/account-week.yml`; the first is the holiday 2026 offer), points
+estimated from tokens take that share when they are charged, so the cap is still
+a share of what the account's meter shows. Forecasts, calibrations and figures
+that compare weeks stay at the usual rate. A period ends by itself.
+
 The hold does not leave evals nothing when the owner's own use passes the
 stop over a week. It compares the reading with a line that rises through the
 week, so evals still run whenever other use is under it: in the hours after

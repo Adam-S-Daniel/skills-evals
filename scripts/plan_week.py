@@ -3679,6 +3679,13 @@ def points_per_usd(tree: Path, gates_doc: dict, limits: dict,
     return points / spent if spent and points else None
 
 
+def at_rate_share(points: float | None, now: datetime) -> float | None:
+    """`points_per_usd` for fires sent at `now`: at the share of the usual rate the
+    plan's limits count use then (`account_week.rate_share`), as the guard will
+    charge them."""
+    return None if points is None else points * guard.account_week.rate_share(now)
+
+
 def _fixture_subject(evals_dir: Path, fixture: str) -> tuple:
     """("skill", skill name) for a skill fixture, or ("guidance", section id)
     for a guidance-section fixture, `evals/guidance/<section>/<name>` with
@@ -4782,8 +4789,9 @@ def gather(args, now: datetime) -> dict:
             "repeats": state["cap_exception"],
             # One eval fire may go only to bring a newer reading.
             "refresh": guard.fits(state, "eval") < 1 and guard.refresh(state),
-            "points_per_usd": points_per_usd(args.results_tree, gates_doc, limits,
-                                             guard.allowance_points.current_table(now)),
+            "points_per_usd": at_rate_share(points_per_usd(
+                args.results_tree, gates_doc, limits,
+                guard.allowance_points.current_table(now)), now),
             "model_weights": model_weights(args.results_tree, gates_doc["roster_models"]),
             # PAIR FIRES: a pair's models, in this order.
             "roster_models": list(gates_doc["roster_models"]),

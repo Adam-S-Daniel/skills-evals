@@ -46,6 +46,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "harness"))
+import account_week  # noqa: E402
 import allowance_points  # noqa: E402
 import budget as budget_file  # noqa: E402
 
@@ -233,12 +234,13 @@ def rows(runs: dict, evals: Path | None = None) -> list[dict]:
         stop = usage.get("budget_stop")
         fixture = ";".join(sorted(f for f in run["fixtures"] if f))
         span = _meter_range(week)
-        # As charged: the table in force when the run fired.
+        # As charged: the table in force, and the rate the limits counted at, when the run fired.
+        fired = datetime.strptime(stamp.group(0), "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc) \
+            if stamp else None
         found = allowance_points.estimate_blocks(
-            run["measured"], legacy, scale=scale,
-            table_id=allowance_points.charged_table(
-                datetime.strptime(stamp.group(0), "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc))
-            if stamp else None) if run["measured"] else None
+            run["measured"], legacy, scale=scale * (account_week.rate_share(fired) if fired else 1),
+            table_id=allowance_points.charged_table(fired) if fired else None) \
+            if run["measured"] else None
         if found and not (found["roles_from_tokens"] or found["legacy_roles"]):
             found = None
         out.append({

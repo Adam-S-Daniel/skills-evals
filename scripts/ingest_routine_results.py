@@ -101,6 +101,19 @@ def _harness():
     import budget  # noqa: PLC0415
     return allowance_points, budget
 
+
+def _rate_share(run_id: str) -> float:
+    """The share of the usual rate the plan's limits counted a run at, from its
+    run id's fire time (harness/account_week.py `rate_share`)."""
+    _harness()
+    import account_week  # noqa: PLC0415
+    try:
+        return account_week.rate_share(
+            datetime.strptime(run_id[:16], "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc))
+    except ValueError:
+        return 1.0
+
+
 # ---------------------------------------------------------------------------
 # Names and shapes.
 
@@ -1631,23 +1644,27 @@ def calibrate(tree: Path, skip: str) -> dict:
     `meter_points_high` sum each invocation's `_week_range`, and
     `points_per_usd_low` and `_high` are the rate at its ends. All of these
     are fractions of the weekly allowance like `meter_points` (0.01 is one
-    point); `_week_range` itself is in points."""
+    point); `_week_range` itself is in points. A run fired while the plan's
+    limits counted use at a share of the usual rate moved the meter that much
+    less, so its movement is divided by the share (`_rate_share`): the rate is
+    the usual one whatever the weeks it was measured over."""
     points = low = high = dollars = 0.0
     used = 0
     root = tree / DEST_ROOT
     runs = sorted(p for p in root.iterdir() if p.is_dir() and not p.is_symlink()
                   and p.name != skip) if root.is_dir() else []
     for run_dir in runs:
+        share = _rate_share(run_dir.name)
         for usage in _invocations(run_dir):
             estimate = usage.get("cost_estimate")
             metered = estimate.get("metered_usd") if isinstance(estimate, dict) else None
             moved = _week_moved(usage)
             if moved is None or not is_number(metered) or not 0 < metered <= MAX_USD:
                 continue
-            points += moved
+            points += moved / share
             span = _week_range(usage)
-            low += span[0] / 100
-            high += span[1] / 100
+            low += span[0] / 100 / share
+            high += span[1] / 100 / share
             dollars += metered
             used += 1
     return {"invocations": used, "meter_points": points,
@@ -1729,8 +1746,10 @@ def estimate(tree: Path, run_id: str) -> dict:
     calibration = calibrate(tree, run_id)
     rate = calibration["points_per_usd"]
     legacy_rate = _legacy_rate()
-    scale = _allowance_scale()
-    # As charged: the table in force when the run fired, not when it was ingested.
+    # As charged: the table in force, and the share of the usual rate the limits
+    # counted, when the run fired, not when it was ingested.
+    share = _rate_share(run_id)
+    scale = _allowance_scale() * share
     allowance_points = _harness()[0]
     try:
         fired = datetime.strptime(run_id[:16], "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc)
@@ -1748,7 +1767,7 @@ def estimate(tree: Path, run_id: str) -> dict:
         if rate is None:
             reasons.update(points_per_usd=why, points=why)
         invocations.append({**block, "points_per_usd": rate,
-                            "points": None if rate is None else block["usd"] * rate,
+                            "points": None if rate is None else block["usd"] * rate * share,
                             "estimated_points": _estimated_points(measured, legacy_rate, scale, table_id),
                             "reasons": reasons})
     doc = {"schema_version": ESTIMATE_SCHEMA_VERSION, "run_id": run_id,

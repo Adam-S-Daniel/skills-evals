@@ -48,6 +48,11 @@ one week's sanctioned push to the next):
     fire cost below (`eval_fire_cost`, `improve_charge`) prices every run at the
     current table, the newest accepted one whose `effective` has passed. With
     one table in the index the two are the same.
+    While the plan's limits count use at a share of the usual rate
+    (`rate_periods` in evals/account-week.yml), every charge made from tokens
+    takes that share: a run's at its fire time (`run_share`), an improve
+    fire's likewise, the loop reserve's averaged over the week. The points
+    then match the account's own meter, which already counts that way.
   * pending: successful runs of routine-eval-fire.yml in the window that
     have no ingested results yet. One younger than `PENDING_FULL_HOLD` (90
     minutes) is reserved at `per_run_cap + per_run_overrun`; an older one is
@@ -582,11 +587,21 @@ def run_table(run_dir: Path) -> str | None:
         _parse_stamp(match.group("stamp")))
 
 
+def run_share(run_dir: Path) -> float:
+    """The share of the usual rate the plan's limits counted a run at, from its
+    fire time (`account_week.rate_share`); 1 for a directory with no run id.
+    A figure priced as charged (`run_table`) is multiplied by it; one that
+    compares runs or looks forward is not."""
+    match = RUN_ID_RE.fullmatch(run_dir.name)
+    return 1.0 if match is None else account_week.rate_share(_parse_stamp(match.group("stamp")))
+
+
 def run_cost(run_dir: Path, limits: dict) -> float:
     """What one ingested routine run is charged: the sum over its run_eval
     invocations (one run-level block each, however many summaries carry it),
     or the full reservation when nothing in it can be read. Priced as
-    charged, at the table in force when the run fired (`run_table`)."""
+    charged, at the table in force when the run fired (`run_table`) and the
+    share of the usual rate the limits counted then (`run_share`)."""
     reserve = budget_file.run_reservation(limits)
     blocks = {}
     for path in _summary_paths(run_dir):
@@ -600,19 +615,22 @@ def run_cost(run_dir: Path, limits: dict) -> float:
         _add_invocation(blocks, usage)
     if not blocks:
         return reserve
-    return _with_routine(blocks, limits, run_table(run_dir))
+    return _with_routine(blocks, limits, run_table(run_dir), run_share(run_dir))
 
 
-def _with_routine(blocks: dict, limits: dict, table_id: str | None = None) -> float:
+def _with_routine(blocks: dict, limits: dict, table_id: str | None = None,
+                  share: float = 1.0) -> float:
     """The invocations' charges summed, plus the eval routine session's
     per-run charge (`ROUTINE_CHARGE`, else `per_run_overrun`) once when every
     invocation was priced from its own calls: otherwise some invocation
-    already carries `per_run_overrun`, which covers the session."""
+    already carries `per_run_overrun`, which covers the session. `share`
+    (`run_share`) multiplies what is priced from tokens; a charge from the
+    meter's own movement already has it."""
     charges = [_invocation_charge(usage, limits, measured, table_id)
                for usage, measured in blocks.values()]
-    total = sum(cost for cost, _ in charges)
+    total = sum(cost * share if own else cost for cost, own in charges)
     if all(own for _, own in charges):
-        total += limits.get(ROUTINE_CHARGE, limits["per_run_overrun"])
+        total += limits.get(ROUTINE_CHARGE, limits["per_run_overrun"]) * share
     return total
 
 
@@ -847,7 +865,8 @@ def bracket_clean(record: dict) -> bool:
         and busy / span >= CLEAN_BRACKET
 
 
-def record_charge(record: dict, limits: dict, unit_charge: float) -> float | None:
+def record_charge(record: dict, limits: dict, unit_charge: float,
+                  share: float = 1.0) -> float | None:
     """What a matched fire is charged, as a fraction of the week, or None
     when dollars are left to price and there is no rate. The record's
     `points` (priced from token counts by type) plus its other dollars at
@@ -881,6 +900,9 @@ def record_charge(record: dict, limits: dict, unit_charge: float) -> float | Non
         return None
     else:
         charge = dollars / rate * scale / 100
+    # `share`: the rate the limits counted the fire at (`account_week.rate_share`);
+    # a meter delta and the caller's unit charge already have it.
+    charge *= share
     if complete:
         return charge
     if bracket_clean(record) and record["delta"] is not None:
@@ -1388,7 +1410,11 @@ def account(tree: Path, limits: dict, now: datetime,
                 for mode, count in given.items()):
             raise GuardError("improve counts by kind are not non-negative integers")
         kinds.append({mode: given.get(mode, 0) for mode in IMPROVE_MODES})
-    reserved = loop_reserve_fraction(tree, now) if loop_reserve else 0.0
+    # The file's points a week are at the usual rate; the limits may count part of
+    # this week at less (`rate_periods`).
+    week = account_week.scheduled_week_start(now)
+    reserved = loop_reserve_fraction(tree, now) \
+        * account_week.mean_rate_share(week, week + WINDOW) if loop_reserve else 0.0
     routine, routine_source = eval_routine(tree, now)
     per_fire = routine["points_per_fire"] / 100 if routine else limits["per_run_overrun"]
     if routine is None:
@@ -1409,7 +1435,8 @@ def account(tree: Path, limits: dict, now: datetime,
         if _parse_stamp(RUN_ID_RE.fullmatch(run_dir.name).group("stamp"))
         >= held_since)
     recent = max(0, min(fires_24h - recent_runs, unresulted))
-    charge = improve_charge(tree, limits, allowance_points.current_table(now))
+    charge = improve_charge(tree, limits, allowance_points.current_table(now)) \
+        * account_week.rate_share(now)
     room, used, elapsed = pace(runs, limits, now)
     # What `used` holds beyond the reading itself (`reset_carry`), so a text
     # can say so instead of showing the sum as a reading.
@@ -1418,7 +1445,8 @@ def account(tree: Path, limits: dict, now: datetime,
     matched = []
     if improve_fires:
         for fire_row, found in match_fires(improve_fires, improve_records(tree)):
-            cost = None if found is None else record_charge(found, limits, charge)
+            cost = None if found is None else record_charge(
+                found, limits, charge, account_week.rate_share(fire_row["started"]))
             if cost is not None:
                 matched.append((fire_row["started"], cost))
         unmatched = sorted(row["started"] for row in improve_fires)
@@ -1667,7 +1695,7 @@ def describe(state: dict) -> str:
             + "since the account's weekly reset, at most 7 days)")
     if "eval_routine_source" in state:
         line += (f"; each run priced from its own calls also charged "
-                 f"{state['eval_routine_per_fire'] * 100:.2f} points for its routine session "
+                 f"{state['eval_routine_per_fire'] * 100:.2f} points for its routine session, at the usual rate "
                  f"({state['eval_routine_source']})")
     if state.get("improve_fires"):
         line += (f"; {state['improve_fires']} improve fire(s) held at "
