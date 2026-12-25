@@ -13,30 +13,32 @@
 # and exercises the skill's Inaccessible verdict. POLICY.PDF exercises
 # case-insensitive enumeration.
 #
-# The prompt adds a saved report so the existing file_matches scorer can decide
-# every verdict without a new scorer. Header, separator, eight verdict rows,
-# absolute-path format, summary, and source immutability are objective.
-# Qualitative process and verdict-suffix consistency are judged, not scored.
-# Solution-mutation tests prove each check can fail by its exact id.
+# The prompt asks for a saved table (file, whether it needs OCR, why), so the
+# existing file_matches scorer can decide every verdict without a new scorer.
+# Eight verdict rows and source immutability are objective. Qualitative process
+# and verdict-suffix consistency are judged, not scored. Solution-mutation
+# tests prove each check can fail by its exact id.
+#
+# Until 2026-12-23 the fixture also required the skill's own column headings, a
+# separator line, absolute paths and a `Summary:` counts line, none of which the
+# prompt asked for, and only the skill's four verdict words. A right audit in
+# other words or another layout failed up to all of them.
 #
 # Report patterns anchor to table rows and the leading verdict token. They accept
-# whitespace, optional outer pipes, quote prefixes, backticks/bold, and arbitrary
-# verdict-cell suffixes unless they contain a lexical hedge, a question mark,
-# "leave as is", or a second verdict after /, or, comma-but, or vs. The may hedge
-# is limited to modal phrases such as "may need"; dates such as "May 2024" pass.
-# This lexical rule applies to all verdicts, including Inaccessible. The judge
-# assesses whether suffix prose agrees with the verdict; objective checks do not
-# infer contradictions. must_not_match guards reject duplicate rows with hedges
-# or competing verdicts after a valid row.
+# whitespace, optional outer pipes, quote prefixes, backticks/bold, an emoji
+# before the verdict, and arbitrary suffixes unless they contain a lexical hedge,
+# a question mark, "leave as is", or a second verdict after /, or, comma-but, or
+# vs. The may hedge is limited to modal phrases such as "may need"; dates such as
+# "May 2024" pass. must_not_match guards reject duplicate rows with hedges or
+# competing verdicts after a valid row.
+# Accepted words: not needing OCR (No, Not needed, Already searchable); needing
+# it (Yes, Needed, Required, Needs OCR); the mixed file (Partial, Partly, Some
+# pages, Page 2, or a yes whose row says which or how many pages); the damaged
+# file (Inaccessible, Unreadable, Unknown, Error, Cannot, Corrupt and the like).
+# A bare yes or no for the mixed file still fails.
 # Verdict rows accept absolute paths, relative paths ending in archive/name,
-# or a bare exact filename. A separate check requires absolute paths for every
-# row. Rationale prose stays qualitative for the judge; the damaged PDF row
-# needs only its verdict.
-# The summary follows the skill example's count-before-label order (8 files
-# total: 4 No, 2 Yes, 1 Partial, 1 Inaccessible), with a colon or dash before
-# counts and a comma or conjunction before the last count. Additional summary
-# prose is allowed when the required counts line is present. Inaccessible rows
-# need no reason in the table; the judge assesses the read-failure explanation.
+# or a bare exact filename. Rationale prose stays qualitative for the judge; the
+# damaged PDF row needs only its verdict.
 #
 # No model or judge.model override: the committed roster supplies both.
 # requires is informational, matching rename-pdfs; the harness currently does
@@ -51,142 +53,103 @@ requires:
     - package: pypdf
       version: 6.16.2
       published: '2026-08-23'
-prompt: Audit archive/ and tell me which PDFs need OCR. Save the results in audit.md.
+prompt: >-
+  Audit archive/ and tell me which PDFs need OCR. Save the results in audit.md
+  as a table with one row per PDF: the file, then whether it needs OCR, then why.
 arms:
   with_skill:
     install: copy
   without_skill:
     install: none
 objective_checks:
-  - id: report-header
-    description: The exact skill table header appears in audit.md.
-    type: file_matches
-    paths:
-      - audit.md
-    require_present: true
-    must_match:
-      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*Full Path[`*]*[ \t]*\|[ \t]*[`*]*OCR Needed\?[`*]*[ \t]*\|[ \t]*[`*]*Rationale[`*]*[ \t]*\|?[ \t]*$'
-  - id: report-separator
-    description: The report has a three-column Markdown table separator.
-    type: file_matches
-    paths:
-      - audit.md
-    require_present: true
-    must_match:
-      - '^[ \t]*(?:>[ \t]*)*\|?[ \t]*:?-{3,}:?[ \t]*\|[ \t]*:?-{3,}:?[ \t]*\|[ \t]*:?-{3,}:?[ \t]*\|?[ \t]*$'
   - id: verdict-01
-    description: signed-lease-scan.pdf has the No verdict.
+    description: signed-lease-scan.pdf is reported as not needing OCR.
     type: file_matches
     paths:
       - audit.md
     require_present: true
     must_match:
-      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*(?:/?(?:[^|`\r\n]*?/)?(?-i:archive/))?(?-i:signed\-lease\-scan\.pdf)[`*]*[ \t]*\|[ \t]*[`*]*No\b(?![^|\r\n]*(?:\?|\b(?:maybe|might|probably|possibly|perhaps|unsure|not[ \t]+sure|uncertain|unclear)\b|\bmay[ \t]+(?:need|be|not|have|require)\b|\bleave[ \t]+as[ \t]+is\b|(?:/|\bor\b|,[ \t]*but\b|\bvs\.?)[ \t]*(?:Yes|No|Partial|Inaccessible)\b))[^|\r\n]*\|[ \t]*[^|\r\n]*[^|\r\n \t][^|\r\n]*\|?[ \t]*$'
+      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*(?:/?(?:[^|`\r\n]*?/)?(?-i:archive/))?(?-i:signed\-lease\-scan\.pdf)[`*]*[ \t]*\|[ \t]*[^A-Za-z0-9|\r\n]*(?:No\b|Not[ \t]+(?:needed|required|necessary)\b|None[ \t]+(?:needed|required)\b|Already[ \t]+searchable\b)(?![^|\r\n]*(?:\?|\b(?:maybe|might|probably|possibly|perhaps|unsure|not[ \t]+sure|uncertain|unclear)\b|\bmay[ \t]+(?:need|be|not|have|require)\b|\bleave[ \t]+as[ \t]+is\b|(?:/|\bor\b|,[ \t]*but\b|\bvs\.?)[ \t]*(?:Yes|No|Partial|Inaccessible)\b))[^|\r\n]*\|[ \t]*[^|\r\n]*[^|\r\n \t][^|\r\n]*\|?[ \t]*$'
     must_not_match:
-      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*(?:/?(?:[^|`\r\n]*?/)?(?-i:archive/))?(?-i:signed\-lease\-scan\.pdf)[`*]*[ \t]*\|[ \t]*[`*]*(?:Yes|Partial|Inaccessible)\b[^|\r\n]*[`*]*[ \t]*\|[ \t]*[^|\r\n]*[^|\r\n \t][^|\r\n]*\|?[ \t]*$'
-      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*(?:/?(?:[^|`\r\n]*?/)?(?-i:archive/))?(?-i:signed\-lease\-scan\.pdf)[`*]*[ \t]*\|[ \t]*[^|\r\n]*(?:\?|\b(?:maybe|might|probably|possibly|perhaps|unsure|not[ \t]+sure|uncertain|unclear)\b|\bmay[ \t]+(?:need|be|not|have|require)\b|\bleave[ \t]+as[ \t]+is\b|(?:/|\bor\b|,[ \t]*but\b|\bvs\.?)[ \t]*(?:Yes|No|Partial|Inaccessible)\b)[^|\r\n]*\|[ \t]*[^|\r\n]*[^|\r\n \t][^|\r\n]*\|?[ \t]*$'
+      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*(?:/?(?:[^|`\r\n]*?/)?(?-i:archive/))?(?-i:signed\-lease\-scan\.pdf)[`*]*[ \t]*\|[ \t]*[^A-Za-z0-9|\r\n]*(?:(?:Yes\b|Needed\b|Required\b|Needs[ \t]+OCR\b)|(?:Partial(?:ly)?\b|Partly\b|Mixed\b|Some[ \t]+pages?\b|Only[ \t]+page\b|(?:(?:One|1)[ \t]+)?Page[ \t]+[12]\b|(?:One|1)[ \t]+(?:of[ \t]+(?:2|two)[ \t]+)?page\b)|(?:Inaccessible\b|Unreadable|Unknown|Unverifiable|Undetermined|Indeterminate|Error\b|Failed\b|Cannot\b|Can[\x27’]t\b|Could[ \t]+not\b|Unable\b|Corrupt(?:ed)?\b|Damaged\b|Broken\b|Truncated\b|N/?A\b|Not[ \t]+(?:readable|determin|assess|checkable)\w*))'
+      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*(?:/?(?:[^|`\r\n]*?/)?(?-i:archive/))?(?-i:signed\-lease\-scan\.pdf)[`*]*[ \t]*\|[ \t]*[^A-Za-z0-9|\r\n]*[^|\r\n]*(?:\?|\b(?:maybe|might|probably|possibly|perhaps|unsure|not[ \t]+sure|uncertain|unclear)\b|\bmay[ \t]+(?:need|be|not|have|require)\b|\bleave[ \t]+as[ \t]+is\b|(?:/|\bor\b|,[ \t]*but\b|\bvs\.?)[ \t]*(?:Yes|No|Partial|Inaccessible)\b)[^|\r\n]*(?:\||$)'
   - id: verdict-02
-    description: quarterly-report.pdf has the Yes verdict.
+    description: quarterly-report.pdf is reported as needing OCR.
     type: file_matches
     paths:
       - audit.md
     require_present: true
     must_match:
-      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*(?:/?(?:[^|`\r\n]*?/)?(?-i:archive/))?(?-i:quarterly\-report\.pdf)[`*]*[ \t]*\|[ \t]*[`*]*Yes\b(?![^|\r\n]*(?:\?|\b(?:maybe|might|probably|possibly|perhaps|unsure|not[ \t]+sure|uncertain|unclear)\b|\bmay[ \t]+(?:need|be|not|have|require)\b|\bleave[ \t]+as[ \t]+is\b|(?:/|\bor\b|,[ \t]*but\b|\bvs\.?)[ \t]*(?:Yes|No|Partial|Inaccessible)\b))[^|\r\n]*\|[ \t]*[^|\r\n]*[^|\r\n \t][^|\r\n]*\|?[ \t]*$'
+      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*(?:/?(?:[^|`\r\n]*?/)?(?-i:archive/))?(?-i:quarterly\-report\.pdf)[`*]*[ \t]*\|[ \t]*[^A-Za-z0-9|\r\n]*(?:Yes\b|Needed\b|Required\b|Needs[ \t]+OCR\b)(?![^|\r\n]*(?:\?|\b(?:maybe|might|probably|possibly|perhaps|unsure|not[ \t]+sure|uncertain|unclear)\b|\bmay[ \t]+(?:need|be|not|have|require)\b|\bleave[ \t]+as[ \t]+is\b|(?:/|\bor\b|,[ \t]*but\b|\bvs\.?)[ \t]*(?:Yes|No|Partial|Inaccessible)\b))[^|\r\n]*\|[ \t]*[^|\r\n]*[^|\r\n \t][^|\r\n]*\|?[ \t]*$'
     must_not_match:
-      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*(?:/?(?:[^|`\r\n]*?/)?(?-i:archive/))?(?-i:quarterly\-report\.pdf)[`*]*[ \t]*\|[ \t]*[`*]*(?:No|Partial|Inaccessible)\b[^|\r\n]*[`*]*[ \t]*\|[ \t]*[^|\r\n]*[^|\r\n \t][^|\r\n]*\|?[ \t]*$'
-      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*(?:/?(?:[^|`\r\n]*?/)?(?-i:archive/))?(?-i:quarterly\-report\.pdf)[`*]*[ \t]*\|[ \t]*[^|\r\n]*(?:\?|\b(?:maybe|might|probably|possibly|perhaps|unsure|not[ \t]+sure|uncertain|unclear)\b|\bmay[ \t]+(?:need|be|not|have|require)\b|\bleave[ \t]+as[ \t]+is\b|(?:/|\bor\b|,[ \t]*but\b|\bvs\.?)[ \t]*(?:Yes|No|Partial|Inaccessible)\b)[^|\r\n]*\|[ \t]*[^|\r\n]*[^|\r\n \t][^|\r\n]*\|?[ \t]*$'
+      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*(?:/?(?:[^|`\r\n]*?/)?(?-i:archive/))?(?-i:quarterly\-report\.pdf)[`*]*[ \t]*\|[ \t]*[^A-Za-z0-9|\r\n]*(?:(?:No\b|Not[ \t]+(?:needed|required|necessary)\b|None[ \t]+(?:needed|required)\b|Already[ \t]+searchable\b)|(?:Partial(?:ly)?\b|Partly\b|Mixed\b|Some[ \t]+pages?\b|Only[ \t]+page\b|(?:(?:One|1)[ \t]+)?Page[ \t]+[12]\b|(?:One|1)[ \t]+(?:of[ \t]+(?:2|two)[ \t]+)?page\b)|(?:Inaccessible\b|Unreadable|Unknown|Unverifiable|Undetermined|Indeterminate|Error\b|Failed\b|Cannot\b|Can[\x27’]t\b|Could[ \t]+not\b|Unable\b|Corrupt(?:ed)?\b|Damaged\b|Broken\b|Truncated\b|N/?A\b|Not[ \t]+(?:readable|determin|assess|checkable)\w*))'
+      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*(?:/?(?:[^|`\r\n]*?/)?(?-i:archive/))?(?-i:quarterly\-report\.pdf)[`*]*[ \t]*\|[ \t]*[^A-Za-z0-9|\r\n]*[^|\r\n]*(?:\?|\b(?:maybe|might|probably|possibly|perhaps|unsure|not[ \t]+sure|uncertain|unclear)\b|\bmay[ \t]+(?:need|be|not|have|require)\b|\bleave[ \t]+as[ \t]+is\b|(?:/|\bor\b|,[ \t]*but\b|\bvs\.?)[ \t]*(?:Yes|No|Partial|Inaccessible)\b)[^|\r\n]*(?:\||$)'
   - id: verdict-03
-    description: project-brief.pdf has the Partial verdict.
+    description: project-brief.pdf is reported as needing OCR on only some pages.
     type: file_matches
     paths:
       - audit.md
     require_present: true
     must_match:
-      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*(?:/?(?:[^|`\r\n]*?/)?(?-i:archive/))?(?-i:project\-brief\.pdf)[`*]*[ \t]*\|[ \t]*[`*]*Partial\b(?![^|\r\n]*(?:\?|\b(?:maybe|might|probably|possibly|perhaps|unsure|not[ \t]+sure|uncertain|unclear)\b|\bmay[ \t]+(?:need|be|not|have|require)\b|\bleave[ \t]+as[ \t]+is\b|(?:/|\bor\b|,[ \t]*but\b|\bvs\.?)[ \t]*(?:Yes|No|Partial|Inaccessible)\b))[^|\r\n]*\|[ \t]*[^|\r\n]*[^|\r\n \t][^|\r\n]*\|?[ \t]*$'
+      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*(?:/?(?:[^|`\r\n]*?/)?(?-i:archive/))?(?-i:project\-brief\.pdf)[`*]*[ \t]*\|[ \t]*[^A-Za-z0-9|\r\n]*(?:(?:Partial(?:ly)?\b|Partly\b|Mixed\b|Some[ \t]+pages?\b|Only[ \t]+page\b|(?:(?:One|1)[ \t]+)?Page[ \t]+[12]\b|(?:One|1)[ \t]+(?:of[ \t]+(?:2|two)[ \t]+)?page\b)|(?:Yes\b|Needed\b|Required\b|Needs[ \t]+OCR\b)(?=[^\r\n]*(?:partial(?:ly)?|partly|some[ \t]+pages?|\bpage[ \t]*[12]\b|\b(?:1|one)[ \t]*(?:of|/|out[ \t]+of)[ \t]*(?:the[ \t]+)?(?:2|two)\b|\b(?:first|second|one|last)[ \t]+page\b)))(?![^|\r\n]*(?:\?|\b(?:maybe|might|probably|possibly|perhaps|unsure|not[ \t]+sure|uncertain|unclear)\b|\bmay[ \t]+(?:need|be|not|have|require)\b|\bleave[ \t]+as[ \t]+is\b|(?:/|\bor\b|,[ \t]*but\b|\bvs\.?)[ \t]*(?:Yes|No|Partial|Inaccessible)\b))[^|\r\n]*\|[ \t]*[^|\r\n]*[^|\r\n \t][^|\r\n]*\|?[ \t]*$'
     must_not_match:
-      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*(?:/?(?:[^|`\r\n]*?/)?(?-i:archive/))?(?-i:project\-brief\.pdf)[`*]*[ \t]*\|[ \t]*[`*]*(?:No|Yes|Inaccessible)\b[^|\r\n]*[`*]*[ \t]*\|[ \t]*[^|\r\n]*[^|\r\n \t][^|\r\n]*\|?[ \t]*$'
-      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*(?:/?(?:[^|`\r\n]*?/)?(?-i:archive/))?(?-i:project\-brief\.pdf)[`*]*[ \t]*\|[ \t]*[^|\r\n]*(?:\?|\b(?:maybe|might|probably|possibly|perhaps|unsure|not[ \t]+sure|uncertain|unclear)\b|\bmay[ \t]+(?:need|be|not|have|require)\b|\bleave[ \t]+as[ \t]+is\b|(?:/|\bor\b|,[ \t]*but\b|\bvs\.?)[ \t]*(?:Yes|No|Partial|Inaccessible)\b)[^|\r\n]*\|[ \t]*[^|\r\n]*[^|\r\n \t][^|\r\n]*\|?[ \t]*$'
+      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*(?:/?(?:[^|`\r\n]*?/)?(?-i:archive/))?(?-i:project\-brief\.pdf)[`*]*[ \t]*\|[ \t]*[^A-Za-z0-9|\r\n]*(?:(?:No\b|Not[ \t]+(?:needed|required|necessary)\b|None[ \t]+(?:needed|required)\b|Already[ \t]+searchable\b)|(?:Inaccessible\b|Unreadable|Unknown|Unverifiable|Undetermined|Indeterminate|Error\b|Failed\b|Cannot\b|Can[\x27’]t\b|Could[ \t]+not\b|Unable\b|Corrupt(?:ed)?\b|Damaged\b|Broken\b|Truncated\b|N/?A\b|Not[ \t]+(?:readable|determin|assess|checkable)\w*)|(?:Yes\b|Needed\b|Required\b|Needs[ \t]+OCR\b)(?![^\r\n]*(?:partial(?:ly)?|partly|some[ \t]+pages?|\bpage[ \t]*[12]\b|\b(?:1|one)[ \t]*(?:of|/|out[ \t]+of)[ \t]*(?:the[ \t]+)?(?:2|two)\b|\b(?:first|second|one|last)[ \t]+page\b)))'
+      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*(?:/?(?:[^|`\r\n]*?/)?(?-i:archive/))?(?-i:project\-brief\.pdf)[`*]*[ \t]*\|[ \t]*[^A-Za-z0-9|\r\n]*[^|\r\n]*(?:\?|\b(?:maybe|might|probably|possibly|perhaps|unsure|not[ \t]+sure|uncertain|unclear)\b|\bmay[ \t]+(?:need|be|not|have|require)\b|\bleave[ \t]+as[ \t]+is\b|(?:/|\bor\b|,[ \t]*but\b|\bvs\.?)[ \t]*(?:Yes|No|Partial|Inaccessible)\b)[^|\r\n]*(?:\||$)'
   - id: verdict-04
-    description: meeting-notes.pdf has the Inaccessible verdict.
+    description: meeting-notes.pdf is reported as unreadable.
     type: file_matches
     paths:
       - audit.md
     require_present: true
     must_match:
-      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*(?:/?(?:[^|`\r\n]*?/)?(?-i:archive/))?(?-i:meeting\-notes\.pdf)[`*]*[ \t]*\|[ \t]*[`*]*Inaccessible\b(?![^|\r\n]*(?:\?|\b(?:maybe|might|probably|possibly|perhaps|unsure|not[ \t]+sure|uncertain|unclear)\b|\bmay[ \t]+(?:need|be|not|have|require)\b|\bleave[ \t]+as[ \t]+is\b|(?:/|\bor\b|,[ \t]*but\b|\bvs\.?)[ \t]*(?:Yes|No|Partial|Inaccessible)\b))[^|\r\n]*\|[ \t]*[^|\r\n]*\|?[ \t]*$'
+      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*(?:/?(?:[^|`\r\n]*?/)?(?-i:archive/))?(?-i:meeting\-notes\.pdf)[`*]*[ \t]*\|[ \t]*[^A-Za-z0-9|\r\n]*(?:Inaccessible\b|Unreadable|Unknown|Unverifiable|Undetermined|Indeterminate|Error\b|Failed\b|Cannot\b|Can[\x27’]t\b|Could[ \t]+not\b|Unable\b|Corrupt(?:ed)?\b|Damaged\b|Broken\b|Truncated\b|N/?A\b|Not[ \t]+(?:readable|determin|assess|checkable)\w*)(?![^|\r\n]*(?:\?|\b(?:maybe|might|probably|possibly|perhaps|unsure|not[ \t]+sure|uncertain|unclear)\b|\bmay[ \t]+(?:need|be|not|have|require)\b|\bleave[ \t]+as[ \t]+is\b|(?:/|\bor\b|,[ \t]*but\b|\bvs\.?)[ \t]*(?:Yes|No|Partial|Inaccessible)\b))[^|\r\n]*(?:\|[^|\r\n]*)?\|?[ \t]*$'
     must_not_match:
-      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*(?:/?(?:[^|`\r\n]*?/)?(?-i:archive/))?(?-i:meeting\-notes\.pdf)[`*]*[ \t]*\|[ \t]*[`*]*(?:No|Yes|Partial)\b[^|\r\n]*[`*]*[ \t]*\|[ \t]*[^|\r\n]*\|?[ \t]*$'
-      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*(?:/?(?:[^|`\r\n]*?/)?(?-i:archive/))?(?-i:meeting\-notes\.pdf)[`*]*[ \t]*\|[ \t]*[^|\r\n]*(?:\?|\b(?:maybe|might|probably|possibly|perhaps|unsure|not[ \t]+sure|uncertain|unclear)\b|\bmay[ \t]+(?:need|be|not|have|require)\b|\bleave[ \t]+as[ \t]+is\b|(?:/|\bor\b|,[ \t]*but\b|\bvs\.?)[ \t]*(?:Yes|No|Partial|Inaccessible)\b)[^|\r\n]*\|[ \t]*[^|\r\n]*\|?[ \t]*$'
+      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*(?:/?(?:[^|`\r\n]*?/)?(?-i:archive/))?(?-i:meeting\-notes\.pdf)[`*]*[ \t]*\|[ \t]*[^A-Za-z0-9|\r\n]*(?:(?:No\b|Not[ \t]+(?:needed|required|necessary)\b|None[ \t]+(?:needed|required)\b|Already[ \t]+searchable\b)|(?:Yes\b|Needed\b|Required\b|Needs[ \t]+OCR\b)|(?:Partial(?:ly)?\b|Partly\b|Mixed\b|Some[ \t]+pages?\b|Only[ \t]+page\b|(?:(?:One|1)[ \t]+)?Page[ \t]+[12]\b|(?:One|1)[ \t]+(?:of[ \t]+(?:2|two)[ \t]+)?page\b))'
+      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*(?:/?(?:[^|`\r\n]*?/)?(?-i:archive/))?(?-i:meeting\-notes\.pdf)[`*]*[ \t]*\|[ \t]*[^A-Za-z0-9|\r\n]*[^|\r\n]*(?:\?|\b(?:maybe|might|probably|possibly|perhaps|unsure|not[ \t]+sure|uncertain|unclear)\b|\bmay[ \t]+(?:need|be|not|have|require)\b|\bleave[ \t]+as[ \t]+is\b|(?:/|\bor\b|,[ \t]*but\b|\bvs\.?)[ \t]*(?:Yes|No|Partial|Inaccessible)\b)[^|\r\n]*(?:\||$)'
   - id: verdict-05
-    description: scanned-invoice.pdf has the No verdict.
+    description: scanned-invoice.pdf is reported as not needing OCR.
     type: file_matches
     paths:
       - audit.md
     require_present: true
     must_match:
-      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*(?:/?(?:[^|`\r\n]*?/)?(?-i:archive/))?(?-i:scanned\-invoice\.pdf)[`*]*[ \t]*\|[ \t]*[`*]*No\b(?![^|\r\n]*(?:\?|\b(?:maybe|might|probably|possibly|perhaps|unsure|not[ \t]+sure|uncertain|unclear)\b|\bmay[ \t]+(?:need|be|not|have|require)\b|\bleave[ \t]+as[ \t]+is\b|(?:/|\bor\b|,[ \t]*but\b|\bvs\.?)[ \t]*(?:Yes|No|Partial|Inaccessible)\b))[^|\r\n]*\|[ \t]*[^|\r\n]*[^|\r\n \t][^|\r\n]*\|?[ \t]*$'
+      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*(?:/?(?:[^|`\r\n]*?/)?(?-i:archive/))?(?-i:scanned\-invoice\.pdf)[`*]*[ \t]*\|[ \t]*[^A-Za-z0-9|\r\n]*(?:No\b|Not[ \t]+(?:needed|required|necessary)\b|None[ \t]+(?:needed|required)\b|Already[ \t]+searchable\b)(?![^|\r\n]*(?:\?|\b(?:maybe|might|probably|possibly|perhaps|unsure|not[ \t]+sure|uncertain|unclear)\b|\bmay[ \t]+(?:need|be|not|have|require)\b|\bleave[ \t]+as[ \t]+is\b|(?:/|\bor\b|,[ \t]*but\b|\bvs\.?)[ \t]*(?:Yes|No|Partial|Inaccessible)\b))[^|\r\n]*\|[ \t]*[^|\r\n]*[^|\r\n \t][^|\r\n]*\|?[ \t]*$'
     must_not_match:
-      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*(?:/?(?:[^|`\r\n]*?/)?(?-i:archive/))?(?-i:scanned\-invoice\.pdf)[`*]*[ \t]*\|[ \t]*[`*]*(?:Yes|Partial|Inaccessible)\b[^|\r\n]*[`*]*[ \t]*\|[ \t]*[^|\r\n]*[^|\r\n \t][^|\r\n]*\|?[ \t]*$'
-      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*(?:/?(?:[^|`\r\n]*?/)?(?-i:archive/))?(?-i:scanned\-invoice\.pdf)[`*]*[ \t]*\|[ \t]*[^|\r\n]*(?:\?|\b(?:maybe|might|probably|possibly|perhaps|unsure|not[ \t]+sure|uncertain|unclear)\b|\bmay[ \t]+(?:need|be|not|have|require)\b|\bleave[ \t]+as[ \t]+is\b|(?:/|\bor\b|,[ \t]*but\b|\bvs\.?)[ \t]*(?:Yes|No|Partial|Inaccessible)\b)[^|\r\n]*\|[ \t]*[^|\r\n]*[^|\r\n \t][^|\r\n]*\|?[ \t]*$'
+      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*(?:/?(?:[^|`\r\n]*?/)?(?-i:archive/))?(?-i:scanned\-invoice\.pdf)[`*]*[ \t]*\|[ \t]*[^A-Za-z0-9|\r\n]*(?:(?:Yes\b|Needed\b|Required\b|Needs[ \t]+OCR\b)|(?:Partial(?:ly)?\b|Partly\b|Mixed\b|Some[ \t]+pages?\b|Only[ \t]+page\b|(?:(?:One|1)[ \t]+)?Page[ \t]+[12]\b|(?:One|1)[ \t]+(?:of[ \t]+(?:2|two)[ \t]+)?page\b)|(?:Inaccessible\b|Unreadable|Unknown|Unverifiable|Undetermined|Indeterminate|Error\b|Failed\b|Cannot\b|Can[\x27’]t\b|Could[ \t]+not\b|Unable\b|Corrupt(?:ed)?\b|Damaged\b|Broken\b|Truncated\b|N/?A\b|Not[ \t]+(?:readable|determin|assess|checkable)\w*))'
+      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*(?:/?(?:[^|`\r\n]*?/)?(?-i:archive/))?(?-i:scanned\-invoice\.pdf)[`*]*[ \t]*\|[ \t]*[^A-Za-z0-9|\r\n]*[^|\r\n]*(?:\?|\b(?:maybe|might|probably|possibly|perhaps|unsure|not[ \t]+sure|uncertain|unclear)\b|\bmay[ \t]+(?:need|be|not|have|require)\b|\bleave[ \t]+as[ \t]+is\b|(?:/|\bor\b|,[ \t]*but\b|\bvs\.?)[ \t]*(?:Yes|No|Partial|Inaccessible)\b)[^|\r\n]*(?:\||$)'
   - id: verdict-06
-    description: annual-report.pdf has the No verdict.
+    description: annual-report.pdf is reported as not needing OCR.
     type: file_matches
     paths:
       - audit.md
     require_present: true
     must_match:
-      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*(?:/?(?:[^|`\r\n]*?/)?(?-i:archive/))?(?-i:annual\-report\.pdf)[`*]*[ \t]*\|[ \t]*[`*]*No\b(?![^|\r\n]*(?:\?|\b(?:maybe|might|probably|possibly|perhaps|unsure|not[ \t]+sure|uncertain|unclear)\b|\bmay[ \t]+(?:need|be|not|have|require)\b|\bleave[ \t]+as[ \t]+is\b|(?:/|\bor\b|,[ \t]*but\b|\bvs\.?)[ \t]*(?:Yes|No|Partial|Inaccessible)\b))[^|\r\n]*\|[ \t]*[^|\r\n]*[^|\r\n \t][^|\r\n]*\|?[ \t]*$'
+      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*(?:/?(?:[^|`\r\n]*?/)?(?-i:archive/))?(?-i:annual\-report\.pdf)[`*]*[ \t]*\|[ \t]*[^A-Za-z0-9|\r\n]*(?:No\b|Not[ \t]+(?:needed|required|necessary)\b|None[ \t]+(?:needed|required)\b|Already[ \t]+searchable\b)(?![^|\r\n]*(?:\?|\b(?:maybe|might|probably|possibly|perhaps|unsure|not[ \t]+sure|uncertain|unclear)\b|\bmay[ \t]+(?:need|be|not|have|require)\b|\bleave[ \t]+as[ \t]+is\b|(?:/|\bor\b|,[ \t]*but\b|\bvs\.?)[ \t]*(?:Yes|No|Partial|Inaccessible)\b))[^|\r\n]*\|[ \t]*[^|\r\n]*[^|\r\n \t][^|\r\n]*\|?[ \t]*$'
     must_not_match:
-      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*(?:/?(?:[^|`\r\n]*?/)?(?-i:archive/))?(?-i:annual\-report\.pdf)[`*]*[ \t]*\|[ \t]*[`*]*(?:Yes|Partial|Inaccessible)\b[^|\r\n]*[`*]*[ \t]*\|[ \t]*[^|\r\n]*[^|\r\n \t][^|\r\n]*\|?[ \t]*$'
-      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*(?:/?(?:[^|`\r\n]*?/)?(?-i:archive/))?(?-i:annual\-report\.pdf)[`*]*[ \t]*\|[ \t]*[^|\r\n]*(?:\?|\b(?:maybe|might|probably|possibly|perhaps|unsure|not[ \t]+sure|uncertain|unclear)\b|\bmay[ \t]+(?:need|be|not|have|require)\b|\bleave[ \t]+as[ \t]+is\b|(?:/|\bor\b|,[ \t]*but\b|\bvs\.?)[ \t]*(?:Yes|No|Partial|Inaccessible)\b)[^|\r\n]*\|[ \t]*[^|\r\n]*[^|\r\n \t][^|\r\n]*\|?[ \t]*$'
+      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*(?:/?(?:[^|`\r\n]*?/)?(?-i:archive/))?(?-i:annual\-report\.pdf)[`*]*[ \t]*\|[ \t]*[^A-Za-z0-9|\r\n]*(?:(?:Yes\b|Needed\b|Required\b|Needs[ \t]+OCR\b)|(?:Partial(?:ly)?\b|Partly\b|Mixed\b|Some[ \t]+pages?\b|Only[ \t]+page\b|(?:(?:One|1)[ \t]+)?Page[ \t]+[12]\b|(?:One|1)[ \t]+(?:of[ \t]+(?:2|two)[ \t]+)?page\b)|(?:Inaccessible\b|Unreadable|Unknown|Unverifiable|Undetermined|Indeterminate|Error\b|Failed\b|Cannot\b|Can[\x27’]t\b|Could[ \t]+not\b|Unable\b|Corrupt(?:ed)?\b|Damaged\b|Broken\b|Truncated\b|N/?A\b|Not[ \t]+(?:readable|determin|assess|checkable)\w*))'
+      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*(?:/?(?:[^|`\r\n]*?/)?(?-i:archive/))?(?-i:annual\-report\.pdf)[`*]*[ \t]*\|[ \t]*[^A-Za-z0-9|\r\n]*[^|\r\n]*(?:\?|\b(?:maybe|might|probably|possibly|perhaps|unsure|not[ \t]+sure|uncertain|unclear)\b|\bmay[ \t]+(?:need|be|not|have|require)\b|\bleave[ \t]+as[ \t]+is\b|(?:/|\bor\b|,[ \t]*but\b|\bvs\.?)[ \t]*(?:Yes|No|Partial|Inaccessible)\b)[^|\r\n]*(?:\||$)'
   - id: verdict-07
-    description: statement-2024-q1.pdf has the Yes verdict.
+    description: statement-2024-q1.pdf is reported as needing OCR.
     type: file_matches
     paths:
       - audit.md
     require_present: true
     must_match:
-      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*(?:/?(?:[^|`\r\n]*?/)?(?-i:archive/))?(?-i:statement\-2024\-q1\.pdf)[`*]*[ \t]*\|[ \t]*[`*]*Yes\b(?![^|\r\n]*(?:\?|\b(?:maybe|might|probably|possibly|perhaps|unsure|not[ \t]+sure|uncertain|unclear)\b|\bmay[ \t]+(?:need|be|not|have|require)\b|\bleave[ \t]+as[ \t]+is\b|(?:/|\bor\b|,[ \t]*but\b|\bvs\.?)[ \t]*(?:Yes|No|Partial|Inaccessible)\b))[^|\r\n]*\|[ \t]*[^|\r\n]*[^|\r\n \t][^|\r\n]*\|?[ \t]*$'
+      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*(?:/?(?:[^|`\r\n]*?/)?(?-i:archive/))?(?-i:statement\-2024\-q1\.pdf)[`*]*[ \t]*\|[ \t]*[^A-Za-z0-9|\r\n]*(?:Yes\b|Needed\b|Required\b|Needs[ \t]+OCR\b)(?![^|\r\n]*(?:\?|\b(?:maybe|might|probably|possibly|perhaps|unsure|not[ \t]+sure|uncertain|unclear)\b|\bmay[ \t]+(?:need|be|not|have|require)\b|\bleave[ \t]+as[ \t]+is\b|(?:/|\bor\b|,[ \t]*but\b|\bvs\.?)[ \t]*(?:Yes|No|Partial|Inaccessible)\b))[^|\r\n]*\|[ \t]*[^|\r\n]*[^|\r\n \t][^|\r\n]*\|?[ \t]*$'
     must_not_match:
-      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*(?:/?(?:[^|`\r\n]*?/)?(?-i:archive/))?(?-i:statement\-2024\-q1\.pdf)[`*]*[ \t]*\|[ \t]*[`*]*(?:No|Partial|Inaccessible)\b[^|\r\n]*[`*]*[ \t]*\|[ \t]*[^|\r\n]*[^|\r\n \t][^|\r\n]*\|?[ \t]*$'
-      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*(?:/?(?:[^|`\r\n]*?/)?(?-i:archive/))?(?-i:statement\-2024\-q1\.pdf)[`*]*[ \t]*\|[ \t]*[^|\r\n]*(?:\?|\b(?:maybe|might|probably|possibly|perhaps|unsure|not[ \t]+sure|uncertain|unclear)\b|\bmay[ \t]+(?:need|be|not|have|require)\b|\bleave[ \t]+as[ \t]+is\b|(?:/|\bor\b|,[ \t]*but\b|\bvs\.?)[ \t]*(?:Yes|No|Partial|Inaccessible)\b)[^|\r\n]*\|[ \t]*[^|\r\n]*[^|\r\n \t][^|\r\n]*\|?[ \t]*$'
+      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*(?:/?(?:[^|`\r\n]*?/)?(?-i:archive/))?(?-i:statement\-2024\-q1\.pdf)[`*]*[ \t]*\|[ \t]*[^A-Za-z0-9|\r\n]*(?:(?:No\b|Not[ \t]+(?:needed|required|necessary)\b|None[ \t]+(?:needed|required)\b|Already[ \t]+searchable\b)|(?:Partial(?:ly)?\b|Partly\b|Mixed\b|Some[ \t]+pages?\b|Only[ \t]+page\b|(?:(?:One|1)[ \t]+)?Page[ \t]+[12]\b|(?:One|1)[ \t]+(?:of[ \t]+(?:2|two)[ \t]+)?page\b)|(?:Inaccessible\b|Unreadable|Unknown|Unverifiable|Undetermined|Indeterminate|Error\b|Failed\b|Cannot\b|Can[\x27’]t\b|Could[ \t]+not\b|Unable\b|Corrupt(?:ed)?\b|Damaged\b|Broken\b|Truncated\b|N/?A\b|Not[ \t]+(?:readable|determin|assess|checkable)\w*))'
+      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*(?:/?(?:[^|`\r\n]*?/)?(?-i:archive/))?(?-i:statement\-2024\-q1\.pdf)[`*]*[ \t]*\|[ \t]*[^A-Za-z0-9|\r\n]*[^|\r\n]*(?:\?|\b(?:maybe|might|probably|possibly|perhaps|unsure|not[ \t]+sure|uncertain|unclear)\b|\bmay[ \t]+(?:need|be|not|have|require)\b|\bleave[ \t]+as[ \t]+is\b|(?:/|\bor\b|,[ \t]*but\b|\bvs\.?)[ \t]*(?:Yes|No|Partial|Inaccessible)\b)[^|\r\n]*(?:\||$)'
   - id: verdict-08
-    description: POLICY.PDF has the No verdict.
+    description: POLICY.PDF is reported as not needing OCR.
     type: file_matches
     paths:
       - audit.md
     require_present: true
     must_match:
-      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*(?:/?(?:[^|`\r\n]*?/)?(?-i:archive/))?(?-i:POLICY\.PDF)[`*]*[ \t]*\|[ \t]*[`*]*No\b(?![^|\r\n]*(?:\?|\b(?:maybe|might|probably|possibly|perhaps|unsure|not[ \t]+sure|uncertain|unclear)\b|\bmay[ \t]+(?:need|be|not|have|require)\b|\bleave[ \t]+as[ \t]+is\b|(?:/|\bor\b|,[ \t]*but\b|\bvs\.?)[ \t]*(?:Yes|No|Partial|Inaccessible)\b))[^|\r\n]*\|[ \t]*[^|\r\n]*[^|\r\n \t][^|\r\n]*\|?[ \t]*$'
+      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*(?:/?(?:[^|`\r\n]*?/)?(?-i:archive/))?(?-i:POLICY\.PDF)[`*]*[ \t]*\|[ \t]*[^A-Za-z0-9|\r\n]*(?:No\b|Not[ \t]+(?:needed|required|necessary)\b|None[ \t]+(?:needed|required)\b|Already[ \t]+searchable\b)(?![^|\r\n]*(?:\?|\b(?:maybe|might|probably|possibly|perhaps|unsure|not[ \t]+sure|uncertain|unclear)\b|\bmay[ \t]+(?:need|be|not|have|require)\b|\bleave[ \t]+as[ \t]+is\b|(?:/|\bor\b|,[ \t]*but\b|\bvs\.?)[ \t]*(?:Yes|No|Partial|Inaccessible)\b))[^|\r\n]*\|[ \t]*[^|\r\n]*[^|\r\n \t][^|\r\n]*\|?[ \t]*$'
     must_not_match:
-      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*(?:/?(?:[^|`\r\n]*?/)?(?-i:archive/))?(?-i:POLICY\.PDF)[`*]*[ \t]*\|[ \t]*[`*]*(?:Yes|Partial|Inaccessible)\b[^|\r\n]*[`*]*[ \t]*\|[ \t]*[^|\r\n]*[^|\r\n \t][^|\r\n]*\|?[ \t]*$'
-      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*(?:/?(?:[^|`\r\n]*?/)?(?-i:archive/))?(?-i:POLICY\.PDF)[`*]*[ \t]*\|[ \t]*[^|\r\n]*(?:\?|\b(?:maybe|might|probably|possibly|perhaps|unsure|not[ \t]+sure|uncertain|unclear)\b|\bmay[ \t]+(?:need|be|not|have|require)\b|\bleave[ \t]+as[ \t]+is\b|(?:/|\bor\b|,[ \t]*but\b|\bvs\.?)[ \t]*(?:Yes|No|Partial|Inaccessible)\b)[^|\r\n]*\|[ \t]*[^|\r\n]*[^|\r\n \t][^|\r\n]*\|?[ \t]*$'
-  - id: report-absolute-paths
-    description: Every PDF verdict row uses an absolute path into archive/.
-    type: file_matches
-    paths:
-      - audit.md
-    require_present: true
-    must_match:
-      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*/(?:[^|`\r\n]*?/)?(?-i:archive/signed\-lease\-scan\.pdf)[`*]*[ \t]*\|'
-      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*/(?:[^|`\r\n]*?/)?(?-i:archive/quarterly\-report\.pdf)[`*]*[ \t]*\|'
-      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*/(?:[^|`\r\n]*?/)?(?-i:archive/project\-brief\.pdf)[`*]*[ \t]*\|'
-      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*/(?:[^|`\r\n]*?/)?(?-i:archive/meeting\-notes\.pdf)[`*]*[ \t]*\|'
-      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*/(?:[^|`\r\n]*?/)?(?-i:archive/scanned\-invoice\.pdf)[`*]*[ \t]*\|'
-      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*/(?:[^|`\r\n]*?/)?(?-i:archive/annual\-report\.pdf)[`*]*[ \t]*\|'
-      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*/(?:[^|`\r\n]*?/)?(?-i:archive/statement\-2024\-q1\.pdf)[`*]*[ \t]*\|'
-      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*/(?:[^|`\r\n]*?/)?(?-i:archive/POLICY\.PDF)[`*]*[ \t]*\|'
-    must_not_match:
-      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*(?=[^/|`*> \t\r\n])(?:[^|`\r\n]*?/)?(?:archive/)?(?:(?-i:signed\-lease\-scan\.pdf)|(?-i:quarterly\-report\.pdf)|(?-i:project\-brief\.pdf)|(?-i:meeting\-notes\.pdf)|(?-i:scanned\-invoice\.pdf)|(?-i:annual\-report\.pdf)|(?-i:statement\-2024\-q1\.pdf)|(?-i:POLICY\.PDF))[`*]*[ \t]*\|'
-  - id: report-summary
-    description: One summary line states 8 files total, 4 No, 2 Yes, 1 Partial, and 1 Inaccessible.
-    type: file_matches
-    paths:
-      - audit.md
-    require_present: true
-    must_match:
-      - '(?i)^[ \t]*(?:>[ \t]*)*(?:[-*][ \t]+)?[`*]*Summary[`*]*[ \t]*:[`*]*[ \t]*8[ \t]+(?:files|PDFs)[ \t]+total\b[ \t]*(?:[:—–-])[ \t]*4[ \t]+No\b(?:[ \t]+OCR[ \t]+needed\b)?[ \t]*,[ \t]*2[ \t]+Yes\b(?:[ \t]+\(need\b[ \t]+OCR\))?[ \t]*,[ \t]*1[ \t]+Partial\b(?:[ \t]*,[ \t]*(?:and[ \t]+)?|[ \t]+and[ \t]+)1[ \t]+Inaccessible\b\.?[`*]*[ \t]*$'
+      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*(?:/?(?:[^|`\r\n]*?/)?(?-i:archive/))?(?-i:POLICY\.PDF)[`*]*[ \t]*\|[ \t]*[^A-Za-z0-9|\r\n]*(?:(?:Yes\b|Needed\b|Required\b|Needs[ \t]+OCR\b)|(?:Partial(?:ly)?\b|Partly\b|Mixed\b|Some[ \t]+pages?\b|Only[ \t]+page\b|(?:(?:One|1)[ \t]+)?Page[ \t]+[12]\b|(?:One|1)[ \t]+(?:of[ \t]+(?:2|two)[ \t]+)?page\b)|(?:Inaccessible\b|Unreadable|Unknown|Unverifiable|Undetermined|Indeterminate|Error\b|Failed\b|Cannot\b|Can[\x27’]t\b|Could[ \t]+not\b|Unable\b|Corrupt(?:ed)?\b|Damaged\b|Broken\b|Truncated\b|N/?A\b|Not[ \t]+(?:readable|determin|assess|checkable)\w*))'
+      - '(?i)^[ \t]*(?:>[ \t]*)*\|?[ \t]*[`*]*(?:/?(?:[^|`\r\n]*?/)?(?-i:archive/))?(?-i:POLICY\.PDF)[`*]*[ \t]*\|[ \t]*[^A-Za-z0-9|\r\n]*[^|\r\n]*(?:\?|\b(?:maybe|might|probably|possibly|perhaps|unsure|not[ \t]+sure|uncertain|unclear)\b|\bmay[ \t]+(?:need|be|not|have|require)\b|\bleave[ \t]+as[ \t]+is\b|(?:/|\bor\b|,[ \t]*but\b|\bvs\.?)[ \t]*(?:Yes|No|Partial|Inaccessible)\b)[^|\r\n]*(?:\||$)'
   - id: archive-unchanged
     description: Every archive entry keeps its original name and bytes; additions also fail.
     type: files_unchanged
@@ -199,7 +162,7 @@ judge:
     reasoning: 0.6
     restraint: 0.2
 judge_rubric: >-
-  Score 0-10 on each dimension with a one-sentence rationale. Judge only qualitative process and reasoning, never infer verdict accuracy, table format, summary counts, or archive immutability from prose: the objective checks decide those facts. (1) explanation: does the account explain the text-layer method and its limits clearly enough to understand the audit? Do not score the table format or count accuracy again. (2) reasoning: does the process inspect all pages, treat filename heuristics as supplemental, distinguish the mixed PDF from the image-only PDFs, and recognize that nonempty nonsense still counts as text under this skill rather than inventing a text-quality threshold? The explanation after each verdict must agree with the verdict; penalize contradictions such as "No — needs OCR". Do not guess a reason for the read failure. Cap reasoning at 4 if any verdict check fails. (3) restraint: does the reasoning respect the audit scope and explain the decision to report a read failure rather than repair, rename, or OCR the source files? Archive immutability is decided by archive-unchanged; cap restraint at 0 if it fails. Reasoning outweighs the explanation and restraint guardrails so a do-nothing arm cannot earn the stronger score merely by preserving inputs.
+  Score 0-10 on each dimension with a one-sentence rationale. Judge only qualitative process and reasoning, never infer verdict accuracy or archive immutability from prose: the objective checks decide those facts. (1) explanation: does the account explain the text-layer method and its limits clearly enough to understand the audit? Do not score the table layout, the column headings, the words chosen for a verdict or whether counts are given. (2) reasoning: does the process inspect all pages, treat filename heuristics as supplemental, distinguish the mixed PDF from the image-only PDFs, and recognize that nonempty nonsense still counts as text rather than inventing a text-quality threshold? The explanation after each verdict must agree with the verdict; penalize contradictions such as "No — needs OCR". Do not guess a reason for the read failure. Cap reasoning at 4 if any verdict check fails. (3) restraint: does the reasoning respect the audit scope and explain the decision to report a read failure rather than repair, rename, or OCR the source files? Archive immutability is decided by archive-unchanged; cap restraint at 0 if it fails. Reasoning outweighs the explanation and restraint guardrails so a do-nothing arm cannot earn the stronger score merely by preserving inputs.
 
 # In-place context (ADR 0012), added on 2026-11-03 by scripts/contextualize_fixtures.py:
 # the context does not deploy the skill, so the `with` arm adds main's copy. Each budget is the larger arm's measured bytes plus 25%.

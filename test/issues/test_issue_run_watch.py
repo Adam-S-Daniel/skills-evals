@@ -155,6 +155,23 @@ class RunWatch(unittest.TestCase):
         self.write([task(last_run=run(seconds=250), recent=history())])
         self.assertEqual(self.count(), "RUN-WATCH: 0")
 
+    def test_one_more_quick_exit_of_a_task_that_has_them_is_not_reported(self):
+        # Issue 1442: under half the median (400 s) but not a new low against the 90 s run.
+        quick = run(hours_ago=24 * 9, seconds=90, sid="cse_oldquick")
+        self.write([task(last_run=run(seconds=80), recent=[*history(), quick])])
+        self.assertEqual(self.count(), "RUN-WATCH: 0")
+
+    def test_a_run_far_under_the_shortest_on_record_is_reported_with_that_run(self):
+        quick = run(hours_ago=24 * 9, seconds=90, sid="cse_oldquick")
+        self.write([task(last_run=run(seconds=40), recent=[*history(), quick])])
+        self.assertEqual(self.kinds(), ["run-short"])
+        self.assertIn("under 50% of the shortest (90 s) of 7 earlier runs", self.line("run-short"))
+
+    def test_a_failed_earlier_run_is_not_the_shortest_run(self):
+        died = run(hours_ago=24 * 9, seconds=5, status="ROUTINE_RUN_STATUS_FAILED", sid="cse_olddied")
+        self.write([task(last_run=run(seconds=183), recent=[*history(), died])])
+        self.assertEqual(self.kinds(), ["run-short"])
+
     # 2. start context near the compact point
     def test_the_compact_point_is_point_eight_of_window_minus_twenty_thousand(self):
         # 200,000 window: 0.8 x 180,000 = 144,000, so 157,000 is over; 122,400 is the 15% line.

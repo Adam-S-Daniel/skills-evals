@@ -19,7 +19,7 @@ goes stale. If a measurement needs quiet, subtract the refresh's own use instead
 of pausing it. `fire_trigger` still runs a disabled task, which can bridge a gap
 until the owner switches it back on.
 
-Model: the thread runs on Opus 5.5 whatever the task page says. A project task
+Model: the thread runs on the project's model, Opus, whatever the task page says. A project task
 runs as a project thread on the project's model (on 2026-11-10 a project task
 set to Sonnet 5.5 ran Opus, on 2026-11-14 a Haiku 5.5 setting left its thread
 on Opus, and on 2026-11-18 a Sonnet 5.5 setting ran Opus again), and a task
@@ -55,6 +55,11 @@ output small: no README reads, no listings, no `add_repo` other than the first.
    the 2026-11-25 Haiku worker left three trigger rows out of arg 1 (so the
    build stopped and their fires went unledgered), under Adam's 2026-11-18 rule
    that a Haiku step which skips work moves to Sonnet.
+   When `grep -rl --include='*.jsonl' '"tool_use"' ~/.claude/projects` prints nothing, this container saves no
+   transcripts: give step 1's "No transcripts" part to two Sonnet workers of its own, one per
+   copy, in the same message as B and C. Run the `--changed` form yourself once both return
+   (each reports its call's `total`; get the unfiltered one with one `limit: 1` call), then
+   start worker A with step 3 only.
 4. Then one Agent call, `model: "sonnet"`, `run_in_background: false`, with
    the worker brief for README steps 0 (every attach and clone not yet done,
    including adam-agentskills-private's `persistent/eval-results` branch beside
@@ -82,6 +87,15 @@ output small: no README reads, no listings, no `add_repo` other than the first.
    Fleet worker's queue stalls nobody reads it; on 2026-12-09 two such alarms
    (skills-evals#1310 and #1311) sat unread until Adam noticed 46 open issues on
    2026-12-11.
+   In the same Bash call as the first of these helpers (or on its own when both counts are 0), run
+   `python3 -I dashboard/refresh/guidance_loaded.py <value>` with the same exports. `<value>` is the
+   8-character value of the `fleet-guidance check value:` line this session was given when it started,
+   or `none` if it was given none. Answer from what you were given and never look the value up: the
+   helper compares it with the installed file, and a value read from there would hide the fault. When it prints
+   `GUIDANCE: 1`, send `$REFRESH_WORK/guidance_loaded.txt` to the coordinator with
+   `message_coordinator` (one call); with 0, do nothing. Why: from 2026-12-23 new project threads
+   ran without the fleet guidance for a day and nothing said so, because the hooks that record a
+   load had stopped with it (_agent-guidance#854). This thread is a new project thread every day.
 7. In one message, update the checklist to done and resolve the thread. Post nothing
    unless step 5 needs Adam.
 

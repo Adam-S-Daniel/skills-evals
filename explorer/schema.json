@@ -778,6 +778,10 @@
          }
         ]
        },
+       "cancel_reason": {
+        "description": "Why a cancelled run is expected: `replaced` by a newer run of its concurrency group, or `refused` by the allowance guard or the eval pause. Null for every other run, an unexplained cancellation included.",
+        "enum": ["replaced", "refused", null]
+       },
        "event": {
         "anyOf": [
          {
@@ -829,6 +833,7 @@
        }
       },
       "required": [
+       "cancel_reason",
        "conclusion",
        "created_at",
        "event",
@@ -1374,6 +1379,10 @@
         ]
        },
        "invocations": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "sessions": {
         "type": "integer",
         "minimum": 0
        },
@@ -3158,6 +3167,10 @@
          "type": "integer",
          "minimum": 0
         },
+        "sessions": {
+         "type": "integer",
+         "minimum": 0
+        },
         "reads": {
          "type": "integer",
          "minimum": 0
@@ -3936,6 +3949,12 @@
           ]
          },
          "invocations": {
+          "type": [
+           "integer",
+           "null"
+          ]
+         },
+         "sessions": {
           "type": [
            "integer",
            "null"

@@ -62,7 +62,6 @@ Usage: DASHBOARD_HOME=<private dashboard folder> python3 -I dashboard/refresh/ru
 """
 import json
 import os
-import statistics
 import sys
 import tempfile
 from dataclasses import dataclass
@@ -82,9 +81,16 @@ COMPACT_RESERVE = 20_000
 STALE_FACTOR = 2
 # A cron's cadence is its longest wait between two fires in this many days from `checked_at`.
 CRON_DAYS = 366
-# A run shorter than this share of the task's own median run length, with at least MIN_SAMPLES
-# earlier completed runs to take the median from, ended early. A heuristic for a run that ends early
-# with no error status; healthy runs of a task vary a lot (3 to 6 minutes for the Fleet worker).
+# A run shorter than this share of the task's own shortest earlier completed run, with at least
+# MIN_SAMPLES earlier completed runs, is a new low by a clear margin and is reported once: a heuristic
+# for a run that ends early with no error status. A task that stops at a start check (nothing due, a
+# held fire, no new release) has quick exits in its history, so one more is not a finding, and a
+# reported low joins that history, so the same task cannot report at every quick exit.
+# Basis, 2026-12-21, from the completed runs in the refresh's input for 2026-12-15 to 2026-12-21
+# (the three tasks with five or more, 20 runs): nine healthy runs set a new low, between 0.56 and
+# 0.95 of the shortest run before them, and one run was a real change (87 s against 468 s, 0.19).
+# 0.5 sits between. The rule before this one, half the median, reported two healthy quick exits on
+# its first day (issue 1442).
 SHORT_RUN_FRACTION = 0.5
 MIN_SAMPLES = 5
 # Send a finding again only after this long, if it is still there.
@@ -323,9 +329,9 @@ def check_task(task: object, checked: datetime, history: dict[str, list[dict]] |
         elif status == OK_STATUS and run.get("finished_at"):
             length = (parse_time(run["finished_at"]) - fired).total_seconds()
             earlier = durations([r for r in recent if r.get("fired_at") != run["fired_at"]])
-            if len(earlier) >= MIN_SAMPLES and length < SHORT_RUN_FRACTION * statistics.median(earlier):
+            if len(earlier) >= MIN_SAMPLES and length < SHORT_RUN_FRACTION * min(earlier):
                 found.append(finding(tid, name, "run-short", f"last run ended after {int(length)} s, under "
-                                     f"{int(SHORT_RUN_FRACTION * 100)}% of the median {int(statistics.median(earlier))} s "
+                                     f"{int(SHORT_RUN_FRACTION * 100)}% of the shortest ({int(min(earlier))} s) "
                                      f"of {len(earlier)} earlier runs; its status is succeeded, "
                                      f"so read its session", run_id))
         tokens = task.get("start_context_tokens")

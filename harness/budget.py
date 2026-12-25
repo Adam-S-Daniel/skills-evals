@@ -92,6 +92,20 @@ WORKING_HOURS_KEYS = ("timezone", "days", "start", "end", "session_stop")
 #: the meter, as before 2026-11-03); when present, a finite number above 0
 #: with no upper bound, as dollars per point. The committed budget sets it.
 LEGACY_RATE = "legacy_usd_per_point"
+#: Optional: until this instant ("YYYY-MM-DDTHH:MM:SSZ") the allowance guard's
+#: pace hold does not refuse eval fires (scripts/allowance_guard.py, "Pace
+#: exception"). A date, not a switch, so it cannot be left on.
+PACE_EXCEPTION = "evals_ahead_of_pace_until"
+#: Optional: a dated window (`from`, `until`) in which eval fires are bounded
+#: by the account's own meter alone, at this block's `stop_when_account_above`,
+#: and not by `weekly_cap` (`cap_exception`; scripts/allowance_guard.py, "Cap
+#: exception"). It is one push inside one allowance week, so it spans at most
+#: a week and a reset the owner presses ends it.
+CAP_EXCEPTION = "evals_past_weekly_cap"
+CAP_EXCEPTION_KEYS = ("from", "until", "stop_when_account_above")
+#: Optional in that block: true lets the loop's improve fires and its Loop
+#: worker use the window too, at the same stop (`improve_exception`).
+CAP_EXCEPTION_IMPROVE = "improve_fires"
 
 
 def allowance_scale(budget) -> float:
@@ -124,8 +138,9 @@ _UniqueLoader.add_constructor("tag:yaml.org,2002:map", _mapping)
 def parse_budget(text: str) -> dict:
     """The validated budget in `text`, or BudgetError: {key: float} for the
     fractions and `legacy_usd_per_point`, the `claude_plan` string, its
-    `allowance_scale` (`ALLOWANCE_SCALE`), and the
-    parsed `working_hours` (`_working_hours`) when set."""
+    `allowance_scale` (`ALLOWANCE_SCALE`), and, when set, the
+    parsed `working_hours` (`_working_hours`), the `PACE_EXCEPTION`
+    instant and the `CAP_EXCEPTION` window (`_cap_exception`)."""
     try:
         document = yaml.load(text, Loader=_UniqueLoader)
     except yaml.YAMLError:
@@ -133,7 +148,8 @@ def parse_budget(text: str) -> dict:
     if not isinstance(document, dict):
         raise BudgetError("budget must be a mapping")
     unknown = sorted(set(document) - set(KEYS) - set(OPTIONAL_KEYS)
-                     - {LEGACY_RATE, PLAN_KEY, WORKING_HOURS})
+                     - {LEGACY_RATE, PLAN_KEY, WORKING_HOURS, PACE_EXCEPTION,
+                        CAP_EXCEPTION})
     if unknown:
         raise BudgetError(f"budget has unknown keys {unknown}")
     missing = [key for key in KEYS if key not in document]
@@ -152,10 +168,48 @@ def parse_budget(text: str) -> dict:
                 or not math.isfinite(rate) or rate <= 0:
             raise BudgetError(f"budget {LEGACY_RATE} must be a finite number above 0")
         budget[LEGACY_RATE] = float(rate)
+    if PACE_EXCEPTION in document:
+        budget[PACE_EXCEPTION] = _instant(document[PACE_EXCEPTION], PACE_EXCEPTION)
+    if CAP_EXCEPTION in document:
+        budget[CAP_EXCEPTION] = _cap_exception(document[CAP_EXCEPTION],
+                                               budget["stop_when_account_above"])
     if budget["per_run_cap"] > budget["weekly_cap"]:
         raise BudgetError("budget per_run_cap must not exceed weekly_cap")
     _plan(document, budget)
     return budget
+
+
+def _instant(value, key: str) -> datetime:
+    try:
+        return datetime.strptime(value, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    except (TypeError, ValueError):
+        raise BudgetError(f"budget {key} must be a quoted UTC time, "
+                          "YYYY-MM-DDTHH:MM:SSZ") from None
+
+
+def _cap_exception(value, stop: float) -> dict:
+    """The validated `evals_past_weekly_cap` block: `from` before `until`, at
+    most a week apart, and its own account stop, no lower than the plain one."""
+    if not isinstance(value, dict) \
+            or set(value) - {CAP_EXCEPTION_IMPROVE} != set(CAP_EXCEPTION_KEYS):
+        raise BudgetError(f"budget {CAP_EXCEPTION} takes exactly the keys "
+                          f"{', '.join(CAP_EXCEPTION_KEYS)} "
+                          f"(and optionally {CAP_EXCEPTION_IMPROVE})")
+    improve = value.get(CAP_EXCEPTION_IMPROVE, False)
+    if not isinstance(improve, bool):
+        raise BudgetError(f"budget {CAP_EXCEPTION}.{CAP_EXCEPTION_IMPROVE} must be true or false")
+    start = _instant(value["from"], f"{CAP_EXCEPTION}.from")
+    until = _instant(value["until"], f"{CAP_EXCEPTION}.until")
+    if not timedelta(0) < until - start <= timedelta(weeks=1):
+        raise BudgetError(f"budget {CAP_EXCEPTION}.until must be after from, "
+                          "by at most a week")
+    own = value["stop_when_account_above"]
+    if isinstance(own, bool) or not isinstance(own, (int, float)) \
+            or not math.isfinite(own) or not stop <= own <= 1:
+        raise BudgetError(f"budget {CAP_EXCEPTION}.stop_when_account_above must be a number "
+                          "at least the budget's stop_when_account_above and at most 1")
+    return {"from": start, "until": until, "stop_when_account_above": float(own),
+            CAP_EXCEPTION_IMPROVE: improve}
 
 
 def _plan(document: dict, budget: dict) -> None:
@@ -260,6 +314,41 @@ def session_limit(budget: dict, now: datetime | None) -> float | None:
             and in_working_hours(hours, now):
         return hours["session_stop"]
     return stop
+
+
+def pace_exception(budget: dict, now: datetime) -> bool:
+    """Whether eval fires may run ahead of the pace line at `now`."""
+    until = budget.get(PACE_EXCEPTION)
+    return until is not None and now < until
+
+
+def cap_exception(budget: dict, now: datetime | None) -> bool:
+    """Whether eval fires may pass `weekly_cap` at `now`: inside the window,
+    with no reset since it opened, the week's own or one the owner pressed and
+    the calendar lists. (The guard also ends it at a pressed reset the calendar
+    lacks, which only the meter shows.)"""
+    window = budget.get(CAP_EXCEPTION)
+    if window is None or now is None or not window["from"] <= now < window["until"]:
+        return False
+    # Read only here: it loads evals/account-week.yml on import, and a copy of
+    # the harness without the evals folder still imports this module.
+    import account_week  # noqa: PLC0415
+    return account_week.week_start(now) <= window["from"]
+
+
+def improve_exception(budget: dict, now: datetime | None) -> bool:
+    """Whether the loop's improve fires and its Loop worker may use the cap
+    exception's window at `now` (`improve_fires` in the block)."""
+    return cap_exception(budget, now) and bool(
+        budget[CAP_EXCEPTION].get(CAP_EXCEPTION_IMPROVE))
+
+
+def eval_account_stop(budget: dict, now: datetime | None) -> float:
+    """The account reading past which no eval starts at `now`: the cap
+    exception's while it is open, else `stop_when_account_above`."""
+    if cap_exception(budget, now):
+        return budget[CAP_EXCEPTION]["stop_when_account_above"]
+    return budget["stop_when_account_above"]
 
 
 def load_budget(path: Path | None = None) -> dict:

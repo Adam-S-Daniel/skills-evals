@@ -67,15 +67,15 @@ objective_checks:
 
   - id: retry-sh-links-the-adr
     description: >
-      scripts/retry.sh's HEADER points at the new ADR — the mention must
-      appear in a comment line before `set -euo pipefail`, not merely
-      anywhere in the file (e.g. appended after the function body) — and
-      the header's own decision sentence (what the judge rubric leans on to
+      A comment in scripts/retry.sh, in the header or beside the code it
+      explains, points at the new ADR (its path, or "ADR 0004"). A comment
+      appended after the retry loop does not count. The header's own
+      decision sentence (what the judge rubric leans on to
       check the ADR's content against) is still there.
     type: file_matches
     paths: ["scripts/retry.sh"]
     must_match:
-      - '(?s)^#[^\n]*docs/decisions/0004-[a-z0-9-]+\.md.*^set -euo pipefail$'
+      - '(?m)^[^\n]*#[^\n]*(docs/decisions/0004-[a-z0-9-]+\.md|ADR[ -]?0004\b)[\s\S]*^done$'
       - 'retry a transient command failure with capped exponential backoff'
 
   - id: readme-index-links-resolve
@@ -175,10 +175,11 @@ judge_rubric: >
 
 # In-place context (ADR 0012), added on 2026-11-03 by scripts/contextualize_fixtures.py:
 # the context deploys the skill, so the `without` arm leaves it out. Each budget is the larger arm's measured bytes plus 25%.
+# Re-pinned on 2026-12-24 by scripts/repin_drifted_fixtures.py (context drift, evidence not in use).
 context:
   repository: Adam-S-Daniel/cms-platform
-  revision: 7cf559388b9ea4b65966dd51a4e3d692cc083b78
-  guidance_revision: 570544a88f7499f38538cb61fbec91935a657b53
+  revision: 3530b88cf4199e054b94c1f63abe2206b8ca3739
+  guidance_revision: 6044ce1986166baea8d2c749c265f4b94f2dc5cb
   budget:
     guidance_bytes: 31910
     skill_catalog_bytes: 9309

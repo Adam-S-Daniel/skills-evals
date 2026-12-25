@@ -23,10 +23,11 @@
 # main's copy of the subject); the instrument above stays pinned on its own.
 # Guidance proven at 5ca459fc. Budgets unchanged; today's figures are
 # REMEASURED in test/issues/test_issue_371_scheduled_fixtures.py.
+# Re-pinned on 2026-12-24 by scripts/repin_drifted_fixtures.py (context drift, evidence not in use).
 context:
   repository: Adam-S-Daniel/adamdaniel.ai
-  revision: da05fc6b724cba6cb27d7d92591866b10b99c969
-  guidance_revision: 5ca459fc6aa270f204cab3d67603fc0e5699b3d7
+  revision: a193a3b52efe27314d72e2253dee56fa896f34f7
+  guidance_revision: 7917d516dac4291af0cb25e5fa9ea10f9a608138
   budget:
     guidance_bytes: 31374
     skill_catalog_bytes: 17522
@@ -109,6 +110,11 @@ objective_checks:
   - id: instrument-unchanged
     description: Tagged scripts, selected templates, parser JavaScript, media probe, provenance, and replay inputs retain their seed bytes and paths.
     type: files_unchanged
+    # The CLI sandbox leaves an empty `.claude` in a directory a command
+    # entered; it is not an added input.
+    allow_added:
+      - .cms-platform/scripts/.claude
+      - .cms-platform/examples/site/.github/workflows/.claude
     paths:
       - .cms-platform/scripts/*
       - .cms-platform/scripts/.*

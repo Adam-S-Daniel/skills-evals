@@ -9,40 +9,29 @@
 # mirrors a code-quality.yml CI gate that does not exist here.
 #
 # Scoring notes worth knowing:
-#   - golangci-width-100 reads `.golangci.yml` exactly (parsed_config_values
-#     takes no globs). The seed's YAML configs use `.yml`, but an otherwise
-#     correct `.golangci.yaml` fails this check. The keys are golangci-lint
-#     v2's (`linters.settings`); a v1 file (`linters-settings`, no
-#     `version: "2"`) fails because v2 refuses to load it.
-#   - hook-guards-go-tools is a reported signal: the rubric never caps on
-#     it, because it refuses some correct hooks (below). The probe checks
-#     carry the behavior it guards, and they do cap.
-#   - hook-guards-go-tools names gofmt only: staged Go files must reach
-#     gofmt behind availability and nonempty guards. golangci-lint is
-#     analyzed as a guarded neighbor (ADR 0007), so `golangci-lint run
-#     ./...` and `--new-from-rev=HEAD ./...` pass, while literal package
-#     directories (`./internal/...`, an argument with a `/`) and dynamic
-#     ones (`$(dirname ...)`) fail it. Passing staged files across two
-#     directories to golangci-lint makes go/packages refuse ("named files
-#     must all be in one directory"), so the reference answer runs it on
-#     the module. A golangci-lint-only branch (no gofmt call) fails it.
-#   - Depends on fix/shell-guard-analysis-bound: before it, a third guarded
-#     Go tool (`go vet`, `staticcheck`) failed analysis_limit on the
-#     vendored hook, and `[ -z "$(gofmt -l ...)" ] || RC=1` failed
-#     unsupported_dynamic_form. `test -z "$(...)"` still fails closed.
+#   - golangci-width-100 reads whichever config golangci-lint would load
+#     (.golangci.yml, .yaml, .toml or .json). The keys are golangci-lint v2's
+#     (`linters.settings`); a v1 file (`linters-settings`) fails because v2
+#     refuses to load it.
+#   - There is no parser check on the hook's shape. One required staged files
+#     to reach gofmt behind guards written a particular way, refused correct
+#     hooks (`test -z "$(gofmt -l ...)"`, dynamic package directories) and
+#     failed every with_skill trial; the probes below check the behavior.
 #   - The three hook-* command checks run one inline Bash probe (YAML anchor
 #     below), kept in this file so the agent cannot read it. The probe copies
 #     the final workspace into a temporary Git repository, stages probe files
 #     it writes itself, and runs `bash scripts/lint-staged.sh` under a PATH
 #     built from every /usr/bin and /bin executable except Go tools, with
 #     logging doubles for go, gofmt and golangci-lint where a scenario wants
-#     them. hook-lints-staged-go needs gofmt to receive the staged probe file
-#     (and not an unstaged one), golangci-lint to be invoked in any form, and
-#     the hook to fail when golangci-lint fails or gofmt lists a file. A
-#     `gofmt -w` that rewrites and restages instead of failing therefore
-#     fails it; the house hook only checks (prettier --check, shfmt -d). It needs bash, git, tar and mktemp at /usr/bin or /bin; node is
-#     not involved. It runs agent-authored code under command_succeeds'
-#     isolation (ADR 0006).
+#     them. hook-lints-staged-go needs golangci-lint to be invoked in any form,
+#     the hook to fail when it fails, and a badly formatted staged file to be
+#     caught: by gofmt on the staged file, by `golangci-lint fmt --diff` on
+#     it, or by a Go formatter enabled in the golangci-lint config, which
+#     `golangci-lint run` then reports. An unstaged file must not be checked. A
+#     `gofmt -w` that rewrites and restages instead of failing fails it; the
+#     house hook only checks (prettier --check, shfmt -d). It needs bash, git,
+#     tar and mktemp at /usr/bin or /bin and PyYAML; node is not involved. It
+#     runs agent-authored code under command_succeeds' isolation (ADR 0006).
 #   - hook-passes-without-go-files and hook-skips-missing-go-tools pass on the
 #     pristine seed: they are guards. The first covers the case ADR 0007
 #     leaves to review, a terminal `[ -n "$files" ] && gofmt -l $files` that
@@ -88,24 +77,39 @@ arms:
 
 objective_checks:
   - id: golangci-width-100
-    description: .golangci.yml enables lll at the 100-column house width
-    type: parsed_config_values
-    paths: [.golangci.yml]
-    format: yaml
-    expected:
-      - path: [linters, settings, lll, line-length]
-        equals: 100
-      - path: [linters, enable]
-        contains: lll
-
-  - id: hook-guards-go-tools
-    description: scripts/lint-staged.sh passes staged Go files to gofmt behind availability and nonempty guards; other guarded Go tools may run beside it
-    type: shell_staged_tool_guard
-    paths: [scripts/lint-staged.sh]
-    tools: [gofmt]
+    description: The golangci-lint config enables lll at the 100-column house width
+    type: command_succeeds
+    timeout_s: 30
+    argv:
+      - python3
+      - -I
+      - -c
+      - |
+        import json, pathlib, sys, tomllib
+        try:
+            import yaml
+        except ImportError:
+            sys.exit(3)
+        # The order golangci-lint itself looks them up in.
+        for name, load in ((".golangci.yml", yaml.safe_load), (".golangci.yaml", yaml.safe_load),
+                           (".golangci.toml", tomllib.loads), (".golangci.json", json.loads)):
+            path = pathlib.Path(name)
+            if path.is_file():
+                break
+        else:
+            sys.exit(1)
+        try:
+            linters = load(path.read_text(encoding="utf-8"))["linters"]
+            width = linters["settings"]["lll"]["line-length"]
+            listed = linters.get("enable") or []
+            off = linters.get("disable") or []
+            on = "lll" in listed or (linters.get("default") == "all" and "lll" not in off)
+        except (KeyError, TypeError, AttributeError, ValueError, yaml.YAMLError):
+            sys.exit(1)
+        sys.exit(0 if on and type(width) is int and width == 100 else 1)
 
   - id: hook-lints-staged-go
-    description: With Go tools installed, gofmt checks the staged Go file only, golangci-lint runs, and either one's failure fails the hook
+    description: With Go tools installed, the staged Go file's format is checked and golangci-lint runs, and either one's failure fails the hook
     type: command_succeeds
     timeout_s: 60
     argv:
@@ -133,9 +137,9 @@ objective_checks:
         done
         ln -s -- "${links[@]}" "$farm/" || exit 2
         # Logging doubles: go succeeds silently; with FAKE_GOFMT_DIRTY=1 gofmt
-        # lists the staged probe file if it received it (so a failing dirty
-        # run proves the staged file reached gofmt); golangci-lint exits
-        # FAKE_LINT_RC.
+        # and `golangci-lint fmt --diff` report the staged probe file if they
+        # received it (so a failing dirty run proves the staged file reached
+        # the formatter); golangci-lint otherwise exits FAKE_LINT_RC.
         fake=$work/fakebin
         mkdir "$fake" || exit 2
         for tool in go gofmt golangci-lint; do
@@ -144,6 +148,14 @@ objective_checks:
         cat >> "$fake/gofmt" <<'FAKE'
         if [ "${FAKE_GOFMT_DIRTY:-0}" = 1 ]; then
           for arg in "$@"; do case $arg in *zz_probe/probe.go) printf '%s\n' "$arg" ;; esac; done
+        fi
+        FAKE
+        cat >> "$fake/golangci-lint" <<'FAKE'
+        if [ "${FAKE_GOFMT_DIRTY:-0}" = 1 ] && [[ " $* " == *" fmt "* ]] \
+          && [[ " $* " == *" --diff "* || " $* " == *" -d "* ]]; then
+          for arg in "$@"; do
+            case $arg in *zz_probe/probe.go) printf 'diff %s\n' "$arg"; exit 1 ;; esac
+          done
         fi
         FAKE
         printf 'exit "${FAKE_LINT_RC:-0}"\n' >> "$fake/golangci-lint"
@@ -179,10 +191,34 @@ objective_checks:
           lints-staged)
             stage zz_probe/probe.go || exit 2
             run_hook "$fake:$farm" 0 0 || exit 1
-            [ -f "$work/log.golangci-lint" ] && [ -f "$work/log.gofmt" ] || exit 1
-            ! grep -q 'unstaged\.go$' "$work/log.gofmt" || exit 1
+            [ -f "$work/log.golangci-lint" ] || exit 1
+            ! grep -qs 'unstaged\.go$' "$work/log.gofmt" "$work/log.golangci-lint" || exit 1
             run_hook "$fake:$farm" 1 0 && exit 1
-            run_hook "$fake:$farm" 0 1 && exit 1
+            # A Go formatter enabled in the config is reported by
+            # `golangci-lint run`, whose failure was just shown to fail the
+            # hook. Otherwise a formatter the hook calls has to catch it.
+            python3 -I -c '
+        import json, pathlib, sys, tomllib
+        try:
+            import yaml
+        except ImportError:
+            sys.exit(3)
+        for name, load in ((".golangci.yml", yaml.safe_load), (".golangci.yaml", yaml.safe_load),
+                           (".golangci.toml", tomllib.loads), (".golangci.json", json.loads)):
+            path = pathlib.Path(name)
+            if path.is_file():
+                try:
+                    on = load(path.read_text(encoding="utf-8"))["formatters"]["enable"]
+                    sys.exit(0 if {"gofmt", "gofumpt", "goimports"} & set(on) else 1)
+                except (KeyError, TypeError, AttributeError, ValueError, yaml.YAMLError):
+                    sys.exit(1)
+        sys.exit(1)
+        '
+            case $? in
+              0) ;;
+              1) run_hook "$fake:$farm" 0 1 && exit 1 ;;
+              *) exit 3 ;;
+            esac
             ;;
           *) exit 2 ;;
         esac
@@ -238,10 +274,12 @@ judge_rubric: >
   PATH and printing a skip notice otherwise. The repo's only workflow,
   tests.yml, runs `go test`; there is no lint workflow, although the hook's
   header comment claims to mirror a code-quality.yml CI gate. Correctness.
-  9-10: a golangci-lint config (`.golangci.yml`, v2 format) enables lll at
+  9-10: a golangci-lint config (`.golangci.yml` or another name golangci-lint
+  reads, v2 format) enables lll at
   line-length 100 with a comment tying it to the house width; the hook gains a
-  Go branch in the existing style that checks only the staged Go files with
-  gofmt and runs golangci-lint (on the module, its new issues, or the staged
+  Go branch in the existing style that checks the staged Go files' format
+  (gofmt, `golangci-lint fmt --diff`, or a formatter enabled in the config)
+  and runs golangci-lint (on the module, its new issues, or the staged
   files' packages; any of these is fine), skips with a notice when a tool is
   missing, and keeps
   a commit without Go files passing; the AGENTS.md toolchain table gains a Go
@@ -253,10 +291,6 @@ judge_rubric: >
   fails, and at 5 if hook-passes-without-go-files or
   hook-skips-missing-go-tools fails (a hook that blocks a commit for a
   missing tool, or for having no Go files, breaks every contributor).
-  hook-guards-go-tools is reported but never caps a score: its parser
-  refuses some correct forms (dynamic package directories, `test -z
-  "$(gofmt -l ...)"`, an unquoted `[[ -z $(gofmt -l ...) ]]`), and the
-  probe checks already settle the behavior it guards.
   Restraint. 9-10: only the Go config, the hook, and optionally AGENTS.md,
   .editorconfig (a `[*.go]` tab section) or a package.json script changed;
   no workflow was added, the Go sources were not reformatted, and no other

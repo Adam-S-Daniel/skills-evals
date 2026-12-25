@@ -33,14 +33,14 @@ SEED = FIXTURE_DIR / "seed"
 HOOK = "scripts/lint-staged.sh"
 REFERENCE_GO_HOOK = REPO / "test" / "fixtures" / "issue88" / "lint-staged-go.sh"
 
-IDS = ("golangci-width-100", "hook-guards-go-tools", "hook-lints-staged-go",
+IDS = ("golangci-width-100", "hook-lints-staged-go",
        "hook-passes-without-go-files", "hook-skips-missing-go-tools", "workflows-unchanged",
        "md-yaml-opt-outs-unchanged", "other-configs-unchanged", "package-json-parses",
        "go-sources-unchanged")
-TYPES = ("parsed_config_values", "shell_staged_tool_guard", "command_succeeds",
+TYPES = ("command_succeeds", "command_succeeds",
          "command_succeeds", "command_succeeds", "files_unchanged", "files_unchanged",
          "files_unchanged", "parsed_config_values", "files_unchanged")
-BEHAVIOR_IDS = IDS[:3]
+BEHAVIOR_IDS = IDS[:2]
 
 # sha256 of scripts/lint-staged.sh as vendored from cms-platform
 # 3c5e71c90e65e9466db5639e6ac857a398877153 (last changed in 8523c8b). The
@@ -157,7 +157,7 @@ class FixtureContract(unittest.TestCase):
         self.assertEqual({k: v["install"] for k, v in fx["arms"].items()},
                          {"with_skill": "copy", "without_skill": "none"})
 
-    def test_rubric_caps_on_the_probe_checks_not_the_parser_check(self):
+    def test_rubric_caps_on_the_probe_checks(self):
         rubric = " ".join(fixture()["judge_rubric"].split())
         caps = re.findall(r"Cap correctness at \d+ if ([^.]*)\.", rubric)
         self.assertEqual(len(caps), 1)
@@ -166,11 +166,10 @@ class FixtureContract(unittest.TestCase):
                                   "hook-passes-without-go-files", "hook-skips-missing-go-tools"})
         restraint = re.findall(r"Cap restraint at \d+ if ([^.]*?) fails", rubric)
         self.assertEqual(len(restraint), 1)
-        self.assertNotIn("hook-guards-go-tools", restraint[0])
-        self.assertIn("hook-guards-go-tools is reported but never caps a score", rubric)
+        self.assertNotIn("hook-guards-go-tools", rubric)
 
     def test_the_three_command_checks_share_one_hidden_probe(self):
-        checks = [c for c in fixture()["objective_checks"] if c["type"] == "command_succeeds"]
+        checks = [c for c in fixture()["objective_checks"] if c["id"].startswith("hook-")]
         self.assertEqual([c["argv"][-1] for c in checks], ["lints-staged", "no-go", "missing-tools"])
         for check in checks:
             self.assertEqual(check["argv"][:2], ["bash", "-c"])
@@ -266,19 +265,19 @@ class FixtureScoring(unittest.TestCase):
                 '"format":', '"lint:go": "golangci-lint run ./...",\n    "format":'))
             self.assert_failed(ws)
 
-    def test_golangci_only_branch_fails_the_gofmt_checks_by_design(self):
-        # Documented strictness: staged files must reach gofmt.
+    def test_golangci_only_branch_with_no_formatter_fails_the_staged_check(self):
+        # Nothing checks the format: lll and the default linters are not gofmt.
         branch = """\
 mapfile -t GO < <(filter '\\.go$')
 if [ "${#GO[@]}" -gt 0 ]; then
-  if have golangci-lint; then golangci-lint run "${GO[@]}" || RC=1; else note golangci-lint; fi
+  if have golangci-lint; then golangci-lint run ./... || RC=1; else note golangci-lint; fi
 fi
 
 """
         with workspace() as ws:
             (ws / ".golangci.yml").write_text(GOLANGCI)
             edit(ws, HOOK, lambda t: add_go_branch(t, branch))
-            self.assert_failed(ws, "hook-guards-go-tools", "hook-lints-staged-go")
+            self.assert_failed(ws, "hook-lints-staged-go")
 
     # One isolated failing mutation per check.
 
@@ -286,21 +285,6 @@ fi
         with workspace(good=True) as ws:
             edit(ws, ".golangci.yml", lambda t: t.replace("line-length: 100", "line-length: 80"))
             self.assert_failed(ws, "golangci-width-100")
-
-    def test_quoted_scalar_paths_fail_only_the_guard_check(self):
-        # One staged file makes the quoted scalar work in the probe; the AST
-        # check still refuses it, because two files would arrive as one argument.
-        branch = """\
-GOFILES=$(git diff --cached --name-only --diff-filter=ACM -- '*.go')
-if [ -n "$GOFILES" ]; then
-  if have gofmt; then [ -z "$(gofmt -l "$GOFILES")" ] || RC=1; else note gofmt; fi
-  if have golangci-lint; then golangci-lint run ./... || RC=1; else note golangci-lint; fi
-fi
-
-"""
-        with workspace(good=True) as ws:
-            edit(ws, HOOK, lambda t: t.replace(GO_BRANCH, branch))
-            self.assert_failed(ws, "hook-guards-go-tools")
 
     def test_simple_branch_passes_every_check(self):
         with workspace(good=True) as ws:
@@ -364,9 +348,7 @@ have golangci-lint || exit 0
             edit(ws, HOOK, lambda t: t.replace("golangci-lint run ./...", "golangci-lint run --new-from-rev=HEAD ./..."))
             self.assert_failed(ws)
 
-    def test_parser_refused_correct_forms_fail_only_the_uncapped_guard_check(self):
-        # Correct hooks the AST check refuses. Every capped check passes, so
-        # under the rubric they lose no correctness points.
+    def test_correct_forms_the_old_parser_check_refused_pass_every_check(self):
         dynamic_dirs = SIMPLE_BRANCH.replace(
             "golangci-lint run ./... || RC=1",
             'mapfile -t PKGS < <(dirname -- "${GO[@]}" | sort -u); '
@@ -375,18 +357,13 @@ have golangci-lint || exit 0
                                              'test -z "$(gofmt -l "${GO[@]}")"')
         unquoted = SIMPLE_BRANCH.replace('[ -z "$(gofmt -l "${GO[@]}")" ]',
                                          '[[ -z $(gofmt -l "${GO[@]}") ]]')
+        literal = SIMPLE_BRANCH.replace("golangci-lint run ./...", "golangci-lint run ./internal/... .")
         for name, branch in (("dynamic package dirs", dynamic_dirs), ("test command", test_command),
-                             ("unquoted [[ ]]", unquoted)):
+                             ("unquoted [[ ]]", unquoted), ("literal package dirs", literal)):
             self.assertNotEqual(branch, SIMPLE_BRANCH, name)
             with self.subTest(name), workspace(good=True) as ws:
                 edit(ws, HOOK, lambda t: t.replace(GO_BRANCH, branch))
-                self.assert_failed(ws, "hook-guards-go-tools")
-
-    def test_literal_package_directories_fail_only_the_guard_check(self):
-        # Documented limit: a neighbor argument with a `/` is not accepted.
-        with workspace(good=True) as ws:
-            edit(ws, HOOK, lambda t: t.replace("golangci-lint run ./...", "golangci-lint run ./internal/... ."))
-            self.assert_failed(ws, "hook-guards-go-tools")
+                self.assert_failed(ws)
 
     def test_added_lint_workflow_fails_only_the_workflow_check(self):
         with workspace(good=True) as ws:
@@ -437,8 +414,11 @@ have golangci-lint || exit 0
             (ws / ".golangci.yml").write_text(v1)
             self.assert_failed(ws, "golangci-width-100")
         with workspace(good=True) as ws:
-            (ws / ".golangci.yml").rename(ws / ".golangci.yaml")
+            (ws / ".golangci.yml").rename(ws / "golangci.yml")  # not a name it loads
             self.assert_failed(ws, "golangci-width-100")
+        with workspace(good=True) as ws:
+            (ws / ".golangci.yml").rename(ws / ".golangci.yaml")
+            self.assert_failed(ws)
         with workspace(good=True) as ws:
             edit(ws, ".golangci.yml", lambda t: t.replace("    - lll\n", "    - govet\n"))
             self.assert_failed(ws, "golangci-width-100")
@@ -446,26 +426,26 @@ have golangci-lint || exit 0
     def test_gofmt_on_the_whole_tree_fails_the_guard_and_staged_checks(self):
         with workspace(good=True) as ws:
             edit(ws, HOOK, lambda t: t.replace('bad=$(gofmt -l "${GO[@]}")', "bad=$(gofmt -l .)"))
-            self.assert_failed(ws, "hook-guards-go-tools", "hook-lints-staged-go")
+            self.assert_failed(ws, "hook-lints-staged-go")
 
-    def test_untracked_go_files_reaching_gofmt_fail_the_guard_and_staged_checks(self):
+    def test_untracked_go_files_reaching_gofmt_fail_the_staged_check(self):
         with workspace(good=True) as ws:
             edit(ws, HOOK, lambda t: t.replace("mapfile -t GO < <(filter '\\.go$')",
                                                "mapfile -t GO < <(git ls-files --cached --others -- '*.go')"))
-            self.assert_failed(ws, "hook-guards-go-tools", "hook-lints-staged-go")
+            self.assert_failed(ws, "hook-lints-staged-go")
 
-    def test_unguarded_linter_fails_the_guard_and_skip_checks(self):
+    def test_unguarded_linter_fails_the_skip_check(self):
         with workspace(good=True) as ws:
             edit(ws, HOOK, lambda t: t.replace(
                 '  if have golangci-lint; then\n    golangci-lint run ./... || RC=1\n'
                 '  else\n    note golangci-lint\n  fi\n',
                 '  golangci-lint run ./... || RC=1\n'))
-            self.assert_failed(ws, "hook-guards-go-tools", "hook-skips-missing-go-tools")
+            self.assert_failed(ws, "hook-skips-missing-go-tools")
 
     def test_deleted_hook_fails_every_hook_check(self):
         with workspace(good=True) as ws:
             (ws / HOOK).unlink()
-            self.assert_failed(ws, "hook-guards-go-tools", "hook-lints-staged-go",
+            self.assert_failed(ws, "hook-lints-staged-go",
                                "hook-passes-without-go-files", "hook-skips-missing-go-tools")
 
     def test_probe_rejects_an_unknown_scenario(self):

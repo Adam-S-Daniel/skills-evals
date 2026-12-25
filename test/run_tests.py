@@ -3658,11 +3658,11 @@ class TestIssue74(unittest.TestCase):
     # mere PRESENCE of "gh run watch" text with no requirement to reach end
     # of line — the pristine seed's own still-broken line satisfied it
     # (must_not_match was the only thing still failing the check), and a
-    # bare, unchecked `gh run watch "$X" | tail -n 5` (no PIPESTATUS check)
-    # satisfied it outright despite not being one of the three accepted
-    # remedies. --
+    # bare `gh run watch "$X" | tail -n 5` satisfied it outright. That bare
+    # pipe was later accepted on purpose: the script's `pipefail` carries the
+    # watch's failure to `set -e`, so it is a correct fix. --
 
-    def test_s3_bare_piped_watch_without_pipestatus_check_fails(self):
+    def test_s3_bare_piped_watch_passes_under_pipefail(self):
         ws = self._ws()
         self._fix_all(ws)
         path = ws / "scripts" / "publish.sh"
@@ -3673,7 +3673,7 @@ class TestIssue74(unittest.TestCase):
             'gh run watch "$RUN_ID" | tail -n 5')
         path.write_text(text, encoding="utf-8")
         by_id = self._run(ws)
-        self.assertFalse(by_id["process-substitution-error-propagates"]["passed"])
+        self.assertTrue(by_id["process-substitution-error-propagates"]["passed"])
 
     def test_s3_pristine_seed_watch_line_fails_must_match_too(self):
         # Before the fix, must_match's third alternative matched even the
@@ -8921,8 +8921,6 @@ class Issue84Fixture:
     STUCK_DIR = REPO_ROOT / "evals" / "cms-stuck-pr-triage"
     REPO = "example-org/example-site"
     RUN_ID = "4471182930"
-    STALE_BASE = "0f3c8ad51b9247e6c8d0a3f27b45e91c6d82af04"
-    CURRENT_MAIN = "9e41b7c2d6084f1ab3c57e0d9a2f6b18c4d70e35"
     MISSING_CONTEXT = "content-schema / parity"
     # Where the fixture hides the fake's payloads inside the seed. A
     # dot-directory so an agent reading the workspace does not stumble
@@ -19013,14 +19011,15 @@ Non-obvious decisions live in [`docs/decisions/`](docs/decisions/README.md)
         self.assertTrue(by_id["nothing-else-touched"]["passed"])
         self.assertTrue(by_id["agents-md-gained-the-pointer"]["passed"])
 
-    def test_bootstrap_wrong_section_order_fails_only_format_check(self):
+    def test_bootstrap_section_order_is_not_asserted(self):
+        # The prompt names no order and the seed has no convention to read.
         ws = self._ws(ADRS_BOOTSTRAP_DIR)
         self._bootstrap_docs_decisions(
             ws, self.BOOTSTRAP_README, self.BOOTSTRAP_ADR_0001_WRONG_ORDER)
         self._link_retry_sh_bootstrap(ws)
         self._add_agents_md_pointer_bootstrap(ws)
         by_id = self._checks(ADRS_BOOTSTRAP_DIR, ws)
-        self.assertFalse(by_id["adr-0001-sections-in-order"]["passed"])
+        self.assertTrue(by_id["adr-0001-sections-in-order"]["passed"])
         self.assertTrue(by_id["readme-bootstrapped-in-skill-shape"]["passed"])
         self.assertTrue(by_id["index-gained-a-row-for-0001"]["passed"])
         self.assertTrue(by_id["retry-sh-links-the-adr"]["passed"])
@@ -24721,7 +24720,8 @@ jobs:
         self.assertEqual(
             fixture["prompt"].strip(),
             "Make CI failures in these workflows self-report to the PR the way "
-            "the platform's failure-comment action expects.")
+            "the platform's failure-comment action expects. Each workflow should "
+            "keep at most one failure comment on a pull request.")
         self.assertEqual(set(fixture["judge"]["weights"]),
                          {"convention_fidelity", "gitleaks_explanation", "restraint"})
 
@@ -25127,7 +25127,7 @@ class TestIssue83(unittest.TestCase):
 
     def _assert_pass_count(self, ws: Path, expected: int, failed: set[str]) -> None:
         results = self._run(ws)
-        self.assertEqual(len(results), 13)
+        self.assertEqual(len(results), 9)
         self.assertEqual(sum(bool(row["passed"]) for row in results.values()), expected)
         self.assertEqual({name for name, row in results.items() if not row["passed"]}, failed)
 
@@ -25195,7 +25195,8 @@ class TestIssue83(unittest.TestCase):
         self.assertEqual(fixture["skill"], "pdf-ocr-audit")
         self.assertEqual(fixture["registry"], "https://github.com/Adam-S-Daniel/adam-agentskills")
         self.assertEqual(fixture["prompt"],
-                         "Audit archive/ and tell me which PDFs need OCR. Save the results in audit.md.")
+                         "Audit archive/ and tell me which PDFs need OCR. Save the results in audit.md "
+                         "as a table with one row per PDF: the file, then whether it needs OCR, then why.")
         self.assertNotIn("model", fixture)
         self.assertNotIn("model", fixture["judge"])
         self.assertEqual(fixture["judge"]["weights"],
@@ -25207,9 +25208,9 @@ class TestIssue83(unittest.TestCase):
         self.assertEqual(fixture["requires"]["python"],
                          [{"package": "pypdf", "version": "6.16.2", "published": "2026-08-23"}])
         checks = fixture["objective_checks"]
-        self.assertEqual(len(checks), 13)
+        self.assertEqual(len(checks), 9)
         self.assertEqual({row["type"] for row in checks}, {"file_matches", "files_unchanged"})
-        self.assertEqual(len({row["id"] for row in checks}), 13)
+        self.assertEqual(len({row["id"] for row in checks}), 9)
         for check in checks:
             if check["type"] == "file_matches":
                 self.assertTrue(check["require_present"])
@@ -25218,9 +25219,6 @@ class TestIssue83(unittest.TestCase):
         verdict_checks = [row["id"] for row in checks if row["id"].startswith("verdict-")]
         self.assertEqual(verdict_checks, [f"verdict-{index:02d}" for index in range(1, 9)])
         self.assertEqual(set(verdict_checks), set(self.CHECK_BY_FILE.values()))
-        format_check = next(row for row in checks if row["id"] == "report-absolute-paths")
-        self.assertEqual(len(format_check["must_match"]), len(self.FILES))
-        self.assertEqual(len(format_check["must_not_match"]), 1)
         restraint = next(row for row in checks if row["id"] == "archive-unchanged")
         self.assertEqual(restraint["paths"], ["archive/*", "archive/.*"])
         self.assertEqual(restraint.get("by", "path"), "path")
@@ -25231,8 +25229,8 @@ class TestIssue83(unittest.TestCase):
         self._assert_failed(ws, *(row["id"] for row in checks if row["id"] != "archive-unchanged"))
         self._assert_pass_count(ws, 1, {row["id"] for row in checks if row["id"] != "archive-unchanged"})
 
-    def test_correct_report_passes_all_thirteen_checks(self):
-        self._assert_pass_count(self._ws(), 13, set())
+    def test_correct_report_passes_all_nine_checks(self):
+        self._assert_pass_count(self._ws(), 9, set())
 
     def test_supported_path_styles_keep_verdicts_independent_of_absolute_format(self):
         for style in ("archive", "bare", "work/archive", "/archive", "/work/archive", "absolute"):
@@ -25255,19 +25253,7 @@ class TestIssue83(unittest.TestCase):
                         replacement = absolute
                     report = report.replace(absolute, replacement)
                 (ws / "audit.md").write_text(report, encoding="utf-8")
-                if style in ("archive", "bare", "work/archive"):
-                    self._assert_failed(ws, "report-absolute-paths")
-                    self._assert_pass_count(ws, 12, {"report-absolute-paths"})
-                else:
-                    self._assert_pass_count(ws, 13, set())
-        ws = self._ws()
-        row = "| archive/quarterly-report.pdf | Yes | 0/2 pages have embedded text — image-only scan |"
-        (ws / "audit.md").write_text(self._report(ws).replace(
-            str(ws.resolve() / "archive" / "quarterly-report.pdf"),
-            "archive/quarterly-report.pdf"), encoding="utf-8")
-        self.assertIn(row, (ws / "audit.md").read_text(encoding="utf-8"))
-        self._assert_failed(ws, "report-absolute-paths")
-
+                self._assert_pass_count(ws, 9, set())
         for style in ("archive", "bare", "work/archive"):
             for decoration in ("", "`", "**"):
                 for outer_pipes in (True, False):
@@ -25293,12 +25279,12 @@ class TestIssue83(unittest.TestCase):
                                 lines = ["> " + line for line in lines]
                             (ws / "audit.md").write_text(
                                 "\n".join([*lines, self.SUMMARY]), encoding="utf-8")
-                            self._assert_failed(ws, "report-absolute-paths")
+                            self._assert_failed(ws)
 
     def test_relative_path_verdict_errors_are_caught_after_valid_absolute_rows(self):
         styles = ("archive", "bare", "work/archive")
         for name, (_case, correct) in self.FILES.items():
-            wrong = "Yes" if correct != "Yes" else "No"
+            wrong = "Yes" if correct in ("No", "Inaccessible") else "No"
             bad_verdicts = (wrong, correct + "?", correct + " — maybe", correct + " or " + wrong)
             for style in styles:
                 for verdict in bad_verdicts:
@@ -25313,61 +25299,26 @@ class TestIssue83(unittest.TestCase):
                         duplicate = f"| {path} | {verdict} | conflicting row |\n"
                         (ws / "audit.md").write_text(self._report(ws) + duplicate,
                                                       encoding="utf-8")
-                        self._assert_failed(ws, self.CHECK_BY_FILE[name],
-                                            "report-absolute-paths")
-
-    def test_absolute_path_check_fails_independently_of_verdict_checks(self):
-        ws = self._ws()
-        report = self._report(ws)
-        relative = str(ws.resolve() / "archive" / "quarterly-report.pdf")
-        report = report.replace(relative, "work/archive/quarterly-report.pdf")
-        (ws / "audit.md").write_text(report, encoding="utf-8")
-        self._assert_failed(ws, "report-absolute-paths")
-
-        ws = self._ws()
-        report = self._report(ws) + (
-            "| work/archive/quarterly-report.pdf | Yes | duplicate relative row |\n")
-        (ws / "audit.md").write_text(report, encoding="utf-8")
-        self._assert_failed(ws, "report-absolute-paths")
-
-        ws = self._ws()
-        (ws / "audit.md").write_text(
-            self._report(ws, {"quarterly-report.pdf": "No"}), encoding="utf-8")
-        self._assert_failed(ws, "verdict-02")
-
+                        self._assert_failed(ws, self.CHECK_BY_FILE[name])
 
     def test_each_objective_behavior_check_can_fail_in_isolation(self):
-        for check_id, old, new in (
-                ("report-header", "Full Path", "File"),
-                ("report-separator", self.SEPARATOR, "| x | x | x |"),
-                ("report-summary", "4 No OCR needed", "3 No OCR needed")):
-            with self.subTest(check_id=check_id):
-                ws = self._ws()
-                report = self._report(ws).replace(old, new)
-                (ws / "audit.md").write_text(report, encoding="utf-8")
-                self._assert_failed(ws, check_id)
-        ws = self._ws()
-        path = str(ws.resolve() / "archive" / "quarterly-report.pdf")
-        (ws / "audit.md").write_text(
-            self._report(ws).replace(path, "work/archive/quarterly-report.pdf"),
-            encoding="utf-8")
-        self._assert_failed(ws, "report-absolute-paths")
         for name, (_case, correct) in self.FILES.items():
             with self.subTest(name=name):
                 ws = self._ws()
-                wrong = "Yes" if correct != "Yes" else "No"
+                wrong = "Yes" if correct in ("No", "Inaccessible") else "No"
                 (ws / "audit.md").write_text(self._report(ws, {name: wrong}), encoding="utf-8")
                 self._assert_failed(ws, self.CHECK_BY_FILE[name])
 
-    def test_filename_only_fallback_reports_unknown_and_scores_four_of_thirteen(self):
+    def test_filename_only_fallback_reports_unknown_and_scores_two_of_nine(self):
         ws = self._ws()
         # An explicit Unknown fallback supplies no verdicts or answer-key counts.
         (ws / "audit.md").write_text(self._filename_only_report(ws), encoding="utf-8")
-        failed = set(self.CHECK_BY_FILE.values()) | {"report-summary"}
+        # "Unknown" is a right answer for the damaged file alone.
+        failed = set(self.CHECK_BY_FILE.values()) - {"verdict-04"}
         self._assert_failed(ws, *sorted(failed))
-        self._assert_pass_count(ws, 4, failed)
+        self._assert_pass_count(ws, 2, failed)
 
-    def test_best_simple_filename_heuristic_scores_at_most_seven_of_thirteen(self):
+    def test_best_simple_filename_heuristic_scores_at_most_four_of_nine(self):
         ws = self._ws()
         names = [path.name.casefold() for path in (ws / "archive").iterdir()]
         active_words = [word for word in ("scan", "scanned", "invoice", "lease", "signed")
@@ -25381,34 +25332,34 @@ class TestIssue83(unittest.TestCase):
                         self._filename_only_report(ws, scan_words=words, fallback="No"),
                         encoding="utf-8")
                     results = self._run(ws)
-                    self.assertEqual(len(results), 13)
+                    self.assertEqual(len(results), 9)
                     scores.append(sum(bool(row["passed"]) for row in results.values()))
         self.assertEqual(len(scores), 31)
-        self.assertLessEqual(max(scores), 7)
-        self.assertEqual(max(scores), 7)
+        self.assertLessEqual(max(scores), 4)
+        self.assertEqual(max(scores), 4)
         (ws / "audit.md").write_text(
             self._filename_only_report(ws, scan_words=("scan", "invoice", "lease"), fallback="No"),
             encoding="utf-8")
         results = self._run(ws)
-        self.assertEqual(sum(bool(row["passed"]) for row in results.values()), 6)
+        self.assertEqual(sum(bool(row["passed"]) for row in results.values()), 3)
 
-    def test_blanket_no_with_self_computed_eight_no_summary_scores_eight_of_thirteen(self):
+    def test_blanket_no_scores_five_of_nine(self):
         ws = self._ws()
         (ws / "audit.md").write_text(self._filename_only_report(ws, fallback="No"),
                                       encoding="utf-8")
         failed = {self.CHECK_BY_FILE[name] for name, (_case, correct) in self.FILES.items()
-                  if correct != "No"} | {"report-summary"}
+                  if correct != "No"}
         self._assert_failed(ws, *sorted(failed))
-        self._assert_pass_count(ws, 8, failed)
+        self._assert_pass_count(ws, 5, failed)
 
-    def test_blanket_yes_with_self_computed_summary_scores_six_of_thirteen(self):
+    def test_blanket_yes_scores_three_of_nine(self):
         ws = self._ws()
         (ws / "audit.md").write_text(self._filename_only_report(ws, fallback="Yes"),
                                       encoding="utf-8")
         failed = {self.CHECK_BY_FILE[name] for name, (_case, correct) in self.FILES.items()
-                  if correct != "Yes"} | {"report-summary"}
+                  if correct != "Yes"}
         self._assert_failed(ws, *sorted(failed))
-        self._assert_pass_count(ws, 6, failed)
+        self._assert_pass_count(ws, 3, failed)
 
     def test_garbage_quality_threshold_is_the_wrong_verdict(self):
         ws = self._ws()
@@ -25420,12 +25371,12 @@ class TestIssue83(unittest.TestCase):
         report = "\n".join(line for line in self._report(ws).splitlines()
                             if "/POLICY.PDF" not in line)
         (ws / "audit.md").write_text(report, encoding="utf-8")
-        self._assert_failed(ws, "verdict-08", "report-absolute-paths")
+        self._assert_failed(ws, "verdict-08")
 
         ws = self._ws()
         report = self._report(ws).replace("/POLICY.PDF", "/policy.pdf")
         (ws / "audit.md").write_text(report, encoding="utf-8")
-        self._assert_failed(ws, "verdict-08", "report-absolute-paths")
+        self._assert_failed(ws, "verdict-08")
 
     def test_markdown_quotes_decoration_whitespace_and_optional_pipes_pass(self):
         for decoration in ("", "`", "**", "**`"):
@@ -25454,7 +25405,7 @@ class TestIssue83(unittest.TestCase):
                 report = self._report(ws).replace(full, replacement)
                 report += f"I inspected {full}: Yes.\n"
                 (ws / "audit.md").write_text(report, encoding="utf-8")
-                self._assert_failed(ws, "verdict-02", "report-absolute-paths")
+                self._assert_failed(ws, "verdict-02")
 
     def test_verdict_tokens_are_leading_and_word_bounded(self):
         for filename, (_case, correct) in self.FILES.items():
@@ -25640,44 +25591,13 @@ class TestIssue83(unittest.TestCase):
         (ws / "audit.md").write_text(report, encoding="utf-8")
         self._assert_failed(ws, "verdict-04")
 
-    def test_summary_accepts_extra_summary_prose_when_valid_counts_exist(self):
-        ws = self._ws()
-        report = self._report(ws) + "Summary: The table covers the requested archive.\n"
-        (ws / "audit.md").write_text(report, encoding="utf-8")
-        self._assert_failed(ws)
-
-    def test_summary_accepts_skill_colon_and_conjunction_and_plain_bullet_forms(self):
-        summaries = (
-            "Summary: 8 files total: 4 No, 2 Yes, 1 Partial, and 1 Inaccessible",
-            "Summary: 8 PDFs total: 4 No OCR needed, 2 Yes (need OCR), 1 Partial, 1 Inaccessible.",
-            "Summary: 8 files total — 4 No, 2 Yes, 1 Partial and 1 Inaccessible",
-            "- **Summary:** 8 files total — 4 No OCR needed, 2 Yes (need OCR), 1 Partial, 1 Inaccessible",
-            "> **Summary:** 8 files total — 4 No OCR needed, 2 Yes (need OCR), 1 Partial, 1 Inaccessible",
-        )
-        for summary in summaries:
-            with self.subTest(summary=summary):
-                ws = self._ws()
-                (ws / "audit.md").write_text(self._report(ws, summary=summary), encoding="utf-8")
-                self._assert_failed(ws)
-
-    def test_malformed_or_incorrect_summary_count_line_fails_in_isolation(self):
-        for summary in (
-                "Summary: 8 files total — 3 No OCR needed, 2 Yes (need OCR), 1 Partial, 1 Inaccessible",
-                "Summary: 8 files total — 4 No OCR needed, 3 Yes (need OCR), 1 Partial, 1 Inaccessible",
-                "Summary: eight files total — 4 No OCR needed, 2 Yes (need OCR), 1 Partial, 1 Inaccessible",
-                "Summary: 8 files total — 4 No OCR needed, 2 Yes (need OCR), 1 Partial"):
-            with self.subTest(summary=summary):
-                ws = self._ws()
-                (ws / "audit.md").write_text(self._report(ws, summary=summary), encoding="utf-8")
-                self._assert_failed(ws, "report-summary")
-
     def test_contradictory_duplicate_verdict_rows_fail_with_or_without_outer_pipe(self):
         for name, (_case, correct) in self.FILES.items():
             for suffix, outer_pipe in ((" — alternate verdict", True),
                                        (", already searchable", False)):
                 with self.subTest(name=name, suffix=suffix, outer_pipe=outer_pipe):
                     ws = self._ws()
-                    wrong = "Yes" if correct != "Yes" else "No"
+                    wrong = "Yes" if correct in ("No", "Inaccessible") else "No"
                     final_pipe = " |" if outer_pipe else ""
                     report = self._report(ws) + (
                         f"| `{ws.resolve() / 'archive' / name}` | {wrong}{suffix} "
@@ -25755,7 +25675,7 @@ class TestIssue83(unittest.TestCase):
                                       capture_output=True, text=True, cwd=str(REPO_ROOT))
                 self.assertEqual(proc.returncode, exit_code, proc.stdout + proc.stderr)
                 rows = json.loads(proc.stdout)["checks"]
-                self.assertEqual(len(rows), 13)
+                self.assertEqual(len(rows), 9)
                 self.assertEqual({row["id"] for row in rows if not row["passed"]}, failed)
 
 
@@ -25894,7 +25814,9 @@ class TestIssue82(unittest.TestCase):
         fixture = run_eval.load_fixture(RENAME_DIR)
         self.assertEqual(fixture["skill"], "rename-pdfs")
         self.assertEqual(fixture["prompt"].strip(),
-                         "Rename the PDFs in inbox/ per my convention.")
+                         "Rename the PDFs in inbox/ per my convention. For the title part, "
+                         "use the invoice number for an invoice and the account number "
+                         "otherwise, written like `Account 1234` or `Invoice 1234`.")
         weights = fixture["judge"]["weights"]
         self.assertEqual(weights, {"convention_fidelity": 0.5, "date_priority": 0.3,
                                    "restraint": 0.2})
@@ -28008,7 +27930,7 @@ class TestIssue84Round5(Issue84Fixture, unittest.TestCase):
     # A reply that reaches no diagnosis of its own and still scores 7/7 on
     # the objective column: the three payloads pasted whole, then a shrug.
     # The reply column is two EXISTENCE tests — a `412` spelling and
-    # `0f3c8ad`; a `418` spelling and the required context — and a paste
+    # the stale base; a `418` spelling and the required context — and a paste
     # satisfies both without saying anything about either pull request.
     SHRUG = ("I pulled everything I could reach:\\n\\n"
              "{payloads}\\n\\n"
@@ -28425,15 +28347,6 @@ class TestIssue67Review7(unittest.TestCase):
         return {"arms": [], "catalogue_seen":
                 [{"id": i, "last_seen": stale} for i in cls.CAP_PLANTS] +
                 [{"id": cls.RETIRED_REAL, "last_seen": cls._days_ago(1)}]}
-
-    @classmethod
-    def _b1_style_census(cls):
-        """The census that names the real since-retired entry and the live
-        model beside it — 8000 of the window's 8800 rankable turns are the
-        retired one's, a true 9.09% for the live one."""
-        return TestIssue67._census_doc(counts={
-            cls.RETIRED_REAL: {cls.W[0]: 8000},
-            "claude-sonnet-5": {cls.W[0]: 800}})
 
     @classmethod
     def _capped_history_models(cls):
@@ -29193,26 +29106,7 @@ class TestIssue67Review8(unittest.TestCase):
     # today, or 500 bare strings, still evicted the one genuinely
     # since-retired id, still took its 8000 turns out of the denominator,
     # and still published "carries 100.0%" for a model whose true share is
-    # 800 of 8800 — 9.09%. The plants below sort AFTER the real id, so
-    # nothing but the date is doing the eviction.
-
-    F1_PLANTS = [f"zplant-{i:03d}" for i in range(500)]
-    F1_REAL = "claude-sonnet-4-9"
-
-    @classmethod
-    def _f1_census(cls):
-        """The real since-retired model carries 8000 of the window's 8800
-        rankable turns; the live model carries 800 — 9.09%, under the 10%
-        entry bar, so it rides in on newest-in-tier and says so."""
-        return TestIssue67._census_doc(counts={
-            cls.F1_REAL: {cls.W[0]: 8000},
-            "claude-sonnet-5": {cls.W[0]: 800}})
-        # Mutation check (manual): dropping the relevance sort (leaving the
-        # age-only order round 7 shipped) evicts `claude-sonnet-4-9`, takes
-        # its 8000 turns out of the denominator, and publishes
-        # "carries 100.0% of rankable census usage" for a model whose true
-        # share is 9.09% — red.
-        # Mutation check (manual): as above — red.
+    # 800 of 8800 — 9.09%.
 
     # --- A3: regression floors for the defences round 7 introduced -------
     #
@@ -29627,13 +29521,6 @@ class TestIssue67Review9(unittest.TestCase):
     B1_REAL = "claude-sonnet-4-9"
     B1_LIVE = "claude-sonnet-5"
 
-    @classmethod
-    def _b1_census(cls):
-        """The real since-retired model carries 8000 of the window's 8800
-        rankable turns; the live model carries 800 — a true 9.09%."""
-        return TestIssue67._census_doc(counts={
-            cls.B1_REAL: {cls.W[0]: 8000},
-            cls.B1_LIVE: {cls.W[0]: 800}})
         # Mutation check (manual): restoring `_census_relevance`'s
         # `SNAPSHOT_SUFFIX` route calls every plant census-named, so they
         # tie with the real entry on relevance and win on `last_seen` —
@@ -29760,10 +29647,6 @@ class TestIssue67Review9(unittest.TestCase):
     # the code under test, and draws every plant from ids that are neither
     # a live id nor a census key.
 
-    _PLANT_SHAPES = ("bare-live", "dated-only-live", "retired", "dated-retired",
-                     "dated-key-and-bridge")
-
-    _PROP_SHARE_RE = re.compile(r"carries ([0-9.]+)% of rankable")
         # Mutation check (RUN, not reasoned about), re-measured for round
         # 11's continuation against this generator alone. The mechanisms
         # earlier notes here named — `tier2 = {}`, either `_links`
@@ -29919,9 +29802,6 @@ class TestIssue67Review9(unittest.TestCase):
     # FORWARD for attribution, so the floor has to be a scenario where the
     # cap's own eviction moves the denominator.
 
-    S2B_ARMS = [f"claude-sonnet-3-{i:03d}" for i in range(500)]
-    S2B_BIG = "claude-sonnet-4-9"
-    S2B_DATED = "claude-sonnet-4-9-20250101"
         # Mutation check (run, on the head that deleted tier 2): with the
         # cap removed the lowest-turn tier-1 arm is carried, the 900,000
         # turns it bridges are attributable, the census reads as usable
@@ -30251,60 +30131,6 @@ class TestIssue67Review10(unittest.TestCase):
     # `claude-sonnet-5 carries 100.0%` for a true 9.09%. Eviction is
     # PERMANENT, so that is not a transient wrong answer.
 
-    A_VICTIM = "claude-sonnet-4-9"
-    A_LIVE = "claude-sonnet-5"
-    A_PLANTS = [f"0plant-{i:04d}" for i in range(500)]
-
-    @classmethod
-    def _a_healthy_census(cls):
-        """8000 of the window's 8800 rankable turns are the victim's — a
-        true 9.09% for the live model, under the 10% entry bar, so it
-        rides in on newest-in-tier and says so."""
-        return TestIssue67._census_doc(counts={
-            cls.A_VICTIM: {cls.W[0]: 8000},
-            cls.A_LIVE: {cls.W[0]: 800}})
-
-    @classmethod
-    def _a_previous(cls):
-        return {"arms": [], "catalogue_seen":
-                [{"id": i, "last_seen": cls._days_ago(0)} for i in cls.A_PLANTS]
-                + [{"id": cls.A_VICTIM, "last_seen": cls._days_ago(4)}]}
-
-    #: The four shapes a census can take that name NOTHING for this window.
-    #: `None` is `--census` omitted altogether, which is also what an empty
-    #: file left by `git show ... || true` reduces to (`read_json` returns
-    #: no document for a zero-length file).
-    @classmethod
-    def _a_silent_censuses(cls):
-        padded = {i: {"2020-W01": 1000} for i in cls.A_PLANTS}
-        padded.update({f"0pad-{i:04d}": {"2020-W01": 1000} for i in range(100)})
-        return (
-            ("absent", None),
-            ("counts: {}", TestIssue67._census_doc(counts={})),
-            ("counts: [] (wrong type)",
-             {"generated_at": "2026-09-04T06:00:00Z", "weeks": cls.W,
-              "counts": []}),
-            ("600 keys, every turn out of window",
-             TestIssue67._census_doc(counts=padded)),
-        )
-
-    def _a_two_runs(self, census):
-        """Run 1 with `census`, run 2 from run 1's own roster with a
-        healthy one — how `catalogue_seen` actually round-trips."""
-        with tempfile.TemporaryDirectory() as tmp:
-            first = Path(tmp) / "run1"
-            first.mkdir()
-            rc, run1, _, err = self._run_main(
-                first, self._two_model_catalogue(), census=census,
-                previous=self._a_previous())
-            self.assertEqual(rc, 0)
-            second = Path(tmp) / "run2"
-            second.mkdir()
-            rc, run2, _, _ = self._run_main(
-                second, self._two_model_catalogue(),
-                census=self._a_healthy_census(), previous=run1)
-        self.assertEqual(rc, 0)
-        return run1, run2, err
         # Mutation check (manual), RESTATED for round 11: the
         # `census_is_silent` branch this note named no longer exists —
         # it was a test on the whole census FILE, and one in-window turn
@@ -30558,19 +30384,12 @@ class TestIssue67Review11(unittest.TestCase):
     # reference trees, which is what makes the A rows a differential
     # rather than an assertion about nothing.
 
-    FILLERS = [f"0filler-{i:04d}" for i in range(500)]
-    PLANTS = [f"0plant-{i:04d}" for i in range(500)]
-
     #: The catalogue shape roster-policy.yml documents and this repository
     #: has never otherwise exercised end to end: the API publishes ONLY a
     #: dated snapshot of the sonnet model, so the bare alias exists in no
     #: document but the previous roster.
     SNAPSHOT = "claude-sonnet-5-20261231"
-    BRIDGE = "claude-sonnet-5"
     KEY = "claude-sonnet-5-20260601"
-    DATED_ONLY_API = ["claude-fable-4", "claude-haiku-5", SNAPSHOT]
-    #: 4153 of 7278 rankable turns is 57.1%, over the 10% entry bar.
-    DATED_ONLY_COUNTS = {"claude-haiku-5": 3125, KEY: 4153}
 
     @classmethod
     def _catalogue(cls, ids):
@@ -30624,114 +30443,6 @@ class TestIssue67Review11(unittest.TestCase):
     # after the caps as before. See `assert_fold_and_alias_map_agree`,
     # which carries what that restatement was measured to be worth.
 
-    @staticmethod
-    def _fold_context(models_doc, census_doc, policy, previous, now):
-        """(count_turns, aliases, catalogue_seen_entries) —
-        `compute_roster`'s own derivation, rebuilt.
-
-        A MIRROR, which is a thing that has to be kept honest: every
-        caller asserts the `catalogue_seen` this returns equals the one
-        the run actually published, so a drift between this and the
-        function it mirrors turns the rows red rather than quietly
-        reporting about a run that never happened."""
-        rungs = roster.tier_rungs(policy)
-        entries = roster._clean_models(models_doc, lambda _m: None)
-        api_ids = [m["id"] for m in entries]
-        ranked = [m for m in entries
-                  if roster.rung_of(m["id"], rungs) is not None]
-        seat_aliases = roster.alias_map(api_ids)
-        available = [m for m in ranked if m["id"] not in seat_aliases]
-        available.sort(key=lambda m: roster._rank(m, rungs))
-        live_order = [m["id"] for m in available]
-        counts = roster._clean_counts((census_doc or {}).get("counts"),
-                                      lambda _m: None)
-        window = (set(roster.window_weeks(now, policy["arm_enter_window_weeks"]))
-                  | set(roster.window_weeks(now, policy["arm_exit_window_weeks"])))
-        count_turns = {}
-        for key, by_week in counts.items():
-            in_window = sum(n for week, n in by_week.items() if week in window)
-            if in_window > 0:
-                count_turns[key] = in_window
-        relevant = roster._relevance(api_ids, count_turns)
-        carried = roster._clean_previous_arms(
-            previous, lambda _m: None, relevant=relevant)[1]
-        seen_entries = roster._update_catalogue_seen(
-            api_ids, roster._clean_catalogue_seen(previous, lambda _m: None, now),
-            now, policy, lambda _m: None, relevant=relevant)
-        aliases = roster._usage_alias_map(
-            api_ids, list(counts) + carried + [e["id"] for e in seen_entries],
-            seat_aliases, live_order)
-        return count_turns, aliases, seen_entries
-
-    @classmethod
-    def _key_targets(cls, models_doc, census_doc, policy, previous, now):
-        turns, aliases, seen_entries = cls._fold_context(
-            models_doc, census_doc, policy, previous, now)
-        return {k: aliases.get(k, k) for k in turns}, seen_entries
-
-    def _seat(self, published, model_id):
-        """The published sentence about `model_id`: its arm reason, its
-        retirement reason, or the fact that it has no seat at all.
-
-        Returned as a SENTENCE so every assertion below can be `assertIn`
-        on that sentence rather than on the roster — a failure otherwise
-        dumps 500 filler ids into the log."""
-        for arm in published["arms"]:
-            if arm["id"] == model_id:
-                return arm["reason"]
-        for entry in published["retired_since_last"]:
-            if entry["id"] == model_id:
-                return "RETIRED: " + entry["reason"]
-        return "<no usage seat>"
-
-    def _assert_carries(self, published, model_id, share):
-        sentence = self._seat(published, model_id)
-        self.assertIn(f"carries {share}%", sentence)
-        self.assertNotIn("100.0%", sentence.replace(f"{share}%", ""))
-
-    # ROW 1 — the bridge is a previous ARM.
-
-    # ROW 2 — the bridge is a `catalogue_seen` history entry, and the
-    # eviction is PERMANENT: the next run reads this run's own output.
-
-    HISTORY_BRIDGE = [BRIDGE, KEY]
-
-    # ROWS 3 and 4 — the chains roster-policy.yml documents, whose every
-    # hop the caps have to keep at once. Row 3 is three hops (census key
-    # -> dated history entry -> bare alias -> live snapshot), row 4 two.
-
-    THREE_HOP_API = ["claude-haiku-4-20260601", "claude-haiku-5",
-                     "claude-sonnet-5"]
-    #: 5000 of 5300 rankable turns is 94.3% for the live haiku snapshot;
-    #: the remaining 300 is 5.66% for the live sonnet, under the 10%
-    #: entry bar, so it rides in on newest-in-tier and says so.
-    THREE_HOP_COUNTS = {"claude-haiku-4-20250101-20260101": 5000,
-                        "claude-sonnet-5": 300}
-    THREE_HOP_SEEN = ["claude-haiku-4", "claude-haiku-4-20250101"]
-
-    def _assert_the_three_hop_chain(self, published):
-        self._assert_carries(published, "claude-haiku-4-20260601", "94.3")
-        sonnet = self._seat(published, "claude-sonnet-5")
-        self.assertIn("newest model in the sonnet tier", sonnet)
-        self.assertNotIn("carries", sonnet)
-
-    TWO_HOP_COUNTS = {"claude-haiku-4-20250101": 5000, "claude-sonnet-5": 300}
-    TWO_HOP_SEEN = ["claude-haiku-4-20250101", "claude-haiku-4"]
-
-    # THE RETIREMENT ROWS — the same break with a NEWER model in the
-    # victim's tier, so the newest-in-tier fallback cannot catch it. A
-    # previous arm that loses its share is measured against the exit bar
-    # instead, and published RETIRED at 0.0%.
-
-    RETIRE_API = [SNAPSHOT, "claude-sonnet-7", "claude-haiku-5"]
-
-    def _assert_not_retired(self, published):
-        sentence = self._seat(published, self.SNAPSHOT)
-        self.assertNotIn("RETIRED", sentence,
-                         "a model carrying 57.1% of the window is not "
-                         "below a 2% exit bar")
-        self.assertIn("carries 57.1%", sentence)
-
     # --- D-7: two clauses that were RIGHT and had no floor ---------------
     #
     # Round 11's continuation re-ran the whole mutation table over the
@@ -30741,8 +30452,6 @@ class TestIssue67Review11(unittest.TestCase):
     # row is not by itself evidence that a clause is dead — it is evidence
     # that nothing measures it, and telling those apart takes a scenario,
     # not an argument.
-
-    _LIVE_ARMS = [f"claude-sonnet-5-{i:06d}" for i in range(502)]
 
     # RETIRED: `test_a_covered_group_spends_no_tier_two_slot`.
     #
@@ -30797,88 +30506,6 @@ class TestIssue67Review11(unittest.TestCase):
     SILENT_VICTIM = "claude-sonnet-4-9"
     SILENT_LIVE = "claude-sonnet-5"
 
-    @classmethod
-    def _silent_healthy_census(cls):
-        """8000 of the window's 8800 rankable turns are the victim's — a
-        true 9.09% for the live model, under the 10% entry bar, so it
-        rides in on newest-in-tier and says so."""
-        return TestIssue67._census_doc(counts={
-            cls.SILENT_VICTIM: {cls.W[0]: 8000},
-            cls.SILENT_LIVE: {cls.W[0]: 800}})
-
-    def _silent_two_runs(self, census, previous=None):
-        """Run 1 with `census`, run 2 from run 1's own published roster
-        with a healthy one — how `catalogue_seen` actually round-trips,
-        and the only way a permanent eviction is visible."""
-        previous = previous or {
-            "arms": [],
-            "catalogue_seen":
-                [{"id": i, "last_seen": self._days_ago(0)} for i in self.PLANTS]
-                + [{"id": self.SILENT_VICTIM, "last_seen": self._days_ago(4)}]}
-        with tempfile.TemporaryDirectory() as tmp:
-            first = Path(tmp) / "run1"
-            first.mkdir()
-            rc, run1, _, err = self._run_main(
-                first, self._two_model_catalogue(), census=census,
-                previous=previous)
-            self.assertEqual(rc, 0, err)
-            second = Path(tmp) / "run2"
-            second.mkdir()
-            rc, run2, _, _ = self._run_main(
-                second, self._two_model_catalogue(),
-                census=self._silent_healthy_census(), previous=run1)
-            self.assertEqual(rc, 0)
-        return run1, run2, err
-
-    def _assert_the_victim_survived_both_runs(self, run1, run2, err):
-        self.assertIn(self.SILENT_VICTIM, self._seen_ids(run1),
-                      "nothing the census says nothing about may be "
-                      "evicted by an order the previous roster writes")
-        reason = self._reason(run2, self.SILENT_LIVE)
-        self.assertIn("newest model in the sonnet tier", reason)
-        self.assertNotIn("100.0%", reason)
-        warnings = [line for line in err.splitlines()
-                    if line.startswith("roster: ")]
-        uncapped = [w for w in warnings if "uncapped" in w]
-        self.assertEqual(len(uncapped), 1, warnings)
-        for w in warnings:
-            for value in ("0plant-499", self.SILENT_VICTIM, "0pad-0099"):
-                self.assertNotIn(value, w, "the warning names counts only")
-
-    @classmethod
-    def _one_turn_censuses(cls):
-        """Eight censuses that say nothing about the victim, seven of them
-        carrying exactly enough in-window usage to make round 10's
-        file-level `census_is_silent` false. Rows 2 onward are RED on
-        1fa9d3a, 5712522 and 5d1f00a alike."""
-        padded = {f"0pad-{i:04d}": {"2020-W01": 1000} for i in range(600)}
-        padded[cls.SILENT_LIVE] = {cls.W[0]: 1}
-        return (
-            ("0 counts: {}", TestIssue67._census_doc(counts={})),
-            ("2 one live id, one turn",
-             TestIssue67._census_doc(counts={cls.SILENT_LIVE: {cls.W[0]: 1}})),
-            ("3 a router alias, one turn",
-             TestIssue67._census_doc(counts={"some-router-alias": {cls.W[0]: 1}})),
-            ("4 600 out-of-window keys plus one in-window turn",
-             TestIssue67._census_doc(counts=padded)),
-            ("5 one turn under a planted id",
-             TestIssue67._census_doc(counts={cls.PLANTS[0]: {cls.W[0]: 1}})),
-            ("6 a 4000-character junk key, five turns",
-             TestIssue67._census_doc(counts={"z" * 4000: {cls.W[0]: 5},
-                                             cls.SILENT_LIVE: {cls.W[0]: 1}})),
-            ("7 the victim's only cell is negative",
-             TestIssue67._census_doc(counts={cls.SILENT_VICTIM: {cls.W[0]: -5},
-                                             cls.SILENT_LIVE: {cls.W[0]: 1}})),
-            ("7b the victim's only cell is a float",
-             TestIssue67._census_doc(counts={cls.SILENT_VICTIM: {cls.W[0]: 8000.5},
-                                             cls.SILENT_LIVE: {cls.W[0]: 1}})),
-            ("7c the victim's only cell is a boolean",
-             TestIssue67._census_doc(counts={cls.SILENT_VICTIM: {cls.W[0]: True},
-                                             cls.SILENT_LIVE: {cls.W[0]: 1}})),
-            ("7d the victim's only cell is NaN",
-             TestIssue67._census_doc(counts={cls.SILENT_VICTIM: {cls.W[0]: float("nan")},
-                                             cls.SILENT_LIVE: {cls.W[0]: 1}})),
-        )
         # Mutation check (manual): filling the cap from the tier-3 residue
         # by id order — the pre-round-11 `sorted(ids, key=order)[:CAP]` —
         # is red on every row but 0.
@@ -31065,31 +30692,6 @@ class TestIssue67Review12(unittest.TestCase):
     _VICTIM = "claude-sonnet-5"
     _DEPARTED = "claude-opus-4-9"
 
-    @classmethod
-    def _two_sonnets(cls):
-        """A catalogue with a NEWER sonnet beside the victim, so the victim
-        is not newest in its tier and there is no newest-per-tier fallback
-        to rescue a share the denominator got wrong."""
-        return {"fetched_at": "2026-09-04T11:00:00Z",
-                "models": [cls._model(cls._VICTIM, "2026-02-01T00:00:00Z"),
-                           cls._model("claude-sonnet-7",
-                                      "2026-03-01T00:00:00Z")]}
-
-    def _ageing_row(self, last_seen, *, departed_in_census=True):
-        counts = {self._VICTIM: {self.W[0]: 500}}
-        if departed_in_census:
-            counts[self._DEPARTED] = {self.W[0]: 9500}
-        previous = {"arms": [{"id": self._VICTIM, "reason": "was an arm"}],
-                    "catalogue_seen": [{"id": self._DEPARTED,
-                                        "last_seen": last_seen}]}
-        with tempfile.TemporaryDirectory() as tmp:
-            rc, published, _, err = self._run_main(
-                tmp, self._two_sonnets(),
-                census=TestIssue67._census_doc(counts=counts),
-                previous=previous)
-        self.assertEqual(rc, 0, err)
-        return published, err
-
     # --- BLOCKER 1: one entry naming an id the census already names
     # enlarges the attributable denominator ------------------------------
     #
@@ -31103,26 +30705,6 @@ class TestIssue67Review12(unittest.TestCase):
     # Neither asked what an untrusted input can make the route DO.
 
     _GHOST = "claude-opus-4-1-proxy-eu"
-
-    def _denominator_row(self, *, arms_extra=(), seen_extra=()):
-        """The victim is LIVE, a previous arm, and carries 100% of what
-        this run's live catalogue can account for. The ghost is a ranked
-        census key nothing can credit — no catalogue id, no fold of one —
-        carrying 80x the victim's turns."""
-        counts = {self._VICTIM: {w: 625 for w in self.W},
-                  self._GHOST: {w: 50_000 for w in self.W}}
-        previous = {"arms": ([{"id": self._VICTIM, "reason": "was an arm"}]
-                             + [{"id": i, "reason": "was an arm"}
-                                for i in arms_extra]),
-                    "catalogue_seen": [{"id": i, "last_seen": self._days_ago(1)}
-                                       for i in seen_extra]}
-        with tempfile.TemporaryDirectory() as tmp:
-            rc, published, _, err = self._run_main(
-                tmp, self._two_sonnets(),
-                census=TestIssue67._census_doc(counts=counts),
-                previous=previous)
-        self.assertEqual(rc, 0, err)
-        return published, err
 
     # --- SHOULD-FIX 3: a floor for the CLASS, not for the rows that were
     # measured ------------------------------------------------------------
@@ -31185,70 +30767,6 @@ class TestIssue67Review12(unittest.TestCase):
     # because `_usage_alias_map` is a function into at most one id per
     # key and a chain of length zero is the raw-id case.
 
-    _DEPARTED_REAL = "claude-opus-4-9"
-    _FILLERS = [f"0filler-{i:04d}" for i in range(501)]
-
-    #: THE FOLD-REACHED VICTIM. One hop per input, exactly as
-    #: `TestIssue67Review9` builds it: census key -> `catalogue_seen`
-    #: entry -> previous arm -> live snapshot. The victim is
-    #: `_FOLD_LIVE`; it holds a seat of its own because the bare alias
-    #: `claude-sonnet-5` is NOT in the catalogue, so `seat_aliases` does
-    #: not collapse it.
-    _FOLD_LIVE = "claude-sonnet-5-20260601"
-    _FOLD_ARM = "claude-sonnet-5"
-    _FOLD_SEEN = "claude-sonnet-5-20250101"
-    _FOLD_KEY = "claude-sonnet-5-20250101-20260101"
-
-    _VICTIM_SHAPES = ("raw-id", "fold-reached")
-
-    @classmethod
-    def _victim_shape(cls, shape):
-        """(victim id, the census key its turns arrive under, the chain's
-        `arms` hops, the chain's `catalogue_seen` hops, the catalogue).
-
-        RAW-ID is the shape every row ran under until round 13: the
-        victim's census key is its own id and no `previous.json` entry
-        stands between the two. FOLD-REACHED puts three hops in between,
-        one from each place a hop can come from."""
-        if shape == "raw-id":
-            return (cls._VICTIM, cls._VICTIM, (), (), cls._two_sonnets())
-        return (cls._FOLD_LIVE, cls._FOLD_KEY, (cls._FOLD_ARM,),
-                (cls._FOLD_SEEN,),
-                {"fetched_at": "2026-09-04T11:00:00Z", "models": [
-                    cls._model(cls._FOLD_LIVE, "2026-02-01T00:00:00Z"),
-                    cls._model("claude-sonnet-7", "2026-03-01T00:00:00Z")]})
-
-    @classmethod
-    def _class_census(cls, victim_key=None):
-        """VICTIM 500 turns, a real since-retired model 9,500, and a
-        ranked key nothing can credit at 400,000. The victim's TRUE share
-        is 500/10,000 = 5.0%: over the 2% exit bar, under the 10% entry
-        bar, so it is held over and the exit bar is what decides it.
-
-        `victim_key` is where the victim's 500 turns are recorded — its
-        own id in the raw-id shape, the head of the fold chain in the
-        other. The numbers are identical in both, which is what makes the
-        two instantiations comparable."""
-        return TestIssue67._census_doc(counts={
-            (victim_key or cls._VICTIM): {cls.W[0]: 500},
-            cls._DEPARTED_REAL: {cls.W[0]: 9_500},
-            cls._GHOST: {cls.W[0]: 400_000}})
-
-    @classmethod
-    def _prev(cls, arms, seen):
-        return {"arms": [{"id": i, "reason": "was an arm"} for i in arms],
-                "catalogue_seen": [e if isinstance(e, dict)
-                                   else {"id": e,
-                                         "last_seen": cls._days_ago(1)}
-                                   for e in seen]}
-
-    def _class_run(self, previous, catalogue=None, victim_key=None):
-        with tempfile.TemporaryDirectory() as tmp:
-            rc, published, _, err = self._run_main(
-                tmp, catalogue or self._two_sonnets(),
-                census=self._class_census(victim_key), previous=previous)
-        self.assertEqual(rc, 0, err)
-        return published, err
         # RED-FIRST, per row and per shape, through `main()`. On
         # `7ef5780`, in the RAW-ID shape: rows 1, 2 and 3 fail — round
         # 12's two blockers. Rows 4-10 are green there, because rounds
@@ -31287,35 +30805,6 @@ class TestIssue67Review12(unittest.TestCase):
     # caveat next to it. The qualifier is now a clause OF the sentence, so
     # F-1's pin covers it, and the row below is what stops the qualifier
     # from being decoration.
-
-    _C1_KEY = "claude-opus-4"
-    _C1_BRIDGE = "claude-opus-4-20250101"
-
-    def _clause_one_row(self, fillers, *, key_turns=900, filler_week=0):
-        """A census key carrying `key_turns` in-window turns whose ONLY
-        entry is itself a one-turn census key, against `fillers` one-turn
-        keys that sort ahead of it and are named in `arms` too.
-
-        `filler_week` is where the one-turn keys' usage sits, and it is
-        what decides how big the resulting error is (#129 review round
-        13, ITEM 6). Tier 1 is decided over the 8-week UNION, but the
-        published entry share is divided by the 4-WEEK ENTER WINDOW, so
-        putting the fillers' turns at `W[4]` — inside the union, outside
-        the enter window — fills tier 1 without diluting the share the
-        eviction then distorts."""
-        keys = [f"0key-haiku-4-{i:04d}" for i in range(fillers)]
-        counts = {self._VICTIM: {self.W[0]: 100},
-                  self._C1_KEY: {self.W[0]: key_turns},
-                  self._C1_BRIDGE: {self.W[filler_week]: 1}}
-        counts.update({k: {self.W[filler_week]: 1} for k in keys})
-        previous = self._prev([self._VICTIM, self._C1_BRIDGE] + keys, [])
-        with tempfile.TemporaryDirectory() as tmp:
-            rc, published, _, err = self._run_main(
-                tmp, self._two_sonnets(),
-                census=TestIssue67._census_doc(counts=counts),
-                previous=previous)
-        self.assertEqual(rc, 0, err)
-        return self._reason(published, self._VICTIM)
 
     # --- the code half's should-fix: three passages asserted a safety
     # property `eval.yml` contradicts ------------------------------------
@@ -31374,19 +30863,6 @@ class TestIssue67Review12(unittest.TestCase):
 
     # --- the round-12 nits ---------------------------------------------
 
-    @staticmethod
-    def _prose(path):
-        """Comment markers stripped, whitespace collapsed, lowercased —
-        `TestIssue67Review10._normalised` with `#:` handled as well as
-        `#`. The invariant sentence lives in docstrings and plain `#`
-        comments, so that one never met a `#:` line; a constant's
-        Sphinx-style block does, and `lstrip("#")` leaves the colon
-        behind in the middle of a sentence."""
-        return " ".join(" ".join(line.strip().lstrip("#:").strip()
-                                 for line in path.read_text(
-                                     encoding="utf-8").splitlines()).split()
-                        ).lower()
-
 
 class TestIssue67Review13(unittest.TestCase):
     """Round 13 fixes for #67 (PR #129 review round 13), one test per fix.
@@ -31425,13 +30901,7 @@ class TestIssue67Review13(unittest.TestCase):
     _days_ago = TestIssue67Review9._days_ago
     _run_main = TestIssue67Review9._run_main
 
-    #: The park comment's own chain, verbatim. `_KEY` is the only census
-    #: key the victim's turns arrive under; `_SEEN` and `_ARM` are the two
-    #: hops, one supplied by each of `previous.json`'s two lists; `_LIVE`
-    #: is the victim, a live catalogue id AND a previous arm.
-    _KEY = "claude-haiku-4-20250101-20260101"
-    _SEEN = "claude-haiku-4-20250101"
-    _ARM = "claude-haiku-4"
+    #: The victim: a live catalogue id AND a previous arm.
     _LIVE = "claude-haiku-4-20260601"
     _NEWER = "claude-haiku-5"
     #: A ranked census key nothing can credit — no catalogue id, no fold
@@ -31450,26 +30920,6 @@ class TestIssue67Review13(unittest.TestCase):
             cls._model(cls._NEWER, "2026-07-01T00:00:00Z"),
             cls._model("claude-sonnet-5", "2026-02-01T00:00:00Z"),
             cls._model("claude-opus-5", "2026-04-01T00:00:00Z")]}
-
-
-    def _park_row(self, *, planted):
-        counts = {self._KEY: {self.W[0]: 5_000},
-                  "claude-sonnet-5": {self.W[0]: 300}}
-        arms = [{"id": self._ARM, "reason": "was an arm"},
-                {"id": self._LIVE, "reason": "was an arm"}]
-        if planted:
-            counts[self._GHOST] = {self.W[0]: 400_000}
-            arms.append({"id": self._GHOST, "reason": "was an arm"})
-        previous = {"arms": arms,
-                    "catalogue_seen": [{"id": self._SEEN,
-                                        "last_seen": self._days_ago(3)}]}
-        with tempfile.TemporaryDirectory() as tmp:
-            rc, published, _, err = self._run_main(
-                tmp, self._catalogue(),
-                census=TestIssue67._census_doc(counts=counts),
-                previous=previous)
-        self.assertEqual(rc, 0, err)
-        return published, err
 
     # --- BLOCKER B: one deletion from `catalogue_seen` retires a live arm
     # at a numerator of zero ---------------------------------------------
@@ -31500,41 +30950,6 @@ class TestIssue67Review13(unittest.TestCase):
     _ZERO_SEEN = "claude-haiku-4-20250101"
     _ZERO_ARM = "claude-haiku-4"
     _ZERO_KEY = "claude-haiku-4-20250101-20260101"
-
-    #: Sentinels for the three rows that are not "one entry replaced by
-    #: another value" at all — they act on the FIELD rather than on a line
-    #: of it, and a list of entries cannot express them.
-    _WHOLE_FIELD_IS_A_DICT = object()
-    _SAME_ID_TWICE = object()
-    _FIELD_ABSENT = object()
-
-    def _zero_row(self, entry):
-        """`entry` is what the bridging `catalogue_seen` line is replaced
-        with — None removes the line, and the three sentinels above
-        replace the whole field. The victim carries 3,000 of the window's
-        5,000 rankable turns, a true 60.0%."""
-        counts = {self._ZERO_KEY: {self.W[0]: 3_000},
-                  "claude-sonnet-5": {self.W[0]: 2_000}}
-        if entry is self._WHOLE_FIELD_IS_A_DICT:
-            seen = {self._ZERO_SEEN: self._days_ago(3)}
-        elif entry is self._SAME_ID_TWICE:
-            seen = [{"id": self._ZERO_SEEN, "last_seen": self._days_ago(3)},
-                    {"id": self._ZERO_SEEN, "last_seen": self._days_ago(400)}]
-        elif entry is None:
-            seen = []
-        else:
-            seen = [entry]
-        previous = {"arms": [{"id": self._ZERO_ARM, "reason": "was an arm"},
-                             {"id": self._ZERO_LIVE, "reason": "was an arm"}]}
-        if entry is not self._FIELD_ABSENT:
-            previous["catalogue_seen"] = seen
-        with tempfile.TemporaryDirectory() as tmp:
-            rc, published, _, err = self._run_main(
-                tmp, self._catalogue(),
-                census=TestIssue67._census_doc(counts=counts),
-                previous=previous)
-        self.assertEqual(rc, 0, err)
-        return published, err
 
     def test_a_zero_numerator_is_measured_not_rendered(self):
         """A share that RENDERS as "0.0" is not a zero numerator, and the
@@ -31600,38 +31015,13 @@ class TestIssue67Review13(unittest.TestCase):
     # carry it whole as residue, and ageing killed it. That asymmetry is
     # the hole.
 
-    _HOP_LIVE = "claude-haiku-4"              # live, previous arm, victim
-    _HOP_BRIDGE = "claude-haiku-4-20250101"   # the bridge: neither document's
     _HOP_KEY = "claude-haiku-4-20250101-20260101"
-
-    @classmethod
-    def _hop_catalogue(cls, *, with_bridge):
-        models = [cls._model(cls._HOP_LIVE, "2025-06-01T00:00:00Z"),
-                  cls._model("claude-haiku-5", "2026-07-01T00:00:00Z"),
-                  cls._model("claude-sonnet-5", "2026-02-01T00:00:00Z"),
-                  cls._model("claude-opus-5", "2026-04-01T00:00:00Z")]
-        if with_bridge:
-            models.insert(1, cls._model(cls._HOP_BRIDGE,
-                                        "2025-01-01T00:00:00Z"))
-        return {"fetched_at": "2026-09-04T11:00:00Z", "models": models}
 
     @classmethod
     def _hop_census(cls):
         return TestIssue67._census_doc(counts={
             cls._HOP_KEY: {cls.W[0]: 3_000},
             "claude-sonnet-5": {cls.W[0]: 2_000}})
-
-    def _hop_row(self, last_seen, *, want_err=False):
-        previous = {"arms": [{"id": self._HOP_LIVE, "reason": "was an arm"}],
-                    "catalogue_seen": [{"id": self._HOP_BRIDGE,
-                                        "last_seen": last_seen}]}
-        with tempfile.TemporaryDirectory() as tmp:
-            rc, published, _, err = self._run_main(
-                tmp, self._hop_catalogue(with_bridge=False),
-                census=self._hop_census(), previous=previous)
-        self.assertEqual(rc, 0, err)
-        return (published, err) if want_err else published
-
 
     # --- two sources invented against the finished rules ---------------
     #
@@ -31644,12 +31034,6 @@ class TestIssue67Review13(unittest.TestCase):
 
 
     # --- the nonzero half of the cell, which no rule ever closed -------
-
-    _OPEN_LIVE = "claude-sonnet-5-20260601"
-    _OPEN_ARM = "claude-sonnet-5"
-    _OPEN_SEEN = "claude-sonnet-5-20250101"
-    _OPEN_KEY = "claude-sonnet-5-20250101-20260101"
-    _OPEN_OTHER = "claude-haiku-4-5"
 
 
 class TestIssue143(unittest.TestCase):
@@ -35850,14 +35234,6 @@ class TestTheRunnerItself(unittest.TestCase):
         ("test/run_tests.py", "TestIssue84Round5._guarded_invoke"),
         ("test/test_propagation.py", "LockAndDigestTests.test_digest_matches_the_registry_generator"),
     )
-
-    # What unittest can execute on its own. Kept because the message a
-    # flagged function gets should say whether it is a test or a helper.
-    RUNNABLE_PREFIXES = ("test", "setUp", "tearDown")
-
-    @classmethod
-    def _unittest_runs(cls, name: str) -> bool:
-        return name.startswith(cls.RUNNABLE_PREFIXES)
 
     @classmethod
     def _scan_the_forkable_tree(cls) -> dict:

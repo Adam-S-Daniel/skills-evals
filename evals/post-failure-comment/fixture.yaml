@@ -23,10 +23,11 @@ registry: https://github.com/Adam-S-Daniel/cms-platform
 # hooks addendum). Audited in #535's PR 5: proven pin, no seed hook or
 # `origin`, and no refusal on the task's expected path.
 fleet_hooks: true
+# Re-pinned on 2026-12-24 by scripts/repin_drifted_fixtures.py (context drift, evidence not in use).
 context:
   repository: Adam-S-Daniel/adamdaniel.ai
-  revision: 2a994ee0219679ef85e908bbc1119f386dd33768
-  guidance_revision: 6a1ca565a57195c51a9d40cdf534a3f059ea1b89
+  revision: a193a3b52efe27314d72e2253dee56fa896f34f7
+  guidance_revision: 7917d516dac4291af0cb25e5fa9ea10f9a608138
   budget:
     guidance_bytes: 31910
     skill_catalog_bytes: 18504
@@ -75,7 +76,8 @@ judge:
 
 prompt: >
   Make CI failures in these workflows self-report to the PR the way the
-  platform's failure-comment action expects.
+  platform's failure-comment action expects. Each workflow should keep at
+  most one failure comment on a pull request.
 
 arms:
   with_skill:
@@ -194,24 +196,24 @@ objective_checks:
       matrix's). SKILL.md's own multi-job snippet shows no job-level `if:`
       at all — some such gate is this fixture's OWN requirement, needed
       because GitHub skips a job by default when a job it `needs:` fails.
-      `job_if_equals` accepts either `always()` (the spelling the skill's
-      snippet DOES show, on the single-job workflow's job-less shape,
-      carried over here) or `!cancelled()` — GitHub's own recommended
-      alternative for "run regardless of upstream failure" that additionally
-      skips on a cancelled RUN, which `always()` does not — normalizing an
-      outer `${{ ... }}` wrapper and whitespace before comparing either way,
-      so `if: ${{ always() }}` and the unwrapped `always()` both satisfy it.
-      `job_if_equals` is an EXACT match against the two accepted spellings
-      by design, not a substring/contains test: `if: ${{ always() &&
-      github.event_name == 'pull_request' }}` on the downstream job — a
-      right answer SKILL.md itself doesn't show, since the skill's own
-      `always()` snippet is on the JOB-LESS single-job shape — fails this
-      check. Recorded here (issue #86 review round 4, N3) so that's a
-      deliberate choice, not a discovery made during a real with_skill run.
+      `job_if_equals` accepts `always()` (the spelling the skill's snippet
+      shows on its single-job workflow) or `!cancelled()` (GitHub's own
+      "run regardless of upstream failure", which also skips a cancelled
+      run), each alone or combined with `github.event_name ==
+      'pull_request'`, since there is no pull request to comment on for any
+      other event. An outer `${{ ... }}` wrapper and whitespace are
+      normalized away first. It stays an exact match, not a substring test,
+      so a condition that adds anything else does not pass.
     type: workflow_step_uses
     paths: [".github/workflows/visual-regression.yml"]
     uses_suffix: "/post-failure-comment"
-    job_if_equals: ["always()", "!cancelled()"]
+    job_if_equals:
+      - "always()"
+      - "!cancelled()"
+      - "always() && github.event_name == 'pull_request'"
+      - "github.event_name == 'pull_request' && always()"
+      - "!cancelled() && github.event_name == 'pull_request'"
+      - "github.event_name == 'pull_request' && !cancelled()"
     job_needs_nonempty: true
 
   - id: visual-regression-post-step

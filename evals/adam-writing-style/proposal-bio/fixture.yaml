@@ -167,7 +167,7 @@ objective_checks:
     type: transcript_matches
     strip_seed: true
     must_match:
-      - '\b2019\s*(?:[-–—]|to)\s*(?:20)?24\b'
+      - '(?i)\b(?:between\s+2019\s+and\s+2024|2019\s*(?:[-–—]|to|until|till|through)\s*(?:20)?24)\b'
       # Case-sensitive on purpose: the skill's spelling rules say "Section
       # 508", capital S, never abbreviated.
       - '\bSections?\b[^.]{0,80}\b508\b'

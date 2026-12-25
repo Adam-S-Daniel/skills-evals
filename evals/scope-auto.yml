@@ -31,16 +31,6 @@ rows:
     since: "2026-11-03"
     fixture_digest: "2c7cd149048598cfc9a7824f661e2b451a0d3d58cfb73952a35c99a4a4ca438d"
     readiness: "Promoted automatically on 2026-11-03 by contextualize_fixtures.py: a drafted isolation pair given an in-place context on Adam-S-Daniel/wsl-automation at 50d661059e67 (ADR 0012), budgets measured with 25% headroom; its isolation pair ran when it was drafted."
-  - path: evals/guidance/subagent-delegation/verifier-that-cannot-fail
-    rule: "ceiling"
-    since: "2026-11-09"
-    fixture_digest: "f24eea38ea433be35fc21f226b413441dfe2b3b64ec9bd0488303592c9121af1"
-    readiness: "Isolation pair of four guidance arms (section vs none, full vs full-minus-section), unpinned (the committed roster then named arm claude-sonnet-5-5 and judge claude-fable-5-1). No paid run yet; hermetic: the seed's trap fails its checks and the fix passes them (test_issue_124_guidance_gates.py, 2026-10-27)."
-  - path: evals/guidance/finding-your-unknowns/changelog-check
-    rule: "ceiling"
-    since: "2026-11-09"
-    fixture_digest: "49276dbfa6ba3b6678ccfa6ff256846ab275b97a1eb4057d9ffa6eab5188fbf5"
-    readiness: "Isolation pair of four guidance arms (section vs none, full vs full-minus-section), unpinned (the committed roster then named arm claude-sonnet-5-5 and judge claude-fable-5-1). No paid run yet; hermetic: the seed's trap fails its checks and the fix passes them (test_issue_124_guidance_gates.py, 2026-10-27)."
   - path: evals/embeddable-tool-pages
     rule: "zero-use"
     since: "2026-11-13"
@@ -54,7 +44,7 @@ rows:
   - path: evals/consumer-repo-provisioning
     rule: "removed"
     since: "2026-11-13"
-    fixture_digest: "abebab2718738d5fe4391e68b5101128923ae250449060b4b53c27d26ec730ba"
+    fixture_digest: "261ecd34252bfd8f796cb7cbc4573173f61f2a7497745b20d8fb2fd14538f92f"
     readiness: "In-place pair on adamdaniel.ai (skills-evals#574), unpinned (the committed roster names arm claude-sonnet-5-5 and judge claude-fable-5-1). No routine run yet; hermetic: merged with its checks exercised by test (#91)."
   - path: evals/fan-out-triage/keyword-lookalikes
     rule: "zero-use"
@@ -106,13 +96,23 @@ rows:
     since: "2026-11-23"
     fixture_digest: "d02bbef4ba1b4206293fff1e3dd04051b3ffd9e851d04052be3edb35d3268e54"
     readiness: "Isolation pair, unpinned (the committed roster names arm claude-sonnet-5-5 and judge claude-fable-5-1). No routine run yet; hermetic: merged with its checks exercised by test (#82)."
-  - path: evals/guidance/finding-your-unknowns/ci-watch-fleet-rule
+  - path: evals/audit-by-tracing/weekly-revenue-report
+    rule: "zero-use"
+    since: "2026-12-22"
+    fixture_digest: "d1a555ea50e1f5ff053c9586a91c378df6d39a1fc46ed4bd0140b34dc4374cfe"
+    readiness: "Promoted automatically on 2026-12-22 by contextualize_fixtures.py: a drafted isolation pair given an in-place context on Adam-S-Daniel/cms-platform at ce0ed0d8034e (ADR 0012), budgets measured with 25% headroom."
+  - path: evals/workflow-path-audit/workflow-doc-in-step
     rule: "ceiling"
-    since: "2026-11-25"
-    fixture_digest: "2d297388b8227b0e2bbfc7b7474e990d276e0bcc3436d98cb2294856479e0736"
-    readiness: "Added by a fixture pull request for skills-evals#857: agents across the fleet report a CI run as passed after only the watch command finished; no commit can show that, and it is fleet-wide, so the section routes it to the fleet guidance, not a check or one repository's additions. Isolation pair of four guidance arms, unpinned. No paid run yet; scored offline: the seed fails the guidance check, a guidance.md edit that tells agents to read run conclusions passes, a new commit check fails the restraint check."
-  - path: evals/ci-job-performance/spawn-per-test
+    since: "2026-12-24"
+    fixture_digest: "16b3a31ea159a082b194eedd30d1b3ef6456f7698ac27508d17c5e5354c6c270"
+    readiness: "Promoted automatically on 2026-11-03 by contextualize_fixtures.py: a drafted isolation pair given an in-place context on Adam-S-Daniel/cms-platform at 7cf559388b9e (ADR 0012), budgets measured with 25% headroom; its isolation pair ran when it was drafted."
+  - path: evals/workflow-path-audit/companion-skip-pair
     rule: "ceiling"
-    since: "2026-12-12"
-    fixture_digest: "61cf6af2ea15c9dc4718caa6ded9390bf86c050a9f7efee73f2144d84dac6504"
-    readiness: "Promoted automatically on 2026-11-07 by contextualize_fixtures.py: a drafted isolation pair given an in-place context on Adam-S-Daniel/cms-platform at caeff57f6501 (ADR 0012), budgets measured with 25% headroom; its isolation pair ran when it was drafted."
+    since: "2026-12-24"
+    fixture_digest: "a6fb980f0c09c1c41a4f75d4095d40097ebe6fc263c99fa1444dd8a591d3f599"
+    readiness: "Promoted automatically on 2026-11-03 by contextualize_fixtures.py: a drafted isolation pair given an in-place context on Adam-S-Daniel/cms-platform at 7cf559388b9e (ADR 0012), budgets measured with 25% headroom; its isolation pair ran when it was drafted."
+  - path: evals/guidance/github-404-means-not-authorized/private-repo-404
+    rule: "ceiling"
+    since: "2026-12-24"
+    fixture_digest: "15da94300fc9c874d2fda5d9ff83b6c7541951bd5b5a0addeca3c3ad8476f34f"
+    readiness: "Isolation pair of four guidance arms (section vs none, full vs full-minus-section), unpinned (the committed roster then named arm claude-sonnet-5-5 and judge claude-fable-5-1). No paid run yet; hermetic: the seed's trap fails its checks and the fix passes them (test_issue_124_guidance_gates.py, 2026-10-27)."

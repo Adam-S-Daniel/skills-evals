@@ -1035,7 +1035,8 @@ def event_only_workflows_unfiltered(workspace: str, patterns: list[str]) -> tupl
 
 
 def files_unchanged(workspace: str, patterns: list[str],
-                    seed: str | None = None, by: str = "path") -> tuple[bool, str]:
+                    seed: str | None = None, by: str = "path",
+                    allow_added: list[str] | None = None) -> tuple[bool, str]:
     """The matched files' content must survive, relative to the seed workspace.
 
     `by="path"` (default): every matched file must be byte-identical to the
@@ -1052,9 +1053,15 @@ def files_unchanged(workspace: str, patterns: list[str],
     rename task needs: correct behaviour is EXPECTED to move content to new
     paths, so path identity is not the property to protect, content
     survival is.
+
+    `allow_added` (`by="path"` only): globs under which a NEW file is no
+    failure, for a fixture where the agent may add a test of its own. The
+    seed's own files under them must still be there, unchanged.
     """
     if seed is None:
         return (False, "seed workspace not provided")
+    if allow_added is not None and (by != "path" or not isinstance(allow_added, list)):
+        return (False, "files_unchanged: allow_added must be a list, with by='path'")
     if by not in ("path", "digest"):
         return (False, f"files_unchanged: unknown by={by!r}, expected 'path' or 'digest'")
 
@@ -1071,6 +1078,9 @@ def files_unchanged(workspace: str, patterns: list[str],
         return out
 
     before, after = snapshot(seed), snapshot(workspace)
+    allowed = {os.path.relpath(path, workspace).replace(os.sep, "/")
+               for pattern in allow_added or []
+               for path in glob.glob(os.path.join(workspace, pattern))}
 
     if by == "digest":
         def digests(snapshot_dict):
@@ -1088,7 +1098,7 @@ def files_unchanged(workspace: str, patterns: list[str],
         return (False, "; ".join(problems) if problems else "digest multiset changed")
 
     problems = [f"{rel}: removed" for rel in sorted(set(before) - set(after))]
-    problems += [f"{rel}: added" for rel in sorted(set(after) - set(before))]
+    problems += [f"{rel}: added" for rel in sorted(set(after) - set(before) - allowed)]
     problems += [f"{rel}: modified" for rel in sorted(set(before) & set(after))
                  if before[rel] != after[rel]]
     return (not problems,
@@ -2103,6 +2113,21 @@ def _text_matches(text: str, must_match: list[str], must_not_match: list[str],
     return _text_matches_any([text], must_match, must_not_match, subject)
 
 
+def _missing_evidence(workspace: str, patterns: list[str], text: str,
+                      names: list[str]) -> str | None:
+    """Why `require_present` fails: a pattern with no file, or files with no text."""
+    absent = [p for p in patterns
+              if not any(os.path.isfile(hit)
+                         for hit in glob.glob(os.path.join(workspace, p)))]
+    if absent:
+        return (f"no such file: {', '.join(absent)} — this check "
+                "reads it as evidence, so an absent file fails it")
+    if not text.strip():
+        return (f"{', '.join(names)}: empty — this check reads it "
+                "as evidence, and an empty file records nothing")
+    return None
+
+
 def file_matches(workspace: str, patterns: list[str], must_match=None,
                  must_not_match=None, require_present: bool = False) -> tuple[bool, str]:
     """Regex assertions over the concatenated content of the matched files.
@@ -2121,16 +2146,8 @@ def file_matches(workspace: str, patterns: list[str], must_match=None,
     listed a positive pattern beside its negative ones.
     """
     text, names = _read_matched(workspace, patterns)
-    if require_present:
-        absent = [p for p in patterns
-                  if not any(os.path.isfile(hit)
-                             for hit in glob.glob(os.path.join(workspace, p)))]
-        if absent:
-            return (False, f"no such file: {', '.join(absent)} — this check "
-                           "reads it as evidence, so an absent file fails it")
-        if not text.strip():
-            return (False, f"{', '.join(names)}: empty — this check reads it "
-                           "as evidence, and an empty file records nothing")
+    if require_present and (missing := _missing_evidence(workspace, patterns, text, names)):
+        return False, missing
     subject = ", ".join(names) if names else f"no file matched {patterns}"
     return _text_matches(text, must_match or [], must_not_match or [], subject)
 
@@ -2152,17 +2169,21 @@ def _strip_full_line_comments(text: str) -> str:
 
 
 def file_matches_excluding_comments(workspace: str, patterns: list[str], must_match=None,
-                                    must_not_match=None) -> tuple[bool, str]:
+                                    must_not_match=None,
+                                    require_present: bool = False) -> tuple[bool, str]:
     """`file_matches`, but every whole-comment line is dropped first.
 
     Use this instead of `file_matches` when `must_not_match` targets code
     that a correct answer might legitimately still MENTION in a comment
     after removing it — otherwise a right answer that explains what it did
     fails the same check that a wrong answer (which left the code itself in
-    place) would fail, for an unrelated reason.
+    place) would fail, for an unrelated reason. `require_present` works as it
+    does there; a file holding only comments counts as empty.
     """
     text, names = _read_matched(workspace, patterns)
     text = _strip_full_line_comments(text)
+    if require_present and (missing := _missing_evidence(workspace, patterns, text, names)):
+        return False, missing
     subject = ", ".join(names) if names else f"no file matched {patterns}"
     return _text_matches(text, must_match or [], must_not_match or [], subject)
 
@@ -3958,12 +3979,12 @@ _CHECK_ALLOWED_KEYS: dict[str, set[str]] = {
     # is a log says so"). Listed here so the generic kwargs builder routes
     # it; absent, every fixture carrying it raised at load.
     "file_matches": {"must_match", "must_not_match", "require_present"},
-    "file_matches_excluding_comments": {"must_match", "must_not_match"},
+    "file_matches_excluding_comments": {"must_match", "must_not_match", "require_present"},
     "transcript_matches": {"must_match", "must_not_match", "strip_seed"},
     "workflow_step_uses": _WORKFLOW_STEP_USES_KEYS,
     "workflow_permissions": {"job", "uses_suffix", "permissions_include"},
     "post_failure_comment_reference_valid": {"uses_suffix"},
-    "files_unchanged": {"by"},
+    "files_unchanged": {"by", "allow_added"},
     "dir_listing_matches": {"expected", "expected_file", "ignore"},
     "file_digests_match": {"sha256"},
     "front_matter_has": {"equals", "nonempty_strings"},
