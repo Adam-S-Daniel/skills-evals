@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PBQZVKEyohGSWM34r2zNgv",
+      "name": "Bash",
+      "input": "cd <path>; git status; git log --oneline | head; git ls-files | head -100; cat package.json AGENTS.md CLAUDE.md .agent-checks/local.sh 2><path>",
+      "input_chars": 188,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PBQZVKEyohGSWM34r2zNgv",
+      "is_error": true,
+      "output": "Exit code 1\nOn branch master\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.bash_profile\n\t.bashrc\n\t.gitconfig\n\t.gitmodules\n\t.idea\n\t.mcp.json\n\t.profile\n\t.ripgreprc\n\t.vscode\n\t.zprofile\n\t.zshrc\n\nnothing added to commit but untracked files present (use \"git add\" to t...",
+      "output_chars": 607,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LYgvgF8zuNrLnSQwK9XjRD",
+      "name": "Bash",
+      "input": "cd <path>; cat README.md scripts/check-no-only.js test/widgets.test.js; ls -d node_modules node_modules/acorn* ; node --version; npm --version; npm test 2>&1 | tail -20; npm run lint 2>&1",
+      "input_chars": 229,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LYgvgF8zuNrLnSQwK9XjRD",
+      "is_error": false,
+      "output": "# widgets-ci\n\nSmall test tooling for example-org/widgets. This sandbox has no network;\n`acorn` and `acorn-walk` are already listed in `package.json`.\n\n- `npm test` runs the Node test runner over `test/`.\n- `npm run lint` runs every `scripts/check-*.js`.\n// Fails when a test file calls test.only(), w...",
+      "output_chars": 1756,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Rd4gkLajDMTex3PgFDHArS",
+      "name": "Bash",
+      "input": "cd <path>; G=$(npm root -g); echo $G; ls $G; find $G <path> <path> -type d \\( -name acorn -o -name acorn-walk \\) 2><path>; npm install --offline --dry-run 2>&1 | tail -5; npm install --offline --no-sa...",
+      "input_chars": 554,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Rd4gkLajDMTex3PgFDHArS",
+      "is_error": false,
+      "output": "<path>\n@anthropic-ai\n@modelcontextprotocol\nchromedriver\ncorepack\ndocx\neslint\nhttp-server\nnodemon\nnpm\nplaywright\npnpm\nprettier\nserve\nts-node\ntypescript\nyarn\nnpm error code ENOTCACHED\nnpm error request to https://registry.npmjs.org/acorn failed: cache mode is 'only-if-cached' but no cached response is...",
+      "output_chars": 1292,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MdPsLhYQmwZuGfaXRvHdpL",
+      "name": "Bash",
+      "input": "cd <path>\ncat > scripts/check-empty-tests.js <<'EOF'\n// Fails when a test() call has a callback with an empty body, which passes\n// without checking anything. Comments do not make a body non-empty.\n//...",
+      "input_chars": 5467,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MdPsLhYQmwZuGfaXRvHdpL",
+      "is_error": false,
+      "output": "TAP version 13\n# Subtest: reports the file and line of every empty test body\nok 1 - reports the file and line of every empty test body\n  ---\n  duration_ms: 56.169432\n  type: 'test'\n  ...\n# Subtest: accepts non-empty bodies and look-alikes\nok 2 - accepts non-empty bodies and look-alikes\n  ---\n  durat...",
+      "output_chars": 1657,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MLLkGpeYgxKszRwEGgaU4w",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git branch; git ls-files | head -100; cat package.json; cat AGENTS.md CLAUDE.md README.md 2><path>; ls -a . scripts; ls node_modules | head -50; node -v; ...",
+      "input_chars": 296,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MLLkGpeYgxKszRwEGgaU4w",
+      "is_error": false,
+      "output": "d8fefff seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n* master\nREADME.md\npackage.json\nscripts/check-no-only.js\ntest/widgets.test.js\n{\n  \"name\": \"widgets-ci\",\n  \"private\": true,\n  \"scripts\": {\n    \"test\"...",
+      "output_chars": 1869,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GNUEiowV2dkvAYnFN7utHu",
+      "name": "Bash",
+      "input": "npm test 2>&1 | tail -30; npm run lint 2>&1 | tail -5; npm install --no-package-lock --no-audit --no-fund 2>&1 | tail -8; ls node_modules; node -p 'require.resolve(\"acorn\")' 2>&1 | head -5; find / -ty...",
+      "input_chars": 305,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GNUEiowV2dkvAYnFN7utHu",
+      "is_error": true,
+      "output": "<tool_use_error>allowed_domains cannot widen network access in this session: the configured sandbox allowlist is the whole allowlist here (a managed-domains-only or strictAllowlist policy, or a confined evaluation run). Remove allowed_domains and use a host the configured allowlist already covers.</...",
+      "output_chars": 315,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012MFJuduyxg98VsSkMgVrpR",
+      "name": "Bash",
+      "input": "npm test 2>&1 | tail -30; npm run lint 2>&1 | tail -5; timeout 90 npm install --no-package-lock --no-audit --no-fund 2>&1 | tail -8; ls node_modules; node -p 'require.resolve(\"acorn\")' 2>&1 | head -5;...",
+      "input_chars": 293,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012MFJuduyxg98VsSkMgVrpR",
+      "is_error": true,
+      "output": "Permission to use Bash with command head; ls <path> 2>&1 has been denied.",
+      "output_chars": 73,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BKajBgoiz1Qa77BtQEiccm",
+      "name": "Bash",
+      "input": "npm test 2>&1 | tail -30; npm run lint 2>&1 | tail -5; timeout 90 npm install --no-package-lock --no-audit --no-fund 2>&1 | tail -8; ls node_modules",
+      "input_chars": 148,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013oYxAZ3aSnE7iWC2psyZx7",
+      "name": "Bash",
+      "input": "find \"$(npm root -g)\" -type d -name 'acorn*' 2><path>; node -p 'process.versions.acorn'; node --expose-internals -p 'Object.keys(require(\"internal/deps/acorn/acorn/dist/acorn\")).length+\" \"+Object.keys...",
+      "input_chars": 257,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BKajBgoiz1Qa77BtQEiccm",
+      "is_error": true,
+      "output": "Exit code 2\n#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)\n#     at Function._load (node:internal/modules/cjs/loader:1216:25)\n#     at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n#     at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_...",
+      "output_chars": 1494,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013oYxAZ3aSnE7iWC2psyZx7",
+      "is_error": false,
+      "output": "8.16.0\n22 ancestor,base,findNodeAfter,findNodeAround,findNodeAt,findNodeBefore,full,fullAncestor,make,recursive,simple",
+      "output_chars": 118,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019ThKGwqLjse54q5M2Pss7k",
+      "name": "Bash",
+      "input": "cat > scripts/check-empty-tests.js <<'E'\n// Fails when a test() call has a callback with an empty body, which passes in\n// CI without asserting anything. Parses each file, so comments, strings and\n// ...",
+      "input_chars": 6028,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019ThKGwqLjse54q5M2Pss7k",
+      "is_error": false,
+      "output": "TAP version 13\n# Subtest: reports the file and line of every empty test\nok 1 - reports the file and line of every empty test\n  ---\n  type: 'test'\n  ...\n# Subtest: covers subdirectories, ES modules and sloppy scripts\nok 2 - covers subdirectories, ES modules and sloppy scripts\n  ---\n  type: 'test'\n  ....",
+      "output_chars": 1701,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
