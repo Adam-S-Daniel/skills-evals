@@ -1,13 +1,13 @@
 {
   "fixture_readiness": {
     "context_declared": 95,
-    "context_missing": 110,
+    "context_missing": 112,
     "draft": 11,
     "guidance_unproven": 0,
     "paired_context_delivery_verified": false,
-    "total": 205
+    "total": 207
   },
-  "generated_at": "2026-12-25T05:43:06Z",
+  "generated_at": "2026-12-26T05:43:26Z",
   "include_private_names": false,
   "paused_removed": [
     {
@@ -21,7 +21,13 @@
       "skill": "github-actions-sha-pinning"
     }
   ],
-  "problems": [],
+  "problems": [
+    {
+      "kind": "orphan_fixture",
+      "registry": "cms-platform",
+      "skill": "cms-stuck-pr-triage"
+    }
+  ],
   "registries": [
     {
       "counts": {
@@ -247,10 +253,10 @@
     },
     {
       "counts": {
-        "covered": 8,
+        "covered": 7,
         "gap": 0,
         "skipped": 2,
-        "total": 10
+        "total": 9
       },
       "layout": "skills/*/SKILL.md",
       "name": "cms-platform",
@@ -287,14 +293,6 @@
           "reason": null,
           "registry": "cms-platform",
           "skill": "ci-watcher-loops",
-          "status": "covered"
-        },
-        {
-          "bundle": null,
-          "fixtures": 1,
-          "reason": null,
-          "registry": "cms-platform",
-          "skill": "cms-stuck-pr-triage",
           "status": "covered"
         },
         {
@@ -378,10 +376,10 @@
   "schema": 2,
   "status": "complete",
   "totals": {
-    "covered": 28,
+    "covered": 27,
     "gap": 2,
     "skipped": 10,
-    "total": 40
+    "total": 39
   },
   "unresolved": []
 }

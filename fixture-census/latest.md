@@ -3,10 +3,10 @@
 | Registry | Skills | Covered | Skipped | GAP |
 |---|---:|---:|---:|---:|
 | adam-agentskills | 26 | 18 | 8 | 0 |
-| cms-platform | 10 | 8 | 2 | 0 |
+| cms-platform | 9 | 7 | 2 | 0 |
 | adamdaniel.ai | 1 | 1 | 0 | 0 |
 | adam-agentskills-private | 3 | 1 | 0 | 2 |
-| **Total** | 40 | 28 | 10 | 2 |
+| **Total** | 39 | 27 | 10 | 2 |
 
 ## adam-agentskills
 
@@ -47,7 +47,6 @@
 |  | aws-bootstrap | skipped | 0 | rechecked 2026-11-07, holds: fails criterion 3 (the procedure acts on live AWS with real credentials, which a hermetic fixture cannot score) and criterion 2 (its failure mode, staleness, is now checked by cms-platform&#x27;s e2e/skill-references-fresh.test.js and adam-agentskills&#x27; scheduled scripts/check\_skill\_freshness.py); no recorded use, local since 2026-09-14 or cloud since 2026-11-02. Rechecked 2026-12-09, holds: SKILL.md still requires the AWS CLI with live credentials, both freshness checks are still present (cms-platform 6bcb28c, adam-agentskills 30bd7f5), and the 2026-12-09 local census (1530 sessions from 2026-10-19) tracks it by name and counts no use; it is in usage-unknown.yml, so cloud use is not counted |
 |  | browser-testing | covered | 1 |  |
 |  | ci-watcher-loops | covered | 1 |  |
-|  | cms-stuck-pr-triage | covered | 1 |  |
 |  | code-quality | covered | 1 |  |
 |  | editorial-label-audit | covered | 1 |  |
 |  | platform-release-and-bump | covered | 1 |  |
@@ -66,7 +65,7 @@ Skill names withheld for this private registry; counts above. `--include-private
 
 ## Problems
 
-None.
+- orphan_fixture: cms-platform `cms-stuck-pr-triage`
 
 ## Paused as removed
 
@@ -77,6 +76,6 @@ Fixtures whose skill is gone from its registry, kept by the eval scope pass. Not
 
 ## Fixture metadata readiness
 
-- Fixtures: 205; draft: 11.
-- Context declared: 95; missing: 110; guidance unproven: 0.
+- Fixtures: 207; draft: 11.
+- Context declared: 95; missing: 112; guidance unproven: 0.
 - Paired context delivery verified: no. These counts validate metadata only; ADR 0012 currently resolves context without delivering it to either arm.
