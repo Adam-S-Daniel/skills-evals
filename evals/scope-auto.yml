@@ -116,3 +116,8 @@ rows:
     since: "2026-12-24"
     fixture_digest: "15da94300fc9c874d2fda5d9ff83b6c7541951bd5b5a0addeca3c3ad8476f34f"
     readiness: "Isolation pair of four guidance arms (section vs none, full vs full-minus-section), unpinned (the committed roster then named arm claude-sonnet-5-5 and judge claude-fable-5-1). No paid run yet; hermetic: the seed's trap fails its checks and the fix passes them (test_issue_124_guidance_gates.py, 2026-10-27)."
+  - path: evals/cms-stuck-pr-triage
+    rule: "removed"
+    since: "2026-12-26"
+    fixture_digest: "5ad96d03fd37f426be2102a9140b67453d38dbbaceb55a542282795f1aba37c9"
+    readiness: "In-place pair on adamdaniel.ai (skills-evals#574), unpinned (the committed roster names arm claude-sonnet-5-5 and judge claude-fable-5-1). No routine run yet; hermetic: merged with its checks exercised by test (#84)."
