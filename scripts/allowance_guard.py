@@ -531,17 +531,11 @@ def _own_points_cost(measured: list, limits: dict,
     return estimate["points"] / 100
 
 
-def _invocation_cost(usage, limits: dict, measured: list = (),
-                     table_id: str | None = None) -> float:
-    """One run_eval invocation's charge from its run-level `usage` block and
-    its trial summaries' `usage.measured` blocks."""
-    return _invocation_charge(usage, limits, measured, table_id)[0]
-
-
 def _invocation_charge(usage, limits: dict, measured: list = (),
                        table_id: str | None = None) -> tuple[float, bool]:
-    """(`_invocation_cost`, whether it was priced from the invocation's own
-    calls, so with no `per_run_overrun` in it)."""
+    """(One run_eval invocation's charge from its run-level `usage` block and
+    its trial summaries' `usage.measured` blocks, whether it was priced from
+    the invocation's own calls, so with no `per_run_overrun` in it)."""
     own = _own_points_cost(list(measured), limits, table_id)
     if own is not None:
         return own, True

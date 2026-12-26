@@ -321,10 +321,9 @@ class TestScheduledFixtures(unittest.TestCase):
         self.assertEqual(len(paths), len(set(paths)), "a fixture is scheduled twice")
         self.assertEqual(set(paths), EXPECTED_SET)
         self.assertFalse(set(paths) & scope_paused(), "a paused fixture is still scheduled")
-        actual = planner.plan(ROOT, "schedule", {"inputs": {"fixture": "evals/nope"}})
-        self.assertEqual(actual, {"include": [
-            {"fixture": p, "eval_key": p[len("evals/"):], "slot": i}
-            for i, p in enumerate(EXPECTED)]})
+        # eval.yml is dispatch-only, so a schedule event plans nothing.
+        with self.assertRaisesRegex(ValueError, "unsupported eval event"):
+            planner.plan(ROOT, "schedule", {})
         plan_step = step("plan", "Plan reviewed fixtures")
         self.assertEqual(plan_step["run"].strip().splitlines()[-1],
                          "python3 scripts/plan_scheduled_evals.py")
@@ -485,7 +484,8 @@ class TestScheduledFixtures(unittest.TestCase):
         self.assertEqual(payload["with"]["if-no-files-found"], "error")
         self.assertEqual(diagnostic["if"], "${{ failure() && !cancelled() }}")
         self.assertEqual(diagnostic["with"]["name"], "eval-results-diagnostics-${{ matrix.slot }}-${{ github.run_attempt }}")
-        keys = [entry["eval_key"] for entry in planner.plan(ROOT, "schedule", {})["include"]]
+        committed = planner.committed_fixtures(ROOT)
+        keys = [planner.validate_fixture(path, committed) for path in EXPECTED]
         self.assertEqual(len(keys), len(set(keys)))
         self.assertNotIn("outputs", doc()["jobs"]["eval"])
 
