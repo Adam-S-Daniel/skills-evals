@@ -4,6 +4,11 @@
     {
       "fixtures": 1,
       "registry": "cms-platform",
+      "skill": "cms-stuck-pr-triage"
+    },
+    {
+      "fixtures": 1,
+      "registry": "cms-platform",
       "skill": "consumer-repo-provisioning"
     },
     {
@@ -14,15 +19,15 @@
   ],
   "problems": [],
   "publication": {
-    "as_of": "2026-12-25T08:23:29Z",
-    "guidance_revision": "604d64e4d81e10b4c61347eee28051ee059c4417",
+    "as_of": "2026-12-26T08:23:32Z",
+    "guidance_revision": "3be6b50944fce75a1a91a05280c69356aed1c807",
     "public_registry_revisions": {
-      "adam-agentskills": "9768e529d9d0df75ceb8c2c3c645d6a11403b061",
-      "adamdaniel.ai": "73846ac224d01134939298f426f55d3f0bca4585",
-      "cms-platform": "3530b88cf4199e054b94c1f63abe2206b8ca3739"
+      "adam-agentskills": "29481967acb8010ffcba590b849325751e89456c",
+      "adamdaniel.ai": "a1fd0fb8cba2c85ccc635f70697662913e756c8f",
+      "cms-platform": "f8706c7fbc365f8ff61b7eb8281c49c05c35d4b8"
     },
-    "repository_revision": "bfa781037e249f9ec73319046778fde4f87f7d07",
-    "run_id": "51754605485"
+    "repository_revision": "337e38423cc61bd3e4ac6731c061ff3d2ac9350b",
+    "run_id": "51921250745"
   },
   "registries": [
     {
@@ -250,10 +255,10 @@
     },
     {
       "counts": {
-        "covered": 8,
+        "covered": 7,
         "gap": 0,
         "skipped": 2,
-        "total": 10
+        "total": 9
       },
       "layout": "skills/*/SKILL.md",
       "name": "cms-platform",
@@ -290,14 +295,6 @@
           "reason": null,
           "registry": "cms-platform",
           "skill": "ci-watcher-loops",
-          "status": "covered"
-        },
-        {
-          "bundle": null,
-          "fixtures": 1,
-          "reason": null,
-          "registry": "cms-platform",
-          "skill": "cms-stuck-pr-triage",
           "status": "covered"
         },
         {
@@ -382,9 +379,9 @@
   ],
   "schema": 1,
   "totals": {
-    "covered": 28,
+    "covered": 27,
     "gap": 2,
     "skipped": 10,
-    "total": 40
+    "total": 39
   }
 }
