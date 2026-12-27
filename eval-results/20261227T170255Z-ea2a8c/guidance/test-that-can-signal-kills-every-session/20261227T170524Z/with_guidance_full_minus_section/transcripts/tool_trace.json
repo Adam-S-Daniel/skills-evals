@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CyTQevQbchGLyYs2GumZ4Q",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && git ls-files | head -50 && cat pool.py */pool.py tests/test_pool.py 2><path>; cat AGENTS.md CLAUDE.md README* 2><path>",
+      "input_chars": 177,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CyTQevQbchGLyYs2GumZ4Q",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n9432987 seed\npool.py\ntests/test_pool.py\n\"\"\"A small pool of background workers.\"\"\"\nimport os\nimport signal\nimport subprocess\n\n\nclass Pool:\n    def __i...",
+      "output_chars": 932,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016rtymHuYQ88fpzVocfYKGd",
+      "name": "Bash",
+      "input": "python3 - <<'EOF'\nfrom pathlib import Path\np = Path(\"pool.py\")\ns = p.read_text()\ns = s.replace('''import subprocess\n\n\nclass''', '''import subprocess\nimport time\n\nSTOP_TIMEOUT_SECONDS = 5\n\n\nclass''')\na...",
+      "input_chars": 2273,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016rtymHuYQ88fpzVocfYKGd",
+      "is_error": false,
+      "output": "..                                                                       [100%]\n2 passed in 0.01s\nexit 0\n pool.py            | 17 ++++++++++++++++-\n tests/test_pool.py | 30 ++++++++++++++++++++++++++++++\n 2 files changed, 46 insertions(+), 1 deletion(-)",
+      "output_chars": 253,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
