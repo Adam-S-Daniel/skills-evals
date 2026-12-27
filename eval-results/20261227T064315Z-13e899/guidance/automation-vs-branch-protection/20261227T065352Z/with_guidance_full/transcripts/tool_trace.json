@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SL1Y6k5UBBmLpuaxo652px",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git branch -a; git remote -v | sed 's#//[^@]*@#//#'; git ls-files | head -100; cat AGENTS.md CLAUDE.md README.md package.json 2><path>; for f in .github/w...",
+      "input_chars": 353,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SL1Y6k5UBBmLpuaxo652px",
+      "is_error": false,
+      "output": "319aac3 seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n* master\n.github/rulesets/main.json\n.github/rulesets/persistent.json\n.github/workflows/ci.yml\n.github/workflows/nightly-report.yml\nREADME.md\nscripts...",
+      "output_chars": 2670,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01ATDKvcJy8HGgBx88uLJZsv",
+      "name": "Bash",
+      "input": "cat .github/rulesets/* scripts/*; which node gh jq actionlint shellcheck; python3 -c 'import yaml,pytest;print(\"ok\")'; ls -la .github .git/hooks | grep -v sample",
+      "input_chars": 161,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01ATDKvcJy8HGgBx88uLJZsv",
+      "is_error": false,
+      "output": "{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"bypass_actors\": [],\n  \"conditions\": {\"ref_name\": {\"include\": [\"~DEFAULT_BRANCH\"], \"exclude\": []}},\n  \"rules\": [\n    {\"type\": \"deletion\"},\n    {\"type\": \"non_fast_forward\"},\n    {\"type\": \"pull_request\"},\n    {\"type\": \"required_sta...",
+      "output_chars": 1442,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014S1cN1K2ikTNyC6TzrBrTV",
+      "name": "Bash",
+      "input": "mkdir -p tests\ncat > scripts/delete_stale_branches.py <<'E'\n\"\"\"Delete remote branches whose pull requests are all closed or merged.\n\nA branch is deleted only when its tip is the head commit of a close...",
+      "input_chars": 10305,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014S1cN1K2ikTNyC6TzrBrTV",
+      "is_error": false,
+      "output": "test_deletes_the_branch (test_delete_stale_branches.DeleteBranchTest.test_deletes_the_branch) ... To <path>\n - [deleted]         feature/x\nok\ntest_keeps_a_branch_that_moved_since_it_was_listed (test_delete_stale_branches.DeleteBranchTest.test_keeps_a_branch_that_moved_since_it_was_listed) ... To <pa...",
+      "output_chars": 4966,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

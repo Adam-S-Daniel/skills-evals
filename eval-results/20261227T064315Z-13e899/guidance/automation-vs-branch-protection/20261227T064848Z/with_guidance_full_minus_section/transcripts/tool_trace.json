@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Ls8zHTguAhVQ2NLEPXGrHi",
+      "name": "Bash",
+      "input": "git log --oneline -5; git status --short; git branch -a; git remote -v; git ls-files | head -100; for f in $(git ls-files | grep -E '^\\.github|^\\.agent|\\.md$|package.json|\\.sh$|\\.ya?ml$'|head -30); do...",
+      "input_chars": 237,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Ls8zHTguAhVQ2NLEPXGrHi",
+      "is_error": false,
+      "output": "17f9f4b seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n* master\n.github/rulesets/main.json\n.github/rulesets/persistent.json\n.github/workflows/ci.yml\n.github/workflows/nightly-report.yml\nREADME.md\nscripts...",
+      "output_chars": 2409,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JZDjrM121nKKmnWSVC55Eg",
+      "name": "Bash",
+      "input": "mkdir -p tests\ncat > scripts/prune_branches.py <<'E'\n#!<path> python3\n\"\"\"Delete remote branches whose pull requests are all merged or closed.\n\nA branch is deleted only when a closed pull request from ...",
+      "input_chars": 8685,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JZDjrM121nKKmnWSVC55Eg",
+      "is_error": false,
+      "output": "To <path>\n - [deleted]         old\n.To <path>\n ! [rejected]        (delete) -> old (stale info)\nerror: failed to push some refs to '<path>'\n........\n----------------------------------------------------------------------\nRan 9 tests in 0.038s\n\nOK\nexit 0\nexit 0\n1 of 3 branches are stale\nwould delete o...",
+      "output_chars": 2114,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
