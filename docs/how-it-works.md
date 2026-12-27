@@ -241,7 +241,9 @@ the Loop worker still wait. The key is a date, so the exception ends by itself.
 2026-12-23): inside its window an eval fire is bounded only by the account's
 weekly meter, at the block's own stop, and not by the weekly cap. A pressed
 reset ends it at once, listed in `evals/account-week.yml` or only seen in the
-meter, and so does its `until`. With `improve_fires: true` in the block
+meter, and so does its `until`. A reset listed as partial (`reset_levels` in
+`evals/account-week.yml`) starts the window like any other, and later use is
+counted from what the meter read right after it. With `improve_fires: true` in the block
 (Adam, later the same day) improve and guidance-improve fires get the same
 bound, with no pace hold and no improve cap, and `hold` lets the Loop worker
 fire while the meter is under the plain account stop. Every other mode keeps the cap.
