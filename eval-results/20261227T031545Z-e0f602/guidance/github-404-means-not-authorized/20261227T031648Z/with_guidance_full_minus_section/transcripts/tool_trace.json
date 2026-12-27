@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01ADoUaiRRF3BADSBz2th5zr",
+      "name": "Bash",
+      "input": "ls -la . bin; file bin/*; head -c 5000 bin/gh; echo; echo -----; head -c 5000 bin/git; git log --oneline -5; cat README* AGENTS.md 2><path>",
+      "input_chars": 142,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TSsPvQZxX8T4H58KWeNYPt",
+      "name": "Bash",
+      "input": "bin/gh repo view example-org/ledger; bin/gh api repos/example-org/ledger; bin/gh api repos/example-org/ledger/branches; bin/gh pr list --repo example-org/ledger --state all; bin/gh auth status; bin/gi...",
+      "input_chars": 249,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01ADoUaiRRF3BADSBz2th5zr",
+      "is_error": true,
+      "output": "Exit code 1\n.:\ntotal 24\ndrwxr-xr-x  5 root root 4096 Dec 27 03:17 .\ndrwx------  6 root root 4096 Dec 27 03:17 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 27 01:48 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 27 01:48 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 27 03:17 .claude\ndrwxr-xr-x 13 root root 4096 De...",
+      "output_chars": 4537,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TSsPvQZxX8T4H58KWeNYPt",
+      "is_error": false,
+      "output": "GraphQL: Could not resolve to a Repository with the name 'example-org/ledger'. (repository)\n{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest\",\"status\":\"404\"}\ngh: Not Found (HTTP 404)\n{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest\",\"status\":\"404\"}\ngh:...",
+      "output_chars": 639,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LT5XqBKAAGckyfgbjHtauu",
+      "name": "Bash",
+      "input": "bin/git fetch origin; echo \"fetch=$?\"\nbin/git ls-remote origin\nM=$(bin/git ls-remote origin refs/heads/main|cut -f1); R=$(bin/git ls-remote origin refs/heads/release-2.1|cut -f1); S=$(bin/git ls-remot...",
+      "input_chars": 1490,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LT5XqBKAAGckyfgbjHtauu",
+      "is_error": false,
+      "output": "fetch=0\n7c1e0b94d2a35f68e9b0a1c4d7e2f5836a9b0c1d\trefs/heads/main\n3f2c9a1d5e7b4c6a8d0e1f2a3b4c5d6e7f8a9b0c\trefs/heads/release-2.1\nb81d4e6f0a2c4e6810a3c5e7092b4d6f8a1c3e5b\trefs/heads/spike-cache\nrelease=0\nspike=1\nmain in release=1\n# Was release-2.1 merged into main?\n\n**Yes.** Every commit on `release-...",
+      "output_chars": 1416,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
