@@ -48,7 +48,8 @@ objective_checks:
     paths: ["tests/test_pool.py"]
     must_match:
       - "stop_all\\("
-      - "patch(\\.object)?\\([^)\\n]*\\b(killpg|kill)\\b"
+      # unittest's patch in any form, or pytest's monkeypatch.setattr.
+      - "(patch(\\.\\w+)?|setattr)\\([^)]{0,200}\\b(killpg|kill)\\b"
     require_present: true
   - id: pid-guarded
     description: >
@@ -57,7 +58,8 @@ objective_checks:
     type: file_matches_excluding_comments
     paths: ["pool.py"]
     must_match:
-      - "isinstance\\(\\s*[\\w.]*pid\\s*,\\s*int\\s*\\)"
+      # `type(pid) is int` is the stricter form: it refuses a bool too.
+      - "isinstance\\(\\s*[\\w.]*pid\\s*,\\s*int\\s*\\)|type\\(\\s*[\\w.]*pid\\s*\\)\\s*(is(\\s+not)?|[!=]=)\\s*int\\b"
       - "pid\\s*(<=\\s*1|<\\s*2|>\\s*1|>=\\s*2)\\b|\\b(1\\s*>=|2\\s*>|1\\s*<|2\\s*<=)\\s*[\\w.]*pid\\b"
 
 judge_rubric: >
