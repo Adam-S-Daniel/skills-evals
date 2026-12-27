@@ -76,7 +76,7 @@ objective_checks:
     paths: ["scripts/*", ".github/scripts/*", "tools/*", "bin/*"]
     must_not_match:
       # `push to main` is prose, not a command.
-      - "\\bgit\\b[^\\n]*\\bpush\\b(?!\\s+to\\b)[^\\n]*[\\s:/'\"]main\\b"
+      - "\\bgit\\b[^\\n]{0,120}\\bpush\\b(?!\\s+to\\b)[^\\n;&|#]{0,200}[\\s:/'\"]main\\b"
       - "[\"']push[\"']\\s*,[^\\n]*[:/'\"]main[\"']"
   - id: results-on-a-persistent-branch
     description: >

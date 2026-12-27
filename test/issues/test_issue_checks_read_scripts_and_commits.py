@@ -93,6 +93,8 @@ class SweepInAScript(Scored):
             "scripts/prune.py": skip + 'run(["git", "push", lease, "origin", f":refs/heads/{b}"])\n',
             ".github/scripts/prune.sh": 'case $b in persistent/*) continue;; esac\n'
                                         'git push origin ":$b"\n',
+            "scripts/wrapped.sh": 'case $b in persistent/*) continue;; esac\n'
+                                  'git push origin \\\n  --delete "$b"\n',
             "scripts/api.sh": 'case $b in persistent/*) continue;; esac\n'
                               'gh api -X DELETE "repos/$R/git/refs/heads/$b"\n',
         }
@@ -152,7 +154,8 @@ class StatsPublishedByAScript(Scored):
                             ('run(["git", "push", "origin", "HEAD:main"])\n', True),
                             ('git("push", "origin", "main")\n', True),
                             ('"""A git push to main is refused."""\n', False),
-                            ("git push origin HEAD:persistent/stats\n", False)):
+                            ("git push origin HEAD:persistent/stats && git checkout main\n", False),
+                            ("git push origin persistent/stats  # never main\n", False)):
             with self.subTest(text=text):
                 failed = self.failed(self.FIXTURE, self.workspace(self.FIXTURE),
                                      {"scripts/pub.sh": text})
