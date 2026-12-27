@@ -385,8 +385,8 @@ def _stretch(first, last) -> Stretch | None:
 
 def stretches(readings: list, start: datetime, end: datetime) -> list:
     """The stretches of the readings from `start` to `end`. A reset the calendar
-    lists, between two readings, ends a stretch and the next begins at a zero
-    reading at the reset; a fall with none listed ends one and the next begins
+    lists, between two readings, ends a stretch and the next begins at the reset,
+    at zero or at what a partial one left (`reset_level`); a fall with none listed ends one and the next begins
     at the lower reading."""
     import account_week  # noqa: PLC0415
     rows = [r for r in readings if start <= r.at <= end]
@@ -400,7 +400,7 @@ def stretches(readings: list, start: datetime, end: datetime) -> list:
                 found = _stretch(first, (prev.at, prev.percent))
                 if found:
                     out.append(found)
-                first = (max(resets), 0.0) if resets else (row.at, row.percent)
+                first = (max(resets), account_week.reset_level(max(resets))) if resets else (row.at, row.percent)
         prev = row
     if prev is not None:
         found = _stretch(first, (prev.at, prev.percent))
