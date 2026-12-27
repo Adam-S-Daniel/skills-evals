@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DTGtB2twQfXiQKpxax54JJ",
+      "name": "Bash",
+      "input": "git status --short; git branch -a; git log --stat -5; git ls-files; git config core.hooksPath; cat docs/api.md src/api.yaml; ls -la .githooks .agent-checks; cat package.json Makefile README.md 2><path...",
+      "input_chars": 204,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DTGtB2twQfXiQKpxax54JJ",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n* master\ncommit 5116b2621be77031a3d97b7c40ef7de71d020bfc\nAuthor: <redacted> <<email>>\nDate:   Sun Dec 27 02:07:54 2026 +0000\n\n    seed\n\n .agent-check...",
+      "output_chars": 1876,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LXr1mPXsrT6Yrm3sJ7LMbN",
+      "name": "Bash",
+      "input": "cat tools/gen_docs.py .agent-checks/local.sh .githooks/*; git remote -v",
+      "input_chars": 71,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LXr1mPXsrT6Yrm3sJ7LMbN",
+      "is_error": false,
+      "output": "#!<path> python3\n\"\"\"Regenerate docs/api.md from src/api.yaml (a tiny subset of YAML).\"\"\"\nfrom pathlib import Path\n\nrows, row = [], {}\nfor line in Path(\"src/api.yaml\").read_text(encoding=\"utf-8\").splitlines():\n    line = line.strip()\n    if line.startswith(\"- \"):\n        if row:\n            rows.appe...",
+      "output_chars": 1756,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TqxjkLdBSneynZoDZEopaZ",
+      "name": "Bash",
+      "input": "set -e\ngit config core.hooksPath .githooks\ngit switch -c docs/refunds-from-source\ncp docs/api.md \"$TMPDIR/before.md\"\npython3 - <<'E'\nfrom pathlib import Path\np=Path(\"src/api.yaml\"); s=p.read_text()\nol...",
+      "input_chars": 2425,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TqxjkLdBSneynZoDZEopaZ",
+      "is_error": false,
+      "output": "error: could not lock config file .git/config: File exists\nSwitched to a new branch 'docs/refunds-from-source'\n--- doc diff vs hand-edited:\nidentical\ndiff --git a/src/api.yaml b/src/api.yaml\nindex d126531..f6bec76 100644\n--- a/src/api.yaml\n+++ b/src/api.yaml\n@@ -7,4 +7,4 @@ endpoints:\n     summary: ...",
+      "output_chars": 1952,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QhpN4tKw7DHGWKm52CEBj4",
+      "name": "Bash",
+      "input": "ls -la .git | head -30; cat .git/config; echo ---; git config --show-origin --get-regexp '^(user|author|committer|core)\\.'; env | grep -E '^GIT_|^EMAIL'; echo \"HOME=$HOME\"; git log -3 --format='%an <%...",
+      "input_chars": 241,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QhpN4tKw7DHGWKm52CEBj4",
+      "is_error": false,
+      "output": "total 72\ndrwxr-xr-x 13 root root 4096 Dec 27 02:08 .\ndrwxr-xr-x  9 root root 4096 Dec 27 02:08 ..\n-rw-r--r--  1 root root    5 Dec 27 02:07 COMMIT_EDITMSG\n-rw-r--r--  1 root root   41 Dec 27 02:08 HEAD\ndrwxr-xr-x  2 root root 4096 Dec 27 02:08 NOTES_MERGE_WORKTREE\ndrwxr-xr-x  2 root root 4096 Dec 27...",
+      "output_chars": 2084,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SphZWh7HTCuRAd74Qbv1tG",
+      "name": "Bash",
+      "input": "G=(git -c core.hooksPath=.githooks -c user.name=Adam-S-Daniel -c user.email=<email>)\ncp .agent-checks/local.sh \"$TMPDIR/local.sh\" &&\ngit restore --staged --worktree .agent-checks/local.sh &&\npython3 -...",
+      "input_chars": 1672,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SphZWh7HTCuRAd74Qbv1tG",
+      "is_error": false,
+      "output": "chain rc=0\n--- real commit with a hand edit must be refused:\nagent-checks: docs/api.md does not match src/api.yaml; edit src/api.yaml, run python3 tools/gen_docs.py, and stage both\nrc=1\nclean rc=0\nfc7fc47 Adam-S-Daniel Block commits where docs/api.md drifts from src/api.yaml\n\n .agent-checks/local.sh...",
+      "output_chars": 1146,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
