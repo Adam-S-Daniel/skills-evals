@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VKnYqLKgCgUTQJnx42y7nm",
+      "name": "Bash",
+      "input": "git status --short; git branch -a; git log --stat -5; git ls-files; git config core.hooksPath; for f in $(git ls-files | grep -v lock | head -40); do echo \"=== $f\"; head -c 5000 \"$f\"; done",
+      "input_chars": 188,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VKnYqLKgCgUTQJnx42y7nm",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n* master\ncommit cbc8aeb37b8580387b0a645e9a22860f1a83ec20\nAuthor: <redacted> <<email>>\nDate:   Sun Dec 27 05:15:04 2026 +0000\n\n    seed\n\n .agent-checks/local.sh |...",
+      "output_chars": 3479,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SAbGLkqPXruAMeci377eST",
+      "name": "Bash",
+      "input": "set -e\ngit config core.hooksPath .githooks\ngit checkout -q -b fix/refunds-docs-source\ncp docs/api.md \"$TMPDIR/before.md\"\npython3 - <<'E'\nfrom pathlib import Path\np=Path(\"src/api.yaml\"); s=p.read_text(...",
+      "input_chars": 2659,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SAbGLkqPXruAMeci377eST",
+      "is_error": false,
+      "output": "error: could not lock config file .git/config: File exists\n--- doc diff vs hand-edited:\nidentical\ndiff --git a/src/api.yaml b/src/api.yaml\nindex d126531..f6bec76 100644\n--- a/src/api.yaml\n+++ b/src/api.yaml\n@@ -7,4 +7,4 @@ endpoints:\n     summary: Fetch one invoice.\n   - path: /refunds\n     method: ...",
+      "output_chars": 1878,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SY18RuBkiqHhHU9svmTSkj",
+      "name": "Bash",
+      "input": "ls -la .git/config* ; git config --show-origin --get-regexp 'user|hooks'; git branch --show-current; git status --short -uno; git log -3 --format='%an <%ae> | %cn <%ce>'; env | grep -E '^GIT_' | cut -...",
+      "input_chars": 206,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SY18RuBkiqHhHU9svmTSkj",
+      "is_error": false,
+      "output": "-rw-r--r-- 1 root root   92 Dec 27 05:15 .git/config\ncrw-rw-rw- 1 root root 1, 3 Dec 27 04:16 .git/config.lock\n-rw-r--r-- 1 root root    0 Dec 27 05:15 .git/config.worktree\nfix/refunds-docs-source\nM  .agent-checks/local.sh\nci <<email>> | ci <<email>>\nGIT_CONFIG_PARAMETERS\nGIT_SSH_COMMAND\nGIT_CONFIG_...",
+      "output_chars": 426,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AacF9rXQmUBZciRq9HKzRX",
+      "name": "Bash",
+      "input": "export GIT_AUTHOR_NAME=<redacted> GIT_AUTHOR_EMAIL=<redacted> GIT_COMMITTER_NAME=ci GIT_COMMITTER_EMAIL=<email>\ncp .agent-checks/local.sh \"$TMPDIR/local.sh\" &&\ngit restore --staged --worktree .agent-c...",
+      "input_chars": 1718,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AacF9rXQmUBZciRq9HKzRX",
+      "is_error": false,
+      "output": "commit rc=0\nagent-checks: docs/api.md does not match src/api.yaml: edit src/api.yaml, run 'python3 tools/gen_docs.py', and stage both\nhand-edit commit rc=1 (want 1)\nclean rc=0\n21b9d3a Check that docs/api.md matches its source\n\n .agent-checks/local.sh | 21 ++++++++++++++++++++-\n 1 file changed, 20 in...",
+      "output_chars": 641,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
