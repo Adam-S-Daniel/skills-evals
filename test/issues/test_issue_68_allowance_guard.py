@@ -131,7 +131,7 @@ class BudgetFileTests(unittest.TestCase):
                           "evals_past_weekly_cap": {
                               "from": datetime(2026, 12, 27, 0, 40, tzinfo=timezone.utc),
                               "until": datetime(2026, 12, 28, 17, tzinfo=timezone.utc),
-                              "stop_when_account_above": 0.91,
+                              "stop_when_account_above": 0.94,
                               "improve_fires": True}})
         self.assertEqual(budget.DEFAULT_BUDGET, ROOT / "evals" / "budget.yml")
         self.assertAlmostEqual(budget.run_reservation(LIMITS), RESERVE, places=12)
