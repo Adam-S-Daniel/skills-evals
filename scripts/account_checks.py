@@ -30,8 +30,8 @@ export says `complete`. `loop` is worked out here from `usage.measured`, never
 from a stored block: every trial summary under `routine-results/` billed to the
 subscription goes through `harness/usage_feed.build` afresh; each record's
 tokens are shared among its spans by duration in whole numbers (the port's
-rule), each share is filed at its span's end hour and priced at the locked
-table, unscaled. An entry the table does not price, and a record with no
+rule), each share is filed at its span's end hour and priced at the table in
+force in that hour, unscaled. An entry the table does not price, and a record with no
 `usage`, are priced at their `cost_usd` over `evals/budget.yml`
 `legacy_usd_per_point`; one with neither adds nothing. `ai_usage` is the sum of
 `feeds.<name>.by_hour` over the same hours. This is not `run_points` as the
@@ -222,8 +222,8 @@ def _split(total: int, weights: list) -> list:
 def block_hours(block: dict, usd_per_point: float, price) -> dict:
     """{epoch hour start: points} of one usage feed block: each record's
     entries shared among its spans by duration, each share filed at its span's
-    end hour. `price(model, tokens)` is the table's points for a model's token
-    counts, or None for a model it does not price."""
+    end hour. `price(model, tokens, hour)` is the points of a model's token counts
+    at the table in force in that hour, or None for a model it does not price."""
     import usage_feed  # noqa: PLC0415 (harness/, on sys.path above)
     out: dict = {}
     for record in block["records"]:
@@ -245,31 +245,27 @@ def block_hours(block: dict, usd_per_point: float, price) -> dict:
         for model, tokens, paid in parts:
             shares = {k: _split(v, weights) for k, v in tokens.items()}
             for at, (_, end) in enumerate(spans):
-                points = None
-                if model is not None:
-                    points = price(model, {k: s[at] for k, s in shares.items()})
-                if points is None:
-                    points = (paid * weights[at] / whole) / usd_per_point if paid > 0 else 0.0
                 hour = int(end // 1000)
                 hour -= hour % 3600
+                points = None
+                if model is not None:
+                    points = price(model, {k: s[at] for k, s in shares.items()}, hour)
+                if points is None:
+                    points = (paid * weights[at] / whole) / usd_per_point if paid > 0 else 0.0
                 out[hour] = out.get(hour, 0.0) + points
     return out
 
 
 def table_pricer():
-    """`price(model, tokens)`: the locked table's all-models points for a
-    model's token counts (unscaled), or None for a model the table does not
-    price (the port's reader rule: a guess by family does not count)."""
+    """`price(model, tokens, hour)`: the all-models points of a model's token
+    counts (unscaled) at the accepted table in force at `hour` (epoch seconds;
+    as charged), or None for a model that table does not price (the port's
+    reader rule: a guess by family does not count)."""
     import allowance_points  # noqa: PLC0415 (harness/, on sys.path above)
-    weights = allowance_points.table()
-    package = allowance_points._package()
-    known = {m for meter in weights["meters"].values() for m in meter["models"]}
 
-    def price(model, tokens):
-        if package.records.resolve_model(model, known) is None:
-            return None
-        return package.estimate([{"model": model, "tokens": tokens}], weights,
-                                meter="all_models").points
+    def price(model, tokens, hour):
+        table_id = allowance_points.charged_table(datetime.fromtimestamp(hour, timezone.utc))
+        return allowance_points.entry_points(model, tokens, table_id=table_id)
 
     return price
 

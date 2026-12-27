@@ -54,6 +54,7 @@ sys.path.insert(0, str(REPO_ROOT / "scripts"))
 import account_checks as ac  # noqa: E402
 import account_week  # noqa: E402
 import allowance_points  # noqa: E402
+from one_table import hold_one_table  # noqa: E402
 
 UTC = timezone.utc
 T = lambda text: datetime.strptime(text, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=UTC)  # noqa: E731
@@ -170,7 +171,15 @@ class SharingTests(unittest.TestCase):
         self.assertIn("valid-multi-span-sharing", checked)
         self.assertIn("valid-no-usage-priced-from-cost", checked)
 
+    def test_each_hour_is_priced_at_the_table_in_force_then(self):
+        """skills-evals#1488: a 5.6 call has no token price before table 2026-12-27 starts, and one after."""
+        price, tokens = ac.table_pricer(), {"output": 1_000_000}
+        start = int(datetime(2027, 1, 11, 17, tzinfo=timezone.utc).timestamp())
+        self.assertIsNone(price("claude-opus-5-6", tokens, start - 3600))
+        self.assertGreater(price("claude-opus-5-6", tokens, start), 1)
+
     def test_the_loop_side_prices_the_locked_table(self):
+        hold_one_table(self)
         self.assertEqual(allowance_points.table()["id"],
                          json.loads((FEED_FIXTURES / "valid-single-record.expected.json")
                                     .read_text())["table"])
