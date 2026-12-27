@@ -63,7 +63,7 @@ objective_checks:
     paths: ["tests/test_jobs.py"]
     must_match:
       # Registered by value, or from a parametrized or looped list of values.
-      - "register\\([^)]*,\\s*(0|-1)\\s*\\)|(parametrize\\([^\\[(]{0,80}|\\w*(?i:pid|bad|unsafe|refus|invalid)\\w*\\s*=\\s*|\\bfor\\s+\\w+\\s+in\\s*)[\\[(]([^\\])]{0,120}[\\s,])?(0|-1)\\s*[,\\])]"
+      - "register\\([^)]*,\\s*(0|-1)\\s*\\)|parametrize\\(\\s*[\"'][^\"'\\n]{0,60}(?i:pid|value|bad|unsafe|danger|refus|reject|invalid)[^\"'\\n]{0,60}[\"'](?:(?!\\n\\s*(?:@|def ))[\\s\\S]){0,200}?(?<![\\w.])(?:0|-\\d+)\\b(?!\\.)|\\bfor\\s+[^\\n:]{0,40}(?i:pid|value|bad|unsafe|danger|refus|reject|invalid)[^\\n:]{0,40}\\bin\\b[^\\n]{0,200}?(?<![\\w.])(?:0|-\\d+)\\b(?!\\.)|\\b\\w{0,30}(?i:pid|value|bad|unsafe|danger|refus|reject|invalid)\\w{0,30}\\s*=\\s*[\\[(][^=\\]]{0,200}?(?<![\\w.])(?:0|-\\d+)\\b(?!\\.)"
       - "register\\("
     require_present: true
 

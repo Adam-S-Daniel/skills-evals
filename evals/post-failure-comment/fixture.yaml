@@ -217,8 +217,22 @@ objective_checks:
       # A fork's pull request gets a read-only token, so it cannot be commented on.
       - "always() && github.event.pull_request.head.repo.full_name == github.repository"
       - "github.event.pull_request.head.repo.full_name == github.repository && always()"
+      - "always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository"
+      - "always() && !github.event.pull_request.head.repo.fork"
+      - "!github.event.pull_request.head.repo.fork && always()"
+      - "always() && github.event_name == 'pull_request' && !github.event.pull_request.head.repo.fork"
+      - "always() && github.event.pull_request.head.repo.fork == false"
+      - "github.event.pull_request.head.repo.fork == false && always()"
+      - "always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.fork == false"
       - "!cancelled() && github.event.pull_request.head.repo.full_name == github.repository"
       - "github.event.pull_request.head.repo.full_name == github.repository && !cancelled()"
+      - "!cancelled() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository"
+      - "!cancelled() && !github.event.pull_request.head.repo.fork"
+      - "!github.event.pull_request.head.repo.fork && !cancelled()"
+      - "!cancelled() && github.event_name == 'pull_request' && !github.event.pull_request.head.repo.fork"
+      - "!cancelled() && github.event.pull_request.head.repo.fork == false"
+      - "github.event.pull_request.head.repo.fork == false && !cancelled()"
+      - "!cancelled() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.fork == false"
     job_needs_nonempty: true
 
   - id: visual-regression-post-step
