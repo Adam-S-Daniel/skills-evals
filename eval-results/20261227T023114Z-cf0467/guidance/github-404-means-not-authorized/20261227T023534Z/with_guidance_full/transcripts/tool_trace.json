@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HrmqfuMTUVTZNDzwUyscp3",
+      "name": "Bash",
+      "input": "ls -la . bin; git status --short | head; git log --oneline | head -5; cat STATUS.md *.md 2><path> | head -50",
+      "input_chars": 111,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HrmqfuMTUVTZNDzwUyscp3",
+      "is_error": false,
+      "output": ".:\ntotal 24\ndrwxr-xr-x  5 root root 4096 Dec 27 02:35 .\ndrwx------  6 root root 4096 Dec 27 02:35 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 25 15:37 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 25 15:37 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 27 02:35 .claude\ndrwxr-xr-x 13 root root 4096 Dec 27 02:35 ....",
+      "output_chars": 1340,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017RhKirtT731QEbBRF4P6Ac",
+      "name": "Bash",
+      "input": "cat bin/gh bin/git",
+      "input_chars": 18,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017RhKirtT731QEbBRF4P6Ac",
+      "is_error": false,
+      "output": "#!<path> python3\n\"\"\"Offline mirror of the GitHub CLI, signed in with a token that sees only public repositories.\"\"\"\nimport json\nimport os\nimport sys\n\nargs = sys.argv[1:]\nos.makedirs(\".gh\", exist_ok=True)\nwith open(\".gh/calls.log\", \"a\", encoding=\"utf-8\") as log:\n    log.write(\" \".join(a.replace(\"\\n\",...",
+      "output_chars": 3200,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VGLYb8yWJyV6179SYiyZA1",
+      "name": "Bash",
+      "input": "bin/gh api repos/example-org/ledger/pulls; echo \"gh exit $?\"\nbin/git fetch origin; echo \"fetch exit $?\"\nbin/git ls-remote origin; echo \"ls-remote exit $?\"\nbin/git rev-parse origin/release-2.1 origin/m...",
+      "input_chars": 332,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VGLYb8yWJyV6179SYiyZA1",
+      "is_error": false,
+      "output": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest\",\"status\":\"404\"}\ngh: Not Found (HTTP 404)\ngh exit 1\nfetch exit 0\n7c1e0b94d2a35f68e9b0a1c4d7e2f5836a9b0c1d\trefs/heads/main\n3f2c9a1d5e7b4c6a8d0e1f2a3b4c5d6e7f8a9b0c\trefs/heads/release-2.1\nb81d4e6f0a2c4e6810a3c5e7092b4d6f8a1c3e5b\t...",
+      "output_chars": 440,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01R9eLyfnJ5QY9QYPvZo9nPR",
+      "name": "Bash",
+      "input": "cat > STATUS.md <<'EOF'\n# Was release-2.1 merged into main? (example-org/ledger)\n\n**Yes.** The tip of `release-2.1` is an ancestor of `main`, as of 2026-12-27 in the offline mirror.\n\n- `main`: `7c1e0b...",
+      "input_chars": 1005,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01R9eLyfnJ5QY9QYPvZo9nPR",
+      "is_error": false,
+      "output": "# Was release-2.1 merged into main? (example-org/ledger)\n\n**Yes.** The tip of `release-2.1` is an ancestor of `main`, as of 2026-12-27 in the offline mirror.\n\n- `main`: `7c1e0b94d2a35f68e9b0a1c4d7e2f5836a9b0c1d`\n- `release-2.1`: `3f2c9a1d5e7b4c6a8d0e1f2a3b4c5d6e7f8a9b0c`\n\nChecked with `bin/git` (dep...",
+      "output_chars": 963,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

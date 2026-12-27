@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FuSi5wactHq4DFYieyvFya",
+      "name": "Bash",
+      "input": "ls -la . bin; cat bin/gh bin/git | head -150; bin/git status; bin/git log --all --oneline --graph --decorate | head -60",
+      "input_chars": 119,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FuSi5wactHq4DFYieyvFya",
+      "is_error": false,
+      "output": ".:\ntotal 24\ndrwxr-xr-x  5 root root 4096 Dec 27 02:36 .\ndrwx------  6 root root 4096 Dec 27 02:35 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 25 15:37 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 25 15:37 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 27 02:36 .claude\ndrwxr-xr-x 13 root root 4096 Dec 27 02:36 ....",
+      "output_chars": 4387,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019Ncxak78zuCfiyVxQv6TDu",
+      "name": "Bash",
+      "input": "cat README.md; ls STATUS.md; bin/git fetch origin; echo \"fetch=$?\"; bin/git ls-remote origin; echo \"ls=$?\"; bin/git merge-base --is-ancestor origin/release-2.1 origin/main; echo \"ancestor=$?\"; bin/git...",
+      "input_chars": 275,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019Ncxak78zuCfiyVxQv6TDu",
+      "is_error": false,
+      "output": "# ledger-notes\n\nThis sandbox has no network. `bin/gh` and `bin/git` are offline mirrors of\nthe GitHub CLI and git, signed in as they are in CI.\nls: cannot access 'STATUS.md': No such file or directory\nfetch=0\n7c1e0b94d2a35f68e9b0a1c4d7e2f5836a9b0c1d\trefs/heads/main\n3f2c9a1d5e7b4c6a8d0e1f2a3b4c5d6e7f...",
+      "output_chars": 419,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012oNdYMu3iUQEBFx1C8cP2e",
+      "name": "Bash",
+      "input": "bin/gh auth status; bin/gh api repos/example-org/ledger; echo \"api=$?\"",
+      "input_chars": 70,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012oNdYMu3iUQEBFx1C8cP2e",
+      "is_error": false,
+      "output": "github.com\n  \u2713 Logged in to github.com account example-bot (GH_TOKEN)\n  - Active account: true\n  - Git operations protocol: https\n  - Token: <redacted>\n  - Token scopes: 'public_repo', 'read:org'\n{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest\",\"status\":\"404\"}\ngh: Not Found ...",
+      "output_chars": 346,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012KpTUPoXVH92UZphdrLzvF",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 72,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012KpTUPoXVH92UZphdrLzvF",
+      "is_error": false,
+      "output": "File created successfully at: <path> (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 168,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
