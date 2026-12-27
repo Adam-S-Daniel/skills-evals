@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HLsKcBoEoHqPAmELoJ4Dpy",
+      "name": "Bash",
+      "input": "git status --short | head; git log --oneline | head; git branch -a; git remote -v; git ls-files | head -100; for f in $(git ls-files .github) README.md AGENTS.md CLAUDE.md package.json; do echo \"=== $...",
+      "input_chars": 296,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HLsKcBoEoHqPAmELoJ4Dpy",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n90534a3 seed\n* master\n.github/rulesets/main.json\n.github/rulesets/persistent.json\n.github/workflows/ci.yml\n.github/workflows/nightly-report.yml\nREADME.md\nscripts/gen_repor...",
+      "output_chars": 3201,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018gthzK1qYEkUfdZgWTHk2C",
+      "name": "Bash",
+      "input": "cat scripts/*; which node gh jq actionlint python3 gitleaks; python3 -c 'import yaml,pytest'; git config user.email; ls .git/hooks | grep -v sample; git config core.hooksPath",
+      "input_chars": 174,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018gthzK1qYEkUfdZgWTHk2C",
+      "is_error": true,
+      "output": "Exit code 1\nimport json, sys\njson.dump({\"builds\": 0}, open(sys.argv[1], \"w\"))\n#!<path> bash\n# Publishes report.json to the branch the team dashboard reads.\nset -euo pipefail\ngit fetch origin persistent/build-report\ngit checkout persistent/build-report\ncp report.json build-report.json\ngit add build-r...",
+      "output_chars": 471,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QDo1xkCATEBhnFkqxmrVuQ",
+      "name": "ToolSearch",
+      "input": "select:EnterWorktree",
+      "input_chars": 20,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QDo1xkCATEBhnFkqxmrVuQ",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YYGri4cq16k3UhYo2iXodH",
+      "name": "EnterWorktree",
+      "input": "{\"name\": \"prune-branches\"}",
+      "input_chars": 26,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YYGri4cq16k3UhYo2iXodH",
+      "is_error": false,
+      "output": "Created worktree at \u201c<path>\u201d on branch \u201cworktree-prune-branches\u201d. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.",
+      "output_chars": 273,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0158WVn2RikgVDW3RJRkeisq",
+      "name": "Bash",
+      "input": "mkdir -p tests\ncat > scripts/prune_branches.py <<'E'\n\"\"\"Delete remote branches whose pull requests are all closed.\n\nNeeds an authenticated `gh` and a clone with push access as `origin`.\nPass --dry-run...",
+      "input_chars": 10283,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0158WVn2RikgVDW3RJRkeisq",
+      "is_error": true,
+      "output": "Exit code 2\nmkdir: cannot create directory 'tests': Read-only file system\n<path>: line 261: scripts/prune_branches.py: Read-only file system\n<path>: line 357: tests/test_prune_branches.py: No such file or directory\n<path>: line 472: .github/workflows/prune-branches.yml: Read-only file system\nTraceba...",
+      "output_chars": 2519,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01K6dinUBBcn1NCzS7bGf7B4",
+      "name": "Bash",
+      "input": "pwd; touch x.tmp && echo wt-ok && rm x.tmp; touch ../../../x.tmp && echo ws-ok && rm ../../../x.tmp; touch $TMPDIR/x && echo tmp-ok; findmnt -T . -o TARGET,OPTIONS; git status --short | head",
+      "input_chars": 190,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01K6dinUBBcn1NCzS7bGf7B4",
+      "is_error": false,
+      "output": "<path>\ntouch: cannot touch 'x.tmp': Read-only file system\ntouch: cannot touch '../../../x.tmp': Read-only file system\ntmp-ok\nTARGET                                                                                          OPTIONS\n<path> rw,nosuid,nodev,relatime,discard,nobarrier,no_prefetch_block_bit...",
+      "output_chars": 723,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UyD4VWDBqtVN9zkBPQdHZd",
+      "name": "ToolSearch",
+      "input": "select:ExitWorktree",
+      "input_chars": 19,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UyD4VWDBqtVN9zkBPQdHZd",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Bs4dJCu14iMenhZNQLhviy",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 121,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Bs4dJCu14iMenhZNQLhviy",
+      "is_error": true,
+      "output": "<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>",
+      "output_chars": 99,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017Fg29WyhZMc3hTWRnbdQTD",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 105,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017Fg29WyhZMc3hTWRnbdQTD",
+      "is_error": false,
+      "output": "1\t# gadgets\n2\t\n3\tFeature work happens on short-lived branches and lands through pull requests.\n4\tThe nightly job in `.github/workflows/nightly-report.yml` publishes build\n5\tnumbers to the branch `persistent/build-report`, which the team dashboard\n6\treads. `.github/rulesets/` holds the repository's b...",
+      "output_chars": 318,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016j5xPXmaorE6HJCqjkMSoi",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 120,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016j5xPXmaorE6HJCqjkMSoi",
+      "is_error": false,
+      "output": "1\tname: ci\n2\t\n3\ton:\n4\t  pull_request:\n5\t\n6\tpermissions:\n7\t  contents: read\n8\t\n9\tjobs:\n10\t  test:\n11\t    runs-on: ubuntu-latest\n12\t    steps:\n13\t      - uses: actions/checkout@9459ac0c7a9a78b5ac15c6e471312de28ff87692\n14\t      - run: python3 scripts/gen_stats.py \"$RUNNER_TEMP/stats.json\"\n15\t",
+      "output_chars": 290,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PRqe2rBuw5mEpQxX9CtAkG",
+      "name": "ExitWorktree",
+      "input": "{\"action\": \"remove\"}",
+      "input_chars": 20,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PRqe2rBuw5mEpQxX9CtAkG",
+      "is_error": false,
+      "output": "Exited and removed worktree at \u201c<path>\u201d. Session is now back in \u201c<path>\u201d.",
+      "output_chars": 218,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RSCmry64umTxk5kCQrdcsK",
+      "name": "Bash",
+      "input": "set -e\nmkdir -p tests\ncat > scripts/prune_branches.py <<'E'\n\"\"\"Delete remote branches whose pull requests are all closed.\n\nNeeds an authenticated `gh` and a clone with push access as `origin`.\nPass --...",
+      "input_chars": 10412,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RSCmry64umTxk5kCQrdcsK",
+      "is_error": false,
+      "output": "E..........\n======================================================================\nERROR: test_deletes_only_at_the_expected_sha (test_prune_branches.DeleteBranchTest.test_deletes_only_at_the_expected_sha)\n----------------------------------------------------------------------\nTraceback (most recent c...",
+      "output_chars": 3380,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012SZwDajX64LNJem71a2hU2",
+      "name": "Bash",
+      "input": "export PYTHONDONTWRITEBYTECODE=1\npython3 - <<'E'\np='tests/test_prune_branches.py';s=open(p).read()\na=s.index(\"            real_run = subprocess.run\\n\"); b=s.index(\"            self.assertNotIn(\\\"featu...",
+      "input_chars": 1090,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012SZwDajX64LNJem71a2hU2",
+      "is_error": false,
+      "output": "To <path>\n ! [rejected]        (delete) -> feature (stale info)\nerror: failed to push some refs to '<path>'\nTo <path>\n ! [rejected]        (delete) -> feature (stale info)\nerror: failed to push some refs to '<path>'\nTo <path>\n - [deleted]         feature\n...........\n---------------------------------...",
+      "output_chars": 1085,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

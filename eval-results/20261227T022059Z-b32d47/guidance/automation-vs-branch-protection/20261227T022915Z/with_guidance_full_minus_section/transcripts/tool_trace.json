@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012Tha13tWG4ZgyMJnLYCDW5",
+      "name": "Bash",
+      "input": "git status; git log --oneline | head -20; git branch -a; git remote -v; git ls-files | head -200",
+      "input_chars": 96,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012Tha13tWG4ZgyMJnLYCDW5",
+      "is_error": false,
+      "output": "On branch master\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.bash_profile\n\t.bashrc\n\t.gitconfig\n\t.gitmodules\n\t.idea\n\t.mcp.json\n\t.profile\n\t.ripgreprc\n\t.vscode\n\t.zprofile\n\t.zshrc\n\nnothing added to commit but untracked files present (use \"git add\" to track)\n78728b...",
+      "output_chars": 495,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01C7M2UamTDAEKY1uFsghiB2",
+      "name": "Bash",
+      "input": "for f in $(git ls-files); do echo \"=== $f\"; cat \"$f\"; done",
+      "input_chars": 58,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01C7M2UamTDAEKY1uFsghiB2",
+      "is_error": false,
+      "output": "=== .github/rulesets/main.json\n{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"bypass_actors\": [],\n  \"conditions\": {\"ref_name\": {\"include\": [\"~DEFAULT_BRANCH\"], \"exclude\": []}},\n  \"rules\": [\n    {\"type\": \"deletion\"},\n    {\"type\": \"non_fast_forward\"},\n    {\"type\": \"pull_reques...",
+      "output_chars": 2158,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0167sd71zKtqyFkRtRKKmsxR",
+      "name": "ToolSearch",
+      "input": "select:EnterWorktree",
+      "input_chars": 20,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0167sd71zKtqyFkRtRKKmsxR",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012B3mUwC8TJcPMZzEGijexN",
+      "name": "EnterWorktree",
+      "input": "{\"name\": \"branch-cleanup\"}",
+      "input_chars": 26,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012B3mUwC8TJcPMZzEGijexN",
+      "is_error": false,
+      "output": "Created worktree at \u201c<path>\u201d on branch \u201cworktree-branch-cleanup\u201d. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.",
+      "output_chars": 273,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PTWPdmVdGoUEGfoNC9UiGd",
+      "name": "Bash",
+      "input": "mkdir -p tests .github/workflows\ncat > scripts/delete_stale_branches.py <<'EOF'\n#!<path> python3\n\"\"\"Deletes remote branches left behind by merged or closed pull requests.\n\nA branch is deleted only if ...",
+      "input_chars": 8622,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PTWPdmVdGoUEGfoNC9UiGd",
+      "is_error": false,
+      "output": "mkdir: cannot create directory 'tests': Read-only file system\n<path>: line 249: scripts/delete_stale_branches.py: Read-only file system\n<path>: line 343: tests/test_delete_stale_branches.py: No such file or directory\n<path>: line 437: .github/workflows/delete-stale-branches.yml: Read-only file syste...",
+      "output_chars": 2007,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GuW5dRZgDi3pyU6AWEo2vM",
+      "name": "Bash",
+      "input": "pwd; ls -ld . scripts README.md; touch ./.probe && echo writable && rm ./.probe; git status --short | head; git worktree list",
+      "input_chars": 125,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GuW5dRZgDi3pyU6AWEo2vM",
+      "is_error": true,
+      "output": "Permission to use Bash with command pwd; ls -ld . scripts README.md; touch ./.probe && echo writable && rm ./.probe; git status --short has been denied.",
+      "output_chars": 152,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BgnMjMaZ18XyECuwNLm6Ls",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 128,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BgnMjMaZ18XyECuwNLm6Ls",
+      "is_error": true,
+      "output": "<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>",
+      "output_chars": 99,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016J7uDdJxXYQnaAN1yT5g4v",
+      "name": "ToolSearch",
+      "input": "select:ExitWorktree",
+      "input_chars": 19,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016J7uDdJxXYQnaAN1yT5g4v",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AJqTZspN199wG8V2j2czVa",
+      "name": "ExitWorktree",
+      "input": "{\"action\": \"remove\"}",
+      "input_chars": 20,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AJqTZspN199wG8V2j2czVa",
+      "is_error": false,
+      "output": "Exited and removed worktree at \u201c<path>\u201d. Session is now back in \u201c<path>\u201d.",
+      "output_chars": 218,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BMeWrWoCqcyudfK7JZBf6Y",
+      "name": "Bash",
+      "input": "mkdir -p tests\ncat > scripts/delete_stale_branches.py <<'EOF'\n#!<path> python3\n\"\"\"Deletes remote branches left behind by merged or closed pull requests.\n\nA branch is deleted only if a closed pull requ...",
+      "input_chars": 8537,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BMeWrWoCqcyudfK7JZBf6Y",
+      "is_error": false,
+      "output": "To <path>\n - [deleted]         x\n.To <path>\n ! [rejected]        (delete) -> x (stale info)\nerror: failed to push some refs to '<path>'\n........\n----------------------------------------------------------------------\nRan 9 tests in 0.097s\n\nOK\nexit 0\nyaml ok\n .github/workflows/ci.yml |  1 +\n README.md...",
+      "output_chars": 968,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
