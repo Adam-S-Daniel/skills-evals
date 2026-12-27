@@ -79,6 +79,10 @@ COMPACT_FRACTION = 0.8
 COMPACT_RESERVE = 20_000
 # Same rule as dashboard/build.py's "Late": no completed run for twice the task's cadence.
 STALE_FACTOR = 2
+# While a run is in flight, the earlier completed run on record excuses an old completion only if it
+# fired this recently: the refresh samples once a day, so two days is yesterday's sample with room
+# for a late refresh. An older one says nothing about the runs since.
+SAMPLE_MAX_AGE = timedelta(hours=48)
 # A cron's cadence is its longest wait between two fires in this many days from `checked_at`.
 CRON_DAYS = 366
 # A run shorter than this share of the task's own shortest earlier completed run, with at least
@@ -295,9 +299,10 @@ def durations(runs: list[dict]) -> list[float]:
 
 
 def in_flight_after_a_good_sample(run: object, recent: list[dict], checked: datetime, limit: timedelta) -> bool:
-    """True when `run` is live within `limit` and the newest earlier run on record completed. The
-    history holds one reading of a last run per refresh, not every run, so while today's run is in
-    flight its newest completion can be a day old although every run between them finished."""
+    """True when `run` is live within `limit` and the newest earlier run on record completed and
+    fired within SAMPLE_MAX_AGE of `checked`. The history holds one reading of a last run per
+    refresh, not every run, so while today's run is in flight
+    its newest completion can be a day old although the runs between them may have finished."""
     if not isinstance(run, dict) or run["status"] not in LIVE_STATUSES:
         return False
     fired = parse_time(run["fired_at"])
@@ -313,7 +318,9 @@ def in_flight_after_a_good_sample(run: object, recent: list[dict], checked: date
             earlier.append((at, r))
     if not earlier:
         return False
-    previous = max(earlier, key=lambda pair: pair[0])[1]
+    at, previous = max(earlier, key=lambda pair: pair[0])
+    if checked - at > SAMPLE_MAX_AGE:
+        return False
     return previous.get("status") == OK_STATUS and bool(previous.get("finished_at"))
 
 

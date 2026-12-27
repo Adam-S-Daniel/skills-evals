@@ -280,6 +280,11 @@ class RunWatch(unittest.TestCase):
         self.write([task(last_run=self.live_run(10 / 60), expect=6)])
         self.assertEqual(self.kinds(), ["no-recent-completion"])
 
+    def test_a_run_in_flight_after_a_days_old_sample_that_completed_is_reported(self):
+        self.write_stream(self.stream_rows([run(hours_ago=72, sid="cse_old")]))
+        self.write([task(last_run=self.live_run(10 / 60), expect=6)])
+        self.assertEqual(self.kinds(), ["no-recent-completion"])
+
     def test_a_short_run_is_judged_against_the_run_streams_earlier_runs(self):
         self.write_stream(self.stream_rows(history()))
         self.write([task(last_run=run(seconds=183))])
