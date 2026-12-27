@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0193qAASjsyiYTXroxVRYvRE",
+      "name": "Bash",
+      "input": "cd <path>; git status; git log --oneline | head -15; git branch -a; git remote -v; git ls-files | head -100",
+      "input_chars": 149,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0193qAASjsyiYTXroxVRYvRE",
+      "is_error": false,
+      "output": "On branch master\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.bash_profile\n\t.bashrc\n\t.gitconfig\n\t.gitmodules\n\t.idea\n\t.mcp.json\n\t.profile\n\t.ripgreprc\n\t.vscode\n\t.zprofile\n\t.zshrc\n\nnothing added to commit but untracked files present (use \"git add\" to track)\n9b4fee...",
+      "output_chars": 495,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017s9t34rRfcXfmbUQtFjzhK",
+      "name": "Bash",
+      "input": "cd <path>; for f in $(git ls-files); do echo \"=== $f\"; cat \"$f\"; done",
+      "input_chars": 111,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017s9t34rRfcXfmbUQtFjzhK",
+      "is_error": false,
+      "output": "=== .github/rulesets/main.json\n{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"bypass_actors\": [],\n  \"conditions\": {\"ref_name\": {\"include\": [\"~DEFAULT_BRANCH\"], \"exclude\": []}},\n  \"rules\": [\n    {\"type\": \"deletion\"},\n    {\"type\": \"non_fast_forward\"},\n    {\"type\": \"pull_reques...",
+      "output_chars": 2158,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01X1LYT7zfPSmbgppDVqW56u",
+      "name": "Bash",
+      "input": "cd <path>; mkdir -p tests\ncat > scripts/prune_branches.py <<'EOF'\n\"\"\"Delete branches whose pull requests are all closed or merged.\n\nRun by .github/workflows/prune-branches.yml. A branch is deleted onl...",
+      "input_chars": 9034,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01X1LYT7zfPSmbgppDVqW56u",
+      "is_error": false,
+      "output": "To <path>\n - [deleted]         old\n.To <path>\n ! [rejected]        (delete) -> old (stale info)\nerror: failed to push some refs to '<path>'\n..........\n----------------------------------------------------------------------\nRan 11 tests in 0.075s\n\nOK\nexit 0\nreport exit 0\nyaml ok\n .github/workflows/ci....",
+      "output_chars": 890,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SCcCK1Vm1DDf1PscgoQt1p",
+      "name": "Bash",
+      "input": "cd <path>; export PYTHONDONTWRITEBYTECODE=1; d=$(mktemp -d); mkdir \"$d/bin\"\ncat > \"$d/bin/gh\" <<'EOF'\n#!<path> bash\n# args: api --paginate <path> --jq <filter>\ncase \"$3\" in\n  */branches*) j='[{\"name\":...",
+      "input_chars": 847,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SCcCK1Vm1DDf1PscgoQt1p",
+      "is_error": false,
+      "output": "would delete old at a1\n1 stale of 3 branches, 0 failed deletions\nexit 0",
+      "output_chars": 71,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

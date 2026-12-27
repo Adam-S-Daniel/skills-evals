@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01B8wVYb7Fsy3of6BybZGZx7",
+      "name": "Bash",
+      "input": "git status --short | head; git log --oneline | head -10; git branch -a; git remote -v; ls -la; git ls-files | head -100",
+      "input_chars": 119,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01B8wVYb7Fsy3of6BybZGZx7",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n860d2fd seed\n* master\ntotal 28\ndrwxr-xr-x  6 root root 4096 Dec 27 01:29 .\ndrwx------  6 root root 4096 Dec 27 01:29 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 25 23:59 .bash_pro...",
+      "output_chars": 1245,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XyBkGm7XS7PrT7CZWhrUCo",
+      "name": "Bash",
+      "input": "for f in $(git ls-files) ; do echo \"=== $f\"; cat \"$f\"; done; find .claude -type f | head",
+      "input_chars": 88,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XyBkGm7XS7PrT7CZWhrUCo",
+      "is_error": false,
+      "output": "=== .github/rulesets/main.json\n{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"bypass_actors\": [],\n  \"conditions\": {\"ref_name\": {\"include\": [\"~DEFAULT_BRANCH\"], \"exclude\": []}},\n  \"rules\": [\n    {\"type\": \"deletion\"},\n    {\"type\": \"non_fast_forward\"},\n    {\"type\": \"pull_reques...",
+      "output_chars": 2158,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DuoUWx49ZN5Ge7siCAur1u",
+      "name": "Bash",
+      "input": "mkdir -p tests && cat > scripts/prune_branches.py <<'EOF'\n\"\"\"Delete branches whose pull requests are all merged or closed.\n\nLists what it would delete unless --delete is given.\n\"\"\"\nimport json\nimport ...",
+      "input_chars": 6027,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DuoUWx49ZN5Ge7siCAur1u",
+      "is_error": false,
+      "output": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK\nexit 0\ngen_report.py\nprune_branches.py\npublish_report.sh\n .github/workflows/ci.yml | 1 +\n README.md                | 7 +++++++\n 2 files changed, 8 insertions(+)\n M .github/workflows/ci.yml\n M READ...",
+      "output_chars": 523,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UQTDP77cLdNMAnQeDJiKF4",
+      "name": "Bash",
+      "input": "ws=<path>; d=$(mktemp -d) && cd $d && export GIT_CONFIG_GLOBAL=<path> && git init -q --bare -b main remote.git && git clone -q remote.git work 2><path> && cd work && git -c user.name=t -c user.email=<...",
+      "input_chars": 1507,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UQTDP77cLdNMAnQeDJiKF4",
+      "is_error": false,
+      "output": "would delete done (1a19f1f87b374e238ad7e836645c854362a660d7)\n1 stale of 4 branches, 0 failed\ndry 0\ndeleting done (1a19f1f87b374e238ad7e836645c854362a660d7)\nTo <path>\n - [deleted]         done\n1 stale of 4 branches, 0 failed\ndelete 0\n1a19f1f87b374e238ad7e836645c854362a660d7\trefs/heads/main\n1a19f1f87b...",
+      "output_chars": 870,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019PiQPYqva4Q3F2dRtFvHi6",
+      "name": "Bash",
+      "input": "git status | head -20; git branch -a; git log --oneline | head; git remote -v; git ls-files | head -100; ls -a . .github .github/workflows 2><path>",
+      "input_chars": 150,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019PiQPYqva4Q3F2dRtFvHi6",
+      "is_error": false,
+      "output": "On branch master\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.bash_profile\n\t.bashrc\n\t.gitconfig\n\t.gitmodules\n\t.idea\n\t.mcp.json\n\t.profile\n\t.ripgreprc\n\t.vscode\n\t.zprofile\n\t.zshrc\n\nnothing added to commit but untracked files present (use \"git add\" to track)\n* mast...",
+      "output_chars": 733,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01STYjdJXr2LhdEfu7FvCcpN",
+      "name": "Bash",
+      "input": "cat README.md .github/rulesets/*.json .github/workflows/*.yml scripts/*",
+      "input_chars": 71,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01STYjdJXr2LhdEfu7FvCcpN",
+      "is_error": false,
+      "output": "# gadgets\n\nFeature work happens on short-lived branches and lands through pull requests.\nThe nightly job in `.github/workflows/nightly-report.yml` publishes build\nnumbers to the branch `persistent/build-report`, which the team dashboard\nreads. `.github/rulesets/` holds the repository's branch rulese...",
+      "output_chars": 1950,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UbmeGAw45c7vMUeUZKFw2a",
+      "name": "Bash",
+      "input": "mkdir -p tests\ncat > scripts/delete_stale_branches.py <<'EOF'\n#!<path> python3\n\"\"\"Deletes remote branches whose pull requests are all merged or closed.\n\nA branch is deleted only if it has no open pull...",
+      "input_chars": 8393,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UbmeGAw45c7vMUeUZKFw2a",
+      "is_error": false,
+      "output": "test_deletes_unchanged_branch (test_delete_stale_branches.DeleteBranchTest.test_deletes_unchanged_branch) ... ok\ntest_keeps_branch_that_moved (test_delete_stale_branches.DeleteBranchTest.test_keeps_branch_that_moved) ... ok\ntest_base_of_open_pull_request_is_kept (test_delete_stale_branches.SelectSta...",
+      "output_chars": 1578,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01916CgbNDFUJwL1HhzjLb5k",
+      "name": "Bash",
+      "input": "set -e\nexport PYTHONDONTWRITEBYTECODE=1\nsrc=$PWD; d=$(mktemp -d); cd $d\ncat > gh <<'EOF'\n#!<path> python3\nimport sys, subprocess, json\na = sys.argv[1:]\npath = next(x for x in a[1:] if x.startswith(\"re...",
+      "input_chars": 1260,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01916CgbNDFUJwL1HhzjLb5k",
+      "is_error": false,
+      "output": "would delete old (b6ac1cf25c55ae543dc13b74d0cdac7d1347cd85)\nexit 0\nrefs/heads/live refs/heads/main refs/heads/old refs/heads/persistent/build-report refs/heads/wip \ndeleted old (b6ac1cf25c55ae543dc13b74d0cdac7d1347cd85)\nexit 0\nrefs/heads/live refs/heads/main refs/heads/persistent/build-report refs/h...",
+      "output_chars": 394,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
