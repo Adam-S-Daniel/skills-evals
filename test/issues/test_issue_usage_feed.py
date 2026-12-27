@@ -53,6 +53,7 @@ sys.path.insert(0, str(REPO_ROOT / "harness"))
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 import allowance_points  # noqa: E402
+from one_table import hold_one_table  # noqa: E402
 import ingest_routine_results as ingest  # noqa: E402
 import run_eval  # noqa: E402
 import test_issue_371_conditional as t371  # noqa: E402
@@ -481,6 +482,7 @@ class PortFixtureTests(unittest.TestCase):
     def test_the_reader_rules_written_here_reproduce_the_ports_expected_rows(self):
         """Pins `feed_rows` to the port: if these rules drifted, the equality
         tests below would prove nothing."""
+        hold_one_table(self)
         self.assertEqual(allowance_points.table()["id"], "2026-11-20")
         for path in self.cases("valid"):
             with self.subTest(case=path.name):

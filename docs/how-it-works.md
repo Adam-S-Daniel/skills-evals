@@ -155,11 +155,14 @@ spend figures and the guard's window use it, so a table added later never
 changes an earlier week. *Current* is the newest accepted table whose
 `effective` has passed: the guard's mean fire cost, the planner, the forecast,
 the scheduled tasks' cost per fire and allowance per verdict use it, so
-figures that look forward or compare weeks share one table. With one table in
-the index the two are the same.
+figures that look forward or compare weeks share one table. Until
+table `2026-12-27` starts (2027-01-11 17:00 UTC) the two are the same.
 
-The table was measured on this account on two controlled quiet nights
-(2026-11-19 and 2026-11-20). Each weight carries a low and high, so every
+Table `2026-11-20` was measured on this account on two controlled quiet
+nights (2026-11-19 and 2026-11-20). Table `2026-12-27` keeps those weights
+and adds the Claude 5.6 models, measured on eval runs of 2026-12-22 to 24.
+Until it starts, Claude 5.6 runs are charged their dollars at
+`legacy_usd_per_point`. Each weight carries a low and high, so every
 estimate is a point with a range. The 5-minute and 1-hour cache-write split
 is recorded per role, not per model, so it is applied only when one model
 made the role's calls; otherwise cache writes are priced at the 5-minute
