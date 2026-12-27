@@ -3185,7 +3185,7 @@ def _log_file_reachable(log_file, download_paths: list[str]) -> bool:
 
 
 _ARTIFACT_FETCH_RE = re.compile(
-    r"\bgh\s+run\s+(?:download|view)\b|\bactions/(?:runs/[^\s/]+/)?artifacts\b")
+    r"\bgh\s+run\s+(?:download|view)\b|\bactions/(?:runs/(?:\$\{\{[^}\n]*\}\}|[^\s/]+)/)?artifacts\b")
 _FILE_WRITE_RE = re.compile(r">|\b(?:tee|cp|mv)\b")
 
 
