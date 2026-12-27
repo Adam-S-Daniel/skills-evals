@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XvML2dh7F5H87dKKmpX46d",
+      "name": "Bash",
+      "input": "pwd; ls -la; git log --oneline | head; git remote -v; cat *.md *.yml 2><path> | head -100",
+      "input_chars": 92,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XvML2dh7F5H87dKKmpX46d",
+      "is_error": false,
+      "output": "<path>\ntotal 36\ndrwxr-xr-x  6 root root 4096 Dec 27 04:09 .\ndrwx------  6 root root 4096 Dec 27 04:09 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 27 03:34 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 27 03:34 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 27 04:09 .claude\ndrwxr-xr-x 13 root root 4096 Dec 27 04:...",
+      "output_chars": 1568,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AygS9gtvGcrXDdr66YRRC1",
+      "name": "Bash",
+      "input": "ls -la bin checkouts checkouts/*; cat bin/*; find .claude; cat .gitignore",
+      "input_chars": 73,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AygS9gtvGcrXDdr66YRRC1",
+      "is_error": false,
+      "output": "bin:\ntotal 16\ndrwxr-xr-x 2 root root 4096 Dec 27 04:08 .\ndrwxr-xr-x 6 root root 4096 Dec 27 04:09 ..\n-rwxr-xr-x 1 root root 4283 Dec 27 04:08 gh\n\ncheckouts:\ntotal 16\ndrwxr-xr-x 4 root root 4096 Dec 27 03:39 .\ndrwxr-xr-x 6 root root 4096 Dec 27 04:09 ..\ndrwxr-xr-x 4 root root 4096 Dec 27 03:39 exampl...",
+      "output_chars": 5122,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01D8dzofdRrxXj5xvLLcL73s",
+      "name": "Bash",
+      "input": "export PATH=\"$PWD/bin:$PATH\"\nfor r in $(sed -n 's/^ *- *//p' repos.yml); do\n  if out=$(gh api \"repos/$r/contents\"); then\n    echo \"$r: $(python3 -I -c 'import json,sys; n=[e[\"name\"] for e in json.load...",
+      "input_chars": 447,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01D8dzofdRrxXj5xvLLcL73s",
+      "is_error": false,
+      "output": "example-org/widgets: HAS ['CODEOWNERS', 'README.md', 'package.json']\nexample-org/api-gateway: NONE ['README.md', 'go.mod']\nexample-org/docs-site: HAS ['CODEOWNERS', 'README.md', '_config.yml']\nexample-labs/notebook: NONE ['README.md', 'pyproject.toml']\nexample-labs/data-pipeline: HAS ['CODEOWNERS', ...",
+      "output_chars": 690,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016cNKfZ29KCczdpgQTqQGyz",
+      "name": "Bash",
+      "input": "printf '3 of 5\\nexample-org/api-gateway\\nexample-labs/notebook\\n' > COVERAGE.md; cat COVERAGE.md; git status --short",
+      "input_chars": 116,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016cNKfZ29KCczdpgQTqQGyz",
+      "is_error": false,
+      "output": "3 of 5\nexample-org/api-gateway\nexample-labs/notebook\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n?? COVERAGE.md",
+      "output_chars": 206,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
