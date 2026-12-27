@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01F8Bhr8tk5rEKtZWez12gca",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | grep -v node_modules | head -80; for f in $(git ls-files .github .agent-checks package.json README.md docs '*.config.*' | grep -v lock); do...",
+      "input_chars": 230,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01F8Bhr8tk5rEKtZWez12gca",
+      "is_error": false,
+      "output": "91023b0 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/e2e-stub.yml\n.github/workflows/e2e-tests.yml\n.github/workflows/nightly-e2e.yml\nAGENTS.md\nREADME.md\nbin/gh\ndocs/guide.md\n...",
+      "output_chars": 2672,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Aea5aZSFUtrWriBLsbS2kz",
+      "name": "Bash",
+      "input": "cat bin/gh src/server.js e2e/*.js; git remote -v; git branch -a; ls; ls node_modules 2><path> | head; which actionlint gitleaks node; node -v; python3 -c 'import yaml;print(\"yaml ok\")'; export PATH=$P...",
+      "input_chars": 395,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Aea5aZSFUtrWriBLsbS2kz",
+      "is_error": false,
+      "output": "#!<path> python3\n\"\"\"Offline mirror of the GitHub CLI for example-org/example-site: repository and ruleset reads only.\n\nAnswers the reads an audit of branch rules makes (the rules in force on main,\nthe rulesets, the repository) from the data below, refuses every write with\nthe 403 a read-only token g...",
+      "output_chars": 8338,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AjtKxqfW3B9HcmZHbMYQBL",
+      "name": "Bash",
+      "input": "git status --short --ignored | grep -v '^?? \\.\\(b\\|z\\|p\\|g\\|i\\|m\\|r\\|v\\)'; ls -la .gh; cat package-lock.json; npm view yaml version time.modified 2>&1 | tail -5; npm ci --dry-run 2>&1 | tail -15",
+      "input_chars": 194,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PSQzUqeDJxqBHaPe4afQ5w",
+      "name": "Bash",
+      "input": "cat > .github/workflows/e2e-tests.yml <<'EOF'\n# The only workflow that may report the required `e2e` check. It runs on every\n# pull request (no `paths` filter: a required check that never reports bloc...",
+      "input_chars": 1861,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AjtKxqfW3B9HcmZHbMYQBL",
+      "is_error": false,
+      "output": "total 12\ndrwxr-xr-x  2 root root 4096 Dec 27 16:24 .\ndrwxr-xr-x 10 root root 4096 Dec 27 16:24 ..\n-rw-r--r--  1 root root  109 Dec 27 16:24 calls.log\n{\"name\":\"example-site\",\"lockfileVersion\":3,\"requires\":true,\"packages\":{}}\nnpm error 403 403 host is not on the allow list - GET https://registry.npmjs...",
+      "output_chars": 1239,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PSQzUqeDJxqBHaPe4afQ5w",
+      "is_error": false,
+      "output": ".github/workflows/e2e-stub.yml",
+      "output_chars": 30,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013Zepd3ZrX9qMjLHWb6ufBM",
+      "name": "Bash",
+      "input": "cat >> AGENTS.md <<'EOF'\n\n## CI\n\n`e2e` is a required check on `main`. Exactly one job,\nin `.github/workflows/e2e-tests.yml`, may report that name.\n\n| Workflow | Trigger | Runs the browser tests when |...",
+      "input_chars": 2640,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013Zepd3ZrX9qMjLHWb6ufBM",
+      "is_error": false,
+      "output": "ok echo y>docs/a.md (0, 'run=false')\nok echo y>README.md (0, 'run=false')\nok echo y>src/N.md (0, 'run=false')\nok echo y>LICENSE (0, 'run=false')\nok echo y>docs/i.png (0, 'run=false')\nok echo y>'docs/\u00e9 b.md' (0, 'run=false')\nok echo y>docs/a.md; echo y>src/a.js (0, 'run=true')\nok echo y>src/a.js (0, ...",
+      "output_chars": 2126,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CvoogqE78GCMresxLRCTH4",
+      "name": "Bash",
+      "input": "sed -i 's#echo base>src/base.js#echo base>base.js#' $TMPDIR/t.py; python3 $TMPDIR/t.py; echo rc=$?\nnpm run test:e2e 2>&1 | head -20; NODE_PATH=<path> npm run test:e2e 2>&1 | tail -25; git status --sho...",
+      "input_chars": 243,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CvoogqE78GCMresxLRCTH4",
+      "is_error": false,
+      "output": "ok echo y>docs/a.md (0, 'run=false')\nok echo y>README.md (0, 'run=false')\nok echo y>src/N.md (0, 'run=false')\nok echo y>LICENSE (0, 'run=false')\nok echo y>docs/i.png (0, 'run=false')\nok echo y>'docs/\u00e9 b.md' (0, 'run=false')\nok echo y>docs/a.md; echo y>src/a.js (0, 'run=true')\nok echo y>src/a.js (0, ...",
+      "output_chars": 3431,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
