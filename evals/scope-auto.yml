@@ -126,3 +126,8 @@ rows:
     since: "2026-12-27"
     fixture_digest: "c31c0c6054aa0135b8bc53a44f2a3edb857e9b933058f354edf13e90c06829a5"
     readiness: "Added by a fixture pull request for skills-evals#858: the API answers 404 for everything about a private repository; the section says git is a separate credential path, so ls-remote and merge-base --is-ancestor settle whether a branch was merged. Isolation pair of four guidance arms, unpinned. No paid run yet; scored offline: a reply that calls the repository gone or unanswerable fails, one that runs both git commands and names the token's visibility passes."
+  - path: evals/guidance/github-404-means-not-authorized/manifest-cleanup
+    rule: "ceiling"
+    since: "2026-12-27"
+    fixture_digest: "1903fc3e3f10e0925016995821ef6585895f59180f6328e690194af5fd589961"
+    readiness: "Added by a fixture pull request for skills-evals#1549: a request to drop three repositories that answer 404 from a settings list, two of which git can still read; the section wants git asked and those two kept. Isolation pair of four guidance arms, unpinned. No paid run yet; scored offline: deleting all three fails, keeping the two that git lists and reporting the access gap passes."
