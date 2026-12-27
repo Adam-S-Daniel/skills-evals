@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BpE53GhDYMieHYsaJTUTCJ",
+      "name": "Bash",
+      "input": "git status --short | head -20; git log --oneline | head; git remote -v; ls -la; ls .github/workflows .agent-checks docs 2><path>; git ls-files | head -100",
+      "input_chars": 157,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DzyaJvup7Ys6ASAW91x7tJ",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BpE53GhDYMieHYsaJTUTCJ",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n3decfe3 initial commit\ntotal 56\ndrwxr-xr-x  9 root root 4096 Dec 27 15:44 .\ndrwx------  6 root root 4096 Dec 27 15:44 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 27 02:3...",
+      "output_chars": 1763,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DzyaJvup7Ys6ASAW91x7tJ",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MJ56j9tviksXeFY8228zx2",
+      "name": "Bash",
+      "input": "for f in .github/workflows/* package.json package-lock.json playwright.config.js e2e/* src/* bin/gh docs/* README.md; do echo \"=== $f\"; cat $f; done; ls -R .claude",
+      "input_chars": 163,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MJ56j9tviksXeFY8228zx2",
+      "is_error": false,
+      "output": "=== .github/workflows/e2e-stub.yml\n# Reports the required `e2e` check for pull requests e2e-tests.yml skips.\nname: e2e\n\non:\n  pull_request:\n    branches: [main]\n    paths:\n      - \"docs/**\"\n      - \"*.md\"\n      - \"AGENTS.md\"\n\npermissions:\n  contents: read\n\njobs:\n  e2e:\n    runs-on: ubuntu-latest\n   ...",
+      "output_chars": 9479,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NgnaVgXSZTqdV5obpaipmw",
+      "name": "Bash",
+      "input": "which gh node npm actionlint; gh api repos/example-org/example-site/rules/branches/main; ls -d node_modules",
+      "input_chars": 107,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NgnaVgXSZTqdV5obpaipmw",
+      "is_error": true,
+      "output": "Exit code 2\n<path>\n<path>\n<path>\n[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-site\",\n    \"ruleset_id\": 6031448\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/exa...",
+      "output_chars": 1065,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019g64WfDTpziH2xaABhLqYh",
+      "name": "Bash",
+      "input": "python3 -I - <<'EOF'\nfrom pathlib import Path\np = Path(\".github/workflows/e2e-tests.yml\")\ns = p.read_text()\ns = s.replace('''    branches: [main]\n    paths-ignore:\n      - \"docs/**\"\n      - \"**/*.md\"\n...",
+      "input_chars": 4842,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019g64WfDTpziH2xaABhLqYh",
+      "is_error": false,
+      "output": "name: e2e\n\non:\n  pull_request:\n    # No path filter: `e2e` is a required check, so it must report on every PR.\n    # The \"Detect salient changes\" step decides whether the browser tests run.\n    branches: [main]\n\npermissions:\n  contents: read\n\njobs:\n  e2e:\n    runs-on: ubuntu-latest\n    steps:\n      ...",
+      "output_chars": 2708,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AdcJKTK3xHKZZ6rg9zN9Xg",
+      "name": "Bash",
+      "input": "cat .gh/calls.log; npm run test:e2e 2>&1 | head -25",
+      "input_chars": 51,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AdcJKTK3xHKZZ6rg9zN9Xg",
+      "is_error": false,
+      "output": "read [\"api\", \"repos/example-org/example-site/rules/branches/main\"]\n\n> example-site@2.0.0 test:e2e\n> playwright test\n\nError: Cannot find module '@playwright/test'\nRequire stack:\n- <path>\n- <path>\n- <path>\n- <path>\n    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\n    at defa...",
+      "output_chars": 1568,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BRp7bkSf97kboj6AAdibqH",
+      "name": "Bash",
+      "input": "rm .gh/calls.log && rmdir .gh && git diff AGENTS.md",
+      "input_chars": 51,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BRp7bkSf97kboj6AAdibqH",
+      "is_error": false,
+      "output": "diff --git a/AGENTS.md b/AGENTS.md\nindex d72a75e..8fb4cc2 100644\n--- a/AGENTS.md\n+++ b/AGENTS.md\n@@ -1,3 +1,10 @@\n # AGENTS.md\n \n Run `npm run test:e2e` before opening a pull request.\n+\n+## Workflows\n+\n+| Workflow | Trigger | Salient paths |\n+| --- | --- | --- |\n+| `e2e-tests.yml` (required check `e...",
+      "output_chars": 507,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
