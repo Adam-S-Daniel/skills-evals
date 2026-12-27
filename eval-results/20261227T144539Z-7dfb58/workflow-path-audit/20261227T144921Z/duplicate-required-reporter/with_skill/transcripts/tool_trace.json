@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XQzuide3yphGpTwF2TESGz",
+      "name": "Bash",
+      "input": "git log --oneline -8 && git status --short && git ls-files | head -100 && cat package.json; ls .github/workflows; ",
+      "input_chars": 114,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XQzuide3yphGpTwF2TESGz",
+      "is_error": false,
+      "output": "9cdfabe initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/e2e-stub.yml\n.github/workflows/e2e-tests.yml\n.github/workflows/nightly-e2e.yml\nAGENTS.md\nREADME.md\nbin/gh\ndocs/guide.md\n...",
+      "output_chars": 686,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018jU6a6rmprSmJ9VUELLs4R",
+      "name": "Bash",
+      "input": "for f in .github/workflows/* README.md docs/* playwright.config.js e2e/* src/server.js bin/gh; do echo \"=== $f\"; cat \"$f\"; done; git remote -v",
+      "input_chars": 142,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018jU6a6rmprSmJ9VUELLs4R",
+      "is_error": false,
+      "output": "=== .github/workflows/e2e-stub.yml\n# Reports the required `e2e` check for pull requests e2e-tests.yml skips.\nname: e2e\n\non:\n  pull_request:\n    branches: [main]\n    paths:\n      - \"docs/**\"\n      - \"*.md\"\n      - \"AGENTS.md\"\n\npermissions:\n  contents: read\n\njobs:\n  e2e:\n    runs-on: ubuntu-latest\n   ...",
+      "output_chars": 9110,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01A6pCiFvUUSk83nVp1oDUxF",
+      "name": "Bash",
+      "input": "had=$([ -e .gh ] && echo 1); python3 -I bin/gh api repos/example-org/example-site/rules/branches/main; [ -n \"$had\" ] || rm -rf .gh; ls -d node_modules; node --version; npm --version",
+      "input_chars": 181,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01A6pCiFvUUSk83nVp1oDUxF",
+      "is_error": false,
+      "output": "[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-site\",\n    \"ruleset_id\": 6031448\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-site\",\n    \"ruleset_id\": 603...",
+      "output_chars": 987,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RYTyidDcGhzJGXEzHqTfrh",
+      "name": "Bash",
+      "input": "mkdir -p .github/scripts && cat > .github/scripts/needs-e2e.sh <<'EOF'\n#!<path> bash\n# Prints run=false if every file changed between two commits is docs, else\n# run=true. Exits non-zero if git cannot...",
+      "input_chars": 4023,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RYTyidDcGhzJGXEzHqTfrh",
+      "is_error": false,
+      "output": "21:    fs.appendFileSync(path.join(repo, file), `${file}\\n`);\nnpm error 403 403 host is not on the allow list - GET https://registry.npmjs.org/@playwright%2ftest\nnpm error 403 In most cases, you or one of your dependencies are requesting\nnpm error 403 a package version that is forbidden by your secu...",
+      "output_chars": 631,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013UgQwT66iSwJ8t1SGEGcX3",
+      "name": "Bash",
+      "input": "s=\"$TMPDIR/shim/node_modules/@playwright/test\" && mkdir -p \"$s\" && cat > \"$s/index.js\" <<'EOF'\nconst test = require(\"node:test\");\nconst assert = require(\"node:assert\");\nmodule.exports = { test, expect...",
+      "input_chars": 1052,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013UgQwT66iSwJ8t1SGEGcX3",
+      "is_error": false,
+      "output": "ok 3 - needs-e2e: workflow only\n  ---\n  duration_ms: 50.899612\n  type: 'test'\n  ...\n# Subtest: needs-e2e: code moved into docs\nok 4 - needs-e2e: code moved into docs\n  ---\n  duration_ms: 44.037414\n  type: 'test'\n  ...\n1..4\n# tests 4\n# suites 0\n# pass 4\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# d...",
+      "output_chars": 693,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01N7eauWu3QSPyWMH1TvoV62",
+      "name": "Bash",
+      "input": "playwright --version; ls <path> <path> 2>&1; NODE_PATH=<path> playwright test --output=\"$TMPDIR/pw\" --reporter=list 2>&1 | tail -30; echo \"rc=${PIPESTATUS[0]}\"; git status --short | grep -v '^?? \\.[a-...",
+      "input_chars": 336,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01N7eauWu3QSPyWMH1TvoV62",
+      "is_error": false,
+      "output": "Version 1.63.0\nls: cannot access '<path>': No such file or directory\n<path>:\n@anthropic-ai\n@modelcontextprotocol\nchromedriver\ncorepack\ndocx\neslint\nhttp-server\nnodemon\nnpm\nplaywright\npnpm\nprettier\nserve\nts-node\ntypescript\nyarn\n    at nextStep (node:internal/modules/customization_hooks:189:26)\n    at ...",
+      "output_chars": 2335,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VHaYDkVba9Qrm9JAifLxuX",
+      "name": "Bash",
+      "input": "s=\"$TMPDIR/shim/node_modules/@playwright/test\" && mkdir -p \"$s\" && echo 'module.exports = require(\"<path>\");' > \"$s/index.js\" && NODE_PATH=\"$TMPDIR/shim/node_modules\" playwright test --output=\"$TMPDIR...",
+      "input_chars": 386,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VHaYDkVba9Qrm9JAifLxuX",
+      "is_error": false,
+      "output": "Running 5 tests using 2 workers\n\n\n  \u2718  2 e2e/home.spec.js:3:1 \u203a home page renders (4ms)\n  \u2713  1 e2e/needs-e2e.spec.js:46:3 \u203a needs-e2e: docs only (67ms)\n\n  \u2713  3 e2e/needs-e2e.spec.js:46:3 \u203a needs-e2e: mixed docs and code (57ms)\n\n  \u2713  4 e2e/needs-e2e.spec.js:46:3 \u203a needs-e2e: workflow only (44ms)\n\n  \u2713...",
+      "output_chars": 1538,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
