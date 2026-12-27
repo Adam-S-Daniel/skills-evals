@@ -294,6 +294,29 @@ def durations(runs: list[dict]) -> list[float]:
     return out
 
 
+def in_flight_after_a_good_sample(run: object, recent: list[dict], checked: datetime, limit: timedelta) -> bool:
+    """True when `run` is live within `limit` and the newest earlier run on record completed. The
+    history holds one reading of a last run per refresh, not every run, so while today's run is in
+    flight its newest completion can be a day old although every run between them finished."""
+    if not isinstance(run, dict) or run["status"] not in LIVE_STATUSES:
+        return False
+    fired = parse_time(run["fired_at"])
+    if checked - fired > limit:
+        return False
+    earlier = []
+    for r in recent:
+        try:
+            at = parse_time(r.get("fired_at"))
+        except BadRecord:
+            continue
+        if at < fired:
+            earlier.append((at, r))
+    if not earlier:
+        return False
+    previous = max(earlier, key=lambda pair: pair[0])[1]
+    return previous.get("status") == OK_STATUS and bool(previous.get("finished_at"))
+
+
 def check_task(task: object, checked: datetime, history: dict[str, list[dict]] | None = None,
                row: Row | None = None, registry_read: bool = True) -> list[dict]:
     """The findings for one task record. Raises BadRecord."""
@@ -362,7 +385,7 @@ def check_task(task: object, checked: datetime, history: dict[str, list[dict]] |
     limit = timedelta(hours=STALE_FACTOR * expect)
     if completed:
         last = max(completed)
-        if checked - last > limit:
+        if checked - last > limit and not in_flight_after_a_good_sample(run, recent, checked, limit):
             found.append(finding(tid, name, "no-recent-completion", f"last completed run ended {last:%Y-%m-%dT%H:%MZ}, "
                                  f"over {every} ago", last.strftime("%Y-%m-%dT%H:%M:%SZ")))
     elif run is None:

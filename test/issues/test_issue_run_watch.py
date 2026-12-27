@@ -259,6 +259,27 @@ class RunWatch(unittest.TestCase):
         return [{"trigger_id": trigger_id, "name": "Example worker", "fired_at": r["fired_at"],
                  "finished_at": r["finished_at"], "status": r["status"]} for r in runs]
 
+    def live_run(self, hours_ago):
+        live = run(hours_ago=hours_ago, status="ROUTINE_RUN_STATUS_RUNNING", bucket="running")
+        live["finished_at"] = None
+        return live
+
+    def test_a_run_in_flight_after_a_day_old_sample_that_completed_is_quiet(self):
+        self.write_stream(self.stream_rows([run(hours_ago=24, sid="cse_old")]))
+        self.write([task(last_run=self.live_run(10 / 60), expect=6)])
+        self.assertEqual(self.count(), "RUN-WATCH: 0")
+
+    def test_a_run_in_flight_past_the_limit_after_a_day_old_sample_is_reported(self):
+        self.write_stream(self.stream_rows([run(hours_ago=24, sid="cse_old")]))
+        self.write([task(last_run=self.live_run(13), expect=6)])
+        self.assertEqual(self.kinds(), ["no-recent-completion"])
+
+    def test_a_run_in_flight_after_a_sample_that_did_not_complete_is_reported(self):
+        unfinished = self.live_run(24)
+        self.write_stream(self.stream_rows([run(hours_ago=48, sid="cse_older"), unfinished]))
+        self.write([task(last_run=self.live_run(10 / 60), expect=6)])
+        self.assertEqual(self.kinds(), ["no-recent-completion"])
+
     def test_a_short_run_is_judged_against_the_run_streams_earlier_runs(self):
         self.write_stream(self.stream_rows(history()))
         self.write([task(last_run=run(seconds=183))])
