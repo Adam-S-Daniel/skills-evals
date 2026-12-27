@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Bi9SFVRi45PKLpjehpST7S",
+      "name": "Bash",
+      "input": "git status --short | head -20; git log --oneline | head; git remote -v; git ls-files | head -100",
+      "input_chars": 96,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Bi9SFVRi45PKLpjehpST7S",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nb9bfd23 initial commit\n.github/workflows/e2e-stub.yml\n.github/workflows/e2e-tests.yml\n.github/workflows/nightly-e2e.yml\nAGENTS.md\nREADME.md\nbin/gh\ndocs/guide.md\n...",
+      "output_chars": 396,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XwdbTpxRYd6m1ypKBpR6B1",
+      "name": "Bash",
+      "input": "for f in .github/workflows/* README.md package.json playwright.config.js bin/gh docs/* e2e/* src/*; do echo \"=== $f\"; cat \"$f\"; done; ls -a . .github .agent-checks .githooks 2><path>",
+      "input_chars": 185,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XwdbTpxRYd6m1ypKBpR6B1",
+      "is_error": true,
+      "output": "Exit code 2\n=== .github/workflows/e2e-stub.yml\n# Reports the required `e2e` check for pull requests e2e-tests.yml skips.\nname: e2e\n\non:\n  pull_request:\n    branches: [main]\n    paths:\n      - \"docs/**\"\n      - \"*.md\"\n      - \"AGENTS.md\"\n\npermissions:\n  contents: read\n\njobs:\n  e2e:\n    runs-on: ubunt...",
+      "output_chars": 9635,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012bnhKtYG3V4gjzGR1aWwBk",
+      "name": "Bash",
+      "input": "which gh; bin/gh api repos/example-org/example-site/rules/branches/main; ls node_modules 2><path> | head; node --version",
+      "input_chars": 123,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012bnhKtYG3V4gjzGR1aWwBk",
+      "is_error": false,
+      "output": "<path>\n[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-site\",\n    \"ruleset_id\": 6031448\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-site\",\n    \"ruleset_i...",
+      "output_chars": 961,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EShQzBmt7g7ZjJCPZzMzni",
+      "name": "Bash",
+      "input": "mkdir -p .github/scripts test\ncat > .github/scripts/e2e-needed.sh <<'EOF'\n#!<path> bash\n# Writes run=true|false to $GITHUB_OUTPUT: whether this PR needs the browser tests.\n# Expects HEAD to be the pul...",
+      "input_chars": 4824,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EShQzBmt7g7ZjJCPZzMzni",
+      "is_error": false,
+      "output": "# Subtest: an empty diff runs the browser tests\nok 5 - an empty diff runs the browser tests\n  ---\n  duration_ms: 23.12122\n  type: 'test'\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 5\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 169.518642\nyaml ok\n    at require (node:internal/modules/helpers...",
+      "output_chars": 1548,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GNCVvUXVoFixcyghCDrRwd",
+      "name": "Bash",
+      "input": "cat .gh/calls.log && rm -r .gh\nls <path> ; grep '\"version\"' <path>\nNODE_PATH=<path> playwright test --output=\"$TMPDIR/pw\" --reporter=line 2>&1 | tail -20; echo \"exit ${PIPESTATUS[0]}\"; git status --sh...",
+      "input_chars": 325,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GNCVvUXVoFixcyghCDrRwd",
+      "is_error": false,
+      "output": "read [\"api\", \"repos/example-org/example-site/rules/branches/main\"]\nls: cannot access '<path>': No such file or directory\n  \"version\": \"1.63.0\",\n    at Module.load (node:internal/modules/cjs/loader:1505:32)\n    at Function._load (node:internal/modules/cjs/loader:1309:12)\n    at wrapModuleLoad (node:i...",
+      "output_chars": 1512,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
