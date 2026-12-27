@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QAdv1KrfL2LD68pDRrTTVA",
+      "name": "Bash",
+      "input": "git log --oneline | head -5; git status --short | head; git ls-files | head -80; cat package.json AGENTS.md CLAUDE.md 2><path>; head -50 scripts/* test/*.js .github/workflows/* 2><path>; ls node_modul...",
+      "input_chars": 265,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QAdv1KrfL2LD68pDRrTTVA",
+      "is_error": false,
+      "output": "8ee3804 seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\nREADME.md\npackage.json\nscripts/check-no-only.js\ntest/widgets.test.js\n{\n  \"name\": \"widgets-ci\",\n  \"private\": true,\n  \"scripts\": {\n    \"test\": \"node --test test...",
+      "output_chars": 1490,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012mzPKzzCP12qWYNKt8zZ5F",
+      "name": "Bash",
+      "input": "cat > scripts/check-empty-tests.js <<'E'\n// Fails when a test() call has a callback with an empty body, which always\n// passes without asserting anything. Takes an optional directory to scan;\n// defau...",
+      "input_chars": 5123,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012mzPKzzCP12qWYNKt8zZ5F",
+      "is_error": false,
+      "output": "npm error 403 403 host is not on the allow list - GET https://registry.npmjs.org/acorn\nnpm error 403 In most cases, you or one of your dependencies are requesting\nnpm error 403 a package version that is forbidden by your security policy, or\nnpm error 403 on a server you do not have access to.\nnpm er...",
+      "output_chars": 4831,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0147uehNwJYKam3v2k6uKSWV",
+      "name": "Bash",
+      "input": "cat > $TMPDIR/shim.js <<'E'\nconst M=require(\"node:module\"),o=M._load;\nconst map={acorn:\"internal/deps/acorn/acorn/dist/acorn\",\"acorn-walk\":\"internal/deps/acorn/acorn-walk/dist/walk\"};\nM._load=function...",
+      "input_chars": 1034,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0147uehNwJYKam3v2k6uKSWV",
+      "is_error": false,
+      "output": "8.16.0\nok 1 - reports the file and line of every empty test() body\nok 2 - accepts non-empty bodies and lookalikes that are not test() calls\nok 3 - fails on a file it cannot parse\nok 4 - price triples the count\nok 5 - price of zero is zero\n# tests 5\n# pass 5\n# fail 0\nrepo clean=0\ntest/zz.test.js:3: t...",
+      "output_chars": 415,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

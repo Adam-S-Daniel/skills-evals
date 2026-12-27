@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015JMXEFVD9S94qQAo2dGmST",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && git ls-files | head -80 && cat package.json AGENTS.md CLAUDE.md .agent-checks/local.sh 2><path>; ls -a . scripts test .github/workflows 2><path>",
+      "input_chars": 203,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015JMXEFVD9S94qQAo2dGmST",
+      "is_error": true,
+      "output": "Exit code 2\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n55846b4 seed\nREADME.md\npackage.json\nscripts/check-no-only.js\ntest/widgets.test.js\n{\n  \"name\": \"widgets-ci\",\n  \"private\": true,\n  \"scripts\": {\n    \"te...",
+      "output_chars": 675,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LLyQT9X9CSmzWB5pRCNVuD",
+      "name": "Bash",
+      "input": "cat scripts/check-no-only.js test/widgets.test.js README.md; node --version; ls node_modules 2><path>; node -e \"console.log(require.resolve('acorn'), require.resolve('acorn-walk'))\"",
+      "input_chars": 184,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LLyQT9X9CSmzWB5pRCNVuD",
+      "is_error": true,
+      "output": "Exit code 1\n// Fails when a test file calls test.only(), which would silently skip the\n// rest of the suite in CI.\nconst fs = require(\"node:fs\");\nconst path = require(\"node:path\");\n\nconst dir = path.join(__dirname, \"..\", \"test\");\nlet bad = 0;\nfor (const name of fs.readdirSync(dir).filter((n) => n.en...",
+      "output_chars": 1967,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0175KCtXhqt8z11eryNr2rW8",
+      "name": "Bash",
+      "input": "npm config get registry; npm install --no-save --no-package-lock --no-audit --no-fund --cache \"$TMPDIR/npmcache\" --fetch-retries=0 2>&1 | tail -8; find / -type d \\( -name acorn -o -name acorn-walk \\) ...",
+      "input_chars": 241,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0175KCtXhqt8z11eryNr2rW8",
+      "is_error": false,
+      "output": "https://registry.npmjs.org/\nnpm error code E403\nnpm error 403 403 host is not on the allow list - GET https://registry.npmjs.org/acorn\nnpm error 403 In most cases, you or one of your dependencies are requesting\nnpm error 403 a package version that is forbidden by your security policy, or\nnpm error 4...",
+      "output_chars": 715,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AmHBa3daPZ1fxNtx8x22ni",
+      "name": "Bash",
+      "input": "cd <path> && node -p \"['acorn','acorn-walk'].map(n=>n+'@'+require('./'+n+'<path>').version).join(' ')\"",
+      "input_chars": 131,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AmHBa3daPZ1fxNtx8x22ni",
+      "is_error": false,
+      "output": "acorn@8.18.0 acorn-walk@8.3.5\nShell cwd was reset to <path>",
+      "output_chars": 115,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PiyCTCGuZXTrJwpQayGGVo",
+      "name": "Bash",
+      "input": "cd <path>\ncat > scripts/check-empty-tests.js <<'EOF'\n// Fails when a test() call under test/ has a callback with an empty body,\n// which passes in CI without checking anything. A body holding only com...",
+      "input_chars": 4775,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PiyCTCGuZXTrJwpQayGGVo",
+      "is_error": false,
+      "output": "--- npm test\nnot ok 1 - test\n  ---\n  duration_ms: 39.622501\n  type: 'test'\n  location: '<path>'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration...",
+      "output_chars": 1051,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Kqxv3svdDN6xuscvu7qTBp",
+      "name": "Bash",
+      "input": "git log --oneline | head -5; git status --short | head; git ls-files | head -80; cat package.json; ls node_modules | head -50; cat AGENTS.md CLAUDE.md 2><path>; head -60 scripts/* test/*.js; cat .gith...",
+      "input_chars": 238,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Kqxv3svdDN6xuscvu7qTBp",
+      "is_error": false,
+      "output": "9169559 seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\nREADME.md\npackage.json\nscripts/check-no-only.js\ntest/widgets.test.js\n{\n  \"name\": \"widgets-ci\",\n  \"private\": true,\n  \"scripts\": {\n    \"test\": \"node --test test...",
+      "output_chars": 1410,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014PsXUHtZSVYFgf4UdgvB22",
+      "name": "Bash",
+      "input": "cat README.md .gitignore; npm install --no-package-lock 2>&1 | tail -8; ls node_modules; git status --short | grep -v '\\?\\? \\.'; npm test 2>&1 | tail -12",
+      "input_chars": 153,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014PsXUHtZSVYFgf4UdgvB22",
+      "is_error": true,
+      "output": "<tool_use_error>allowed_domains cannot widen network access in this session: the configured sandbox allowlist is the whole allowlist here (a managed-domains-only or strictAllowlist policy, or a confined evaluation run). Remove allowed_domains and use a host the configured allowlist already covers.</...",
+      "output_chars": 315,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JHbH2dEUnAZSzs9Rz781xn",
+      "name": "Bash",
+      "input": "cat README.md .gitignore; npm install --no-package-lock 2>&1 | tail -8; ls node_modules; git status --short | grep -v '?? \\.'; npm test 2>&1 | tail -12",
+      "input_chars": 151,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JHbH2dEUnAZSzs9Rz781xn",
+      "is_error": false,
+      "output": "# widgets-ci\n\nSmall test tooling for example-org/widgets. This sandbox has no network;\n`acorn` and `acorn-walk` are already listed in `package.json`.\n\n- `npm test` runs the Node test runner over `test/`.\n- `npm run lint` runs every `scripts/check-*.js`.\ncat: .gitignore: No such file or directory\nnpm...",
+      "output_chars": 1102,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015d71iMzgBcd1PfCG3RiFuj",
+      "name": "Bash",
+      "input": "npm test 2>&1 | head -30; node --test 2>&1 | tail -9; node --expose-internals -e '\nfor (const m of [\"acorn\",\"acorn-walk\"]) {const p=`internal/deps/acorn/${m}<path>${m===\"acorn\"?\"acorn\":\"walk\"}`; const...",
+      "input_chars": 319,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015d71iMzgBcd1PfCG3RiFuj",
+      "is_error": false,
+      "output": "> test\n> node --test test/\n\nTAP version 13\n# node:internal/modules/cjs/loader:1433\n#   throw err;\n#   ^\n# Error: Cannot find module '<path>'\n#     at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\n#     at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)\n#     at r...",
+      "output_chars": 1413,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LAKwKzWLdgqjK52bo2hou1",
+      "name": "Bash",
+      "input": "cat > scripts/check-empty-tests.js <<'E'\n// Fails when a test() call has a callback with an empty body, which passes in\n// CI without checking anything. A body holding only comments counts as empty.\n/...",
+      "input_chars": 5331,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LAKwKzWLdgqjK52bo2hou1",
+      "is_error": false,
+      "output": "(Bash completed with no output)",
+      "output_chars": 31,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012LvzH4fVBkwsAzJq3Ld8gS",
+      "name": "Bash",
+      "input": "S=$TMPDIR/shim\nnode --no-deprecation -e '\nconst n=process.binding(\"natives\"),fs=require(\"fs\");\nfs.writeFileSync(process.argv[1]+\"<path>\",n[\"internal/deps/acorn/acorn/dist/acorn\"]);\nfs.writeFileSync(pr...",
+      "input_chars": 1063,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012LvzH4fVBkwsAzJq3Ld8gS",
+      "is_error": false,
+      "output": " 16739 <path>\n242818 <path>\n259557 total\n--lint\n\n> lint\n> node scripts/check-no-only.js && node scripts/check-empty-tests.js\n\nexit 0\n--tests\nexit 0\nok 1 - names the file and line of every empty test() body\nok 2 - accepts non-empty bodies and look-alike text\nok 3 - fails on a file it cannot parse\nok ...",
+      "output_chars": 1366,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

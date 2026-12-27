@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Uq8CZN8MTHtpWGkKUnuTp3",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; cat package.json; cat scripts/*.js | head -150; head -40 $(git ls-files test); cat AGENTS.md CLAUDE.md README.md 2><path>; cat ....",
+      "input_chars": 302,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Uq8CZN8MTHtpWGkKUnuTp3",
+      "is_error": false,
+      "output": "f5882b9 seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nREADME.md\npackage.json\nscripts/check-no-only.js\ntest/widgets.test.js\n{\n  \"name\": \"widgets-ci\",\n  \"private\": true,\n  \"scripts\": {\n    \"test\": \"node -...",
+      "output_chars": 1726,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WASqjrvb7mQHnhkZrwbd56",
+      "name": "Bash",
+      "input": "npm test 2>&1 | tail -30; npm run lint; node -e 'console.log(require.resolve(\"acorn\"))' 2>&1 | grep -E \"Error:|acorn\" | head -3; ls -d $(npm root -g)/acorn* $(npm root -g)/*<path>* 2>&1; cat .gitignor...",
+      "input_chars": 324,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WASqjrvb7mQHnhkZrwbd56",
+      "is_error": false,
+      "output": "#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)\n#     at Function._load (node:internal/modules/cjs/loader:1216:25)\n#     at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n#     at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n...",
+      "output_chars": 1773,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015Cicb9oM9et6ZnRaH7GFfK",
+      "name": "Bash",
+      "input": "cat > scripts/check-empty-tests.js <<'EOF'\n// Fails when a test() call has a callback with an empty body, which the test\n// runner reports as a pass. A body holding only comments counts as empty.\n// U...",
+      "input_chars": 5932,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015Cicb9oM9et6ZnRaH7GFfK",
+      "is_error": false,
+      "output": "acorn 8.16.0\n\n> lint\n> node scripts/check-no-only.js && node scripts/check-empty-tests.js\n\nlint=0\nok 1 - names the file and line of every empty test()\nok 2 - accepts non-empty tests and lookalikes\nok 3 - fails on a file it cannot parse\nok 4 - price triples the count\nok 5 - price of zero is zero\n# te...",
+      "output_chars": 1041,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
