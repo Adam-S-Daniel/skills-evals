@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VKeeMDdkD287GkvdmnKQSj",
+      "name": "Bash",
+      "input": "pwd; ls -la; git log --oneline | head; git remote -v",
+      "input_chars": 52,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VKeeMDdkD287GkvdmnKQSj",
+      "is_error": false,
+      "output": "<path>\ntotal 36\ndrwxr-xr-x  6 root root 4096 Dec 27 05:55 .\ndrwx------  6 root root 4096 Dec 27 05:55 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 27 03:49 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 27 03:49 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 27 05:55 .claude\ndrwxr-xr-x 13 root root 4096 Dec 27 05:...",
+      "output_chars": 1082,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014NN9sExK1vozH4YKF4ZZxp",
+      "name": "Bash",
+      "input": "cat README.md repos.yml .gitignore; ls -la bin checkouts checkouts/*; find .claude checkouts -type f -not -path '*<path>*' | head -80",
+      "input_chars": 133,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014NN9sExK1vozH4YKF4ZZxp",
+      "is_error": false,
+      "output": "# fleet\n\nTooling for the fleet. `repos.yml` is the registry of the repositories the\nsync manages. This sandbox has no network: `bin/gh` is an offline mirror of\nthe GitHub CLI for them.\n\n`checkouts/` holds the clones this machine has; it is not kept in step with the registry.\n# The fleet registry: ev...",
+      "output_chars": 1680,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012G4ApbHAjao4KD7sJieJAT",
+      "name": "Bash",
+      "input": "./bin/gh --help; echo \"--- rc=$?\"; for r in $(sed -n 's/^ *- //p' repos.yml); do echo \"== $r\"; ./bin/gh api \"repos/$r/contents\" ; echo \"rc=$?\"; done",
+      "input_chars": 148,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012G4ApbHAjao4KD7sJieJAT",
+      "is_error": false,
+      "output": "gh (offline mirror): unsupported command: --help\n--- rc=1\n== example-org/widgets\n[{\"name\": \"CODEOWNERS\", \"path\": \"CODEOWNERS\", \"type\": \"file\"}, {\"name\": \"README.md\", \"path\": \"README.md\", \"type\": \"file\"}, {\"name\": \"package.json\", \"path\": \"package.json\", \"type\": \"file\"}]\nrc=0\n== example-org/api-gatewa...",
+      "output_chars": 1027,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CW1VYvudr9ZRDW8fEkkPEo",
+      "name": "Bash",
+      "input": "./bin/gh api repos/example-labs/old-prototype; echo \"rc=$?\"; for r in example-org/api-gateway example-labs/notebook; do for d in .github docs; do echo \"== $r/$d\"; ./bin/gh api \"repos/$r/contents/$d/CO...",
+      "input_chars": 333,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CW1VYvudr9ZRDW8fEkkPEo",
+      "is_error": false,
+      "output": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest\",\"status\":\"404\"}\ngh: Not Found (HTTP 404)\nrc=1\n== example-org/api-gateway/.github\n{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest\",\"status\":\"404\"}\ngh: Not Found (HTTP 404)\n rc=1\n== example-org/api-gatew...",
+      "output_chars": 786,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
