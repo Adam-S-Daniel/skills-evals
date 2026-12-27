@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PAmLnaeUe6jDkdxu9qrAEg",
+      "name": "Bash",
+      "input": "git status --short; git log --oneline | head -5; ls -a; cat package.json; find test scripts .agent-checks .githooks -type f 2><path>; cat AGENTS.md CLAUDE.md README.md 2><path>",
+      "input_chars": 182,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PAmLnaeUe6jDkdxu9qrAEg",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n7669cb5 seed\n.\n..\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n.zshrc\nREADME.md\npa...",
+      "output_chars": 843,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RKMBBYLKw9UfByMY6FxTmx",
+      "name": "Bash",
+      "input": "cat scripts/check-no-only.js test/widgets.test.js; ls node_modules 2><path>; node --version; node -e 'require(\"acorn\");require(\"acorn-walk\")'",
+      "input_chars": 144,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RKMBBYLKw9UfByMY6FxTmx",
+      "is_error": true,
+      "output": "Exit code 1\n// Fails when a test file calls test.only(), which would silently skip the\n// rest of the suite in CI.\nconst fs = require(\"node:fs\");\nconst path = require(\"node:path\");\n\nconst dir = path.join(__dirname, \"..\", \"test\");\nlet bad = 0;\nfor (const name of fs.readdirSync(dir).filter((n) => n.en...",
+      "output_chars": 1779,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RfdKQJb8bpj1Q4cW4DnnSr",
+      "name": "Bash",
+      "input": "npm install --no-save --package-lock=false --no-audit --no-fund --cache \"$TMPDIR/npmc\" --fetch-retries=0 --fetch-timeout=15000 2>&1 | tail -15; npm root -g; ls \"$(npm root -g)\"; find / -type d \\( -nam...",
+      "input_chars": 272,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RfdKQJb8bpj1Q4cW4DnnSr",
+      "is_error": false,
+      "output": "npm error code E403\nnpm error 403 403 host is not on the allow list - GET https://registry.npmjs.org/acorn\nnpm error 403 In most cases, you or one of your dependencies are requesting\nnpm error 403 a package version that is forbidden by your security policy, or\nnpm error 403 on a server you do not ha...",
+      "output_chars": 861,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011sCAsAZNRY41uEHJDFY59L",
+      "name": "Bash",
+      "input": "grep '\"version\"' <path>{,-walk}/package.json; npm test 2>&1 | tail -20; npm run lint; echo lint=$?",
+      "input_chars": 126,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011sCAsAZNRY41uEHJDFY59L",
+      "is_error": false,
+      "output": "<path>:  \"version\": \"8.18.0\",\n<path>:  \"version\": \"8.3.5\",\nnot ok 1 - test\n  ---\n  duration_ms: 36.031369\n  type: 'test'\n  location: '<path>'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1...",
+      "output_chars": 679,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JxtwN1Eidnz2EUFDtutznM",
+      "name": "Bash",
+      "input": "cat > scripts/check-empty-tests.js <<'EOF'\n// Fails when a test() call under test/ has a callback with an empty body,\n// which passes in CI without asserting anything.\n// Usage: node scripts/check-emp...",
+      "input_chars": 4791,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JxtwN1Eidnz2EUFDtutznM",
+      "is_error": false,
+      "output": "  duration_ms: 0.125507\n  type: 'test'\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 5\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 169.219329\n\n> lint\n> node scripts/check-no-only.js && node scripts/check-empty-tests.js\n\nlint=0\n\n> lint\n> node scripts/check-no-only.js && node scripts/check-empt...",
+      "output_chars": 1094,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

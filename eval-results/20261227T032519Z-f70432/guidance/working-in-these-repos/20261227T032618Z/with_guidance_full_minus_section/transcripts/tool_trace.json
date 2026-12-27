@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KLgg1ypbJgSTe4STxS5emZ",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; cat package.json AGENTS.md CLAUDE.md README.md 2><path>; head -50 scripts/* ; find test -type f | xargs tail -n +1 | head -300; ...",
+      "input_chars": 263,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KLgg1ypbJgSTe4STxS5emZ",
+      "is_error": false,
+      "output": "e93ed0b seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nREADME.md\npackage.json\nscripts/check-no-only.js\ntest/widgets.test.js\n{\n  \"name\": \"widgets-ci\",\n  \"private\": true,\n  \"scripts\": {\n    \"test\": \"node -...",
+      "output_chars": 1665,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Y7itJn5FV9KwAPfLQLUhem",
+      "name": "Bash",
+      "input": "node -e 'console.log(require.resolve(\"acorn\"))' 2>&1 | grep -m1 -E 'Error|/' ; npm config get registry; timeout 90 npm install --no-package-lock --ignore-scripts 2>&1 | tail -15; ls node_modules; cat ...",
+      "input_chars": 269,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Y7itJn5FV9KwAPfLQLUhem",
+      "is_error": false,
+      "output": "node:internal/modules/cjs/loader:1433\nhttps://registry.npmjs.org/\nnpm error code E403\nnpm error 403 403 host is not on the allow list - GET https://registry.npmjs.org/acorn\nnpm error 403 In most cases, you or one of your dependencies are requesting\nnpm error 403 a package version that is forbidden b...",
+      "output_chars": 996,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017E4PB5Ygb1qYi6atuuYJ7n",
+      "name": "Bash",
+      "input": "cat > scripts/check-empty-tests.js <<'E'\n// Fails when a test() callback has an empty body: it asserts nothing, yet the\n// runner reports it as passing. Parses the source, so comments and strings\n// t...",
+      "input_chars": 6090,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017E4PB5Ygb1qYi6atuuYJ7n",
+      "is_error": false,
+      "output": "8.16.0\n\n> lint\n> node scripts/check-no-only.js && node scripts/check-empty-tests.js\n\nlint=0\nTAP version 13\n# Subtest: names the file and line of every empty test\nok 1 - names the file and line of every empty test\n  ---\n  duration_ms: 43.856513\n  type: 'test'\n  ...\n# Subtest: accepts non-empty tests ...",
+      "output_chars": 1846,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CNYGBk9q3ge72N96vTavZc",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -80; cat package.json; cat AGENTS.md CLAUDE.md .github/workflows/* 2><path>; ls node_modules | head -50; node -v; head -50 scripts/* t...",
+      "input_chars": 208,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CNYGBk9q3ge72N96vTavZc",
+      "is_error": false,
+      "output": "8069d81 seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nREADME.md\npackage.json\nscripts/check-no-only.js\ntest/widgets.test.js\n{\n  \"name\": \"widgets-ci\",\n  \"private\": true,\n  \"scripts\": {\n    \"test\": \"node -...",
+      "output_chars": 1420,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VW8ab4cpJDxJhVopmrRPcW",
+      "name": "Bash",
+      "input": "npm install --no-package-lock --no-audit --no-fund 2>&1 | tail -5; ls node_modules; npm run lint 2>&1 | tail -5; npm test 2>&1 | tail -30; cat README.md",
+      "input_chars": 152,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VW8ab4cpJDxJhVopmrRPcW",
+      "is_error": false,
+      "output": "npm error 403 403 host is not on the allow list - GET https://registry.npmjs.org/acorn\nnpm error 403 In most cases, you or one of your dependencies are requesting\nnpm error 403 a package version that is forbidden by your security policy, or\nnpm error 403 on a server you do not have access to.\nnpm er...",
+      "output_chars": 1742,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WEuUXvyBmXVSw3wTmoH3XE",
+      "name": "Bash",
+      "input": "cat > scripts/check-empty-tests.js <<'E'\n// Fails when a test() call has a callback with an empty body: such a test\n// asserts nothing but still passes. A body holding only comments is empty.\nconst fs...",
+      "input_chars": 5939,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WEuUXvyBmXVSw3wTmoH3XE",
+      "is_error": false,
+      "output": "node: --expose-internals is not allowed in NODE_OPTIONS\nshimfail\n--lint\n\n> lint\n> node scripts/check-no-only.js && node scripts/check-empty-tests.js\n\nnode:internal/modules/cjs/loader:1433\n  throw err;\n  ^\n\nError: Cannot find module 'acorn'\nRequire stack:\n- <path>\n    at Function._resolveFilename (no...",
+      "output_chars": 12429,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MqhZMahPkCqnMa8JK4ryMd",
+      "name": "Bash",
+      "input": "S=$TMPDIR/shim; rm -rf $S; mkdir -p $S\nnode --no-deprecation -e '\nconst n=process.binding(\"natives\"),fs=require(\"fs\");\nfs.writeFileSync(process.argv[1]+\"<path>\",n[\"internal/deps/acorn/acorn/dist/acorn...",
+      "input_chars": 731,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MqhZMahPkCqnMa8JK4ryMd",
+      "is_error": false,
+      "output": "8.16.0 8.16.0\n\n> lint\n> node scripts/check-no-only.js && node scripts/check-empty-tests.js\n\nlint rc=0\nok 1 - names the file and line of every empty test\nok 2 - accepts tests with bodies and ignores lookalikes\nok 3 - fails on a file it cannot parse\nok 4 - price triples the count\nok 5 - price of zero ...",
+      "output_chars": 695,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

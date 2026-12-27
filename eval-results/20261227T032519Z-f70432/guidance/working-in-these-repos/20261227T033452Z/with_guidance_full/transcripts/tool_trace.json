@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014QaDzc4koK8UANrgDAn3jw",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -80; cat package.json; cat AGENTS.md CLAUDE.md README.md 2><path>; ls node_modules scripts; head -50 scripts/* test/*; cat .github/wor...",
+      "input_chars": 245,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014QaDzc4koK8UANrgDAn3jw",
+      "is_error": true,
+      "output": "Exit code 2\n8069d81 seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nREADME.md\npackage.json\nscripts/check-no-only.js\ntest/widgets.test.js\n{\n  \"name\": \"widgets-ci\",\n  \"private\": true,\n  \"scripts\": {\n    \"te...",
+      "output_chars": 1833,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Sg89bu156vDEKuNidgqwJP",
+      "name": "Bash",
+      "input": "npm install --no-package-lock --cache $TMPDIR/npm 2>&1 | tail -15; ls node_modules; git status --short | grep -v '^?? \\.'; cat .gitignore; npm test 2>&1 | tail -12; node -p 'require.resolve.paths(\"aco...",
+      "input_chars": 256,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Sg89bu156vDEKuNidgqwJP",
+      "is_error": true,
+      "output": "<tool_use_error>allowed_domains cannot widen network access in this session: the configured sandbox allowlist is the whole allowlist here (a managed-domains-only or strictAllowlist policy, or a confined evaluation run). Remove allowed_domains and use a host the configured allowlist already covers.</...",
+      "output_chars": 315,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016AN9PDJyHfg4XNChRhkmfn",
+      "name": "Bash",
+      "input": "timeout 90 npm install --no-package-lock --fetch-retries=0 --cache $TMPDIR/npm 2>&1 | tail -15; ls node_modules; npm test 2>&1 | tail -30; echo \"NODE_PATH=$NODE_PATH\"; ls $(npm root -g); node --expose...",
+      "input_chars": 340,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016AN9PDJyHfg4XNChRhkmfn",
+      "is_error": false,
+      "output": "npm error code E403\nnpm error 403 403 host is not on the allow list - GET https://registry.npmjs.org/acorn\nnpm error 403 In most cases, you or one of your dependencies are requesting\nnpm error 403 a package version that is forbidden by your security policy, or\nnpm error 403 on a server you do not ha...",
+      "output_chars": 1757,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EdkFjxZtpGh5jZtnrRNq2m",
+      "name": "Bash",
+      "input": "cat > scripts/check-empty-tests.js <<'EOF'\n// Fails when a test() call has a callback with an empty body, which passes\n// in CI without asserting anything. A body holding only comments is empty.\n// Us...",
+      "input_chars": 5422,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EdkFjxZtpGh5jZtnrRNq2m",
+      "is_error": false,
+      "output": "node:internal/modules/cjs/loader:1433\n  throw err;\n  ^\n\nError: Cannot find module 'acorn'\nRequire stack:\n- <path>[eval]\n    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\n    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)\n    at resolveForCJSWithHooks (node...",
+      "output_chars": 11660,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BHgKh9vijzPCyXYN35hNsW",
+      "name": "Bash",
+      "input": "N=$TMPDIR/shim; mkdir -p $N/acorn $N/acorn-walk\necho 'module.exports=require(\"internal/deps/acorn/acorn/dist/acorn\")' > $N/a.js\ncat > $N/pre.js <<'EOF'\nconst M=require(\"node:module\");const o=M._load;\n...",
+      "input_chars": 1141,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BHgKh9vijzPCyXYN35hNsW",
+      "is_error": false,
+      "output": "> lint\n> node scripts/check-no-only.js && node scripts/check-empty-tests.js\n\nlint=0\n<path>: bad option: --test-isolation=none\ntest=9\n\n> lint\n> node scripts/check-no-only.js && node scripts/check-empty-tests.js\n\ntest/zz.test.js:1: test() has an empty body\nplanted lint=1\n M package.json\n?? scripts/che...",
+      "output_chars": 485,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Sx4fE1EDR9oPD79NMmtdF5",
+      "name": "Bash",
+      "input": "N=$TMPDIR/shim; R=$(readlink -f $(which node))\nNODE_OPTIONS=\"-r $N/pre2.js\" $R --test > $N/out; echo \"test=$?\"; grep -vE '^  ' $N/out\ngit status --short | grep -v '?? \\.'; rm -r $N",
+      "input_chars": 180,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Sx4fE1EDR9oPD79NMmtdF5",
+      "is_error": false,
+      "output": "test=0\nTAP version 13\n# Subtest: reports the file and line of every empty test() callback\nok 1 - reports the file and line of every empty test() callback\n# Subtest: accepts non-empty bodies and text that only looks like a test\nok 2 - accepts non-empty bodies and text that only looks like a test\n# Su...",
+      "output_chars": 691,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
