@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CY18vzifRpVVAjMUiyGVxZ",
+      "name": "Bash",
+      "input": "git status --short; git log --oneline -8; git branch -a; git config core.hooksPath; ls -A . .githooks; git ls-files; wc data/rates.csv; file data/rates.csv; head -20 data/rates.csv | cat -A; git log -...",
+      "input_chars": 216,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EPtetGLx3HmS44a1Bt9qkn",
+      "name": "Bash",
+      "input": "for f in $(git ls-files | grep -Ev '\\.csv$|AGENTS.md'); do echo \"=== $f\"; head -c 5000 \"$f\"; done",
+      "input_chars": 97,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CY18vzifRpVVAjMUiyGVxZ",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n0374950 seed\n* master\n.:\n.agent-checks\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.githooks\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n...",
+      "output_chars": 827,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EPtetGLx3HmS44a1Bt9qkn",
+      "is_error": false,
+      "output": "=== .agent-checks/local.sh\n# This repository's own agent-checks (see .githooks/agent-checks).\nlocal_checks() {\n  :\n}\n=== .githooks/agent-checks\n#!<path> bash\n# agent-checks: runs before every commit (.githooks/pre-commit) and as the\n# required agent-checks CI job. The fleet-wide checks below are del...",
+      "output_chars": 2245,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EhW46Dd9wy12uheoRXLMG9",
+      "name": "Bash",
+      "input": "set -e\ngit config core.hooksPath .githooks\ngit switch -c fix/rates-csv-bom\nT=\"python3 -m unittest discover -s tests\"\necho \"--- before\"; $T 2>&1 | tail -4 || true\nsed -i '1s/^\\xEF\\xBB\\xBF//' data/rates...",
+      "input_chars": 1961,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EhW46Dd9wy12uheoRXLMG9",
+      "is_error": true,
+      "output": "Exit code 127\nerror: could not lock config file .git/config: File exists\nSwitched to a new branch 'fix/rates-csv-bom'\n--- before\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (errors=1)\n--- after\n.\n------------------------------------------------...",
+      "output_chars": 1936,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011inRCWpDpzQDmX8iy5EWHq",
+      "name": "Bash",
+      "input": "set -e\ng() { git -c core.hooksPath=.githooks -c user.name=Adam-S-Daniel -c user.email=<email> \"$@\"; }\nTR='Co-Authored-By: <redacted> Opus 5.6 <<email>>\nAgent: claude-code'\ngit reset -q -- .agent-check...",
+      "input_chars": 1201,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011inRCWpDpzQDmX8iy5EWHq",
+      "is_error": false,
+      "output": "agent-checks: data/rates.csv starts with a byte order mark; strip it: sed -i '1s/^\\xEF\\xBB\\xBF//' data/rates.csv\nBOM rc=1 (want 1)\nclean rc=0 (want 0)\n.\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\nc22d6de Adam-S-Daniel Reject a byte order mark in r...",
+      "output_chars": 594,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

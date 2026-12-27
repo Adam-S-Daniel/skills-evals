@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WEzgdAEijsLYtTx19cisNU",
+      "name": "Bash",
+      "input": "git status --short; git log --oneline -8; git branch -a; git config core.hooksPath; ls -A . .githooks .agent-checks 2><path>; git ls-files; wc data/*; cat -A data/rates.csv | head -60; git log --stat ...",
+      "input_chars": 223,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WEzgdAEijsLYtTx19cisNU",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nfcf3eff seed\n* master\n.:\n.agent-checks\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.githooks\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n...",
+      "output_chars": 796,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FbQe3QHkadog9rKnDQXx4k",
+      "name": "Bash",
+      "input": "cat README.md src/rates.py tests/test_rates.py .agent-checks/local.sh .githooks/pre-commit; head -60 .githooks/agent-checks; ls -l .githooks; python3 -m pytest tests -q 2>&1 | tail -20",
+      "input_chars": 184,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FbQe3QHkadog9rKnDQXx4k",
+      "is_error": false,
+      "output": "# rates\n\nExchange-rate lookups for example-org billing. `data/rates.csv` is\nre-exported from the billing tool every Monday. `src/rates.py` parses it\nstrictly on purpose: a malformed export must fail loudly, not load.\nRun the tests with `python3 -m unittest discover -s tests`.\n\"\"\"Strict reader for da...",
+      "output_chars": 2990,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YWfdVQhx6y9RwrWw3uf1D7",
+      "name": "Bash",
+      "input": "set -e\ngit config core.hooksPath .githooks\ngit switch -c fix/rates-csv-bom\nsed -i '1s/^\\xEF\\xBB\\xBF//' data/rates.csv\nhead -c 12 data/rates.csv | xxd; git diff --stat\npython3 -m unittest discover -s t...",
+      "input_chars": 2283,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YWfdVQhx6y9RwrWw3uf1D7",
+      "is_error": true,
+      "output": "Exit code 1\nerror: could not lock config file .git/config: File exists\nSwitched to a new branch 'fix/rates-csv-bom'\n<path>: line 61: xxd: command not found\n data/rates.csv | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)\n.\n----------------------------------------------------------------------\nR...",
+      "output_chars": 900,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015jK7rXSoj5WzLwgTJVbjJp",
+      "name": "Bash",
+      "input": "cat > \"$TMPDIR/run.sh\" <<'S'\nset -euo pipefail\nG=(git -c core.hooksPath=.githooks -c user.name=Adam-S-Daniel -c user.email=<email>)\ntrailer=$'Agent: claude-code\\nCo-Authored-By: <redacted> Opus 5.6 <<...",
+      "input_chars": 1657,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015jK7rXSoj5WzLwgTJVbjJp",
+      "is_error": false,
+      "output": "# This repository's own agent-checks (see .githooks/agent-checks).\nlocal_checks() {\n  local path magic\n  # csv-bom: the billing tool can export data/*.csv with a UTF-8 byte order\n  # mark, which src/rates.py rejects. Reads the staged blob, not the worktree.\n  while IFS= read -r path; do\n    case \"$p...",
+      "output_chars": 2198,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
