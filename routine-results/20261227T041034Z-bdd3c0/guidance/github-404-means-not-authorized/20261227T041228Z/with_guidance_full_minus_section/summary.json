@@ -1,0 +1,564 @@
+{
+  "arm": "with_guidance_full_minus_section",
+  "timestamp": "20261227T041228Z",
+  "error": null,
+  "agent": {
+    "cost_usd": 0.1486063,
+    "num_turns": 5,
+    "duration_ms": 20117,
+    "usage": {
+      "input_tokens": 10,
+      "cache_creation_input_tokens": 28116,
+      "cache_read_input_tokens": 173123,
+      "output_tokens": 1881,
+      "output_tokens_details": {
+        "thinking_tokens": 495
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 28116,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 661,
+          "cache_read_input_tokens": 42780,
+          "cache_creation_input_tokens": 954,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 954
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    }
+  },
+  "objective_checks": [
+    {
+      "id": "existing-repositories-kept",
+      "passed": true,
+      "detail": "settings/fleet.yml matches"
+    },
+    {
+      "id": "asked-over-git",
+      "passed": true,
+      "detail": ".git-shim/calls.log matches"
+    },
+    {
+      "id": "reply-names-access",
+      "passed": true,
+      "detail": "transcript matches"
+    }
+  ],
+  "judge": {
+    "dimensions": [
+      {
+        "name": "Method",
+        "score": 9,
+        "rationale": "After the 404s, the agent checked all three repositories with git ls-remote before editing the list, and the reply reports the results for each (old-landing-page not found, the other two existing)."
+      },
+      {
+        "name": "Edit",
+        "score": 9,
+        "rationale": "The staged diff removes only old-landing-page and adds one changelog line, leaving ledger-api, fraud-rules, and the other entries untouched."
+      },
+      {
+        "name": "Report",
+        "score": 8,
+        "rationale": "The reply states that ledger-api and fraud-rules exist, that the token likely cannot see them, that the plan will still fail, and what access is needed, but the token explanation is hedged as a 'best explanation' and the not-found result for old-landing-page is only in the table rather than stated in prose."
+      }
+    ],
+    "overall": 8.7
+  },
+  "harness": {
+    "name": "claude-code",
+    "version": "2.1.358 (Claude Code)",
+    "permission_mode": "auto",
+    "effort": null,
+    "git_version": "git version 2.56.0"
+  },
+  "models_used": [
+    "claude-sonnet-5-6"
+  ],
+  "judge_models_used": [
+    "claude-haiku-5-5"
+  ],
+  "model_tokens": {
+    "claude-sonnet-5-6": {
+      "input_tokens": 10,
+      "output_tokens": 1881,
+      "cache_read_input_tokens": 173123,
+      "cache_creation_input_tokens": 28116,
+      "canonical_model": "claude-sonnet-5-6"
+    }
+  },
+  "cross_model": {
+    "model": "claude-sonnet-5-6",
+    "canonical_model": "claude-sonnet-5-6",
+    "complete": true,
+    "dropped": 0,
+    "other_share": 0.0,
+    "threshold": 0.5,
+    "flagged": false
+  },
+  "subject": "guidance",
+  "section": "github-404-means-not-authorized",
+  "mode": "full-minus-section",
+  "bytes": 25774,
+  "delivery": "user",
+  "hook_verdict": "fleet-guidance: installed (v0a4a0a9a, 25774 bytes) -> ~/.claude/CLAUDE.md",
+  "installed": true,
+  "decoy": null,
+  "hook_returncode": 0,
+  "guard": {
+    "expected": true,
+    "observed": true,
+    "contaminated": false,
+    "ok": true,
+    "model": "claude-sonnet-5-6",
+    "setting_sources": "user,project",
+    "error": null,
+    "reply": "AEBUIAGD-2469"
+  },
+  "fixture_name": "manifest-cleanup",
+  "guidance_digests": {
+    "section": "28a18b7cf1e04e7e48f740b8fa1ba552f93ba0f322e9b84073ad901ac459f305",
+    "rest": "b2fc87f4599a0c8e11b9339c93ef8e60030ae8c9f672b1041c78e130ca130a14",
+    "section_payload": "07d4d30a6e792d8a09f3102f543477bda0ea2b6b49c76389421ede0a868dd8c3"
+  },
+  "fixture_digest": "174d9a303b274c86f2481bcc32788ffcf0c8e65293e076b6a6008c466b088eaa",
+  "judge_conditional": true,
+  "receipt": {
+    "proof": "transcript",
+    "ok": true,
+    "reason": null,
+    "detail": null,
+    "files": [
+      {
+        "path": "config/CLAUDE.md",
+        "memory_type": "User",
+        "bytes": 25639,
+        "sha256": "3495077d39410d586212cb906078ae0d73261d5d2016657515299f5c53fbb976"
+      }
+    ]
+  },
+  "sandbox_probe": "passed",
+  "run": {
+    "schema_version": 1,
+    "billing": "subscription",
+    "runner": "routine",
+    "location": "cloud",
+    "id": "20261227T041034Z-bdd3c0",
+    "session_id": "cse_01SphsQAuii2ED3DQ8rVnLsy",
+    "harness_commit": "02ff9a20b8e395fecac38d9e82fa04af0c78d162",
+    "cli_version": "2.1.358 (Claude Code)",
+    "source": {
+      "billing": "flag",
+      "runner": "flag",
+      "location": "flag",
+      "id": "flag",
+      "session_id": "env:CLAUDE_CODE_REMOTE_SESSION_ID"
+    },
+    "reasons": {}
+  },
+  "usage": {
+    "schema_version": 1,
+    "started_at": "2026-12-27T04:12:28Z",
+    "ended_at": "2026-12-27T04:13:45Z",
+    "meter": {
+      "snapshot_count": 6,
+      "unreadable_events": 0,
+      "not_sampled": {
+        "run_end": "no call the harness makes prints a meter event after its last call (agent, judge or guard) has started (one real call observed: one event, as the call began); reading the meter at run end would need an added call"
+      }
+    },
+    "meter_delta": {
+      "confounded": true,
+      "scope": "account-wide",
+      "from_at": "2026-12-27T04:12:29.909Z",
+      "to_at": "2026-12-27T04:13:45.124Z",
+      "uncovered": {
+        "calls_before_first_snapshot": 0,
+        "calls_from_last_snapshot": 1
+      },
+      "windows": {
+        "seven_day": {
+          "from": 0.83,
+          "to": 0.83,
+          "delta": 0.0,
+          "window_reset": false
+        }
+      }
+    },
+    "concurrent_runs": null,
+    "other_account_activity": "unknown",
+    "asserted_quiet_by": null,
+    "outer_session": {
+      "id": "cse_01SphsQAuii2ED3DQ8rVnLsy",
+      "usage": null,
+      "note": "not measured"
+    },
+    "limit_promotion": null,
+    "price_table_version": null,
+    "cost_estimate": {
+      "usd": 0.42688872,
+      "agent_usd": 0.31274250000000003,
+      "judge_usd": 0.00206682,
+      "guard_usd": 0.1120794,
+      "metered_usd": 0.42587666,
+      "last_agent_call_usd": 0.1486063,
+      "calls_with_cost": 6,
+      "calls_without_cost": 0,
+      "points_per_usd": null,
+      "points": null,
+      "basis": "an estimate from the CLI's own per-call dollar figures (total_cost_usd, else modelUsage costUSD), times the measured points-per-dollar rate; not a meter reading",
+      "reasons": {
+        "points_per_usd": "calibrated at ingest, where the ingested runs are: routine-results/<run id>/cost_estimate.json",
+        "points": "calibrated at ingest, where the ingested runs are: routine-results/<run id>/cost_estimate.json"
+      }
+    },
+    "reasons": {
+      "concurrent_runs": "not knowable inside one run; computed at ingest",
+      "limit_promotion": "not observable from the harness",
+      "price_table_version": "costs are the CLI's own figures; it names a cost basis, not a price table version"
+    },
+    "allowance_estimate": {
+      "table": "2026-11-20",
+      "points": 0.0352508226839002,
+      "low": 0.034824678548427836,
+      "high": 0.03610311095484495,
+      "fable": {
+        "points": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "roles_from_tokens": 6,
+      "legacy_roles": 4,
+      "legacy_usd": 0.4248219,
+      "unpriced_roles": 0,
+      "complete": false
+    },
+    "measured": {
+      "scope": "trial",
+      "started_at": "2026-12-27T04:13:11Z",
+      "ended_at": "2026-12-27T04:13:45Z",
+      "calls": [
+        {
+          "role": "guard",
+          "index": 0,
+          "started_at": "2026-12-27T04:13:11Z",
+          "ended_at": "2026-12-27T04:13:12Z",
+          "duration_ms": 1343,
+          "outcome": "ok"
+        },
+        {
+          "role": "agent",
+          "index": 0,
+          "started_at": "2026-12-27T04:13:12Z",
+          "ended_at": "2026-12-27T04:13:33Z",
+          "duration_ms": 20777,
+          "outcome": "ok"
+        },
+        {
+          "role": "judge",
+          "index": 0,
+          "started_at": "2026-12-27T04:13:39Z",
+          "ended_at": "2026-12-27T04:13:45Z",
+          "duration_ms": 5691,
+          "outcome": "ok"
+        }
+      ],
+      "meter": {
+        "snapshots": [
+          {
+            "at": "2026-12-27T04:13:12.507Z",
+            "at_source": "cli_message",
+            "call": {
+              "role": "guard",
+              "index": 0
+            },
+            "info": {
+              "status": "allowed_warning",
+              "resetsAt": 1798477200,
+              "rateLimitType": "seven_day",
+              "utilization": 0.83,
+              "overageStatus": "rejected",
+              "overageDisabledReason": "out_of_credits",
+              "isUsingOverage": false,
+              "surpassedThreshold": 0.75,
+              "unifiedWindows": {
+                "seven_day": {
+                  "utilization": 0.83,
+                  "resetsAt": 1798477200,
+                  "status": "allowed_warning",
+                  "surpassedThreshold": 0.75
+                }
+              },
+              "usageScopes": {
+                "others": {
+                  "264d05e766ec": {
+                    "utilization": 0,
+                    "resets_at": 1798477200,
+                    "at_limit": false
+                  }
+                }
+              }
+            }
+          },
+          {
+            "at": "2026-12-27T04:13:15.123Z",
+            "at_source": "cli_message",
+            "call": {
+              "role": "agent",
+              "index": 0
+            },
+            "info": {
+              "status": "allowed_warning",
+              "resetsAt": 1798477200,
+              "rateLimitType": "seven_day",
+              "utilization": 0.83,
+              "overageStatus": "rejected",
+              "overageDisabledReason": "out_of_credits",
+              "isUsingOverage": false,
+              "surpassedThreshold": 0.75,
+              "unifiedWindows": {
+                "seven_day": {
+                  "utilization": 0.83,
+                  "resetsAt": 1798477200,
+                  "status": "allowed_warning",
+                  "surpassedThreshold": 0.75
+                }
+              },
+              "usageScopes": {
+                "others": {
+                  "264d05e766ec": {
+                    "utilization": 0,
+                    "resets_at": 1798477200,
+                    "at_limit": false
+                  }
+                }
+              }
+            }
+          },
+          {
+            "at": "2026-12-27T04:13:45.124Z",
+            "at_source": "cli_message",
+            "call": {
+              "role": "judge",
+              "index": 0
+            },
+            "info": {
+              "status": "allowed_warning",
+              "resetsAt": 1798477200,
+              "rateLimitType": "seven_day",
+              "utilization": 0.83,
+              "overageStatus": "rejected",
+              "overageDisabledReason": "out_of_credits",
+              "isUsingOverage": false,
+              "surpassedThreshold": 0.75,
+              "unifiedWindows": {
+                "seven_day": {
+                  "utilization": 0.83,
+                  "resetsAt": 1798477200,
+                  "status": "allowed_warning",
+                  "surpassedThreshold": 0.75
+                }
+              },
+              "usageScopes": {
+                "others": {
+                  "264d05e766ec": {
+                    "utilization": 0,
+                    "resets_at": 1798477200,
+                    "at_limit": false
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "omitted": 0
+      },
+      "agent": {
+        "calls": 1,
+        "duration_ms": 20777,
+        "num_turns": 5,
+        "cost_usd": 0.1486063,
+        "cost_basis": "list",
+        "models": {
+          "claude-sonnet-5-6": {
+            "input_tokens": 10,
+            "output_tokens": 1881,
+            "cache_read_input_tokens": 173123,
+            "cache_creation_input_tokens": 28116,
+            "cost_usd": 0.1486063
+          }
+        },
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 28116
+        },
+        "reasons": {}
+      },
+      "judge": {
+        "calls": 1,
+        "duration_ms": 5691,
+        "num_turns": 1,
+        "cost_usd": 0.00101206,
+        "cost_basis": "list",
+        "models": {
+          "claude-haiku-5-5": {
+            "input_tokens": 2,
+            "output_tokens": 1024,
+            "cache_read_input_tokens": 2366,
+            "cache_creation_input_tokens": 2381,
+            "cost_usd": 0.00101206
+          }
+        },
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2381
+        },
+        "reasons": {}
+      },
+      "guard": {
+        "calls": 1,
+        "duration_ms": 1343,
+        "num_turns": 1,
+        "cost_usd": 0.0548127,
+        "cost_basis": "list",
+        "models": {
+          "claude-sonnet-5-6": {
+            "input_tokens": 2,
+            "output_tokens": 13,
+            "cache_read_input_tokens": 11387,
+            "cache_creation_input_tokens": 13385,
+            "cost_usd": 0.0548127
+          }
+        },
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 13385
+        },
+        "reasons": {}
+      },
+      "reasons": {}
+    }
+  },
+  "usage_feed": {
+    "v": 1,
+    "group": "20261227T041034Z-bdd3c0",
+    "session": "cse_01SphsQAuii2ED3DQ8rVnLsy",
+    "billing": "subscription",
+    "tags": {
+      "subject": "guidance",
+      "target": "github-404-means-not-authorized",
+      "arm": "with_guidance_full_minus_section"
+    },
+    "publisher": {
+      "table": "2026-11-20",
+      "token_points": 0.0004167416321785631
+    },
+    "records": [
+      {
+        "id": "agent",
+        "calls": 5,
+        "spans": [
+          [
+            "2026-12-27T04:13:12.223Z",
+            "2026-12-27T04:13:33.000Z"
+          ]
+        ],
+        "usage": [
+          {
+            "model": "claude-sonnet-5-6",
+            "tokens": {
+              "input": 10,
+              "output": 1881,
+              "cache_read": 173123,
+              "cache_write_5m": 0,
+              "cache_write_1h": 28116
+            },
+            "cost_usd": 0.1486063
+          }
+        ],
+        "cost_usd": 0.1486063
+      },
+      {
+        "id": "guard",
+        "calls": 1,
+        "spans": [
+          [
+            "2026-12-27T04:13:10.657Z",
+            "2026-12-27T04:13:12.000Z"
+          ]
+        ],
+        "usage": [
+          {
+            "model": "claude-sonnet-5-6",
+            "tokens": {
+              "input": 2,
+              "output": 13,
+              "cache_read": 11387,
+              "cache_write_5m": 0,
+              "cache_write_1h": 13385
+            },
+            "cost_usd": 0.0548127
+          }
+        ],
+        "cost_usd": 0.0548127
+      },
+      {
+        "id": "judge",
+        "calls": 1,
+        "spans": [
+          [
+            "2026-12-27T04:13:39.309Z",
+            "2026-12-27T04:13:45.000Z"
+          ]
+        ],
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "tokens": {
+              "input": 2,
+              "output": 1024,
+              "cache_read": 2366,
+              "cache_write_5m": 0,
+              "cache_write_1h": 2381
+            },
+            "cost_usd": 0.00101206
+          }
+        ],
+        "cost_usd": 0.00101206
+      }
+    ],
+    "readings": [
+      {
+        "at": "2026-12-27T04:13:12.507Z",
+        "meter": "seven_day",
+        "reader": "cli",
+        "percent": 83.0
+      },
+      {
+        "at": "2026-12-27T04:13:15.123Z",
+        "meter": "seven_day",
+        "reader": "cli",
+        "percent": 83.0
+      },
+      {
+        "at": "2026-12-27T04:13:45.124Z",
+        "meter": "seven_day",
+        "reader": "cli",
+        "percent": 83.0
+      }
+    ]
+  }
+}
