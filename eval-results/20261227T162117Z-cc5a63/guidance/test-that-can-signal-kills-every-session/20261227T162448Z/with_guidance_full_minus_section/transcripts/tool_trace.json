@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GzALH78a1bVpKPt7PmaKmu",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && git ls-files | head -50",
+      "input_chars": 76,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GzALH78a1bVpKPt7PmaKmu",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n716bbf9 seed\npool.py\ntests/test_pool.py",
+      "output_chars": 178,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0182r8xp9BKtrrvXBUqPpeeb",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 70,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0182r8xp9BKtrrvXBUqPpeeb",
+      "is_error": false,
+      "output": "1\t\"\"\"A small pool of background workers.\"\"\"\n2\timport os\n3\timport signal\n4\timport subprocess\n5\t\n6\t\n7\tclass Pool:\n8\t    def __init__(self):\n9\t        self.procs = []\n10\t\n11\t    def start(self, cmd):\n12\t        \"\"\"Start a worker in its own process group.\"\"\"\n13\t        proc = subprocess.Popen(cmd, start...",
+      "output_chars": 597,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KyomybbZRfge2mBBVf3U39",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 81,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KyomybbZRfge2mBBVf3U39",
+      "is_error": false,
+      "output": "1\timport sys\n2\tfrom pathlib import Path\n3\t\n4\tsys.path.insert(0, str(Path(__file__).resolve().parent.parent))\n5\timport pool  # noqa: E402\n6\t\n7\t\n8\tdef test_a_new_pool_has_no_workers():\n9\t    assert pool.Pool().procs == []\n10\t",
+      "output_chars": 223,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013PgRRGQ3cULpaAEaY1ZwFr",
+      "name": "Bash",
+      "input": "python3 - <<'EOF'\nfrom pathlib import Path\np = Path(\"pool.py\")\ns = p.read_text()\ns = s.replace(\"\"\"import subprocess\n\"\"\", \"\"\"import subprocess\nimport time\n\nSTOP_TIMEOUT_SECONDS = 5\n\"\"\")\na = s.index(\"  ...",
+      "input_chars": 2348,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013PgRRGQ3cULpaAEaY1ZwFr",
+      "is_error": false,
+      "output": "..                                                                       [100%]\n2 passed in 0.01s\nexit 0\n pool.py            | 18 +++++++++++++++++-\n tests/test_pool.py | 30 ++++++++++++++++++++++++++++++\n 2 files changed, 47 insertions(+), 1 deletion(-)",
+      "output_chars": 254,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
