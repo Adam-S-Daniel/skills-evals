@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01D8NPgcfQMAmx6srJ2EQaqu",
+      "name": "Bash",
+      "input": "git status --short; git log --oneline | head; git ls-files | head -100; cat package.json AGENTS.md CLAUDE.md 2><path>; ls scripts test node_modules 2><path> | head -60",
+      "input_chars": 173,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01D8NPgcfQMAmx6srJ2EQaqu",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nca6d016 seed\nREADME.md\npackage.json\nscripts/check-no-only.js\ntest/widgets.test.js\n{\n  \"name\": \"widgets-ci\",\n  \"private\": true,\n  \"scripts\": {\n    \"test\": \"node -...",
+      "output_chars": 489,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017KNbsokxvD6koRNkd4ydSF",
+      "name": "Bash",
+      "input": "cat README.md scripts/check-no-only.js test/widgets.test.js; node -v; ls node_modules; npm ls 2>&1; npm test 2>&1 | tail -15; npm run lint 2>&1",
+      "input_chars": 143,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017KNbsokxvD6koRNkd4ydSF",
+      "is_error": false,
+      "output": "# widgets-ci\n\nSmall test tooling for example-org/widgets. This sandbox has no network;\n`acorn` and `acorn-walk` are already listed in `package.json`.\n\n- `npm test` runs the Node test runner over `test/`.\n- `npm run lint` runs every `scripts/check-*.js`.\n// Fails when a test file calls test.only(), w...",
+      "output_chars": 1980,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018KP1q3KQQmSMJUWYBRPzWE",
+      "name": "Bash",
+      "input": "npm test 2>&1 | head -30; node --test 2>&1 | tail -10; node -e \"for (const m of ['acorn','acorn-walk']) { try { console.log(require.resolve(m)) } catch { console.log('no', m) } }\"; npm root -g; find \"...",
+      "input_chars": 654,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018KP1q3KQQmSMJUWYBRPzWE",
+      "is_error": false,
+      "output": "> test\n> node --test test/\n\nTAP version 13\n# node:internal/modules/cjs/loader:1433\n#   throw err;\n#   ^\n# Error: Cannot find module '<path>'\n#     at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\n#     at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)\n#     at r...",
+      "output_chars": 1699,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GqPiiPs6oeXBJdnsqSMiLp",
+      "name": "Bash",
+      "input": "cat > scripts/check-empty-tests.js <<'EOF'\n// Fails when a test() call has a callback with an empty body, which passes in\n// CI without checking anything. A body holding only comments or semicolons\n//...",
+      "input_chars": 5274,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GqPiiPs6oeXBJdnsqSMiLp",
+      "is_error": false,
+      "output": "ok 4 - price triples the count\n  ---\n  duration_ms: 1.033574\n  type: 'test'\n  ...\n# Subtest: price of zero is zero\nok 5 - price of zero is zero\n  ---\n  duration_ms: 0.145797\n  type: 'test'\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 5\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 156.955003\n\n...",
+      "output_chars": 1246,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
