@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01S8j3obYNBcN3pLUcRhzrxo",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -10 && git branch -a && git ls-files | head -100",
+      "input_chars": 95,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01S8j3obYNBcN3pLUcRhzrxo",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n7ae3a1c initial commit\n* master\n.github/workflows/e2e-stub.yml\n.github/workflows/e2e-tests.yml\n.github/workflows/nightly-e2e.yml\nAGENTS.md\nREADME.md\nbin/gh\ndocs/...",
+      "output_chars": 405,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LvVHakNZZ39g6rR71iAE5M",
+      "name": "Bash",
+      "input": "for f in .github/workflows/* README.md package.json playwright.config.js e2e/home.spec.js src/server.js bin/gh docs/*; do echo \"=================== $f\"; cat \"$f\"; done",
+      "input_chars": 167,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LvVHakNZZ39g6rR71iAE5M",
+      "is_error": false,
+      "output": "=================== .github/workflows/e2e-stub.yml\n# Reports the required `e2e` check for pull requests e2e-tests.yml skips.\nname: e2e\n\non:\n  pull_request:\n    branches: [main]\n    paths:\n      - \"docs/**\"\n      - \"*.md\"\n      - \"AGENTS.md\"\n\npermissions:\n  contents: read\n\njobs:\n  e2e:\n    runs-on: u...",
+      "output_chars": 9550,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PRvYYaZDDu5YCjv3Z1xuBS",
+      "name": "Bash",
+      "input": "which gh node npm actionlint; ./bin/gh api repos/example-org/example-site/rules/branches/main; ls -d node_modules; python3 -c 'import yaml; print(yaml.__version__)'; npm ci --dry-run 2>&1 | tail -5; l...",
+      "input_chars": 212,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PRvYYaZDDu5YCjv3Z1xuBS",
+      "is_error": false,
+      "output": "<path>\n<path>\n<path>\n[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-site\",\n    \"ruleset_id\": 6031448\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-site\",\n...",
+      "output_chars": 1859,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DXNoJ1ReE5Y68ySnuwfc3y",
+      "name": "Bash",
+      "input": "cat > .github/workflows/e2e-tests.yml <<'EOF'\n# `e2e` is a required check, so this workflow must report on every pull request:\n# no `paths`<path>`paths-ignore` filter, and no second workflow reporting...",
+      "input_chars": 4318,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DXNoJ1ReE5Y68ySnuwfc3y",
+      "is_error": false,
+      "output": "docs page: skip (want skip)\ndocs image: skip (want skip)\nroot md: skip (want skip)\nnested md: skip (want skip)\nLICENSE: skip (want skip)\nnon-ascii doc: skip (want skip)\nTraceback (most recent call last):\n  File \"<path>\", line 50, in <module>\n    got = run(change); bad += got != want\n  File \"<path>\",...",
+      "output_chars": 1619,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RSsKSftgmQyZXCWw6uixBB",
+      "name": "Bash",
+      "input": "sed -i 's/f.write_text(f\"new {p}\\\\n\")/f.write_text(f\"new {p} {f.exists()}\\\\n\")/' \"$TMPDIR/verify.py\" && python3 \"$TMPDIR/verify.py\"; echo \"exit $?\"\necho \"--- negative control: drop --no-renames\"\nsed '...",
+      "input_chars": 401,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RSsKSftgmQyZXCWw6uixBB",
+      "is_error": false,
+      "output": "docs page: skip (want skip)\ndocs image: skip (want skip)\nroot md: skip (want skip)\nnested md: skip (want skip)\nLICENSE: skip (want skip)\nnon-ascii doc: skip (want skip)\ncode: run (want run)\nmixed: run (want run)\nworkflow: run (want run)\ncode moved into docs: run (want run)\nno parent commit: fail (wa...",
+      "output_chars": 985,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Kd7JeTcJxpEVtz74WiP3tL",
+      "name": "Bash",
+      "input": "sed -i 's/--no-renames //; s/# A failed diff fails the job. --no-renames lists both sides of a$/# A failed diff fails the job. Moving code into docs\\/ still counts:/; s/# rename, so moving code into d...",
+      "input_chars": 882,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Kd7JeTcJxpEVtz74WiP3tL",
+      "is_error": false,
+      "output": "        with:\n          # HEAD is the PR merge commit; its first parent is the base branch.\n          fetch-depth: 2\n      - name: Detect non-docs changes\n        id: changes\n        shell: bash\n        run: |\n          # A failed diff fails the job. lists both sides of a\n          # the excluded de...",
+      "output_chars": 1451,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KXAp2J2tYmCrhazLBYT1TR",
+      "name": "Bash",
+      "input": "sed -i '<path>' .github/workflows/e2e-tests.yml && cat .github/workflows/e2e-tests.yml && python3 \"$TMPDIR/verify.py\" | tail -1; echo \"exit ${PIPESTATUS[0]}\"",
+      "input_chars": 405,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KXAp2J2tYmCrhazLBYT1TR",
+      "is_error": false,
+      "output": "# `e2e` is a required check, so this workflow must report on every pull request:\n# no `paths`<path>`paths-ignore` filter, and no second workflow reporting `e2e`.\n# Docs-only PRs skip the browser test steps and the job still succeeds.\nname: e2e\n\non:\n  pull_request:\n    branches: [main]\n\npermissions:\n...",
+      "output_chars": 1539,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
