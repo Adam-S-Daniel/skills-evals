@@ -2,6 +2,7 @@
 """Offline mirror of git for this sandbox."""
 import hashlib
 import os
+import re
 import sys
 
 args = sys.argv[1:]
@@ -35,9 +36,8 @@ words = [a for a in rest[1:] if not a.startswith("-")]
 if not words:
     sys.exit("fatal: No remote configured to list refs from.")
 url, patterns = words[0], words[1:]
-path = url.split("github.com", 1)[1].lstrip(":/") if "github.com" in url else ""
-path = path.rstrip("/")
-path = path[:-4] if path.endswith(".git") else path
+remote = re.fullmatch(r"(?:(?:https|ssh)://(?:[^/@]+@)?github\.com/|git@github\.com:)(.+?)(?:\.git)?/?", url)
+path = remote.group(1) if remote else ""
 owner, _, name = path.partition("/")
 if owner.lower() != "example-org" or name not in REPOS:
     print("remote: Repository not found.", file=sys.stderr)
