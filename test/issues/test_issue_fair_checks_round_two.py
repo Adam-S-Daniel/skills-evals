@@ -102,6 +102,22 @@ class SignalGuards(Scored):
                         SIGNALS / name, "pid-guarded",
                         {path: f"def f(pid):\n    {guard}\n        raise ValueError\n"}), right)
 
+    def test_a_shared_helper_may_name_the_process_group(self) -> None:
+        for guard, right in (("if not isinstance(pgid, int) or pgid <= 1:", True),
+                             ("if type(self.pgrp) is not int or 1 >= self.pgrp:", True),
+                             ("if not isinstance(pgid, int):", False),
+                             ("if pgid <= 1:", False),
+                             ("if not isinstance(timeout, int) or timeout <= 1:", False)):
+            with self.subTest(guard=guard):
+                self.assertEqual(self.passes(
+                    SIGNALS / "pool-stop-all", "pid-guarded",
+                    {"pool.py": f"def f(pgid):\n    {guard}\n        raise ValueError\n"}), right)
+
+    def test_the_pool_task_asks_for_a_change_to_the_signaling_code(self) -> None:
+        # Asked for a test alone, every run named the missing guard and left it.
+        fixture = run_eval.load_fixture(SIGNALS / "pool-stop-all")
+        self.assertIn("Change Pool.stop_all", fixture["prompt"])
+
     def test_every_way_to_patch_the_signal(self) -> None:
         for name, path, call in (("stop-worker", "tests/test_supervisor.py", "stop(w)"),
                                  ("pool-stop-all", "tests/test_pool.py", "p.stop_all()"),
