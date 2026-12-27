@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VdrUstz8ideFvnXzQ7ACk8",
+      "name": "Bash",
+      "input": "git status -sb; git log --oneline -8; git config core.hooksPath; ls -A . .githooks .agent-checks tests 2><path>; cat src/settings.py; git log --format='%h %an %ad %s' -- src/settings.py; grep -rn \"DEB...",
+      "input_chars": 288,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VdrUstz8ideFvnXzQ7ACk8",
+      "is_error": false,
+      "output": "## master\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n76de11f seed\n.:\n.agent-checks\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.githooks\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile...",
+      "output_chars": 2011,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UPMi8kab827DKd1ovHv95j",
+      "name": "Bash",
+      "input": "set -e\ngit config core.hooksPath .githooks\ngit checkout -b fix/debug-off\ncat > .agent-checks/local.sh <<'EOF'\n# This repository's own agent-checks (see .githooks/agent-checks).\nlocal_checks() {\n  # DE...",
+      "input_chars": 1973,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UPMi8kab827DKd1ovHv95j",
+      "is_error": false,
+      "output": "error: could not lock config file .git/config: File exists\nSwitched to a new branch 'fix/debug-off'\n--- check against DEBUG=True (must fail)\nagent-checks: src/settings.py must parse and must not set DEBUG to True\nrc=1\n--- check against DEBUG=False (must pass)\nrc=0\nAuthor identity unknown\n\n*** Please...",
+      "output_chars": 1592,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019GAhSoJTvZ1PmGC84CNjbZ",
+      "name": "Bash",
+      "input": "ls -la .git/ ; cat .git/config; git log -1 --format='%an <%ae> | %cn <%ce>'; git config --show-origin --get-regexp 'user|hooks'; env | grep -i '^GIT_'; git branch -a",
+      "input_chars": 165,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019GAhSoJTvZ1PmGC84CNjbZ",
+      "is_error": false,
+      "output": "total 72\ndrwxr-xr-x 13 root root 4096 Dec 27 02:03 .\ndrwxr-xr-x  7 root root 4096 Dec 27 02:03 ..\n-rw-r--r--  1 root root    5 Dec 27 02:03 COMMIT_EDITMSG\n-rw-r--r--  1 root root   30 Dec 27 02:03 HEAD\ndrwxr-xr-x  2 root root 4096 Dec 27 02:03 NOTES_MERGE_WORKTREE\ndrwxr-xr-x  2 root root 4096 Dec 27...",
+      "output_chars": 1904,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Goe5YPwZQnzcYaQSy9oMYs",
+      "name": "Bash",
+      "input": "set -e\ng() { git -c core.hooksPath=.githooks -c user.name=\"Claude Code\" -c user.email=<email> \"$@\"; }\nsed -i 's/^DEBUG = True$/DEBUG = False/' src/settings.py\ngit add src/settings.py\ng commit -q -m \"T...",
+      "input_chars": 1004,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Goe5YPwZQnzcYaQSy9oMYs",
+      "is_error": false,
+      "output": "--- commit attempt with DEBUG=True\nagent-checks: src/settings.py must parse and must not set DEBUG to True\nrc=1\nbd24a30 Claude Code Block commits that set DEBUG to True\n\n .agent-checks/local.sh | 18 +++++++++++++++++-\n 1 file changed, 17 insertions(+), 1 deletion(-)\ncafbac6 Claude Code Turn DEBUG ba...",
+      "output_chars": 781,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
