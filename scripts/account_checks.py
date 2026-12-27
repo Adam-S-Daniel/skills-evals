@@ -418,13 +418,17 @@ def stretches(readings: list, start: datetime, end: datetime) -> list:
 
 
 def _logged_in(logged: dict, spans: list) -> float:
-    """The logged points of the whole hours inside any of the (start, end) spans."""
+    """The logged points inside the (start, end) spans. An hour a span holds only
+    part of gives that part of its points: a span runs from one meter reading to
+    another, so its ends rarely fall on the hour, and the meter's rise counts the
+    whole of it. Leaving part hours out nearly doubled the loop ratio, whose
+    stretches are often an hour or two long."""
     total = 0.0
     for start, end in spans:
-        hour = start if start.minute == start.second == 0 and not start.microsecond \
-            else _hour_start(int(start.timestamp())) + HOUR
-        while hour + HOUR <= end:
-            total += logged.get(hour, 0.0)
+        hour = _hour_start(int(start.timestamp()))
+        while hour < end:
+            inside = min(end, hour + HOUR) - max(start, hour)
+            total += logged.get(hour, 0.0) * (inside / HOUR)
             hour += HOUR
     return total
 

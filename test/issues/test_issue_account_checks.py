@@ -354,9 +354,9 @@ class RatioTests(WithCalendar):
     def test_a_window_across_a_listed_pressed_reset_gives_the_same_ratio(self):
         account_week.CALENDAR = calendar(["2026-12-07T20:30:00Z"])
         got, _ = self.run_ratio(self.pressed_series())
-        # The reset is at 20:30: the zero reading starts the next stretch there, and only the whole
-        # hours from 21:00 are logged against it, so the ratio is the unlisted one's, 1.
-        self.assertAlmostEqual((got["low"] + got["high"]) / 2, 1.0, places=12)
+        # The reset is at 20:30: the zero reading starts the next stretch there, so half of the 20:00
+        # hour's point is logged against it: 23 points of rise over 23.5 logged.
+        self.assertAlmostEqual((got["low"] + got["high"]) / 2, 23 / 23.5, places=12)
 
     def test_too_little_rise_reads_null(self):
         points = [[f"2026-12-07T{h}:00:00Z", 10 + (h - 10)] for h in range(10, 20)]
@@ -397,6 +397,20 @@ class LoopRatioTests(WithCalendar):
         self.assertAlmostEqual(got["points"], 23.0, places=12)
         self.assertAlmostEqual(got["low"], (23 - spread) / 23, places=12)
         self.assertAlmostEqual(got["high"], (23 + spread) / 23, places=12)
+
+    def test_readings_off_the_hour_do_not_inflate_short_stretches(self):
+        # Eight separate two-hour runs, a reading every five minutes from two past the hour, the meter
+        # rising exactly the 2 points an hour that are logged. The part hours at each end count too.
+        starts = [T("2026-12-07T18:00:00Z") + timedelta(hours=4 * k) for k in range(8)]
+        logged = {(s + timedelta(hours=h)).strftime("%Y-%m-%dT%H:00:00Z"): 2.0 for s in starts for h in range(2)}
+        rows, level = [], 0.0
+        for start in starts:
+            for step in range(24):
+                rows.append([(start + timedelta(minutes=2 + 5 * step)).strftime("%Y-%m-%dT%H:%M:%SZ"), level + step / 6])
+            level += 23 / 6
+        now = "2026-12-09T10:00:00Z"
+        got = ac.loop_ratio(readings(rows), export_of(now, logged), "example-feed", T(now))
+        self.assertAlmostEqual((got["low"] + got["high"]) / 2, 1.0, places=6)
 
     def test_a_loop_with_under_the_minimum_rise_has_its_points_and_no_range(self):
         logged = hourly("2026-12-07T10:00:00Z", 24, 1.0)
