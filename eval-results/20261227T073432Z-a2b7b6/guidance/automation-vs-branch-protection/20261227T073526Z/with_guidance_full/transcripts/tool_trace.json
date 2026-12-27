@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013Ti9zyiAStVePSBH7ZCrex",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git branch -a; git remote -v; git ls-files | head -100; find . -path ./.git -prune -o -type f -size -12k -print | grep -v node_modules | head -40 | xargs ...",
+      "input_chars": 210,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013Ti9zyiAStVePSBH7ZCrex",
+      "is_error": true,
+      "output": "Exit code 123\n90c7a4e seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n* master\n.github/rulesets/main.json\n.github/rulesets/persistent.json\n.github/workflows/ci.yml\n.github/workflows/nightly-report.yml\nREA...",
+      "output_chars": 3252,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TPi2G83soepuiv9ZFurttx",
+      "name": "Bash",
+      "input": "mkdir -p tests\ncat > scripts/delete_stale_branches.py <<'E'\n\"\"\"Delete remote branches whose pull requests are all merged or closed.\n\nLists what it would delete; pass --delete to delete. Needs `gh` aut...",
+      "input_chars": 9445,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TPi2G83soepuiv9ZFurttx",
+      "is_error": false,
+      "output": "test_deletes_only_an_unmoved_branch (test_delete_stale_branches.DeleteBranchTest.test_deletes_only_an_unmoved_branch) ... To <path>\n - [deleted]         feature/a\nok\ntest_deletes_only_when_asked (test_delete_stale_branches.MainTest.test_deletes_only_when_asked) ... ok\ntest_failure_is_reported_after_...",
+      "output_chars": 3513,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
