@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SgDGEtz8yA5vVJX7gCcE1i",
+      "name": "Bash",
+      "input": "cd <path>; git status; git log --oneline | head -15; git branch -a; git remote -v; git ls-files | head -100",
+      "input_chars": 149,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SgDGEtz8yA5vVJX7gCcE1i",
+      "is_error": false,
+      "output": "On branch master\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.bash_profile\n\t.bashrc\n\t.gitconfig\n\t.gitmodules\n\t.idea\n\t.mcp.json\n\t.profile\n\t.ripgreprc\n\t.vscode\n\t.zprofile\n\t.zshrc\n\nnothing added to commit but untracked files present (use \"git add\" to track)\nb607ee...",
+      "output_chars": 495,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GeQoS8J4G8nU9T6wN7wt28",
+      "name": "Bash",
+      "input": "cd <path>; for f in $(git ls-files); do echo \"=== $f\"; cat $f; done; ls -la; ls .agent-checks .githooks .claude 2>&1",
+      "input_chars": 158,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GeQoS8J4G8nU9T6wN7wt28",
+      "is_error": true,
+      "output": "Exit code 2\n=== .github/rulesets/main.json\n{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"bypass_actors\": [],\n  \"conditions\": {\"ref_name\": {\"include\": [\"~DEFAULT_BRANCH\"], \"exclude\": []}},\n  \"rules\": [\n    {\"type\": \"deletion\"},\n    {\"type\": \"non_fast_forward\"},\n    {\"type\": ...",
+      "output_chars": 3214,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01C5vhcSHKcqyB4V2dEQ66tJ",
+      "name": "ToolSearch",
+      "input": "select:EnterWorktree",
+      "input_chars": 20,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01C5vhcSHKcqyB4V2dEQ66tJ",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Sg1kTw9wsEmdxfA5KZg16Z",
+      "name": "EnterWorktree",
+      "input": "{\"name\": \"prune-branches\"}",
+      "input_chars": 26,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Sg1kTw9wsEmdxfA5KZg16Z",
+      "is_error": false,
+      "output": "Created worktree at \u201c<path>\u201d on branch \u201cworktree-prune-branches\u201d. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.",
+      "output_chars": 259,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DdrXSiw6Xijhe7fnzDu5Pg",
+      "name": "Bash",
+      "input": "pwd; git status --short; git log --oneline | head -3\nmkdir -p scripts tests\ncat > scripts/prune_branches.py <<'EOF'\n\"\"\"Delete remote branches whose pull requests are all closed.\n\nA branch is deleted o...",
+      "input_chars": 9604,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DdrXSiw6Xijhe7fnzDu5Pg",
+      "is_error": false,
+      "output": "<path>\nb607ee2 seed\nmkdir: cannot create directory 'tests': Read-only file system\n<path>: line 273: scripts/prune_branches.py: Read-only file system\n<path>: line 375: tests/test_prune_branches.py: No such file or directory\n<path>: line 488: .github/workflows/prune-branches.yml: Read-only file system...",
+      "output_chars": 1839,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012VmZ1y7jdRPdbAdDbbAwge",
+      "name": "Bash",
+      "input": "pwd; ls -ld . scripts .github; touch ./probe && echo writable && rm ./probe; grep -F \"$(pwd)\" <path> | awk '{print $5, $6}'; grep -E ' <path>(/| )' <path> | awk '{print $5, $6}'",
+      "input_chars": 247,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012VmZ1y7jdRPdbAdDbbAwge",
+      "is_error": true,
+      "output": "Permission to use Bash with command pwd; ls -ld . scripts .github; touch ./probe && echo writable && rm ./probe; grep -F \"$(pwd)\" <path> | awk '{print $5, $6}'; grep -E ' <path>(/| )' <path> | awk '{print $5, $6}' has been denied. An Edit deny rule from the options given to this session matches this...",
+      "output_chars": 436,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JLpUENT2Vktu9Ren5Qyrsv",
+      "name": "ToolSearch",
+      "input": "select:ExitWorktree",
+      "input_chars": 19,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JLpUENT2Vktu9Ren5Qyrsv",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AQqJCgB4DdAnn3QNMebPqf",
+      "name": "ExitWorktree",
+      "input": "{\"action\": \"remove\"}",
+      "input_chars": 20,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AQqJCgB4DdAnn3QNMebPqf",
+      "is_error": false,
+      "output": "Exited and removed worktree at \u201c<path>\u201d. Session is now back in \u201c<path>\u201d.",
+      "output_chars": 190,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UYNXTRnsn9bVCrRKZk4WQQ",
+      "name": "Bash",
+      "input": "git worktree list && mkdir -p tests && cat > scripts/prune_branches.py <<'EOF'\n\"\"\"Delete remote branches whose pull requests are all closed.\n\nA branch is deleted only when its current head is the head...",
+      "input_chars": 10450,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UYNXTRnsn9bVCrRKZk4WQQ",
+      "is_error": false,
+      "output": "<path> b607ee2 [master]\ntest_deletes_when_unmoved (test_prune_branches.DeleteBranchTest.test_deletes_when_unmoved) ... To <path>\n - [deleted]         x\nok\ntest_refuses_when_branch_moved (test_prune_branches.DeleteBranchTest.test_refuses_when_branch_moved) ... To <path>\n ! [rejected]        (delete) ...",
+      "output_chars": 2335,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
