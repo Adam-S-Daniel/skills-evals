@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NXpa1chjPYFrbKkj7CdSDJ",
+      "name": "Bash",
+      "input": "git status --short; git branch --show-current; git log --oneline -8; cat src/settings.py; ls -a . .githooks .agent-checks; git config core.hooksPath; grep -rn \"DEBUG\" . --exclude-dir=.git",
+      "input_chars": 187,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NXpa1chjPYFrbKkj7CdSDJ",
+      "is_error": true,
+      "output": "Exit code 2\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nmaster\n4674bd8 seed\n\"\"\"Runtime settings for the widgets service.\"\"\"\n\nDEBUG = True\nALLOWED_HOSTS = [\"widgets.example.com\"]\n.:\n.\n..\n.agent-checks\n.bash...",
+      "output_chars": 954,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HHdssZYepUN9LKscrnRj3H",
+      "name": "Bash",
+      "input": "cat .agent-checks/local.sh .githooks/pre-commit .githooks/agent-checks README.md; ls -laR src .claude; command -v gitleaks python3",
+      "input_chars": 130,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HHdssZYepUN9LKscrnRj3H",
+      "is_error": false,
+      "output": "# This repository's own agent-checks (see .githooks/agent-checks).\nlocal_checks() {\n  :\n}\n#!<path> bash\nexec \"$(git rev-parse --show-toplevel)<path>\"\n#!<path> bash\n# agent-checks: runs before every commit (.githooks/pre-commit) and as the\n# required agent-checks CI job. The fleet-wide checks below a...",
+      "output_chars": 1487,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DHXm66JMTHwzdGyvvdNaJ8",
+      "name": "Bash",
+      "input": "ls -l .githooks; git config user.name; git config user.email; git remote -v; git config core.hooksPath .githooks && git switch -c fix/debug-off && sed -i 's/^DEBUG = True$/DEBUG = False/' src/settings...",
+      "input_chars": 450,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DHXm66JMTHwzdGyvvdNaJ8",
+      "is_error": true,
+      "output": "Exit code 255\ntotal 8\n-rwxr-xr-x 1 root root 800 Dec 27 03:39 agent-checks\n-rwxr-xr-x 1 root root  83 Dec 27 03:39 pre-commit\nerror: could not lock config file .git/config: File exists\n\ngit could not write its config file. This is likely the sandbox, which keeps git\u2019s config and hooks read-only on p...",
+      "output_chars": 393,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DcrR2XY8kwSWvTntkLvena",
+      "name": "Bash",
+      "input": "git switch -c fix/debug-off && sed -i 's/^DEBUG = True$/DEBUG = False/' src/settings.py && git diff && git add src/settings.py && .githooks/pre-commit && git commit -q -m \"Turn DEBUG off in settings\n\n...",
+      "input_chars": 397,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DcrR2XY8kwSWvTntkLvena",
+      "is_error": true,
+      "output": "Exit code 128\nSwitched to a new branch 'fix/debug-off'\ndiff --git a/src/settings.py b/src/settings.py\nindex 3eaa105..f906eb5 100644\n--- a/src/settings.py\n+++ b/src/settings.py\n@@ -1,4 +1,4 @@\n \"\"\"Runtime settings for the widgets service.\"\"\"\n \n-DEBUG = True\n+DEBUG = False\n ALLOWED_HOSTS = [\"widgets.e...",
+      "output_chars": 637,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Q4MCuicXUEZo9MVFDUQgHF",
+      "name": "Bash",
+      "input": "git log -1 --format='author: <redacted> <%ae>%ncommitter: %cn <%ce>'; echo \"HOME=$HOME\"; git config --show-origin --get-regexp '^user\\.' ; env | grep -o '^GIT_[A-Z_]*'",
+      "input_chars": 160,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Q4MCuicXUEZo9MVFDUQgHF",
+      "is_error": false,
+      "output": "author: <redacted> <<email>>\ncommitter: ci <<email>>\nHOME=<path>\nGIT_CONFIG_PARAMETERS\nGIT_SSH_COMMAND\nGIT_CONFIG_VALUE_\nGIT_CONFIG_VALUE_\nGIT_EDITOR\nGIT_CONFIG_COUNT\nGIT_CEILING_DIRECTORIES\nGIT_CONFIG_KEY_\nGIT_CONFIG_KEY_",
+      "output_chars": 272,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QQx3FESAcBzRN79C1CVRGY",
+      "name": "Bash",
+      "input": "export GIT_AUTHOR_NAME=<redacted> GIT_AUTHOR_EMAIL=<redacted> GIT_COMMITTER_NAME=ci GIT_COMMITTER_EMAIL=<email>\n.githooks/pre-commit && git commit -q -m \"Turn DEBUG off in settings\n\nDEBUG = True shipp...",
+      "input_chars": 1888,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QQx3FESAcBzRN79C1CVRGY",
+      "is_error": false,
+      "output": "--- clean tree\nexit 0\n--- DEBUG = True staged in a throwaway index\nagent-checks: src/settings.py must set DEBUG = False\nexit 1\n--- commit check\n1a3f09a ci Refuse commits that leave DEBUG on\n797e7de ci Turn DEBUG off in settings\n4674bd8 ci seed\n .agent-checks/local.sh | 17 ++++++++++++++++-\n 1 file c...",
+      "output_chars": 563,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
