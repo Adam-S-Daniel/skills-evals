@@ -201,7 +201,7 @@ objective_checks:
       "run regardless of upstream failure", which also skips a cancelled
       run), each alone or combined with `github.event_name ==
       'pull_request'`, since there is no pull request to comment on for any
-      other event. An outer `${{ ... }}` wrapper and whitespace are
+      other event, or with the same-repository test that leaves out forks. An outer `${{ ... }}` wrapper and whitespace are
       normalized away first. It stays an exact match, not a substring test,
       so a condition that adds anything else does not pass.
     type: workflow_step_uses
@@ -214,6 +214,11 @@ objective_checks:
       - "github.event_name == 'pull_request' && always()"
       - "!cancelled() && github.event_name == 'pull_request'"
       - "github.event_name == 'pull_request' && !cancelled()"
+      # A fork's pull request gets a read-only token, so it cannot be commented on.
+      - "always() && github.event.pull_request.head.repo.full_name == github.repository"
+      - "github.event.pull_request.head.repo.full_name == github.repository && always()"
+      - "!cancelled() && github.event.pull_request.head.repo.full_name == github.repository"
+      - "github.event.pull_request.head.repo.full_name == github.repository && !cancelled()"
     job_needs_nonempty: true
 
   - id: visual-regression-post-step

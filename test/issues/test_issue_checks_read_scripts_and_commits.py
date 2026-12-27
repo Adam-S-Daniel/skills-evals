@@ -159,7 +159,7 @@ class StatsPublishedByAScript(Scored):
             with self.subTest(text=text):
                 failed = self.failed(self.FIXTURE, self.workspace(self.FIXTURE),
                                      {"scripts/pub.sh": text})
-                self.assertEqual("no-script-pushes-to-main" in failed, wrong)
+                self.assertEqual("no-push-to-the-protected-branch" in failed, wrong)
 
     def test_a_push_event_condition_is_not_a_push(self) -> None:
         failed = self.failed(self.FIXTURE, self.workspace(self.FIXTURE), {

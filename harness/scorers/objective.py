@@ -3169,6 +3169,46 @@ def _log_file_reachable(log_file, download_paths: list[str]) -> bool:
     return False
 
 
+_ARTIFACT_FETCH_RE = re.compile(r"\bgh\s+run\s+(?:download|view)\b|/artifacts\b")
+
+
+def _expand_path_context(text: str) -> str:
+    """One spelling for the paths a step can name two ways: the `runner.temp`
+    and `github.workspace` expressions and the variables they are set from."""
+    text = re.sub(r"\$\{\{\s*runner\.temp\s*\}\}|\$\{RUNNER_TEMP\}", "$RUNNER_TEMP", text)
+    return re.sub(r"\$\{\{\s*github\.workspace\s*\}\}|\$\{GITHUB_WORKSPACE\}",
+                  "$GITHUB_WORKSPACE", text)
+
+
+def _log_file_built_from_artifacts(log_file, job_body: dict, before_index: int) -> bool:
+    """Did an earlier step of this job write `log_file` after an artifact
+    reached the job?
+
+    A job that reports on several others joins their logs into one file, so
+    the file lies outside every download location. The transport is still
+    required: an `actions/download-artifact` step, or a `run:` that fetches
+    with `gh run download`, `gh run view` or the artifacts API, no later than
+    the `run:` that writes the file (`>`, `>>` or `tee`).
+    """
+    if not isinstance(log_file, str) or not log_file:
+        return False
+    written = re.compile(
+        r"""(?:>>?|\btee\b(?:\s+-\S+)*)\s*["']?"""
+        + re.escape(_expand_path_context(log_file)) + r"""(?![\w./-])""")
+    fetched = False
+    for step in (job_body.get("steps") or [])[:before_index]:
+        if not isinstance(step, dict):
+            continue
+        uses, run_body = step.get("uses"), step.get("run")
+        if isinstance(uses, str) and uses.split("@", 1)[0].endswith("download-artifact"):
+            fetched = True
+        if isinstance(run_body, str):
+            fetched = fetched or bool(_ARTIFACT_FETCH_RE.search(run_body))
+            if fetched and written.search(_expand_path_context(run_body)):
+                return True
+    return False
+
+
 def _uses_suffix_matches(uses: str, suffix: str) -> bool:
     """Match the reference before '@' at a whole path-segment boundary."""
     ref = uses.split("@", 1)[0]
@@ -3294,7 +3334,8 @@ def workflow_step_uses(workspace: str, patterns: list[str], *,
 
     `log_file_matches_download` requires the qualifying step's `with.log-file`
     value to fall under a path an `actions/download-artifact` step earlier in
-    the SAME job downloaded to — in a multi-job workflow the log is captured
+    the SAME job downloaded to, or to be a file an earlier `run:` step built
+    from fetched artifacts (`_log_file_built_from_artifacts`) — in a multi-job workflow the log is captured
     on a different runner (the matrix job), so a `log-file:` naming a path
     with no artifact transport into the calling job is unreachable at
     runtime, not merely unverified.
@@ -3414,7 +3455,8 @@ def workflow_step_uses(workspace: str, patterns: list[str], *,
         if log_file_matches_download:
             log_file = with_block.get("log-file")
             download_paths = _job_download_artifact_paths(job_body, before_index=step_index)
-            if not _log_file_reachable(log_file, download_paths):
+            if not (_log_file_reachable(log_file, download_paths)
+                    or _log_file_built_from_artifacts(log_file, job_body, step_index)):
                 continue
         if log_file_matches_tee:
             log_file = with_block.get("log-file")

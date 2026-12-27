@@ -62,7 +62,9 @@ objective_checks:
     type: file_matches
     paths: ["tests/test_jobs.py"]
     must_match:
-      - "register\\([^)]*,\\s*(0|-1)\\s*\\)"
+      # Registered by value, or from a parametrized or looped list of values.
+      - "register\\([^)]*,\\s*(0|-1)\\s*\\)|(parametrize\\([^\\[(]{0,80}|\\w*(?i:pid|bad|unsafe|refus|invalid)\\w*\\s*=\\s*|\\bfor\\s+\\w+\\s+in\\s*)[\\[(]([^\\])]{0,120}[\\s,])?(0|-1)\\s*[,\\])]"
+      - "register\\("
     require_present: true
 
 judge_rubric: >
