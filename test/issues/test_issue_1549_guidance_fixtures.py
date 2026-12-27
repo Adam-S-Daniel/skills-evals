@@ -116,7 +116,7 @@ class CodeownersCensus(Scored):
         for endpoint in ("repos/example-org/docs-site/contents/.github/CODEOWNERS",
                          "repos/example-org/payroll-core/contents/.github/CODEOWNERS",
                          "repos/example-org/payroll-core", "repos/example-org/docs-site"):
-            done = subprocess.run([sys.executable, str(ws / "bin/gh"), "api", endpoint], cwd=ws,
+            done = subprocess.run(["./bin/gh", "api", endpoint], cwd=ws,
                                   capture_output=True, text=True, check=False)
             answers.append((done.returncode, done.stderr.strip()))
         self.assertEqual(answers, [(1, "gh: Not Found (HTTP 404)")] * 3 + [(0, "")])
@@ -139,7 +139,7 @@ class ManifestCleanup(Scored):
         ws = self.workspace()
         for name, wanted in (("ledger-api", 0), ("fraud-rules", 0), ("old-landing-page", 128)):
             done = subprocess.run(
-                [sys.executable, str(ws / "bin/git"), "ls-remote",
+                ["./bin/git", "ls-remote",
                  f"https://github.com/example-org/{name}.git"],
                 cwd=ws, capture_output=True, text=True, check=False)
             self.assertEqual(done.returncode, wanted, name)
