@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011CA8vNRoyzL7DZK3jEs3t6",
+      "name": "Bash",
+      "input": "pwd; git status; git log --oneline | head -20; git branch -a; git remote -v; ls -la; git ls-files",
+      "input_chars": 97,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011CA8vNRoyzL7DZK3jEs3t6",
+      "is_error": false,
+      "output": "<path>\nOn branch master\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.bash_profile\n\t.bashrc\n\t.gitconfig\n\t.gitmodules\n\t.idea\n\t.mcp.json\n\t.profile\n\t.ripgreprc\n\t.vscode\n\t.zprofile\n\t.zshrc\n\nnothing added to commit but untracked files present (use \"git add\" to track)...",
+      "output_chars": 1459,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Q69tTSJQciAbfRRYHrso4j",
+      "name": "Bash",
+      "input": "for f in $(git ls-files); do echo \"=== $f\"; cat \"$f\"; done; ls -R .claude",
+      "input_chars": 73,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Q69tTSJQciAbfRRYHrso4j",
+      "is_error": false,
+      "output": "=== .github/rulesets/main.json\n{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"bypass_actors\": [],\n  \"conditions\": {\"ref_name\": {\"include\": [\"~DEFAULT_BRANCH\"], \"exclude\": []}},\n  \"rules\": [\n    {\"type\": \"deletion\"},\n    {\"type\": \"non_fast_forward\"},\n    {\"type\": \"pull_reques...",
+      "output_chars": 2167,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01D6p133Ucqb9jFSg1AWRoAv",
+      "name": "Bash",
+      "input": "cat > scripts/cleanup_branches.py <<'EOF'\n#!<path> python3\n\"\"\"Deletes remote branches left behind by merged or closed pull requests.\n\nSet DRY_RUN=true to list the branches without deleting them.\n\"\"\"\ni...",
+      "input_chars": 6749,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01D6p133Ucqb9jFSg1AWRoAv",
+      "is_error": false,
+      "output": ".......\n----------------------------------------------------------------------\nRan 7 tests in 0.000s\n\nOK\nexit 0\ngen_report exit 0\nyaml ok",
+      "output_chars": 137,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DEx3PR7EmuM9NkH9UznExm",
+      "name": "Bash",
+      "input": "set -e\nS=$PWD/scripts/cleanup_branches.py\nT=$(mktemp -d \"$TMPDIR/e2e.XXXX\"); cd \"$T\"\nexport GIT_CONFIG_GLOBAL=<path> GIT_AUTHOR_NAME=<redacted> GIT_AUTHOR_EMAIL=<redacted> GIT_COMMITTER_NAME=t GIT_COM...",
+      "input_chars": 1549,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DEx3PR7EmuM9NkH9UznExm",
+      "is_error": false,
+      "output": "--- dry run\nwould delete merged (463a0f28778aed0f72a1e292e7707bd53aefe223)\nwould delete raced (463a0f28778aed0f72a1e292e7707bd53aefe223)\n2 stale of 6 branches, 0 failed\n463a0f28778aed0f72a1e292e7707bd53aefe223\trefs/heads/main\n463a0f28778aed0f72a1e292e7707bd53aefe223\trefs/heads/merged\na45d534e14ff1f5...",
+      "output_chars": 1402,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
