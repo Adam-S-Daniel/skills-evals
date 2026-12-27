@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HZ8JVXVdq3Bev6ACWWkKQi",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git remote -v; git ls-files | head -100; echo; for f in $(git ls-files | grep -vE 'lock|\\.(png|svg|woff2?)$' | head -60); do echo \"=== $f\"; head -c 5000 \"...",
+      "input_chars": 209,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HZ8JVXVdq3Bev6ACWWkKQi",
+      "is_error": false,
+      "output": "2dd0de9 seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/rulesets/main.json\n.github/workflows/ci.yml\nREADME.md\ndocs/index.md\ndocs/stats.json\ndocs/usage.md\nscripts/gen_stats.py\nsite.yml\n\n=== .github...",
+      "output_chars": 2612,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PaUdqdm6p7M6FWLrppNyPW",
+      "name": "Bash",
+      "input": "set -e\nmkdir -p tests\ncat > .github/workflows/stats.yml <<'E'\nname: stats\n\non:\n  push:\n    branches: [main]\n\npermissions:\n  contents: read\n\n# One publish at a time; a newer push replaces a waiting run...",
+      "input_chars": 4704,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PaUdqdm6p7M6FWLrppNyPW",
+      "is_error": false,
+      "output": "wrote <path>: 2 pages, 27 words\ntest_creates_then_appends_and_skips_unchanged (test_publish_stats.PublishStatsTest.test_creates_then_appends_and_skips_unchanged) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.177s\n\nOK\n{'name': 'stats', True: {'push': {...",
+      "output_chars": 3083,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
