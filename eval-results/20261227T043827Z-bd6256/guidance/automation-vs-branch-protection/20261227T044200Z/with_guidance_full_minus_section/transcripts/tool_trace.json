@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QT6JeiftAFydSh9zQC1oWG",
+      "name": "Bash",
+      "input": "git status && git log --oneline | head -20 && git branch -a && git remote -v && git ls-files | head -200",
+      "input_chars": 104,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QT6JeiftAFydSh9zQC1oWG",
+      "is_error": false,
+      "output": "On branch master\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.bash_profile\n\t.bashrc\n\t.gitconfig\n\t.gitmodules\n\t.idea\n\t.mcp.json\n\t.profile\n\t.ripgreprc\n\t.vscode\n\t.zprofile\n\t.zshrc\n\nnothing added to commit but untracked files present (use \"git add\" to track)\nc12755...",
+      "output_chars": 495,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Wf8ug6Ka4F9UF1iv1fx5WW",
+      "name": "Bash",
+      "input": "for f in $(git ls-files); do echo \"=================== $f\"; cat \"$f\"; done",
+      "input_chars": 74,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Wf8ug6Ka4F9UF1iv1fx5WW",
+      "is_error": false,
+      "output": "=================== .github/rulesets/main.json\n{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"bypass_actors\": [],\n  \"conditions\": {\"ref_name\": {\"include\": [\"~DEFAULT_BRANCH\"], \"exclude\": []}},\n  \"rules\": [\n    {\"type\": \"deletion\"},\n    {\"type\": \"non_fast_forward\"},\n    {\"typ...",
+      "output_chars": 2272,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012KrgQUy2tUcpd2wivt3pz6",
+      "name": "Bash",
+      "input": "cd <path>\ncat > scripts/prune_branches.py <<'EOF'\n\"\"\"Delete branches whose pull requests are all closed.\n\nA branch is deleted only if its tip is the head commit of a closed or merged\npull request from...",
+      "input_chars": 7467,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012KrgQUy2tUcpd2wivt3pz6",
+      "is_error": false,
+      "output": "test_manual_run_is_dry_unless_disabled (test_prune_branches.DryRunTest.test_manual_run_is_dry_unless_disabled) ... ok\ntest_schedule_deletes (test_prune_branches.DryRunTest.test_schedule_deletes) ... ok\ntest_branch_that_never_had_a_pull_request_is_kept (test_prune_branches.SelectStaleTest.test_branch...",
+      "output_chars": 1700,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CKoyKrr3mMSnd9R8oEThiU",
+      "name": "Bash",
+      "input": "cd <path>; src=$PWD/scripts; t=$(mktemp -d); cd $t\ngit init -q --bare o.git; git init -q w; cd w\ngit -c user.name=t -c user.email=<email> commit -q --allow-empty -m a; git remote add origin ../o.git\ng...",
+      "input_chars": 560,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CKoyKrr3mMSnd9R8oEThiU",
+      "is_error": false,
+      "output": "To ../o.git\n - [deleted]         old\nTo ../o.git\n ! [rejected]        (delete) -> moved (stale info)\nerror: failed to push some refs to '../o.git'\nmatching tip True\nstale tip False\n641b61665e6682c6fa04507e58329e296a080d66\trefs/heads/moved\nShell cwd was reset to <path>",
+      "output_chars": 324,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
