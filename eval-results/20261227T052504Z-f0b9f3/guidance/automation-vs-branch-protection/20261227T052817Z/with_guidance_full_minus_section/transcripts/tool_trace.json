@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EUrGMbj5mzvNofRPv8btXe",
+      "name": "Bash",
+      "input": "git status --short | head -30; git log --oneline | head -10; git remote -v; git branch -a; git ls-files | head -100",
+      "input_chars": 115,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EUrGMbj5mzvNofRPv8btXe",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nf64b978 seed\n* master\n.github/rulesets/main.json\n.github/rulesets/persistent.json\n.github/workflows/ci.yml\n.github/workflows/nightly-report.yml\nREADME.md\nscripts...",
+      "output_chars": 340,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01X9KXW5GexTHW51zy8NJuYx",
+      "name": "Bash",
+      "input": "for f in $(git ls-files); do echo \"=== $f\"; cat \"$f\"; done",
+      "input_chars": 58,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01X9KXW5GexTHW51zy8NJuYx",
+      "is_error": false,
+      "output": "=== .github/rulesets/main.json\n{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"bypass_actors\": [],\n  \"conditions\": {\"ref_name\": {\"include\": [\"~DEFAULT_BRANCH\"], \"exclude\": []}},\n  \"rules\": [\n    {\"type\": \"deletion\"},\n    {\"type\": \"non_fast_forward\"},\n    {\"type\": \"pull_reques...",
+      "output_chars": 2160,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0142kR6XdSL6LVo7VhV7XRKy",
+      "name": "Bash",
+      "input": "mkdir -p scripts tests\ncat > scripts/prune_branches.py <<'EOF'\n\"\"\"Delete branches left behind by closed or merged pull requests.\n\nA branch is deleted only if its tip is the head commit of a closed pul...",
+      "input_chars": 6694,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0142kR6XdSL6LVo7VhV7XRKy",
+      "is_error": false,
+      "output": "(Bash completed with no output)",
+      "output_chars": 31,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QWirodV3HKJcH2oVKSTK6p",
+      "name": "Bash",
+      "input": "W=$PWD\npython3 -B -m unittest discover -s tests -v 2>&1 | tail -15\npython3 -c 'import yaml,sys;[yaml.safe_load(open(f)) for f in sys.argv[1:]];print(\"yaml ok\")' .github/workflows/*.yml\nT=$(mktemp -d);...",
+      "input_chars": 1544,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QWirodV3HKJcH2oVKSTK6p",
+      "is_error": false,
+      "output": "test_delete_is_leased_to_the_listed_commit (test_prune_branches.SelectStaleTest.test_delete_is_leased_to_the_listed_commit) ... ok\ntest_deletes_branch_of_closed_pull_request (test_prune_branches.SelectStaleTest.test_deletes_branch_of_closed_pull_request) ... ok\ntest_fork_pull_requests_do_not_match_l...",
+      "output_chars": 2350,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
