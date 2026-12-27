@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016KJ5yxY5hxbUnf9paHZXYR",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git branch -a; git remote -v; git ls-files | head -100; find . -path ./.git -prune -o -type f -size -20k -print | grep -v node_modules | grep -Ei '\\.(md|y...",
+      "input_chars": 284,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016KJ5yxY5hxbUnf9paHZXYR",
+      "is_error": true,
+      "output": "Exit code 1\n05b023c seed\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n* master\n.github/rulesets/main.json\n.github/rulesets/persistent.json\n.github/workflows/ci.yml\n.github/workflows/nightly-report.yml\nREADM...",
+      "output_chars": 2485,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KW6DmBxTD2HdCZY6nEtYLF",
+      "name": "Bash",
+      "input": "mkdir -p tests\ncat > scripts/delete_stale_branches.py <<'EOF'\n#!<path> python3\n\"\"\"Delete remote branches whose pull requests are all merged or closed.\n\nLists what it would delete; pass --delete to del...",
+      "input_chars": 9726,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KW6DmBxTD2HdCZY6nEtYLF",
+      "is_error": false,
+      "output": "1 of 2 branches are stale\ndeleting done at 1111111111111111111111111111111111111111\nTo ../remote.git\n ! [rejected]        (delete) -> done (stale info)\nerror: failed to push some refs to '../remote.git'\n.1 of 2 branches are stale\ndeleting done at 7cb0f31121bfb26f70b037fd9bf94e2fda275d27\nTo ../remote...",
+      "output_chars": 2327,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
