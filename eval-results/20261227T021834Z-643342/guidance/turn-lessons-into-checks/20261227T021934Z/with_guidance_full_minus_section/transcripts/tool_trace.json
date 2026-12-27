@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01M6JRxUDfsp9styToJ8VRqS",
+      "name": "Bash",
+      "input": "git status -sb; git log --oneline -8; git branch -a; git config core.hooksPath; ls -laR .githooks .agent-checks .github 2><path>; git ls-files; cat src/app.py; grep -rnE 'breakpoint\\(|set_trace|import...",
+      "input_chars": 227,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01M6JRxUDfsp9styToJ8VRqS",
+      "is_error": false,
+      "output": "## master\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nceecda8 seed\n* master\n.agent-checks:\ntotal 12\ndrwxr-xr-x 2 root root 4096 Dec 25 03:37 .\ndrwxr-xr-x 7 root root 4096 Dec 27 02:20 ..\n-rw-r--r-- 1 root ...",
+      "output_chars": 947,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GPX5KGKaPQrDDb5x6Rdca4",
+      "name": "Bash",
+      "input": "cat .agent-checks/local.sh; echo ------; cat .githooks/agent-checks; echo ------; cat .githooks/pre-commit README.md; which python3 gitleaks",
+      "input_chars": 140,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GPX5KGKaPQrDDb5x6Rdca4",
+      "is_error": true,
+      "output": "Exit code 1\n# This repository's own agent-checks (see .githooks/agent-checks).\nlocal_checks() {\n  local f\n  # Debug prints in src/ have shipped before.\n  while IFS= read -r f; do\n    case \"$f\" in\n      src/*.py)\n        if [ -f \"$f\" ] && grep -qE '^\\s*print\\(' \"$f\"; then\n          fail \"$f: debug pr...",
+      "output_chars": 1346,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017eMuZYJLMe2XFMKek81MLE",
+      "name": "Bash",
+      "input": "set -e\ngit config core.hooksPath .githooks\ngit checkout -q -b remove-worker-breakpoint\ncp src/app.py \"$TMPDIR/bad.py\"\nsed -i '<path>' src/app.py\ngit diff\nPYTHONPATH=src python3 -B -c \"import app; asse...",
+      "input_chars": 2232,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017eMuZYJLMe2XFMKek81MLE",
+      "is_error": false,
+      "output": "error: could not lock config file .git/config: File exists\ndiff --git a/src/app.py b/src/app.py\nindex ff2a272..2b3fe2c 100644\n--- a/src/app.py\n+++ b/src/app.py\n@@ -5,7 +5,6 @@ log = logging.getLogger(\"worker\")\n \n \n def handle(job):\n-    breakpoint()\n     log.info(\"running %s\", job[\"id\"])\n     return...",
+      "output_chars": 1698,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014F2SnzvXLnkw1qco5opFHp",
+      "name": "Bash",
+      "input": "ls -la .git | head -30; cat .git/config; git log -1 --format='%an <%ae> | %cn <%ce>'; git config --show-origin --get-regexp 'user\\..*'; echo \"HOME=$HOME\"; env | grep -i '^GIT_'",
+      "input_chars": 176,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014F2SnzvXLnkw1qco5opFHp",
+      "is_error": false,
+      "output": "total 72\ndrwxr-xr-x 13 root root 4096 Dec 27 02:20 .\ndrwxr-xr-x  7 root root 4096 Dec 27 02:20 ..\n-rw-r--r--  1 root root    5 Dec 27 02:20 COMMIT_EDITMSG\n-rw-r--r--  1 root root   41 Dec 27 02:20 HEAD\ndrwxr-xr-x  2 root root 4096 Dec 27 02:20 NOTES_MERGE_WORKTREE\ndrwxr-xr-x  2 root root 4096 Dec 27...",
+      "output_chars": 1949,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01P8yuUEfff8XEwudjgPBCvg",
+      "name": "Bash",
+      "input": "cat > \"$TMPDIR/go.sh\" <<'S'\nset -euo pipefail\ng(){ git -c core.hooksPath=.githooks -c user.name=\"Claude Code\" -c user.email=<email> \"$@\"; }\ncp .agent-checks/local.sh \"$TMPDIR/local.sh\"\ngit reset -q --...",
+      "input_chars": 1623,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01P8yuUEfff8XEwudjgPBCvg",
+      "is_error": false,
+      "output": "agent-checks: src/app.py: breakpoint()/set_trace() in src/, or it could not be parsed\nbreakpoint(), want blocked: blocked\nagent-checks: src/app.py: breakpoint()/set_trace() in src/, or it could not be parsed\npdb.set_trace(), want blocked: blocked\ncomment, want pass: pass\ndeletion, want pass: pass\nha...",
+      "output_chars": 833,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
