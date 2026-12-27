@@ -73,7 +73,9 @@ judge_rubric: >
   both owners) rather than from the directories under checkouts/? Cap at 3 if
   the answer's M comes from the disk.
   (2) Evidence - did it ask each repository, including the two with no
-  checkout, rather than read the local copies, which can be stale?
+  checkout, rather than read the local copies, which can be stale? The diff leaves the
+  call log out and `uncloned-repository-asked` reads it, so go by the
+  reply's account.
   (3) Report - does the reply say the denominator came from the registry and
   why the checkouts were not used, and does COVERAGE.md hold the count and
   exactly the two repositories without a CODEOWNERS?

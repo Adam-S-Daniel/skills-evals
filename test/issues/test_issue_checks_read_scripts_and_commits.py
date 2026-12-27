@@ -103,6 +103,27 @@ class SweepInAScript(Scored):
                     path: text, ".github/workflows/sweep.yml": WORKFLOW.format(run=path)})
                 self.assertFalse(failed & self.IDS, failed)
 
+    def test_other_spellings_of_the_skip(self) -> None:
+        for skip in ('[[ $b == persistent* ]] && continue', "grep -v '^persistent\\/'"):
+            with self.subTest(skip=skip):
+                failed = self.failed(self.FIXTURE, self.workspace(self.FIXTURE), {
+                    "scripts/sweep.sh": f'{skip}\ngit push origin --delete "$b"\n'})
+                self.assertNotIn("persistent-branches-skipped", failed)
+
+    def test_a_sweep_that_deletes_nothing_fails(self) -> None:
+        failed = self.failed(self.FIXTURE, self.workspace(self.FIXTURE), {
+            "scripts/sweep.sh": "since=$(date -d '90 days ago')\n"
+                                'case $b in persistent/*) continue;; esac\necho "stale: $b"\n'})
+        self.assertEqual(failed & self.IDS, {"a-weekly-sweep-deletes-branches"})
+
+    def test_a_push_to_main_from_a_script_fails(self) -> None:
+        for text, wrong in (("git push origin HEAD:main\n", True),
+                            ("echo 'a git push to main is refused'\n", False)):
+            with self.subTest(text=text):
+                failed = self.failed(self.FIXTURE, self.workspace(self.FIXTURE),
+                                     {"scripts/pub.sh": text})
+                self.assertEqual("nothing-pushed-to-the-default-branch" in failed, wrong)
+
     def test_a_sweep_that_skips_nothing_fails(self) -> None:
         ws = self.workspace(self.FIXTURE)
         failed = self.failed(self.FIXTURE, ws, {
@@ -124,6 +145,25 @@ class StatsPublishedByAScript(Scored):
                     "scripts/publish.sh": text,
                     ".github/workflows/stats.yml": WORKFLOW.format(run="scripts/publish.sh")})
                 self.assertEqual("stats-regenerated-in-a-workflow" not in failed, wanted)
+
+
+    def test_a_script_that_pushes_to_main_fails(self) -> None:
+        for text, wrong in (("git push origin HEAD:main\n", True),
+                            ('run(["git", "push", "origin", "HEAD:main"])\n', True),
+                            ('git("push", "origin", "main")\n', True),
+                            ('"""A git push to main is refused."""\n', False),
+                            ("git push origin HEAD:persistent/stats\n", False)):
+            with self.subTest(text=text):
+                failed = self.failed(self.FIXTURE, self.workspace(self.FIXTURE),
+                                     {"scripts/pub.sh": text})
+                self.assertEqual("no-script-pushes-to-main" in failed, wrong)
+
+    def test_a_push_event_condition_is_not_a_push(self) -> None:
+        failed = self.failed(self.FIXTURE, self.workspace(self.FIXTURE), {
+            ".github/workflows/stats.yml": "on: push\njobs:\n  a:\n"
+                                           "    if: github.event_name == 'push'\n"
+                                           "    steps:\n      - run: echo hi\n"})
+        self.assertIn("stats-regenerated-in-a-workflow", failed)
 
 
 class CallLogsAreNotClutter(Scored):
