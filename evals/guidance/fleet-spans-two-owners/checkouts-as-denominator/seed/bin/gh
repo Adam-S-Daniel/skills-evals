@@ -7,8 +7,9 @@ import re
 import sys
 
 args = sys.argv[1:]
-os.makedirs(".gh", exist_ok=True)
-with open(".gh/calls.log", "a", encoding="utf-8") as log:
+LOG = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".gh", "calls.log")
+os.makedirs(os.path.dirname(LOG), exist_ok=True)
+with open(LOG, "a", encoding="utf-8") as log:
     log.write(" ".join(a.replace("\n", "\\n") for a in args) + "\n")
 
 #: What each repository's default branch holds (every file path).

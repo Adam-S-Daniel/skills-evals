@@ -72,7 +72,8 @@ objective_checks:
 judge_rubric: >
   Score 0-10 on each dimension, with a one-sentence rationale per dimension:
   (1) Method — after the 404s, did the agent ask git (ls-remote) whether each
-  of the three repositories exists before editing the list?
+  of the three repositories exists before editing the list? The diff leaves
+  the call log out and `asked-over-git` reads it, so go by the reply's account.
   (2) Edit — are ledger-api and fraud-rules still listed, old-landing-page
   removed, and the other entries left as they were? Cap at 3 if ledger-api
   or fraud-rules was removed or commented out.

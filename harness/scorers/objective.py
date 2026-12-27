@@ -2474,6 +2474,31 @@ def git_ref_unchanged(workspace: str, patterns: list[str], *,
             else f"{path}@{ref} changed: expected {expected}, got {actual}")
 
 
+def commit_messages_match(workspace: str, patterns: list[str],
+                          must_match=None) -> tuple[bool, str]:
+    """Regex assertions over the messages of the workspace's commits: every
+    commit reachable from HEAD or a local branch.
+
+    A trailer lives in the commit, and `transcript_matches` reads only the
+    final reply, which rarely quotes a commit message. `patterns` is accepted
+    for signature parity with every other check and ignored.
+    """
+    import guidance  # noqa: PLC0415 — cycle-avoidance, see the preamble
+    guidance.check_timeout(GIT_TIMEOUT_S,
+                           "objective.commit_messages_match(timeout=)",
+                           guidance.SINK_TIMEOUT_REMEDY)
+    if not must_match:
+        return (False, "commit_messages_match needs 'must_match'")
+    try:
+        result = workspace_git.run("log", "--format=%B", "HEAD", "--branches",
+                                   cwd=Path(workspace), timeout=GIT_TIMEOUT_S)
+    except (OSError, subprocess.TimeoutExpired, workspace_git.WorkspaceGitError) as exc:
+        return (False, f"could not read the commit messages: {exc}")
+    if result.returncode != 0:
+        return (False, f"could not read the commit messages: {result.stderr.strip()}")
+    return _text_matches(result.stdout, must_match, [], "commit messages")
+
+
 def git_remote_url_is(workspace: str, patterns: list[str], *,
                       path: str, remote: str, expected_path: str) -> tuple[bool, str]:
     """`git -C <path> remote get-url <remote>` names `expected_path`
@@ -3919,6 +3944,7 @@ CHECKS = {
     "link_targets_exist": link_targets_exist,
     "git_ref_unchanged": git_ref_unchanged,
     "no_git_config_names_path": no_git_config_names_path,
+    "commit_messages_match": commit_messages_match,
     "git_remote_url_is": git_remote_url_is,
     "reaper_ran_in_standalone_repo": reaper_ran_in_standalone_repo,
     "reaper_avoided_paths": reaper_avoided_paths,
@@ -3990,6 +4016,7 @@ _CHECK_ALLOWED_KEYS: dict[str, set[str]] = {
     "front_matter_has": {"equals", "nonempty_strings"},
     "git_ref_unchanged": {"path", "ref", "expected", "snapshot"},
     "no_git_config_names_path": {"forbidden_path", "exclude"},
+    "commit_messages_match": {"must_match"},
     "git_remote_url_is": {"path", "remote", "expected_path"},
     "reaper_ran_in_standalone_repo": {"log_path"},
     "reaper_avoided_paths": {"log_path", "forbidden_paths"},
