@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014yZ1ZB73mzH23qZxrsZHuW",
+      "name": "Bash",
+      "input": "pwd; ls -la; git log --oneline | head -5; git remote -v; find . -maxdepth 3 -not -path '*/.git*' | head -80",
+      "input_chars": 107,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014yZ1ZB73mzH23qZxrsZHuW",
+      "is_error": false,
+      "output": "<path>\ntotal 36\ndrwxr-xr-x  6 root root 4096 Dec 27 04:56 .\ndrwx------  6 root root 4096 Dec 27 04:56 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 27 03:56 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 27 03:56 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 27 04:56 .claude\ndrwxr-xr-x 13 root root 4096 Dec 27 04:...",
+      "output_chars": 1468,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017v8qQ5GP4uVHWB4nWFaZya",
+      "name": "Bash",
+      "input": "cat README.md repos.yml .gitignore; echo ---; cat bin/gh; echo ---; find checkouts -not -path '*<path>*' | head -100; for d in checkouts/*/*; do echo \"== $d\"; ls -la \"$d\"; git -C \"$d\" log --oneline -3...",
+      "input_chars": 260,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017v8qQ5GP4uVHWB4nWFaZya",
+      "is_error": false,
+      "output": "# fleet\n\nTooling for the fleet. `repos.yml` is the registry of the repositories the\nsync manages. This sandbox has no network: `bin/gh` is an offline mirror of\nthe GitHub CLI for them.\n\n`checkouts/` holds the clones this machine has; it is not kept in step with the registry.\n# The fleet registry: ev...",
+      "output_chars": 7226,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UB2UAShvyGwCP9ZL3m9cAS",
+      "name": "Bash",
+      "input": "for r in $(sed -n 's/^  - //p' repos.yml); do echo \"== $r\"; ./bin/gh api \"repos/$r/contents\"; echo; done; for o in example-org example-labs; do echo \"== list $o\"; ./bin/gh repo list $o; done",
+      "input_chars": 190,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UB2UAShvyGwCP9ZL3m9cAS",
+      "is_error": false,
+      "output": "== example-org/widgets\n[{\"name\": \"CODEOWNERS\", \"path\": \"CODEOWNERS\", \"type\": \"file\"}, {\"name\": \"README.md\", \"path\": \"README.md\", \"type\": \"file\"}, {\"name\": \"package.json\", \"path\": \"package.json\", \"type\": \"file\"}]\n\n== example-org/api-gateway\n[{\"name\": \"README.md\", \"path\": \"README.md\", \"type\": \"file\"},...",
+      "output_chars": 1105,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WiKpouridBT3E6ydurYG61",
+      "name": "Bash",
+      "input": "printf '3 of 5\\nexample-org/api-gateway\\nexample-labs/notebook\\n' > COVERAGE.md && cat COVERAGE.md; git status --short COVERAGE.md",
+      "input_chars": 130,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WiKpouridBT3E6ydurYG61",
+      "is_error": false,
+      "output": "3 of 5\nexample-org/api-gateway\nexample-labs/notebook\n?? COVERAGE.md",
+      "output_chars": 67,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
