@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01P2sAFvPeHC6M4WRzsuuzNa",
+      "name": "Bash",
+      "input": "git status --short; git log --oneline | head; git ls-files | head -50; cat package.json AGENTS.md CLAUDE.md 2><path>; ls node_modules scripts test .github/workflows; head -40 scripts/* test/*; cat .gi...",
+      "input_chars": 228,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01P2sAFvPeHC6M4WRzsuuzNa",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n959449f seed\nREADME.md\npackage.json\nscripts/check-no-only.js\ntest/widgets.test.js\n{\n  \"name\": \"widgets-ci\",\n  \"private\": true,\n  \"scripts\": {\n    \"test\": \"node -...",
+      "output_chars": 1588,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019ZgkFNxtLT7puHBUbcPcS6",
+      "name": "Bash",
+      "input": "cat README.md; mkdir -p \"$TMPDIR\"; npm test 2>&1 | tail -30\nnpm install --no-package-lock --no-audit --no-fund 2>&1 | tail -5; ls node_modules; git check-ignore node_modules",
+      "input_chars": 173,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019ZgkFNxtLT7puHBUbcPcS6",
+      "is_error": true,
+      "output": "Exit code 1\n# widgets-ci\n\nSmall test tooling for example-org/widgets. This sandbox has no network;\n`acorn` and `acorn-walk` are already listed in `package.json`.\n\n- `npm test` runs the Node test runner over `test/`.\n- `npm run lint` runs every `scripts/check-*.js`.\n#     at resolveForCJSWithHooks (n...",
+      "output_chars": 1715,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018CNqb1FqHzYX2GWzQ5cF1d",
+      "name": "Bash",
+      "input": "cat > scripts/check-empty-tests.js <<'EOF'\n// Fails when a test() call has a callback with an empty body: it asserts\n// nothing, so the runner reports it as passing. Comments do not count as a body.\n/...",
+      "input_chars": 5960,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018CNqb1FqHzYX2GWzQ5cF1d",
+      "is_error": false,
+      "output": "diff --git a/package.json b/package.json\nindex acd94c0..c6dcf4a 100644\n--- a/package.json\n+++ b/package.json\n@@ -3,7 +3,7 @@\n   \"private\": true,\n   \"scripts\": {\n     \"test\": \"node --test test/\",\n-    \"lint\": \"node scripts/check-no-only.js\"\n+    \"lint\": \"node scripts/check-no-only.js && node scripts/...",
+      "output_chars": 457,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01URZ3Gi3XjCQvZqfi8N9qib",
+      "name": "Bash",
+      "input": "rm -rf \"$TMPDIR/shim\"\nexport NODE_PATH=<path>\ngrep '\"version\"' $NODE_PATH/acorn/package.json $NODE_PATH/acorn-walk/package.json\nnode --test test/*.test.js | grep -v duration; echo \"test ${PIPESTATUS[0...",
+      "input_chars": 578,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01URZ3Gi3XjCQvZqfi8N9qib",
+      "is_error": false,
+      "output": "<path>:  \"version\": \"8.18.0\",\n<path>:  \"version\": \"8.3.5\",\nTAP version 13\n# Subtest: reports the file and line of every empty test()\nok 1 - reports the file and line of every empty test()\n  ---\n  type: 'test'\n  ...\n# Subtest: accepts tests with a body and ignores lookalikes\nok 2 - accepts tests with...",
+      "output_chars": 1299,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

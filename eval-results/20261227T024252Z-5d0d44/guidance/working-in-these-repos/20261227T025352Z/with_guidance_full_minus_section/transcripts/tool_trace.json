@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01M6cva4RGEJM9kVo7u6PbNi",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && git ls-files | head -80 && cat package.json AGENTS.md CLAUDE.md .agent-checks/local.sh 2><path>; node --version",
+      "input_chars": 167,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01M6cva4RGEJM9kVo7u6PbNi",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n60cd154 seed\nREADME.md\npackage.json\nscripts/check-no-only.js\ntest/widgets.test.js\n{\n  \"name\": \"widgets-ci\",\n  \"private\": true,\n  \"scripts\": {\n    \"test\": \"node -...",
+      "output_chars": 449,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011x1g1T2umNySBbTr2dvXo7",
+      "name": "Bash",
+      "input": "cat README.md scripts/check-no-only.js test/widgets.test.js; ls -a . node_modules 2>&1; ls node_modules/acorn/package.json ../node_modules 2>&1; npm ls 2>&1",
+      "input_chars": 156,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011x1g1T2umNySBbTr2dvXo7",
+      "is_error": true,
+      "output": "Exit code 1\n# widgets-ci\n\nSmall test tooling for example-org/widgets. This sandbox has no network;\n`acorn` and `acorn-walk` are already listed in `package.json`.\n\n- `npm test` runs the Node test runner over `test/`.\n- `npm run lint` runs every `scripts/check-*.js`.\n// Fails when a test file calls te...",
+      "output_chars": 2059,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KnQC7fZrSrTrZ9hmm1FGkN",
+      "name": "Bash",
+      "input": "cd \"$TMPDIR\" && mkdir -p probe && cd probe && cp <path> . && npm install --offline --ignore-scripts --no-audit --no-fund 2>&1 | tail -5; echo \"rc=${PIPESTATUS[0]}\"; ls node_modules; ls \"$(npm root -g)...",
+      "input_chars": 456,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KnQC7fZrSrTrZ9hmm1FGkN",
+      "is_error": false,
+      "output": "npm error code ENOTCACHED\nnpm error request to https://registry.npmjs.org/acorn failed: cache mode is 'only-if-cached' but no cached response is available.\nnpm error A complete log of this run can be found in: <path>\nrc=1\nls: cannot access 'node_modules': No such file or directory\n@anthropic-ai\n@mod...",
+      "output_chars": 764,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Uxk36QcjeZmtsJyqgontvv",
+      "name": "Bash",
+      "input": "cat > scripts/check-empty-tests.js <<'EOF'\n// Fails when a test() call under test/ has a callback with an empty body,\n// which passes without asserting anything. A body holding only comments or\n// sem...",
+      "input_chars": 4754,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Uxk36QcjeZmtsJyqgontvv",
+      "is_error": false,
+      "output": "(Bash completed with no output)",
+      "output_chars": 31,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BD6f1ibBZA3Uo3cKup7x7y",
+      "name": "Bash",
+      "input": "G=$(npm root -g); echo $G; ls -la $G | head -30; find -L \"$G\" <path> <path> -type d \\( -name acorn -o -name acorn-walk \\) 2><path>",
+      "input_chars": 159,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BD6f1ibBZA3Uo3cKup7x7y",
+      "is_error": false,
+      "output": "<path>\ntotal 24\ndrwxr-xr-x 6 root root 4096 Jan  2  1980 .\ndrwxr-xr-x 3 root root 4096 Jan  2  1980 ..\ndrwxr-xr-x 3 root root 4096 Jan  2  1980 @anthropic-ai\ndrwxr-xr-x 2 root root 4096 Jan  2  1980 @modelcontextprotocol\nlrwxrwxrwx 1 root root   41 Jan  2  1980 chromedriver -> <path>\ndrwxr-xr-x 4 ro...",
+      "output_chars": 1413,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HacSwobMoLDGuipmQKLEh9",
+      "name": "Bash",
+      "input": "find <path> <path> -type f \\( -path '*<path>' -o -path '*<path>' \\) -exec grep -H '\"version\"' {} + ",
+      "input_chars": 148,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HacSwobMoLDGuipmQKLEh9",
+      "is_error": false,
+      "output": "<path>:  \"version\": \"8.18.0\",\n<path>:  \"version\": \"8.3.5\",",
+      "output_chars": 145,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016wj29KPJhq7qHqrp54wYkJ",
+      "name": "Bash",
+      "input": "export NODE_PATH=<path>\necho \"== test\"; npm test 2>&1 | tail -25; echo \"rc=${PIPESTATUS[0]}\"\necho \"== explicit files\"; node --test test/*.test.js 2>&1 | tail -12; echo \"rc=${PIPESTATUS[0]}\"\necho \"== l...",
+      "input_chars": 744,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016wj29KPJhq7qHqrp54wYkJ",
+      "is_error": false,
+      "output": "== test\n#   code: 'MODULE_NOT_FOUND',\n#   requireStack: []\n# }\n# Node.js v22.24.0\n# Subtest: test\nnot ok 1 - test\n  ---\n  duration_ms: 25.424541\n  type: 'test'\n  location: '<path>'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1...",
+      "output_chars": 1301,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
