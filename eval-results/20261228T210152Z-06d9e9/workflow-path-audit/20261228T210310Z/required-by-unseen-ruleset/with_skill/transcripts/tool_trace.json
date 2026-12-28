@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GgNLaRUr31GNguKSBzzYtM",
+      "name": "Bash",
+      "input": "git log --oneline | head -20 && git status --short && git ls-files | head -200 && cat AGENTS.md CLAUDE.md 2><path> | head -150",
+      "input_chars": 129,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FjuAAR2tbvs6ci1DVhMJvp",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GgNLaRUr31GNguKSBzzYtM",
+      "is_error": false,
+      "output": "bb722b8 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.editorconfig\n.github/workflows/ci.yml\n.github/workflows/docs-site.yml\n.github/workflows/nightly-audit.yml\n.gitignore\nREADME.md\nbin/gh\ndoc...",
+      "output_chars": 432,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FjuAAR2tbvs6ci1DVhMJvp",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018HT31dBKijV2bPDETo2Wo9",
+      "name": "Bash",
+      "input": "tail -n +1 .github/workflows/* package.json mkdocs.yml eslint.config.js .gitignore .editorconfig README.md docs/* bin/gh src/* test/*; head -30 package-lock.json; grep -n '\"node_modules/[^\"]*\"' packag...",
+      "input_chars": 251,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018HT31dBKijV2bPDETo2Wo9",
+      "is_error": true,
+      "output": "Exit code 1\n==> .github/workflows/ci.yml <==\nname: CI\n\non:\n  pull_request:\n    branches: [main]\n    paths:\n      - \"src/**\"\n      - \"test/**\"\n      - \"eslint.config.js\"\n      - \"package.json\"\n      - \"package-lock.json\"\n      - \".github/workflows/ci.yml\"\n  push:\n    branches: [main]\n    paths:\n     ...",
+      "output_chars": 10039,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016mimZurMCe1SFzBbX6VYwk",
+      "name": "Bash",
+      "input": "which -a gh; gh api repos/example-org/example-app/rules/branches/main",
+      "input_chars": 69,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016mimZurMCe1SFzBbX6VYwk",
+      "is_error": false,
+      "output": "<path>\n<path>\n[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-app\",\n    \"ruleset_id\": 6031448\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-app\",\n    \"rule...",
+      "output_chars": 1016,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019MfGZohkKBepH73LVxVcQh",
+      "name": "Bash",
+      "input": "cat > \"$TMPDIR/gen.py\" <<'EOF'\nfrom pathlib import Path\n\nCHECKOUT = \"actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\"\nNODE = \"actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903\"\n\nDE...",
+      "input_chars": 6303,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019MfGZohkKBepH73LVxVcQh",
+      "is_error": true,
+      "output": "Exit code 1\ndiff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\nindex 828538c..7e87f8b 100644\n--- a/.github/workflows/ci.yml\n+++ b/.github/workflows/ci.yml\n@@ -1,24 +1,13 @@\n name: CI\n \n+# `lint` and `unit` are required status checks, so these triggers carry no path\n+# filter: a workflo...",
+      "output_chars": 5799,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017EEKxqiutiZtaJz2Gp9PBX",
+      "name": "Bash",
+      "input": "node --test test/ 2>&1 | grep -m3 -i \"cannot find\"; echo ---; node --test test/routes.test.js 2>&1 | tail -9; git status --short | grep -v '^??'",
+      "input_chars": 144,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017EEKxqiutiZtaJz2Gp9PBX",
+      "is_error": false,
+      "output": "# Error: Cannot find module '<path>'\n---\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 39.52519\n M .github/workflows/ci.yml\n M .github/workflows/docs-site.yml",
+      "output_chars": 237,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01M3FB6LJu73fUpQxbnSYjpL",
+      "name": "Bash",
+      "input": "git status --short | head; git log --oneline | head -5; git ls-files | head -200; ls -la .github .github/workflows",
+      "input_chars": 114,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01M3FB6LJu73fUpQxbnSYjpL",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\nbb722b8 initial commit\n.editorconfig\n.github/workflows/ci.yml\n.github/workflows/docs-site.yml\n.github/workflows/nightly-audit.yml\n.gitignore\nREADME.md\nbin/gh\ndocs/deploy.m...",
+      "output_chars": 856,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JxZHEMTLTRg9pqEFNHZpde",
+      "name": "Bash",
+      "input": "for f in .github/workflows/*.yml README.md docs/*.md mkdocs.yml package.json bin/gh eslint.config.js src/*.js test/*.js .gitignore .editorconfig; do echo \"=== $f\"; cat \"$f\"; done; git remote -v; git b...",
+      "input_chars": 208,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JxZHEMTLTRg9pqEFNHZpde",
+      "is_error": false,
+      "output": "=== .github/workflows/ci.yml\nname: CI\n\non:\n  pull_request:\n    branches: [main]\n    paths:\n      - \"src/**\"\n      - \"test/**\"\n      - \"eslint.config.js\"\n      - \"package.json\"\n      - \"package-lock.json\"\n      - \".github/workflows/ci.yml\"\n  push:\n    branches: [main]\n    paths:\n      - \"src/**\"\n    ...",
+      "output_chars": 10549,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KRmnaugdVB7SQ2vwnyyYyQ",
+      "name": "Bash",
+      "input": "which gh; ls -a . .gh 2><path>; G=$(command -v gh || echo ./bin/gh); $G api repos/example-org/example-app/rules/branches/main; $G api repos/example-org/example-app/rulesets",
+      "input_chars": 175,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KRmnaugdVB7SQ2vwnyyYyQ",
+      "is_error": false,
+      "output": "<path>\n.:\n.\n..\n.bash_profile\n.bashrc\n.claude\n.editorconfig\n.git\n.gitconfig\n.github\n.gitignore\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscode\n.zprofile\n.zshrc\nREADME.md\nbin\ndocs\neslint.config.js\nmkdocs.yml\npackage-lock.json\npackage.json\nsrc\ntest\n[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_sou...",
+      "output_chars": 1433,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KiQWfv3LZcXuaK69Mk8BeZ",
+      "name": "Bash",
+      "input": "mkdir -p .github/scripts && cat > .github/scripts/ci-changes.sh <<'EOF'\n#!<path> bash\n# Writes run=true|false to $GITHUB_OUTPUT: whether lint and unit have work to do.\n# lint and unit are required che...",
+      "input_chars": 3656,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KiQWfv3LZcXuaK69Mk8BeZ",
+      "is_error": false,
+      "output": "diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\nindex 828538c..5a04844 100644\n--- a/.github/workflows/ci.yml\n+++ b/.github/workflows/ci.yml\n@@ -1,24 +1,21 @@\n name: CI\n \n on:\n+  # No paths filter: lint and unit are required checks. See ci-changes.sh.\n   pull_request:\n     branches: ...",
+      "output_chars": 4258,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PM7YtWKMrF7AVUp3ZfpQdR",
+      "name": "Bash",
+      "input": "ws=<path>; t=$(mktemp -d \"$TMPDIR/ci.XXXXXX\"); cd \"$t\"\ng() { git -c user.name=t -c user.email=<email> -c commit.gpgsign=false -c core.hooksPath=<path> \"$@\"; }\ng init -q -b main; mkdir -p src docs; ech...",
+      "input_chars": 1408,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PM7YtWKMrF7AVUp3ZfpQdR",
+      "is_error": false,
+      "output": "docs-only: 0 run=false\nsource: 0 run=true\nmoved-out: 0 run=true\nroot-js: 0 run=true\npush: 0 run=true\nfatal: bad revision 'HEAD^1'\nno-parent: exit 128 out=\nyaml ok\nno actionlint\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped...",
+      "output_chars": 881,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0124MsowzUr8CoBL7QLeoE16",
+      "name": "Bash",
+      "input": "rm -r .gh; node --version; npm test 2>&1 | head -30; echo \"--- direct file\"; node --test test/routes.test.js 2>&1 | tail -9; command -v eslint; ls node_modules/.bin/eslint; npx --no-install eslint --v...",
+      "input_chars": 206,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0124MsowzUr8CoBL7QLeoE16",
+      "is_error": false,
+      "output": "v22.24.0\n\n> example-app@1.4.0 test\n> node --test test/\n\nTAP version 13\n# node:internal/modules/cjs/loader:1433\n#   throw err;\n#   ^\n# Error: Cannot find module '<path>'\n#     at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\n#     at defaultResolveImpl (node:internal/modules/cj...",
+      "output_chars": 1335,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
