@@ -252,12 +252,25 @@ Steps 0, 4 and 6 to 12 run after them in one Sonnet subagent, which reads those 
    pace, so it goes days without a run on purpose, and its row carries no `expect_every_hours`
    (step 10 keeps it that way).
 
+   **A run stopped on purpose** reads as failed or abandoned, and would be sent again every week
+   until the task runs again. Record it in `$DASHBOARD_HOME/config/cancelled_runs.json` (optional;
+   shape in `config.example/`), a list with one entry per run:
+   `{"trigger_id": "<the task>", "session_id": "<that run's last_run.session_id>", "reason": "<why it
+   was stopped>", "link": "<https link to the evidence>"}`. The session id is in
+   `inputs/run_watch.json`; its `cse_` and `session_` forms both match. Add an entry only when there
+   is evidence that someone stopped that run, never because its status is `ABANDONED`: a run nobody
+   cancelled can end that way too. The entry leaves out `run-failed` for that one run; a later
+   failed run of the task, and every other task, is still reported.
+
    With `RUN-WATCH: <n>` above 0 (n is the number of lines to send) the main session sends
    `$REFRESH_WORK/run_watch.txt` to the coordinator and runs `run_watch.py --mark`
    (`dashboard/tasks/refresh.md`, step 6). Findings:
    - `unwatched-task` and `unregistered-task`: the registry and the input disagree, as above. This
      step never adds or changes a row; the line goes to the coordinator like any other.
    - `run-failed`: the last run's status, bucket or failure reason says it failed.
+   - `bad-cancelled-run`: an entry of `config/cancelled_runs.json` lacks a `trigger_id`,
+     `session_id`, `reason` or https `link`, or the file does not parse. It is ignored, so the failed
+     run it meant to record is still reported.
    - `run-short`: a run with no error status that ended under half the task's own shortest earlier
      completed run, so a task whose runs often end quickly does not report each one; a heuristic.
    - `context-over` and `context-near`: the run started above its compact point, or within 15% of it.
@@ -557,6 +570,7 @@ source holds them:
 | `snapshots.json` `cleanup` | A fixed list agreed once. Only items marked `waiting_on_you` are read, into the waiting list; the page has no cleanup table |
 | `snapshots.json` `waiting_manual` | Asks that exist only in a conversation. Each drops automatically once its link reads closed or merged in `link_states.json` |
 | `routines.json` | Each routine's plain-English `what`, `schedule` and `note`, and its `added` date (`YYYY-MM-DD`): a routine with `expect_every_hours` that has never run reads Late once twice that interval has passed since it. An optional `repos` list (`owner/name`) is the attached repositories the task's spec expects; the Routines table shows counts of missing and extra ones (health reads Check when they differ) and changes no task. Last run, next run, result and health are read. The run watch (Refresh, step 5a) reads this file as the list of scheduled tasks to watch and reports a task with no row here; a task fired on demand (`source.cron` `""`) carries `expect_every_hours` only when a workflow fires it on a fixed cadence that nothing holds back |
+| `cancelled_runs.json` (optional) | Runs stopped on purpose, so the run watch (Refresh, step 5a) does not send them as failed. Nothing a read returns says a person stopped a run |
 | `roster.json` | Plain-English `why` per model and the models just dropped. The list itself is read from `evals/roster.yml` |
 | `site.json` | Owner names, the project's thread link prefix, its channel id, title overrides, and the repos the refresh reads: `run_console_repos`, `loop_pr_repos`, `environment_review_repos`, `extra_workflows`, and `standing_yes_log` (the path of the standing-yes log, read by `refresh/copy_standing_yes.py`) |
 
