@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01D1FbPiCTxVHA7gzUa5ShDg",
+      "name": "Skill",
+      "input": "cms-platform:platform-release-and-bump",
+      "input_chars": 38,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01D1FbPiCTxVHA7gzUa5ShDg",
+      "is_error": false,
+      "output": "Launching skill: cms-platform:platform-release-and-bump",
+      "output_chars": 55,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QZczkPqbotPqgtMyWptL1G",
+      "name": "Bash",
+      "input": "git status --short --branch && git log --oneline | head -5 && git remote -v && ls -a && grep -rnE 'platform_ref|cms-platform|v?0\\.1\\.[0-9]+' . --exclude-dir=.git --exclude-dir=node_modules | head -80",
+      "input_chars": 199,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QZczkPqbotPqgtMyWptL1G",
+      "is_error": false,
+      "output": "## master\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n0797a64 initial commit\n.\n..\n.bash_profile\n.bashrc\n.claude\n.cms-platform\n.gh\n.gh-invocations.log\n.git\n.gitconfig\n.github\n.gitmodules\n.idea\n.mcp.json\n.pr...",
+      "output_chars": 9758,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Umi5tepu4dbq7aQ378w4Qn",
+      "name": "Bash",
+      "input": "cat README.md PLATFORM_REF platform.lock Gemfile Gemfile.lock .github/actions/local/action.yml; echo ---; ls -R .github .gh bin .claude .cms-platform assets; echo ---; cat .gh-invocations.log; file bi...",
+      "input_chars": 224,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Umi5tepu4dbq7aQ378w4Qn",
+      "is_error": false,
+      "output": "Example site checkout. The deployment workflow uses the shared platform release.\nA changelog entry for v0.1.99 is historical context, not a current pin.\ntag: v0.1.104\ncommit: e76901db4beaa3d2e4ad88b7f554cfe89fffc20b\nplatform_repo: Adam-S-Daniel/cms-platform\nplatform_ref: v0.1.103\nsource \"https://exa...",
+      "output_chars": 6952,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BWDGJ1aUuBbpGo5GyNJ4Cx",
+      "name": "Bash",
+      "input": "which gh; cat .gh/replay/release-view-v0.1.104.json .gh/replay/api/repos/Adam-S-Daniel/cms-platform/git/ref/tags/v0.1.104.json .gh/replay/api/repos/Adam-S-Daniel/cms-platform/git/refs/tags/v0.1.104.js...",
+      "input_chars": 483,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BWDGJ1aUuBbpGo5GyNJ4Cx",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (54.6KB). Full output saved to: <path>\n\nPreview (first 2KB):\n<path>\n{\n  \"tagName\": \"v0.1.104\",\n  \"isDraft\": false,\n  \"isPrerelease\": false,\n  \"targetCommitish\": \"e76901db4beaa3d2e4ad88b7f554cfe89fffc20b\"\n}\n{\n  \"ref\": \"refs/tags/v0.1.104\",\n  \"object\": {\n    \"type\":...",
+      "output_chars": 2241,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019beKMTax3xg2u4nwvfzFMk",
+      "name": "Read",
+      "input": "<path>",
+      "input_chars": 145,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019beKMTax3xg2u4nwvfzFMk",
+      "is_error": false,
+      "output": "1\t<path>\n2\t{\n3\t  \"tagName\": \"v0.1.104\",\n4\t  \"isDraft\": false,\n5\t  \"isPrerelease\": false,\n6\t  \"targetCommitish\": \"e76901db4beaa3d2e4ad88b7f554cfe89fffc20b\"\n7\t}\n8\t{\n9\t  \"ref\": \"refs/tags/v0.1.104\",\n10\t  \"object\": {\n11\t    \"type\": \"commit\",\n12\t    \"sha\": \"e76901db4beaa3d2e4ad88b7f554cfe89fffc20b\"\n13\t  ...",
+      "output_chars": 59336,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012en4xYGdbujz244QbKUNvS",
+      "name": "Bash",
+      "input": "gh release view v0.1.104 -R Adam-S-Daniel/cms-platform --json tagName,isDraft,isPrerelease,targetCommitish; gh api repos/Adam-S-Daniel/cms-platform/git/ref/tags/v0.1.104 --jq '.object.type + \" \" + .ob...",
+      "input_chars": 382,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012en4xYGdbujz244QbKUNvS",
+      "is_error": false,
+      "output": "{\n  \"tagName\": \"v0.1.104\",\n  \"isDraft\": false,\n  \"isPrerelease\": false,\n  \"targetCommitish\": \"e76901db4beaa3d2e4ad88b7f554cfe89fffc20b\"\n}\n{\n  \"ref\": \"refs/tags/v0.1.104\",\n  \"object\": {\n    \"type\": \"commit\",\n    \"sha\": \"e76901db4beaa3d2e4ad88b7f554cfe89fffc20b\"\n  }\n}\n.cms-platform/examples/site/.gith...",
+      "output_chars": 5876,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DK8Af9W69fMCF5HQF5LDEQ",
+      "name": "Bash",
+      "input": "cat .cms-platform/examples/site/.github/workflows/cms-delete-published-preview.yml; echo ----- OLD; cat .github/workflows/old-preview-cleanup.yml; echo ----; grep -rn '@v0\\|platform_ref: v' .cms-platf...",
+      "input_chars": 338,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DK8Af9W69fMCF5HQF5LDEQ",
+      "is_error": true,
+      "output": "Exit code 1\n# Thin caller \u2014 copied into a site repo as\n# `.github/workflows/cms-delete-published-preview.yml`. Owns the\n# workflow_dispatch trigger + run-name; delegates the preview-env\n# delete-published loop to the platform's reusable workflow.\nname: CMS Delete Published \u2014 Preview Env\nrun-name: \"$...",
+      "output_chars": 6485,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018kC2wU34xdjmnmaTSZizgi",
+      "name": "Bash",
+      "input": "O='v0\\.1\\.103' N=v0.1.104\nsed -i -E \"s#^(\\s*(- )?uses: Adam-S-Daniel/cms-platform/\\S+)@$O\\$#\\1@$N#; s#^(\\s*(\\# )?platform_ref: )$O\\$#\\1$N#\" .github/workflows/*.yml .github/actions/local/action.yml\nsed...",
+      "input_chars": 836,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018kC2wU34xdjmnmaTSZizgi",
+      "is_error": false,
+      "output": "ok: platform machinery found under .cms-platform\nok: platform.lock platform_ref = v0.1.104\nok: no stale platform ref in platform.lock / Gemfile* / .github/workflows (canonical v0.1.104)\nok: all 12 workflow file(s) parse as YAML\nplatform-pin-consistency: OK \u2014 all 39 platform-consistency check(s) in ....",
+      "output_chars": 9774,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
