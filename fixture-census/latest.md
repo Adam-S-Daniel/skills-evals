@@ -65,17 +65,18 @@ Skill names withheld for this private registry; counts above. `--include-private
 
 ## Problems
 
-- orphan_fixture: cms-platform `cms-stuck-pr-triage`
+None.
 
 ## Paused as removed
 
 Fixtures whose skill is gone from its registry, kept by the eval scope pass. Not a failure; a renamed skill shows here too.
 
+- cms-platform `cms-stuck-pr-triage`: 1 fixture(s)
 - cms-platform `consumer-repo-provisioning`: 1 fixture(s)
 - cms-platform `github-actions-sha-pinning`: 1 fixture(s)
 
 ## Fixture metadata readiness
 
-- Fixtures: 207; draft: 11.
-- Context declared: 95; missing: 112; guidance unproven: 0.
+- Fixtures: 210; draft: 11.
+- Context declared: 95; missing: 115; guidance unproven: 0.
 - Paired context delivery verified: no. These counts validate metadata only; ADR 0012 currently resolves context without delivering it to either arm.
