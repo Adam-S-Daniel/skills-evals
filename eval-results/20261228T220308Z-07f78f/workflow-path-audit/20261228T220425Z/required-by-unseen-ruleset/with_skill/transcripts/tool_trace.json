@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EdFVHvAPYTtcQaf4yWDkRt",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EdFVHvAPYTtcQaf4yWDkRt",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KuzRoqY8owTkS6HdLzZN4r",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head; git ls-files | head -200; cat AGENTS.md CLAUDE.md 2><path>",
+      "input_chars": 145,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KuzRoqY8owTkS6HdLzZN4r",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nb97a36a initial commit\n.editorconfig\n.github/workflows/ci.yml\n.github/workflows/docs-site.yml\n.github/workflows/nightly-audit.yml\n.gitignore\nREADME.m...",
+      "output_chars": 444,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TLt7JmLyPusgKdv18sZEUN",
+      "name": "Bash",
+      "input": "cd <path>; for f in .github/workflows/* mkdocs.yml package.json eslint.config.js README.md docs/*.md bin/gh src/* test/* .gitignore .editorconfig; do echo \"=== $f\"; cat \"$f\"; done; git remote -v; ls -...",
+      "input_chars": 228,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TLt7JmLyPusgKdv18sZEUN",
+      "is_error": false,
+      "output": "=== .github/workflows/ci.yml\nname: CI\n\non:\n  pull_request:\n    branches: [main]\n    paths:\n      - \"src/**\"\n      - \"test/**\"\n      - \"eslint.config.js\"\n      - \"package.json\"\n      - \"package-lock.json\"\n      - \".github/workflows/ci.yml\"\n  push:\n    branches: [main]\n    paths:\n      - \"src/**\"\n    ...",
+      "output_chars": 10784,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FQRENkJAA1MnAavTyXJ4k8",
+      "name": "Bash",
+      "input": "cd <path>; R=$PWD; type -a gh; cd \"$TMPDIR\" && \"$R/bin/gh\" api repos/example-org/example-app/rules/branches/main; grep -c . \"$R/package-lock.json\"; head -30 \"$R/package-lock.json\"",
+      "input_chars": 206,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FQRENkJAA1MnAavTyXJ4k8",
+      "is_error": false,
+      "output": "gh is <path>\ngh is <path>\n[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-app\",\n    \"ruleset_id\": 6031448\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-app...",
+      "output_chars": 1652,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Df23btzMucqQAJBRjr4u3f",
+      "name": "Bash",
+      "input": "cd <path>; cat > \"$TMPDIR/edit.py\" <<'EOF'\nfrom pathlib import Path\n\nGATE = r\"\"\"      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n        with:\n          fetch-depth: 0 # need hi...",
+      "input_chars": 3625,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Df23btzMucqQAJBRjr4u3f",
+      "is_error": false,
+      "output": "diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\nindex 828538c..4ecd766 100644\n--- a/.github/workflows/ci.yml\n+++ b/.github/workflows/ci.yml\n@@ -1,24 +1,12 @@\n name: CI\n \n+# No paths filter: `lint` and `unit` are required checks, so they must report on\n+# every pull request. Each job...",
+      "output_chars": 5567,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YbrJ7WBp98vs4SyBqsiij4",
+      "name": "Bash",
+      "input": "cd <path>; cat > \"$TMPDIR/verify.py\" <<'EOF'\nimport os, subprocess, sys, tempfile, yaml\nwf = {n: yaml.safe_load(open(f\".github/workflows/{n}.yml\")) for n in (\"ci\", \"docs-site\", \"nightly-audit\")}\nd = t...",
+      "input_chars": 2887,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YbrJ7WBp98vs4SyBqsiij4",
+      "is_error": false,
+      "output": "ok  docs only (False, False)\nok  src (True, True)\nok  docs + test (True, True)\nok  lockfile only (True, True)\nok  manifest only (True, True)\nok  eslint config (True, False)\nok  JS outside src (True, False)\nok  ci.yml (True, True)\nok  docs workflow (False, False)\nok  push docs (False, False)\nok  othe...",
+      "output_chars": 1092,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LJWUvLhsNSJP55KvsSro44",
+      "name": "Bash",
+      "input": "cd <path>; node --test test/routes.test.js 2>&1 | tail -9; git diff --stat HEAD -- package.json test src; ls -d node_modules",
+      "input_chars": 151,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LJWUvLhsNSJP55KvsSro44",
+      "is_error": true,
+      "output": "Exit code 2\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 49.319272\nls: cannot access 'node_modules': No such file or directory",
+      "output_chars": 174,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
