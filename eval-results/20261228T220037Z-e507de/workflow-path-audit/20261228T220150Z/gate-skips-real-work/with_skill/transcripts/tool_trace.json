@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01USiuUL3K3fKTQCH2hx4uDP",
+      "name": "Bash",
+      "input": "git status --short | head -20; git log --oneline | head -5; git ls-files | head -100; for f in .github/workflows/*; do echo \"=== $f\"; cat \"$f\"; done; cat AGENTS.md CLAUDE.md 2><path>",
+      "input_chars": 185,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01USiuUL3K3fKTQCH2hx4uDP",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n7df1fb0 initial commit\n.github/rulesets/main.json\n.github/workflows/tests.yml\n.gitignore\nREADME.md\ndocs/guide.md\ndocs/index.md\npyproject.toml\nsrc/a.p...",
+      "output_chars": 770,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0144s3ACEkW5GeJvbuqDepci",
+      "name": "Bash",
+      "input": "cat .github/rulesets/main.json README.md .gitignore pyproject.toml tests/*.py src/*.py docs/*.md; git remote -v; git branch -a; python -m pytest -q -p no:cacheprovider 2>&1 | tail -5; python -c \"impor...",
+      "input_chars": 246,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01C1ENaRR9yKAiCpaPJ3kEVC",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0144s3ACEkW5GeJvbuqDepci",
+      "is_error": true,
+      "output": "Exit code 1\n{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"conditions\": {\n    \"ref_name\": {\n      \"include\": [\"~DEFAULT_BRANCH\"],\n      \"exclude\": []\n    }\n  },\n  \"rules\": [\n    {\"type\": \"deletion\"},\n    {\"type\": \"non_fast_forward\"},\n    {\n      \"type\": \"pull_request\",\n     ...",
+      "output_chars": 1211,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01C1ENaRR9yKAiCpaPJ3kEVC",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Ftsf7kHMxu7ZTxVckRMELH",
+      "name": "Bash",
+      "input": "cat > .github/workflows/tests.yml <<'EOF'\nname: Tests\n\n# No `paths` filter here: `tests` is a required check, and a workflow that never\n# starts never reports it. The job decides inside whether to run...",
+      "input_chars": 5521,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Ftsf7kHMxu7ZTxVckRMELH",
+      "is_error": false,
+      "output": "..............                                                           [100%]\n14 passed in 0.38s\nrc=0\n M .github/workflows/tests.yml\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n?? AGENTS.md\n?? tests/test...",
+      "output_chars": 311,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

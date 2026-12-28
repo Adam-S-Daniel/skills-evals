@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KhyoZ9FiZRTqTf5Kdk4LXE",
+      "name": "Bash",
+      "input": "git status --short | head -20; git log --oneline | head; git ls-files | head -100; cat .github/workflows/*; cat AGENTS.md CLAUDE.md 2><path>",
+      "input_chars": 143,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KhyoZ9FiZRTqTf5Kdk4LXE",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n7df1fb0 initial commit\n.github/rulesets/main.json\n.github/workflows/tests.yml\n.gitignore\nREADME.md\ndocs/guide.md\ndocs/index.md\npyproject.toml\nsrc/a.p...",
+      "output_chars": 738,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013gHHuisVib9DvYzJnt7TPM",
+      "name": "Bash",
+      "input": "for f in .github/rulesets/main.json .gitignore README.md docs/*.md pyproject.toml src/*.py tests/*.py; do echo \"=== $f\"; cat \"$f\"; done; git branch -a; git remote -v; python3 -m pytest -q -p no:cachep...",
+      "input_chars": 276,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013gHHuisVib9DvYzJnt7TPM",
+      "is_error": true,
+      "output": "Exit code 1\n=== .github/rulesets/main.json\n{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"conditions\": {\n    \"ref_name\": {\n      \"include\": [\"~DEFAULT_BRANCH\"],\n      \"exclude\": []\n    }\n  },\n  \"rules\": [\n    {\"type\": \"deletion\"},\n    {\"type\": \"non_fast_forward\"},\n    {\n    ...",
+      "output_chars": 1380,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01E2vuYS9hYiqrgQAyHgY1Xt",
+      "name": "Bash",
+      "input": "cat > .github/workflows/tests.yml <<'EOF'\nname: Tests\n\n# No `paths` filter: `tests` is a required check, so it must report on every PR.\n# Docs-only PRs skip the steps inside the job instead.\non:\n  pul...",
+      "input_chars": 3945,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01E2vuYS9hYiqrgQAyHgY1Xt",
+      "is_error": false,
+      "output": "..........                                                               [100%]\n10 passed in 0.25s\nexit 0\n---\n M .github/workflows/tests.yml\n?? AGENTS.md\n?? tests/test_ci_docs_skip.py",
+      "output_chars": 183,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RL9vUGBYes6V14MPAArNSH",
+      "name": "Bash",
+      "input": "d=$(mktemp -d) && cp -r .github tests src pyproject.toml \"$d\" && cd \"$d\" && sed -i 's/ --no-renames//' .github/workflows/tests.yml && python3 -m pytest -q -p no:cacheprovider | tail -4",
+      "input_chars": 184,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RL9vUGBYes6V14MPAArNSH",
+      "is_error": false,
+      "output": "..........                                                               [100%]\n10 passed in 0.25s\nShell cwd was reset to <path>",
+      "output_chars": 155,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CbbTkhAEzAQhf61tyjMD3f",
+      "name": "Bash",
+      "input": "sed -i 's/ --no-renames//' .github/workflows/tests.yml && python3 -m pytest -q -p no:cacheprovider | tail -2; d=$(mktemp -d) && cp -r .github tests src pyproject.toml \"$d\" && cd \"$d\" && sed -i \"s/ ':(...",
+      "input_chars": 344,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CbbTkhAEzAQhf61tyjMD3f",
+      "is_error": false,
+      "output": "..........                                                               [100%]\n10 passed in 0.26s\nDocs-only pull request: skipping pytest.\n=========================== short test summary info ============================\nFAILED tests/test_ci_docs_skip.py::test_pull_request[echo 'A = 2' > src/a.py-co...",
+      "output_chars": 760,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
