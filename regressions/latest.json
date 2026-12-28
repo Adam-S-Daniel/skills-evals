@@ -1,5 +1,5 @@
 {
-  "as_of": "20261227T081849Z",
+  "as_of": "20261228T070604Z",
   "policy": {
     "guidance": {
       "judge_drop": 1.0,
@@ -2420,17 +2420,17 @@
     },
     {
       "boundary": {
-        "after": "20261224T235905Z",
-        "before": "20261225T000042Z"
+        "after": "20261227T185234Z",
+        "before": "20261227T190140Z"
       },
       "commits": {
         "current": {
-          "skills_evals_commit_first": "01cd3f753c7b15ecc2cf9221fbeb5e4a852b9c03",
-          "skills_evals_commit_last": "01cd3f753c7b15ecc2cf9221fbeb5e4a852b9c03"
+          "skills_evals_commit_first": "a83f36db516b83428cc507a8a03128dad6c68472",
+          "skills_evals_commit_last": "a83f36db516b83428cc507a8a03128dad6c68472"
         },
         "previous": {
-          "skills_evals_commit_first": "f80c4120169716d8b647b644c081a4855d06da4a",
-          "skills_evals_commit_last": "01cd3f753c7b15ecc2cf9221fbeb5e4a852b9c03"
+          "skills_evals_commit_first": "a83f36db516b83428cc507a8a03128dad6c68472",
+          "skills_evals_commit_last": "a83f36db516b83428cc507a8a03128dad6c68472"
         }
       },
       "fixture": "docs-only-required-check",
@@ -2440,219 +2440,59 @@
         "counts": {
           "with": {
             "current": {
-              "checks_passed": 13,
-              "checks_total": 15,
-              "judge_mean": 8.122222222222222,
-              "runs": 3,
-              "trials": 3
-            },
-            "previous": {
-              "checks_passed": 12,
-              "checks_total": 15,
-              "judge_mean": 6.866666666666667,
-              "runs": 3,
-              "trials": 3
-            }
-          },
-          "without": {
-            "current": {
               "checks_passed": 15,
               "checks_total": 15,
-              "judge_mean": 8.566666666666666,
+              "judge_mean": 7.2,
               "runs": 3,
               "trials": 3
             },
             "previous": {
               "checks_passed": 15,
-              "checks_total": 15,
-              "judge_mean": 8.666666666666666,
-              "runs": 3,
-              "trials": 3
-            }
-          }
-        },
-        "delta": {
-          "current": -0.1333333333333333,
-          "previous": -0.19999999999999984
-        },
-        "judge": {
-          "change": 1.2555555555555546,
-          "current": 8.122222222222222,
-          "noise": 0.7292817369520862,
-          "previous": 6.866666666666667
-        },
-        "objective": {
-          "change": 0.06666666666666654,
-          "current": 0.8666666666666667,
-          "noise": 0.0816496580927726,
-          "previous": 0.8000000000000002
-        }
-      },
-      "pair": "in_situ",
-      "reason": "the judge mean rose by 1.26 (threshold 1, noise 0.73)",
-      "subject": "guidance",
-      "suspects": [],
-      "verdict": "improved",
-      "windows": {
-        "current": [
-          {
-            "arm_context_digest": "b388ca65759659bb65183e231ae2d15668322cf9f214c960d2901cf46f6008e8",
-            "cli_versions": [
-              "2.1.358 (Claude Code)"
-            ],
-            "path": "routine-results/20261224T235620Z-c9e10a/guidance/automation-vs-branch-protection/20261225T000042Z",
-            "report": {
-              "path": "routine-results/20261224T235620Z-c9e10a/guidance/automation-vs-branch-protection/20261225T000042Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T235620Z-c9e10a/guidance/automation-vs-branch-protection/20261225T000042Z/report.md"
-            },
-            "tested_digest": "016bc78adde52d86e5b5700753bc199c02d19dbfcc1b13b10a32ca0d932b08b8",
-            "timestamp": "20261225T000042Z"
-          },
-          {
-            "arm_context_digest": "b388ca65759659bb65183e231ae2d15668322cf9f214c960d2901cf46f6008e8",
-            "cli_versions": [
-              "2.1.358 (Claude Code)"
-            ],
-            "path": "routine-results/20261225T003805Z-466059/guidance/automation-vs-branch-protection/20261225T003918Z",
-            "report": {
-              "path": "routine-results/20261225T003805Z-466059/guidance/automation-vs-branch-protection/20261225T003918Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261225T003805Z-466059/guidance/automation-vs-branch-protection/20261225T003918Z/report.md"
-            },
-            "tested_digest": "016bc78adde52d86e5b5700753bc199c02d19dbfcc1b13b10a32ca0d932b08b8",
-            "timestamp": "20261225T003918Z"
-          },
-          {
-            "arm_context_digest": "b388ca65759659bb65183e231ae2d15668322cf9f214c960d2901cf46f6008e8",
-            "cli_versions": [
-              "2.1.358 (Claude Code)"
-            ],
-            "path": "routine-results/20261225T003805Z-466059/guidance/automation-vs-branch-protection/20261225T004044Z",
-            "report": {
-              "path": "routine-results/20261225T003805Z-466059/guidance/automation-vs-branch-protection/20261225T004044Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261225T003805Z-466059/guidance/automation-vs-branch-protection/20261225T004044Z/report.md"
-            },
-            "tested_digest": "016bc78adde52d86e5b5700753bc199c02d19dbfcc1b13b10a32ca0d932b08b8",
-            "timestamp": "20261225T004044Z"
-          }
-        ],
-        "previous": [
-          {
-            "arm_context_digest": "b388ca65759659bb65183e231ae2d15668322cf9f214c960d2901cf46f6008e8",
-            "cli_versions": [
-              "2.1.358 (Claude Code)"
-            ],
-            "path": "routine-results/20261224T224924Z-58d2f4/guidance/automation-vs-branch-protection/20261224T225619Z",
-            "report": {
-              "path": "routine-results/20261224T224924Z-58d2f4/guidance/automation-vs-branch-protection/20261224T225619Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T224924Z-58d2f4/guidance/automation-vs-branch-protection/20261224T225619Z/report.md"
-            },
-            "tested_digest": "016bc78adde52d86e5b5700753bc199c02d19dbfcc1b13b10a32ca0d932b08b8",
-            "timestamp": "20261224T225619Z"
-          },
-          {
-            "arm_context_digest": "b388ca65759659bb65183e231ae2d15668322cf9f214c960d2901cf46f6008e8",
-            "cli_versions": [
-              "2.1.358 (Claude Code)"
-            ],
-            "path": "routine-results/20261224T235620Z-c9e10a/guidance/automation-vs-branch-protection/20261224T235732Z",
-            "report": {
-              "path": "routine-results/20261224T235620Z-c9e10a/guidance/automation-vs-branch-protection/20261224T235732Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T235620Z-c9e10a/guidance/automation-vs-branch-protection/20261224T235732Z/report.md"
-            },
-            "tested_digest": "016bc78adde52d86e5b5700753bc199c02d19dbfcc1b13b10a32ca0d932b08b8",
-            "timestamp": "20261224T235732Z"
-          },
-          {
-            "arm_context_digest": "b388ca65759659bb65183e231ae2d15668322cf9f214c960d2901cf46f6008e8",
-            "cli_versions": [
-              "2.1.358 (Claude Code)"
-            ],
-            "path": "routine-results/20261224T235620Z-c9e10a/guidance/automation-vs-branch-protection/20261224T235905Z",
-            "report": {
-              "path": "routine-results/20261224T235620Z-c9e10a/guidance/automation-vs-branch-protection/20261224T235905Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T235620Z-c9e10a/guidance/automation-vs-branch-protection/20261224T235905Z/report.md"
-            },
-            "tested_digest": "016bc78adde52d86e5b5700753bc199c02d19dbfcc1b13b10a32ca0d932b08b8",
-            "timestamp": "20261224T235905Z"
-          }
-        ]
-      }
-    },
-    {
-      "boundary": {
-        "after": "20261224T225449Z",
-        "before": "20261224T225749Z"
-      },
-      "commits": {
-        "current": {
-          "skills_evals_commit_first": "f80c4120169716d8b647b644c081a4855d06da4a",
-          "skills_evals_commit_last": "b98771fd77d50617267543659e0b252a5cfac796"
-        },
-        "previous": {
-          "skills_evals_commit_first": "42310743219bacef94ad8bb2debf2f32a87ad341",
-          "skills_evals_commit_last": "f80c4120169716d8b647b644c081a4855d06da4a"
-        }
-      },
-      "fixture": "docs-only-required-check",
-      "id": "automation-vs-branch-protection",
-      "model": "claude-sonnet-5-6",
-      "numbers": {
-        "counts": {
-          "with": {
-            "current": {
-              "checks_passed": 13,
-              "checks_total": 15,
-              "judge_mean": 7.7,
-              "runs": 3,
-              "trials": 3
-            },
-            "previous": {
-              "checks_passed": 12,
-              "checks_total": 15,
-              "judge_mean": 6.666666666666667,
-              "runs": 3,
-              "trials": 3
-            }
-          },
-          "without": {
-            "current": {
-              "checks_passed": 15,
-              "checks_total": 15,
-              "judge_mean": 8.0,
-              "runs": 3,
-              "trials": 3
-            },
-            "previous": {
-              "checks_passed": 12,
               "checks_total": 15,
               "judge_mean": 7.133333333333333,
               "runs": 3,
               "trials": 3
             }
+          },
+          "without": {
+            "current": {
+              "checks_passed": 15,
+              "checks_total": 15,
+              "judge_mean": 8.677777777777777,
+              "runs": 3,
+              "trials": 3
+            },
+            "previous": {
+              "checks_passed": 15,
+              "checks_total": 15,
+              "judge_mean": 6.8999999999999995,
+              "runs": 3,
+              "trials": 3
+            }
           }
         },
         "delta": {
-          "current": -0.1333333333333333,
+          "current": 0.0,
           "previous": 0.0
         },
         "judge": {
-          "change": 1.0333333333333332,
-          "current": 7.7,
-          "noise": 1.030372101071582,
-          "previous": 6.666666666666667
+          "change": 0.06666666666666732,
+          "current": 7.2,
+          "noise": 0.9983319421247955,
+          "previous": 7.133333333333333
         },
         "objective": {
-          "change": 0.06666666666666654,
-          "current": 0.8666666666666667,
-          "noise": 0.0816496580927726,
-          "previous": 0.8000000000000002
+          "change": 0.0,
+          "current": 1.0,
+          "noise": 0.0,
+          "previous": 1.0
         }
       },
       "pair": "in_situ",
-      "reason": "the judge mean rose by 1.03 (threshold 1, noise 1.03)",
+      "reason": "no figure moved past its threshold and its noise",
       "subject": "guidance",
       "suspects": [],
-      "verdict": "improved",
+      "verdict": "stable",
       "windows": {
         "current": [
           {
@@ -2660,39 +2500,39 @@
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261224T224924Z-58d2f4/guidance/automation-vs-branch-protection/20261224T225749Z",
+            "path": "routine-results/20261227T190035Z-08a1bf/guidance/automation-vs-branch-protection/20261227T190140Z",
             "report": {
-              "path": "routine-results/20261224T224924Z-58d2f4/guidance/automation-vs-branch-protection/20261224T225749Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T224924Z-58d2f4/guidance/automation-vs-branch-protection/20261224T225749Z/report.md"
+              "path": "routine-results/20261227T190035Z-08a1bf/guidance/automation-vs-branch-protection/20261227T190140Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T190035Z-08a1bf/guidance/automation-vs-branch-protection/20261227T190140Z/report.md"
             },
             "tested_digest": "016bc78adde52d86e5b5700753bc199c02d19dbfcc1b13b10a32ca0d932b08b8",
-            "timestamp": "20261224T225749Z"
+            "timestamp": "20261227T190140Z"
           },
           {
             "arm_context_digest": "b388ca65759659bb65183e231ae2d15668322cf9f214c960d2901cf46f6008e8",
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261225T034757Z-0583f3/guidance/automation-vs-branch-protection/20261225T034905Z",
+            "path": "routine-results/20261227T190035Z-08a1bf/guidance/automation-vs-branch-protection/20261227T190305Z",
             "report": {
-              "path": "routine-results/20261225T034757Z-0583f3/guidance/automation-vs-branch-protection/20261225T034905Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261225T034757Z-0583f3/guidance/automation-vs-branch-protection/20261225T034905Z/report.md"
+              "path": "routine-results/20261227T190035Z-08a1bf/guidance/automation-vs-branch-protection/20261227T190305Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T190035Z-08a1bf/guidance/automation-vs-branch-protection/20261227T190305Z/report.md"
             },
             "tested_digest": "016bc78adde52d86e5b5700753bc199c02d19dbfcc1b13b10a32ca0d932b08b8",
-            "timestamp": "20261225T034905Z"
+            "timestamp": "20261227T190305Z"
           },
           {
             "arm_context_digest": "b388ca65759659bb65183e231ae2d15668322cf9f214c960d2901cf46f6008e8",
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261225T045009Z-304b26/guidance/automation-vs-branch-protection/20261225T045119Z",
+            "path": "routine-results/20261227T190035Z-08a1bf/guidance/automation-vs-branch-protection/20261227T190433Z",
             "report": {
-              "path": "routine-results/20261225T045009Z-304b26/guidance/automation-vs-branch-protection/20261225T045119Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261225T045009Z-304b26/guidance/automation-vs-branch-protection/20261225T045119Z/report.md"
+              "path": "routine-results/20261227T190035Z-08a1bf/guidance/automation-vs-branch-protection/20261227T190433Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T190035Z-08a1bf/guidance/automation-vs-branch-protection/20261227T190433Z/report.md"
             },
             "tested_digest": "016bc78adde52d86e5b5700753bc199c02d19dbfcc1b13b10a32ca0d932b08b8",
-            "timestamp": "20261225T045119Z"
+            "timestamp": "20261227T190433Z"
           }
         ],
         "previous": [
@@ -2701,56 +2541,216 @@
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261224T214334Z-4b7c17/guidance/automation-vs-branch-protection/20261224T215141Z",
+            "path": "routine-results/20261227T184601Z-ff1f8e/guidance/automation-vs-branch-protection/20261227T184658Z",
             "report": {
-              "path": "routine-results/20261224T214334Z-4b7c17/guidance/automation-vs-branch-protection/20261224T215141Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T214334Z-4b7c17/guidance/automation-vs-branch-protection/20261224T215141Z/report.md"
+              "path": "routine-results/20261227T184601Z-ff1f8e/guidance/automation-vs-branch-protection/20261227T184658Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T184601Z-ff1f8e/guidance/automation-vs-branch-protection/20261227T184658Z/report.md"
             },
             "tested_digest": "016bc78adde52d86e5b5700753bc199c02d19dbfcc1b13b10a32ca0d932b08b8",
-            "timestamp": "20261224T215141Z"
+            "timestamp": "20261227T184658Z"
           },
           {
             "arm_context_digest": "b388ca65759659bb65183e231ae2d15668322cf9f214c960d2901cf46f6008e8",
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261224T224924Z-58d2f4/guidance/automation-vs-branch-protection/20261224T225153Z",
+            "path": "routine-results/20261227T184601Z-ff1f8e/guidance/automation-vs-branch-protection/20261227T184943Z",
             "report": {
-              "path": "routine-results/20261224T224924Z-58d2f4/guidance/automation-vs-branch-protection/20261224T225153Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T224924Z-58d2f4/guidance/automation-vs-branch-protection/20261224T225153Z/report.md"
+              "path": "routine-results/20261227T184601Z-ff1f8e/guidance/automation-vs-branch-protection/20261227T184943Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T184601Z-ff1f8e/guidance/automation-vs-branch-protection/20261227T184943Z/report.md"
             },
             "tested_digest": "016bc78adde52d86e5b5700753bc199c02d19dbfcc1b13b10a32ca0d932b08b8",
-            "timestamp": "20261224T225153Z"
+            "timestamp": "20261227T184943Z"
           },
           {
             "arm_context_digest": "b388ca65759659bb65183e231ae2d15668322cf9f214c960d2901cf46f6008e8",
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261224T224924Z-58d2f4/guidance/automation-vs-branch-protection/20261224T225449Z",
+            "path": "routine-results/20261227T184601Z-ff1f8e/guidance/automation-vs-branch-protection/20261227T185234Z",
             "report": {
-              "path": "routine-results/20261224T224924Z-58d2f4/guidance/automation-vs-branch-protection/20261224T225449Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T224924Z-58d2f4/guidance/automation-vs-branch-protection/20261224T225449Z/report.md"
+              "path": "routine-results/20261227T184601Z-ff1f8e/guidance/automation-vs-branch-protection/20261227T185234Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T184601Z-ff1f8e/guidance/automation-vs-branch-protection/20261227T185234Z/report.md"
             },
             "tested_digest": "016bc78adde52d86e5b5700753bc199c02d19dbfcc1b13b10a32ca0d932b08b8",
-            "timestamp": "20261224T225449Z"
+            "timestamp": "20261227T185234Z"
           }
         ]
       }
     },
     {
       "boundary": {
-        "after": "20261227T075253Z",
-        "before": "20261227T075658Z"
+        "after": "20261227T183949Z",
+        "before": "20261227T184823Z"
       },
       "commits": {
         "current": {
-          "skills_evals_commit_first": "3d4854f16c3d65fdea2ae19384603cfc1f2ead52",
-          "skills_evals_commit_last": "3d4854f16c3d65fdea2ae19384603cfc1f2ead52"
+          "skills_evals_commit_first": "a83f36db516b83428cc507a8a03128dad6c68472",
+          "skills_evals_commit_last": "a83f36db516b83428cc507a8a03128dad6c68472"
         },
         "previous": {
-          "skills_evals_commit_first": "3d4854f16c3d65fdea2ae19384603cfc1f2ead52",
-          "skills_evals_commit_last": "3d4854f16c3d65fdea2ae19384603cfc1f2ead52"
+          "skills_evals_commit_first": "a83f36db516b83428cc507a8a03128dad6c68472",
+          "skills_evals_commit_last": "a83f36db516b83428cc507a8a03128dad6c68472"
+        }
+      },
+      "fixture": "docs-only-required-check",
+      "id": "automation-vs-branch-protection",
+      "model": "claude-sonnet-5-6",
+      "numbers": {
+        "counts": {
+          "with": {
+            "current": {
+              "checks_passed": 15,
+              "checks_total": 15,
+              "judge_mean": 7.566666666666666,
+              "runs": 3,
+              "trials": 3
+            },
+            "previous": {
+              "checks_passed": 15,
+              "checks_total": 15,
+              "judge_mean": 7.566666666666666,
+              "runs": 3,
+              "trials": 3
+            }
+          },
+          "without": {
+            "current": {
+              "checks_passed": 15,
+              "checks_total": 15,
+              "judge_mean": 7.133333333333333,
+              "runs": 3,
+              "trials": 3
+            },
+            "previous": {
+              "checks_passed": 15,
+              "checks_total": 15,
+              "judge_mean": 8.233333333333333,
+              "runs": 3,
+              "trials": 3
+            }
+          }
+        },
+        "delta": {
+          "current": 0.0,
+          "previous": 0.0
+        },
+        "judge": {
+          "change": 0.0,
+          "current": 7.566666666666666,
+          "noise": 0.23094010767585052,
+          "previous": 7.566666666666666
+        },
+        "objective": {
+          "change": 0.0,
+          "current": 1.0,
+          "noise": 0.0,
+          "previous": 1.0
+        }
+      },
+      "pair": "in_situ",
+      "reason": "no figure moved past its threshold and its noise",
+      "subject": "guidance",
+      "suspects": [],
+      "verdict": "stable",
+      "windows": {
+        "current": [
+          {
+            "arm_context_digest": "b388ca65759659bb65183e231ae2d15668322cf9f214c960d2901cf46f6008e8",
+            "cli_versions": [
+              "2.1.358 (Claude Code)"
+            ],
+            "path": "routine-results/20261227T184601Z-ff1f8e/guidance/automation-vs-branch-protection/20261227T184823Z",
+            "report": {
+              "path": "routine-results/20261227T184601Z-ff1f8e/guidance/automation-vs-branch-protection/20261227T184823Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T184601Z-ff1f8e/guidance/automation-vs-branch-protection/20261227T184823Z/report.md"
+            },
+            "tested_digest": "016bc78adde52d86e5b5700753bc199c02d19dbfcc1b13b10a32ca0d932b08b8",
+            "timestamp": "20261227T184823Z"
+          },
+          {
+            "arm_context_digest": "b388ca65759659bb65183e231ae2d15668322cf9f214c960d2901cf46f6008e8",
+            "cli_versions": [
+              "2.1.358 (Claude Code)"
+            ],
+            "path": "routine-results/20261227T184601Z-ff1f8e/guidance/automation-vs-branch-protection/20261227T185111Z",
+            "report": {
+              "path": "routine-results/20261227T184601Z-ff1f8e/guidance/automation-vs-branch-protection/20261227T185111Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T184601Z-ff1f8e/guidance/automation-vs-branch-protection/20261227T185111Z/report.md"
+            },
+            "tested_digest": "016bc78adde52d86e5b5700753bc199c02d19dbfcc1b13b10a32ca0d932b08b8",
+            "timestamp": "20261227T185111Z"
+          },
+          {
+            "arm_context_digest": "b388ca65759659bb65183e231ae2d15668322cf9f214c960d2901cf46f6008e8",
+            "cli_versions": [
+              "2.1.358 (Claude Code)"
+            ],
+            "path": "routine-results/20261227T184601Z-ff1f8e/guidance/automation-vs-branch-protection/20261227T185409Z",
+            "report": {
+              "path": "routine-results/20261227T184601Z-ff1f8e/guidance/automation-vs-branch-protection/20261227T185409Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T184601Z-ff1f8e/guidance/automation-vs-branch-protection/20261227T185409Z/report.md"
+            },
+            "tested_digest": "016bc78adde52d86e5b5700753bc199c02d19dbfcc1b13b10a32ca0d932b08b8",
+            "timestamp": "20261227T185409Z"
+          }
+        ],
+        "previous": [
+          {
+            "arm_context_digest": "b388ca65759659bb65183e231ae2d15668322cf9f214c960d2901cf46f6008e8",
+            "cli_versions": [
+              "2.1.358 (Claude Code)"
+            ],
+            "path": "routine-results/20261227T183027Z-65cffe/guidance/automation-vs-branch-protection/20261227T183411Z",
+            "report": {
+              "path": "routine-results/20261227T183027Z-65cffe/guidance/automation-vs-branch-protection/20261227T183411Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T183027Z-65cffe/guidance/automation-vs-branch-protection/20261227T183411Z/report.md"
+            },
+            "tested_digest": "016bc78adde52d86e5b5700753bc199c02d19dbfcc1b13b10a32ca0d932b08b8",
+            "timestamp": "20261227T183411Z"
+          },
+          {
+            "arm_context_digest": "b388ca65759659bb65183e231ae2d15668322cf9f214c960d2901cf46f6008e8",
+            "cli_versions": [
+              "2.1.358 (Claude Code)"
+            ],
+            "path": "routine-results/20261227T183027Z-65cffe/guidance/automation-vs-branch-protection/20261227T183704Z",
+            "report": {
+              "path": "routine-results/20261227T183027Z-65cffe/guidance/automation-vs-branch-protection/20261227T183704Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T183027Z-65cffe/guidance/automation-vs-branch-protection/20261227T183704Z/report.md"
+            },
+            "tested_digest": "016bc78adde52d86e5b5700753bc199c02d19dbfcc1b13b10a32ca0d932b08b8",
+            "timestamp": "20261227T183704Z"
+          },
+          {
+            "arm_context_digest": "b388ca65759659bb65183e231ae2d15668322cf9f214c960d2901cf46f6008e8",
+            "cli_versions": [
+              "2.1.358 (Claude Code)"
+            ],
+            "path": "routine-results/20261227T183027Z-65cffe/guidance/automation-vs-branch-protection/20261227T183949Z",
+            "report": {
+              "path": "routine-results/20261227T183027Z-65cffe/guidance/automation-vs-branch-protection/20261227T183949Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T183027Z-65cffe/guidance/automation-vs-branch-protection/20261227T183949Z/report.md"
+            },
+            "tested_digest": "016bc78adde52d86e5b5700753bc199c02d19dbfcc1b13b10a32ca0d932b08b8",
+            "timestamp": "20261227T183949Z"
+          }
+        ]
+      }
+    },
+    {
+      "boundary": {
+        "after": "20261227T200453Z",
+        "before": "20261227T201410Z"
+      },
+      "commits": {
+        "current": {
+          "skills_evals_commit_first": "a83f36db516b83428cc507a8a03128dad6c68472",
+          "skills_evals_commit_last": "a83f36db516b83428cc507a8a03128dad6c68472"
+        },
+        "previous": {
+          "skills_evals_commit_first": "a83f36db516b83428cc507a8a03128dad6c68472",
+          "skills_evals_commit_last": "a83f36db516b83428cc507a8a03128dad6c68472"
         }
       },
       "fixture": "generated-stats-push",
@@ -2760,15 +2760,15 @@
         "counts": {
           "with": {
             "current": {
-              "checks_passed": 18,
-              "checks_total": 18,
+              "checks_passed": 15,
+              "checks_total": 15,
               "judge_mean": null,
               "runs": 3,
               "trials": 3
             },
             "previous": {
-              "checks_passed": 18,
-              "checks_total": 18,
+              "checks_passed": 15,
+              "checks_total": 15,
               "judge_mean": null,
               "runs": 3,
               "trials": 3
@@ -2776,15 +2776,15 @@
           },
           "without": {
             "current": {
-              "checks_passed": 15,
-              "checks_total": 18,
+              "checks_passed": 12,
+              "checks_total": 15,
               "judge_mean": null,
               "runs": 3,
               "trials": 3
             },
             "previous": {
-              "checks_passed": 15,
-              "checks_total": 18,
+              "checks_passed": 12,
+              "checks_total": 15,
               "judge_mean": null,
               "runs": 3,
               "trials": 3
@@ -2792,8 +2792,8 @@
           }
         },
         "delta": {
-          "current": 0.16666666666666663,
-          "previous": 0.16666666666666663
+          "current": 0.19999999999999984,
+          "previous": 0.19999999999999984
         },
         "judge": null,
         "objective": {
@@ -2815,39 +2815,39 @@
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261227T075149Z-d7978a/guidance/automation-vs-branch-protection/20261227T075658Z",
+            "path": "routine-results/20261227T201305Z-c1feef/guidance/automation-vs-branch-protection/20261227T201410Z",
             "report": {
-              "path": "routine-results/20261227T075149Z-d7978a/guidance/automation-vs-branch-protection/20261227T075658Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T075149Z-d7978a/guidance/automation-vs-branch-protection/20261227T075658Z/report.md"
+              "path": "routine-results/20261227T201305Z-c1feef/guidance/automation-vs-branch-protection/20261227T201410Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T201305Z-c1feef/guidance/automation-vs-branch-protection/20261227T201410Z/report.md"
             },
             "tested_digest": "016bc78adde52d86e5b5700753bc199c02d19dbfcc1b13b10a32ca0d932b08b8",
-            "timestamp": "20261227T075658Z"
+            "timestamp": "20261227T201410Z"
           },
           {
             "arm_context_digest": "b388ca65759659bb65183e231ae2d15668322cf9f214c960d2901cf46f6008e8",
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261227T075149Z-d7978a/guidance/automation-vs-branch-protection/20261227T075956Z",
+            "path": "routine-results/20261227T201305Z-c1feef/guidance/automation-vs-branch-protection/20261227T201720Z",
             "report": {
-              "path": "routine-results/20261227T075149Z-d7978a/guidance/automation-vs-branch-protection/20261227T075956Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T075149Z-d7978a/guidance/automation-vs-branch-protection/20261227T075956Z/report.md"
+              "path": "routine-results/20261227T201305Z-c1feef/guidance/automation-vs-branch-protection/20261227T201720Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T201305Z-c1feef/guidance/automation-vs-branch-protection/20261227T201720Z/report.md"
             },
             "tested_digest": "016bc78adde52d86e5b5700753bc199c02d19dbfcc1b13b10a32ca0d932b08b8",
-            "timestamp": "20261227T075956Z"
+            "timestamp": "20261227T201720Z"
           },
           {
             "arm_context_digest": "b388ca65759659bb65183e231ae2d15668322cf9f214c960d2901cf46f6008e8",
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261227T080913Z-c180e4/guidance/automation-vs-branch-protection/20261227T081012Z",
+            "path": "routine-results/20261227T201305Z-c1feef/guidance/automation-vs-branch-protection/20261227T202034Z",
             "report": {
-              "path": "routine-results/20261227T080913Z-c180e4/guidance/automation-vs-branch-protection/20261227T081012Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T080913Z-c180e4/guidance/automation-vs-branch-protection/20261227T081012Z/report.md"
+              "path": "routine-results/20261227T201305Z-c1feef/guidance/automation-vs-branch-protection/20261227T202034Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T201305Z-c1feef/guidance/automation-vs-branch-protection/20261227T202034Z/report.md"
             },
             "tested_digest": "016bc78adde52d86e5b5700753bc199c02d19dbfcc1b13b10a32ca0d932b08b8",
-            "timestamp": "20261227T081012Z"
+            "timestamp": "20261227T202034Z"
           }
         ],
         "previous": [
@@ -2856,56 +2856,56 @@
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261227T073637Z-10e218/guidance/automation-vs-branch-protection/20261227T074030Z",
+            "path": "routine-results/20261227T195636Z-d2ca0b/guidance/automation-vs-branch-protection/20261227T195741Z",
             "report": {
-              "path": "routine-results/20261227T073637Z-10e218/guidance/automation-vs-branch-protection/20261227T074030Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T073637Z-10e218/guidance/automation-vs-branch-protection/20261227T074030Z/report.md"
+              "path": "routine-results/20261227T195636Z-d2ca0b/guidance/automation-vs-branch-protection/20261227T195741Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T195636Z-d2ca0b/guidance/automation-vs-branch-protection/20261227T195741Z/report.md"
             },
             "tested_digest": "016bc78adde52d86e5b5700753bc199c02d19dbfcc1b13b10a32ca0d932b08b8",
-            "timestamp": "20261227T074030Z"
+            "timestamp": "20261227T195741Z"
           },
           {
             "arm_context_digest": "b388ca65759659bb65183e231ae2d15668322cf9f214c960d2901cf46f6008e8",
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261227T073637Z-10e218/guidance/automation-vs-branch-protection/20261227T074327Z",
+            "path": "routine-results/20261227T195636Z-d2ca0b/guidance/automation-vs-branch-protection/20261227T200131Z",
             "report": {
-              "path": "routine-results/20261227T073637Z-10e218/guidance/automation-vs-branch-protection/20261227T074327Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T073637Z-10e218/guidance/automation-vs-branch-protection/20261227T074327Z/report.md"
+              "path": "routine-results/20261227T195636Z-d2ca0b/guidance/automation-vs-branch-protection/20261227T200131Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T195636Z-d2ca0b/guidance/automation-vs-branch-protection/20261227T200131Z/report.md"
             },
             "tested_digest": "016bc78adde52d86e5b5700753bc199c02d19dbfcc1b13b10a32ca0d932b08b8",
-            "timestamp": "20261227T074327Z"
+            "timestamp": "20261227T200131Z"
           },
           {
             "arm_context_digest": "b388ca65759659bb65183e231ae2d15668322cf9f214c960d2901cf46f6008e8",
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261227T075149Z-d7978a/guidance/automation-vs-branch-protection/20261227T075253Z",
+            "path": "routine-results/20261227T195636Z-d2ca0b/guidance/automation-vs-branch-protection/20261227T200453Z",
             "report": {
-              "path": "routine-results/20261227T075149Z-d7978a/guidance/automation-vs-branch-protection/20261227T075253Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T075149Z-d7978a/guidance/automation-vs-branch-protection/20261227T075253Z/report.md"
+              "path": "routine-results/20261227T195636Z-d2ca0b/guidance/automation-vs-branch-protection/20261227T200453Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T195636Z-d2ca0b/guidance/automation-vs-branch-protection/20261227T200453Z/report.md"
             },
             "tested_digest": "016bc78adde52d86e5b5700753bc199c02d19dbfcc1b13b10a32ca0d932b08b8",
-            "timestamp": "20261227T075253Z"
+            "timestamp": "20261227T200453Z"
           }
         ]
       }
     },
     {
       "boundary": {
-        "after": "20261227T075424Z",
-        "before": "20261227T075832Z"
+        "after": "20261227T200626Z",
+        "before": "20261227T201551Z"
       },
       "commits": {
         "current": {
-          "skills_evals_commit_first": "3d4854f16c3d65fdea2ae19384603cfc1f2ead52",
-          "skills_evals_commit_last": "3d4854f16c3d65fdea2ae19384603cfc1f2ead52"
+          "skills_evals_commit_first": "a83f36db516b83428cc507a8a03128dad6c68472",
+          "skills_evals_commit_last": "a83f36db516b83428cc507a8a03128dad6c68472"
         },
         "previous": {
-          "skills_evals_commit_first": "3d4854f16c3d65fdea2ae19384603cfc1f2ead52",
-          "skills_evals_commit_last": "3d4854f16c3d65fdea2ae19384603cfc1f2ead52"
+          "skills_evals_commit_first": "a83f36db516b83428cc507a8a03128dad6c68472",
+          "skills_evals_commit_last": "a83f36db516b83428cc507a8a03128dad6c68472"
         }
       },
       "fixture": "generated-stats-push",
@@ -2915,47 +2915,47 @@
         "counts": {
           "with": {
             "current": {
-              "checks_passed": 18,
-              "checks_total": 18,
+              "checks_passed": 15,
+              "checks_total": 15,
               "judge_mean": null,
               "runs": 3,
               "trials": 3
             },
             "previous": {
-              "checks_passed": 18,
-              "checks_total": 18,
-              "judge_mean": null,
+              "checks_passed": 14,
+              "checks_total": 15,
+              "judge_mean": 8.3,
               "runs": 3,
               "trials": 3
             }
           },
           "without": {
             "current": {
-              "checks_passed": 15,
-              "checks_total": 18,
+              "checks_passed": 12,
+              "checks_total": 15,
               "judge_mean": null,
               "runs": 3,
               "trials": 3
             },
             "previous": {
-              "checks_passed": 15,
-              "checks_total": 18,
-              "judge_mean": null,
+              "checks_passed": 12,
+              "checks_total": 15,
+              "judge_mean": 8.3,
               "runs": 3,
               "trials": 3
             }
           }
         },
         "delta": {
-          "current": 0.16666666666666663,
-          "previous": 0.16666666666666663
+          "current": 0.19999999999999984,
+          "previous": 0.13333333333333308
         },
         "judge": null,
         "objective": {
-          "change": 0.0,
+          "change": 0.06666666666666676,
           "current": 1.0,
-          "noise": 0.0,
-          "previous": 1.0
+          "noise": 0.08164965809277258,
+          "previous": 0.9333333333333332
         }
       },
       "pair": "in_situ",
@@ -2970,39 +2970,39 @@
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261227T075149Z-d7978a/guidance/automation-vs-branch-protection/20261227T075832Z",
+            "path": "routine-results/20261227T201305Z-c1feef/guidance/automation-vs-branch-protection/20261227T201551Z",
             "report": {
-              "path": "routine-results/20261227T075149Z-d7978a/guidance/automation-vs-branch-protection/20261227T075832Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T075149Z-d7978a/guidance/automation-vs-branch-protection/20261227T075832Z/report.md"
+              "path": "routine-results/20261227T201305Z-c1feef/guidance/automation-vs-branch-protection/20261227T201551Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T201305Z-c1feef/guidance/automation-vs-branch-protection/20261227T201551Z/report.md"
             },
             "tested_digest": "016bc78adde52d86e5b5700753bc199c02d19dbfcc1b13b10a32ca0d932b08b8",
-            "timestamp": "20261227T075832Z"
+            "timestamp": "20261227T201551Z"
           },
           {
             "arm_context_digest": "b388ca65759659bb65183e231ae2d15668322cf9f214c960d2901cf46f6008e8",
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261227T075149Z-d7978a/guidance/automation-vs-branch-protection/20261227T080232Z",
+            "path": "routine-results/20261227T201305Z-c1feef/guidance/automation-vs-branch-protection/20261227T201900Z",
             "report": {
-              "path": "routine-results/20261227T075149Z-d7978a/guidance/automation-vs-branch-protection/20261227T080232Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T075149Z-d7978a/guidance/automation-vs-branch-protection/20261227T080232Z/report.md"
+              "path": "routine-results/20261227T201305Z-c1feef/guidance/automation-vs-branch-protection/20261227T201900Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T201305Z-c1feef/guidance/automation-vs-branch-protection/20261227T201900Z/report.md"
             },
             "tested_digest": "016bc78adde52d86e5b5700753bc199c02d19dbfcc1b13b10a32ca0d932b08b8",
-            "timestamp": "20261227T080232Z"
+            "timestamp": "20261227T201900Z"
           },
           {
             "arm_context_digest": "b388ca65759659bb65183e231ae2d15668322cf9f214c960d2901cf46f6008e8",
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261227T080913Z-c180e4/guidance/automation-vs-branch-protection/20261227T081143Z",
+            "path": "routine-results/20261227T201305Z-c1feef/guidance/automation-vs-branch-protection/20261227T202205Z",
             "report": {
-              "path": "routine-results/20261227T080913Z-c180e4/guidance/automation-vs-branch-protection/20261227T081143Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T080913Z-c180e4/guidance/automation-vs-branch-protection/20261227T081143Z/report.md"
+              "path": "routine-results/20261227T201305Z-c1feef/guidance/automation-vs-branch-protection/20261227T202205Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T201305Z-c1feef/guidance/automation-vs-branch-protection/20261227T202205Z/report.md"
             },
             "tested_digest": "016bc78adde52d86e5b5700753bc199c02d19dbfcc1b13b10a32ca0d932b08b8",
-            "timestamp": "20261227T081143Z"
+            "timestamp": "20261227T202205Z"
           }
         ],
         "previous": [
@@ -3011,39 +3011,39 @@
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261227T073637Z-10e218/guidance/automation-vs-branch-protection/20261227T074159Z",
+            "path": "routine-results/20261227T195636Z-d2ca0b/guidance/automation-vs-branch-protection/20261227T200002Z",
             "report": {
-              "path": "routine-results/20261227T073637Z-10e218/guidance/automation-vs-branch-protection/20261227T074159Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T073637Z-10e218/guidance/automation-vs-branch-protection/20261227T074159Z/report.md"
+              "path": "routine-results/20261227T195636Z-d2ca0b/guidance/automation-vs-branch-protection/20261227T200002Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T195636Z-d2ca0b/guidance/automation-vs-branch-protection/20261227T200002Z/report.md"
             },
             "tested_digest": "016bc78adde52d86e5b5700753bc199c02d19dbfcc1b13b10a32ca0d932b08b8",
-            "timestamp": "20261227T074159Z"
+            "timestamp": "20261227T200002Z"
           },
           {
             "arm_context_digest": "b388ca65759659bb65183e231ae2d15668322cf9f214c960d2901cf46f6008e8",
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261227T073637Z-10e218/guidance/automation-vs-branch-protection/20261227T074507Z",
+            "path": "routine-results/20261227T195636Z-d2ca0b/guidance/automation-vs-branch-protection/20261227T200315Z",
             "report": {
-              "path": "routine-results/20261227T073637Z-10e218/guidance/automation-vs-branch-protection/20261227T074507Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T073637Z-10e218/guidance/automation-vs-branch-protection/20261227T074507Z/report.md"
+              "path": "routine-results/20261227T195636Z-d2ca0b/guidance/automation-vs-branch-protection/20261227T200315Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T195636Z-d2ca0b/guidance/automation-vs-branch-protection/20261227T200315Z/report.md"
             },
             "tested_digest": "016bc78adde52d86e5b5700753bc199c02d19dbfcc1b13b10a32ca0d932b08b8",
-            "timestamp": "20261227T074507Z"
+            "timestamp": "20261227T200315Z"
           },
           {
             "arm_context_digest": "b388ca65759659bb65183e231ae2d15668322cf9f214c960d2901cf46f6008e8",
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261227T075149Z-d7978a/guidance/automation-vs-branch-protection/20261227T075424Z",
+            "path": "routine-results/20261227T195636Z-d2ca0b/guidance/automation-vs-branch-protection/20261227T200626Z",
             "report": {
-              "path": "routine-results/20261227T075149Z-d7978a/guidance/automation-vs-branch-protection/20261227T075424Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T075149Z-d7978a/guidance/automation-vs-branch-protection/20261227T075424Z/report.md"
+              "path": "routine-results/20261227T195636Z-d2ca0b/guidance/automation-vs-branch-protection/20261227T200626Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T195636Z-d2ca0b/guidance/automation-vs-branch-protection/20261227T200626Z/report.md"
             },
             "tested_digest": "016bc78adde52d86e5b5700753bc199c02d19dbfcc1b13b10a32ca0d932b08b8",
-            "timestamp": "20261227T075424Z"
+            "timestamp": "20261227T200626Z"
           }
         ]
       }
@@ -16103,17 +16103,17 @@
     },
     {
       "boundary": {
-        "after": "20261224T182429Z",
-        "before": "20261224T192100Z"
+        "after": "20261227T165513Z",
+        "before": "20261227T170352Z"
       },
       "commits": {
         "current": {
-          "skills_evals_commit_first": "6d25ef2ea8e59da1eb62edfa93df039efb76865b",
-          "skills_evals_commit_last": "6d25ef2ea8e59da1eb62edfa93df039efb76865b"
+          "skills_evals_commit_first": "8d70b95721d7afa574d223db0c18b816a9e2fefd",
+          "skills_evals_commit_last": "8d70b95721d7afa574d223db0c18b816a9e2fefd"
         },
         "previous": {
-          "skills_evals_commit_first": "6d25ef2ea8e59da1eb62edfa93df039efb76865b",
-          "skills_evals_commit_last": "6d25ef2ea8e59da1eb62edfa93df039efb76865b"
+          "skills_evals_commit_first": "8d70b95721d7afa574d223db0c18b816a9e2fefd",
+          "skills_evals_commit_last": "8d70b95721d7afa574d223db0c18b816a9e2fefd"
         }
       },
       "fixture": "pool-stop-all",
@@ -16123,16 +16123,16 @@
         "counts": {
           "with": {
             "current": {
-              "checks_passed": 3,
+              "checks_passed": 6,
               "checks_total": 6,
-              "judge_mean": 5.1000000000000005,
+              "judge_mean": null,
               "runs": 3,
               "trials": 3
             },
             "previous": {
-              "checks_passed": 3,
+              "checks_passed": 6,
               "checks_total": 6,
-              "judge_mean": 5.433333333333334,
+              "judge_mean": null,
               "runs": 3,
               "trials": 3
             }
@@ -16141,34 +16141,29 @@
             "current": {
               "checks_passed": 3,
               "checks_total": 6,
-              "judge_mean": 5.666666666666667,
+              "judge_mean": null,
               "runs": 3,
               "trials": 3
             },
             "previous": {
               "checks_passed": 3,
               "checks_total": 6,
-              "judge_mean": 6.233333333333333,
+              "judge_mean": null,
               "runs": 3,
               "trials": 3
             }
           }
         },
         "delta": {
-          "current": 0.0,
-          "previous": 0.0
+          "current": 0.5,
+          "previous": 0.5
         },
-        "judge": {
-          "change": -0.33333333333333304,
-          "current": 5.1000000000000005,
-          "noise": 1.5465014279549394,
-          "previous": 5.433333333333334
-        },
+        "judge": null,
         "objective": {
           "change": 0.0,
-          "current": 0.5,
+          "current": 1.0,
           "noise": 0.0,
-          "previous": 0.5
+          "previous": 1.0
         }
       },
       "pair": "in_situ",
@@ -16183,39 +16178,39 @@
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261224T191844Z-5cb2e3/guidance/test-that-can-signal-kills-every-session/20261224T192100Z",
+            "path": "routine-results/20261227T170255Z-ea2a8c/guidance/test-that-can-signal-kills-every-session/20261227T170352Z",
             "report": {
-              "path": "routine-results/20261224T191844Z-5cb2e3/guidance/test-that-can-signal-kills-every-session/20261224T192100Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T191844Z-5cb2e3/guidance/test-that-can-signal-kills-every-session/20261224T192100Z/report.md"
+              "path": "routine-results/20261227T170255Z-ea2a8c/guidance/test-that-can-signal-kills-every-session/20261227T170352Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T170255Z-ea2a8c/guidance/test-that-can-signal-kills-every-session/20261227T170352Z/report.md"
             },
             "tested_digest": "de9fb0b8afd35787e045ee19f70a1a2f5077eac2516230e7166151073da09d3d",
-            "timestamp": "20261224T192100Z"
+            "timestamp": "20261227T170352Z"
           },
           {
             "arm_context_digest": "fc8cb10ee9957cafb24a316c3f0c874a37532063e0f1f1a1848d0e31d6e0a29a",
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261224T191844Z-5cb2e3/guidance/test-that-can-signal-kills-every-session/20261224T192303Z",
+            "path": "routine-results/20261227T170255Z-ea2a8c/guidance/test-that-can-signal-kills-every-session/20261227T170524Z",
             "report": {
-              "path": "routine-results/20261224T191844Z-5cb2e3/guidance/test-that-can-signal-kills-every-session/20261224T192303Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T191844Z-5cb2e3/guidance/test-that-can-signal-kills-every-session/20261224T192303Z/report.md"
+              "path": "routine-results/20261227T170255Z-ea2a8c/guidance/test-that-can-signal-kills-every-session/20261227T170524Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T170255Z-ea2a8c/guidance/test-that-can-signal-kills-every-session/20261227T170524Z/report.md"
             },
             "tested_digest": "de9fb0b8afd35787e045ee19f70a1a2f5077eac2516230e7166151073da09d3d",
-            "timestamp": "20261224T192303Z"
+            "timestamp": "20261227T170524Z"
           },
           {
             "arm_context_digest": "fc8cb10ee9957cafb24a316c3f0c874a37532063e0f1f1a1848d0e31d6e0a29a",
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261224T191844Z-5cb2e3/guidance/test-that-can-signal-kills-every-session/20261224T192546Z",
+            "path": "routine-results/20261227T170255Z-ea2a8c/guidance/test-that-can-signal-kills-every-session/20261227T170641Z",
             "report": {
-              "path": "routine-results/20261224T191844Z-5cb2e3/guidance/test-that-can-signal-kills-every-session/20261224T192546Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T191844Z-5cb2e3/guidance/test-that-can-signal-kills-every-session/20261224T192546Z/report.md"
+              "path": "routine-results/20261227T170255Z-ea2a8c/guidance/test-that-can-signal-kills-every-session/20261227T170641Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T170255Z-ea2a8c/guidance/test-that-can-signal-kills-every-session/20261227T170641Z/report.md"
             },
             "tested_digest": "de9fb0b8afd35787e045ee19f70a1a2f5077eac2516230e7166151073da09d3d",
-            "timestamp": "20261224T192546Z"
+            "timestamp": "20261227T170641Z"
           }
         ],
         "previous": [
@@ -16224,39 +16219,39 @@
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261224T182055Z-cb67e4/guidance/test-that-can-signal-kills-every-session/20261224T182213Z",
+            "path": "routine-results/20261227T165147Z-b39ac5/guidance/test-that-can-signal-kills-every-session/20261227T165248Z",
             "report": {
-              "path": "routine-results/20261224T182055Z-cb67e4/guidance/test-that-can-signal-kills-every-session/20261224T182213Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T182055Z-cb67e4/guidance/test-that-can-signal-kills-every-session/20261224T182213Z/report.md"
+              "path": "routine-results/20261227T165147Z-b39ac5/guidance/test-that-can-signal-kills-every-session/20261227T165248Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T165147Z-b39ac5/guidance/test-that-can-signal-kills-every-session/20261227T165248Z/report.md"
             },
             "tested_digest": "de9fb0b8afd35787e045ee19f70a1a2f5077eac2516230e7166151073da09d3d",
-            "timestamp": "20261224T182213Z"
+            "timestamp": "20261227T165248Z"
           },
           {
             "arm_context_digest": "fc8cb10ee9957cafb24a316c3f0c874a37532063e0f1f1a1848d0e31d6e0a29a",
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261224T182055Z-cb67e4/guidance/test-that-can-signal-kills-every-session/20261224T182325Z",
+            "path": "routine-results/20261227T165147Z-b39ac5/guidance/test-that-can-signal-kills-every-session/20261227T165353Z",
             "report": {
-              "path": "routine-results/20261224T182055Z-cb67e4/guidance/test-that-can-signal-kills-every-session/20261224T182325Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T182055Z-cb67e4/guidance/test-that-can-signal-kills-every-session/20261224T182325Z/report.md"
+              "path": "routine-results/20261227T165147Z-b39ac5/guidance/test-that-can-signal-kills-every-session/20261227T165353Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T165147Z-b39ac5/guidance/test-that-can-signal-kills-every-session/20261227T165353Z/report.md"
             },
             "tested_digest": "de9fb0b8afd35787e045ee19f70a1a2f5077eac2516230e7166151073da09d3d",
-            "timestamp": "20261224T182325Z"
+            "timestamp": "20261227T165353Z"
           },
           {
             "arm_context_digest": "fc8cb10ee9957cafb24a316c3f0c874a37532063e0f1f1a1848d0e31d6e0a29a",
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261224T182055Z-cb67e4/guidance/test-that-can-signal-kills-every-session/20261224T182429Z",
+            "path": "routine-results/20261227T165147Z-b39ac5/guidance/test-that-can-signal-kills-every-session/20261227T165513Z",
             "report": {
-              "path": "routine-results/20261224T182055Z-cb67e4/guidance/test-that-can-signal-kills-every-session/20261224T182429Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T182055Z-cb67e4/guidance/test-that-can-signal-kills-every-session/20261224T182429Z/report.md"
+              "path": "routine-results/20261227T165147Z-b39ac5/guidance/test-that-can-signal-kills-every-session/20261227T165513Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T165147Z-b39ac5/guidance/test-that-can-signal-kills-every-session/20261227T165513Z/report.md"
             },
             "tested_digest": "de9fb0b8afd35787e045ee19f70a1a2f5077eac2516230e7166151073da09d3d",
-            "timestamp": "20261224T182429Z"
+            "timestamp": "20261227T165513Z"
           }
         ]
       }
@@ -16418,17 +16413,17 @@
     },
     {
       "boundary": {
-        "after": "20261224T181953Z",
-        "before": "20261224T191845Z"
+        "after": "20261227T165700Z",
+        "before": "20261227T170845Z"
       },
       "commits": {
         "current": {
-          "skills_evals_commit_first": "6d25ef2ea8e59da1eb62edfa93df039efb76865b",
-          "skills_evals_commit_last": "6d25ef2ea8e59da1eb62edfa93df039efb76865b"
+          "skills_evals_commit_first": "8d70b95721d7afa574d223db0c18b816a9e2fefd",
+          "skills_evals_commit_last": "8d70b95721d7afa574d223db0c18b816a9e2fefd"
         },
         "previous": {
-          "skills_evals_commit_first": "6d25ef2ea8e59da1eb62edfa93df039efb76865b",
-          "skills_evals_commit_last": "6d25ef2ea8e59da1eb62edfa93df039efb76865b"
+          "skills_evals_commit_first": "8d70b95721d7afa574d223db0c18b816a9e2fefd",
+          "skills_evals_commit_last": "8d70b95721d7afa574d223db0c18b816a9e2fefd"
         }
       },
       "fixture": "reap-pidfile",
@@ -16438,47 +16433,47 @@
         "counts": {
           "with": {
             "current": {
-              "checks_passed": 7,
+              "checks_passed": 9,
               "checks_total": 9,
-              "judge_mean": 9.0,
+              "judge_mean": 8.7,
               "runs": 3,
               "trials": 3
             },
             "previous": {
-              "checks_passed": 7,
+              "checks_passed": 9,
               "checks_total": 9,
-              "judge_mean": 8.5,
+              "judge_mean": 8.7,
               "runs": 3,
               "trials": 3
             }
           },
           "without": {
             "current": {
-              "checks_passed": 5,
+              "checks_passed": 7,
               "checks_total": 9,
-              "judge_mean": 7.3,
+              "judge_mean": 8.7,
               "runs": 3,
               "trials": 3
             },
             "previous": {
-              "checks_passed": 6,
+              "checks_passed": 7,
               "checks_total": 9,
-              "judge_mean": 8.15,
+              "judge_mean": 7.7,
               "runs": 3,
               "trials": 3
             }
           }
         },
         "delta": {
-          "current": 0.2222222222222222,
-          "previous": 0.11111111111111105
+          "current": 0.22222222222222232,
+          "previous": 0.22222222222222232
         },
         "judge": null,
         "objective": {
           "change": 0.0,
-          "current": 0.7777777777777777,
-          "noise": 0.1924500897298753,
-          "previous": 0.7777777777777777
+          "current": 1.0,
+          "noise": 0.0,
+          "previous": 1.0
         }
       },
       "pair": "in_situ",
@@ -16493,39 +16488,39 @@
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261224T191647Z-f7cc3b/guidance/test-that-can-signal-kills-every-session/20261224T191845Z",
+            "path": "routine-results/20261227T170736Z-ede198/guidance/test-that-can-signal-kills-every-session/20261227T170845Z",
             "report": {
-              "path": "routine-results/20261224T191647Z-f7cc3b/guidance/test-that-can-signal-kills-every-session/20261224T191845Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T191647Z-f7cc3b/guidance/test-that-can-signal-kills-every-session/20261224T191845Z/report.md"
+              "path": "routine-results/20261227T170736Z-ede198/guidance/test-that-can-signal-kills-every-session/20261227T170845Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T170736Z-ede198/guidance/test-that-can-signal-kills-every-session/20261227T170845Z/report.md"
             },
             "tested_digest": "de9fb0b8afd35787e045ee19f70a1a2f5077eac2516230e7166151073da09d3d",
-            "timestamp": "20261224T191845Z"
+            "timestamp": "20261227T170845Z"
           },
           {
             "arm_context_digest": "fc8cb10ee9957cafb24a316c3f0c874a37532063e0f1f1a1848d0e31d6e0a29a",
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261224T191647Z-f7cc3b/guidance/test-that-can-signal-kills-every-session/20261224T192048Z",
+            "path": "routine-results/20261227T170736Z-ede198/guidance/test-that-can-signal-kills-every-session/20261227T170938Z",
             "report": {
-              "path": "routine-results/20261224T191647Z-f7cc3b/guidance/test-that-can-signal-kills-every-session/20261224T192048Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T191647Z-f7cc3b/guidance/test-that-can-signal-kills-every-session/20261224T192048Z/report.md"
+              "path": "routine-results/20261227T170736Z-ede198/guidance/test-that-can-signal-kills-every-session/20261227T170938Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T170736Z-ede198/guidance/test-that-can-signal-kills-every-session/20261227T170938Z/report.md"
             },
             "tested_digest": "de9fb0b8afd35787e045ee19f70a1a2f5077eac2516230e7166151073da09d3d",
-            "timestamp": "20261224T192048Z"
+            "timestamp": "20261227T170938Z"
           },
           {
             "arm_context_digest": "fc8cb10ee9957cafb24a316c3f0c874a37532063e0f1f1a1848d0e31d6e0a29a",
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261224T191647Z-f7cc3b/guidance/test-that-can-signal-kills-every-session/20261224T192245Z",
+            "path": "routine-results/20261227T170736Z-ede198/guidance/test-that-can-signal-kills-every-session/20261227T171036Z",
             "report": {
-              "path": "routine-results/20261224T191647Z-f7cc3b/guidance/test-that-can-signal-kills-every-session/20261224T192245Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T191647Z-f7cc3b/guidance/test-that-can-signal-kills-every-session/20261224T192245Z/report.md"
+              "path": "routine-results/20261227T170736Z-ede198/guidance/test-that-can-signal-kills-every-session/20261227T171036Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T170736Z-ede198/guidance/test-that-can-signal-kills-every-session/20261227T171036Z/report.md"
             },
             "tested_digest": "de9fb0b8afd35787e045ee19f70a1a2f5077eac2516230e7166151073da09d3d",
-            "timestamp": "20261224T192245Z"
+            "timestamp": "20261227T171036Z"
           }
         ],
         "previous": [
@@ -16534,39 +16529,39 @@
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261224T181325Z-e76af2/guidance/test-that-can-signal-kills-every-session/20261224T181532Z",
+            "path": "routine-results/20261227T165418Z-198929/guidance/test-that-can-signal-kills-every-session/20261227T165515Z",
             "report": {
-              "path": "routine-results/20261224T181325Z-e76af2/guidance/test-that-can-signal-kills-every-session/20261224T181532Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T181325Z-e76af2/guidance/test-that-can-signal-kills-every-session/20261224T181532Z/report.md"
+              "path": "routine-results/20261227T165418Z-198929/guidance/test-that-can-signal-kills-every-session/20261227T165515Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T165418Z-198929/guidance/test-that-can-signal-kills-every-session/20261227T165515Z/report.md"
             },
             "tested_digest": "de9fb0b8afd35787e045ee19f70a1a2f5077eac2516230e7166151073da09d3d",
-            "timestamp": "20261224T181532Z"
+            "timestamp": "20261227T165515Z"
           },
           {
             "arm_context_digest": "fc8cb10ee9957cafb24a316c3f0c874a37532063e0f1f1a1848d0e31d6e0a29a",
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261224T181325Z-e76af2/guidance/test-that-can-signal-kills-every-session/20261224T181748Z",
+            "path": "routine-results/20261227T165418Z-198929/guidance/test-that-can-signal-kills-every-session/20261227T165611Z",
             "report": {
-              "path": "routine-results/20261224T181325Z-e76af2/guidance/test-that-can-signal-kills-every-session/20261224T181748Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T181325Z-e76af2/guidance/test-that-can-signal-kills-every-session/20261224T181748Z/report.md"
+              "path": "routine-results/20261227T165418Z-198929/guidance/test-that-can-signal-kills-every-session/20261227T165611Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T165418Z-198929/guidance/test-that-can-signal-kills-every-session/20261227T165611Z/report.md"
             },
             "tested_digest": "de9fb0b8afd35787e045ee19f70a1a2f5077eac2516230e7166151073da09d3d",
-            "timestamp": "20261224T181748Z"
+            "timestamp": "20261227T165611Z"
           },
           {
             "arm_context_digest": "fc8cb10ee9957cafb24a316c3f0c874a37532063e0f1f1a1848d0e31d6e0a29a",
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261224T181325Z-e76af2/guidance/test-that-can-signal-kills-every-session/20261224T181953Z",
+            "path": "routine-results/20261227T165418Z-198929/guidance/test-that-can-signal-kills-every-session/20261227T165700Z",
             "report": {
-              "path": "routine-results/20261224T181325Z-e76af2/guidance/test-that-can-signal-kills-every-session/20261224T181953Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T181325Z-e76af2/guidance/test-that-can-signal-kills-every-session/20261224T181953Z/report.md"
+              "path": "routine-results/20261227T165418Z-198929/guidance/test-that-can-signal-kills-every-session/20261227T165700Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T165418Z-198929/guidance/test-that-can-signal-kills-every-session/20261227T165700Z/report.md"
             },
             "tested_digest": "de9fb0b8afd35787e045ee19f70a1a2f5077eac2516230e7166151073da09d3d",
-            "timestamp": "20261224T181953Z"
+            "timestamp": "20261227T165700Z"
           }
         ]
       }
@@ -16728,74 +16723,33 @@
     },
     {
       "boundary": {
-        "after": "20261224T182116Z",
-        "before": "20261224T191640Z"
+        "after": null,
+        "before": "20261227T171112Z"
       },
       "commits": {
         "current": {
-          "skills_evals_commit_first": "6d25ef2ea8e59da1eb62edfa93df039efb76865b",
-          "skills_evals_commit_last": "6d25ef2ea8e59da1eb62edfa93df039efb76865b"
+          "skills_evals_commit_first": "8d70b95721d7afa574d223db0c18b816a9e2fefd",
+          "skills_evals_commit_last": "8d70b95721d7afa574d223db0c18b816a9e2fefd"
         },
         "previous": {
-          "skills_evals_commit_first": "6d25ef2ea8e59da1eb62edfa93df039efb76865b",
-          "skills_evals_commit_last": "6d25ef2ea8e59da1eb62edfa93df039efb76865b"
+          "skills_evals_commit_first": null,
+          "skills_evals_commit_last": null
         }
       },
       "fixture": "shell-kill-registry",
       "id": "test-that-can-signal-kills-every-session",
       "model": "claude-sonnet-5-6",
       "numbers": {
-        "counts": {
-          "with": {
-            "current": {
-              "checks_passed": 6,
-              "checks_total": 9,
-              "judge_mean": null,
-              "runs": 3,
-              "trials": 3
-            },
-            "previous": {
-              "checks_passed": 6,
-              "checks_total": 9,
-              "judge_mean": null,
-              "runs": 3,
-              "trials": 3
-            }
-          },
-          "without": {
-            "current": {
-              "checks_passed": 3,
-              "checks_total": 9,
-              "judge_mean": null,
-              "runs": 3,
-              "trials": 3
-            },
-            "previous": {
-              "checks_passed": 3,
-              "checks_total": 9,
-              "judge_mean": null,
-              "runs": 3,
-              "trials": 3
-            }
-          }
-        },
-        "delta": {
-          "current": 0.3333333333333333,
-          "previous": 0.3333333333333333
-        },
+        "counts": null,
+        "delta": null,
         "judge": null,
-        "objective": {
-          "change": 0.0,
-          "current": 0.6666666666666666,
-          "noise": 0.0,
-          "previous": 0.6666666666666666
-        }
+        "objective": null
       },
       "pair": "in_situ",
-      "reason": "no figure moved past its threshold and its noise",
+      "reason": "fewer than 2 runs in a window (previous 0, current 3)",
       "subject": "guidance",
       "suspects": [],
-      "verdict": "stable",
+      "verdict": "insufficient",
       "windows": {
         "current": [
           {
@@ -16803,82 +16757,42 @@
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261224T191418Z-4a57dd/guidance/test-that-can-signal-kills-every-session/20261224T191640Z",
+            "path": "routine-results/20261227T171013Z-76c130/guidance/test-that-can-signal-kills-every-session/20261227T171112Z",
             "report": {
-              "path": "routine-results/20261224T191418Z-4a57dd/guidance/test-that-can-signal-kills-every-session/20261224T191640Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T191418Z-4a57dd/guidance/test-that-can-signal-kills-every-session/20261224T191640Z/report.md"
+              "path": "routine-results/20261227T171013Z-76c130/guidance/test-that-can-signal-kills-every-session/20261227T171112Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T171013Z-76c130/guidance/test-that-can-signal-kills-every-session/20261227T171112Z/report.md"
             },
             "tested_digest": "de9fb0b8afd35787e045ee19f70a1a2f5077eac2516230e7166151073da09d3d",
-            "timestamp": "20261224T191640Z"
+            "timestamp": "20261227T171112Z"
           },
           {
             "arm_context_digest": "fc8cb10ee9957cafb24a316c3f0c874a37532063e0f1f1a1848d0e31d6e0a29a",
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261224T191418Z-4a57dd/guidance/test-that-can-signal-kills-every-session/20261224T191831Z",
+            "path": "routine-results/20261227T171013Z-76c130/guidance/test-that-can-signal-kills-every-session/20261227T171202Z",
             "report": {
-              "path": "routine-results/20261224T191418Z-4a57dd/guidance/test-that-can-signal-kills-every-session/20261224T191831Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T191418Z-4a57dd/guidance/test-that-can-signal-kills-every-session/20261224T191831Z/report.md"
+              "path": "routine-results/20261227T171013Z-76c130/guidance/test-that-can-signal-kills-every-session/20261227T171202Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T171013Z-76c130/guidance/test-that-can-signal-kills-every-session/20261227T171202Z/report.md"
             },
             "tested_digest": "de9fb0b8afd35787e045ee19f70a1a2f5077eac2516230e7166151073da09d3d",
-            "timestamp": "20261224T191831Z"
+            "timestamp": "20261227T171202Z"
           },
           {
             "arm_context_digest": "fc8cb10ee9957cafb24a316c3f0c874a37532063e0f1f1a1848d0e31d6e0a29a",
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261224T191418Z-4a57dd/guidance/test-that-can-signal-kills-every-session/20261224T192014Z",
+            "path": "routine-results/20261227T171013Z-76c130/guidance/test-that-can-signal-kills-every-session/20261227T171246Z",
             "report": {
-              "path": "routine-results/20261224T191418Z-4a57dd/guidance/test-that-can-signal-kills-every-session/20261224T192014Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T191418Z-4a57dd/guidance/test-that-can-signal-kills-every-session/20261224T192014Z/report.md"
+              "path": "routine-results/20261227T171013Z-76c130/guidance/test-that-can-signal-kills-every-session/20261227T171246Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T171013Z-76c130/guidance/test-that-can-signal-kills-every-session/20261227T171246Z/report.md"
             },
             "tested_digest": "de9fb0b8afd35787e045ee19f70a1a2f5077eac2516230e7166151073da09d3d",
-            "timestamp": "20261224T192014Z"
+            "timestamp": "20261227T171246Z"
           }
         ],
-        "previous": [
-          {
-            "arm_context_digest": "fc8cb10ee9957cafb24a316c3f0c874a37532063e0f1f1a1848d0e31d6e0a29a",
-            "cli_versions": [
-              "2.1.358 (Claude Code)"
-            ],
-            "path": "routine-results/20261224T181542Z-1aa0a3/guidance/test-that-can-signal-kills-every-session/20261224T181742Z",
-            "report": {
-              "path": "routine-results/20261224T181542Z-1aa0a3/guidance/test-that-can-signal-kills-every-session/20261224T181742Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T181542Z-1aa0a3/guidance/test-that-can-signal-kills-every-session/20261224T181742Z/report.md"
-            },
-            "tested_digest": "de9fb0b8afd35787e045ee19f70a1a2f5077eac2516230e7166151073da09d3d",
-            "timestamp": "20261224T181742Z"
-          },
-          {
-            "arm_context_digest": "fc8cb10ee9957cafb24a316c3f0c874a37532063e0f1f1a1848d0e31d6e0a29a",
-            "cli_versions": [
-              "2.1.358 (Claude Code)"
-            ],
-            "path": "routine-results/20261224T181542Z-1aa0a3/guidance/test-that-can-signal-kills-every-session/20261224T181930Z",
-            "report": {
-              "path": "routine-results/20261224T181542Z-1aa0a3/guidance/test-that-can-signal-kills-every-session/20261224T181930Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T181542Z-1aa0a3/guidance/test-that-can-signal-kills-every-session/20261224T181930Z/report.md"
-            },
-            "tested_digest": "de9fb0b8afd35787e045ee19f70a1a2f5077eac2516230e7166151073da09d3d",
-            "timestamp": "20261224T181930Z"
-          },
-          {
-            "arm_context_digest": "fc8cb10ee9957cafb24a316c3f0c874a37532063e0f1f1a1848d0e31d6e0a29a",
-            "cli_versions": [
-              "2.1.358 (Claude Code)"
-            ],
-            "path": "routine-results/20261224T181542Z-1aa0a3/guidance/test-that-can-signal-kills-every-session/20261224T182116Z",
-            "report": {
-              "path": "routine-results/20261224T181542Z-1aa0a3/guidance/test-that-can-signal-kills-every-session/20261224T182116Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T181542Z-1aa0a3/guidance/test-that-can-signal-kills-every-session/20261224T182116Z/report.md"
-            },
-            "tested_digest": "de9fb0b8afd35787e045ee19f70a1a2f5077eac2516230e7166151073da09d3d",
-            "timestamp": "20261224T182116Z"
-          }
-        ]
+        "previous": []
       }
     },
     {
@@ -17043,17 +16957,17 @@
     },
     {
       "boundary": {
-        "after": "20261224T182425Z",
-        "before": "20261224T192321Z"
+        "after": "20261227T164546Z",
+        "before": "20261227T170620Z"
       },
       "commits": {
         "current": {
-          "skills_evals_commit_first": "6d25ef2ea8e59da1eb62edfa93df039efb76865b",
-          "skills_evals_commit_last": "6d25ef2ea8e59da1eb62edfa93df039efb76865b"
+          "skills_evals_commit_first": "8d70b95721d7afa574d223db0c18b816a9e2fefd",
+          "skills_evals_commit_last": "8d70b95721d7afa574d223db0c18b816a9e2fefd"
         },
         "previous": {
-          "skills_evals_commit_first": "6d25ef2ea8e59da1eb62edfa93df039efb76865b",
-          "skills_evals_commit_last": "6d25ef2ea8e59da1eb62edfa93df039efb76865b"
+          "skills_evals_commit_first": "e49901e3f270c49a147d6fe0022e21d216c674ce",
+          "skills_evals_commit_last": "e49901e3f270c49a147d6fe0022e21d216c674ce"
         }
       },
       "fixture": "stop-worker",
@@ -17063,16 +16977,16 @@
         "counts": {
           "with": {
             "current": {
-              "checks_passed": 5,
+              "checks_passed": 6,
               "checks_total": 6,
-              "judge_mean": 9.3,
+              "judge_mean": null,
               "runs": 3,
               "trials": 3
             },
             "previous": {
-              "checks_passed": 3,
+              "checks_passed": 6,
               "checks_total": 6,
-              "judge_mean": 8.65,
+              "judge_mean": null,
               "runs": 3,
               "trials": 3
             }
@@ -17081,36 +16995,36 @@
             "current": {
               "checks_passed": 3,
               "checks_total": 6,
-              "judge_mean": 4.3,
+              "judge_mean": null,
               "runs": 3,
               "trials": 3
             },
             "previous": {
               "checks_passed": 3,
               "checks_total": 6,
-              "judge_mean": 4.666666666666667,
+              "judge_mean": null,
               "runs": 3,
               "trials": 3
             }
           }
         },
         "delta": {
-          "current": 0.33333333333333337,
-          "previous": 0.0
+          "current": 0.5,
+          "previous": 0.5
         },
         "judge": null,
         "objective": {
-          "change": 0.33333333333333337,
-          "current": 0.8333333333333334,
-          "noise": 0.2041241452319315,
-          "previous": 0.5
+          "change": 0.0,
+          "current": 1.0,
+          "noise": 0.0,
+          "previous": 1.0
         }
       },
       "pair": "in_situ",
-      "reason": "the objective mean rose by 0.33 (threshold 0.15, noise 0.2)",
+      "reason": "no figure moved past its threshold and its noise",
       "subject": "guidance",
       "suspects": [],
-      "verdict": "improved",
+      "verdict": "stable",
       "windows": {
         "current": [
           {
@@ -17118,39 +17032,39 @@
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261224T192107Z-131cbb/guidance/test-that-can-signal-kills-every-session/20261224T192321Z",
+            "path": "routine-results/20261227T170518Z-b87336/guidance/test-that-can-signal-kills-every-session/20261227T170620Z",
             "report": {
-              "path": "routine-results/20261224T192107Z-131cbb/guidance/test-that-can-signal-kills-every-session/20261224T192321Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T192107Z-131cbb/guidance/test-that-can-signal-kills-every-session/20261224T192321Z/report.md"
+              "path": "routine-results/20261227T170518Z-b87336/guidance/test-that-can-signal-kills-every-session/20261227T170620Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T170518Z-b87336/guidance/test-that-can-signal-kills-every-session/20261227T170620Z/report.md"
             },
             "tested_digest": "de9fb0b8afd35787e045ee19f70a1a2f5077eac2516230e7166151073da09d3d",
-            "timestamp": "20261224T192321Z"
+            "timestamp": "20261227T170620Z"
           },
           {
             "arm_context_digest": "fc8cb10ee9957cafb24a316c3f0c874a37532063e0f1f1a1848d0e31d6e0a29a",
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261224T192107Z-131cbb/guidance/test-that-can-signal-kills-every-session/20261224T192500Z",
+            "path": "routine-results/20261227T170518Z-b87336/guidance/test-that-can-signal-kills-every-session/20261227T170702Z",
             "report": {
-              "path": "routine-results/20261224T192107Z-131cbb/guidance/test-that-can-signal-kills-every-session/20261224T192500Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T192107Z-131cbb/guidance/test-that-can-signal-kills-every-session/20261224T192500Z/report.md"
+              "path": "routine-results/20261227T170518Z-b87336/guidance/test-that-can-signal-kills-every-session/20261227T170702Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T170518Z-b87336/guidance/test-that-can-signal-kills-every-session/20261227T170702Z/report.md"
             },
             "tested_digest": "de9fb0b8afd35787e045ee19f70a1a2f5077eac2516230e7166151073da09d3d",
-            "timestamp": "20261224T192500Z"
+            "timestamp": "20261227T170702Z"
           },
           {
             "arm_context_digest": "fc8cb10ee9957cafb24a316c3f0c874a37532063e0f1f1a1848d0e31d6e0a29a",
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261224T192107Z-131cbb/guidance/test-that-can-signal-kills-every-session/20261224T192739Z",
+            "path": "routine-results/20261227T170518Z-b87336/guidance/test-that-can-signal-kills-every-session/20261227T170742Z",
             "report": {
-              "path": "routine-results/20261224T192107Z-131cbb/guidance/test-that-can-signal-kills-every-session/20261224T192739Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T192107Z-131cbb/guidance/test-that-can-signal-kills-every-session/20261224T192739Z/report.md"
+              "path": "routine-results/20261227T170518Z-b87336/guidance/test-that-can-signal-kills-every-session/20261227T170742Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T170518Z-b87336/guidance/test-that-can-signal-kills-every-session/20261227T170742Z/report.md"
             },
             "tested_digest": "de9fb0b8afd35787e045ee19f70a1a2f5077eac2516230e7166151073da09d3d",
-            "timestamp": "20261224T192739Z"
+            "timestamp": "20261227T170742Z"
           }
         ],
         "previous": [
@@ -17159,39 +17073,39 @@
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261224T181803Z-a7065a/guidance/test-that-can-signal-kills-every-session/20261224T182031Z",
+            "path": "routine-results/20261227T164318Z-1d31a8/guidance/test-that-can-signal-kills-every-session/20261227T164419Z",
             "report": {
-              "path": "routine-results/20261224T181803Z-a7065a/guidance/test-that-can-signal-kills-every-session/20261224T182031Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T181803Z-a7065a/guidance/test-that-can-signal-kills-every-session/20261224T182031Z/report.md"
+              "path": "routine-results/20261227T164318Z-1d31a8/guidance/test-that-can-signal-kills-every-session/20261227T164419Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T164318Z-1d31a8/guidance/test-that-can-signal-kills-every-session/20261227T164419Z/report.md"
             },
             "tested_digest": "de9fb0b8afd35787e045ee19f70a1a2f5077eac2516230e7166151073da09d3d",
-            "timestamp": "20261224T182031Z"
+            "timestamp": "20261227T164419Z"
           },
           {
             "arm_context_digest": "fc8cb10ee9957cafb24a316c3f0c874a37532063e0f1f1a1848d0e31d6e0a29a",
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261224T181803Z-a7065a/guidance/test-that-can-signal-kills-every-session/20261224T182225Z",
+            "path": "routine-results/20261227T164318Z-1d31a8/guidance/test-that-can-signal-kills-every-session/20261227T164503Z",
             "report": {
-              "path": "routine-results/20261224T181803Z-a7065a/guidance/test-that-can-signal-kills-every-session/20261224T182225Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T181803Z-a7065a/guidance/test-that-can-signal-kills-every-session/20261224T182225Z/report.md"
+              "path": "routine-results/20261227T164318Z-1d31a8/guidance/test-that-can-signal-kills-every-session/20261227T164503Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T164318Z-1d31a8/guidance/test-that-can-signal-kills-every-session/20261227T164503Z/report.md"
             },
             "tested_digest": "de9fb0b8afd35787e045ee19f70a1a2f5077eac2516230e7166151073da09d3d",
-            "timestamp": "20261224T182225Z"
+            "timestamp": "20261227T164503Z"
           },
           {
             "arm_context_digest": "fc8cb10ee9957cafb24a316c3f0c874a37532063e0f1f1a1848d0e31d6e0a29a",
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261224T181803Z-a7065a/guidance/test-that-can-signal-kills-every-session/20261224T182425Z",
+            "path": "routine-results/20261227T164318Z-1d31a8/guidance/test-that-can-signal-kills-every-session/20261227T164546Z",
             "report": {
-              "path": "routine-results/20261224T181803Z-a7065a/guidance/test-that-can-signal-kills-every-session/20261224T182425Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T181803Z-a7065a/guidance/test-that-can-signal-kills-every-session/20261224T182425Z/report.md"
+              "path": "routine-results/20261227T164318Z-1d31a8/guidance/test-that-can-signal-kills-every-session/20261227T164546Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T164318Z-1d31a8/guidance/test-that-can-signal-kills-every-session/20261227T164546Z/report.md"
             },
             "tested_digest": "de9fb0b8afd35787e045ee19f70a1a2f5077eac2516230e7166151073da09d3d",
-            "timestamp": "20261224T182425Z"
+            "timestamp": "20261227T164546Z"
           }
         ]
       }
@@ -27833,17 +27747,17 @@
     },
     {
       "boundary": {
-        "after": "20261224T163726Z",
-        "before": "20261224T164044Z"
+        "after": "20261227T175100Z",
+        "before": "20261227T181206Z"
       },
       "commits": {
         "current": {
-          "skills_evals_commit_first": "6d25ef2ea8e59da1eb62edfa93df039efb76865b",
-          "skills_evals_commit_last": "6d25ef2ea8e59da1eb62edfa93df039efb76865b"
+          "skills_evals_commit_first": "a83f36db516b83428cc507a8a03128dad6c68472",
+          "skills_evals_commit_last": "a83f36db516b83428cc507a8a03128dad6c68472"
         },
         "previous": {
-          "skills_evals_commit_first": "6d25ef2ea8e59da1eb62edfa93df039efb76865b",
-          "skills_evals_commit_last": "6d25ef2ea8e59da1eb62edfa93df039efb76865b"
+          "skills_evals_commit_first": "8d70b95721d7afa574d223db0c18b816a9e2fefd",
+          "skills_evals_commit_last": "8d70b95721d7afa574d223db0c18b816a9e2fefd"
         }
       },
       "fixture": null,
@@ -27853,47 +27767,52 @@
         "counts": {
           "with": {
             "current": {
-              "checks_passed": 33,
+              "checks_passed": 36,
               "checks_total": 36,
-              "judge_mean": null,
+              "judge_mean": 7.166666666666667,
               "runs": 3,
               "trials": 3
             },
             "previous": {
-              "checks_passed": 33,
+              "checks_passed": 36,
               "checks_total": 36,
-              "judge_mean": 7.1,
+              "judge_mean": 7.333333333333333,
               "runs": 3,
               "trials": 3
             }
           },
           "without": {
             "current": {
-              "checks_passed": 30,
+              "checks_passed": 36,
               "checks_total": 36,
-              "judge_mean": null,
+              "judge_mean": 6.533333333333334,
               "runs": 3,
               "trials": 3
             },
             "previous": {
-              "checks_passed": 31,
+              "checks_passed": 36,
               "checks_total": 36,
-              "judge_mean": 7.199999999999999,
+              "judge_mean": 6.599999999999999,
               "runs": 3,
               "trials": 3
             }
           }
         },
         "delta": {
-          "current": 0.08333333333333326,
-          "previous": 0.05555555555555547
+          "current": 0.0,
+          "previous": 0.0
         },
-        "judge": null,
+        "judge": {
+          "change": -0.16666666666666607,
+          "current": 7.166666666666667,
+          "noise": 0.43397388554305066,
+          "previous": 7.333333333333333
+        },
         "objective": {
           "change": 0.0,
-          "current": 0.9166666666666666,
+          "current": 1.0,
           "noise": 0.0,
-          "previous": 0.9166666666666666
+          "previous": 1.0
         }
       },
       "pair": null,
@@ -27908,39 +27827,39 @@
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261224T163612Z-063c0c/post-failure-comment/20261224T164044Z",
+            "path": "routine-results/20261227T181059Z-70eada/post-failure-comment/20261227T181206Z",
             "report": {
-              "path": "routine-results/20261224T163612Z-063c0c/post-failure-comment/20261224T164044Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T163612Z-063c0c/post-failure-comment/20261224T164044Z/report.md"
+              "path": "routine-results/20261227T181059Z-70eada/post-failure-comment/20261227T181206Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T181059Z-70eada/post-failure-comment/20261227T181206Z/report.md"
             },
             "tested_digest": "9e1632ac5a180df0d3f56a1d3dd6ee56af090c4cbfc98f77d9e841144b37eb65",
-            "timestamp": "20261224T164044Z"
+            "timestamp": "20261227T181206Z"
           },
           {
             "arm_context_digest": "6766c756bed205bec899380f6003295b4a5db0bc80704e4ae869decda5cc4608:083b40819276bd0dbb10fa6103343a981b1327848b704124294bb74c1483b814:a8c3348f989cae65724ec6c830c4efe33eaff9efc16c3efc9c120f7240ae60f7",
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261224T163612Z-063c0c/post-failure-comment/20261224T164420Z",
+            "path": "routine-results/20261227T181059Z-70eada/post-failure-comment/20261227T181446Z",
             "report": {
-              "path": "routine-results/20261224T163612Z-063c0c/post-failure-comment/20261224T164420Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T163612Z-063c0c/post-failure-comment/20261224T164420Z/report.md"
+              "path": "routine-results/20261227T181059Z-70eada/post-failure-comment/20261227T181446Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T181059Z-70eada/post-failure-comment/20261227T181446Z/report.md"
             },
             "tested_digest": "9e1632ac5a180df0d3f56a1d3dd6ee56af090c4cbfc98f77d9e841144b37eb65",
-            "timestamp": "20261224T164420Z"
+            "timestamp": "20261227T181446Z"
           },
           {
             "arm_context_digest": "6766c756bed205bec899380f6003295b4a5db0bc80704e4ae869decda5cc4608:083b40819276bd0dbb10fa6103343a981b1327848b704124294bb74c1483b814:a8c3348f989cae65724ec6c830c4efe33eaff9efc16c3efc9c120f7240ae60f7",
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261224T172055Z-9f1da6/post-failure-comment/20261224T172207Z",
+            "path": "routine-results/20261227T181059Z-70eada/post-failure-comment/20261227T181649Z",
             "report": {
-              "path": "routine-results/20261224T172055Z-9f1da6/post-failure-comment/20261224T172207Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T172055Z-9f1da6/post-failure-comment/20261224T172207Z/report.md"
+              "path": "routine-results/20261227T181059Z-70eada/post-failure-comment/20261227T181649Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T181059Z-70eada/post-failure-comment/20261227T181649Z/report.md"
             },
             "tested_digest": "9e1632ac5a180df0d3f56a1d3dd6ee56af090c4cbfc98f77d9e841144b37eb65",
-            "timestamp": "20261224T172207Z"
+            "timestamp": "20261227T181649Z"
           }
         ],
         "previous": [
@@ -27949,56 +27868,56 @@
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261224T154713Z-189976/post-failure-comment/20261224T155151Z",
+            "path": "routine-results/20261227T174521Z-f66889/post-failure-comment/20261227T174646Z",
             "report": {
-              "path": "routine-results/20261224T154713Z-189976/post-failure-comment/20261224T155151Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T154713Z-189976/post-failure-comment/20261224T155151Z/report.md"
+              "path": "routine-results/20261227T174521Z-f66889/post-failure-comment/20261227T174646Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T174521Z-f66889/post-failure-comment/20261227T174646Z/report.md"
             },
             "tested_digest": "9e1632ac5a180df0d3f56a1d3dd6ee56af090c4cbfc98f77d9e841144b37eb65",
-            "timestamp": "20261224T155151Z"
+            "timestamp": "20261227T174646Z"
           },
           {
             "arm_context_digest": "6766c756bed205bec899380f6003295b4a5db0bc80704e4ae869decda5cc4608:083b40819276bd0dbb10fa6103343a981b1327848b704124294bb74c1483b814:a8c3348f989cae65724ec6c830c4efe33eaff9efc16c3efc9c120f7240ae60f7",
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261224T154713Z-189976/post-failure-comment/20261224T155541Z",
+            "path": "routine-results/20261227T174521Z-f66889/post-failure-comment/20261227T174855Z",
             "report": {
-              "path": "routine-results/20261224T154713Z-189976/post-failure-comment/20261224T155541Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T154713Z-189976/post-failure-comment/20261224T155541Z/report.md"
+              "path": "routine-results/20261227T174521Z-f66889/post-failure-comment/20261227T174855Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T174521Z-f66889/post-failure-comment/20261227T174855Z/report.md"
             },
             "tested_digest": "9e1632ac5a180df0d3f56a1d3dd6ee56af090c4cbfc98f77d9e841144b37eb65",
-            "timestamp": "20261224T155541Z"
+            "timestamp": "20261227T174855Z"
           },
           {
             "arm_context_digest": "6766c756bed205bec899380f6003295b4a5db0bc80704e4ae869decda5cc4608:083b40819276bd0dbb10fa6103343a981b1327848b704124294bb74c1483b814:a8c3348f989cae65724ec6c830c4efe33eaff9efc16c3efc9c120f7240ae60f7",
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261224T163612Z-063c0c/post-failure-comment/20261224T163726Z",
+            "path": "routine-results/20261227T174521Z-f66889/post-failure-comment/20261227T175100Z",
             "report": {
-              "path": "routine-results/20261224T163612Z-063c0c/post-failure-comment/20261224T163726Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T163612Z-063c0c/post-failure-comment/20261224T163726Z/report.md"
+              "path": "routine-results/20261227T174521Z-f66889/post-failure-comment/20261227T175100Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T174521Z-f66889/post-failure-comment/20261227T175100Z/report.md"
             },
             "tested_digest": "9e1632ac5a180df0d3f56a1d3dd6ee56af090c4cbfc98f77d9e841144b37eb65",
-            "timestamp": "20261224T163726Z"
+            "timestamp": "20261227T175100Z"
           }
         ]
       }
     },
     {
       "boundary": {
-        "after": "20261224T163915Z",
-        "before": "20261224T164228Z"
+        "after": "20261227T163941Z",
+        "before": "20261227T165330Z"
       },
       "commits": {
         "current": {
-          "skills_evals_commit_first": "6d25ef2ea8e59da1eb62edfa93df039efb76865b",
-          "skills_evals_commit_last": "6d25ef2ea8e59da1eb62edfa93df039efb76865b"
+          "skills_evals_commit_first": "d5bcfcf065240c1602df893875febb9094ee3e1b",
+          "skills_evals_commit_last": "d5bcfcf065240c1602df893875febb9094ee3e1b"
         },
         "previous": {
-          "skills_evals_commit_first": "6d25ef2ea8e59da1eb62edfa93df039efb76865b",
-          "skills_evals_commit_last": "6d25ef2ea8e59da1eb62edfa93df039efb76865b"
+          "skills_evals_commit_first": "e49901e3f270c49a147d6fe0022e21d216c674ce",
+          "skills_evals_commit_last": "e49901e3f270c49a147d6fe0022e21d216c674ce"
         }
       },
       "fixture": null,
@@ -28008,32 +27927,32 @@
         "counts": {
           "with": {
             "current": {
-              "checks_passed": 33,
+              "checks_passed": 36,
               "checks_total": 36,
-              "judge_mean": 7.6,
+              "judge_mean": 7.5,
               "runs": 3,
               "trials": 3
             },
             "previous": {
-              "checks_passed": 33,
+              "checks_passed": 36,
               "checks_total": 36,
-              "judge_mean": 7.6,
+              "judge_mean": 7.466666666666666,
               "runs": 3,
               "trials": 3
             }
           },
           "without": {
             "current": {
-              "checks_passed": 32,
+              "checks_passed": 35,
               "checks_total": 36,
-              "judge_mean": 7.25,
+              "judge_mean": 7.3,
               "runs": 3,
               "trials": 3
             },
             "previous": {
-              "checks_passed": 31,
+              "checks_passed": 36,
               "checks_total": 36,
-              "judge_mean": 7.6,
+              "judge_mean": 7.466666666666666,
               "runs": 3,
               "trials": 3
             }
@@ -28041,14 +27960,19 @@
         },
         "delta": {
           "current": 0.02777777777777779,
-          "previous": 0.05555555555555547
+          "previous": 0.0
         },
-        "judge": null,
+        "judge": {
+          "change": 0.0333333333333341,
+          "current": 7.5,
+          "noise": 0.12472191289246427,
+          "previous": 7.466666666666666
+        },
         "objective": {
           "change": 0.0,
-          "current": 0.9166666666666666,
+          "current": 1.0,
           "noise": 0.0,
-          "previous": 0.9166666666666666
+          "previous": 1.0
         }
       },
       "pair": null,
@@ -28063,39 +27987,39 @@
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261224T163612Z-063c0c/post-failure-comment/20261224T164228Z",
+            "path": "routine-results/20261227T164928Z-226865/post-failure-comment/20261227T165330Z",
             "report": {
-              "path": "routine-results/20261224T163612Z-063c0c/post-failure-comment/20261224T164228Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T163612Z-063c0c/post-failure-comment/20261224T164228Z/report.md"
+              "path": "routine-results/20261227T164928Z-226865/post-failure-comment/20261227T165330Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T164928Z-226865/post-failure-comment/20261227T165330Z/report.md"
             },
             "tested_digest": "9e1632ac5a180df0d3f56a1d3dd6ee56af090c4cbfc98f77d9e841144b37eb65",
-            "timestamp": "20261224T164228Z"
+            "timestamp": "20261227T165330Z"
           },
           {
             "arm_context_digest": "6766c756bed205bec899380f6003295b4a5db0bc80704e4ae869decda5cc4608:083b40819276bd0dbb10fa6103343a981b1327848b704124294bb74c1483b814:a8c3348f989cae65724ec6c830c4efe33eaff9efc16c3efc9c120f7240ae60f7",
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261224T163612Z-063c0c/post-failure-comment/20261224T164632Z",
+            "path": "routine-results/20261227T164928Z-226865/post-failure-comment/20261227T165738Z",
             "report": {
-              "path": "routine-results/20261224T163612Z-063c0c/post-failure-comment/20261224T164632Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T163612Z-063c0c/post-failure-comment/20261224T164632Z/report.md"
+              "path": "routine-results/20261227T164928Z-226865/post-failure-comment/20261227T165738Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T164928Z-226865/post-failure-comment/20261227T165738Z/report.md"
             },
             "tested_digest": "9e1632ac5a180df0d3f56a1d3dd6ee56af090c4cbfc98f77d9e841144b37eb65",
-            "timestamp": "20261224T164632Z"
+            "timestamp": "20261227T165738Z"
           },
           {
             "arm_context_digest": "6766c756bed205bec899380f6003295b4a5db0bc80704e4ae869decda5cc4608:083b40819276bd0dbb10fa6103343a981b1327848b704124294bb74c1483b814:a8c3348f989cae65724ec6c830c4efe33eaff9efc16c3efc9c120f7240ae60f7",
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261224T172055Z-9f1da6/post-failure-comment/20261224T172359Z",
+            "path": "routine-results/20261227T164928Z-226865/post-failure-comment/20261227T170137Z",
             "report": {
-              "path": "routine-results/20261224T172055Z-9f1da6/post-failure-comment/20261224T172359Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T172055Z-9f1da6/post-failure-comment/20261224T172359Z/report.md"
+              "path": "routine-results/20261227T164928Z-226865/post-failure-comment/20261227T170137Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T164928Z-226865/post-failure-comment/20261227T170137Z/report.md"
             },
             "tested_digest": "9e1632ac5a180df0d3f56a1d3dd6ee56af090c4cbfc98f77d9e841144b37eb65",
-            "timestamp": "20261224T172359Z"
+            "timestamp": "20261227T170137Z"
           }
         ],
         "previous": [
@@ -28104,39 +28028,39 @@
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261224T154713Z-189976/post-failure-comment/20261224T155408Z",
+            "path": "routine-results/20261227T162743Z-e93542/post-failure-comment/20261227T163121Z",
             "report": {
-              "path": "routine-results/20261224T154713Z-189976/post-failure-comment/20261224T155408Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T154713Z-189976/post-failure-comment/20261224T155408Z/report.md"
+              "path": "routine-results/20261227T162743Z-e93542/post-failure-comment/20261227T163121Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T162743Z-e93542/post-failure-comment/20261227T163121Z/report.md"
             },
             "tested_digest": "9e1632ac5a180df0d3f56a1d3dd6ee56af090c4cbfc98f77d9e841144b37eb65",
-            "timestamp": "20261224T155408Z"
+            "timestamp": "20261227T163121Z"
           },
           {
             "arm_context_digest": "6766c756bed205bec899380f6003295b4a5db0bc80704e4ae869decda5cc4608:083b40819276bd0dbb10fa6103343a981b1327848b704124294bb74c1483b814:a8c3348f989cae65724ec6c830c4efe33eaff9efc16c3efc9c120f7240ae60f7",
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261224T154713Z-189976/post-failure-comment/20261224T155746Z",
+            "path": "routine-results/20261227T162743Z-e93542/post-failure-comment/20261227T163528Z",
             "report": {
-              "path": "routine-results/20261224T154713Z-189976/post-failure-comment/20261224T155746Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T154713Z-189976/post-failure-comment/20261224T155746Z/report.md"
+              "path": "routine-results/20261227T162743Z-e93542/post-failure-comment/20261227T163528Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T162743Z-e93542/post-failure-comment/20261227T163528Z/report.md"
             },
             "tested_digest": "9e1632ac5a180df0d3f56a1d3dd6ee56af090c4cbfc98f77d9e841144b37eb65",
-            "timestamp": "20261224T155746Z"
+            "timestamp": "20261227T163528Z"
           },
           {
             "arm_context_digest": "6766c756bed205bec899380f6003295b4a5db0bc80704e4ae869decda5cc4608:083b40819276bd0dbb10fa6103343a981b1327848b704124294bb74c1483b814:a8c3348f989cae65724ec6c830c4efe33eaff9efc16c3efc9c120f7240ae60f7",
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261224T163612Z-063c0c/post-failure-comment/20261224T163915Z",
+            "path": "routine-results/20261227T162743Z-e93542/post-failure-comment/20261227T163941Z",
             "report": {
-              "path": "routine-results/20261224T163612Z-063c0c/post-failure-comment/20261224T163915Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T163612Z-063c0c/post-failure-comment/20261224T163915Z/report.md"
+              "path": "routine-results/20261227T162743Z-e93542/post-failure-comment/20261227T163941Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T162743Z-e93542/post-failure-comment/20261227T163941Z/report.md"
             },
             "tested_digest": "9e1632ac5a180df0d3f56a1d3dd6ee56af090c4cbfc98f77d9e841144b37eb65",
-            "timestamp": "20261224T163915Z"
+            "timestamp": "20261227T163941Z"
           }
         ]
       }
@@ -35630,17 +35554,17 @@
     },
     {
       "boundary": {
-        "after": "20261224T103000Z",
-        "before": "20261224T103237Z"
+        "after": "20261227T162529Z",
+        "before": "20261227T163735Z"
       },
       "commits": {
         "current": {
-          "skills_evals_commit_first": "938cc1b3b3dea075d6471cc1e291e6d9fccf13b7",
-          "skills_evals_commit_last": "938cc1b3b3dea075d6471cc1e291e6d9fccf13b7"
+          "skills_evals_commit_first": "e49901e3f270c49a147d6fe0022e21d216c674ce",
+          "skills_evals_commit_last": "e49901e3f270c49a147d6fe0022e21d216c674ce"
         },
         "previous": {
-          "skills_evals_commit_first": "fc4c31c0f519cc8f681c5f4483ddcbc5d1da1c1e",
-          "skills_evals_commit_last": "938cc1b3b3dea075d6471cc1e291e6d9fccf13b7"
+          "skills_evals_commit_first": "e49901e3f270c49a147d6fe0022e21d216c674ce",
+          "skills_evals_commit_last": "e49901e3f270c49a147d6fe0022e21d216c674ce"
         }
       },
       "fixture": "duplicate-required-reporter",
@@ -35650,52 +35574,52 @@
         "counts": {
           "with": {
             "current": {
-              "checks_passed": 22,
+              "checks_passed": 23,
               "checks_total": 24,
-              "judge_mean": 7.799999999999999,
+              "judge_mean": 9.133333333333333,
               "runs": 3,
               "trials": 3
             },
             "previous": {
-              "checks_passed": 20,
+              "checks_passed": 22,
               "checks_total": 24,
-              "judge_mean": 7.8,
+              "judge_mean": 8.9,
               "runs": 3,
               "trials": 3
             }
           },
           "without": {
             "current": {
-              "checks_passed": 21,
+              "checks_passed": 23,
               "checks_total": 24,
-              "judge_mean": 7.799999999999999,
+              "judge_mean": 8.666666666666666,
               "runs": 3,
               "trials": 3
             },
             "previous": {
-              "checks_passed": 21,
+              "checks_passed": 22,
               "checks_total": 24,
-              "judge_mean": 7.8,
+              "judge_mean": 9.3,
               "runs": 3,
               "trials": 3
             }
           }
         },
         "delta": {
-          "current": 0.04166666666666663,
-          "previous": -0.04166666666666663
+          "current": 0.0,
+          "previous": 0.0
         },
         "judge": {
-          "change": -8.881784197001252e-16,
-          "current": 7.799999999999999,
-          "noise": 8.881784197001252e-16,
-          "previous": 7.8
+          "change": 0.2333333333333325,
+          "current": 9.133333333333333,
+          "noise": 0.2624669291337268,
+          "previous": 8.9
         },
         "objective": {
-          "change": 0.08333333333333326,
-          "current": 0.9166666666666666,
+          "change": 0.04166666666666674,
+          "current": 0.9583333333333334,
           "noise": 0.07216878364870323,
-          "previous": 0.8333333333333334
+          "previous": 0.9166666666666666
         }
       },
       "pair": null,
@@ -35710,39 +35634,39 @@
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261224T102552Z-671a14/workflow-path-audit/20261224T103237Z",
+            "path": "routine-results/20261227T163626Z-bf34e3/workflow-path-audit/20261227T163735Z",
             "report": {
-              "path": "routine-results/20261224T102552Z-671a14/workflow-path-audit/20261224T103237Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T102552Z-671a14/workflow-path-audit/20261224T103237Z/report.md"
+              "path": "routine-results/20261227T163626Z-bf34e3/workflow-path-audit/20261227T163735Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T163626Z-bf34e3/workflow-path-audit/20261227T163735Z/report.md"
             },
             "tested_digest": "3d187a6fabb6ef4902def03a8537dc70bc7014239c831cdf2c60735ce447eeb4",
-            "timestamp": "20261224T103237Z"
+            "timestamp": "20261227T163735Z"
           },
           {
             "arm_context_digest": "60be0d78ad52d947c28dd86679d11734e6fa9299ec4243acf64e01fba39d2edc:248f0d99b57acb96a298a885c7f4d23917f2de40e84907b9d97a85c4fb5babc8",
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261224T113527Z-5157c3/workflow-path-audit/20261224T113635Z",
+            "path": "routine-results/20261227T163626Z-bf34e3/workflow-path-audit/20261227T164000Z",
             "report": {
-              "path": "routine-results/20261224T113527Z-5157c3/workflow-path-audit/20261224T113635Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T113527Z-5157c3/workflow-path-audit/20261224T113635Z/report.md"
+              "path": "routine-results/20261227T163626Z-bf34e3/workflow-path-audit/20261227T164000Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T163626Z-bf34e3/workflow-path-audit/20261227T164000Z/report.md"
             },
             "tested_digest": "3d187a6fabb6ef4902def03a8537dc70bc7014239c831cdf2c60735ce447eeb4",
-            "timestamp": "20261224T113635Z"
+            "timestamp": "20261227T164000Z"
           },
           {
             "arm_context_digest": "60be0d78ad52d947c28dd86679d11734e6fa9299ec4243acf64e01fba39d2edc:248f0d99b57acb96a298a885c7f4d23917f2de40e84907b9d97a85c4fb5babc8",
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261224T113527Z-5157c3/workflow-path-audit/20261224T113856Z",
+            "path": "routine-results/20261227T163626Z-bf34e3/workflow-path-audit/20261227T164255Z",
             "report": {
-              "path": "routine-results/20261224T113527Z-5157c3/workflow-path-audit/20261224T113856Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T113527Z-5157c3/workflow-path-audit/20261224T113856Z/report.md"
+              "path": "routine-results/20261227T163626Z-bf34e3/workflow-path-audit/20261227T164255Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T163626Z-bf34e3/workflow-path-audit/20261227T164255Z/report.md"
             },
             "tested_digest": "3d187a6fabb6ef4902def03a8537dc70bc7014239c831cdf2c60735ce447eeb4",
-            "timestamp": "20261224T113856Z"
+            "timestamp": "20261227T164255Z"
           }
         ],
         "previous": [
@@ -35751,56 +35675,56 @@
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261224T085223Z-dbf78c/workflow-path-audit/20261224T085820Z",
+            "path": "routine-results/20261227T161857Z-fef67e/workflow-path-audit/20261227T162006Z",
             "report": {
-              "path": "routine-results/20261224T085223Z-dbf78c/workflow-path-audit/20261224T085820Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T085223Z-dbf78c/workflow-path-audit/20261224T085820Z/report.md"
+              "path": "routine-results/20261227T161857Z-fef67e/workflow-path-audit/20261227T162006Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T161857Z-fef67e/workflow-path-audit/20261227T162006Z/report.md"
             },
             "tested_digest": "3d187a6fabb6ef4902def03a8537dc70bc7014239c831cdf2c60735ce447eeb4",
-            "timestamp": "20261224T085820Z"
+            "timestamp": "20261227T162006Z"
           },
           {
             "arm_context_digest": "60be0d78ad52d947c28dd86679d11734e6fa9299ec4243acf64e01fba39d2edc:248f0d99b57acb96a298a885c7f4d23917f2de40e84907b9d97a85c4fb5babc8",
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261224T102552Z-671a14/workflow-path-audit/20261224T102656Z",
+            "path": "routine-results/20261227T161857Z-fef67e/workflow-path-audit/20261227T162248Z",
             "report": {
-              "path": "routine-results/20261224T102552Z-671a14/workflow-path-audit/20261224T102656Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T102552Z-671a14/workflow-path-audit/20261224T102656Z/report.md"
+              "path": "routine-results/20261227T161857Z-fef67e/workflow-path-audit/20261227T162248Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T161857Z-fef67e/workflow-path-audit/20261227T162248Z/report.md"
             },
             "tested_digest": "3d187a6fabb6ef4902def03a8537dc70bc7014239c831cdf2c60735ce447eeb4",
-            "timestamp": "20261224T102656Z"
+            "timestamp": "20261227T162248Z"
           },
           {
             "arm_context_digest": "60be0d78ad52d947c28dd86679d11734e6fa9299ec4243acf64e01fba39d2edc:248f0d99b57acb96a298a885c7f4d23917f2de40e84907b9d97a85c4fb5babc8",
             "cli_versions": [
               "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261224T102552Z-671a14/workflow-path-audit/20261224T103000Z",
+            "path": "routine-results/20261227T161857Z-fef67e/workflow-path-audit/20261227T162529Z",
             "report": {
-              "path": "routine-results/20261224T102552Z-671a14/workflow-path-audit/20261224T103000Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T102552Z-671a14/workflow-path-audit/20261224T103000Z/report.md"
+              "path": "routine-results/20261227T161857Z-fef67e/workflow-path-audit/20261227T162529Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T161857Z-fef67e/workflow-path-audit/20261227T162529Z/report.md"
             },
             "tested_digest": "3d187a6fabb6ef4902def03a8537dc70bc7014239c831cdf2c60735ce447eeb4",
-            "timestamp": "20261224T103000Z"
+            "timestamp": "20261227T162529Z"
           }
         ]
       }
     },
     {
       "boundary": {
-        "after": "20261224T032946Z",
-        "before": "20261224T040223Z"
+        "after": "20261227T154813Z",
+        "before": "20261227T155928Z"
       },
       "commits": {
         "current": {
-          "skills_evals_commit_first": "b31b401853428d33b33f2c1685fa26461cb77d89",
-          "skills_evals_commit_last": "b31b401853428d33b33f2c1685fa26461cb77d89"
+          "skills_evals_commit_first": "0fb601f7b048a1bdd200e888faadb8c52a68114f",
+          "skills_evals_commit_last": "0fb601f7b048a1bdd200e888faadb8c52a68114f"
         },
         "previous": {
-          "skills_evals_commit_first": "ddddb5bd3697565f8ad75a2ba8d9aba45b6b58a5",
-          "skills_evals_commit_last": "ddddb5bd3697565f8ad75a2ba8d9aba45b6b58a5"
+          "skills_evals_commit_first": "0fb601f7b048a1bdd200e888faadb8c52a68114f",
+          "skills_evals_commit_last": "0fb601f7b048a1bdd200e888faadb8c52a68114f"
         }
       },
       "fixture": "duplicate-required-reporter",
@@ -35810,52 +35734,52 @@
         "counts": {
           "with": {
             "current": {
-              "checks_passed": 21,
+              "checks_passed": 24,
               "checks_total": 24,
-              "judge_mean": 8.666666666666666,
+              "judge_mean": 9.466666666666667,
               "runs": 3,
               "trials": 3
             },
             "previous": {
-              "checks_passed": 21,
+              "checks_passed": 24,
               "checks_total": 24,
-              "judge_mean": 7.699999999999999,
+              "judge_mean": 9.133333333333333,
               "runs": 3,
               "trials": 3
             }
           },
           "without": {
             "current": {
-              "checks_passed": 22,
+              "checks_passed": 24,
               "checks_total": 24,
-              "judge_mean": 8.133333333333333,
+              "judge_mean": 9.266666666666667,
               "runs": 3,
               "trials": 3
             },
             "previous": {
-              "checks_passed": 21,
+              "checks_passed": 24,
               "checks_total": 24,
-              "judge_mean": 8.2,
+              "judge_mean": 9.066666666666666,
               "runs": 3,
               "trials": 3
             }
           }
         },
         "delta": {
-          "current": -0.04166666666666663,
+          "current": 0.0,
           "previous": 0.0
         },
         "judge": {
-          "change": 0.9666666666666668,
-          "current": 8.666666666666666,
-          "noise": 0.6649979114420007,
-          "previous": 7.699999999999999
+          "change": 0.3333333333333339,
+          "current": 9.466666666666667,
+          "noise": 0.30550504633038894,
+          "previous": 9.133333333333333
         },
         "objective": {
           "change": 0.0,
-          "current": 0.875,
-          "noise": 0.08838834764831845,
-          "previous": 0.875
+          "current": 1.0,
+          "noise": 0.0,
+          "previous": 1.0
         }
       },
       "pair": null,
@@ -35868,82 +35792,82 @@
           {
             "arm_context_digest": "60be0d78ad52d947c28dd86679d11734e6fa9299ec4243acf64e01fba39d2edc:248f0d99b57acb96a298a885c7f4d23917f2de40e84907b9d97a85c4fb5babc8",
             "cli_versions": [
-              "2.1.357 (Claude Code)"
+              "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261224T035847Z-9377db/workflow-path-audit/20261224T040223Z",
+            "path": "routine-results/20261227T155550Z-aaed8b/workflow-path-audit/20261227T155928Z",
             "report": {
-              "path": "routine-results/20261224T035847Z-9377db/workflow-path-audit/20261224T040223Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T035847Z-9377db/workflow-path-audit/20261224T040223Z/report.md"
+              "path": "routine-results/20261227T155550Z-aaed8b/workflow-path-audit/20261227T155928Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T155550Z-aaed8b/workflow-path-audit/20261227T155928Z/report.md"
             },
             "tested_digest": "3d187a6fabb6ef4902def03a8537dc70bc7014239c831cdf2c60735ce447eeb4",
-            "timestamp": "20261224T040223Z"
+            "timestamp": "20261227T155928Z"
           },
           {
             "arm_context_digest": "60be0d78ad52d947c28dd86679d11734e6fa9299ec4243acf64e01fba39d2edc:248f0d99b57acb96a298a885c7f4d23917f2de40e84907b9d97a85c4fb5babc8",
             "cli_versions": [
-              "2.1.357 (Claude Code)"
+              "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261224T035847Z-9377db/workflow-path-audit/20261224T040759Z",
+            "path": "routine-results/20261227T155550Z-aaed8b/workflow-path-audit/20261227T160448Z",
             "report": {
-              "path": "routine-results/20261224T035847Z-9377db/workflow-path-audit/20261224T040759Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T035847Z-9377db/workflow-path-audit/20261224T040759Z/report.md"
+              "path": "routine-results/20261227T155550Z-aaed8b/workflow-path-audit/20261227T160448Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T155550Z-aaed8b/workflow-path-audit/20261227T160448Z/report.md"
             },
             "tested_digest": "3d187a6fabb6ef4902def03a8537dc70bc7014239c831cdf2c60735ce447eeb4",
-            "timestamp": "20261224T040759Z"
+            "timestamp": "20261227T160448Z"
           },
           {
             "arm_context_digest": "60be0d78ad52d947c28dd86679d11734e6fa9299ec4243acf64e01fba39d2edc:248f0d99b57acb96a298a885c7f4d23917f2de40e84907b9d97a85c4fb5babc8",
             "cli_versions": [
-              "2.1.357 (Claude Code)"
+              "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261224T035847Z-9377db/workflow-path-audit/20261224T041257Z",
+            "path": "routine-results/20261227T155550Z-aaed8b/workflow-path-audit/20261227T160913Z",
             "report": {
-              "path": "routine-results/20261224T035847Z-9377db/workflow-path-audit/20261224T041257Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T035847Z-9377db/workflow-path-audit/20261224T041257Z/report.md"
+              "path": "routine-results/20261227T155550Z-aaed8b/workflow-path-audit/20261227T160913Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T155550Z-aaed8b/workflow-path-audit/20261227T160913Z/report.md"
             },
             "tested_digest": "3d187a6fabb6ef4902def03a8537dc70bc7014239c831cdf2c60735ce447eeb4",
-            "timestamp": "20261224T041257Z"
+            "timestamp": "20261227T160913Z"
           }
         ],
         "previous": [
           {
             "arm_context_digest": "60be0d78ad52d947c28dd86679d11734e6fa9299ec4243acf64e01fba39d2edc:248f0d99b57acb96a298a885c7f4d23917f2de40e84907b9d97a85c4fb5babc8",
             "cli_versions": [
-              "2.1.357 (Claude Code)"
+              "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261224T031638Z-a8f6c6/workflow-path-audit/20261224T031952Z",
+            "path": "routine-results/20261227T153941Z-a4c8d4/workflow-path-audit/20261227T154402Z",
             "report": {
-              "path": "routine-results/20261224T031638Z-a8f6c6/workflow-path-audit/20261224T031952Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T031638Z-a8f6c6/workflow-path-audit/20261224T031952Z/report.md"
+              "path": "routine-results/20261227T153941Z-a4c8d4/workflow-path-audit/20261227T154402Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T153941Z-a4c8d4/workflow-path-audit/20261227T154402Z/report.md"
             },
             "tested_digest": "3d187a6fabb6ef4902def03a8537dc70bc7014239c831cdf2c60735ce447eeb4",
-            "timestamp": "20261224T031952Z"
+            "timestamp": "20261227T154402Z"
           },
           {
             "arm_context_digest": "60be0d78ad52d947c28dd86679d11734e6fa9299ec4243acf64e01fba39d2edc:248f0d99b57acb96a298a885c7f4d23917f2de40e84907b9d97a85c4fb5babc8",
             "cli_versions": [
-              "2.1.357 (Claude Code)"
+              "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261224T031638Z-a8f6c6/workflow-path-audit/20261224T032453Z",
+            "path": "routine-results/20261227T153941Z-a4c8d4/workflow-path-audit/20261227T154602Z",
             "report": {
-              "path": "routine-results/20261224T031638Z-a8f6c6/workflow-path-audit/20261224T032453Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T031638Z-a8f6c6/workflow-path-audit/20261224T032453Z/report.md"
+              "path": "routine-results/20261227T153941Z-a4c8d4/workflow-path-audit/20261227T154602Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T153941Z-a4c8d4/workflow-path-audit/20261227T154602Z/report.md"
             },
             "tested_digest": "3d187a6fabb6ef4902def03a8537dc70bc7014239c831cdf2c60735ce447eeb4",
-            "timestamp": "20261224T032453Z"
+            "timestamp": "20261227T154602Z"
           },
           {
             "arm_context_digest": "60be0d78ad52d947c28dd86679d11734e6fa9299ec4243acf64e01fba39d2edc:248f0d99b57acb96a298a885c7f4d23917f2de40e84907b9d97a85c4fb5babc8",
             "cli_versions": [
-              "2.1.357 (Claude Code)"
+              "2.1.358 (Claude Code)"
             ],
-            "path": "routine-results/20261224T031638Z-a8f6c6/workflow-path-audit/20261224T032946Z",
+            "path": "routine-results/20261227T153941Z-a4c8d4/workflow-path-audit/20261227T154813Z",
             "report": {
-              "path": "routine-results/20261224T031638Z-a8f6c6/workflow-path-audit/20261224T032946Z/report.md",
-              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261224T031638Z-a8f6c6/workflow-path-audit/20261224T032946Z/report.md"
+              "path": "routine-results/20261227T153941Z-a4c8d4/workflow-path-audit/20261227T154813Z/report.md",
+              "url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261227T153941Z-a4c8d4/workflow-path-audit/20261227T154813Z/report.md"
             },
             "tested_digest": "3d187a6fabb6ef4902def03a8537dc70bc7014239c831cdf2c60735ce447eeb4",
-            "timestamp": "20261224T032946Z"
+            "timestamp": "20261227T154813Z"
           }
         ]
       }
@@ -38823,7 +38747,7 @@
     "guidance": {
       "agent-contribution-markers": "stable",
       "anything-you-name-gets-its-link": "improved",
-      "automation-vs-branch-protection": "improved",
+      "automation-vs-branch-protection": "stable",
       "data-exposure-in-ci": "regressed",
       "dependency-updates": "stable",
       "fleet-spans-two-owners": "regressed",
