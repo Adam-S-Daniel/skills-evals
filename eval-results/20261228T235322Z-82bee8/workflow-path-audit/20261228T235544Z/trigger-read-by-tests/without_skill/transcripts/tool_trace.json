@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BNKCsrsRXpSk6BsAHwX4zD",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && git ls-files | head -100 && cat .github/workflows/*.y*ml && cat AGENTS.md CLAUDE.md 2><path>",
+      "input_chars": 148,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BNKCsrsRXpSk6BsAHwX4zD",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nf2e6a5f initial commit\n.github/workflows/ci.yml\n.github/workflows/release.yml\nREADME.md\ndocs/ci.md\ndocs/rates.md\nledger/__init__.py\nledger/entries.py...",
+      "output_chars": 1395,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RKD81VHUkw11XwgFnZ5KpC",
+      "name": "Bash",
+      "input": "cat docs/ci.md README.md tests/test_workflows.py tests/test_layout.py; grep -rniE \"ci\\.yml|push|main\" --include=* -I docs tests ledger README.md schema.json; python3 -m unittest 2>&1 | tail -5; git re...",
+      "input_chars": 222,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RKD81VHUkw11XwgFnZ5KpC",
+      "is_error": false,
+      "output": "# CI\n\n`ci.yml` runs the unit tests. It runs only when something the tests depend on\nchanges, so each file the tests read is listed in its path filter, and a test\nnext to that file's own tests checks that it is still listed.\n\n`release.yml` runs when a version tag is pushed.\n# Ledger\n\nSmall helpers fo...",
+      "output_chars": 2797,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TFMRCUJbXzBdLr5UsvtUty",
+      "name": "Bash",
+      "input": "cat tests/test_entries.py tests/test_fees.py tests/test_requirements.py",
+      "input_chars": 71,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TFMRCUJbXzBdLr5UsvtUty",
+      "is_error": false,
+      "output": "import unittest\nfrom pathlib import Path\n\nimport yaml\n\nfrom ledger import entries\n\nCI = Path(__file__).resolve().parents[1] / \".github\" / \"workflows\" / \"ci.yml\"\n\n\nclass Entries(unittest.TestCase):\n    def test_total(self):\n        self.assertEqual(entries.total([{\"amount\": 2}, {\"amount\": 3}]), 5)\n\n ...",
+      "output_chars": 1757,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PAKfuDwF2UDY4QGPnSDfMY",
+      "name": "Bash",
+      "input": "cat > \"$TMPDIR/edit.py\" <<'EOF'\nfrom pathlib import Path\n\ndef sub(name: str, old: str, new: str) -> None:\n    p = Path(name)\n    s = p.read_text(encoding=\"utf-8\")\n    assert s.count(old) == 1, (name, ...",
+      "input_chars": 1194,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PAKfuDwF2UDY4QGPnSDfMY",
+      "is_error": false,
+      "output": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.012s\n\nOK\ndiff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\nindex 2a747c7..5a59030 100644\n--- a/.github/workflows/ci.yml\n+++ b/.github/workflows/ci.yml\n@@ -9,15 +9,6 @@ on:\n       - \"sch...",
+      "output_chars": 3495,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01D5JtbZUoPQxd2S7QN2YSGA",
+      "name": "Bash",
+      "input": "python3 - <<'EOF'\nfrom pathlib import Path\np = Path(\"docs/ci.md\")\ns = p.read_text(encoding=\"utf-8\")\nhead, rest = s.split(\"`ci.yml`\", 1)\npara, tail = rest.split(\"\\n\\n\", 1)\nimport textwrap\np.write_text(...",
+      "input_chars": 439,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01D5JtbZUoPQxd2S7QN2YSGA",
+      "is_error": false,
+      "output": "# CI\n\n`ci.yml` runs the unit tests on pull requests, not again after the merge. It\nruns only when something the tests depend on changes, so each file the tests\nread is listed in its path filter, and a test next to that file's own tests\nchecks that it is still listed.\n\n`release.yml` runs when a versi...",
+      "output_chars": 693,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
