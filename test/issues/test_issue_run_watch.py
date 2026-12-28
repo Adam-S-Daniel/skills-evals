@@ -280,6 +280,25 @@ class RunWatch(unittest.TestCase):
         self.write([task(last_run=self.live_run(10 / 60), expect=6)])
         self.assertEqual(self.kinds(), ["no-recent-completion"])
 
+    def test_a_run_in_flight_after_a_failed_sample_that_finished_is_reported(self):
+        failed = run(hours_ago=24, status=FAILED, bucket="failed", sid="cse_failed")
+        self.write_stream(self.stream_rows([run(hours_ago=48, sid="cse_older"), failed]))
+        self.write([task(last_run=self.live_run(10 / 60), expect=6)])
+        self.assertEqual(self.kinds(), ["no-recent-completion"])
+
+    def test_a_run_in_flight_after_a_succeeded_sample_with_no_finish_time_is_reported(self):
+        unfinished = run(hours_ago=24, sid="cse_unfinished")
+        unfinished["finished_at"] = None
+        self.write_stream(self.stream_rows([run(hours_ago=48, sid="cse_older"), unfinished]))
+        self.write([task(last_run=self.live_run(10 / 60), expect=6)])
+        self.assertEqual(self.kinds(), ["no-recent-completion"])
+
+    def test_a_failed_recent_last_run_after_a_day_old_good_sample_is_still_late(self):
+        self.write_stream(self.stream_rows([run(hours_ago=24, sid="cse_old")]))
+        failed = run(hours_ago=10 / 60, seconds=60, status=FAILED, bucket="failed", sid="cse_failed")
+        self.write([task(last_run=failed, expect=6)])
+        self.assertEqual(sorted(self.kinds()), ["no-recent-completion", "run-failed"])
+
     def test_a_run_in_flight_after_a_days_old_sample_that_completed_is_reported(self):
         self.write_stream(self.stream_rows([run(hours_ago=72, sid="cse_old")]))
         self.write([task(last_run=self.live_run(10 / 60), expect=6)])
