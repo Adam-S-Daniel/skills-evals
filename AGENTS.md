@@ -156,8 +156,7 @@ file you read; only in replies to the user.
 - **Workflow triggers and salient paths.** `test` (ci.yml) is the one
   required check. Every workflow's triggers and salient-path handling are
   tabled in [`docs/workflows.md`](docs/workflows.md); keep that table in step
-  when a trigger or filter moves. Edit a workflow with
-  `/adam-coding-anywhere:workflow-path-audit`.
+  when a trigger or filter moves.
 
 - **Visualization work loads the `dataviz` skill first.** A chart, axis,
   legend, gridline, color or any other visualization (the explorer in
