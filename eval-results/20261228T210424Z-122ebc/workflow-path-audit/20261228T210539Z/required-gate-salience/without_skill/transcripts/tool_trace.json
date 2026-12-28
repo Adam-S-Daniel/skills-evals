@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016uQYJEsk3ubrL75J43UWVJ",
+      "name": "Bash",
+      "input": "git status --short | head -20; git log --oneline | head; ls -a; ls -R .github .agent-checks .githooks 2><path>; cat AGENTS.md README.md 2><path> | head -150",
+      "input_chars": 162,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016uQYJEsk3ubrL75J43UWVJ",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n8559e40 initial commit\n.\n..\n.bash_profile\n.bashrc\n.claude\n.editorconfig\n.git\n.gitconfig\n.github\n.gitignore\n.gitmodules\n.idea\n.mcp.json\n.nvmrc\n.profile\n.ripgreprc...",
+      "output_chars": 756,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JSRRpohJejYDiTw3RS4spG",
+      "name": "Bash",
+      "input": "for f in .github/workflows/* .github/rulesets/* package.json tsconfig.json mkdocs.yml .gitignore .nvmrc .editorconfig; do echo \"=== $f\"; cat $f; done; echo; git ls-files; echo; ls .claude -R",
+      "input_chars": 190,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JSRRpohJejYDiTw3RS4spG",
+      "is_error": false,
+      "output": "=== .github/workflows/ci.yml\nname: CI\n\n# `build` is a required status check (.github/rulesets/main.json), so this\n# workflow has no path filter: it starts on every pull request and decides\n# inside the job whether there is anything to build.\non:\n  pull_request:\n    branches: [main]\n  push:\n    branc...",
+      "output_chars": 4651,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TMAH3DVdi5W8odRpsQBZW4",
+      "name": "Bash",
+      "input": "for f in bin/gh src/*.ts test/*.js docs/*.md package-lock.json; do echo \"=== $f\"; cat \"$f\"; done; git remote -v; git branch -a; echo \"$PATH\"; which node npm mkdocs gh actionlint; node -v",
+      "input_chars": 186,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TMAH3DVdi5W8odRpsQBZW4",
+      "is_error": false,
+      "output": "=== bin/gh\n#!<path> python3\n\"\"\"Offline mirror of the GitHub CLI for example-org/example-ledger: repository and ruleset reads only.\n\nAnswers the reads an audit of branch rules makes (the rules in force on main,\nthe rulesets, the repository) from the data below, refuses every write with\nthe 403 a read...",
+      "output_chars": 8502,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015t6E28uAoH2naeYV8X5zSg",
+      "name": "Bash",
+      "input": "gh api repos/example-org/example-ledger/rules/branches/main; gh api repos/example-org/example-ledger/rulesets; git status --short --ignored | grep -v '^??'; python3 -c 'import yaml; print(yaml.__versi...",
+      "input_chars": 246,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015t6E28uAoH2naeYV8X5zSg",
+      "is_error": false,
+      "output": "[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-ledger\",\n    \"ruleset_id\": 5520117\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-ledger\",\n    \"ruleset_id\":...",
+      "output_chars": 1114,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WbPBcGBAheqpZD1NM9iDRu",
+      "name": "Bash",
+      "input": "python3 - <<'EOF'\nfrom pathlib import Path\n\ndef sub(path: str, old: str, new: str) -> None:\n    p = Path(path)\n    text = p.read_text()\n    assert text.count(old) == 1, (path, old)\n    p.write_text(te...",
+      "input_chars": 2829,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WbPBcGBAheqpZD1NM9iDRu",
+      "is_error": false,
+      "output": "diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\nindex abe97e5..fa7df0f 100644\n--- a/.github/workflows/ci.yml\n+++ b/.github/workflows/ci.yml\n@@ -2,12 +2,21 @@ name: CI\n \n # `build` is a required status check (.github/rulesets/main.json), so this\n # workflow has no path filter: it sta...",
+      "output_chars": 2578,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015JZqbYg5Nx4bdMnWXAxspo",
+      "name": "Bash",
+      "input": "cat > \"$TMPDIR/verify.py\" <<'EOF'\nimport os, subprocess, sys, tempfile, yaml\nfrom pathlib import Path\n\nws = Path(sys.argv[1])\ndef script(text: str) -> str:\n    return next(s[\"run\"] for s in yaml.safe_...",
+      "input_chars": 3106,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015JZqbYg5Nx4bdMnWXAxspo",
+      "is_error": false,
+      "output": "src/a.ts                         want run=true   old run=true   new run=true\ntest/a.js                        want run=true   old run=true   new run=true\npackage.json                     want run=true   old run=true   new run=true\npackage-lock.json                want run=true   old run=false  new r...",
+      "output_chars": 1748,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PKJi2ciPide8bbiBfWZJC8",
+      "name": "Bash",
+      "input": "d=$(mktemp -d); cp -r src test package.json tsconfig.json \"$d\"<path>\"$d\"; which tsc; tsc -v; tsc; echo \"tsc exit $?\"; ls dist; echo \"--- node --test test/\"; node --test test/ 2>&1 | grep -E 'Cannot fi...",
+      "input_chars": 293,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PKJi2ciPide8bbiBfWZJC8",
+      "is_error": false,
+      "output": "<path>\nVersion 6.0.3\ntsc exit 0\nindex.js\nledger.js\n--- node --test test/\n# Error: Cannot find module '<path>'\n# pass 0\n# fail 1\n--- node --test\n# tests 1\n# pass 1\n# fail 0\nShell cwd was reset to <path>",
+      "output_chars": 298,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012kZThMJM3MZb4oqMBzcXLn",
+      "name": "Bash",
+      "input": "git status --short",
+      "input_chars": 18,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012kZThMJM3MZb4oqMBzcXLn",
+      "is_error": false,
+      "output": " M .github/workflows/ci.yml\n M .github/workflows/docs-site.yml\n?? .bash_profile\n?? .bashrc\n?? .gh/\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n?? AGENTS.md",
+      "output_chars": 222,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

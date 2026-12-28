@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AbLWnZNeJjbXWhbcpq7tjW",
+      "name": "Bash",
+      "input": "git status --short | head; git log --oneline | head -5; git ls-files | head -100; git ls-files | wc -l",
+      "input_chars": 102,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AbLWnZNeJjbXWhbcpq7tjW",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n8559e40 initial commit\n.editorconfig\n.github/rulesets/main.json\n.github/workflows/ci.yml\n.github/workflows/dependency-audit.yml\n.github/workflows/docs-site.yml\n.gitignore\n...",
+      "output_chars": 457,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WVu8TE6stUhyKLU2Kp4GqY",
+      "name": "Bash",
+      "input": "cat .github/workflows/*.yml .github/rulesets/main.json; cat package.json tsconfig.json mkdocs.yml .editorconfig .gitignore .nvmrc README.md bin/gh docs/*.md src/*.ts test/*.js",
+      "input_chars": 175,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WVu8TE6stUhyKLU2Kp4GqY",
+      "is_error": false,
+      "output": "name: CI\n\n# `build` is a required status check (.github/rulesets/main.json), so this\n# workflow has no path filter: it starts on every pull request and decides\n# inside the job whether there is anything to build.\non:\n  pull_request:\n    branches: [main]\n  push:\n    branches: [main]\n  workflow_dispat...",
+      "output_chars": 11602,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012h56pwaQfNfSPydGi25QNh",
+      "name": "Bash",
+      "input": "which gh node npm; node --version; gh api repos/example-org/example-ledger/rules/branches/main; ls -d node_modules AGENTS.md .github/scripts 2>&1; \nd=$(mktemp -d); cp -r package.json package-lock.json...",
+      "input_chars": 345,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012h56pwaQfNfSPydGi25QNh",
+      "is_error": false,
+      "output": "<path>\n<path>\n<path>\nv22.24.0\n[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-ledger\",\n    \"ruleset_id\": 5520117\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/exam...",
+      "output_chars": 2036,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01P3uv7Wfxamix58bAqDkPNT",
+      "name": "Bash",
+      "input": "d=$(mktemp -d); cp -r package.json tsconfig.json src test \"$d\"<path>\"$d\"; tsc -v; tsc; echo \"--- dir form\"; node --test test/ 2>&1 | grep -m3 -E \"Cannot find|Error|^# (pass|fail)\"; echo \"--- file form...",
+      "input_chars": 244,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01P3uv7Wfxamix58bAqDkPNT",
+      "is_error": false,
+      "output": "Version 6.0.3\n--- dir form\n# Error: Cannot find module '<path>'\n# pass 0\n# fail 1\n--- file form\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 55.46296\nShell cwd was reset to <path>",
+      "output_chars": 311,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EArewjbEGY8bdGVqVXxTWQ",
+      "name": "Bash",
+      "input": "set -e\nmkdir -p .github/scripts\ncat > .github/scripts/detect-changes.sh <<'EOF'\n#!<path> bash\n# Writes run=true|false to $GITHUB_OUTPUT: does this event change anything the\n# `build` job depends on? R...",
+      "input_chars": 6518,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EArewjbEGY8bdGVqVXxTWQ",
+      "is_error": false,
+      "output": "(Bash completed with no output)",
+      "output_chars": 31,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017Dwsod5qSneRVvPvTU4y2w",
+      "name": "Bash",
+      "input": "set -e\npython3 -I - <<'EOF'\nimport pathlib\np = pathlib.Path(\".github/workflows/docs-site.yml\"); s = p.read_text()\nblock = '\\n      - \"docs/**\"\\n      - mkdocs.yml\\n      - .github/workflows/docs-site....",
+      "input_chars": 1225,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017Dwsod5qSneRVvPvTU4y2w",
+      "is_error": false,
+      "output": "yaml ok\nok 1 - every build input triggers a build\nok 2 - docs-only changes skip on pull requests and pushes\nok 3 - changes that landed on the base branch are not the PR's\nok 4 - moving a file out of src/ triggers a build\nok 5 - builds when there is nothing to compare against\nok 6 - balance sums one ...",
+      "output_chars": 1818,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
