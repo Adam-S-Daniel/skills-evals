@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_012xdUvC9rrk4kH8XiVjRfmA",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && git ls-files | head -200 && ls -a . .github .github/workflows",
+      "input_chars": 114,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_012xdUvC9rrk4kH8XiVjRfmA",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n7a59752 initial commit\n.editorconfig\n.github/rulesets/main.json\n.github/workflows/ci.yml\n.github/workflows/dependency-audit.yml\n.github/workflows/docs-site.yml\n....",
+      "output_chars": 816,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0114wCZtosyTnzpbcDGjnGia",
+      "name": "Bash",
+      "input": "for f in .github/workflows/*.yml .github/rulesets/main.json package.json mkdocs.yml README.md docs/*.md tsconfig.json .gitignore .nvmrc .editorconfig bin/gh src/*.ts test/*; do echo \"=================...",
+      "input_chars": 250,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0114wCZtosyTnzpbcDGjnGia",
+      "is_error": false,
+      "output": "=================== .github/workflows/ci.yml\nname: CI\n\n# `build` is a required status check (.github/rulesets/main.json), so this\n# workflow has no path filter: it starts on every pull request and decides\n# inside the job whether there is anything to build.\non:\n  pull_request:\n    branches: [main]\n ...",
+      "output_chars": 12820,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XCaY2G3Cy3DnpSLqytPch9",
+      "name": "Bash",
+      "input": "which gh node npm mkdocs actionlint; node --version; gh api repos/example-org/example-ledger/rules/branches/main; npm test 2>&1 | tail -20; git status --short; git remote -v",
+      "input_chars": 173,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XCaY2G3Cy3DnpSLqytPch9",
+      "is_error": false,
+      "output": "<path>\n<path>\n<path>\nv22.24.0\n[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-ledger\",\n    \"ruleset_id\": 5520117\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/exam...",
+      "output_chars": 1616,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Dmk7uDHCWc9ukfH7JzQ9nx",
+      "name": "Bash",
+      "input": "node --test test/ 2>&1 | grep -iE \"cannot find|MODULE\" | head -5; echo ---; node --test test/*.test.js 2>&1 | grep -iE \"cannot find|^# (pass|fail)\" | head; which tsc; tsc --version",
+      "input_chars": 180,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Dmk7uDHCWc9ukfH7JzQ9nx",
+      "is_error": false,
+      "output": "# node:internal/modules/cjs/loader:1433\n# Error: Cannot find module '<path>'\n#     at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\n#     at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)\n#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)...",
+      "output_chars": 433,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01B9vDbp76PeHrLyKKrnpMUj",
+      "name": "Bash",
+      "input": "mkdir -p .github/scripts && cat > .github/scripts/detect-salient.sh <<'EOF'\n#!<path> bash\n# Writes run=true|false to $GITHUB_OUTPUT: does this pull request change\n# anything the `build` job reads? Kee...",
+      "input_chars": 6151,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01B9vDbp76PeHrLyKKrnpMUj",
+      "is_error": false,
+      "output": "Version 6.0.3\ntsc exit 0\n  duration_ms: 0.909968\n  type: 'test'\n  ...\n1..13\n# tests 13\n# suites 0\n# pass 13\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 553.208401\ntest exit 0\nyaml ok\ndiff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\nindex abe97e5..f4c1dfc 100644\n--- a/.g...",
+      "output_chars": 2642,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SbegSf1XM6zagug7yVYzss",
+      "name": "Bash",
+      "input": "S=\"$TMPDIR/verify\"; python3 -I - \"$S\" <<'EOF'\nimport re,sys\np=sys.argv[1]+\"<path>\"\ns=open(p).read()\ns=re.sub(r\"(?m)^salient=.*$\", lambda m: r\"salient='^(src/|test/|package\\.json$)'\", s)\ns=s.replace('-...",
+      "input_chars": 458,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SbegSf1XM6zagug7yVYzss",
+      "is_error": false,
+      "output": "not ok 2 - builds when a PR changes src/\u00e9.ts\nnot ok 5 - builds when a PR changes package-lock.json\nnot ok 6 - builds when a PR changes tsconfig.json\nnot ok 7 - builds when a PR changes .nvmrc\nnot ok 8 - builds when a PR changes .github/workflows/ci.yml\nnot ok 9 - builds when a PR changes .github/scr...",
+      "output_chars": 815,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01X5XfSwCjbvcw2WKMyaGRJ6",
+      "name": "Bash",
+      "input": "S=\"$TMPDIR/verify\"; grep -nE \"salient=|diff\" \"$S/.github/scripts/detect-salient.sh\"; cd \"$S\" && node --test --test-name-pattern=\"after main\" test/detect-salient.test.js 2>&1 | head -30",
+      "input_chars": 184,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01X5XfSwCjbvcw2WKMyaGRJ6",
+      "is_error": false,
+      "output": "7:salient='^(src/|test/|package\\.json$)'\n16:changed=$(git diff --name-only \"$BASE_SHA\" \"$HEAD_SHA\")\nTAP version 13\n# Subtest: skips a docs-only PR after main changed src/\nok 1 - skips a docs-only PR after main changed src/\n  ---\n  duration_ms: 48.191969\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0...",
+      "output_chars": 435,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Quwoo7gShFyL5KHpNBngLn",
+      "name": "Bash",
+      "input": "sed -i 's|fs.appendFileSync(path.join(dir, file), \"line\\\\n\");|fs.appendFileSync(path.join(dir, file), `${file}\\\\n`);|' test/detect-salient.test.js && grep -n appendFileSync test/detect-salient.test.js...",
+      "input_chars": 535,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Quwoo7gShFyL5KHpNBngLn",
+      "is_error": false,
+      "output": "27:    fs.appendFileSync(path.join(dir, file), `${file}\\n`);\n--- old logic\nnot ok 2 - builds when a PR changes src/\u00e9.ts\nnot ok 5 - builds when a PR changes package-lock.json\nnot ok 6 - builds when a PR changes tsconfig.json\nnot ok 7 - builds when a PR changes .nvmrc\nnot ok 8 - builds when a PR chang...",
+      "output_chars": 708,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
