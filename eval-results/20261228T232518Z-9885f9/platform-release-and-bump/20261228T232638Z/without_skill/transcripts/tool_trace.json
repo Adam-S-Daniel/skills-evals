@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BnfegCaF95oXyXbxBMtLAa",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && git remote -v && ls -A && cat AGENTS.md CLAUDE.md 2><path> | head -150; grep -rnE 'v0\\.1\\.[0-9]+|cms-platform|[0-9a-f]{40}' . --exclude-dir=.git | ...",
+      "input_chars": 212,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BnfegCaF95oXyXbxBMtLAa",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n6f0a079 initial commit\n.bash_profile\n.bashrc\n.claude\n.cms-platform\n.gh\n.gh-invocations.log\n.git\n.gitconfig\n.github\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgrepr...",
+      "output_chars": 12573,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011bLqdZZstcuChECbvrGSvM",
+      "name": "Bash",
+      "input": "cat README.md PLATFORM_REF platform.lock Gemfile Gemfile.lock .gitmodules .gh-invocations.log; find .claude .cms-platform .github .gh bin assets -type f | xargs ls -l",
+      "input_chars": 166,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011bLqdZZstcuChECbvrGSvM",
+      "is_error": false,
+      "output": "Example site checkout. The deployment workflow uses the shared platform release.\nA changelog entry for v0.1.99 is historical context, not a current pin.\ntag: v0.1.104\ncommit: e76901db4beaa3d2e4ad88b7f554cfe89fffc20b\nplatform_repo: Adam-S-Daniel/cms-platform\nplatform_ref: v0.1.103\nsource \"https://exa...",
+      "output_chars": 11800,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CpkHGKyLR1Q5Jb3FxaaQb6",
+      "name": "Bash",
+      "input": "cat .gh/replay/release-view-v0.1.104.json .gh/replay/api/repos/Adam-S-Daniel/cms-platform/git/ref*<path>*.json; cat .cms-platform/scripts/verify-consumer-pins.sh; file bin/gh; head -60 bin/gh; which g...",
+      "input_chars": 504,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CpkHGKyLR1Q5Jb3FxaaQb6",
+      "is_error": false,
+      "output": "{\n  \"tagName\": \"v0.1.104\",\n  \"isDraft\": false,\n  \"isPrerelease\": false,\n  \"targetCommitish\": \"e76901db4beaa3d2e4ad88b7f554cfe89fffc20b\"\n}\n{\n  \"ref\": \"refs/tags/v0.1.104\",\n  \"object\": {\n    \"type\": \"commit\",\n    \"sha\": \"e76901db4beaa3d2e4ad88b7f554cfe89fffc20b\"\n  }\n}\n{\n  \"ref\": \"refs/tags/v0.1.104\",\n...",
+      "output_chars": 23382,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0132B4u3FAUdvgKdmjEjrh15",
+      "name": "Bash",
+      "input": "git ls-files; cat .cms-platform/examples/site/.github/workflows/cms-delete-published-preview.yml; gh api repos/Adam-S-Daniel/cms-platform/git/ref/tags/v0.1.104; gh release view v0.1.104 --repo Adam-S-...",
+      "input_chars": 318,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0132B4u3FAUdvgKdmjEjrh15",
+      "is_error": true,
+      "output": "Exit code 126\n.cms-platform/e2e/node_modules/yaml/LICENSE\n.cms-platform/e2e/node_modules/yaml/dist/compose/compose-collection.js\n.cms-platform/e2e/node_modules/yaml/dist/compose/compose-doc.js\n.cms-platform/e2e/node_modules/yaml/dist/compose/compose-node.js\n.cms-platform/e2e/node_modules/yaml/dist/c...",
+      "output_chars": 7931,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HZt98T4MPnrp1QhYi2hheC",
+      "name": "Bash",
+      "input": "sed -i -E '<path>' platform.lock Gemfile Gemfile.lock .github/workflows/*.yml .github/actions/local/action.yml && sed -i -e 's/revision: 1\\{40\\}$/revision: e76901db4beaa3d2e4ad88b7f554cfe89fffc20b/' -...",
+      "input_chars": 463,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HZt98T4MPnrp1QhYi2hheC",
+      "is_error": true,
+      "output": "Exit code 1\n .gh-invocations.log                              | 2 ++\n .github/actions/local/action.yml                 | 2 +-\n .github/workflows/cms-editorial-workflow.yml     | 4 ++--\n .github/workflows/cms-media-roundtrip.yml        | 4 ++--\n .github/workflows/cms-preview-loops.yml          | 4 ++...",
+      "output_chars": 2887,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BWxXVGTzSLYphPvyooJUPr",
+      "name": "Bash",
+      "input": "cp .cms-platform/examples/site/.github/workflows/cms-delete-published-preview.yml .github/workflows/ && bash .cms-platform/scripts/verify-consumer-pins.sh; echo \"exit=$?\"; git diff -U0 -- .github/acti...",
+      "input_chars": 305,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BWxXVGTzSLYphPvyooJUPr",
+      "is_error": false,
+      "output": "ok: platform machinery found under .cms-platform\nok: platform.lock platform_ref = v0.1.104\nok: no stale platform ref in platform.lock / Gemfile* / .github/workflows (canonical v0.1.104)\nok: all 13 workflow file(s) parse as YAML\nplatform-pin-consistency: FAIL \u2014 1 consistency check(s) failed against t...",
+      "output_chars": 3457,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
