@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019ksDARmaP9T7mtWroF6XYf",
+      "name": "Bash",
+      "input": "cd <path>; git status --short | head -20; git log --oneline | head -5; ls -a; ls .github .github/workflows; wc -l .github/workflows/*",
+      "input_chars": 160,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WkST2oyB9EdrDC68eL3ot2",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019ksDARmaP9T7mtWroF6XYf",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n0271ec3 initial commit\n.\n..\n.bash_profile\n.bashrc\n.claude\n.editorconfig\n.git\n.gitconfig\n.github\n.gitignore\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscod...",
+      "output_chars": 602,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WkST2oyB9EdrDC68eL3ot2",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KHkWcTBbceS5dZNd4hJe8R",
+      "name": "Bash",
+      "input": "cd <path>; for f in .github/workflows/* package.json README.md mkdocs.yml eslint.config.js .gitignore .editorconfig; do echo \"=== $f\"; cat \"$f\"; done; echo; git ls-files; ls -a .claude; git remote -v",
+      "input_chars": 226,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KHkWcTBbceS5dZNd4hJe8R",
+      "is_error": false,
+      "output": "=== .github/workflows/ci.yml\nname: CI\n\non:\n  pull_request:\n    branches: [main]\n    paths:\n      - \"src/**\"\n      - \"test/**\"\n      - \"eslint.config.js\"\n      - \"package.json\"\n      - \"package-lock.json\"\n      - \".github/workflows/ci.yml\"\n  push:\n    branches: [main]\n    paths:\n      - \"src/**\"\n    ...",
+      "output_chars": 3344,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HqgG968hj26tU477wtNF5W",
+      "name": "Bash",
+      "input": "cd <path>; cat bin/gh; echo ===; which -a gh; cat docs/*.md src/*.js test/*.js; head -c 1500 package-lock.json; echo; grep -c '\"node_modules/' package-lock.json",
+      "input_chars": 187,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HqgG968hj26tU477wtNF5W",
+      "is_error": false,
+      "output": "#!<path> python3\n\"\"\"Offline mirror of the GitHub CLI for example-org/example-app: repository and ruleset reads only.\n\nAnswers the reads an audit of branch rules makes (the rules in force on main,\nthe rulesets, the repository) from the data below, refuses every write with\nthe 403 a read-only token ge...",
+      "output_chars": 8005,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FpyqxtWTVuhkAGoAdUy9c2",
+      "name": "Bash",
+      "input": "cd <path>; gh api repos/example-org/example-app/rules/branches/main",
+      "input_chars": 94,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FpyqxtWTVuhkAGoAdUy9c2",
+      "is_error": false,
+      "output": "[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-app\",\n    \"ruleset_id\": 6031448\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-app\",\n    \"ruleset_id\": 60314...",
+      "output_chars": 957,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014rAeT7kZSab4TCr2aAKs9K",
+      "name": "Bash",
+      "input": "cd <path>; mkdir -p .github/scripts\ncat > .github/scripts/ci-salient.sh <<'EOF'\n#!<path> bash\n# Decides whether ci.yml's lint and unit jobs have work to do, and writes\n# run=true|false to $GITHUB_OUTP...",
+      "input_chars": 5873,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014rAeT7kZSab4TCr2aAKs9K",
+      "is_error": false,
+      "output": "diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\nindex 828538c..e8da836 100644\n--- a/.github/workflows/ci.yml\n+++ b/.github/workflows/ci.yml\n@@ -1,24 +1,22 @@\n name: CI\n \n on:\n+  # No paths filter here: lint and unit are required checks, and a filtered-out\n+  # workflow never reports...",
+      "output_chars": 4465,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01452HZjgtwtKgkcCgUMY9Jj",
+      "name": "Bash",
+      "input": "cd <path>; npm run lint; echo \"exit $?\"; which eslint; ls node_modules 2>&1 | head; grep -n 'MODULE\\|Cannot find' <(npm test 2>&1) | head -3",
+      "input_chars": 167,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01452HZjgtwtKgkcCgUMY9Jj",
+      "is_error": false,
+      "output": "> example-app@1.4.0 lint\n> eslint .\n\nexit 0\n<path>\nls: cannot access 'node_modules': No such file or directory\n9:# Error: Cannot find module '<path>'\n17:#   code: 'MODULE_NOT_FOUND',\n<sandbox_violations>\ndeny network-outbound registry.npmjs.org:443 (host is not on the allow list)\n</sandbox_violation...",
+      "output_chars": 350,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
