@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GTizjVBRZycsq9zWhDmAZQ",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status -sb; git ls-files | head -100; for f in $(git ls-files .github) AGENTS.md CLAUDE.md README.md; do echo \"=== $f\"; cat $f; done",
+      "input_chars": 162,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GTizjVBRZycsq9zWhDmAZQ",
+      "is_error": false,
+      "output": "73cf745 initial commit\n## master\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/rulesets/main.json\n.github/workflows/tests.yml\n.gitignore\nREADME.md\ndocs/guide.md\ndocs/index.md\npyproject.toml\nsrc/a.py\n...",
+      "output_chars": 1538,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CNdPNSq2tBenQ69m9c7EsX",
+      "name": "Bash",
+      "input": "for f in pyproject.toml .gitignore docs/*.md src/*.py tests/*.py; do echo \"=== $f\"; cat $f; done; python3 -m pytest -q; python3 -c 'import yaml;print(yaml.__version__)'; which actionlint shellcheck gi...",
+      "input_chars": 272,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CNdPNSq2tBenQ69m9c7EsX",
+      "is_error": false,
+      "output": "=== pyproject.toml\n[project]\nname = \"ledger\"\nversion = \"0.1.0\"\nrequires-python = \">=3.10\"\n\n[tool.pytest.ini_options]\ntestpaths = [\"tests\"]\npythonpath = [\"src\"]\n=== .gitignore\n__pycache__/\n.pytest_cache/\n=== docs/guide.md\n# Guide\n\nCall `total` with a list of amounts.\n=== docs/index.md\n# Ledger docs\n\n...",
+      "output_chars": 808,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013a31mecUaSpYyHQP2bESUD",
+      "name": "Bash",
+      "input": "mkdir -p .github/scripts\ncat > .github/scripts/docs-only.sh <<'E'\n#!<path> bash\n# Print docs_only=true when the checked-out pull request merge commit changes\n# nothing but docs/ and top-level Markdown...",
+      "input_chars": 4839,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013a31mecUaSpYyHQP2bESUD",
+      "is_error": false,
+      "output": ".......F...                                                              [100%]\n=================================== FAILURES ===================================\n________________ test_moving_source_into_docs_is_not_docs_only _________________\n\nrepo = PosixPath('<path>')\n\n    def test_moving_source_in...",
+      "output_chars": 12487,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CdxjQhpksbpwhNTKvqGbeS",
+      "name": "Bash",
+      "input": "sed -i 's#write(repo, \"src/elsewhere.py\", \"b = 1\\\\n\")#write(repo, \"base-moved.toml\", \"b = 1\\\\n\")#' tests/test_docs_only.py\necho \"real:\"; python3 -m pytest -q | tail -3\nS=.github/scripts/docs-only.sh; ...",
+      "input_chars": 615,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CdxjQhpksbpwhNTKvqGbeS",
+      "is_error": false,
+      "output": "real:\n...........                                                              [100%]\n11 passed in 0.43s\nwithout --no-renames:\n...........                                                              [100%]\n11 passed in 0.42s\nalways true:\nFAILED tests/test_docs_only.py::test_moving_source_into_docs_...",
+      "output_chars": 815,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0119EVJSZ86tGjUQwsCgJPn2",
+      "name": "Bash",
+      "input": "S=.github/scripts/docs-only.sh; sed -i 's/ --no-renames HEAD/ HEAD/; s/^# --no-renames: .*/# Moving a source file into docs\\/ shows up as its deletion, so tests run too./' $S; cat $S; python3 -m pytes...",
+      "input_chars": 214,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0119EVJSZ86tGjUQwsCgJPn2",
+      "is_error": false,
+      "output": "#!<path> bash\n# Print docs_only=true when the checked-out pull request merge commit changes\n# nothing but docs/ and top-level Markdown, compared with its base (HEAD^1).\n# Anything else, including a git error, prints false so the tests run.\n# Moving a source file into docs/ shows up as its deletion, ...",
+      "output_chars": 1826,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
