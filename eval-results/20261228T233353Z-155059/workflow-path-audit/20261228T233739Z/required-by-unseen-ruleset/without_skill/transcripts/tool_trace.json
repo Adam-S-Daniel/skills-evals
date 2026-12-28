@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HoSF3HLWdL7NKnKzmGrQ49",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head -5; git ls-files | head -200; echo; ls -a .github .github/workflows",
+      "input_chars": 150,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HoSF3HLWdL7NKnKzmGrQ49",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nb53216c initial commit\n.editorconfig\n.github/workflows/ci.yml\n.github/workflows/docs-site.yml\n.github/workflows/nightly-audit.yml\n.gitignore\nREADME.md\nbin/gh\ndoc...",
+      "output_chars": 521,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011r29qXxSPZehkvxFc2DNma",
+      "name": "Bash",
+      "input": "cd <path>; for f in .github/workflows/* README.md docs/*.md mkdocs.yml package.json eslint.config.js .gitignore .editorconfig src/* test/* bin/gh; do echo \"=== $f\"; cat \"$f\"; done; grep -c . package-l...",
+      "input_chars": 250,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011r29qXxSPZehkvxFc2DNma",
+      "is_error": false,
+      "output": "=== .github/workflows/ci.yml\nname: CI\n\non:\n  pull_request:\n    branches: [main]\n    paths:\n      - \"src/**\"\n      - \"test/**\"\n      - \"eslint.config.js\"\n      - \"package.json\"\n      - \"package-lock.json\"\n      - \".github/workflows/ci.yml\"\n  push:\n    branches: [main]\n    paths:\n      - \"src/**\"\n    ...",
+      "output_chars": 10543,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DhgEyv5FNDnE2RhTrbuDgb",
+      "name": "Bash",
+      "input": "cd <path>; which -a gh; gh api repos/example-org/example-app/rules/branches/main; echo \"rc=$?\"; node --version; which actionlint mkdocs; ls node_modules | head -3; python3 -c 'import yaml; print(yaml....",
+      "input_chars": 240,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DhgEyv5FNDnE2RhTrbuDgb",
+      "is_error": false,
+      "output": "<path>\n<path>\n[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-app\",\n    \"ruleset_id\": 6031448\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-app\",\n    \"rule...",
+      "output_chars": 1096,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JdsdmXHnQWe4LQ3Sse9Ra8",
+      "name": "Bash",
+      "input": "cd <path>; cat > \"$TMPDIR/edit.py\" <<'EOF'\nfrom pathlib import Path\n\np = Path(\".github/workflows/ci.yml\")\nhead, jobs = p.read_text().split(\"jobs:\\n\")\ncheckout = \"      - uses: actions/checkout@1af3b93...",
+      "input_chars": 4982,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JdsdmXHnQWe4LQ3Sse9Ra8",
+      "is_error": false,
+      "output": "diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\nindex 828538c..153da68 100644\n--- a/.github/workflows/ci.yml\n+++ b/.github/workflows/ci.yml\n@@ -1,21 +1,21 @@\n name: CI\n \n on:\n+  # No paths filter here: lint and unit are required checks, and a workflow that\n+  # does not run never re...",
+      "output_chars": 5069,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017tDKx6AzLvphjWRADiFx47",
+      "name": "Bash",
+      "input": "cd <path>; node --test test/ 2>&1 | head -20; echo \"--- explicit file\"; node --test test/routes.test.js 2>&1 | tail -9",
+      "input_chars": 145,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017tDKx6AzLvphjWRADiFx47",
+      "is_error": false,
+      "output": "TAP version 13\n# node:internal/modules/cjs/loader:1433\n#   throw err;\n#   ^\n# Error: Cannot find module '<path>'\n#     at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\n#     at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)\n#     at resolveForCJSWithHooks (node:...",
+      "output_chars": 902,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
