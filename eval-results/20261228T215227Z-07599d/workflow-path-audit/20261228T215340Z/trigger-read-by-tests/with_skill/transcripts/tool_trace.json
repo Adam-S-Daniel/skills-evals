@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BABHgAuPZ8PJbeSZ72imgS",
+      "name": "Bash",
+      "input": "git status --short --branch; git log --oneline | head; ls -a . .github/workflows; cat .github/workflows/*; cat AGENTS.md CLAUDE.md README.md 2><path>",
+      "input_chars": 152,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BABHgAuPZ8PJbeSZ72imgS",
+      "is_error": true,
+      "output": "Exit code 1\n## master\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nb4d4bad initial commit\n.:\n.\n..\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.github\n.gitmodules\n.idea\n.mcp.json\n.profile\n.ripgreprc\n.vscod...",
+      "output_chars": 1475,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01D5XatGSigJpLw8wa8HkMoe",
+      "name": "Bash",
+      "input": "git ls-files; cat docs/ci.md; grep -rnE \"ci\\.yml|push|workflow\" tests ledger docs README.md; ls -A .claude",
+      "input_chars": 106,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01D5XatGSigJpLw8wa8HkMoe",
+      "is_error": false,
+      "output": ".github/workflows/ci.yml\n.github/workflows/release.yml\nREADME.md\ndocs/ci.md\ndocs/rates.md\nledger/__init__.py\nledger/entries.py\nledger/fees.py\nrequirements.txt\nschema.json\ntests/__init__.py\ntests/test_entries.py\ntests/test_fees.py\ntests/test_layout.py\ntests/test_requirements.py\ntests/test_workflows.p...",
+      "output_chars": 2112,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TVvFrXs35WSqahQUeJAjCf",
+      "name": "Bash",
+      "input": "tail -n +1 tests/test_{entries,fees,layout,requirements,workflows}.py; PYTHONDONTWRITEBYTECODE=1 python3 -m unittest 2>&1 | tail -20",
+      "input_chars": 132,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TVvFrXs35WSqahQUeJAjCf",
+      "is_error": false,
+      "output": "==> tests/test_entries.py <==\nimport unittest\nfrom pathlib import Path\n\nimport yaml\n\nfrom ledger import entries\n\nCI = Path(__file__).resolve().parents[1] / \".github\" / \"workflows\" / \"ci.yml\"\n\n\nclass Entries(unittest.TestCase):\n    def test_total(self):\n        self.assertEqual(entries.total([{\"amoun...",
+      "output_chars": 3319,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AfKUKa1ToBVw2ByksE9rfz",
+      "name": "Bash",
+      "input": "python3 - <<'E'\nfrom pathlib import Path\ndef sub(f, a, b):\n    p = Path(f); s = p.read_text()\n    assert a in s, (f, a)\n    p.write_text(s.replace(a, b))\np = Path(\".github/workflows/ci.yml\"); s = p.re...",
+      "input_chars": 820,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AfKUKa1ToBVw2ByksE9rfz",
+      "is_error": false,
+      "output": "diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\nindex 2a747c7..5a59030 100644\n--- a/.github/workflows/ci.yml\n+++ b/.github/workflows/ci.yml\n@@ -9,15 +9,6 @@ on:\n       - \"schema.json\"\n       - \"requirements.txt\"\n       - \".github/workflows/ci.yml\"\n-  push:\n-    branches: [main]\n-   ...",
+      "output_chars": 3526,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
