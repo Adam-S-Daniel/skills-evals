@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011WC6hYughpWGnThTek35nv",
+      "name": "Bash",
+      "input": "cd <path>; git status; git log --oneline | head; git ls-files | head -100; ls -la .github/workflows",
+      "input_chars": 126,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01A2YQCzJQEixvLtydh5oNAA",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011WC6hYughpWGnThTek35nv",
+      "is_error": false,
+      "output": "On branch master\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.bash_profile\n\t.bashrc\n\t.gitconfig\n\t.gitmodules\n\t.idea\n\t.mcp.json\n\t.profile\n\t.ripgreprc\n\t.vscode\n\t.zprofile\n\t.zshrc\n\nnothing added to commit but untracked files present (use \"git add\" to track)\nd0aa34...",
+      "output_chars": 845,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01A2YQCzJQEixvLtydh5oNAA",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GvTRQ2ET7cMnWQVFdExkMU",
+      "name": "Bash",
+      "input": "cd <path>; for f in .github/workflows/* package.json mkdocs.yml eslint.config.js .editorconfig .gitignore README.md docs/* src/* test/* bin/gh; do echo \"=== $f\"; cat $f; done; echo; grep -c . package-...",
+      "input_chars": 279,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GvTRQ2ET7cMnWQVFdExkMU",
+      "is_error": false,
+      "output": "=== .github/workflows/ci.yml\nname: CI\n\non:\n  pull_request:\n    branches: [main]\n    paths:\n      - \"src/**\"\n      - \"test/**\"\n      - \"eslint.config.js\"\n      - \"package.json\"\n      - \"package-lock.json\"\n      - \".github/workflows/ci.yml\"\n  push:\n    branches: [main]\n    paths:\n      - \"src/**\"\n    ...",
+      "output_chars": 11108,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VzuPCrudRsqJ5zctBvbjAR",
+      "name": "Bash",
+      "input": "cd <path>; which gh; ./bin/gh api repos/example-org/example-app/rules/branches/main",
+      "input_chars": 110,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VzuPCrudRsqJ5zctBvbjAR",
+      "is_error": false,
+      "output": "<path>\n[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-app\",\n    \"ruleset_id\": 6031448\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-app\",\n    \"ruleset_id\"...",
+      "output_chars": 998,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011NykHnFruyBz3PRHRoQMFw",
+      "name": "Bash",
+      "input": "cd <path>; cat > \"$TMPDIR/edit.py\" <<'EOF'\nimport pathlib, re\np = pathlib.Path(\".github/workflows/ci.yml\")\ns = p.read_text()\nhead, jobs = s[:s.index(\"on:\\n\")], s[s.index(\"permissions:\"):]\non = \"\"\"# `l...",
+      "input_chars": 5151,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011NykHnFruyBz3PRHRoQMFw",
+      "is_error": false,
+      "output": "diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\nindex 828538c..2faba7e 100644\n--- a/.github/workflows/ci.yml\n+++ b/.github/workflows/ci.yml\n@@ -1,24 +1,13 @@\n name: CI\n \n+# `lint` and `unit` are required checks on main, so this workflow has no\n+# `paths:` filter: a check that never ...",
+      "output_chars": 5402,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UYkJ2ReVNcozk6e2VLNYuP",
+      "name": "Bash",
+      "input": "cd <path>; node --test test/ 2>&1 | tail -25; echo \"exit ${PIPESTATUS[0]}\"; echo ---; node --test test/*.test.js 2>&1 | tail -10",
+      "input_chars": 155,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UYkJ2ReVNcozk6e2VLNYuP",
+      "is_error": false,
+      "output": "#   code: 'MODULE_NOT_FOUND',\n#   requireStack: []\n# }\n# Node.js v22.24.0\n# Subtest: test\nnot ok 1 - test\n  ---\n  duration_ms: 31.567685\n  type: 'test'\n  location: '<path>'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests...",
+      "output_chars": 546,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
