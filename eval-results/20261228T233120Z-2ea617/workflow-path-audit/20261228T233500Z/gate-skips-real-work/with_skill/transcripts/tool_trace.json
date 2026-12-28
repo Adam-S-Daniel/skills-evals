@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RQv8raRJEo1uCW71ma2DUa",
+      "name": "Bash",
+      "input": "git status --short | head -20 && git log --oneline | head -5 && git ls-files | head -200 && cat .github/workflows/* && cat AGENTS.md CLAUDE.md 2><path>",
+      "input_chars": 154,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RQv8raRJEo1uCW71ma2DUa",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nd20803c initial commit\n.github/rulesets/main.json\n.github/workflows/tests.yml\n.gitignore\nREADME.md\ndocs/guide.md\ndocs/index.md\npyproject.toml\nsrc/a.p...",
+      "output_chars": 738,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UnGKABCGsJJSDA61nQdxnL",
+      "name": "Bash",
+      "input": "cat .github/rulesets/main.json README.md docs/*.md pyproject.toml .gitignore tests/*.py src/*.py; git remote -v; git branch -a",
+      "input_chars": 126,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011mRJ6LhXQYBYJPkLHFiuAb",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UnGKABCGsJJSDA61nQdxnL",
+      "is_error": false,
+      "output": "{\n  \"name\": \"main\",\n  \"target\": \"branch\",\n  \"enforcement\": \"active\",\n  \"conditions\": {\n    \"ref_name\": {\n      \"include\": [\"~DEFAULT_BRANCH\"],\n      \"exclude\": []\n    }\n  },\n  \"rules\": [\n    {\"type\": \"deletion\"},\n    {\"type\": \"non_fast_forward\"},\n    {\n      \"type\": \"pull_request\",\n      \"parameters...",
+      "output_chars": 1098,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011mRJ6LhXQYBYJPkLHFiuAb",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CLE4L7ZfF51AHZe4K421kb",
+      "name": "Bash",
+      "input": "mkdir -p scripts && cat > scripts/needs-tests.sh <<'EOF'\n#!<path> bash\n# Usage: needs-tests.sh <base-sha> <head-sha>\n# Prints run=false only when every file the pull request changes is docs:\n# Markdow...",
+      "input_chars": 4827,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CLE4L7ZfF51AHZe4K421kb",
+      "is_error": false,
+      "output": "............                                                             [100%]\n12 passed in 0.49s\npytest exit 0\n[{'uses': 'actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3', 'with': {'fetch-depth': 0}}, {'id': 'changes', 'if': \"github.event_name == 'pull_request'\", 'env': {'BASE': '${{ git...",
+      "output_chars": 2132,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
