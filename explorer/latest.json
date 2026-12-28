@@ -15,7 +15,7 @@
   "unlisted_resets": 0
  },
  "activity": {
-  "fetched_at": "2026-12-28T20:51:43Z",
+  "fetched_at": "2026-12-28T20:56:30Z",
   "issues": [
    {
     "created_at": "2026-12-28T13:48:08Z",
@@ -55,6 +55,28 @@
    }
   ],
   "pulls": [
+   {
+    "created_at": "2026-12-28T20:52:16Z",
+    "head_ref": "skills-lock-bump/update",
+    "merged_at": null,
+    "number": 68,
+    "repo": "jodidaniel/scratch-claude-002",
+    "state": "open",
+    "title": "chore: re-pin skills.lock onto Adam-S-Daniel/adam-agentskills421e2e7",
+    "updated_at": "2026-12-28T20:52:16Z",
+    "url": "https://github.com/jodidaniel/scratch-claude-002/pull/68"
+   },
+   {
+    "created_at": "2026-12-28T20:52:00Z",
+    "head_ref": "skills-lock-bump/update",
+    "merged_at": null,
+    "number": 187,
+    "repo": "Adam-S-Daniel/wsl-automation",
+    "state": "open",
+    "title": "chore: re-pin skills.lock onto Adam-S-Daniel/adam-agentskills421e2e7",
+    "updated_at": "2026-12-28T20:52:00Z",
+    "url": "https://github.com/Adam-S-Daniel/wsl-automation/pull/187"
+   },
    {
     "created_at": "2026-12-28T20:51:53Z",
     "head_ref": "skills-lock-bump/update",
@@ -590,39 +612,325 @@
    {
     "cancel_reason": null,
     "conclusion": null,
-    "created_at": "2026-12-28T20:50:20Z",
+    "created_at": "2026-12-28T20:56:37Z",
+    "event": "pull_request",
+    "repo": "Adam-S-Daniel/skills-evals",
+    "run_id": 52383943293,
+    "state": "queued",
+    "title": "Rescope the evals",
+    "updated_at": "2026-12-28T20:56:37Z",
+    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/52383943293",
+    "workflow": "Fixture PR seen"
+   },
+   {
+    "cancel_reason": null,
+    "conclusion": "success",
+    "created_at": "2026-12-28T20:54:59Z",
     "event": "workflow_run",
     "repo": "Adam-S-Daniel/skills-evals",
-    "run_id": 52382890708,
-    "state": "queued",
+    "run_id": 52383668394,
+    "state": "completed",
     "title": "Refresh loop pull requests",
-    "updated_at": "2026-12-28T20:51:52Z",
-    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/52382890708",
+    "updated_at": "2026-12-28T20:56:23Z",
+    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/52383668394",
     "workflow": "Refresh loop pull requests"
    },
    {
     "cancel_reason": null,
     "conclusion": null,
+    "created_at": "2026-12-28T20:54:59Z",
+    "event": "workflow_run",
+    "repo": "Adam-S-Daniel/skills-evals",
+    "run_id": 52383668271,
+    "state": "in_progress",
+    "title": "Scope the evals",
+    "updated_at": "2026-12-28T20:56:13Z",
+    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/52383668271",
+    "workflow": "Scope the evals"
+   },
+   {
+    "cancel_reason": null,
+    "conclusion": "success",
+    "created_at": "2026-12-28T20:54:45Z",
+    "event": "workflow_dispatch",
+    "repo": "Adam-S-Daniel/skills-evals",
+    "run_id": 52383629381,
+    "state": "completed",
+    "title": "Fire eval routine: eval evals/review-bash-ci-reliability/test-runner-assertions claude-sonnet-5-6",
+    "updated_at": "2026-12-28T20:55:47Z",
+    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/52383629381",
+    "workflow": "Fire eval routine"
+   },
+   {
+    "cancel_reason": null,
+    "conclusion": "success",
+    "created_at": "2026-12-28T20:54:59Z",
+    "event": "workflow_run",
+    "repo": "Adam-S-Daniel/skills-evals",
+    "run_id": 52383668193,
+    "state": "completed",
+    "title": "Publish skill eval coverage and draft public gaps",
+    "updated_at": "2026-12-28T20:55:38Z",
+    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/52383668193",
+    "workflow": "Publish skill eval coverage and draft public gaps"
+   },
+   {
+    "cancel_reason": null,
+    "conclusion": "success",
+    "created_at": "2026-12-28T20:54:59Z",
+    "event": "workflow_run",
+    "repo": "Adam-S-Daniel/skills-evals",
+    "run_id": 52383668198,
+    "state": "completed",
+    "title": "Arm queued guidance improvements in the merge window",
+    "updated_at": "2026-12-28T20:55:19Z",
+    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/52383668198",
+    "workflow": "Arm queued guidance improvements in the merge window"
+   },
+   {
+    "cancel_reason": null,
+    "conclusion": "success",
+    "created_at": "2026-12-28T20:54:59Z",
+    "event": "workflow_run",
+    "repo": "Adam-S-Daniel/skills-evals",
+    "run_id": 52383668288,
+    "state": "completed",
+    "title": "Dispatch the fleet's skills.lock bump",
+    "updated_at": "2026-12-28T20:55:15Z",
+    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/52383668288",
+    "workflow": "Dispatch the fleet's skills.lock bump"
+   },
+   {
+    "cancel_reason": null,
+    "conclusion": "success",
+    "created_at": "2026-12-28T20:54:59Z",
+    "event": "workflow_run",
+    "repo": "Adam-S-Daniel/skills-evals",
+    "run_id": 52383668391,
+    "state": "completed",
+    "title": "Follow drafted-skill fixtures",
+    "updated_at": "2026-12-28T20:55:14Z",
+    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/52383668391",
+    "workflow": "Follow drafted-skill fixtures"
+   },
+   {
+    "cancel_reason": null,
+    "conclusion": null,
+    "created_at": "2026-12-28T20:54:59Z",
+    "event": "workflow_run",
+    "repo": "Adam-S-Daniel/skills-evals",
+    "run_id": 52383668373,
+    "state": "pending",
+    "title": "Weekly routine evals",
+    "updated_at": "2026-12-28T20:55:00Z",
+    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/52383668373",
+    "workflow": "Weekly routine evals"
+   },
+   {
+    "cancel_reason": "replaced",
+    "conclusion": "cancelled",
+    "created_at": "2026-12-28T20:52:35Z",
+    "event": "workflow_run",
+    "repo": "Adam-S-Daniel/skills-evals",
+    "run_id": 52383266578,
+    "state": "completed",
+    "title": "Weekly routine evals",
+    "updated_at": "2026-12-28T20:55:00Z",
+    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/52383266578",
+    "workflow": "Weekly routine evals"
+   },
+   {
+    "cancel_reason": null,
+    "conclusion": "success",
+    "created_at": "2026-12-28T20:54:18Z",
+    "event": "workflow_run",
+    "repo": "Adam-S-Daniel/skills-evals",
+    "run_id": 52383554149,
+    "state": "completed",
+    "title": "Ingest routine eval results",
+    "updated_at": "2026-12-28T20:54:57Z",
+    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/52383554149",
+    "workflow": "Ingest routine eval results"
+   },
+   {
+    "cancel_reason": null,
+    "conclusion": "success",
+    "created_at": "2026-12-28T20:54:06Z",
+    "event": "push",
+    "repo": "Adam-S-Daniel/skills-evals",
+    "run_id": 52383520769,
+    "state": "completed",
+    "title": "Eval results 20261228T205032Z-3d4c4b",
+    "updated_at": "2026-12-28T20:54:16Z",
+    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/52383520769",
+    "workflow": "Routine eval results pushed"
+   },
+   {
+    "cancel_reason": null,
+    "conclusion": "success",
+    "created_at": "2026-12-28T20:52:35Z",
+    "event": "workflow_run",
+    "repo": "Adam-S-Daniel/skills-evals",
+    "run_id": 52383266487,
+    "state": "completed",
+    "title": "Refresh loop pull requests",
+    "updated_at": "2026-12-28T20:54:12Z",
+    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/52383266487",
+    "workflow": "Refresh loop pull requests"
+   },
+   {
+    "cancel_reason": null,
+    "conclusion": "failure",
+    "created_at": "2026-12-28T20:52:27Z",
+    "event": "workflow_dispatch",
+    "repo": "Adam-S-Daniel/skills-evals",
+    "run_id": 52383246288,
+    "state": "completed",
+    "title": "Fire eval routine: eval evals/review-bash-ci-reliability/release-pipeline claude-sonnet-5-6",
+    "updated_at": "2026-12-28T20:53:52Z",
+    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/52383246288",
+    "workflow": "Fire eval routine"
+   },
+   {
+    "cancel_reason": null,
+    "conclusion": "success",
+    "created_at": "2026-12-28T20:52:35Z",
+    "event": "workflow_run",
+    "repo": "Adam-S-Daniel/skills-evals",
+    "run_id": 52383266469,
+    "state": "completed",
+    "title": "Scope the evals",
+    "updated_at": "2026-12-28T20:53:25Z",
+    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/52383266469",
+    "workflow": "Scope the evals"
+   },
+   {
+    "cancel_reason": null,
+    "conclusion": "success",
+    "created_at": "2026-12-28T20:52:35Z",
+    "event": "workflow_run",
+    "repo": "Adam-S-Daniel/skills-evals",
+    "run_id": 52383266912,
+    "state": "completed",
+    "title": "Dispatch the fleet's skills.lock bump",
+    "updated_at": "2026-12-28T20:53:04Z",
+    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/52383266912",
+    "workflow": "Dispatch the fleet's skills.lock bump"
+   },
+   {
+    "cancel_reason": null,
+    "conclusion": "success",
+    "created_at": "2026-12-28T20:52:35Z",
+    "event": "workflow_run",
+    "repo": "Adam-S-Daniel/skills-evals",
+    "run_id": 52383266415,
+    "state": "completed",
+    "title": "Arm queued guidance improvements in the merge window",
+    "updated_at": "2026-12-28T20:53:00Z",
+    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/52383266415",
+    "workflow": "Arm queued guidance improvements in the merge window"
+   },
+   {
+    "cancel_reason": null,
+    "conclusion": "success",
+    "created_at": "2026-12-28T20:52:35Z",
+    "event": "workflow_run",
+    "repo": "Adam-S-Daniel/skills-evals",
+    "run_id": 52383266503,
+    "state": "completed",
+    "title": "Publish skill eval coverage and draft public gaps",
+    "updated_at": "2026-12-28T20:52:58Z",
+    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/52383266503",
+    "workflow": "Publish skill eval coverage and draft public gaps"
+   },
+   {
+    "cancel_reason": null,
+    "conclusion": "success",
+    "created_at": "2026-12-28T20:52:35Z",
+    "event": "workflow_run",
+    "repo": "Adam-S-Daniel/skills-evals",
+    "run_id": 52383266451,
+    "state": "completed",
+    "title": "Follow drafted-skill fixtures",
+    "updated_at": "2026-12-28T20:52:50Z",
+    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/52383266451",
+    "workflow": "Follow drafted-skill fixtures"
+   },
+   {
+    "cancel_reason": "replaced",
+    "conclusion": "cancelled",
+    "created_at": "2026-12-28T20:50:20Z",
+    "event": "workflow_run",
+    "repo": "Adam-S-Daniel/skills-evals",
+    "run_id": 52382890704,
+    "state": "completed",
+    "title": "Weekly routine evals",
+    "updated_at": "2026-12-28T20:52:36Z",
+    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/52382890704",
+    "workflow": "Weekly routine evals"
+   },
+   {
+    "cancel_reason": null,
+    "conclusion": "success",
+    "created_at": "2026-12-28T20:51:14Z",
+    "event": "dynamic",
+    "repo": "Adam-S-Daniel/ai-usage-dashboard",
+    "run_id": 52383042984,
+    "state": "completed",
+    "title": "PR #185",
+    "updated_at": "2026-12-28T20:52:36Z",
+    "url": "https://github.com/Adam-S-Daniel/ai-usage-dashboard/actions/runs/52383042984",
+    "workflow": "CodeQL"
+   },
+   {
+    "cancel_reason": null,
+    "conclusion": "success",
     "created_at": "2026-12-28T20:51:37Z",
     "event": "workflow_run",
     "repo": "Adam-S-Daniel/skills-evals",
     "run_id": 52383107987,
-    "state": "in_progress",
+    "state": "completed",
     "title": "Ingest routine eval results",
-    "updated_at": "2026-12-28T20:51:48Z",
+    "updated_at": "2026-12-28T20:52:33Z",
     "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/52383107987",
     "workflow": "Ingest routine eval results"
    },
    {
     "cancel_reason": null,
-    "conclusion": null,
+    "conclusion": "failure",
+    "created_at": "2026-12-28T20:50:05Z",
+    "event": "repository_dispatch",
+    "repo": "Adam-S-Daniel/_agent-guidance",
+    "run_id": 52382844558,
+    "state": "completed",
+    "title": "skills-lock-bump",
+    "updated_at": "2026-12-28T20:52:25Z",
+    "url": "https://github.com/Adam-S-Daniel/_agent-guidance/actions/runs/52382844558",
+    "workflow": "Bump the fleet's skills pins"
+   },
+   {
+    "cancel_reason": null,
+    "conclusion": "success",
+    "created_at": "2026-12-28T20:50:20Z",
+    "event": "workflow_run",
+    "repo": "Adam-S-Daniel/skills-evals",
+    "run_id": 52382890708,
+    "state": "completed",
+    "title": "Refresh loop pull requests",
+    "updated_at": "2026-12-28T20:52:20Z",
+    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/52382890708",
+    "workflow": "Refresh loop pull requests"
+   },
+   {
+    "cancel_reason": null,
+    "conclusion": "success",
     "created_at": "2026-12-28T20:51:15Z",
     "event": "pull_request",
     "repo": "Adam-S-Daniel/ai-usage-dashboard",
     "run_id": 52383046296,
-    "state": "in_progress",
+    "state": "completed",
     "title": "chore: re-pin skills.lock onto Adam-S-Daniel/adam-agentskills421e2e7",
-    "updated_at": "2026-12-28T20:51:43Z",
+    "updated_at": "2026-12-28T20:51:49Z",
     "url": "https://github.com/Adam-S-Daniel/ai-usage-dashboard/actions/runs/52383046296",
     "workflow": "CI"
    },
@@ -651,19 +959,6 @@
     "updated_at": "2026-12-28T20:51:35Z",
     "url": "https://github.com/Adam-S-Daniel/ai-usage-dashboard/actions/runs/52383046071",
     "workflow": "agent-checks"
-   },
-   {
-    "cancel_reason": null,
-    "conclusion": null,
-    "created_at": "2026-12-28T20:51:14Z",
-    "event": "dynamic",
-    "repo": "Adam-S-Daniel/ai-usage-dashboard",
-    "run_id": 52383042984,
-    "state": "in_progress",
-    "title": "PR #185",
-    "updated_at": "2026-12-28T20:51:26Z",
-    "url": "https://github.com/Adam-S-Daniel/ai-usage-dashboard/actions/runs/52383042984",
-    "workflow": "CodeQL"
    },
    {
     "cancel_reason": null,
@@ -770,19 +1065,6 @@
     "workflow": "Arm queued guidance improvements in the merge window"
    },
    {
-    "cancel_reason": null,
-    "conclusion": null,
-    "created_at": "2026-12-28T20:50:20Z",
-    "event": "workflow_run",
-    "repo": "Adam-S-Daniel/skills-evals",
-    "run_id": 52382890704,
-    "state": "pending",
-    "title": "Weekly routine evals",
-    "updated_at": "2026-12-28T20:50:21Z",
-    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/52382890704",
-    "workflow": "Weekly routine evals"
-   },
-   {
     "cancel_reason": "replaced",
     "conclusion": "cancelled",
     "created_at": "2026-12-28T20:49:49Z",
@@ -807,19 +1089,6 @@
     "updated_at": "2026-12-28T20:50:18Z",
     "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/52382738376",
     "workflow": "Ingest routine eval results"
-   },
-   {
-    "cancel_reason": null,
-    "conclusion": null,
-    "created_at": "2026-12-28T20:50:05Z",
-    "event": "repository_dispatch",
-    "repo": "Adam-S-Daniel/_agent-guidance",
-    "run_id": 52382844558,
-    "state": "in_progress",
-    "title": "skills-lock-bump",
-    "updated_at": "2026-12-28T20:50:14Z",
-    "url": "https://github.com/Adam-S-Daniel/_agent-guidance/actions/runs/52382844558",
-    "workflow": "Bump the fleet's skills pins"
    },
    {
     "cancel_reason": null,
@@ -1461,32 +1730,6 @@
    {
     "cancel_reason": null,
     "conclusion": "success",
-    "created_at": "2026-12-28T19:02:56Z",
-    "event": "workflow_dispatch",
-    "repo": "Adam-S-Daniel/skills-evals",
-    "run_id": 52364288674,
-    "state": "completed",
-    "title": "Weekly routine evals",
-    "updated_at": "2026-12-28T19:09:31Z",
-    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/52364288674",
-    "workflow": "Weekly routine evals"
-   },
-   {
-    "cancel_reason": null,
-    "conclusion": "success",
-    "created_at": "2026-12-28T19:07:16Z",
-    "event": "workflow_dispatch",
-    "repo": "Adam-S-Daniel/skills-evals",
-    "run_id": 52365059597,
-    "state": "completed",
-    "title": "Fire eval routine: eval evals/guidance/automation-vs-branch-protection/generated-stats-push claude-opus-5-6",
-    "updated_at": "2026-12-28T19:08:14Z",
-    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/52365059597",
-    "workflow": "Fire eval routine"
-   },
-   {
-    "cancel_reason": null,
-    "conclusion": "success",
     "created_at": "2026-12-28T19:07:45Z",
     "event": "workflow_dispatch",
     "repo": "Adam-S-Daniel/skills-evals",
@@ -1539,32 +1782,6 @@
    {
     "cancel_reason": null,
     "conclusion": "success",
-    "created_at": "2026-12-28T18:12:41Z",
-    "event": "workflow_dispatch",
-    "repo": "Adam-S-Daniel/skills-evals",
-    "run_id": 52355456519,
-    "state": "completed",
-    "title": "Routine eval watchdog",
-    "updated_at": "2026-12-28T19:02:59Z",
-    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/52355456519",
-    "workflow": "Routine eval watchdog"
-   },
-   {
-    "cancel_reason": null,
-    "conclusion": "success",
-    "created_at": "2026-12-28T18:42:46Z",
-    "event": "workflow_dispatch",
-    "repo": "Adam-S-Daniel/skills-evals",
-    "run_id": 52360752509,
-    "state": "completed",
-    "title": "Monthly API-credit lane",
-    "updated_at": "2026-12-28T18:43:32Z",
-    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/52360752509",
-    "workflow": "Monthly API-credit lane"
-   },
-   {
-    "cancel_reason": null,
-    "conclusion": "success",
     "created_at": "2026-12-28T18:42:50Z",
     "event": "workflow_dispatch",
     "repo": "Adam-S-Daniel/_agent-guidance",
@@ -1574,32 +1791,6 @@
     "updated_at": "2026-12-28T18:43:00Z",
     "url": "https://github.com/Adam-S-Daniel/_agent-guidance/actions/runs/52360765788",
     "workflow": "Anthropic article watch"
-   },
-   {
-    "cancel_reason": null,
-    "conclusion": "success",
-    "created_at": "2026-12-28T18:37:46Z",
-    "event": "workflow_dispatch",
-    "repo": "Adam-S-Daniel/skills-evals",
-    "run_id": 52359890368,
-    "state": "completed",
-    "title": "Follow drafted-skill fixtures",
-    "updated_at": "2026-12-28T18:38:00Z",
-    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/52359890368",
-    "workflow": "Follow drafted-skill fixtures"
-   },
-   {
-    "cancel_reason": null,
-    "conclusion": "success",
-    "created_at": "2026-12-28T18:27:45Z",
-    "event": "workflow_dispatch",
-    "repo": "Adam-S-Daniel/skills-evals",
-    "run_id": 52358125227,
-    "state": "completed",
-    "title": "Site freshness",
-    "updated_at": "2026-12-28T18:28:32Z",
-    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/52358125227",
-    "workflow": "Site freshness"
    },
    {
     "cancel_reason": null,
@@ -1617,45 +1808,6 @@
    {
     "cancel_reason": null,
     "conclusion": "success",
-    "created_at": "2026-12-28T18:08:55Z",
-    "event": "workflow_dispatch",
-    "repo": "Adam-S-Daniel/skills-evals",
-    "run_id": 52354791498,
-    "state": "completed",
-    "title": "Weekly routine evals",
-    "updated_at": "2026-12-28T18:12:44Z",
-    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/52354791498",
-    "workflow": "Weekly routine evals"
-   },
-   {
-    "cancel_reason": null,
-    "conclusion": "success",
-    "created_at": "2026-12-28T17:18:36Z",
-    "event": "workflow_dispatch",
-    "repo": "Adam-S-Daniel/skills-evals",
-    "run_id": 52345958697,
-    "state": "completed",
-    "title": "Routine eval watchdog",
-    "updated_at": "2026-12-28T18:08:59Z",
-    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/52345958697",
-    "workflow": "Routine eval watchdog"
-   },
-   {
-    "cancel_reason": null,
-    "conclusion": "success",
-    "created_at": "2026-12-28T18:07:46Z",
-    "event": "workflow_dispatch",
-    "repo": "Adam-S-Daniel/skills-evals",
-    "run_id": 52354591833,
-    "state": "completed",
-    "title": "Follow drafted-skill fixtures",
-    "updated_at": "2026-12-28T18:08:04Z",
-    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/52354591833",
-    "workflow": "Follow drafted-skill fixtures"
-   },
-   {
-    "cancel_reason": null,
-    "conclusion": "success",
     "created_at": "2026-12-28T17:42:54Z",
     "event": "workflow_dispatch",
     "repo": "Adam-S-Daniel/_agent-guidance",
@@ -1669,84 +1821,6 @@
    {
     "cancel_reason": null,
     "conclusion": "success",
-    "created_at": "2026-12-28T17:37:45Z",
-    "event": "workflow_dispatch",
-    "repo": "Adam-S-Daniel/skills-evals",
-    "run_id": 52349355632,
-    "state": "completed",
-    "title": "Follow drafted-skill fixtures",
-    "updated_at": "2026-12-28T17:37:59Z",
-    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/52349355632",
-    "workflow": "Follow drafted-skill fixtures"
-   },
-   {
-    "cancel_reason": null,
-    "conclusion": "success",
-    "created_at": "2026-12-28T17:27:50Z",
-    "event": "workflow_dispatch",
-    "repo": "Adam-S-Daniel/skills-evals",
-    "run_id": 52347597259,
-    "state": "completed",
-    "title": "Site freshness",
-    "updated_at": "2026-12-28T17:28:30Z",
-    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/52347597259",
-    "workflow": "Site freshness"
-   },
-   {
-    "cancel_reason": null,
-    "conclusion": "success",
-    "created_at": "2026-12-28T17:27:46Z",
-    "event": "workflow_dispatch",
-    "repo": "Adam-S-Daniel/skills-evals",
-    "run_id": 52347585344,
-    "state": "completed",
-    "title": "Arm queued guidance improvements in the merge window",
-    "updated_at": "2026-12-28T17:28:08Z",
-    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/52347585344",
-    "workflow": "Arm queued guidance improvements in the merge window"
-   },
-   {
-    "cancel_reason": null,
-    "conclusion": "success",
-    "created_at": "2026-12-28T17:22:45Z",
-    "event": "workflow_dispatch",
-    "repo": "Adam-S-Daniel/skills-evals",
-    "run_id": 52346700073,
-    "state": "completed",
-    "title": "Publish skill eval coverage and draft public gaps",
-    "updated_at": "2026-12-28T17:26:14Z",
-    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/52346700073",
-    "workflow": "Publish skill eval coverage and draft public gaps"
-   },
-   {
-    "cancel_reason": null,
-    "conclusion": "success",
-    "created_at": "2026-12-28T17:15:15Z",
-    "event": "workflow_dispatch",
-    "repo": "Adam-S-Daniel/skills-evals",
-    "run_id": 52345356542,
-    "state": "completed",
-    "title": "Weekly routine evals",
-    "updated_at": "2026-12-28T17:19:18Z",
-    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/52345356542",
-    "workflow": "Weekly routine evals"
-   },
-   {
-    "cancel_reason": null,
-    "conclusion": "success",
-    "created_at": "2026-12-28T17:17:46Z",
-    "event": "workflow_dispatch",
-    "repo": "Adam-S-Daniel/skills-evals",
-    "run_id": 52345810902,
-    "state": "completed",
-    "title": "Routine eval watchdog",
-    "updated_at": "2026-12-28T17:18:01Z",
-    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/52345810902",
-    "workflow": "Routine eval watchdog"
-   },
-   {
-    "cancel_reason": null,
-    "conclusion": "success",
     "created_at": "2026-12-28T16:52:45Z",
     "event": "schedule",
     "repo": "Adam-S-Daniel/acsi-kit",
@@ -1756,32 +1830,6 @@
     "updated_at": "2026-12-28T17:11:50Z",
     "url": "https://github.com/Adam-S-Daniel/acsi-kit/actions/runs/52341308532",
     "workflow": "Re-sync from sources"
-   },
-   {
-    "cancel_reason": null,
-    "conclusion": "success",
-    "created_at": "2026-12-28T17:07:47Z",
-    "event": "workflow_dispatch",
-    "repo": "Adam-S-Daniel/skills-evals",
-    "run_id": 52343999348,
-    "state": "completed",
-    "title": "Arm queued guidance improvements in the merge window",
-    "updated_at": "2026-12-28T17:08:15Z",
-    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/52343999348",
-    "workflow": "Arm queued guidance improvements in the merge window"
-   },
-   {
-    "cancel_reason": null,
-    "conclusion": "success",
-    "created_at": "2026-12-28T17:07:45Z",
-    "event": "workflow_dispatch",
-    "repo": "Adam-S-Daniel/skills-evals",
-    "run_id": 52343994701,
-    "state": "completed",
-    "title": "Follow drafted-skill fixtures",
-    "updated_at": "2026-12-28T17:08:10Z",
-    "url": "https://github.com/Adam-S-Daniel/skills-evals/actions/runs/52343994701",
-    "workflow": "Follow drafted-skill fixtures"
    },
    {
     "cancel_reason": null,
@@ -1968,19 +2016,6 @@
    {
     "cancel_reason": null,
     "conclusion": "success",
-    "created_at": "2026-12-28T09:17:46Z",
-    "event": "workflow_dispatch",
-    "repo": "Adam-S-Daniel/cms-platform",
-    "run_id": 52264496147,
-    "state": "completed",
-    "title": "manual \u2014 asd-fleet-workflow-scheduler[bot]",
-    "updated_at": "2026-12-28T09:18:39Z",
-    "url": "https://github.com/Adam-S-Daniel/cms-platform/actions/runs/52264496147",
-    "workflow": "Repo settings drift audit"
-   },
-   {
-    "cancel_reason": null,
-    "conclusion": "success",
     "created_at": "2026-12-28T08:48:29Z",
     "event": "workflow_dispatch",
     "repo": "Adam-S-Daniel/claude-memory-map",
@@ -2028,19 +2063,6 @@
     "title": "scheduled",
     "updated_at": "2026-12-28T08:48:47Z",
     "url": "https://github.com/Adam-S-Daniel/adam-agentskills/actions/runs/52259879497",
-    "workflow": "Scheduled-run health audit"
-   },
-   {
-    "cancel_reason": null,
-    "conclusion": "success",
-    "created_at": "2026-12-28T08:48:04Z",
-    "event": "workflow_dispatch",
-    "repo": "Adam-S-Daniel/cms-platform",
-    "run_id": 52259850402,
-    "state": "completed",
-    "title": "manual \u2014 asd-fleet-workflow-scheduler[bot]",
-    "updated_at": "2026-12-28T08:48:46Z",
-    "url": "https://github.com/Adam-S-Daniel/cms-platform/actions/runs/52259850402",
     "workflow": "Scheduled-run health audit"
    },
    {
@@ -4241,7 +4263,7 @@
     "workflow": "Scheduled-run health audit"
    }
   ],
-  "since": "2026-12-14T20:51:43Z"
+  "since": "2026-12-14T20:56:30Z"
  },
  "agent_made": {
   "items": [
@@ -6505,8 +6527,8 @@
     },
     "context_unmatched": {
      "cost_unknown": 3,
-     "cost_usd": 149.85833411,
-     "runs": 558
+     "cost_usd": 135.0603394,
+     "runs": 505
     },
     "fixture_changed": {
      "cost_unknown": 0,
@@ -6550,8 +6572,8 @@
     },
     "unpaired": {
      "cost_unknown": 2,
-     "cost_usd": 16.099671,
-     "runs": 78
+     "cost_usd": 30.89766571,
+     "runs": 131
     }
    },
    "cost_unknown": 119,
@@ -6626,8 +6648,8 @@
     },
     "context_unmatched": {
      "cost_unknown": 3,
-     "cost_usd": 149.85833411,
-     "runs": 558
+     "cost_usd": 135.0603394,
+     "runs": 505
     },
     "fixture_changed": {
      "cost_unknown": 0,
@@ -6656,8 +6678,8 @@
     },
     "unpaired": {
      "cost_unknown": 2,
-     "cost_usd": 15.775199100000002,
-     "runs": 76
+     "cost_usd": 30.57319381,
+     "runs": 129
     }
    },
    "cost_unknown": 46,
@@ -8035,13 +8057,13 @@
     "fired_at": "2026-12-22T18:13:04Z",
     "fixture": "review-bash-ci-reliability/pages-temp-repo-commit",
     "model": "claude-sonnet-5-6",
-    "paired_at": "2026-12-24T12:46:19Z",
+    "paired_at": "2026-12-28T20:50:32Z",
     "report_url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261222T181304Z-bbda73/review-bash-ci-reliability/20261222T181613Z/report.md",
     "run_id": "20261222T181304Z-bbda73",
     "skill": "review-bash-ci-reliability",
     "trials": 3,
-    "with_share": 0.7142857142857143,
-    "without_share": 0.7142857142857143
+    "with_share": 1.0,
+    "without_share": 0.8571428571428571
    },
    {
     "bare": 6.0,
@@ -8211,7 +8233,7 @@
     "fired_at": "2026-12-22T17:03:35Z",
     "fixture": "review-bash-ci-reliability/nightly-snapshot",
     "model": "claude-sonnet-5-6",
-    "paired_at": "2026-12-24T12:51:11Z",
+    "paired_at": "2026-12-28T20:48:26Z",
     "report_url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261222T170335Z-c410d7/review-bash-ci-reliability/20261222T170643Z/report.md",
     "run_id": "20261222T170335Z-c410d7",
     "skill": "review-bash-ci-reliability",
@@ -9951,13 +9973,13 @@
   "bare_summary": [
    {
     "bare": 0.723839636147328,
-    "bare_won": 15,
+    "bare_won": 14,
     "model": "All",
     "pairs": 195,
-    "setup_lift": 0.06262916570608876,
-    "skill_lift": 0.13071210840441647,
-    "with": 0.9171809102578332,
-    "without": 0.7864688018534168
+    "setup_lift": 0.06336176643868961,
+    "skill_lift": 0.13144470913701717,
+    "with": 0.9186461117230348,
+    "without": 0.7872014025860177
    },
    {
     "bare": 0.740664090183321,
@@ -9971,13 +9993,13 @@
    },
    {
     "bare": 0.7685324963102743,
-    "bare_won": 3,
+    "bare_won": 2,
     "model": "claude-sonnet-5-6",
     "pairs": 54,
-    "setup_lift": 0.10722739194961406,
-    "skill_lift": 0.09079927274371719,
-    "with": 0.9665591610036055,
-    "without": 0.8757598882598884
+    "setup_lift": 0.10987289459511664,
+    "skill_lift": 0.09344477538921989,
+    "with": 0.9718501662946109,
+    "without": 0.8784053909053909
    },
    {
     "bare": 0.7022781671591196,
@@ -10001,6 +10023,28 @@
    }
   ],
   "latest": [
+   {
+    "checks": 7,
+    "fired_at": "2026-12-28T20:50:32Z",
+    "fixture": "review-bash-ci-reliability/pages-temp-repo-commit",
+    "model": "claude-sonnet-5-6",
+    "run_id": "20261228T205032Z-3d4c4b",
+    "with_share": 1.0,
+    "with_skill": 7,
+    "without_share": 0.8571428571428571,
+    "without_skill": 6
+   },
+   {
+    "checks": 8,
+    "fired_at": "2026-12-28T20:48:26Z",
+    "fixture": "review-bash-ci-reliability/nightly-snapshot",
+    "model": "claude-sonnet-5-6",
+    "run_id": "20261228T204826Z-6c7879",
+    "with_share": 1.0,
+    "with_skill": 8,
+    "without_share": 0.875,
+    "without_skill": 7
+   },
    {
     "checks": 7,
     "fired_at": "2026-12-28T20:45:30Z",
@@ -11619,17 +11663,6 @@
     "without_skill": 7
    },
    {
-    "checks": 8,
-    "fired_at": "2026-12-24T12:51:11Z",
-    "fixture": "review-bash-ci-reliability/nightly-snapshot",
-    "model": "claude-sonnet-5-6",
-    "run_id": "20261224T125111Z-bd9542",
-    "with_share": 1.0,
-    "with_skill": 8,
-    "without_share": 0.875,
-    "without_skill": 7
-   },
-   {
     "checks": 7,
     "fired_at": "2026-12-24T12:48:48Z",
     "fixture": "review-bash-ci-reliability/test-runner-assertions",
@@ -11661,17 +11694,6 @@
     "with_skill": 7,
     "without_share": 1.0,
     "without_skill": 7
-   },
-   {
-    "checks": 7,
-    "fired_at": "2026-12-24T12:46:19Z",
-    "fixture": "review-bash-ci-reliability/pages-temp-repo-commit",
-    "model": "claude-sonnet-5-6",
-    "run_id": "20261224T124619Z-d64338",
-    "with_share": 0.7142857142857143,
-    "with_skill": 5,
-    "without_share": 0.7142857142857143,
-    "without_skill": 5
    },
    {
     "checks": 7,
@@ -12753,12 +12775,56 @@
    }
   ],
   "latest_summary": {
-   "helped": 41,
+   "helped": 42,
    "hurt": 3,
    "tests": 106,
-   "tied": 62
+   "tied": 61
   },
   "runs": [
+   {
+    "account_week_after": 2.0,
+    "checks": 7,
+    "cli": "2.1.358",
+    "cost_usd": 0.3707735,
+    "fired_at": "2026-12-28T20:50:32Z",
+    "fixture": "review-bash-ci-reliability/pages-temp-repo-commit",
+    "gain": 1,
+    "judge": "not run",
+    "meter_points": 0.0,
+    "model": "claude-sonnet-5-6",
+    "report_url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261228T205032Z-3d4c4b/review-bash-ci-reliability/20261228T205144Z/report.md",
+    "run_id": "20261228T205032Z-3d4c4b",
+    "skill": "review-bash-ci-reliability",
+    "trials": 1,
+    "with_judge": null,
+    "with_share": 1.0,
+    "with_skill": 7,
+    "without_judge": null,
+    "without_share": 0.8571428571428571,
+    "without_skill": 6
+   },
+   {
+    "account_week_after": 2.0,
+    "checks": 8,
+    "cli": "2.1.358",
+    "cost_usd": 0.3429641,
+    "fired_at": "2026-12-28T20:48:26Z",
+    "fixture": "review-bash-ci-reliability/nightly-snapshot",
+    "gain": 1,
+    "judge": "not run",
+    "meter_points": 0.0,
+    "model": "claude-sonnet-5-6",
+    "report_url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261228T204826Z-6c7879/review-bash-ci-reliability/20261228T204938Z/report.md",
+    "run_id": "20261228T204826Z-6c7879",
+    "skill": "review-bash-ci-reliability",
+    "trials": 1,
+    "with_judge": null,
+    "with_share": 1.0,
+    "with_skill": 8,
+    "without_judge": null,
+    "without_share": 0.875,
+    "without_skill": 7
+   },
    {
     "account_week_after": 2.0,
     "checks": 7,
@@ -169314,24 +169380,24 @@
   ],
   "summary": [
    {
-    "helped": 1435,
+    "helped": 1437,
     "hurt": 236,
-    "lift": 0.09905110437150919,
+    "lift": 0.09907284165231749,
     "model": "All",
-    "runs": 3207,
+    "runs": 3209,
     "tied": 1536,
-    "with_avg": 0.9150977266505821,
-    "without_avg": 0.8160466222790729
+    "with_avg": 0.9151506417477148,
+    "without_avg": 0.8160778000953973
    },
    {
-    "helped": 356,
+    "helped": 358,
     "hurt": 48,
-    "lift": 0.0801028175202173,
+    "lift": 0.08022111588045554,
     "model": "claude-sonnet-5-6",
-    "runs": 908,
+    "runs": 910,
     "tied": 504,
-    "with_avg": 0.9577869847968966,
-    "without_avg": 0.8776841672766793
+    "with_avg": 0.957879760654486,
+    "without_avg": 0.8776586447740304
    },
    {
     "helped": 271,
@@ -169376,9 +169442,9 @@
   ]
  },
  "fires_without_results": {
-  "counted": 1384,
+  "counted": 1382,
   "rejected": 2,
-  "since": "2026-12-23T19:01:23Z",
+  "since": "2026-12-23T19:08:39Z",
   "sweeps": [],
   "window_days": 14,
   "without_results": 0
@@ -170289,12 +170355,12 @@
     "origin_kind": "invented",
     "path": "evals/review-bash-ci-reliability/pages-temp-repo-commit",
     "request": "https://github.com/Adam-S-Daniel/skills-evals/issues/696",
-    "runs": 44,
+    "runs": 45,
     "source": null,
     "subject": "review-bash-ci-reliability",
     "waiting": null,
-    "with_pass_rate": 0.9908814589665653,
-    "without_pass_rate": 0.8595238095238096
+    "with_pass_rate": 0.9910714285714286,
+    "without_pass_rate": 0.8594847775175644
    },
    {
     "added_at": "2026-11-07T20:24:50Z",
@@ -170409,7 +170475,7 @@
     "without_pass_rate": 0.9310897435897436
    }
   ],
-  "generated_at": "2026-12-28T20:51:11Z",
+  "generated_at": "2026-12-28T20:55:54Z",
   "requests": [
    {
     "claimed": true,
@@ -171470,7 +171536,7 @@
   "totals": {
    "cost_points": null,
    "cost_usd": null,
-   "fixture_runs": 2627,
+   "fixture_runs": 2628,
    "fixtures_invented": 60,
    "fixtures_real_work": 13,
    "prs_merged": 60,
@@ -171479,7 +171545,7 @@
    "requests_open": 0
   }
  },
- "generated_at": "2026-12-28T20:50:11Z",
+ "generated_at": "2026-12-28T20:54:48Z",
  "guidance": {
   "removed": [
    {
@@ -297391,7 +297457,7 @@
    "private": 8
   }
  },
- "newest_run": "2026-12-28T20:47:03Z",
+ "newest_run": "2026-12-28T20:51:44Z",
  "policy": {
   "benefit_confidence": 0.8,
   "max_runs_per_cell": 20,
@@ -337797,6 +337863,26 @@
       "status": "open",
       "task": "drift-report-capture",
       "votes": true
+     },
+     {
+      "gain": 12.5,
+      "high": 100.0,
+      "low": -100.0,
+      "model": "claude-sonnet-5-6",
+      "pairs": 1,
+      "status": "open",
+      "task": "nightly-snapshot",
+      "votes": true
+     },
+     {
+      "gain": 14.3,
+      "high": 100.0,
+      "low": -100.0,
+      "model": "claude-sonnet-5-6",
+      "pairs": 1,
+      "status": "open",
+      "task": "pages-temp-repo-commit",
+      "votes": true
      }
     ],
     "helps": 0.0,
@@ -337830,7 +337916,7 @@
      "to": "2026-12-28"
     }
    },
-   "current_text_runs": 2,
+   "current_text_runs": 4,
    "decisions": [
     {
      "class": "insufficient",
@@ -338084,6 +338170,16 @@
     },
     {
      "class": "insufficient",
+     "current": true,
+     "decided": null,
+     "fixture": "nightly-snapshot",
+     "from": "2026-12-24",
+     "model": "claude-opus-5-6",
+     "pair": null,
+     "to": "2026-12-24"
+    },
+    {
+     "class": "insufficient",
      "current": false,
      "decided": null,
      "fixture": "nightly-snapshot",
@@ -338124,6 +338220,16 @@
     },
     {
      "class": "insufficient",
+     "current": true,
+     "decided": null,
+     "fixture": "nightly-snapshot",
+     "from": "2026-12-28",
+     "model": "claude-sonnet-5-6",
+     "pair": null,
+     "to": "2026-12-28"
+    },
+    {
+     "class": "insufficient",
      "current": false,
      "decided": null,
      "fixture": "pages-temp-repo-commit",
@@ -338135,6 +338241,16 @@
     {
      "class": "insufficient",
      "current": false,
+     "decided": null,
+     "fixture": "pages-temp-repo-commit",
+     "from": "2026-12-22",
+     "model": "claude-opus-5-6",
+     "pair": null,
+     "to": "2026-12-24"
+    },
+    {
+     "class": "insufficient",
+     "current": true,
      "decided": null,
      "fixture": "pages-temp-repo-commit",
      "from": "2026-12-22",
@@ -338161,6 +338277,16 @@
      "model": "claude-sonnet-5-6",
      "pair": null,
      "to": "2026-12-24"
+    },
+    {
+     "class": "insufficient",
+     "current": true,
+     "decided": null,
+     "fixture": "pages-temp-repo-commit",
+     "from": "2026-12-28",
+     "model": "claude-sonnet-5-6",
+     "pair": null,
+     "to": "2026-12-28"
     },
     {
      "class": "insufficient",
@@ -338273,8 +338399,8 @@
      },
      "context_unmatched": {
       "cost_unknown": 2,
-      "cost_usd": 34.04624311,
-      "runs": 118
+      "cost_usd": 19.2482484,
+      "runs": 65
      },
      "fixture_changed": {
       "cost_unknown": 0,
@@ -338303,8 +338429,8 @@
      },
      "unpaired": {
       "cost_unknown": 2,
-      "cost_usd": 15.113243800000001,
-      "runs": 69
+      "cost_usd": 29.91123851,
+      "runs": 122
      }
     },
     "cost_unknown": 6,
@@ -339345,17 +339471,6 @@
     },
     {
      "class": "stranded",
-     "context": "4af8153c40bc:faa1a9c06f89",
-     "cost_unknown": 0,
-     "cost_usd": 0.3359322,
-     "date": "2026-12-22",
-     "fixture_digest": "db23567c142e",
-     "model": "claude-opus-5-6",
-     "reason": "context_unmatched",
-     "runs": 1
-    },
-    {
-     "class": "stranded",
      "context": "0b20211ffb8d:eb8142a77b72:e6c127c9029d",
      "cost_unknown": 0,
      "cost_usd": 0.43971184,
@@ -339432,6 +339547,17 @@
      "runs": 1
     },
     {
+     "class": "stranded",
+     "context": "4af8153c40bc:faa1a9c06f89",
+     "cost_unknown": 0,
+     "cost_usd": 0.3359322,
+     "date": "2026-12-22",
+     "fixture_digest": "db23567c142e",
+     "model": "claude-opus-5-6",
+     "reason": "unpaired",
+     "runs": 1
+    },
+    {
      "class": "discarded",
      "context": null,
      "cost_unknown": 0,
@@ -339495,17 +339621,6 @@
      "fixture_digest": "ea8ebb961ffc",
      "model": "claude-sonnet-5-6",
      "reason": "bare_run",
-     "runs": 1
-    },
-    {
-     "class": "stranded",
-     "context": "4af8153c40bc:faa1a9c06f89",
-     "cost_unknown": 0,
-     "cost_usd": 0.2116342,
-     "date": "2026-12-22",
-     "fixture_digest": "db23567c142e",
-     "model": "claude-sonnet-5-6",
-     "reason": "context_unmatched",
      "runs": 1
     },
     {
@@ -339587,22 +339702,22 @@
     },
     {
      "class": "stranded",
+     "context": "4af8153c40bc:faa1a9c06f89",
+     "cost_unknown": 0,
+     "cost_usd": 0.2116342,
+     "date": "2026-12-22",
+     "fixture_digest": "db23567c142e",
+     "model": "claude-sonnet-5-6",
+     "reason": "unpaired",
+     "runs": 1
+    },
+    {
+     "class": "stranded",
      "context": "407384e4f454:eb8142a77b72:e6c127c9029d",
      "cost_unknown": 0,
      "cost_usd": 0.5224975700000001,
      "date": "2026-12-23",
      "fixture_digest": "9ee955da45a7",
-     "model": "claude-sonnet-5-6",
-     "reason": "context_unmatched",
-     "runs": 3
-    },
-    {
-     "class": "stranded",
-     "context": "4af8153c40bc:faa1a9c06f89",
-     "cost_unknown": 0,
-     "cost_usd": 0.65250058,
-     "date": "2026-12-23",
-     "fixture_digest": "db23567c142e",
      "model": "claude-sonnet-5-6",
      "reason": "context_unmatched",
      "runs": 3
@@ -339649,6 +339764,17 @@
      "fixture_digest": "db23567c142e",
      "model": "claude-sonnet-5-6",
      "reason": "subject_changed",
+     "runs": 3
+    },
+    {
+     "class": "stranded",
+     "context": "4af8153c40bc:faa1a9c06f89",
+     "cost_unknown": 0,
+     "cost_usd": 0.65250058,
+     "date": "2026-12-23",
+     "fixture_digest": "db23567c142e",
+     "model": "claude-sonnet-5-6",
+     "reason": "unpaired",
      "runs": 3
     },
     {
@@ -339708,28 +339834,6 @@
     },
     {
      "class": "stranded",
-     "context": "4af8153c40bc:faa1a9c06f89",
-     "cost_unknown": 0,
-     "cost_usd": 5.84033028,
-     "date": "2026-12-24",
-     "fixture_digest": "db23567c142e",
-     "model": "claude-opus-5-6",
-     "reason": "context_unmatched",
-     "runs": 15
-    },
-    {
-     "class": "stranded",
-     "context": "ac3edd1c59f8:248f0d99b57a:a8c3348f989c",
-     "cost_unknown": 0,
-     "cost_usd": 2.4526068,
-     "date": "2026-12-24",
-     "fixture_digest": "337a8827188b",
-     "model": "claude-opus-5-6",
-     "reason": "context_unmatched",
-     "runs": 9
-    },
-    {
-     "class": "stranded",
      "context": "0b20211ffb8d:eb8142a77b72:e6c127c9029d",
      "cost_unknown": 0,
      "cost_usd": 6.19912817,
@@ -339785,22 +339889,33 @@
     },
     {
      "class": "stranded",
+     "context": "4af8153c40bc:faa1a9c06f89",
+     "cost_unknown": 0,
+     "cost_usd": 5.84033028,
+     "date": "2026-12-24",
+     "fixture_digest": "db23567c142e",
+     "model": "claude-opus-5-6",
+     "reason": "unpaired",
+     "runs": 15
+    },
+    {
+     "class": "stranded",
+     "context": "ac3edd1c59f8:248f0d99b57a:a8c3348f989c",
+     "cost_unknown": 0,
+     "cost_usd": 2.4526068,
+     "date": "2026-12-24",
+     "fixture_digest": "337a8827188b",
+     "model": "claude-opus-5-6",
+     "reason": "unpaired",
+     "runs": 9
+    },
+    {
+     "class": "stranded",
      "context": "407384e4f454:eb8142a77b72:e6c127c9029d",
      "cost_unknown": 0,
      "cost_usd": 2.8575282,
      "date": "2026-12-24",
      "fixture_digest": "9ee955da45a7",
-     "model": "claude-sonnet-5-6",
-     "reason": "context_unmatched",
-     "runs": 15
-    },
-    {
-     "class": "stranded",
-     "context": "4af8153c40bc:faa1a9c06f89",
-     "cost_unknown": 0,
-     "cost_usd": 4.00486335,
-     "date": "2026-12-24",
-     "fixture_digest": "db23567c142e",
      "model": "claude-sonnet-5-6",
      "reason": "context_unmatched",
      "runs": 15
@@ -339815,17 +339930,6 @@
      "model": "claude-sonnet-5-6",
      "reason": "context_unmatched",
      "runs": 18
-    },
-    {
-     "class": "stranded",
-     "context": "ac3edd1c59f8:248f0d99b57a:a8c3348f989c",
-     "cost_unknown": 0,
-     "cost_usd": 1.3001273,
-     "date": "2026-12-24",
-     "fixture_digest": "337a8827188b",
-     "model": "claude-sonnet-5-6",
-     "reason": "context_unmatched",
-     "runs": 9
     },
     {
      "class": "stranded",
@@ -339906,6 +340010,28 @@
     },
     {
      "class": "stranded",
+     "context": "4af8153c40bc:faa1a9c06f89",
+     "cost_unknown": 0,
+     "cost_usd": 4.00486335,
+     "date": "2026-12-24",
+     "fixture_digest": "db23567c142e",
+     "model": "claude-sonnet-5-6",
+     "reason": "unpaired",
+     "runs": 15
+    },
+    {
+     "class": "stranded",
+     "context": "ac3edd1c59f8:248f0d99b57a:a8c3348f989c",
+     "cost_unknown": 0,
+     "cost_usd": 1.3001273,
+     "date": "2026-12-24",
+     "fixture_digest": "337a8827188b",
+     "model": "claude-sonnet-5-6",
+     "reason": "unpaired",
+     "runs": 9
+    },
+    {
+     "class": "stranded",
      "context": "ac3edd1c59f8:248f0d99b57a:a8c3348f989c",
      "cost_unknown": 2,
      "cost_usd": 1.7784894,
@@ -339939,11 +340065,55 @@
     },
     {
      "class": "building",
+     "context": "4af8153c40bc:faa1a9c06f89",
+     "cost_unknown": 0,
+     "cost_usd": 0.1720749,
+     "date": "2026-12-28",
+     "fixture_digest": "db23567c142e",
+     "model": "claude-sonnet-5-6",
+     "reason": null,
+     "runs": 1
+    },
+    {
+     "class": "building",
+     "context": "4e2e4faa1956:faa1a9c06f89",
+     "cost_unknown": 0,
+     "cost_usd": 0.19869859999999998,
+     "date": "2026-12-28",
+     "fixture_digest": "db23567c142e",
+     "model": "claude-sonnet-5-6",
+     "reason": null,
+     "runs": 1
+    },
+    {
+     "class": "building",
+     "context": "8e79d928c54d:248f0d99b57a:a8c3348f989c",
+     "cost_unknown": 0,
+     "cost_usd": 0.19918509999999998,
+     "date": "2026-12-28",
+     "fixture_digest": "337a8827188b",
+     "model": "claude-sonnet-5-6",
+     "reason": null,
+     "runs": 1
+    },
+    {
+     "class": "building",
      "context": "8e79d928c54d:248f0d99b57a:a8c3348f989c",
      "cost_unknown": 0,
      "cost_usd": 0.19000900000000004,
      "date": "2026-12-28",
      "fixture_digest": "93bb8bdb11a3",
+     "model": "claude-sonnet-5-6",
+     "reason": null,
+     "runs": 1
+    },
+    {
+     "class": "building",
+     "context": "ac3edd1c59f8:248f0d99b57a:a8c3348f989c",
+     "cost_unknown": 0,
+     "cost_usd": 0.14377900000000002,
+     "date": "2026-12-28",
+     "fixture_digest": "337a8827188b",
      "model": "claude-sonnet-5-6",
      "reason": null,
      "runs": 1
@@ -339961,6 +340131,48 @@
     }
    ],
    "runs": [
+    {
+     "at": "2026-12-28T20:51:44Z",
+     "cli_version": "2.1.358",
+     "fixture": "pages-temp-repo-commit",
+     "model": "claude-sonnet-5-6",
+     "report_url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261228T205032Z-3d4c4b/review-bash-ci-reliability/20261228T205144Z/report.md",
+     "with": {
+      "checks_passed": 7,
+      "checks_total": 7,
+      "cost_usd": 0.19869859999999998,
+      "judge_mean": null,
+      "trials": 1
+     },
+     "without": {
+      "checks_passed": 6,
+      "checks_total": 7,
+      "cost_usd": 0.1720749,
+      "judge_mean": null,
+      "trials": 1
+     }
+    },
+    {
+     "at": "2026-12-28T20:49:38Z",
+     "cli_version": "2.1.358",
+     "fixture": "nightly-snapshot",
+     "model": "claude-sonnet-5-6",
+     "report_url": "https://github.com/Adam-S-Daniel/skills-evals/blob/persistent/eval-results/routine-results/20261228T204826Z-6c7879/review-bash-ci-reliability/20261228T204938Z/report.md",
+     "with": {
+      "checks_passed": 8,
+      "checks_total": 8,
+      "cost_usd": 0.19918509999999998,
+      "judge_mean": null,
+      "trials": 1
+     },
+     "without": {
+      "checks_passed": 7,
+      "checks_total": 8,
+      "cost_usd": 0.14377900000000002,
+      "judge_mean": null,
+      "trials": 1
+     }
+    },
     {
      "at": "2026-12-28T20:47:03Z",
      "cli_version": "2.1.358",
@@ -388323,7 +388535,7 @@
  "source": {
   "repository": "Adam-S-Daniel/skills-evals",
   "repository_commit": "add0861c99f084ee6e07fa55fed050d441056bfc",
-  "results_commit": "817eeb2c1ecb4731b2a0a13936f784f9620605ce"
+  "results_commit": "1dd62b24f2aecd9f3cf0ef0be8883287af5826c5"
  },
  "spend": {
   "generated_at": "2026-12-28T12:38:56Z",
@@ -388336,26 +388548,26 @@
   "scheduled_model": "each scheduled task's recorded runs a week times its median run cost, repeated for every week from the first recorded run; the current week for its elapsed part",
   "total": {
    "api_usd": 220.25725720499997,
-   "cost_per_verdict": 207.37678861850407,
-   "run_points": 232.5231757633174,
-   "run_usd": 4796.133068720005,
+   "cost_per_verdict": 207.40140025988336,
+   "run_points": 232.5520720224267,
+   "run_usd": 4796.846806320005,
    "scheduled_points": 75.83226082745469,
    "scheduled_since": "2026-10-26",
    "scheduled_usd": 997.5365440116117,
    "since": "2026-10-19",
    "thread_spend_usd": 8805.784334395,
-   "usd": 6013.926869936618,
+   "usd": 6014.640607536618,
    "verdicts": 29,
    "verdicts_including_removed": 33
   },
   "weeks": [
    {
     "api_usd": 0,
-    "eval_runs": 3,
+    "eval_runs": 5,
     "plan": null,
     "plan_meter_points": null,
-    "run_points": 0.08116774898785425,
-    "run_usd": 2.0048434,
+    "run_points": 0.11006400809716599,
+    "run_usd": 2.718581,
     "scheduled_points": null,
     "scheduled_usd": null,
     "table": "2026-11-20",
