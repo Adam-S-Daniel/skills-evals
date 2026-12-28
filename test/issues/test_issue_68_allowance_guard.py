@@ -936,7 +936,7 @@ class GuardTests(unittest.TestCase):
 
     def test_an_api_error_refuses_the_fire(self):
         def failing(now):
-            raise guard.GuardError("the workflow runs API answered 502")
+            raise guard.GuardError("the GitHub API answered 502")
         code, out, _ = self.main("check", failing)
         self.assertEqual(code, 1)
         self.assertIn("answered 502; refusing", out)
@@ -966,7 +966,8 @@ class LiveFiresTests(unittest.TestCase):
         real = guard.count_successful_fires
         return mock.patch.object(
             guard, "count_successful_fires",
-            lambda *args, **kwargs: real(*args, opener=opener, **kwargs))
+            lambda *args, **kwargs: real(*args, opener=opener, sleep=lambda s: None,
+                                         **kwargs))
 
     def test_it_counts_the_week_and_the_last_day(self):
         seen = []
@@ -989,7 +990,7 @@ class LiveFiresTests(unittest.TestCase):
             return FireCountTests.Response(b'{"total_count": 5}')
         with self.assertRaises(guard.GuardError) as caught:
             self.live(opener)
-        self.assertEqual(str(caught.exception), "the workflow runs API answered 502")
+        self.assertEqual(str(caught.exception), "the GitHub API answered 502")
         out = io.StringIO()
         with mock.patch.dict(os.environ, {"GITHUB_REPOSITORY": "Adam-S-Daniel/skills-evals",
                                           "GH_TOKEN": "tok"}), \
@@ -1018,7 +1019,7 @@ class FireCountTests(unittest.TestCase):
 
     def count(self, opener, repo="Adam-S-Daniel/skills-evals"):
         return guard.count_successful_fires(repo, NOW - timedelta(days=7), "tok",
-                                            opener=opener)
+                                            opener=opener, sleep=lambda s: None)
 
     def test_it_asks_for_successful_fires_since_the_window_start(self):
         seen = []
@@ -1041,7 +1042,7 @@ class FireCountTests(unittest.TestCase):
                                          io.BytesIO(b"private-body-marker"))
         with self.assertRaises(guard.GuardError) as caught:
             self.count(opener)
-        self.assertEqual(str(caught.exception), "the workflow runs API answered 403")
+        self.assertEqual(str(caught.exception), "the GitHub API answered 403")
 
     def test_unreachable_and_unreadable_answers_fail_closed(self):
         def unreachable(request, timeout):
@@ -1057,6 +1058,19 @@ class FireCountTests(unittest.TestCase):
                 with self.assertRaises(guard.GuardError) as caught:
                     self.count(opener)
                 self.assertNotIn("private-body-marker", str(caught.exception))
+
+    def test_one_unreadable_answer_is_read_again(self):
+        """2026-12-28: one 200 with a bad body refused an eval fire."""
+        answers = [b'{"total_count": 4, "workfl', b'{"total_count": 4}']
+        self.assertEqual(self.count(lambda request, timeout: self.Response(answers.pop(0))), 4)
+        self.assertEqual(answers, [])
+
+    def test_a_missing_workflow_fails_closed(self):
+        def opener(request, timeout):
+            raise urllib.error.HTTPError(request.full_url, 404, "No", {}, io.BytesIO(b""))
+        with self.assertRaises(guard.GuardError) as caught:
+            self.count(opener)
+        self.assertEqual(str(caught.exception), "the GitHub API answered 404")
 
     def test_a_malformed_repository_is_refused_before_any_call(self):
         def opener(request, timeout):
