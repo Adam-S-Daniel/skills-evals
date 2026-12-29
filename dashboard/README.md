@@ -118,7 +118,9 @@ Steps 0, 4 and 6 to 12 run after them in one Sonnet subagent, which reads those 
      each value copied from the answer (`resolved` is `null` when the row has none), one to
      `$REFRESH_WORK/threads_changed_1.json`, the other to `threads_changed_2.json`.
    - Call `list_threads` with `limit: 1` and no filter for the full listing's `total`, then run
-     `python3 -I dashboard/refresh/threads_from_transcripts.py --changed "$REFRESH_WORK/threads_changed_1.json" "$REFRESH_WORK/threads_changed_2.json" --listed <the first total> --total <the second>`.
+     `python3 -I dashboard/refresh/threads_from_transcripts.py --changed "$REFRESH_WORK/threads_changed_1.json" "$REFRESH_WORK/threads_changed_2.json" --listed <the first total> --total <the second>`,
+     with `--partial` at the end when that unfiltered answer has `"complete": false`: its `total` then
+     leaves out the threads started longest ago, so the helper takes it as a floor and keeps the stored rows.
      It writes nothing unless both counts match and the two copies are identical (a working
      thread's activity time may differ by up to 10 minutes). When they differ, or a thread
      started between the calls, both workers copy again; never edit one copy to match the other.
