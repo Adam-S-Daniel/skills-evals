@@ -37,10 +37,12 @@ when that file is there. `checked_at` is the only clock.
 
 A run somebody stopped on purpose reads as failed or abandoned, and stays the task's last run until
 the task runs again. $DASHBOARD_HOME/config/cancelled_runs.json (private, optional; README step 5a)
-records such a run: [{"trigger_id", "session_id", "reason", "link"}]. An entry leaves out
-`run-failed` for that one run of that one task and nothing else. No status is excused by itself,
-since a run nobody cancelled can end `ABANDONED` too. An entry that lacks any of the four, or whose
-link is not https, is ignored and reported (`bad-cancelled-run`), as is a file that does not parse.
+records such a run: [{"trigger_id", "session_id", "fired_at", "reason", "link"}]. An entry leaves
+out `run-failed` for that one run of that one task and nothing else: `fired_at` is part of the match
+because a task may reuse one session for every run. No status is excused by itself, since a run
+nobody cancelled can end `ABANDONED` too. An entry that lacks any of the five (a session id that is
+only its prefix, a time that does not parse and a link that is not https with something after it
+count as lacking) is ignored and reported (`bad-cancelled-run`), as is a file that does not parse.
 
 Cadence, in this order: the row's `expect_every_hours`; else the longest wait between two fires of
 the task's cron (the record's `cron_expression`, else the row's `source.cron`); else none. A task
@@ -138,7 +140,7 @@ UNREGISTERED = (f"has a record but no row in {REGISTRY} (or a retired one); its 
 UNREADABLE = "task record could not be read, so it was not checked"
 BAD_ROW = f"row of {REGISTRY} could not be read, so its task was not matched or has no expect_every_hours"
 BAD_CANCELLED = (f"ignored in {CANCELLED}, so it hides no failed run; an entry needs trigger_id, session_id, "
-                 "reason and an https link")
+                 "fired_at, reason and an https link")
 
 MONTHS = ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec")
 WEEKDAYS = ("sun", "mon", "tue", "wed", "thu", "fri", "sat")
@@ -341,7 +343,7 @@ def in_flight_after_a_good_sample(run: object, recent: list[dict], checked: date
 
 def check_task(task: object, checked: datetime, history: dict[str, list[dict]] | None = None,
                row: Row | None = None, registry_read: bool = True,
-               cancelled: frozenset[tuple[str, str]] = frozenset()) -> list[dict]:
+               cancelled: frozenset[tuple[str, str, datetime]] = frozenset()) -> list[dict]:
     """The findings for one task record. Raises BadRecord."""
     if not isinstance(task, dict):
         raise BadRecord("task entry is not an object")
@@ -361,6 +363,7 @@ def check_task(task: object, checked: datetime, history: dict[str, list[dict]] |
     seen = {r.get("fired_at") for r in recent}
     recent = [*recent, *(r for r in (history or {}).get(tid, []) if r.get("fired_at") not in seen)]
     fired = None
+    stopped = False  # the last run is one recorded as cancelled on purpose
     if run is not None:
         if not isinstance(run, dict) or not isinstance(run.get("status"), str):
             raise BadRecord("last_run has no status")
@@ -370,7 +373,8 @@ def check_task(task: object, checked: datetime, history: dict[str, list[dict]] |
         bucket = run.get("status_bucket")
         reason = run.get("failure_reason")
         if status != OK_STATUS and status not in LIVE_STATUSES or bucket == "failed" or reason not in FAILURE_OK:
-            if (tid, bare_session(str(run.get("session_id") or ""))) not in cancelled:
+            stopped = (tid, bare_session(str(run.get("session_id") or "")), fired) in cancelled
+            if not stopped:
                 found.append(finding(tid, name, "run-failed", f"last run {status.removeprefix('ROUTINE_RUN_STATUS_')}"
                                      f" ({reason or 'no reason'}), fired {run['fired_at']}", run_id))
         elif status == OK_STATUS and run.get("finished_at"):
@@ -420,14 +424,16 @@ def check_task(task: object, checked: datetime, history: dict[str, list[dict]] |
         if checked - fired > limit:
             found.append(finding(tid, name, "no-recent-completion", f"last run, fired {run['fired_at']}, has not "
                                  f"finished {every} later", run_id))
-    elif not any(f["kind"] == "run-failed" for f in found):  # a failed run is already one line
+    # A failed run is already one line. A run recorded as cancelled gets no line in its place until
+    # it is itself older than the limit: then the task is overdue.
+    elif not any(f["kind"] == "run-failed" for f in found) and not (stopped and checked - fired <= limit):
         found.append(finding(tid, name, "no-recent-completion", "no completed run in the history read", "none"))
     return found
 
 
 def evaluate(doc: object, history: dict[str, list[dict]] | None = None,
              rows: dict[str, Row] | None = None,
-             cancelled: frozenset[tuple[str, str]] = frozenset()) -> tuple[datetime, list[dict]]:
+             cancelled: frozenset[tuple[str, str, datetime]] = frozenset()) -> tuple[datetime, list[dict]]:
     """All findings for one input document, coverage first. `rows` is the registry by trigger id, or
     None when it could not be read. Raises BadRecord when the document itself is unusable."""
     if not isinstance(doc, dict) or not isinstance(doc.get("tasks"), list):
@@ -492,9 +498,10 @@ def load_registry(path: Path) -> tuple[dict[str, Row], list[str]]:
     return rows, bad
 
 
-def load_cancelled(path: Path) -> tuple[frozenset[tuple[str, str]], list[str]]:
-    """The deliberately cancelled runs as (trigger id, bare session id), and the entries ignored. No
-    file is no entries. Raises OSError or ValueError for a file that cannot be read as a list."""
+def load_cancelled(path: Path) -> tuple[frozenset[tuple[str, str, datetime]], list[str]]:
+    """The deliberately cancelled runs as (trigger id, bare session id, fire time), and the entries
+    ignored. No file is no entries. Raises OSError, ValueError or RecursionError (nested too deeply)
+    for a file that cannot be read as a list."""
     try:
         text = path.read_text(encoding="utf-8")
     except FileNotFoundError:
@@ -502,21 +509,28 @@ def load_cancelled(path: Path) -> tuple[frozenset[tuple[str, str]], list[str]]:
     doc = json.loads(text)
     if not isinstance(doc, list):
         raise BadRecord("the file is not a list of entries")
-    runs: set[tuple[str, str]] = set()
+    runs: set[tuple[str, str, datetime]] = set()
     bad: list[str] = []
     for i, entry in enumerate(doc):
         if not isinstance(entry, dict):
             bad.append(f"entry {i} (not an object)")
             continue
         values = {k: v.strip() if isinstance(v := entry.get(k), str) else ""
-                  for k in ("trigger_id", "session_id", "reason", "link")}
-        if not values["link"].startswith("https://"):
+                  for k in ("trigger_id", "session_id", "fired_at", "reason", "link")}
+        session = bare_session(values["session_id"])
+        if not session:
+            values["session_id"] = ""
+        try:
+            fired = parse_time(values["fired_at"])
+        except (BadRecord, OverflowError):
+            values["fired_at"] = ""
+        if not (values["link"].startswith("https://") and values["link"].removeprefix("https://").strip("/")):
             values["link"] = ""
         missing = [k for k, v in values.items() if not v]
         if missing:
             bad.append(f"entry {i} (no {', '.join(missing)})")
             continue
-        runs.add((values["trigger_id"], bare_session(values["session_id"])))
+        runs.add((values["trigger_id"], session, fired))
     return frozenset(runs), bad
 
 
@@ -615,7 +629,7 @@ def main(argv: list[str]) -> None:
     try:
         cancelled, bad_entries = load_cancelled(home / CANCELLED)
         found += [finding("*", text, "bad-cancelled-run", BAD_CANCELLED, text, True) for text in bad_entries]
-    except (OSError, ValueError) as e:
+    except (OSError, ValueError, RecursionError) as e:
         cancelled = frozenset()
         found.append(finding("*", CANCELLED, "bad-cancelled-run", f"the file could not be read "
                              f"({type(e).__name__}), so no run was treated as cancelled", "file"))

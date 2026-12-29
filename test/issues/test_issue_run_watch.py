@@ -65,7 +65,9 @@ def row(trigger_id="trig_example1", name="Example worker", expect=None, cron=Non
 
 def entry(**over):
     """One entry of config/cancelled_runs.json."""
-    e = {"trigger_id": "trig_example1", "session_id": "cse_stopped", "reason": "Stopped by hand",
+    e = {"trigger_id": "trig_example1", "session_id": "cse_stopped",
+         "fired_at": stamp(CHECKED - dt.timedelta(hours=1)),  # `run`'s default fire time
+         "reason": "Stopped by hand",
          "link": "https://example.com/evidence"}
     e.update(over)
     return e
@@ -451,7 +453,8 @@ class RunWatch(unittest.TestCase):
     def test_an_entry_without_a_reason_or_a_link_is_ignored_and_reported(self):
         self.write([self.abandoned()])
         for field, value in (("reason", None), ("reason", "  "), ("link", None), ("link", "see the thread"),
-                             ("trigger_id", ""), ("session_id", 7)):
+                             ("link", "https://"), ("link", "https:///"), ("trigger_id", ""),
+                             ("session_id", 7), ("fired_at", None), ("fired_at", "yesterday")):
             with self.subTest(field=field, value=value):
                 self.cancel(entry(**{field: value}))
                 self.assertEqual(self.kinds(), ["bad-cancelled-run", "run-failed"])
@@ -459,12 +462,44 @@ class RunWatch(unittest.TestCase):
 
     def test_a_cancelled_runs_file_that_does_not_parse_is_reported_and_hides_nothing(self):
         self.write([self.abandoned()])
-        for text in ("{not json", '{"runs": []}', '["a string"]'):
+        for text in ("{not json", '{"runs": []}', '["a string"]', "[" * 200_000 + "]" * 200_000):
             with self.subTest(text=text):
                 (self.home / "config" / "cancelled_runs.json").write_text(text)
                 r = self.run_helper()
                 self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
                 self.assertEqual(self.kinds(), ["bad-cancelled-run", "run-failed"])
+
+    def test_an_entry_whose_session_id_is_only_a_prefix_matches_no_run(self):
+        self.write([self.abandoned(sid=None)])
+        for sid in ("cse_", "session_", " cse_ "):
+            with self.subTest(sid=sid):
+                self.cancel(entry(session_id=sid))
+                self.assertEqual(self.kinds(), ["bad-cancelled-run", "run-failed"])
+                self.assertIn("session_id", self.line("bad-cancelled-run"))
+
+    def test_a_later_failed_run_in_the_same_session_is_still_reported(self):
+        self.cancel(entry())
+        later = run(hours_ago=0.5, status=FAILED, bucket="failed", sid="cse_stopped")
+        self.write([task(last_run=later, recent=history(), expect=9999)])
+        self.assertEqual(self.kinds(), ["run-failed"])
+
+    def test_a_cancelled_run_gets_no_line_in_its_place(self):
+        # No completed run in the history read: the recorded run must not turn into another finding.
+        self.cancel(entry())
+        self.write([task(last_run=run(status="ROUTINE_RUN_STATUS_ABANDONED", bucket=None, sid="cse_stopped"),
+                         expect=24)])
+        self.assertEqual(self.count(), "RUN-WATCH: 0")
+
+    def test_a_task_overdue_beyond_its_cancelled_run_is_still_reported(self):
+        stopped = run(hours_ago=49, status="ROUTINE_RUN_STATUS_ABANDONED", bucket=None, sid="cse_stopped")
+        self.cancel(entry(fired_at=stopped["fired_at"]))
+        self.write([task(last_run=stopped, expect=24)])
+        self.assertEqual(self.kinds(), ["no-recent-completion"])
+        # So is one whose last completed run is over the limit, however recent the cancelled run.
+        self.cancel(entry())
+        self.write([task(last_run=run(status="ROUTINE_RUN_STATUS_ABANDONED", bucket=None, sid="cse_stopped"),
+                         recent=[run(hours_ago=100, sid="cse_old")], expect=24)])
+        self.assertEqual(self.kinds(), ["no-recent-completion"])
 
     # 4. coverage: the registry (config/routines.json) and the input must name the same tasks
     def three_rows(self):

@@ -255,12 +255,16 @@ Steps 0, 4 and 6 to 12 run after them in one Sonnet subagent, which reads those 
    **A run stopped on purpose** reads as failed or abandoned, and would be sent again every week
    until the task runs again. Record it in `$DASHBOARD_HOME/config/cancelled_runs.json` (optional;
    shape in `config.example/`), a list with one entry per run:
-   `{"trigger_id": "<the task>", "session_id": "<that run's last_run.session_id>", "reason": "<why it
-   was stopped>", "link": "<https link to the evidence>"}`. The session id is in
-   `inputs/run_watch.json`; its `cse_` and `session_` forms both match. Add an entry only when there
-   is evidence that someone stopped that run, never because its status is `ABANDONED`: a run nobody
-   cancelled can end that way too. The entry leaves out `run-failed` for that one run; a later
-   failed run of the task, and every other task, is still reported.
+   `{"trigger_id": "<the task>", "session_id": "<that run's last_run.session_id>", "fired_at":
+   "<that run's last_run.fired_at>", "reason": "<why it was stopped>", "link": "<https link to the
+   evidence>"}`. Copy the session id and the fire time from `inputs/run_watch.json`; the session
+   id's `cse_` and `session_` forms both match. The fire time is required because a task may reuse
+   one session for every run, so the two ids alone would also hide its later failures. Add an entry
+   only when there is evidence that someone stopped that run, never because its status is
+   `ABANDONED`: a run nobody cancelled can end that way too. The entry leaves out `run-failed` for
+   that one run; a later failed run of the task, and every other task, is still reported. It adds no
+   `no-recent-completion` line in place of the one it leaves out until the stopped run is itself
+   over twice the cadence old; a task whose last completed run is that old is still reported.
 
    With `RUN-WATCH: <n>` above 0 (n is the number of lines to send) the main session sends
    `$REFRESH_WORK/run_watch.txt` to the coordinator and runs `run_watch.py --mark`
@@ -269,7 +273,7 @@ Steps 0, 4 and 6 to 12 run after them in one Sonnet subagent, which reads those 
      step never adds or changes a row; the line goes to the coordinator like any other.
    - `run-failed`: the last run's status, bucket or failure reason says it failed.
    - `bad-cancelled-run`: an entry of `config/cancelled_runs.json` lacks a `trigger_id`,
-     `session_id`, `reason` or https `link`, or the file does not parse. It is ignored, so the failed
+     `session_id`, `fired_at`, `reason` or https `link`, or the file does not parse. It is ignored, so the failed
      run it meant to record is still reported.
    - `run-short`: a run with no error status that ended under half the task's own shortest earlier
      completed run, so a task whose runs often end quickly does not report each one; a heuristic.
