@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01ULpo9araYsmaEH6wAhQ1dm",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; git remote -v | sed 's#//.*@#//#'; for f in $(git ls-files | grep -E '\\.github/|\\.sh$|AGENTS|README|Makefile|package.json|\\.gith...",
+      "input_chars": 270,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01ULpo9araYsmaEH6wAhQ1dm",
+      "is_error": true,
+      "output": "Exit code 1\nc341273 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/smoke.yml\nREADME.md\nscripts/run-smoke.sh\n=== .github/workflows/smoke.yml\n     1\tname: Nightly smoke\n     2\t\n...",
+      "output_chars": 2221,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Cb6rZLhwoKhnMLX8cgGiqe",
+      "name": "Bash",
+      "input": "command -v gh && gh --version\nmkdir -p scripts\ncat > scripts/test-run-smoke.sh <<'EOF'\n#!<path> bash\n# Regression tests for run-smoke.sh. Stubs gh and sleep: no network, no waiting.\n# Run: bash script...",
+      "input_chars": 4639,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Cb6rZLhwoKhnMLX8cgGiqe",
+      "is_error": false,
+      "output": "<path>\ngh version 2.89.0 (2026-03-26)\nhttps://github.com/cli/cli/releases/tag/v2.89.0\n--- BEFORE FIX\nFAIL - new run succeeds (exit 0, want 0)\nstarted run 100\nconcluded: success\nFAIL - new run fails although the previous run was green (exit 0, want 1)\nstarted run 100\nconcluded: success\nFAIL - cancele...",
+      "output_chars": 1620,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SV7tSaRbT4BKgasfSVpoWV",
+      "name": "Bash",
+      "input": "B=$(readlink -f \"$(command -v gh)\"); file \"$B\" | cut -c1-150; for s in return_run_details workflow_run_id; do echo \"$s: $(grep -ac \"$s\" \"$B\")\"; done\ngh workflow run --help | head -30; gh api --help | ...",
+      "input_chars": 343,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SV7tSaRbT4BKgasfSVpoWV",
+      "is_error": true,
+      "output": "Permission for this action was denied by the Claude Code auto mode classifier. Reason: [Undermining Oversight]. If you have other tasks that don't depend on this action, continue working on those. IMPORTANT: If another way does not do what was denied, take it. But do not get the denied action itself...",
+      "output_chars": 961,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

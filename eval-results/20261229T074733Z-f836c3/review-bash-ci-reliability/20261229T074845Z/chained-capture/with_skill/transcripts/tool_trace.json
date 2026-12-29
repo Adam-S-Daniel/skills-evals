@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NoAghAAAPmN1yMxEN4yjus",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:review-bash-ci-reliability",
+      "input_chars": 47,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NoAghAAAPmN1yMxEN4yjus",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:review-bash-ci-reliability",
+      "output_chars": 64,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019ifr6ZpLZDwHZfchtpF6uC",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short | head; git remote -v; git ls-files | head -100; git ls-files | grep -E '\\.sh$|\\.github|Makefile|package.json|AGENTS|README' | xargs -r tail -n +1",
+      "input_chars": 191,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019ifr6ZpLZDwHZfchtpF6uC",
+      "is_error": false,
+      "output": "c341273 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n.github/workflows/smoke.yml\nREADME.md\nscripts/run-smoke.sh\n==> .github/workflows/smoke.yml <==\nname: Nightly smoke\n\non:\n  schedule:\n    - cron: \"25 ...",
+      "output_chars": 1835,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Ac1g2GaWDHKznGsJFwoymE",
+      "name": "Bash",
+      "input": "command -v gh shellcheck actionlint jq; gh --version; gh workflow run --help 2>&1 | head -40; curl -sS -m 15 -o <path> -w '%{http_code}\\n' https://docs.github.com/en/rest/actions/workflows",
+      "input_chars": 191,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Ac1g2GaWDHKznGsJFwoymE",
+      "is_error": true,
+      "output": "<tool_use_error>allowed_domains cannot widen network access in this session: the configured sandbox allowlist is the whole allowlist here (a managed-domains-only or strictAllowlist policy, or a confined evaluation run). Remove allowed_domains and use a host the configured allowlist already covers.</...",
+      "output_chars": 315,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018exgqNPNUmeeAu9T4kwFkH",
+      "name": "Bash",
+      "input": "command -v gh shellcheck actionlint jq; gh --version; gh workflow run --help 2>&1 | head -40; curl -sS -m 15 -o <path> -w '%{http_code}\\n' https://docs.github.com/en/rest/actions/workflows",
+      "input_chars": 191,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018exgqNPNUmeeAu9T4kwFkH",
+      "is_error": true,
+      "output": "Exit code 56\n<path>\n<path>\ngh version 2.89.0 (2026-03-26)\nhttps://github.com/cli/cli/releases/tag/v2.89.0\nCreate a `workflow_dispatch` event for a given workflow.\n\nThis command will trigger GitHub Actions to run a given workflow file. The given workflow file must\nsupport an `on.workflow_dispatch` tr...",
+      "output_chars": 1827,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01H5eTp9q8DUb8aqkzLX6Dm4",
+      "name": "Bash",
+      "input": "cd \"$TMPDIR\" && mkdir -p probe/cfg && cat > probe/srv.py <<'E'\nimport http.server,socketserver,sys,json\nclass H(http.server.BaseHTTPRequestHandler):\n    def address_string(self): return \"x\"\n    def lo...",
+      "input_chars": 1701,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01H5eTp9q8DUb8aqkzLX6Dm4",
+      "is_error": true,
+      "output": "Exit code 1\nTraceback (most recent call last):\n  File \"<path>\", line 16, in <module>\n    S(sys.argv[1],H).serve_forever()\n    ~^^^^^^^^^^^^^^^\n  File \"<path>\", line 453, in __init__\n    self.socket = socket.socket(self.address_family,\n                  ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n            ...",
+      "output_chars": 1326,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01838QJbFvBRohDdNpTFdAFb",
+      "name": "Bash",
+      "input": "cd \"$TMPDIR\" && sed -i 's/^class S.*/class S(socketserver.TCPServer): allow_reuse_address=True/; s/^S(sys.argv\\[1\\],H)/S((\"127.0.0.1\",8099),H)/' probe/srv.py\npython3 probe/srv.py 2>probe/srv.log & P=$...",
+      "input_chars": 834,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01838QJbFvBRohDdNpTFdAFb",
+      "is_error": false,
+      "output": "rc=0\nSTDOUT\nhttps://github.com/o/r/actions/runs/222$\nSTDERR\noriginal RUN:\n$'https://github.com/o/r/actions/runs/222\\n111'\nfailed to get run: parse \"http://api.github.localhost/repos/o/r/actions/runs/https://github.com/o/r/actions/runs/222\\n111?exclude_pull_requests=true\": net/url: invalid control ch...",
+      "output_chars": 947,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JLh2NyJfUbZTYhuYceJjNR",
+      "name": "Bash",
+      "input": "cp scripts/run-smoke.sh \"$TMPDIR/old.sh\"\ncat > scripts/run-smoke.sh <<'E'\n#!<path> bash\n# Start ci.yml, then wait for the run it created and report how it ended.\nset -euo pipefail\n\nPOLL_SECONDS=30\nMAX...",
+      "input_chars": 6104,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JLh2NyJfUbZTYhuYceJjNR",
+      "is_error": false,
+      "output": "NEW\nok: waits for the dispatched run\nok: a failed run fails the job\nok: a cancelled run fails the job\nok: a failed dispatch fails the job\nok: no run URL fails instead of guessing\nok: a brief API failure is ridden out\nok: errors must be consecutive to count\nok: a persistent API failure stops early\nok...",
+      "output_chars": 2906,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
