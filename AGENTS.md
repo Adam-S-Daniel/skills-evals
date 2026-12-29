@@ -43,12 +43,10 @@ file you read; only in replies to the user.
 
 <!-- Add your repo-specific agent guidance below this line -->
 
-- **Evals programme handoff.** Read [`HANDOFF.md`](HANDOFF.md) first: the whole
-  systematic-evals effort (skills and fleet guidance, six epics), where it
-  stands, what is parked on Adam and why, and how to resume it. The live
-  operational state is HANDOFF.md's "Current state" section. The old status
-  board, [skills-evals#126](https://github.com/Adam-S-Daniel/skills-evals/issues/126),
-  is closed and not updated.
+- **Finding your way.** [`HANDOFF.md`](HANDOFF.md) points to the page that
+  answers each question (what the system does, what runs when, the rules, the
+  decisions) and keeps the record of the September 2026 hold on skill evals. It
+  holds no live state: that is in the open issues and pull requests.
 
 - **Running tests in a fresh or cloud session.** Run `bash scripts/dev_setup.sh`
   first: it installs what `ci.yml`'s `test` job installs (the pip pins, the fixture
