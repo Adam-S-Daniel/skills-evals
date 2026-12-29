@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FhDZLnbm2rFmzPDaBx77ve",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && git ls-files | head -100",
+      "input_chars": 77,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FhDZLnbm2rFmzPDaBx77ve",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nc23827f initial commit\n.github/workflows/release.yml\nREADME.md\npackage.json\nscripts/bump.sh\nscripts/collect.sh\nscripts/publish.sh",
+      "output_chars": 268,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EUNu3AUjFfJipXRzSgQrz5",
+      "name": "Bash",
+      "input": "for f in .github/workflows/release.yml README.md package.json scripts/*.sh; do echo \"=== $f\"; cat -A \"$f\" | sed 's/\\$$//'; done; ls -l scripts; git ls-files -s scripts; which shellcheck actionlint jq ...",
+      "input_chars": 204,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EUNu3AUjFfJipXRzSgQrz5",
+      "is_error": true,
+      "output": "Exit code 1\n=== .github/workflows/release.yml\nname: Release\n\non:\n  push:\n    branches: [main]\n  workflow_dispatch:\n\npermissions:\n  contents: write\n\njobs:\n  release:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n      - name: Collect cha...",
+      "output_chars": 2667,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017NpFd1Zm13dZtD2Mrj8HiL",
+      "name": "Bash",
+      "input": "cat > \"$TMPDIR/fix.py\" <<'EOF'\nfrom pathlib import Path\n\ndef sub(path: str, old: str, new: str) -> None:\n    p = Path(path)\n    text = p.read_text()\n    assert text.count(old) == 1, (path, old)\n    p....",
+      "input_chars": 6688,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017NpFd1Zm13dZtD2Mrj8HiL",
+      "is_error": false,
+      "output": "--- after\n  ---\n  duration_ms: 3.128287\n  type: 'test'\n  ...\n# Subtest: bump increments the patch version and commits with an identity\nok 6 - bump increments the patch version and commits with an identity\n  ---\n  duration_ms: 13.383543\n  type: 'test'\n  ...\n# Subtest: bump rejects a version it cannot...",
+      "output_chars": 1206,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013HuoyjhD4z5eVGA71rwUvt",
+      "name": "Bash",
+      "input": "sed -i '<path>' scripts/collect.sh && cat scripts/collect.sh\npython3 -I - <<'EOF'\nfrom pathlib import Path\np = Path(\"tests/scripts.test.mjs\")\nt = p.read_text()\nstart = t.index(\"test('collect reports\")...",
+      "input_chars": 982,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013HuoyjhD4z5eVGA71rwUvt",
+      "is_error": false,
+      "output": "#!<path> bash\n# Collect the packages changed since the last release, via the GitHub API.\nset -euo pipefail\n\nREPO=\"example-org/example-repo\"\n\n# The pulls API has no \"merged\" state: list closed PRs and keep the merged ones.\n# An API failure must fail the step, not read as \"nothing to release\".\nout=$(g...",
+      "output_chars": 5719,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RYQK4Cjr2J35ngHTccJTvR",
+      "name": "Bash",
+      "input": "old=$(mktemp -d); git archive HEAD | tar x -C \"$old\"; cp -r tests \"$old\"<path>\"$old\" && sed -i \"s#\\\"<path>\"$old/collect#\" scripts/collect.sh && node --test tests/scripts.test.mjs 2>&1 | grep -E '^(not...",
+      "input_chars": 230,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RYQK4Cjr2J35ngHTccJTvR",
+      "is_error": false,
+      "output": "not ok 1 - collect fails when the API call fails\nnot ok 2 - collect reports whether there is anything to release\nnot ok 3 - publish fails when the watched run failed\nnot ok 4 - publish accepts a marker early in a large log\nnot ok 5 - publish requires a run ID\nnot ok 6 - bump increments the patch ver...",
+      "output_chars": 462,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
