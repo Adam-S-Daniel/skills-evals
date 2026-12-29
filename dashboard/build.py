@@ -119,6 +119,8 @@ def allowance(er, now):
     since = g.window_start(now)
     runs = g.ingested_runs(Path(er), now, since)
     st = g.account(Path(er), limits, now, (len(runs), 0), since=since, loop_reserve=False)
+    # `room_points` also stops at the on-demand limit (evals/on-demand.yml).
+    st = g.apply_on_demand(st, REPO, Path(er), limits, now, [])
     found = g.newest_snapshot(runs)
     # The next scheduled reset (Monday 17:00 UTC), even when a manual reset started this window.
     resets = iso(account_week.next_reset(now))
