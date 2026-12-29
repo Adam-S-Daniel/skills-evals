@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JWar2KBH7mtVpCJGbwAnD7",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; for f in $(git ls-files | grep -E '\\.(ya?ml|sh|bash)$|Makefile|^AGENTS|^README|githooks'); do echo \"=== $f\"; cat -n \"$f\"; done; ...",
+      "input_chars": 232,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JWar2KBH7mtVpCJGbwAnD7",
+      "is_error": true,
+      "output": "Exit code 1\n3065d2c initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/release.yml\nREADME.md\npackage.json\nscripts/bump.sh\nscripts/collect.sh\nscripts/publish.sh\n=== .github/workflo...",
+      "output_chars": 2969,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Y4MqtKGYRMUbxE9AqZ7bjr",
+      "name": "Bash",
+      "input": "cat -A package.json; git branch -a; git remote -v; gh --version; gh run watch --help 2>&1 | head -40; for t in shellcheck actionlint node jq; do command -v $t; done; node -v; ls -la scripts",
+      "input_chars": 189,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Y4MqtKGYRMUbxE9AqZ7bjr",
+      "is_error": false,
+      "output": "{$\n  \"name\": \"example-repo\",$\n  \"version\": \"1.4.2\"$\n}$\n* master\norigin\thttps://github.com/Adam-S-Daniel/cms-platform.git (fetch)\norigin\thttps://github.com/Adam-S-Daniel/cms-platform.git (push)\ngh version 2.89.0 (2026-03-26)\nhttps://github.com/cli/cli/releases/tag/v2.89.0\nWatch a run until it complet...",
+      "output_chars": 1761,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CD3EP8RegjVka7ybJzFd4h",
+      "name": "Bash",
+      "input": "cat > scripts/collect.sh <<'E'\n#!<path> bash\n# Collect the packages changed since the last release, via the GitHub API.\nset -euo pipefail\n\nREPO=\"example-org/example-repo\"\n\n# On an HTTP error `gh api` ...",
+      "input_chars": 7628,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CD3EP8RegjVka7ybJzFd4h",
+      "is_error": false,
+      "output": "## OLD\nok 1 - collect: API error fails\nnot ok 2 - collect: API error writes no package list (wanted fail, got pass)\nok 3 - collect: no merged PRs passes\nnot ok 4 - collect: merged PRs pass (wanted pass, got fail)\n    <path>: line 17: <path>: Read-only file system\nnot ok 5 - collect: lists only merge...",
+      "output_chars": 3130,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
