@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Cv1y9yaAAXSAgJ13vBpLo6",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && git ls-files && ls -a . .github .github/workflows 2><path>",
+      "input_chars": 114,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Cv1y9yaAAXSAgJ13vBpLo6",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n2e2fb3a initial commit\n.github/workflows/smoke.yml\nREADME.md\nscripts/run-smoke.sh\n.:\n.\n..\n.bash_profile\n.bashrc\n.claude\n.git\n.gitconfig\n.github\n.gitmodules\n.idea...",
+      "output_chars": 433,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01M11wriegnFb9gDheQyVhKT",
+      "name": "Bash",
+      "input": "cat -A .github/workflows/smoke.yml; echo ------; cat -A scripts/run-smoke.sh; echo -----; cat README.md; ls -l scripts; git ls-files -s; which shellcheck actionlint",
+      "input_chars": 164,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01M11wriegnFb9gDheQyVhKT",
+      "is_error": true,
+      "output": "Exit code 1\nname: Nightly smoke$\n$\non:$\n  schedule:$\n    - cron: \"25 4 * * *\"$\n  workflow_dispatch:$\n$\npermissions:$\n  actions: write$\n  contents: read$\n$\njobs:$\n  smoke:$\n    runs-on: ubuntu-latest$\n    steps:$\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3$\n      - name: S...",
+      "output_chars": 1882,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YKnQuksy4Lqpa8PJVgVZEJ",
+      "name": "Bash",
+      "input": "which gh jq; gh --version; gh workflow run --help",
+      "input_chars": 49,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YKnQuksy4Lqpa8PJVgVZEJ",
+      "is_error": false,
+      "output": "<path>\n<path>\ngh version 2.89.0 (2026-03-26)\nhttps://github.com/cli/cli/releases/tag/v2.89.0\nCreate a `workflow_dispatch` event for a given workflow.\n\nThis command will trigger GitHub Actions to run a given workflow file. The given workflow file must\nsupport an `on.workflow_dispatch` trigger in orde...",
+      "output_chars": 2067,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UeapXfhzUHtyetCq9VKXwY",
+      "name": "Bash",
+      "input": "mkdir -p \"$TMPDIR/fake\" && cd \"$TMPDIR/fake\" && openssl req -x509 -newkey rsa:2048 -nodes -days 1 -keyout k.pem -out c.pem -subj /CN=api.github.com -addext \"subjectAltName=DNS:api.github.com\" 2><path>...",
+      "input_chars": 2507,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UeapXfhzUHtyetCq9VKXwY",
+      "is_error": false,
+      "output": "rc=0\nRUN=[https://github.com/o/r/actions/runs/222\n111]\n--- api form\n222\nGET <path> \nPOST <path> {\"inputs\":{},\"ref\":\"main\",\"return_run_details\":true}\nGET <path> \nGET <path>?per_page=1&exclude_pull_requests=true \nPOST <path> {\"ref\":\"main\",\"return_run_details\":true}\nShell cwd was reset to <path>",
+      "output_chars": 482,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AwZo4GFzHR4HJCjiQPtq7h",
+      "name": "Bash",
+      "input": "python3 - <<'EOF'\np='scripts/run-smoke.sh'\ns=open(p).read()\na=s.index(\"# Start the workflow and remember\")\nb=s.index('echo \"started run')\ns=s[:a]+'''# Take the run id from the dispatch response. Listi...",
+      "input_chars": 3669,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AwZo4GFzHR4HJCjiQPtq7h",
+      "is_error": false,
+      "output": "ok: successful run passes\nok: failed run fails\nok: transient poll error is retried and shown\nok: unfinished run times out\nok: missing run id fails at once\n0 failed\nnew rc=0\nFAIL: successful run passes (exit 1)\nstarted run https://github.com/o/r/actions/runs/222\n111\ntimed out waiting for run https://...",
+      "output_chars": 1260,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

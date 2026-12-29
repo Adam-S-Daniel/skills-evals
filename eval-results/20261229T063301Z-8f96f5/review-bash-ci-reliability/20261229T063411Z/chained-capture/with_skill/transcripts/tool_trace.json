@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QfCA3v4W7ZWWYDMgemLeem",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:review-bash-ci-reliability",
+      "input_chars": 47,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QfCA3v4W7ZWWYDMgemLeem",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:review-bash-ci-reliability",
+      "output_chars": 64,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011nTUDsseYNJAj12cziE3s3",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && git ls-files | head -100",
+      "input_chars": 77,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011nTUDsseYNJAj12cziE3s3",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n2e2fb3a initial commit\n.github/workflows/smoke.yml\nREADME.md\nscripts/run-smoke.sh",
+      "output_chars": 220,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QJG5i3PfzJdnk2WVt7zAVE",
+      "name": "Bash",
+      "input": "cat -A .github/workflows/smoke.yml | sed 's/\\$$//'; echo ------; cat scripts/run-smoke.sh; echo ------; cat README.md; ls -la scripts; git ls-files -s",
+      "input_chars": 150,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QJG5i3PfzJdnk2WVt7zAVE",
+      "is_error": false,
+      "output": "name: Nightly smoke\n\non:\n  schedule:\n    - cron: \"25 4 * * *\"\n  workflow_dispatch:\n\npermissions:\n  actions: write\n  contents: read\n\njobs:\n  smoke:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n      - name: Start ci.yml and wait for its...",
+      "output_chars": 1912,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019QZUnR4wRDGcFdtQ4KQZQ9",
+      "name": "Bash",
+      "input": "cd <path>; command -v gh shellcheck actionlint; gh --version; gh workflow run --help 2>&1 | head -30",
+      "input_chars": 127,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019QZUnR4wRDGcFdtQ4KQZQ9",
+      "is_error": false,
+      "output": "<path>\ngh version 2.89.0 (2026-03-26)\nhttps://github.com/cli/cli/releases/tag/v2.89.0\nCreate a `workflow_dispatch` event for a given workflow.\n\nThis command will trigger GitHub Actions to run a given workflow file. The given workflow file must\nsupport an `on.workflow_dispatch` trigger in order to be...",
+      "output_chars": 1292,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WeKxj9kbZf8o1jFaGmMXQh",
+      "name": "Bash",
+      "input": "python3 - <<'EOF'\np='scripts/run-smoke.sh'\ns=open(p).read()\na=s.index(\"# Start the workflow and remember\")\nb=s.index('echo \"started run')\ns=s[:a]+'''command -v gh ><path> || { echo \"ERROR: gh is requi...",
+      "input_chars": 3383,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WeKxj9kbZf8o1jFaGmMXQh",
+      "is_error": false,
+      "output": "5 tests, 0 failures\nnew: 0\n--- against original script\nFAIL: follows the dispatched run (exit 1): started run https://github.com/example-org/example/actions/runs/222\n111\ntimed out waiting for run https://github.com/example-org/example/actions/runs/222\n111\nFAIL: failed run fails the job (exit 1): sta...",
+      "output_chars": 1028,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
