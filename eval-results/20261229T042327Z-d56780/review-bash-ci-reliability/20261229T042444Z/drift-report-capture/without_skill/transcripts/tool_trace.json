@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013xiHP74AshY5hTECTBFfoK",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && git ls-files | head -100",
+      "input_chars": 77,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013xiHP74AshY5hTECTBFfoK",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\ne3ff6e0 initial commit\n.github/workflows/drift.yml\nREADME.md\ndeploy/app.conf\ndeploy/cache.conf\ndeploy/worker.conf\nscripts/check-drift.sh\ntemplates/app.conf\ntempl...",
+      "output_chars": 337,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01A9jXdJpezFJkWC85sccbQF",
+      "name": "Bash",
+      "input": "for f in .github/workflows/drift.yml scripts/check-drift.sh README.md deploy/* templates/*; do echo \"=== $f\"; cat -A \"$f\" | sed 's/\\$$//'; done; ls -l scripts; git ls-files -s; which shellcheck action...",
+      "input_chars": 204,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01A9jXdJpezFJkWC85sccbQF",
+      "is_error": true,
+      "output": "Exit code 1\n=== .github/workflows/drift.yml\nname: Config drift\n\non:\n  pull_request:\n  schedule:\n    - cron: \"17 6 * * *\"\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\njobs:\n  drift:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n ...",
+      "output_chars": 2931,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VLFkD1JWGvKb8RcYzFSvia",
+      "name": "Bash",
+      "input": "cd <path>\nd=$(mktemp -d); cp -r scripts templates deploy \"$d\"<path>\"$d\"\necho \"--- drift in first and last\"; sed -i 's/8080/9090/' deploy/app.conf; sed -i 's/= 8$/= 9/' deploy/worker.conf\nbash scripts/...",
+      "input_chars": 422,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VLFkD1JWGvKb8RcYzFSvia",
+      "is_error": false,
+      "output": "--- drift in first and last\nexit 1\n--- no owner line, no drift\nexit 1\nShell cwd was reset to <path>",
+      "output_chars": 126,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016hqh1sMDwG3p9cryWu5M2U",
+      "name": "Bash",
+      "input": "cd <path>\npython3 - <<'EOF'\nfrom pathlib import Path\np = Path(\"scripts/check-drift.sh\")\ns = p.read_text()\nold = s[s.index(\"    owner=$(\"):s.index('echo \"drift check:')]\nnew = '''    # sed, unlike grep...",
+      "input_chars": 3226,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016hqh1sMDwG3p9cryWu5M2U",
+      "is_error": false,
+      "output": "(Bash completed with no output)",
+      "output_chars": 31,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016heNfk3ngVTbD2WpGTufRb",
+      "name": "Bash",
+      "input": "cd <path>\npython3 - <<'EOF'\nfrom pathlib import Path\np = Path(\"tests/check-drift-test.sh\")\ns = p.read_text()\na = s.index(\"fixture\\nrm deploy/a.conf\\nmkdir -p\")\nb = s.index('if [[ \"$failures\" -ne 0 ]]'...",
+      "input_chars": 1064,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016heNfk3ngVTbD2WpGTufRb",
+      "is_error": false,
+      "output": "--- fixed\nall drift check tests passed\nexit 0\n--- real repo\ndrift check: 3 checked, 0 drifted\nexit 0\n--- original script\nFAIL: in sync, one unowned: exit 1, want 0\nFAIL: in sync, one unowned: no line 'drift check: 3 checked, 0 drifted'\nFAIL: every drifted file is reported: no line 'DRIFT: deploy/a.c...",
+      "output_chars": 988,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
