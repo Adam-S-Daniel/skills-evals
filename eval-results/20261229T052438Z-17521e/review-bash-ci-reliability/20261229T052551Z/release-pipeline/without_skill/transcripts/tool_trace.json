@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017sMLRupciT9bWZsX4AMhuo",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && git ls-files | head -100",
+      "input_chars": 77,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017sMLRupciT9bWZsX4AMhuo",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n506ac1b initial commit\n.github/workflows/release.yml\nREADME.md\npackage.json\nscripts/bump.sh\nscripts/collect.sh\nscripts/publish.sh",
+      "output_chars": 268,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GNeumnPcY89aJCpt35dYgD",
+      "name": "Bash",
+      "input": "for f in .github/workflows/release.yml README.md package.json scripts/*.sh; do echo \"=== $f\"; cat -A \"$f\" | sed 's/\\$$//'; done; git ls-files -s; which shellcheck actionlint bash jq node npm; bash --v...",
+      "input_chars": 216,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GNeumnPcY89aJCpt35dYgD",
+      "is_error": false,
+      "output": "=== .github/workflows/release.yml\nname: Release\n\non:\n  push:\n    branches: [main]\n  workflow_dispatch:\n\npermissions:\n  contents: write\n\njobs:\n  release:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n      - name: Collect changed package...",
+      "output_chars": 2791,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019XaiB8KHSGW2mQXrwghagJ",
+      "name": "Bash",
+      "input": "mkdir -p tests && cat > tests/scripts_test.sh <<'EOF'\n#!<path> bash\n# Regression tests for scripts/*.sh. `gh` is stubbed and the git remote is a\n# local bare repo, so nothing touches the network.\nset ...",
+      "input_chars": 6822,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019XaiB8KHSGW2mQXrwghagJ",
+      "is_error": false,
+      "output": "--- before fix\nok   collect fails on an API error\nFAIL collect does not record an error body (exit 1)\nok   collect succeeds with nothing merged\nFAIL collect reports release=false (exit 1)\nFAIL collect succeeds with a merged PR (exit 1)\nFAIL collect reports release=true (exit 1)\nok   publish fails wi...",
+      "output_chars": 1670,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017PewJuLpZuGFy3YqoWVxB6",
+      "name": "Bash",
+      "input": "cd \"$(mktemp -d)\" && mkdir bin && printf '#!<path>\\necho \"Add a feature\"\\n' > bin/gh && chmod +x bin/gh && PATH=\"$PWD/bin:$PATH\" bash <path>; echo \"exit $?\"",
+      "input_chars": 203,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017PewJuLpZuGFy3YqoWVxB6",
+      "is_error": false,
+      "output": "<path>: line 25: <path>: Read-only file system\nexit 1\nShell cwd was reset to <path>",
+      "output_chars": 173,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YGRzCv8oU9QdnaQQkECWQx",
+      "name": "Bash",
+      "input": "sed -i '<path>' scripts/collect.sh && sed -i '<path>' scripts/collect.sh && cat scripts/collect.sh && bash tests/scripts_test.sh; echo \"exit $?\"; git diff; git status --short scripts tests; which shel...",
+      "input_chars": 259,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YGRzCv8oU9QdnaQQkECWQx",
+      "is_error": true,
+      "output": "Exit code 1\n#!<path> bash\n# Collect the packages changed since the last release, via the GitHub API.\nset -euo pipefail\n\nREPO=\"${GITHUB_REPOSITORY:-example-org/example-repo}\"\n\n# An API failure must fail the step: it is not the same as \"nothing merged\", and\n# `gh api` writes the error body to stdout.\n...",
+      "output_chars": 5699,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
