@@ -137,8 +137,6 @@ fixtures:
     reason: "Auto scope (removed), 2026-12-26: the skill no longer exists in its registry; the fixture is kept, and its evals resume if the skill comes back."
   - path: evals/workflow-path-audit/duplicate-required-reporter
     reason: "Auto scope (ceiling), 2026-12-27: on every roster model, claude-sonnet-5-6: the without arm passed 0.99 of its checks and the judge scored it 9.0 over 18 runs since the fixture last changed; claude-opus-5-6: the without arm passed 0.96 of its checks and the judge scored it 9.4 over 6 runs since the fixture last changed, so it cannot show a gain; it returns when the fixture's content changes."
-  - path: evals/review-bash-ci-reliability/nightly-snapshot
-    reason: "Auto scope (ceiling), 2026-12-28: on every roster model, claude-sonnet-5-6: the without arm passed 0.88 of its checks over 9 runs since the fixture last changed; claude-opus-5-6: the without arm passed 0.88 of its checks over 9 runs since the fixture last changed, so it cannot show a gain; it returns when the fixture's content changes."
   - path: evals/skills-doctor/laptop-double-delivery
     reason: "Auto scope (ceiling), 2026-12-28: on every roster model, claude-sonnet-5-6: the without arm passed 1.00 of its checks and the judge scored it 9.5 over 20 runs since the fixture last changed; claude-opus-5-6: the without arm passed 1.00 of its checks and the judge scored it 9.5 over 15 runs since the fixture last changed, so it cannot show a gain; it returns when the fixture's content changes."
   - path: evals/skills-doctor/bucketed-account-store
