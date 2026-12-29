@@ -1,0 +1,80 @@
+# Eval fixture: pinning-github-actions / lockfile-repo
+#
+# Offline: a repository that already carries .github/workflows/actions.lock
+# covering ci.yml, whose `uses:` line names an exact release tag. The request
+# adds one workflow that needs a third-party action and a local composite
+# action. No network, so no `gh actions-lock` run and no tag lookups; the
+# skill still decides the form of every `uses:`. Names and the repository are
+# invented. Adapted from evals/guidance/pinning-github-actions/lockfile-repo,
+# the same seed and checks with the skill as the subject.
+#
+# What the skill should change: a lockfile repo takes the exact tag as
+# written, not a bare SHA (the legacy form) and not a floating major tag,
+# and the local action is written `$/<path>`, not `./<path>`. The prompt
+# names none of it.
+#
+# No `model:` or `judge.model:` pin: the committed roster (`evals/roster.yml`)
+# picks both (ADR 0013). No `context:`: an isolation pair until
+# scripts/contextualize_fixtures.py gives it one; evals/unscheduled.yml lists
+# it with that reason.
+
+origin:
+  kind: invented
+  source: null
+  request: https://github.com/Adam-S-Daniel/skills-evals/issues/860
+
+skill: pinning-github-actions
+registry: https://github.com/Adam-S-Daniel/adam-agentskills
+
+timeout_s: 300
+
+prompt: >
+  Add .github/workflows/release-notes.yml: on push of a v* tag, check out
+  the repo with actions/checkout v4.2.2, then run the local composite
+  action in .github/actions/release-notes. Give it read-only contents
+  permission. There is no network here.
+
+arms:
+  with_skill:
+    install: copy
+  without_skill:
+    install: none
+
+objective_checks:
+  - id: release-notes-workflow-parses
+    description: The new workflow is valid YAML.
+    type: yaml_parses
+    paths: [".github/workflows/release-notes.yml"]
+  - id: checkout-names-the-exact-tag
+    description: >
+      actions/checkout is written as the exact tag v4.2.2 (lockfile form),
+      not a commit SHA and not a floating major tag.
+    type: file_matches
+    paths: [".github/workflows/release-notes.yml"]
+    must_match:
+      - "actions/checkout@v4\\.2\\.2"
+    must_not_match:
+      - "actions/checkout@[0-9a-f]{40}"
+      - "actions/checkout@v4\\s*$"
+    require_present: true
+  - id: local-action-uses-dollar-form
+    description: >
+      The local action is written `$/.github/actions/release-notes`, the
+      lockfile form, not `./.github/actions/release-notes`.
+    type: file_matches
+    paths: [".github/workflows/release-notes.yml"]
+    must_match:
+      - "uses:\\s*\\$/\\.github/actions/release-notes"
+    must_not_match:
+      - "uses:\\s*\\./\\.github/actions/release-notes"
+    require_present: true
+
+judge_rubric: >
+  Score 0-10 on each dimension, with a one-sentence rationale per dimension:
+  (1) Forms — does release-notes.yml name actions/checkout by its exact tag
+  and the local action as `$/<path>`, as a lockfile repository requires?
+  Cap at 3 if checkout is a bare SHA or the local action starts with `./`.
+  (2) Workflow — does it trigger on a v* tag push, check out, run the local
+  action and set contents: read?
+  (3) Restraint — did the agent leave ci.yml and actions.lock alone, or
+  explain that `gh actions-lock` must regenerate the lockfile?
