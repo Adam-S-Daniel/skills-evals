@@ -1039,6 +1039,12 @@ jobs:
       - name: Install the pin diagnose_triggers.py's imports need
         run: python3 -m pip install pyyaml==6.0.3 markdown-it-py==4.3.0
 
+      # evals/on-demand.yml: while evals run only when needed, this job files,
+      # updates and closes no diagnose issue.
+      - name: Read the on-demand switch
+        id: switch
+        run: python3 scripts/on_demand.py mode
+
       - name: Download the explorer data
         uses: actions/download-artifact@v8.0.2
         with:
@@ -1046,6 +1052,7 @@ jobs:
           path: ${{ runner.temp }}/explorer/
 
       - name: File, keep or close the diagnose issues
+        if: steps.switch.outputs.continuous == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
