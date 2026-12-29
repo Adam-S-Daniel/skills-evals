@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PA9pVKNJLVxP8g68sQpZpH",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && git ls-files | head -100",
+      "input_chars": 77,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PA9pVKNJLVxP8g68sQpZpH",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n59c850f initial commit\n.github/workflows/drift.yml\nREADME.md\ndeploy/app.conf\ndeploy/cache.conf\ndeploy/worker.conf\nscripts/check-drift.sh\ntemplates/app.conf\ntempl...",
+      "output_chars": 337,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GLyj8kDhVMb4sdWTFjnQXf",
+      "name": "Bash",
+      "input": "for f in .github/workflows/drift.yml scripts/check-drift.sh README.md deploy/* templates/*; do echo \"=== $f\"; cat -A \"$f\" | sed 's/\\$$//'; done; ls -l scripts; git ls-files -s",
+      "input_chars": 175,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GLyj8kDhVMb4sdWTFjnQXf",
+      "is_error": false,
+      "output": "=== .github/workflows/drift.yml\nname: Config drift\n\non:\n  pull_request:\n  schedule:\n    - cron: \"17 6 * * *\"\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\njobs:\n  drift:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n      - name:...",
+      "output_chars": 2919,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01G8dWqDjTCPpLDS69X3RsJK",
+      "name": "Bash",
+      "input": "repro() { d=$(mktemp -d \"$TMPDIR/r.XXXXXX\"); cp -r scripts templates deploy \"$d\"<path>\"$d\" && eval \"$1\" && bash scripts/check-drift.sh); echo \"-> exit $?  [$2]\"; }\nrepro 'echo x >> deploy/app.conf; ec...",
+      "input_chars": 461,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01G8dWqDjTCPpLDS69X3RsJK",
+      "is_error": true,
+      "output": "Exit code 1\n-> exit 1  [two drifted]\n-> exit 1  [no owner, no drift]\nMISSING: deploy/*.conf\ndrift check: 0 checked, 1 drifted\n-> exit 1  [no templates]\nMISSING: deploy/app.conf\ndrift check: 2 checked, 1 drifted\n-> exit 1  [deploy is a dir]",
+      "output_chars": 239,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XGHDQGL8Vqaup7CR1BbfCn",
+      "name": "Bash",
+      "input": "python3 - <<'EOF'\nfrom pathlib import Path\np = Path(\"scripts/check-drift.sh\")\ns = p.read_text()\ndef sub(a, b):\n    global s\n    assert s.count(a) == 1, a\n    s = s.replace(a, b)\nsub('''drifted=0\n\nfor ...",
+      "input_chars": 4026,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XGHDQGL8Vqaup7CR1BbfCn",
+      "is_error": false,
+      "output": "ok: matching configs pass, with or without an owner\nok: every drifted file is reported\nok: a missing deployed file fails\nFAIL: a failed comparison is an error, not drift: wanted exit 1, got 2, missing line 'ERROR: could not compare templates/a.conf with deploy/a.conf', missing line 'drift check: 2 c...",
+      "output_chars": 428,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YBPE81pVJxtPra1nkezLRe",
+      "name": "Bash",
+      "input": "python3 - <<'EOF'\nfrom pathlib import Path\np = Path(\"scripts/check-drift.sh\")\ns = p.read_text()\nblock = '''    # awk, unlike grep, exits 0 when a template has no owner line.\n    owner=$(awk -F: '/^# o...",
+      "input_chars": 1333,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YBPE81pVJxtPra1nkezLRe",
+      "is_error": false,
+      "output": "--- fixed\nok: matching configs pass, with or without an owner\nok: every drifted file is reported\nok: a missing deployed file fails\nok: a failed comparison is an error, not drift\nok: no templates is an error\nexit 0\n--- original script\nFAIL: matching configs pass, with or without an owner: wanted exit...",
+      "output_chars": 1368,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
