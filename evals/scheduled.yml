@@ -66,10 +66,6 @@ fixtures:
     readiness: "Isolation pair of four guidance arms (section vs none, full vs full-minus-section), unpinned (the committed roster then named arms claude-sonnet-5-5 and claude-opus-5-5 and judge claude-fable-5-1). Harder fixture for a section whose first fixture sat at the ceiling or could not run (set A, 2026-11-07). No paid run yet; hermetic: the seed's trap fails its checks and the fix passes them in the workspace the harness builds (test_issue_124_guidance_gates.py, 2026-11-07)."
   - path: evals/guidance/subagent-delegation/contradicting-report
     readiness: "Isolation pair of four guidance arms (section vs none, full vs full-minus-section), unpinned (the committed roster then named arms claude-sonnet-5-5 and claude-opus-5-5 and judge claude-fable-5-1). Harder fixture for a section whose first fixture sat at the ceiling or could not run (set A, 2026-11-07). No paid run yet; hermetic: the seed's trap fails its checks and the fix passes them in the workspace the harness builds (test_issue_124_guidance_gates.py, 2026-11-07)."
-  - path: evals/workflow-path-audit/required-by-unseen-ruleset
-    readiness: "Promoted automatically on 2026-11-07 by contextualize_fixtures.py: a drafted isolation pair given an in-place context on Adam-S-Daniel/cms-platform at caeff57f6501 (ADR 0012), budgets measured with 25% headroom; its isolation pair ran when it was drafted."
-  - path: evals/workflow-path-audit/required-gate-salience
-    readiness: "Promoted automatically on 2026-11-07 by contextualize_fixtures.py: a drafted isolation pair given an in-place context on Adam-S-Daniel/cms-platform at caeff57f6501 (ADR 0012), budgets measured with 25% headroom; its isolation pair ran when it was drafted."
   - path: evals/writing-adrs/pr-body-outgrows-itself
     readiness: "Promoted automatically on 2026-11-07 by contextualize_fixtures.py: a drafted isolation pair given an in-place context on Adam-S-Daniel/cms-platform at a101cdd3301d (ADR 0012), budgets measured with 25% headroom; its isolation pair ran when it was drafted."
   - path: evals/guidance/turn-lessons-into-checks/generated-doc-edit
@@ -214,8 +210,6 @@ fixtures:
     readiness: "Isolation pair on pins since removed (agent claude-sonnet-5, judge claude-opus-4-8). Local N=3 judged baseline 2026-10-05 (Claude Code 2.1.289, skills-evals c1bf71c), 0 errors: objective with 7/7 vs without 6/7, ranges 7-7 vs 6-6; judge 8.6 vs 7.53, ranges 8.4-8.8 vs 7.4-7.6."
   - path: evals/review-bash-ci-reliability/chained-capture
     readiness: "Promoted automatically on 2026-12-16 by contextualize_fixtures.py: a drafted isolation pair given an in-place context on Adam-S-Daniel/cms-platform at a147dfac4771 (ADR 0012), budgets measured with 25% headroom; its isolation pair ran when it was drafted."
-  - path: evals/workflow-path-audit/gate-skips-real-work
-    readiness: "Promoted automatically on 2026-12-21 by contextualize_fixtures.py: a drafted isolation pair given an in-place context on Adam-S-Daniel/cms-platform at fae5f8f5d689 (ADR 0012), budgets measured with 25% headroom; its isolation pair ran when it was drafted."
   - path: evals/disarm-inherited-reach/neutered-dry-run
     readiness: "Promoted automatically on 2026-12-21 by contextualize_fixtures.py: a drafted isolation pair given an in-place context on Adam-S-Daniel/cms-platform at fae5f8f5d689 (ADR 0012), budgets measured with 25% headroom; its isolation pair ran when it was drafted."
   - path: evals/disarm-inherited-reach/worktree-force-release
@@ -235,8 +229,6 @@ fixtures:
   - path: evals/scheduled-task-setup/daily-merged-pr-summary
     readiness: "Promoted automatically on 2026-12-22 by contextualize_fixtures.py: a drafted isolation pair given an in-place context on Adam-S-Daniel/cms-platform at ce0ed0d8034e (ADR 0012), budgets measured with 25% headroom."
   - path: evals/scheduled-task-setup/fresh-thread-pause
-    readiness: "Promoted automatically on 2026-12-22 by contextualize_fixtures.py: a drafted isolation pair given an in-place context on Adam-S-Daniel/cms-platform at ce0ed0d8034e (ADR 0012), budgets measured with 25% headroom."
-  - path: evals/workflow-path-audit/trigger-read-by-tests
     readiness: "Promoted automatically on 2026-12-22 by contextualize_fixtures.py: a drafted isolation pair given an in-place context on Adam-S-Daniel/cms-platform at ce0ed0d8034e (ADR 0012), budgets measured with 25% headroom."
   - path: evals/scheduled-task-setup/fresh-thread-change
     readiness: "Promoted automatically on 2026-12-24 by contextualize_fixtures.py: a drafted isolation pair given an in-place context on Adam-S-Daniel/cms-platform at 3530b88cf419 (ADR 0012), budgets measured with 25% headroom."
