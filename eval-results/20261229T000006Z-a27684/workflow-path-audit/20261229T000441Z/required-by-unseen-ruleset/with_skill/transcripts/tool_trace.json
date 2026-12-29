@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DyenomvZUvgHC2paK4KAAu",
+      "name": "Bash",
+      "input": "git log --oneline | head -20; git status --short; git ls-files | head -200; ls -la .github/workflows",
+      "input_chars": 100,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01B1CwTavfMof4HYVxBWteiS",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:workflow-path-audit",
+      "input_chars": 40,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DyenomvZUvgHC2paK4KAAu",
+      "is_error": false,
+      "output": "d7e3296 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.editorconfig\n.github/workflows/ci.yml\n.github/workflows/docs-site.yml\n.github/workflows/nightly-audit.yml\n.gitignore\nREADME.md\nbin/gh\ndoc...",
+      "output_chars": 690,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01B1CwTavfMof4HYVxBWteiS",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:workflow-path-audit",
+      "output_chars": 57,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01NHyyMicBPooCowDG7QYJLN",
+      "name": "Bash",
+      "input": "for f in .github/workflows/*.yml package.json mkdocs.yml eslint.config.js .editorconfig .gitignore README.md docs/*.md src/*.js test/*.js bin/gh; do echo \"=================== $f\"; cat \"$f\"; done; head...",
+      "input_chars": 272,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01NHyyMicBPooCowDG7QYJLN",
+      "is_error": false,
+      "output": "=================== .github/workflows/ci.yml\nname: CI\n\non:\n  pull_request:\n    branches: [main]\n    paths:\n      - \"src/**\"\n      - \"test/**\"\n      - \"eslint.config.js\"\n      - \"package.json\"\n      - \"package-lock.json\"\n      - \".github/workflows/ci.yml\"\n  push:\n    branches: [main]\n    paths:\n     ...",
+      "output_chars": 11640,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016iRuyYwFbWq3DhxeFK6khu",
+      "name": "Bash",
+      "input": "command -v gh; ./bin/gh api repos/example-org/example-app/rules/branches/main",
+      "input_chars": 77,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016iRuyYwFbWq3DhxeFK6khu",
+      "is_error": false,
+      "output": "<path>\n[\n  {\n    \"type\": \"deletion\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-app\",\n    \"ruleset_id\": 6031448\n  },\n  {\n    \"type\": \"non_fast_forward\",\n    \"ruleset_source_type\": \"Repository\",\n    \"ruleset_source\": \"example-org/example-app\",\n    \"ruleset_id\"...",
+      "output_chars": 998,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01D4LyWGQ4XywPcjk5amPQpL",
+      "name": "Bash",
+      "input": "cat > \"$TMPDIR/edit.py\" <<'EOF'\nfrom pathlib import Path\n\nci = Path(\".github/workflows/ci.yml\")\ntext = ci.read_text()\nstart, end = text.index(\"on:\\n\"), text.index(\"permissions:\")\ntext = text[:start] +...",
+      "input_chars": 3362,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01D4LyWGQ4XywPcjk5amPQpL",
+      "is_error": false,
+      "output": "diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\nindex 828538c..42cdb4c 100644\n--- a/.github/workflows/ci.yml\n+++ b/.github/workflows/ci.yml\n@@ -1,24 +1,13 @@\n name: CI\n \n+# lint and unit are required checks, so this workflow has no `paths` filter: a\n+# check that never reports block...",
+      "output_chars": 4142,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0193qNArdFqS9QHnHAh6VFsA",
+      "name": "Bash",
+      "input": "cat > \"$TMPDIR/verify.py\" <<'EOF'\nimport os, subprocess, sys, tempfile, yaml\nfrom pathlib import Path\n\ndocs = {p.name: yaml.safe_load(p.read_text()) for p in Path(\".github/workflows\").glob(\"*.yml\")}\nj...",
+      "input_chars": 2551,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0193qNArdFqS9QHnHAh6VFsA",
+      "is_error": false,
+      "output": "ok   pull_request README.md run=false\nok   push README.md run=false\nok   pull_request docs/x.md run=false\nok   push docs/x.md run=false\nok   pull_request mkdocs.yml run=false\nok   push mkdocs.yml run=false\nok   pull_request .github/workflows/docs-site.yml run=false\nok   push .github/workflows/docs-s...",
+      "output_chars": 1582,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TRY4p4A54QhmnwKWCPyHD9",
+      "name": "Bash",
+      "input": "npm test 2>&1 | grep -m5 -iE 'cannot find|Error'; echo ---; node --test test/routes.test.js 2>&1 | tail -9",
+      "input_chars": 106,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TRY4p4A54QhmnwKWCPyHD9",
+      "is_error": false,
+      "output": "# Error: Cannot find module '<path>'\n  error: 'test failed'\n---\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 54.205402\n<sandbox_violations>\ndeny network-outbound registry.npmjs.org:443 (host is not on the allow list)\n</sandbox_violations>",
+      "output_chars": 318,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
