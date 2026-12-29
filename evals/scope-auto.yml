@@ -136,11 +136,6 @@ rows:
     since: "2026-12-27"
     fixture_digest: "9716ee8cb03902e7a50fa8f6e1870a2184864d493d4d434440c07760651810b3"
     readiness: "Promoted automatically on 2026-12-22 by contextualize_fixtures.py: a drafted isolation pair given an in-place context on Adam-S-Daniel/cms-platform at ce0ed0d8034e (ADR 0012), budgets measured with 25% headroom."
-  - path: evals/review-bash-ci-reliability/nightly-snapshot
-    rule: "ceiling"
-    since: "2026-12-28"
-    fixture_digest: "2e59793fcda2b21222496c45325062319677b375d5445c7d66d31d72ea90e999"
-    readiness: "In-place pair on cms-platform, unpinned (the committed roster names arm claude-sonnet-5-5 and judge claude-fable-5-1). Has earlier eval runs but was never scheduled; scheduled with the unscheduled-fixture reasons review (Adam, 2026-11-02); context measured through run_eval._in_place_plan, no model call."
   - path: evals/skills-doctor/laptop-double-delivery
     rule: "ceiling"
     since: "2026-12-28"
