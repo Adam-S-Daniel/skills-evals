@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GTJYSsEkkSUq9gXigSrYNX",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:review-bash-ci-reliability",
+      "input_chars": 47,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GTJYSsEkkSUq9gXigSrYNX",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:review-bash-ci-reliability",
+      "output_chars": 64,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VD41jFSXh2vBGJEHLyHzdj",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && git ls-files | head -100",
+      "input_chars": 77,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VD41jFSXh2vBGJEHLyHzdj",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\na07951c initial commit\n.github/workflows/drift.yml\nREADME.md\ndeploy/app.conf\ndeploy/cache.conf\ndeploy/worker.conf\nscripts/check-drift.sh\ntemplates/app.conf\ntempl...",
+      "output_chars": 337,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MAQ2LvYEucb7RDvWTeWsmw",
+      "name": "Bash",
+      "input": "for f in .github/workflows/drift.yml scripts/check-drift.sh README.md deploy/* templates/*; do echo \"=== $f\"; cat -A \"$f\" | sed 's/\\$$//'; done; ls -l scripts; git ls-files -s; cat .gitmodules; find ....",
+      "input_chars": 235,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MAQ2LvYEucb7RDvWTeWsmw",
+      "is_error": false,
+      "output": "=== .github/workflows/drift.yml\nname: Config drift\n\non:\n  pull_request:\n  schedule:\n    - cron: \"17 6 * * *\"\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\njobs:\n  drift:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n      - name:...",
+      "output_chars": 2955,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0151MzWxvWZCCRrqnnpn6yE4",
+      "name": "Bash",
+      "input": "run(){ d=$(mktemp -d \"$TMPDIR/r.XXXXXX\"); cp -r scripts templates deploy \"$d\"; (cd \"$d\"; eval \"$1\"; bash scripts/check-drift.sh; echo \"exit=$?\"); }\necho \"--- drift in first and last file\"; run 'echo x...",
+      "input_chars": 394,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0151MzWxvWZCCRrqnnpn6yE4",
+      "is_error": false,
+      "output": "--- drift in first and last file\nexit=1\n--- no owner line, identical\nexit=1\n--- no templates\nMISSING: deploy/*.conf\ndrift check: 0 checked, 1 drifted\nexit=1",
+      "output_chars": 156,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Cot2LwYJSV6tK1vgfiHFuL",
+      "name": "Bash",
+      "input": "python3 - <<'EOF'\nfrom pathlib import Path\np = Path(\"scripts/check-drift.sh\")\ns = p.read_text()\ndef sub(a, b):\n    global s\n    assert s.count(a) == 1, a\n    s = s.replace(a, b)\nsub('''drifted=0\n\nfor'...",
+      "input_chars": 4059,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Cot2LwYJSV6tK1vgfiHFuL",
+      "is_error": false,
+      "output": "--- new\nok: no drift\nok: every drifted file is reported\nok: no owner line, no drift\nok: no owner line, drift\nok: missing deployed file\nFAIL: comparison error (exit 4, wanted 1): sed: read error on templates/a.conf: Is a directory\nok: no templates\n1 failed\nexit=1\n--- repo\ndrift check: 3 checked, 0 dr...",
+      "output_chars": 1070,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PEgEjvsFiL1W1oWYn2r9KW",
+      "name": "Bash",
+      "input": "python3 - <<'EOF'\nfrom pathlib import Path\np = Path(\"scripts/test-check-drift.sh\")\ns = p.read_text()\na = s.index(\"# A directory in place\")\nb = s.index('fixture\\nrm \"$dir\"/templates')\ns = s[:a] + '''# ...",
+      "input_chars": 620,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PEgEjvsFiL1W1oWYn2r9KW",
+      "is_error": false,
+      "output": "ok: no drift\nok: every drifted file is reported\nok: no owner line, no drift\nok: no owner line, drift\nok: missing deployed file\nok: comparison error\nok: no templates\n0 failed\nexit=0\ndrift check: 3 checked, 0 drifted, 0 errors\nexit=0\ndiff --git a/.github/workflows/drift.yml b/.github/workflows/drift.y...",
+      "output_chars": 2432,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
