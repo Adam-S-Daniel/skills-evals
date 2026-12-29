@@ -2,7 +2,8 @@
 
 A status page for the self-improvement loop: test results and the weekly
 allowance, real-work usage, routines, threads, and
-what waits on you. It is a claude.ai Dashboard artifact: the page
+what waits on you. Evals run only when asked for
+([`evals/on-demand.yml`](../evals/on-demand.yml)). It is a claude.ai Dashboard artifact: the page
 (`page/index.html`) plus named datasets (`page/datasets.json`). Some datasets
 load live through the GitHub connector. The rest are JSON snapshots that
 `build.py` writes and a refresh session uploads.

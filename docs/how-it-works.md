@@ -33,6 +33,19 @@ Then two scores are produced:
 A badge summarises the last five runs: green if the with-skill arm beat the
 without-skill arm, yellow for a tie or mixed signals, red if the skill hurt.
 
+## When evals run
+
+Evals run only when needed (Adam, 2026-12-29,
+[ADR 0020](decisions/0020-evals-run-only-when-needed.md)).
+[`evals/on-demand.yml`](../evals/on-demand.yml) holds the switch and the weekly
+limits. In `on-demand` mode an eval runs for a subject listed in
+[`evals/requests.yml`](../evals/requests.yml), or in one capped batch after a
+new Opus or Sonnet. A removal on an eval verdict acts only for a subject that
+was asked about. The Explorer shows each subject's next eval as asked for, or
+none planned. Removal of unused skills, the hard checks, lessons (and the
+skills drafted from them), past results and past verdicts are unchanged.
+`continuous` mode brings back everything this page marks "in continuous mode".
+
 ## 2. Which models run, and who decides
 
 The models that compete (the **arms**), the **judge**, and the cheap
@@ -76,7 +89,8 @@ the eval runs on the committed roster as before, and the run's summary says
 why (ADR [0004](decisions/0004-eval-runs-on-the-roster-its-run-merged.md)).
 
 **Fixtures follow the roster; they do not pin models.** A fixture leaves out
-`model:` and `judge.model:`, and the weekly sweep runs it once per roster arm
+`model:` and `judge.model:`, and the weekly sweep (in continuous mode) runs it
+once per roster arm
 with a judge chosen above that arm. A pin goes stale the moment the roster
 moves on (twelve fixtures kept a retired Sonnet and a below-arm Opus judge
 until 2026-10-27). A fixture that truly needs one keeps it and says why, in a
@@ -98,7 +112,7 @@ delivery guard runs on the fixture's own model.
 
 `.github/workflows/eval.yml` runs on manual dispatch only (`gh workflow run
 eval.yml --ref main`, optional input `fixture=`); its Tuesday schedule was
-retired on 2026-10-06, and the weekly sweep is `routine-eval-weekly.yml`.
+retired on 2026-10-06, and the planner runs from `routine-eval-weekly.yml`.
 It runs isolation pairs only: its `plan` job refuses every in-place fixture
 (a top-level `context:` mapping) before any credential is minted and lists it
 in the step summary, because only the cloud routine hosts in-place delivery
@@ -118,8 +132,10 @@ hours `scripts/credit_lane.py plan` decides whether to dispatch one eval.yml
 run: only inside the window that opens on the grant's day each month, never
 in the eval pause, never while another eval.yml run is in flight, and not
 again for the rest of the window once any eval.yml dispatch in it failed,
-was cancelled or timed out. It runs the waiting guidance subjects' isolation
-fixtures from `batches/current.json`, alternating between the roster's arms
+was cancelled or timed out. In on-demand mode it runs the isolation fixtures
+of the guidance sections that were asked for (and, after a new model, the
+high-stakes ones); in continuous mode, those of the waiting guidance subjects
+in `batches/current.json`. It alternates between the roster's arms
 and preferring the fixtures run least this window, and sizes each dispatch
 so the window's eval.yml spend (from `results/`, through
 `scripts/run_costs.py`) plus the estimate stays under a soft cap that leaves
@@ -262,7 +278,7 @@ stop over a week. It compares the reading with a line that rises through the
 week, so evals still run whenever other use is under it: in the hours after
 the Monday reset, after a quiet night, or before a busy end of the week. The
 catch-up forecast ([`scripts/forecast_catch_up.py`](../scripts/forecast_catch_up.py),
-`pace_hold_room`) replays the hold over the newest whole weeks of meter
+`pace_hold_room`; run in continuous mode only) replays the hold over the newest whole weeks of meter
 history, other use scaled to the assumed weekly total, instead of taking the
 stop less a flat weekly average (2026-11-23: about 6 points a week at 82 to
 90 points of other use, where the flat figure said 0). Every rate it
@@ -285,7 +301,10 @@ Since 2026-10-06 the scheduled evals run as Claude Code routines on the
 subscription, so they spend the weekly allowance. Adam's standing decision
 ([#68, 2026-10-10](https://github.com/Adam-S-Daniel/skills-evals/issues/68#issuecomment-6097945979))
 is that all automated evals together stay within **25% of the weekly
-allowance** (30% until his 2026-11-02 steady-state goal). The numbers live in [`evals/budget.yml`](../evals/budget.yml),
+allowance** (30% until his 2026-11-02 steady-state goal). In on-demand mode a
+lower weekly limit applies inside that cap, in
+[`evals/on-demand.yml`](../evals/on-demand.yml), and the pre-fire check refuses
+a fire over it. The numbers live in [`evals/budget.yml`](../evals/budget.yml),
 as fractions of the allowance (0.01 is one point, and points = percent of the
 weekly allowance):
 
@@ -370,7 +389,7 @@ Three layers enforce it:
    surplus planned fire is neither red nor counted as a fire; an error
    (exit 1) still fails closed and red.
 3. **The weekly plan** (`scripts/plan_week.py`, see "The weekly plan"
-   below). The Tuesday sweep spends the room left at each fire's historical
+   below). The planner's sweep spends the room left at each fire's historical
    cost; when nothing fits, the dispatch job is skipped.
 
 Known gaps:
@@ -415,6 +434,9 @@ priced by type, null when nothing is priced. The estimate is collected to size
 `per_run_overrun`; nothing charges from it.
 
 ### The weekly plan
+
+In on-demand mode the planner plans only what was asked for and the batch after
+a new model. The rest of this section describes continuous mode.
 
 `routine-eval-weekly.yml` runs `scripts/plan_week.py` every Tuesday at 07:00
 UTC, and again after each ingested result (with the daily health audit as a
@@ -592,7 +614,7 @@ the two sections nearest one until those decide.
   no pull requests, so it can show a focus place for a section whose removal
   pull request is open, which the planner would not focus.
 
-**The two-week batch** (THE BATCH in `scripts/plan_week.py`; Adam's
+**The two-week batch** (in continuous mode; THE BATCH in `scripts/plan_week.py`; Adam's
 steady-state goal, 2026-11-02: at 25% of the weekly allowance, every two
 weeks pick a batch of skills and guidance sections numbering about three
 times the weekly addition rate, bring them all to a verdict, then start the
@@ -785,6 +807,8 @@ run, and none starts that would not finish inside the fire's usual time.
 
 ### The trigger lane
 
+In continuous mode only.
+
 Usage tracking (2026-10-26) counted about 55 skill calls in eight weeks over
 about 72,000 model turns: most skills almost never trigger, so a skill's
 description is probably the biggest lever. Every public adam-agentskills
@@ -822,6 +846,8 @@ as prose.
 
 ### Description trims
 
+In continuous mode only.
+
 adam-agentskills caps a skill's description at 400 characters, because long
 descriptions push the session's skill listing past its budget and the last
 skills then show no description (skills-evals#668). Ten eval-protected skills
@@ -853,6 +879,9 @@ were over the cap and carry a `length-limit` waiver in adam-agentskills'
   readable waiver file the plan plans no trim and says so (`trims_unread`).
 
 ### Routine improve mode: what each run costs (#572)
+
+Automatic improvement runs are off in on-demand mode. A request to rewrite a
+subject allows its one run.
 
 Every improve and guidance-improve run (2026-11-02) records what it
 measurably spent. On EVERY exit (accepted, rejected, refused, error or
@@ -1000,11 +1029,12 @@ pending, and `harness/gates.py`'s docstring is the full statement):
   `paused-unmeasured` and `paused-ceiling` items are counted in the weekly sweep's step summary
   and listed in its plan JSON; no issue is filed for them
   (`scripts/work_item_issues.py` files only `fixture-broken`,
-  `routine-outage`, `lost-attempt`, `needs-fixtures`, `needs-harder-fixtures` and
-  `needs-trigger-set`). A `lost-attempt` is an improve fire whose cost record says
+  `routine-outage`, `lost-attempt`, `needs-fixtures`, `needs-harder-fixtures`,
+  `needs-trigger-set` and `new-model-comparison`). A `lost-attempt` is an improve fire whose cost record says
   `accepted` and whose branch never arrived (skills-evals#1221): one
   `half-built-or-broken` issue per fire run, closed once the attempt is a week old.
-- *Removal.* `retire` needs every cell with headroom to be no-benefit or
+- *Removal.* In on-demand mode a verdict acts only for a subject that was
+  asked about. `retire` needs every cell with headroom to be no-benefit or
   no-clear-effect, none undecided. Every `retire` removal is automatic
   (`removal: auto`; Adam, 2026-11-13: "I want removals to occur without
   requiring my intervention/approval"): `removal_reason` records the
@@ -1386,6 +1416,9 @@ are [`routine/modes/draft.md`](routine/modes/draft.md), read from
 
 ### Fixture requests (2026-11-03)
 
+In on-demand mode the plan asks for new fixtures only for a subject that was
+asked about.
+
 The weekly sweep files each `needs-fixtures`, `needs-harder-fixtures` and
 `needs-trigger-set` work item as an `agent-ready` issue
 (`scripts/work_item_issues.py`) with one kind label, the kind itself, and
@@ -1536,7 +1569,7 @@ so no excerpt reaches this repository:
 |---|---|
 | `new-skill` | `routine-draft-skill.yml` (draft mode, below) |
 | `fixture-candidate` | `routine-fixture-supply.yml`: `scaffold_real_work.py pick` ranks real-work candidates for a skill with this evidence first |
-| `skill-edit` | `routine-eval-weekly.yml`: `plan_week.py --lessons` multiplies that public skill's improve value by up to 2 |
+| `skill-edit` | `routine-eval-weekly.yml`: `plan_week.py --lessons` multiplies that public skill's improve value by up to 2 (in continuous mode) |
 | `agent-check` | _agent-guidance's fleet worker (its ADR 0027), not this repository |
 | `memory-note`, `guidance-edit` | _agent-guidance's memory curation; it does not read them yet |
 
@@ -1546,7 +1579,7 @@ The same job also reads an `_agent-guidance` checkout. Five sections have
 fixtures under `evals/guidance/<section id>/<name>/`, and
 `anything-you-name-gets-its-link` has four. Each fixture runs the section
 inside the whole guidance against the guidance without it (in situ), and the
-section alone against no guidance. Since 2026-11-03 the weekly planner runs
+section alone against no guidance. Since 2026-11-03 the planner runs
 the alone pair only for a section leaning toward removal: its in-situ
 verdict is `retire`, or its in-situ test is at least halfway to a removal
 (`ALONE_PAIR_FROM_PROGRESS` in `scripts/plan_week.py`); every other section's
@@ -1591,7 +1624,9 @@ skill pass does.
 ### The eval scope pass
 
 Adam, 2026-11-03: which fixtures and subjects are worth running is decided
-automatically, and often. `scripts/eval_scope.py` holds the rules and
+automatically, and often. In on-demand mode the pass only unschedules the
+fixtures of deleted skills; the other rules below apply in continuous mode.
+`scripts/eval_scope.py` holds the rules and
 `.github/workflows/eval-scope.yml` runs them after every ingest of routine
 results, daily and on dispatch. The `plan` job writes the changes with a
 reason each to its job summary; the `propose` job applies them on
@@ -1674,7 +1709,7 @@ other cells remove a subject the paused fixture showed helped,
 automatically. A pause by itself never makes a subject `ceiling` (see
 *Paused fixtures* above).
 
-The half of the scope call that needs judgment (new subjects against the five
+In continuous mode, the half of the scope call that needs judgment (new subjects against the five
 criteria, rechecking three earlier calls, removal candidates) is a claude.ai
 scheduled task, `eval scope review`, Wednesdays at 3:47 PM US Eastern (daily
 until 2026-11-14). Its procedure is [`docs/routines/eval-scope-review.md`](routines/eval-scope-review.md),
