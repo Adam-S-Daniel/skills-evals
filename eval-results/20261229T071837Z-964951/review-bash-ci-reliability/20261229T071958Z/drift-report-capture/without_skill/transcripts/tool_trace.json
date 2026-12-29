@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WTA7kLq53muEfPTKSsZcuK",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; find .github -type f | xargs tail -n +1; which shellcheck actionlint",
+      "input_chars": 140,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WTA7kLq53muEfPTKSsZcuK",
+      "is_error": true,
+      "output": "Exit code 1\na3b17e9 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/drift.yml\nREADME.md\ndeploy/app.conf\ndeploy/cache.conf\ndeploy/worker.conf\nscripts/check-drift.sh\ntemplates/ap...",
+      "output_chars": 705,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VWzZEg5ZRN1XVXMhwbA6qH",
+      "name": "Bash",
+      "input": "cat -A scripts/check-drift.sh | sed 's/\\$$//'; cat README.md; wc -c deploy/* templates/*; tail -n +1 deploy/* templates/* | cut -c1-200 | head -150; bash scripts/check-drift.sh; echo rc=$?; ls -l scri...",
+      "input_chars": 203,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VWzZEg5ZRN1XVXMhwbA6qH",
+      "is_error": false,
+      "output": "#!<path> bash\n# Compare every deployed config with the template it was rendered from and\n# report each file that drifted, with the team that owns its template.\nset -euo pipefail\n\nchecked=0\ndrifted=0\n\nfor expected in templates/*.conf; do\n    name=$(basename \"$expected\")\n    actual=\"deploy/${name}\"\n  ...",
+      "output_chars": 2081,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016onNSqkX6pYh4uLdAh2DkJ",
+      "name": "Bash",
+      "input": "cat > scripts/test-check-drift.sh <<'EOF'\n#!<path> bash\n# Regression tests for check-drift.sh, run against throwaway config trees.\nset -euo pipefail\n\nscript=\"$(cd \"$(dirname \"${BASH_SOURCE[0]}\")\" && p...",
+      "input_chars": 3938,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016onNSqkX6pYh4uLdAh2DkJ",
+      "is_error": false,
+      "output": "== before\nok: matching files pass\nFAILED: every drifted or missing file is reported with its diff (exit 1, wanted 1)\n\nFAILED: a matching template without an owner passes (exit 1, wanted 0)\n\nFAILED: a drifted template without an owner is unassigned (exit 1, wanted 1)\n\nFAILED: many owner lines do not ...",
+      "output_chars": 2626,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

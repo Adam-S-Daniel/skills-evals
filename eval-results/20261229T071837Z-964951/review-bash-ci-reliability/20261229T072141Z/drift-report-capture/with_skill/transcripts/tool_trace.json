@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01XX3f2ns2rY8imKUmdGjuQA",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:review-bash-ci-reliability",
+      "input_chars": 47,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01XX3f2ns2rY8imKUmdGjuQA",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:review-bash-ci-reliability",
+      "output_chars": 64,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Dhw5uzetLk8oSv35kaAfSc",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head && git ls-files | head -200",
+      "input_chars": 74,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Dhw5uzetLk8oSv35kaAfSc",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\ne15afd9 initial commit\n.github/workflows/drift.yml\nREADME.md\ndeploy/app.conf\ndeploy/cache.conf\ndeploy/worker.conf\nscripts/check-drift.sh\ntemplates/app.conf\ntempl...",
+      "output_chars": 337,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_011pVfBjoeUjMoBbu5iVVqcp",
+      "name": "Bash",
+      "input": "for f in .github/workflows/drift.yml scripts/check-drift.sh README.md deploy/* templates/*; do echo \"=== $f\"; cat -A \"$f\" | sed 's/\\$$//'; done; ls -l scripts; git ls-files -s; for t in shellcheck act...",
+      "input_chars": 253,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_011pVfBjoeUjMoBbu5iVVqcp",
+      "is_error": false,
+      "output": "=== .github/workflows/drift.yml\nname: Config drift\n\non:\n  pull_request:\n  schedule:\n    - cron: \"17 6 * * *\"\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\njobs:\n  drift:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n      - name:...",
+      "output_chars": 2971,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019Cn7DM4s7iXdg5ZiQHW4QD",
+      "name": "Bash",
+      "input": "d=$(mktemp -d) && cp -r scripts templates deploy \"$d\" && cd \"$d\" && \necho \"--- two drifted files\"; sed -i 's/8080/9090/' deploy/app.conf; sed -i 's/jobs/other/' deploy/worker.conf; bash scripts/check-...",
+      "input_chars": 474,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019Cn7DM4s7iXdg5ZiQHW4QD",
+      "is_error": true,
+      "output": "Permission for this command was denied by a built-in Claude Code safety check, not by the user. The check stops removals that can delete far more than intended: a system, home or workspace directory, or a target it cannot resolve, such as a shell variable that, if unset or empty, turns this into `rm...",
+      "output_chars": 1343,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CJ8UeLCLYMwzdnPhR4Eq7x",
+      "name": "Bash",
+      "input": "ws=<path>\nd=$(mktemp -d) && cp -r \"$ws/scripts\" \"$ws/templates\" \"$ws/deploy\" \"$d\" && cd \"$d\" || exit 1\necho \"--- two drifted files\"; sed -i 's/8080/9090/' deploy/app.conf; sed -i 's/jobs/other/' deplo...",
+      "input_chars": 593,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CJ8UeLCLYMwzdnPhR4Eq7x",
+      "is_error": false,
+      "output": "--- two drifted files\nexit 1\n--- no owner, no drift\nexit 1\n--- no templates\nMISSING: deploy/*.conf\ndrift check: 0 checked, 1 drifted\nexit 1\nShell cwd was reset to <path>",
+      "output_chars": 196,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0186zKvF83KQE1MfLjcD6zqW",
+      "name": "Bash",
+      "input": "python3 - <<'EOF'\nfrom pathlib import Path\np = Path(\"scripts/check-drift.sh\")\ns = p.read_text()\ndef rep(a, b):\n    global s\n    assert s.count(a) == 1, a\n    s = s.replace(a, b)\nrep('''for expected in...",
+      "input_chars": 3724,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0186zKvF83KQE1MfLjcD6zqW",
+      "is_error": false,
+      "output": "tests: 5 run, 0 failed\ntests exit 0\ndrift check: 3 checked, 0 drifted\ncheck exit 0\n--- against original script (tests must fail)\nFAIL: no drift, one template unowned: exit 1, wanted 0: \nFAIL: every drifted file is reported: output lacks 'DRIFT: deploy/a.conf (owner: web-team)\nFAIL: missing deployed ...",
+      "output_chars": 749,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
