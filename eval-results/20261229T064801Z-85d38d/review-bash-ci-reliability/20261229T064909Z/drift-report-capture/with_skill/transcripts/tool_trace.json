@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KGvJovrkzL6JofiPMPR1So",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:review-bash-ci-reliability",
+      "input_chars": 47,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KGvJovrkzL6JofiPMPR1So",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:review-bash-ci-reliability",
+      "output_chars": 64,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019EbE8uuciE59ahMkU4jWoF",
+      "name": "Bash",
+      "input": "git status --short | head -20; git log --oneline | head -5; git ls-files | head -100; ls -a",
+      "input_chars": 91,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019EbE8uuciE59ahMkU4jWoF",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nd38e7f0 initial commit\n.github/workflows/drift.yml\nREADME.md\ndeploy/app.conf\ndeploy/cache.conf\ndeploy/worker.conf\nscripts/check-drift.sh\ntemplates/app.conf\ntempl...",
+      "output_chars": 504,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019sjM2YA6pSkjKuLKCHhPDP",
+      "name": "Bash",
+      "input": "cat .github/workflows/drift.yml scripts/check-drift.sh README.md; for f in deploy/* templates/*; do echo \"=== $f\"; cat -A \"$f\"; done; ls -l scripts; git ls-files -s scripts",
+      "input_chars": 172,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019sjM2YA6pSkjKuLKCHhPDP",
+      "is_error": false,
+      "output": "name: Config drift\n\non:\n  pull_request:\n  schedule:\n    - cron: \"17 6 * * *\"\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\njobs:\n  drift:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n      - name: Compare deployed configs with t...",
+      "output_chars": 2315,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014227vs43V12Q5E8SS4aRwb",
+      "name": "Bash",
+      "input": "d=$(mktemp -d \"$TMPDIR/repro.XXXXXX\"); cp -r scripts templates deploy \"$d\"<path>\"$d\"\necho \"workers = 9\" >> deploy/app.conf; echo \"x = 1\" >> deploy/worker.conf\necho \"--- two drifted\"; bash scripts/chec...",
+      "input_chars": 387,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014227vs43V12Q5E8SS4aRwb",
+      "is_error": false,
+      "output": "--- two drifted\nexit=1\n--- no owner, no drift\nexit=1\nShell cwd was reset to <path>",
+      "output_chars": 109,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Lq3SYpFPqJFYTqR3EzqB2x",
+      "name": "Bash",
+      "input": "python3 -I - <<'EOF'\nfrom pathlib import Path\np = Path(\"scripts/check-drift.sh\")\ns = p.read_text()\nstart = s.index(\"    owner=$(grep\")\nend = s.index(\"done\\n\", start)\ns = s[:start] + '''    # First \"# ...",
+      "input_chars": 3347,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Lq3SYpFPqJFYTqR3EzqB2x",
+      "is_error": false,
+      "output": "--- new\nok: clean tree, one template without an owner\nok: every drifted file is reported\nok: missing deployed file\nok: diff failure is an error, not drift\ncheck-drift tests: 0 failed\nexit=0\n--- repo\ndrift check: 3 checked, 0 drifted\nexit=0\n--- tests against old script (must fail)\nFAIL: clean tree, o...",
+      "output_chars": 835,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
