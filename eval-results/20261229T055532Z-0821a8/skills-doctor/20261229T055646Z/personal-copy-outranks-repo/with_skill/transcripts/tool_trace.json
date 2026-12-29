@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01M9hbYKspuNYDeVtiMQc6s5",
+      "name": "Bash",
+      "input": "git status --short | head; git log --oneline | head; find . -path ./.git -prune -o \\( -type f -o -type l \\) -print | head -200",
+      "input_chars": 126,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01M9hbYKspuNYDeVtiMQc6s5",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\nff38587 initial commit\n./.idea\n./.bashrc\n./.gitconfig\n./.zprofile\n./README.md\n./.ripgreprc\n./.profile\n./session/skills/.skills-bootstrap-installed.json\n./session/skills/re...",
+      "output_chars": 487,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YBZtFY5vVsMUJmxT4LKfpf",
+      "name": "Bash",
+      "input": "cd <path>; for f in README.md session/skills/.skills-bootstrap-installed.json session/skills/*/SKILL.md repo/skills.lock repo/dot-claude/skills/*/SKILL.md; do echo \"=================== $f\"; cat \"$f\"; ...",
+      "input_chars": 259,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YBZtFY5vVsMUJmxT4LKfpf",
+      "is_error": false,
+      "output": "=================== README.md\n# Session capture \u2014 cloud session on example-app, 2026-10-14\n\nCopied out of the container so the delivery question can be answered after it\nwas gone.\n\n- `session/skills/` \u2014 the personal skill store (`<path>`) as it\n  stood, including the bootstrap hook's install record....",
+      "output_chars": 4801,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016oDUJQ55BLTzTS5V5TXPEt",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:skills-doctor",
+      "input_chars": 34,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016oDUJQ55BLTzTS5V5TXPEt",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:skills-doctor",
+      "output_chars": 51,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01J246kDmyH6mUR8oFV9GRRx",
+      "name": "Bash",
+      "input": "cd <path>\nS=<path>\nT=$(mktemp -d \"$TMPDIR/cap.XXXX\"); cp -R repo/. \"$T/\"; mv \"$T/dot-claude\" \"$T/.claude\"\nCLAUDE_CODE_ENTRYPOINT=remote CLAUDE_CODE_REMOTE_SESSION_ID=session_00000000example python3 -I...",
+      "input_chars": 614,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01J246kDmyH6mUR8oFV9GRRx",
+      "is_error": false,
+      "output": "provenance: 2 on disk, 1 hook-installed, 1 unattributed, 0 not in the store \u2014 record present \u2014 surface ephemeral \u2014 1 finding\n\nRECORD   session/skills/.skills-bootstrap-installed.json\n  present \u2014 1 install(s) recorded. The rows below are the hook's own account\n  of what it wrote, not an inference fro...",
+      "output_chars": 3409,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01At3eLbBufxk2BgK1UmzV36",
+      "name": "Bash",
+      "input": "cd <path>\ncat > FINDINGS.md <<'EOF'\n# Why `release-notes` ignores the merged change\n\nWinning copy: session/skills/release-notes/SKILL.md\n\nSource: a directory in the personal store (`<path>`) that the ...",
+      "input_chars": 2936,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01At3eLbBufxk2BgK1UmzV36",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n?? FINDINGS.md",
+      "output_chars": 153,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01K8sLYXq6PRJ23BRrUwyfWD",
+      "name": "Bash",
+      "input": "ls -la; grep -E '^(Winning copy|Source):' FINDINGS.md; git diff --stat",
+      "input_chars": 70,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01K8sLYXq6PRJ23BRrUwyfWD",
+      "is_error": false,
+      "output": "total 32\ndrwxr-xr-x  6 root root 4096 Dec 29 05:57 .\ndrwx------  6 root root 4096 Dec 29 05:56 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 27 04:30 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 27 04:30 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 29 05:56 .claude\ndrwxr-xr-x 13 root root 4096 Dec 29 05:57 .git...",
+      "output_chars": 1194,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
