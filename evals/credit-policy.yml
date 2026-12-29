@@ -12,16 +12,16 @@
 # through the routine fires, inside evals/budget.yml's weekly cap.
 enabled: true
 
-# UTC day of the month the lane may start dispatching: the day the grant is
-# dated (Adam's Console, 2026-11-15: the November grant is dated the 4th and
-# expires about 33 days later, 2026-12-07 00:00 UTC). Starting on or after
-# it keeps the lane from spending purchased credit before the grant lands
-# (the 2026-11-15 hand-run spent about $5.50 of purchased credit when the
-# tally said money was left).
-grant_day: 4
+# UTC day of the month the lane may start dispatching: the day after the
+# grant is dated. Grants are dated the 4th and the one before can expire that
+# same day (Adam's Console, 2026-12-28: December's, dated the 4th, expires
+# January 4 at 12:07 AM US Eastern), so on the 4th itself there may be no
+# credit yet and a run would spend credit Adam bought (the 2026-11-15 hand-run
+# spent about $5.50 of it when the tally said money was left).
+grant_day: 5
 
-# Days from `grant_day` the lane may dispatch. The grant expires about 33
-# days after it is dated; stopping well before that leaves margin for a late
+# Days from `grant_day` the lane may dispatch. The grant expires 31
+# to 33 days after it is dated; stopping well before that leaves margin for a late
 # grant and for runs still in flight, and the lane never spans two grants.
 window_days: 20
 
