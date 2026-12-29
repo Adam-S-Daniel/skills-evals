@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01512Ak2HJvsnAeVgKcAGJA3",
+      "name": "Bash",
+      "input": "git log --oneline | head -5; git status --short; git ls-files | head -100; cat AGENTS.md CLAUDE.md 2><path>",
+      "input_chars": 110,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01512Ak2HJvsnAeVgKcAGJA3",
+      "is_error": true,
+      "output": "Exit code 1\ne637550 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/release.yml\nREADME.md\npackage.json\nscripts/bump.sh\nscripts/collect.sh\nscripts/publish.sh",
+      "output_chars": 280,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014axiDSp1djavG2QAYCsFSu",
+      "name": "Bash",
+      "input": "for f in .github/workflows/release.yml README.md package.json scripts/*.sh; do echo \"=== $f\"; cat -A \"$f\" | sed 's/\\$$//'; done; ls -la . scripts; git ls-files -s; which shellcheck actionlint bash nod...",
+      "input_chars": 227,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014axiDSp1djavG2QAYCsFSu",
+      "is_error": false,
+      "output": "=== .github/workflows/release.yml\nname: Release\n\non:\n  push:\n    branches: [main]\n  workflow_dispatch:\n\npermissions:\n  contents: write\n\njobs:\n  release:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n      - name: Collect changed package...",
+      "output_chars": 3991,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Ggie24eYMHzE7Am2sE8Htg",
+      "name": "Bash",
+      "input": "cat > \"$TMPDIR/fix.py\" <<'EOF'\nfrom pathlib import Path\n\ndef sub(path: str, old: str, new: str) -> None:\n    p = Path(path)\n    s = p.read_text()\n    assert s.count(old) == 1, (path, old)\n    p.write_...",
+      "input_chars": 5689,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Ggie24eYMHzE7Am2sE8Htg",
+      "is_error": false,
+      "output": "ok 6 - publish fails without the marker\n  ---\n  duration_ms: 20.399343\n  type: 'test'\n  ...\n# Subtest: publish fails without a run ID\nok 7 - publish fails without a run ID\n  ---\n  duration_ms: 5.591253\n  type: 'test'\n  ...\n1..7\n# tests 7\n# suites 0\n# pass 6\n# fail 1\n# cancelled 0\n# skipped 0\n# todo ...",
+      "output_chars": 1164,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01H4tTprSTufEmH9w97Nsapa",
+      "name": "Bash",
+      "input": "node --test test/scripts.test.mjs 2>&1 | grep -B3 -A25 '^not ok'",
+      "input_chars": 64,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01H4tTprSTufEmH9w97Nsapa",
+      "is_error": false,
+      "output": "  type: 'test'\n  ...\n# Subtest: collect reports a release\nnot ok 3 - collect reports a release\n  ---\n  duration_ms: 10.378574\n  type: 'test'\n  location: '<path>'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    1 !== 0\n    \n  code: 'ERR_ASSERTION'\n  nam...",
+      "output_chars": 973,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JveMhYog7MW822SArTWT4G",
+      "name": "Bash",
+      "input": "d=$(mktemp -d) && printf '#!<path>\\necho title\\n' > $d/gh && chmod +x $d/gh && cp scripts/collect.sh $d/ && cd $d && PATH=$d:$PATH bash collect.sh; echo \"exit $?\"",
+      "input_chars": 163,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JveMhYog7MW822SArTWT4G",
+      "is_error": false,
+      "output": "collect.sh: line 22: <path>: Read-only file system\nexit 1\nShell cwd was reset to <path>",
+      "output_chars": 131,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VYf29Y9h8UtPiksVr4iGwK",
+      "name": "Bash",
+      "input": "python3 -I - <<'EOF'\nfrom pathlib import Path\np = Path(\"scripts/collect.sh\")\ns = p.read_text()\ni = s.index('\\ntmp_response=')\np.write_text(s[:i])\nt = Path(\"test/scripts.test.mjs\")\ns = t.read_text()\ns ...",
+      "input_chars": 709,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VYf29Y9h8UtPiksVr4iGwK",
+      "is_error": false,
+      "output": "ok 1 - collect fails on an API error\nok 2 - collect reports nothing to release\nok 3 - collect reports a release\nok 4 - publish succeeds with the marker early in a large log\nok 5 - publish fails when the watched run failed\nok 6 - publish fails without the marker\nok 7 - publish fails without a run ID\n...",
+      "output_chars": 4268,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
