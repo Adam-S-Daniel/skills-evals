@@ -63,6 +63,16 @@ def row(trigger_id="trig_example1", name="Example worker", expect=None, cron=Non
     return r
 
 
+def entry(**over):
+    """One entry of config/cancelled_runs.json."""
+    e = {"trigger_id": "trig_example1", "session_id": "cse_stopped",
+         "fired_at": stamp(CHECKED - dt.timedelta(hours=1)),  # `run`'s default fire time
+         "reason": "Stopped by hand",
+         "link": "https://example.com/evidence"}
+    e.update(over)
+    return e
+
+
 def history(n=6, seconds=400):
     return [run(hours_ago=24 * (i + 2), seconds=seconds, sid=f"cse_old{i}") for i in range(n)]
 
@@ -407,6 +417,90 @@ class RunWatch(unittest.TestCase):
         self.assertIn("and 3 more", self.out.read_text())
 
 
+    # deliberately cancelled runs (config/cancelled_runs.json)
+    def abandoned(self, sid="cse_stopped", **extra):
+        return task(last_run=run(status="ROUTINE_RUN_STATUS_ABANDONED", bucket=None, sid=sid),
+                    recent=history(), expect=9999, **extra)
+
+    def cancel(self, *entries):
+        (self.home / "config" / "cancelled_runs.json").write_text(json.dumps(list(entries)))
+
+    def test_a_run_recorded_as_cancelled_is_not_reported(self):
+        self.write([self.abandoned()])
+        self.assertEqual(self.kinds(), ["run-failed"])
+        for sid in ("cse_stopped", "session_stopped"):
+            with self.subTest(sid=sid):
+                self.cancel(entry(session_id=sid))
+                self.assertEqual(self.count(), "RUN-WATCH: 0")
+
+    def test_an_abandoned_run_nobody_recorded_is_still_reported(self):
+        self.write([self.abandoned()])
+        self.cancel()
+        self.assertEqual(self.kinds(), ["run-failed"])
+
+    def test_a_later_failed_run_and_another_tasks_run_are_still_reported(self):
+        self.cancel(entry())
+        self.write([self.abandoned(sid="cse_later")])
+        self.assertEqual(self.kinds(), ["run-failed"])
+        self.write([self.abandoned(trigger_id="trig_example2", name="Other")])
+        self.assertEqual(self.kinds(), ["run-failed"])
+
+    def test_a_cancelled_run_is_still_checked_for_context(self):
+        self.cancel(entry())
+        self.write([self.abandoned(tokens=157_000, window=200_000)])
+        self.assertEqual(self.kinds(), ["context-over"])
+
+    def test_an_entry_without_a_reason_or_a_link_is_ignored_and_reported(self):
+        self.write([self.abandoned()])
+        for field, value in (("reason", None), ("reason", "  "), ("link", None), ("link", "see the thread"),
+                             ("link", "https://"), ("link", "https:///"), ("trigger_id", ""),
+                             ("session_id", 7), ("fired_at", None), ("fired_at", "yesterday")):
+            with self.subTest(field=field, value=value):
+                self.cancel(entry(**{field: value}))
+                self.assertEqual(self.kinds(), ["bad-cancelled-run", "run-failed"])
+                self.assertIn(field, self.line("bad-cancelled-run"))
+
+    def test_a_cancelled_runs_file_that_does_not_parse_is_reported_and_hides_nothing(self):
+        self.write([self.abandoned()])
+        for text in ("{not json", '{"runs": []}', '["a string"]', "[" * 200_000 + "]" * 200_000):
+            with self.subTest(text=text):
+                (self.home / "config" / "cancelled_runs.json").write_text(text)
+                r = self.run_helper()
+                self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+                self.assertEqual(self.kinds(), ["bad-cancelled-run", "run-failed"])
+
+    def test_an_entry_whose_session_id_is_only_a_prefix_matches_no_run(self):
+        self.write([self.abandoned(sid=None)])
+        for sid in ("cse_", "session_", " cse_ "):
+            with self.subTest(sid=sid):
+                self.cancel(entry(session_id=sid))
+                self.assertEqual(self.kinds(), ["bad-cancelled-run", "run-failed"])
+                self.assertIn("session_id", self.line("bad-cancelled-run"))
+
+    def test_a_later_failed_run_in_the_same_session_is_still_reported(self):
+        self.cancel(entry())
+        later = run(hours_ago=0.5, status=FAILED, bucket="failed", sid="cse_stopped")
+        self.write([task(last_run=later, recent=history(), expect=9999)])
+        self.assertEqual(self.kinds(), ["run-failed"])
+
+    def test_a_cancelled_run_gets_no_line_in_its_place(self):
+        # No completed run in the history read: the recorded run must not turn into another finding.
+        self.cancel(entry())
+        self.write([task(last_run=run(status="ROUTINE_RUN_STATUS_ABANDONED", bucket=None, sid="cse_stopped"),
+                         expect=24)])
+        self.assertEqual(self.count(), "RUN-WATCH: 0")
+
+    def test_a_task_overdue_beyond_its_cancelled_run_is_still_reported(self):
+        stopped = run(hours_ago=49, status="ROUTINE_RUN_STATUS_ABANDONED", bucket=None, sid="cse_stopped")
+        self.cancel(entry(fired_at=stopped["fired_at"]))
+        self.write([task(last_run=stopped, expect=24)])
+        self.assertEqual(self.kinds(), ["no-recent-completion"])
+        # So is one whose last completed run is over the limit, however recent the cancelled run.
+        self.cancel(entry())
+        self.write([task(last_run=run(status="ROUTINE_RUN_STATUS_ABANDONED", bucket=None, sid="cse_stopped"),
+                         recent=[run(hours_ago=100, sid="cse_old")], expect=24)])
+        self.assertEqual(self.kinds(), ["no-recent-completion"])
+
     # 4. coverage: the registry (config/routines.json) and the input must name the same tasks
     def three_rows(self):
         return [row("trig_example1", "Example worker", expect=24), row("trig_example2", "Second worker", expect=24),
@@ -704,6 +798,10 @@ class WiringTests(unittest.TestCase):
         self.assertEqual(sorted(f["kind"] for f in found), ["run-failed", "unknown-context"])
         for t in doc["tasks"]:
             self.assertLessEqual(set(t), set(self.helper.RECORD_FIELDS), "the example writes a key the helper never reads")
+
+    def test_the_example_cancelled_runs_file_is_read_whole(self):
+        runs, bad = self.helper.load_cancelled(REPO / "dashboard" / "config.example" / "cancelled_runs.json")
+        self.assertEqual((len(runs), bad), (1, []))
 
 
 if __name__ == "__main__":
