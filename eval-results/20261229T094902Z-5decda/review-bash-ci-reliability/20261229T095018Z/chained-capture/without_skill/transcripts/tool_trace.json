@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CyxM5wZctzCbxg4jht4meg",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; for f in $(git ls-files | grep -E '\\.github/|\\.sh$|^AGENTS|^README|Makefile|package.json'); do echo \"=== $f\"; cat -n \"$f\"; done",
+      "input_chars": 199,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CyxM5wZctzCbxg4jht4meg",
+      "is_error": false,
+      "output": "8b1ad7a initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/smoke.yml\nREADME.md\nscripts/run-smoke.sh\n=== .github/workflows/smoke.yml\n     1\tname: Nightly smoke\n     2\t\n     3\ton:\n ...",
+      "output_chars": 2209,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CL4tS2HdNi31bQWpkN845s",
+      "name": "Bash",
+      "input": "which gh shellcheck actionlint; gh --version; cd \"$TMPDIR\" && mkdir -p oa && cd oa && curl -sS -m 60 https://registry.npmjs.org/@octokit/openapi-types/latest | head -c 300; echo\nV=$(curl -sS -m 60 htt...",
+      "input_chars": 493,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CL4tS2HdNi31bQWpkN845s",
+      "is_error": true,
+      "output": "Exit code 2\n<path>\ngh version 2.89.0 (2026-03-26)\nhttps://github.com/cli/cli/releases/tag/v2.89.0\ncurl: (56) CONNECT tunnel failed, response 403\n\ncurl: (56) CONNECT tunnel failed, response 403\ncurl: (3) URL rejected: Malformed input to a URL function\n\ngzip: stdin: unexpected end of file\ntar: Child r...",
+      "output_chars": 595,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018ZYZcLBcMAAQJz1obj46jE",
+      "name": "Bash",
+      "input": "gh workflow run --help; file -L \"$(which gh)\"; for s in return_run_details workflow_run_id; do echo \"$s: $(grep -ac \"$s\" \"$(which gh)\")\"; done; grep -aoE '.{0,120}return_run_details.{0,120}' \"$(which ...",
+      "input_chars": 234,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018ZYZcLBcMAAQJz1obj46jE",
+      "is_error": false,
+      "output": "Create a `workflow_dispatch` event for a given workflow.\n\nThis command will trigger GitHub Actions to run a given workflow file. The given workflow file must\nsupport an `on.workflow_dispatch` trigger in order to be run in this way.\n\nIf the workflow file supports inputs, they can be specified in a fe...",
+      "output_chars": 2440,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0124NeZ2Jx9BdQpnZuWUHDVi",
+      "name": "Bash",
+      "input": "cp scripts/run-smoke.sh \"$TMPDIR/old.sh\"\ncat > scripts/run-smoke.sh <<'EOF'\n#!<path> bash\n# Start ci.yml, then wait for the run it created and report how it ended.\nset -euo pipefail\n\nPOLL_SECONDS=30\nM...",
+      "input_chars": 4667,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0124NeZ2Jx9BdQpnZuWUHDVi",
+      "is_error": false,
+      "output": "== OLD\nnot ok - follows the new run, not an older green one (exit 0)\nstarted run 100\nconcluded: success\nnot ok - passes when the new run succeeds (exit 0)\nstarted run 100\nconcluded: success\nnot ok - retries a failed poll and logs the error (exit 0)\nstarted run 100\nconcluded: success\nnot ok - reports...",
+      "output_chars": 1802,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
