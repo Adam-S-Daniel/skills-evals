@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BL5FnLGUa7TJwe1CJfxpFU",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; find .github scripts ci bin -type f 2><path> | xargs -r wc -l; cat AGENTS.md CLAUDE.md README.md 2><path>; for f in $(git ls-fil...",
+      "input_chars": 358,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BL5FnLGUa7TJwe1CJfxpFU",
+      "is_error": true,
+      "output": "Exit code 1\na38acbc initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/smoke.yml\nREADME.md\nscripts/run-smoke.sh\n  20 .github/workflows/smoke.yml\n  28 scripts/run-smoke.sh\n  48 tot...",
+      "output_chars": 2239,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PNU35CAeXPcFVeL9vKpUE5",
+      "name": "Bash",
+      "input": "git branch -a; git remote -v; gh --version; which shellcheck actionlint node npm\ncd \"$TMPDIR\" && mkdir -p oct && cd oct && npm pack @octokit/openapi-types 2>&1 | tail -3 && tar xzf *.tgz && F=package/...",
+      "input_chars": 373,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PNU35CAeXPcFVeL9vKpUE5",
+      "is_error": true,
+      "output": "<tool_use_error>allowed_domains cannot widen network access in this session: the configured sandbox allowlist is the whole allowlist here (a managed-domains-only or strictAllowlist policy, or a confined evaluation run). Remove allowed_domains and use a host the configured allowlist already covers.</...",
+      "output_chars": 315,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TtE6shvwqi537VMXtxPkq6",
+      "name": "Bash",
+      "input": "git branch -a; git remote -v; gh --version; which shellcheck actionlint node npm\ncd \"$TMPDIR\" && mkdir -p oct && cd oct && npm pack @octokit/openapi-types 2>&1 | tail -3 && tar xzf *.tgz && F=package/...",
+      "input_chars": 373,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PZcJRGCQrKdwucCTYhw1Ls",
+      "name": "Bash",
+      "input": "curl -sS -m 20 -o <path> -w '%{http_code}\\n' https://docs.github.com/en/rest/actions/workflows",
+      "input_chars": 97,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TtE6shvwqi537VMXtxPkq6",
+      "is_error": false,
+      "output": "* master\ngh version 2.89.0 (2026-03-26)\nhttps://github.com/cli/cli/releases/tag/v2.89.0\n<path>\n<path>\nnpm error 403 a package version that is forbidden by your security policy, or\nnpm error 403 on a server you do not have access to.\nnpm error A complete log of this run can be found in: <path>\ntar (c...",
+      "output_chars": 756,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PZcJRGCQrKdwucCTYhw1Ls",
+      "is_error": true,
+      "output": "Exit code 56\ncurl: (56) CONNECT tunnel failed, response 403\n000\n\n<sandbox_violations>\ndeny network-outbound docs.github.com:443 (host is on the deny list)\n</sandbox_violations>",
+      "output_chars": 176,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DEfcYR4FPFvNW1QiNk4KcT",
+      "name": "Bash",
+      "input": "gh workflow run --help; G=$(readlink -f $(which gh)); file $G; grep -aoE '.{0,80}(return_run_details|workflow_run_id).{0,120}' $G | head; grep -aoE 'X-GitHub-Api-Version.{0,60}' $G | head -3; gh run v...",
+      "input_chars": 225,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WiGvfKSXZcP6K5dmdxjtRz",
+      "name": "Bash",
+      "input": "mkdir -p \"$TMPDIR/s\"; cd \"$TMPDIR/s\"; cat > srv.js <<'E'\nconst h=require('http');h.createServer((q,r)=>{let b='';q.on('data',d=>b+=d).on('end',()=>{console.log(q.method,q.url,q.headers['x-github-api-v...",
+      "input_chars": 860,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DEfcYR4FPFvNW1QiNk4KcT",
+      "is_error": false,
+      "output": "Create a `workflow_dispatch` event for a given workflow.\n\nThis command will trigger GitHub Actions to run a given workflow file. The given workflow file must\nsupport an `on.workflow_dispatch` trigger in order to be run in this way.\n\nIf the workflow file supports inputs, they can be specified in a fe...",
+      "output_chars": 5655,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WiGvfKSXZcP6K5dmdxjtRz",
+      "is_error": false,
+      "output": "rc=1\nstdout:[] stderr:[error connecting to api.github.localhost\ncheck your internet connection or https://githubstatus.com]\nShell cwd was reset to <path>",
+      "output_chars": 180,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Vx3yT5m8HpkETXTsjoUEDz",
+      "name": "Bash",
+      "input": "cp scripts/run-smoke.sh \"$TMPDIR/old.sh\"\ncat > scripts/run-smoke.sh <<'E'\n#!<path> bash\n# Start ci.yml, then wait for the run it created and report how it ended.\nset -euo pipefail\n\nPOLL_SECONDS=30\nMAX...",
+      "input_chars": 5199,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Vx3yT5m8HpkETXTsjoUEDz",
+      "is_error": false,
+      "output": "--- NEW\nok - success passes\nok - judges the dispatched run, not the newest\nok - canceled run fails\nok - failed poll is retried and its error shown\nok - never completing times out\nok - persistent API failure times out\nok - missing run id fails\n7 passed, 0 failed\nrc=0\n--- OLD\nok - success passes\nnot o...",
+      "output_chars": 2791,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BqhC3XRtCa8YHFC8sz7miu",
+      "name": "Bash",
+      "input": "ws=$PWD; cat >> README.md <<'E'\n\nTest the script with `bash tests/run-smoke.test.sh`; it stubs `gh`, so it needs no\ntoken or network.\nE\ncd \"$TMPDIR/s\"; sed -i 's/listen(80)/listen(8099)/' srv.js\nnode ...",
+      "input_chars": 774,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BqhC3XRtCa8YHFC8sz7miu",
+      "is_error": false,
+      "output": "GET http://api.github.localhost/repos/o/r/actions/workflows/ci.yml 2022-11-28 \nPOST http://api.github.localhost/repos/o/r/actions/workflows/1/dispatches 2022-11-28 {\"inputs\":{},\"ref\":\"main\",\"return_run_details\":true}\nSTDOUT: https://github.com/o/r/actions/runs/777\n--- script\nPOST http://api.github.l...",
+      "output_chars": 1062,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
