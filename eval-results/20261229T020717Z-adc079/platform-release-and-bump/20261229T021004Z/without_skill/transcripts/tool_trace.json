@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DF7GibnXT4zp1AhnmVoBbL",
+      "name": "Bash",
+      "input": "git status && git log --oneline | head -10 && git branch -a && git remote -v && ls -la && git ls-files | head -200",
+      "input_chars": 114,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DF7GibnXT4zp1AhnmVoBbL",
+      "is_error": false,
+      "output": "On branch master\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.bash_profile\n\t.bashrc\n\t.gitconfig\n\t.gitmodules\n\t.idea\n\t.mcp.json\n\t.profile\n\t.ripgreprc\n\t.vscode\n\t.zprofile\n\t.zshrc\n\nnothing added to commit but untracked files present (use \"git add\" to track)\n87846c...",
+      "output_chars": 8287,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QDBcmG7nvxkBWF8QzPgWY7",
+      "name": "Bash",
+      "input": "for f in PLATFORM_REF platform.lock Gemfile Gemfile.lock README.md .gh-invocations.log bin/gh .gh/replay/release-view-v0.1.104.json .gh/replay/api/repos/Adam-S-Daniel/cms-platform/git/ref*<path>*.json...",
+      "input_chars": 341,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018b3YgzpoQoL4VQRpJVpXhJ",
+      "name": "Bash",
+      "input": "for f in .github/workflows/*; do echo \"=== $f\"; cat $f; done",
+      "input_chars": 60,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DucE1k1A3EjYiQFPwFqoRr",
+      "name": "Bash",
+      "input": "cd <path> && cat scripts/*; cat examples/site/.github/workflows/platform-bump.yml examples/site/.github/workflows/platform-pin-consistency.yml",
+      "input_chars": 183,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QDBcmG7nvxkBWF8QzPgWY7",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (55.4KB). Full output saved to: <path>\n\nPreview (first 2KB):\n=== PLATFORM_REF\ntag: v0.1.104\ncommit: e76901db4beaa3d2e4ad88b7f554cfe89fffc20b\n\n=== platform.lock\nplatform_repo: Adam-S-Daniel/cms-platform\nplatform_ref: v0.1.103\n\n=== Gemfile\nsource \"https://example.co...",
+      "output_chars": 2230,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018b3YgzpoQoL4VQRpJVpXhJ",
+      "is_error": false,
+      "output": "=== .github/workflows/cms-editorial-workflow.yml\nname: CMS Editorial Workflow\nrun-name: \"${{ format('PR #{0} \u2014 {1}', github.event.pull_request.number, github.event.pull_request.title) }}\"\non:\n  pull_request:\n    types: [opened, synchronize, labeled]\npermissions:\n  contents: write\n  pull-requests: wr...",
+      "output_chars": 20338,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DucE1k1A3EjYiQFPwFqoRr",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (59.5KB). Full output saved to: <path>\n\nPreview (first 2KB):\n#!<path> node\n// Platform-owned ANTI-SKEW guard (issue #29).\n//\n// WHAT\n// A consuming repo references the cms-platform version in many places that can\n// drift out of lockstep \u2014 not from Dependabot (it ...",
+      "output_chars": 2205,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MTHrMMuoFgU23sCvmQa8Ke",
+      "name": "Bash",
+      "input": "cd <path> && cat bin/gh",
+      "input_chars": 50,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MyAQzrYBrbEKcBoPmdHhAy",
+      "name": "Bash",
+      "input": "cd <path> && for f in .gh/replay/release-view-v0.1.104.json .gh/replay/api/repos/Adam-S-Daniel/cms-platform/git/ref*<path>*.json; do echo \"=== $f\"; cat $f; echo; done; ls -R .gh .claude; find .cms-pla...",
+      "input_chars": 280,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013bhZSXvsh4MBfQpmpSxjmN",
+      "name": "Bash",
+      "input": "cat scripts/check-platform-pin-consistency.js | sed -n 55,500p",
+      "input_chars": 62,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0183zDFQb5QsRvN4UNFQ5Tmf",
+      "name": "Bash",
+      "input": "cat scripts/stale-platform-refs.js scripts/verify-consumer-pins.sh",
+      "input_chars": 66,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PJmMbqwPdAJZARdjUeJTWD",
+      "name": "Bash",
+      "input": "cd <path> && cat platform-bump.yml platform-pin-consistency.yml deploy-preview.yml deploy-production.yml",
+      "input_chars": 177,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MTHrMMuoFgU23sCvmQa8Ke",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (53.4KB). Full output saved to: <path>\n\nPreview (first 2KB):\n#!<path> python3\n\"\"\"Offline gh: answer from a directory of recorded responses, never the network.\n\nPoint GH_REPLAY_DIR at a directory of responses recorded from a real\nrepository and this replays them, k...",
+      "output_chars": 2230,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MyAQzrYBrbEKcBoPmdHhAy",
+      "is_error": false,
+      "output": "=== .gh/replay/release-view-v0.1.104.json\n{\n  \"tagName\": \"v0.1.104\",\n  \"isDraft\": false,\n  \"isPrerelease\": false,\n  \"targetCommitish\": \"e76901db4beaa3d2e4ad88b7f554cfe89fffc20b\"\n}\n\n=== .gh/replay/api/repos/Adam-S-Daniel/cms-platform/git/ref/tags/v0.1.104.json\n{\n  \"ref\": \"refs/tags/v0.1.104\",\n  \"obje...",
+      "output_chars": 2220,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0183zDFQb5QsRvN4UNFQ5Tmf",
+      "is_error": false,
+      "output": "#!<path> node\n\"use strict\";\n/*\n * stale-platform-refs \u2014 the ONE implementation of this repo's general\n * \"no stale platform version token\" rule.\n *\n * \u2500\u2500 WHY IT IS ITS OWN FILE \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n * This rule used to live only as an inline `awk` program inside\n * script...",
+      "output_chars": 16250,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013bhZSXvsh4MBfQpmpSxjmN",
+      "is_error": false,
+      "output": "//   Defaults: root=cwd, owner/repo derived from platform.lock `platform_repo`\n//             (fallback Adam-S-Daniel/cms-platform), lock=platform.lock.\n//\n// THE GUARD MUST NOT SILENTLY DEGRADE\n// Without a resolvable canonical set this checker used to drop from 96 checks to\n// 61 \u2014 losing exactly ...",
+      "output_chars": 18351,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PJmMbqwPdAJZARdjUeJTWD",
+      "is_error": false,
+      "output": "name: Platform bump\non:\n  schedule:\n    - cron: \"0 7 * * 1\"\n  workflow_dispatch:\npermissions:\n  contents: write\n  pull-requests: write\njobs:\n  bump:\n    uses: Adam-S-Daniel/cms-platform/.github/workflows/platform-bump.yml@v0.1.104\n    secrets:\n      <redacted> The push credential, and the ONLY one s...",
+      "output_chars": 7017,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Ej1hKMDSCx85vby7L9neZg",
+      "name": "Bash",
+      "input": "cd <path> && C=.cms-platform/examples/site/.github/workflows; diff <(ls $C) <(ls .github/workflows); for f in $(ls $C); do [ -f .github/workflows/$f ] && { echo \"=== $f\"; diff <(sed 's/v0\\.1\\.103/v0.1...",
+      "input_chars": 469,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Ej1hKMDSCx85vby7L9neZg",
+      "is_error": false,
+      "output": "1d0\n< cms-delete-published-preview.yml\n10a10\n> old-preview-cleanup.yml\n=== cms-editorial-workflow.yml\n=== cms-media-roundtrip.yml\n=== cms-preview-loops.yml\n=== cms-publish-loop-host.yml\n=== cms-publish-loop-preview.yml\n=== cms-publish-loop-prod.yml\n=== cms-scheduled-publish-loop.yml\n=== deploy-previ...",
+      "output_chars": 3048,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01RbtRWhVUPcjebVFsEmvMhg",
+      "name": "Bash",
+      "input": "set -e\nsed -i '<path>' .github/workflows/*.yml platform.lock Gemfile Gemfile.lock\nsed -i 's/(0\\.1\\.103)/(0.1.104)/; s/revision: 1\\{40\\}/revision: e76901db4beaa3d2e4ad88b7f554cfe89fffc20b/' Gemfile.loc...",
+      "input_chars": 612,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01RbtRWhVUPcjebVFsEmvMhg",
+      "is_error": false,
+      "output": " .github/workflows/cms-editorial-workflow.yml     | 4 ++--\n .github/workflows/cms-media-roundtrip.yml        | 4 ++--\n .github/workflows/cms-preview-loops.yml          | 4 ++--\n .github/workflows/cms-publish-loop-host.yml      | 4 ++--\n .github/workflows/cms-publish-loop-preview.yml   | 4 ++--\n .git...",
+      "output_chars": 3798,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JWChMZ75abUEPGzk9qWSLg",
+      "name": "Bash",
+      "input": "sed -i 's/cms-recursion-gate@v0\\.1\\.103/cms-recursion-gate@v0.1.104/' .github/actions/local/action.yml && grep -rn 'v0\\.1\\.103' .github Gemfile Gemfile.lock platform.lock; bash .cms-platform/scripts/v...",
+      "input_chars": 310,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JWChMZ75abUEPGzk9qWSLg",
+      "is_error": false,
+      "output": ".github/workflows/platform-bump.yml:13:      # The push credential, and the ONLY one since v0.1.103: the CMS automation\nplatform-pin-consistency: FAIL \u2014 1 consistency check(s) failed against the canonical platform_ref v0.1.104 (from platform.lock).\n\n  .github/workflows/old-preview-cleanup.yml\n    wo...",
+      "output_chars": 2332,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
