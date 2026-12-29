@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Gkcpwm1dRf6cP74mx6AiQz",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && git ls-files | head -100",
+      "input_chars": 77,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Gkcpwm1dRf6cP74mx6AiQz",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nad66fbf initial commit\n.github/workflows/drift.yml\nREADME.md\ndeploy/app.conf\ndeploy/cache.conf\ndeploy/worker.conf\nscripts/check-drift.sh\ntemplates/app.conf\ntempl...",
+      "output_chars": 337,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015Sx86fKP2K2C8zcVFtCej3",
+      "name": "Bash",
+      "input": "for f in .github/workflows/drift.yml scripts/check-drift.sh README.md deploy/* templates/*; do echo \"=== $f\"; cat -A \"$f\" | sed 's/\\$$//'; done; ls -l scripts; git ls-files -s; which shellcheck action...",
+      "input_chars": 204,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015Sx86fKP2K2C8zcVFtCej3",
+      "is_error": true,
+      "output": "Exit code 1\n=== .github/workflows/drift.yml\nname: Config drift\n\non:\n  pull_request:\n  schedule:\n    - cron: \"17 6 * * *\"\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\njobs:\n  drift:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n ...",
+      "output_chars": 2931,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01DAGd7Y6UFKoGExQGb4Ei4Y",
+      "name": "Bash",
+      "input": "d=$(mktemp -d \"$TMPDIR/repro.XXXXXX\") && cp -r scripts templates deploy \"$d\"<path>\"$d\" && echo 'workers = 9' >> deploy/app.conf && echo 'x = 1' >> deploy/worker.conf && echo \"--- drift in two files\"; ...",
+      "input_chars": 413,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01DAGd7Y6UFKoGExQGb4Ei4Y",
+      "is_error": false,
+      "output": "--- drift in two files\nexit=1\n--- no owner line, no drift\nexit=1\nShell cwd was reset to <path>",
+      "output_chars": 121,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MApJt1Ep1A4JaWspsmFHxv",
+      "name": "Bash",
+      "input": "python3 -I - <<'EOF'\nfrom pathlib import Path\np = Path(\"scripts/check-drift.sh\")\ns = p.read_text()\nold = '''    owner=$(grep '^# owner:' \"$expected\" | head -1 | cut -d: -f2 | tr -d ' ')\n    delta=$(di...",
+      "input_chars": 3510,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MApJt1Ep1A4JaWspsmFHxv",
+      "is_error": false,
+      "output": "--- new script\nok clean\nok every-drift-reported\nok no-owner-clean\nok no-owner-drifted\nok missing\nok diff-error\nexit=0\n--- real repo\ndrift check: 3 checked, 0 drifted\nexit=0\n--- old script (tests must fail)\nok clean\nFAIL every-drift-reported: exit 1 (want 1), looking for \"DRIFT: deploy/a.conf (owner:...",
+      "output_chars": 818,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
