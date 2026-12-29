@@ -209,6 +209,8 @@ evals/
   roster-policy.yml        # model roster thresholds + the capability ladder
   scope-policy.yml         # eval scope pass ceiling/floor thresholds
   rules-consistency.yml    # repos the daily rules-consistency check reads
+  on-demand.yml            # when evals run: the on-demand or continuous switch and its weekly limits
+  requests.yml             # the evals asked for while the switch is on-demand
   adam-writing-style/      # Class C pilot (issue #81): three writing fixtures,
     README.md              # one dir each (recruiter-reply/, proposal-bio/,
     <fixture>/             # self-appraisal-opening/), every one a runnable
@@ -232,12 +234,13 @@ scripts/
   local_eval_guard.py      # the credential rules local_eval.py and its launch-time guard launcher share
   build_rules.py           # writes docs/rules.md and docs/rules.json from the policy YAMLs
   check_rule_restatements.py  # fails on a rule value restated elsewhere that disagrees
-  forecast_catch_up.py     # eval catch-up time and weekly keep-up cost, from the planner's own per-cell projection;
+  on_demand.py             # reads evals/on-demand.yml and evals/requests.yml: what may run
+  forecast_catch_up.py     # (continuous mode) eval catch-up time and weekly keep-up cost, from the planner's own per-cell projection;
                            # measured rates averaged over the basis window in evals/forecast.yml,
                            # its old edge faded (ADR 0018)
   automatic_spend.py       # scheduled and event-fired jobs (tasks, workflows, workstation tasks) -> meter spend by category (evals/automatic-spend.yml)
   cross_checks.py          # daily: each entry of evals/cross-checks.yml compares a measurement with a second source, one issue per failing check
-  diagnose_triggers.py     # daily: files a capped "Diagnose <subject>: <trigger>" issue for a parked, cannot-discriminate or unused subject (evals/diagnose.yml)
+  diagnose_triggers.py     # daily, in continuous mode: files a capped "Diagnose <subject>: <trigger>" issue for a parked, cannot-discriminate or unused subject (evals/diagnose.yml)
   trace_triggers.py        # daily: files a capped "Trace <part-id>: <trigger>" issue for a part of the loop with enough merged PRs or repeat cross-check failures (evals/trace-parts.yml)
 docs/
   judgment/                # the tracer's and checker's briefs for a "Trace <part-id>" issue (scripts/trace_triggers.py)
@@ -937,8 +940,9 @@ skip reasons, and paths never appear in the public report.
 ## Quality badge
 
 `.github/workflows/eval.yml` runs the full `workflow-path-audit` A/B eval on
-manual dispatch (its Tuesday schedule was retired on 2026-10-06; the weekly
-sweep is `routine-eval-weekly.yml`) against the live Claude Code CLI and
+manual dispatch (its Tuesday schedule was retired on 2026-10-06; the planned
+evals are `routine-eval-weekly.yml`'s, and run only
+[when needed](docs/how-it-works.md#when-evals-run)) against the live Claude Code CLI and
 Anthropic API, commits the run's summaries and report under `results/` on the
 `persistent/eval-results` branch, and regenerates `badges/workflow-path-audit.json` with `scripts/make_badge.py` — a
 [shields.io endpoint badge](https://shields.io/badges/endpoint) whose message

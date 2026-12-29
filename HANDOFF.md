@@ -10,6 +10,7 @@ This file restates none of their numbers.
 | --- | --- |
 | What the system does | [docs/how-it-works.md](docs/how-it-works.md) |
 | What runs when | [docs/workflows.md](docs/workflows.md) |
+| When evals run | [docs/how-it-works.md, "When evals run"](docs/how-it-works.md#when-evals-run) |
 | Which models run | [evals/roster.yml](evals/roster.yml) |
 | The allowance for eval runs | [evals/budget.yml](evals/budget.yml) |
 | When a skill or section is kept, removed, paused or re-checked | [docs/rules.md](docs/rules.md) |
