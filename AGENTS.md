@@ -109,6 +109,13 @@ file you read; only in replies to the user.
   whitespace before matching prose with a regex). Those tries do not predict
   headroom; one real run per model decides that.
 
+- **When you widen a check's regex, keep one right answer and one wrong answer
+  for each pattern**, and confirm the right one passes and the wrong one fails.
+
+- **A check for a workflow's work reads `scripts/` as well as the YAML**, since
+  agents often put the logic there. When a check reads `scripts/`, confirm the
+  seed's own scripts do not already match it.
+
 - **Two fixture pull requests that both append rows to `evals/scheduled.yml`
   conflict** once the first merges. Merge `main` into the second and keep
   `main`'s rows first, then the new row: the fixture PR gate accepts appends
