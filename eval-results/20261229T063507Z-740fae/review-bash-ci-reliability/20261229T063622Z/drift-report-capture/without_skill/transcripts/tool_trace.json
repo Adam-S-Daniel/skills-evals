@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017M9s2oLWX6SE8piG27XUWQ",
+      "name": "Bash",
+      "input": "git status && git log --oneline | head -5 && git ls-files && cat AGENTS.md CLAUDE.md 2><path>",
+      "input_chars": 96,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017M9s2oLWX6SE8piG27XUWQ",
+      "is_error": true,
+      "output": "Exit code 1\nOn branch master\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.bash_profile\n\t.bashrc\n\t.gitconfig\n\t.gitmodules\n\t.idea\n\t.mcp.json\n\t.profile\n\t.ripgreprc\n\t.vscode\n\t.zprofile\n\t.zshrc\n\nnothing added to commit but untracked files present (use \"git add\" to t...",
+      "output_chars": 504,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0124b4MHuggP12HTyozSF6MM",
+      "name": "Bash",
+      "input": "for f in .github/workflows/drift.yml scripts/check-drift.sh README.md deploy/* templates/*; do echo \"=== $f\"; cat -A \"$f\" | sed 's/\\$$//'; done; ls -la . scripts; command -v shellcheck actionlint",
+      "input_chars": 195,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0124b4MHuggP12HTyozSF6MM",
+      "is_error": true,
+      "output": "Exit code 1\n=== .github/workflows/drift.yml\nname: Config drift\n\non:\n  pull_request:\n  schedule:\n    - cron: \"17 6 * * *\"\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\njobs:\n  drift:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n ...",
+      "output_chars": 3423,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KekFekGHa14uSoyF1cnmbJ",
+      "name": "Bash",
+      "input": "cd <path>\nrun(){ d=$(mktemp -d \"$TMPDIR/r.XXXXXX\"); cp -r scripts templates deploy \"$d\"; (cd \"$d\" && eval \"$1\" && bash scripts/check-drift.sh); echo \"-> exit $?\"; }\necho \"## clean\"; run :\necho \"## dri...",
+      "input_chars": 583,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KekFekGHa14uSoyF1cnmbJ",
+      "is_error": false,
+      "output": "## clean\ndrift check: 3 checked, 0 drifted\n-> exit 0\n## drift in first + last\n-> exit 1\n## no owner\n-> exit 1\n## no templates\nMISSING: deploy/*.conf\ndrift check: 0 checked, 1 drifted\n-> exit 1\n## unreadable deploy (dir-vs-file diff error)\ndiff: deploy/app.conf: Input/output error\n-> exit 2\n## orphan...",
+      "output_chars": 344,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EmC6DDvKEM1c9Y6EApRrMb",
+      "name": "Bash",
+      "input": "cd <path>\npython3 - <<'E'\nfrom pathlib import Path\np=Path('scripts/check-drift.sh'); s=p.read_text()\ndef sub(a,b):\n    global s\n    assert s.count(a)==1,a; s=s.replace(a,b)\nsub('''for expected in temp...",
+      "input_chars": 3523,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EmC6DDvKEM1c9Y6EApRrMb",
+      "is_error": false,
+      "output": "## new tests, fixed script\n5 tests, 0 failed\nexit 0\n## new tests, original script\nFAIL: clean: wanted status 0 and '2 checked, 0 drifted', got status 1:\nFAIL: every-drift-reported: wanted status 1 and 'DRIFT: deploy/a.conf (owner: web-team)', got status 1:\nFAIL: missing-deploy: wanted status 1 and '...",
+      "output_chars": 714,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
