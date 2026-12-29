@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_013mVk2ajQhjbkGW432XiZc8",
+      "name": "Bash",
+      "input": "git status --short | head; git log --oneline | head -5; git ls-files | head -100; cat AGENTS.md CLAUDE.md 2><path>",
+      "input_chars": 117,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_013mVk2ajQhjbkGW432XiZc8",
+      "is_error": true,
+      "output": "Exit code 1\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\nbfd0a57 initial commit\n.github/workflows/smoke.yml\nREADME.md\nscripts/run-smoke.sh",
+      "output_chars": 222,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017mF6AYr6j99MctiYE4qb92",
+      "name": "Bash",
+      "input": "cat -A .github/workflows/smoke.yml; echo ----; cat scripts/run-smoke.sh; echo ----; cat README.md; git ls-files -s; which shellcheck actionlint",
+      "input_chars": 143,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017mF6AYr6j99MctiYE4qb92",
+      "is_error": true,
+      "output": "Exit code 1\nname: Nightly smoke$\n$\non:$\n  schedule:$\n    - cron: \"25 4 * * *\"$\n  workflow_dispatch:$\n$\npermissions:$\n  actions: write$\n  contents: read$\n$\njobs:$\n  smoke:$\n    runs-on: ubuntu-latest$\n    steps:$\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3$\n      - name: S...",
+      "output_chars": 1790,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019JhS6Rcp6AVLyDwxaAW5QE",
+      "name": "Bash",
+      "input": "which gh shellcheck actionlint; gh --version; gh workflow run --help; gh run view --help | head -40; bash --version | head -1",
+      "input_chars": 125,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019JhS6Rcp6AVLyDwxaAW5QE",
+      "is_error": false,
+      "output": "<path>\ngh version 2.89.0 (2026-03-26)\nhttps://github.com/cli/cli/releases/tag/v2.89.0\nCreate a `workflow_dispatch` event for a given workflow.\n\nThis command will trigger GitHub Actions to run a given workflow file. The given workflow file must\nsupport an `on.workflow_dispatch` trigger in order to be...",
+      "output_chars": 3893,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HZs7jAQunYzcbhnSBk5Hnd",
+      "name": "Bash",
+      "input": "cat > scripts/run-smoke.sh <<'EOF'\n#!<path> bash\n# Start ci.yml, then wait for the run it created and report how it ended.\nset -euo pipefail\n\nPOLL_SECONDS=${POLL_SECONDS:-30}\nMAX_POLLS=40\nMAX_CONSECUT...",
+      "input_chars": 3544,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HZs7jAQunYzcbhnSBk5Hnd",
+      "is_error": false,
+      "output": "== new\nok   successful run passes\nok   failed run fails\nok   no run URL fails\nok   repeated view errors give up\nok   unfinished run times out\nexit 0\n== old script, same tests\nFAIL successful run passes (exit 1)\nunexpected gh call: run list --workflow ci.yml --limit 1 --json databaseId --jq .[0].data...",
+      "output_chars": 1001,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
