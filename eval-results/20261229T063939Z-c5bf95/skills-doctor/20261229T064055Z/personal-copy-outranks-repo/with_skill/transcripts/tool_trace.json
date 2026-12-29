@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01C9cfv4k5WTKSBszxpdyLRj",
+      "name": "Bash",
+      "input": "cd <path>; git status --short; git log --oneline | head; find . -path ./.git -prune -o \\( -type f -o -type l \\) -printf '%y %p -> %l  %s\\n' | sort",
+      "input_chars": 173,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01C9cfv4k5WTKSBszxpdyLRj",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n43382a7 initial commit\nc ./.bash_profile ->   0\nc ./.bashrc ->   0\nc ./.gitconfig ->   0\nc ./.gitmodules ->   0\nc ./.idea ->   0\nc ./.mcp.json ->   0\nc ./.profil...",
+      "output_chars": 663,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015DGCYgbR1jZAnYPLnoFMsd",
+      "name": "Bash",
+      "input": "cd <path>; for f in README.md repo/dot-claude/skills/release-notes/SKILL.md repo/skills.lock session/skills/.skills-bootstrap-installed.json session/skills/release-notes/SKILL.md session/skills/writin...",
+      "input_chars": 392,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015DGCYgbR1jZAnYPLnoFMsd",
+      "is_error": false,
+      "output": "===== README.md =====\n# Session capture \u2014 cloud session on example-app, 2026-10-14\n\nCopied out of the container so the delivery question can be answered after it\nwas gone.\n\n- `session/skills/` \u2014 the personal skill store (`<path>`) as it\n  stood, including the bootstrap hook's install record.\n- `repo...",
+      "output_chars": 3734,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01D7tBJ23MThzdn41Mwdk5AC",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:skills-doctor",
+      "input_chars": 34,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01D7tBJ23MThzdn41Mwdk5AC",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:skills-doctor",
+      "output_chars": 51,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Cgkop984xvJEQxPWHL8SYb",
+      "name": "Bash",
+      "input": "cd <path>; S=<path>\nCLAUDE_CODE_ENTRYPOINT=remote CLAUDE_CODE_REMOTE_SESSION_ID=session_00000000example python3 -I -B $S/scripts/check_provenance.py --lock repo/skills.lock --skills-dir session/skills...",
+      "input_chars": 515,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Cgkop984xvJEQxPWHL8SYb",
+      "is_error": false,
+      "output": "provenance: 2 on disk, 1 hook-installed, 1 unattributed, 0 not in the store \u2014 record present \u2014 surface ephemeral \u2014 1 finding\n\nRECORD   session/skills/.skills-bootstrap-installed.json\n  present \u2014 1 install(s) recorded. The rows below are the hook's own account\n  of what it wrote, not an inference fro...",
+      "output_chars": 2738,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014x1X19MoKmYeaPdFLJpwcp",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 45,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WnJRQeG2x4fHBoTw2mAYti",
+      "name": "Bash",
+      "input": "cd <path>; git diff --stat; git status --short --untracked-files=all",
+      "input_chars": 95,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014x1X19MoKmYeaPdFLJpwcp",
+      "is_error": false,
+      "output": "File created successfully at: <path> (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 141,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WnJRQeG2x4fHBoTw2mAYti",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n?? FINDINGS.md",
+      "output_chars": 153,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
