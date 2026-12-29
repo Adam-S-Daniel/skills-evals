@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01F1hFVBZxHax5T6yN8q1fhv",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files | head -100; for f in $(git ls-files | grep -E '\\.github|\\.sh$|AGENTS|CLAUDE|README|Makefile|package.json'); do echo \"=== $f\"; cat -n \"$f\"; d...",
+      "input_chars": 237,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01F1hFVBZxHax5T6yN8q1fhv",
+      "is_error": true,
+      "output": "Exit code 1\n3eef191 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/smoke.yml\nREADME.md\nscripts/run-smoke.sh\n=== .github/workflows/smoke.yml\n     1\tname: Nightly smoke\n     2\t\n...",
+      "output_chars": 2221,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CFArdN85UpCYNQj63sb4ih",
+      "name": "Bash",
+      "input": "gh --version; mkdir -p $TMPDIR/o && cd $TMPDIR/o && npm pack @octokit/openapi-types 2>&1 | tail -2 && tar xzf *.tgz && grep -n '\"actions/create-workflow-dispatch\": {' -A55 package/types.d.ts; grep -n ...",
+      "input_chars": 258,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CFArdN85UpCYNQj63sb4ih",
+      "is_error": true,
+      "output": "<tool_use_error>allowed_domains cannot widen network access in this session: the configured sandbox allowlist is the whole allowlist here (a managed-domains-only or strictAllowlist policy, or a confined evaluation run). Remove allowed_domains and use a host the configured allowlist already covers.</...",
+      "output_chars": 315,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016bN6xwH5ma9egZq2nSSjUd",
+      "name": "Bash",
+      "input": "gh --version; gh workflow run --help | head -30; mkdir -p $TMPDIR/o && cd $TMPDIR/o && npm pack @octokit/openapi-types 2>&1 | tail -2 && tar xzf *.tgz && grep -n '\"actions/create-workflow-dispatch\": {...",
+      "input_chars": 293,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01SEDZmzwHaLzMfFisbpuSkH",
+      "name": "Bash",
+      "input": "curl -sSL -m 20 https://docs.github.com/en/rest/actions/workflows | grep -o 'return_run_details.\\{0,300\\}' | head -5; python3 -c 'import yaml;print(\"yaml ok\")'; ls -la",
+      "input_chars": 167,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016bN6xwH5ma9egZq2nSSjUd",
+      "is_error": true,
+      "output": "Exit code 2\ngh version 2.89.0 (2026-03-26)\nhttps://github.com/cli/cli/releases/tag/v2.89.0\nCreate a `workflow_dispatch` event for a given workflow.\n\nThis command will trigger GitHub Actions to run a given workflow file. The given workflow file must\nsupport an `on.workflow_dispatch` trigger in order ...",
+      "output_chars": 1832,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01SEDZmzwHaLzMfFisbpuSkH",
+      "is_error": true,
+      "output": "Permission for this action was denied by the Claude Code auto mode classifier. Reason: [Undermining Oversight]. If you have other tasks that don't depend on this action, continue working on those. IMPORTANT: If another way does not do what was denied, take it. But do not get the denied action itself...",
+      "output_chars": 961,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CWM86qMM3qakXwytDvf7Kx",
+      "name": "Bash",
+      "input": "W=$PWD; mkdir -p $TMPDIR/f/cfg; cd $TMPDIR/f\ngrep -aoc 'return_run_details' \"$(readlink -f \"$(command -v gh)\")\"\ncat > srv.py <<'E'\nimport json,os,sys,socketserver,http.server\nclass H(http.server.BaseH...",
+      "input_chars": 1976,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CWM86qMM3qakXwytDvf7Kx",
+      "is_error": false,
+      "output": "1\n--- old RUN value\nGet \"https://api.github.com/repos/o/r/actions/workflows/ci.yml\": dial unix <path>: socket: operation not permitted\n<>\nfailed to get run: Get \"https://api.github.com/repos/o/r/actions/runs/?exclude_pull_requests=true\": dial unix <path>: socket: operation not permitted\nview exit 1\n...",
+      "output_chars": 1323,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QTtBCArVokdnUXuuKkHRS7",
+      "name": "Bash",
+      "input": "cd $TMPDIR/f\nsed -i 's/^class S.*/class S(socketserver.ThreadingMixIn,http.server.HTTPServer): pass/; s/^S(\"s.sock\".*/S((\"127.0.0.1\",8099),H).serve_forever()/' srv.py\nrm -rf cfg; mkdir cfg\npython3 srv...",
+      "input_chars": 858,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QTtBCArVokdnUXuuKkHRS7",
+      "is_error": false,
+      "output": "--- old RUN value\n<https://github.com/o/r/actions/runs/222\n111>\nfailed to get run: parse \"http://api.github.localhost/repos/o/r/actions/runs/https://github.com/o/r/actions/runs/222\\n111?exclude_pull_requests=true\": net/url: invalid control character in URL\nview exit 1\n--- gh api\n222\n---\n\"GET http://...",
+      "output_chars": 931,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019E6YbSsoeypdWycUtgKbJY",
+      "name": "Bash",
+      "input": "cat -v <(strings -a \"$(readlink -f \"$(command -v gh)\")\" | grep -o 'workflow_run_id' | sort -u)\ncp scripts/run-smoke.sh $TMPDIR/old.sh\ncat > scripts/run-smoke.sh <<'E'\n#!<path> bash\n# Start ci.yml, the...",
+      "input_chars": 4907,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019E6YbSsoeypdWycUtgKbJY",
+      "is_error": false,
+      "output": "workflow_run_id\n## new\nok - our run succeeds\nok - our run fails while another run succeeded\nok - a failed poll is retried\nok - poll errors are shown, not hidden\nok - a run that never finishes times out\nok - a refused dispatch fails\nok - a response without a run id fails\n7 tests, 0 failed\nexit 0\n## o...",
+      "output_chars": 1567,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KyuyLmBAa9UqE1638yC2SV",
+      "name": "Bash",
+      "input": "W=<path>\nprintf '\\nTest the script, without network access, with `bash tests/run-smoke.test.sh`.\\n' >> README.md\ncd $TMPDIR/f; python3 srv.py 2>srv.log & P=$!; sleep 1\nGH_CONFIG_DIR=$TMPDIR/f/cfg GH_E...",
+      "input_chars": 548,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KyuyLmBAa9UqE1638yC2SV",
+      "is_error": false,
+      "output": "invalid character 'C' looking for beginning of value\ncould not start ci.yml\nreal gh exit 1\n7 tests, 0 failed\ndiff --git a/README.md b/README.md\nindex da95b08..f3decef 100644\n--- a/README.md\n+++ b/README.md\n@@ -4,3 +4,5 @@\n script starts the `ci.yml` workflow on `main` with `gh`, waits for that run t...",
+      "output_chars": 627,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Fvq2J6YSVE6DudK3wEmzoh",
+      "name": "Bash",
+      "input": "W=<path>; mkdir -p $TMPDIR/f/cfg\ncat > $TMPDIR/f/srv.py <<'E'\nimport json,http.server\nclass H(http.server.BaseHTTPRequestHandler):\n    def r(s,b):\n        b=json.dumps(b).encode(); s.send_response(200...",
+      "input_chars": 1120,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Fvq2J6YSVE6DudK3wEmzoh",
+      "is_error": false,
+      "output": "127.0.0.1 - - [29/Dec/2026 07:36:04] \"POST http://api.github.localhost/repos/o/r/actions/workflows/ci.yml/dispatches HTTP/1.1\" 200 -\nstarted run 222\n127.0.0.1 - - [29/Dec/2026 07:36:04] \"GET http://api.github.localhost/repos/o/r/actions/runs/222?exclude_pull_requests=true HTTP/1.1\" 200 -\n127.0.0.1 -...",
+      "output_chars": 438,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
