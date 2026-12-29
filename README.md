@@ -49,6 +49,9 @@ evals/
     duplicate-required-reporter/  # a stub and a real workflow both reporting one required check
     gate-skips-real-work/  # a required-check gate that must follow renames, non-ASCII names and pushes
     trigger-read-by-tests/  # a removed trigger that four test modules still read
+  pinning-github-actions/  # A/B eval, Class A: the lockfile and full-SHA pin forms
+    lockfile-repo/         # a new workflow in a repo with actions.lock
+    new-workflow/          # a new workflow in a SHA-pinned repo, annotated tags and a reusable call
   github-actions-sha-pinning/  # A/B eval, Class A: SHA-pinning + the cms-platform tag carve-out
     fixture.yaml           # prompt, PINS.md-bound objective checks, judge rubric
     seed/                  # a repo with third-party actions + a cms-platform ref pinned by tag

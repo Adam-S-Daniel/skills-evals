@@ -145,3 +145,7 @@ fixtures:
     reason: "The skill is being deleted: Adam chose on 2026-12-28 to remove it everywhere, and the deletion waits for the guidance merge window on 2027-01-04 (skills-evals#1566). An edit to its text that day restarted its evidence, so the planner had begun measuring it again; no result can change the decision."
   - path: evals/workflow-path-audit/trigger-read-by-tests
     reason: "The skill is being deleted: Adam chose on 2026-12-28 to remove it everywhere, and the deletion waits for the guidance merge window on 2027-01-04 (skills-evals#1566). An edit to its text that day restarted its evidence, so the planner had begun measuring it again; no result can change the decision."
+  - path: evals/pinning-github-actions/lockfile-repo
+    reason: "Isolation pair with no context: its runs cannot pool (ADR 0012); convert with a context before scheduling."
+  - path: evals/pinning-github-actions/new-workflow
+    reason: "Isolation pair with no context: its runs cannot pool (ADR 0012); convert with a context before scheduling."
