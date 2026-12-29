@@ -41,7 +41,7 @@ PURPOSES = ("removal", "rewrite")
 TIERS = ("opus", "sonnet")
 WEEK = timedelta(days=7)
 POLICY_KEYS = {"mode", "weekly_points", "request_days", "credit_first_days", "new_model"}
-NEW_MODEL_KEYS = {"tiers", "seated_from", "weekly_points", "min_days_left", "setup_fixture",
+NEW_MODEL_KEYS = {"tiers", "seated_from", "raised_points", "min_days_left", "setup_fixture",
                   "skills_at_a_time", "compare_after_days"}
 REQUEST_KEYS = {"purpose", "asked_on", "reason", "link"}
 NAME_RE = re.compile(r"[a-z0-9][a-z0-9-]{0,63}")
@@ -58,7 +58,7 @@ class OnDemandError(Exception):
 class NewModelPolicy:
     tiers: tuple[str, ...]
     seated_from: datetime
-    weekly_points: float
+    raised_points: float
     min_days_left: int
     setup_fixture: str
     skills_at_a_time: int
@@ -109,7 +109,7 @@ def _read(path: Path, name: str) -> dict:
     return doc
 
 
-def _whole(doc: dict, key: str, low: int, high: int) -> int:
+def _whole(doc: dict, low: int, high: int, key: str) -> int:
     value = doc[key]
     if not isinstance(value, int) or isinstance(value, bool) or not low <= value <= high:
         raise OnDemandError(f"on-demand.yml: {key} must be a whole number, {low} to {high}")
@@ -153,22 +153,22 @@ def load_policy(root: Path = REPO_ROOT) -> Policy:
     except budget.BudgetError as exc:
         raise OnDemandError(f"on-demand.yml: the loop's own cap is unreadable ({exc})") from exc
     weekly = _points(doc, "weekly_points", cap)
-    raised = _points(new, "weekly_points", cap)
+    raised = _points(new, "raised_points", cap)
     if raised < weekly:
-        raise OnDemandError("on-demand.yml: new_model.weekly_points is below weekly_points")
-    request_days = _whole(doc, "request_days", 1, 90)
-    compare = _whole(new, "compare_after_days", 7, 89)
+        raise OnDemandError("on-demand.yml: new_model.raised_points is below weekly_points")
+    request_days = _whole(doc, 1, 90, "request_days")
+    compare = _whole(new, 7, 89, "compare_after_days")
     if compare >= request_days:
         raise OnDemandError("on-demand.yml: compare_after_days must be under request_days, "
                             "or the comparison is never filed")
     return Policy(
         mode=doc["mode"], weekly_points=weekly,
         request_days=request_days,
-        credit_first_days=_whole(doc, "credit_first_days", 0, 14),
+        credit_first_days=_whole(doc, 0, 14, "credit_first_days"),
         new_model=NewModelPolicy(
-            tiers=tuple(tiers), seated_from=seated, weekly_points=raised,
-            min_days_left=_whole(new, "min_days_left", 1, 7), setup_fixture=fixture,
-            skills_at_a_time=_whole(new, "skills_at_a_time", 1, 50),
+            tiers=tuple(tiers), seated_from=seated, raised_points=raised,
+            min_days_left=_whole(new, 1, 7, "min_days_left"), setup_fixture=fixture,
+            skills_at_a_time=_whole(new, 1, 50, "skills_at_a_time"),
             compare_after_days=compare))
 
 
@@ -262,7 +262,7 @@ def new_models(policy: Policy, root: Path = REPO_ROOT) -> list[NewModel]:
 def weekly_limit(policy: Policy, models: list[NewModel], now: datetime) -> float:
     """The points evals may use in `now`'s account week."""
     raised = any(m.in_week(now) for m in models)
-    return policy.new_model.weekly_points if raised else policy.weekly_points
+    return policy.new_model.raised_points if raised else policy.weekly_points
 
 
 def recent_models(policy: Policy, models: list[NewModel], now: datetime) -> list[NewModel]:

@@ -441,6 +441,9 @@ UNITS_PERCENTILE = 0.75
 IMPROVE_MODES = ("improve", "guidance-improve")
 #: The fire modes that are not evals: the on-demand limit leaves them out.
 OTHER_MODES = ("draft", "scaffold")
+#: Their fire runs' titles (routine-eval-fire.yml `run-name`). A draft fire has
+#: no target, so `improve_outcomes.parse_title` reads none of its titles.
+OTHER_TITLE_RE = re.compile(rf"Fire eval routine: (?:{'|'.join(OTHER_MODES)})(?:\s|$)")
 #: Adam's improve share of the weekly cap (#572, 2026-11-02): the same 0.20
 #: plan_week.SHARES gives the improve band, but there it is a share of the
 #: room left in one sweep, and here of weekly_cap as configured, for the
@@ -1559,8 +1562,7 @@ def on_demand_used(tree: Path, limits: dict, now: datetime, rows: list) -> float
     second allowance. Draft and scaffold fires are not evals and are left out."""
     since = account_week.scheduled_week_start(now)
     evals = [row for row in rows if isinstance(row, dict)
-             and (improve_outcomes.parse_title(row.get("display_title")) or {}).get("mode")
-             not in OTHER_MODES]
+             and not OTHER_TITLE_RE.match(str(row.get("display_title") or ""))]
     started = eval_fire_starts(evals, now, since)
     improve = improve_counts(rows, now, since)
     recent = sum(1 for start in started if start >= now - PENDING_FULL_HOLD)

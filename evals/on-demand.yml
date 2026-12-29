@@ -11,7 +11,7 @@
 #       continuous  All of that runs again, as before 2026-12-29.
 #
 # STANDING APPROVAL (Adam, 2026-12-29, 2:09 PM ET, "Run within the weekly
-# limit"): evals inside `weekly_points` (`new_model.weekly_points` in a new
+# limit"): evals inside `weekly_points` (`new_model.raised_points` in a new
 # model's one week) run without asking him first. Any other metered job above
 # 1 point still needs his yes. The loop's 25% (evals/budget.yml `weekly_cap`)
 # is above both limits and never rises for either.
@@ -37,7 +37,7 @@ new_model:
   # A model seated before this is not new.
   seated_from: "2026-12-29T00:00:00Z"
   # The limit for that model's one account week, instead of `weekly_points`.
-  weekly_points: 15
+  raised_points: 15
   # That week is the one the model was seated in when at least this many days
   # of it are left, else the next one.
   min_days_left: 4

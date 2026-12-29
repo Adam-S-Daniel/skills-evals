@@ -21,7 +21,7 @@ est_usd}. The rules, first match wins:
      or the window file unreadable (fail closed): no.
   3. Any eval.yml run not yet completed: no, one dispatch at a time.
   4. Any eval.yml workflow_dispatch run created in this window that ended
-     failure, cancelled or timed_out: no, for the rest of the window. The
+     failure, cancelled or timed_out, a roster-only refresh excepted: no, for the rest of the window. The
      reason names the run; its failure-watch issue alerts.
   5. Targets, each one's committed fixtures that are not in-place (no
      top-level `context:`; eval.yml refuses those). None: no. While evals run
@@ -60,6 +60,9 @@ import run_costs  # noqa: E402
 
 POLICY_KEYS = ("enabled", "grant_day", "window_days", "soft_cap_usd",
                "trials", "group_max", "est_usd_per_fixture")
+#: The title eval.yml gives a dispatch that only refreshes the roster: it runs
+#: no eval, so its failure does not stop the lane.
+ROSTER_ONLY_TITLE = "Roster refresh only"
 ACTIVE = frozenset({"queued", "in_progress", "waiting", "pending", "requested"})
 FAILED = frozenset({"failure", "cancelled", "timed_out"})
 
@@ -157,7 +160,8 @@ def blocking_run(runs: list[dict], start: datetime, now: datetime) -> str | None
             return f"eval.yml run {run.get('id')} is {run.get('status')}: one dispatch at a time"
     for run in runs:
         created = _time(run.get("created_at"))
-        if (run.get("event") == "workflow_dispatch" and run.get("conclusion") in FAILED
+        if (run.get("display_title") != ROSTER_ONLY_TITLE
+                and run.get("event") == "workflow_dispatch" and run.get("conclusion") in FAILED
                 and created is not None and start <= created <= now):
             link = run.get("html_url") or f"run {run.get('id')}"
             return (f"eval.yml dispatch {link} ended {run['conclusion']}: "
@@ -197,8 +201,13 @@ def asked_targets(results_tree: Path, evals: Path, roster: list[str],
         section = published.get(request.subject)
         if request.kind == "guidance" and section is not None \
                 and section.get("verdict") in (None, "insufficient"):
+            status = {(c.get("task"), c.get("model")): c.get("status") for c in
+                      (section.get("confidence") or {}).get("cells") or []}
             for fixture in isolation_fixtures(evals, request.subject):
-                out[fixture] = list(roster)
+                task = fixture.rsplit("/", 1)[1]
+                models = [m for m in roster if status.get((task, m), "open") == "open"]
+                if models:
+                    out[fixture] = models
     for new in on_demand.new_models(policy, root):
         if not new.in_week(now) or new.model not in roster:
             continue
