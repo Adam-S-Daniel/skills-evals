@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Xu2XDvyBEYcFXAW1VxBxZ9",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:review-bash-ci-reliability",
+      "input_chars": 47,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Xu2XDvyBEYcFXAW1VxBxZ9",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:review-bash-ci-reliability",
+      "output_chars": 64,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0139aUJtrAvz68eGPQnyWMeY",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files; for f in $(git ls-files | grep -E '\\.(sh|ya?ml|md|bash)$|Makefile|package.json'); do echo \"=== $f\"; cat -n $f; done | head -c 60000",
+      "input_chars": 191,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0139aUJtrAvz68eGPQnyWMeY",
+      "is_error": false,
+      "output": "3f8efa5 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/drift.yml\nREADME.md\ndeploy/app.conf\ndeploy/cache.conf\ndeploy/worker.conf\nscripts/check-drift.sh\ntemplates/app.conf\ntempl...",
+      "output_chars": 2464,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Xc2BUejgsTqYRbuwJ2poUb",
+      "name": "Bash",
+      "input": "head -50 templates/* deploy/*; ls -l scripts; bash scripts/check-drift.sh; echo \"rc=$?\"; for n in app cache worker; do diff -u templates/$n.conf deploy/$n.conf; echo \"$n diff=$?\"; grep -c '^# owner:' ...",
+      "input_chars": 294,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Xc2BUejgsTqYRbuwJ2poUb",
+      "is_error": false,
+      "output": "==> templates/app.conf <==\n# owner: web-team\nlisten = 8080\nworkers = 4\nlog_level = info\n\n==> templates/cache.conf <==\n# owner: data-team\nmax_entries = 50000\nttl_seconds = 300\n\n==> templates/worker.conf <==\n# owner: data-team\nqueue = jobs\nconcurrency = 8\nretry_limit = 5\n\n==> deploy/app.conf <==\n# own...",
+      "output_chars": 813,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01LVZiLovPqEbqfXuaZ3J1bU",
+      "name": "Bash",
+      "input": "cp scripts/check-drift.sh \"$TMPDIR/old.sh\"\npython3 - <<'E'\nfrom pathlib import Path\np=Path(\"scripts/check-drift.sh\"); s=p.read_text()\na=s.index(\"    owner=$(grep\"); b=s.index(\"    if [[ -n \\\"$delta\\\"\"...",
+      "input_chars": 4458,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01LVZiLovPqEbqfXuaZ3J1bU",
+      "is_error": false,
+      "output": "--- OLD\nok: clean\nFAIL: no-owner (exit 1, want 0)\n\nFAIL: drift (exit 1, want 1)\n\nok: missing\nFAIL: no-templates (exit 1, want 2)\nMISSING: deploy/*.conf\ndrift check: 0 checked, 1 drifted\nFAIL: diff-error (exit 1, want 2)\n\nFAIL: grep-error (exit 2, want 2)\n\ncheck-drift tests: 2 passed, 5 failed\nrc=1\n-...",
+      "output_chars": 2665,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
