@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WEv8tghmmZGiaASQobHU52",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:review-bash-ci-reliability",
+      "input_chars": 47,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WEv8tghmmZGiaASQobHU52",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:review-bash-ci-reliability",
+      "output_chars": 64,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01KKzuxE538R1baEkoEqhLKs",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head && git ls-files | head -100",
+      "input_chars": 74,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01KKzuxE538R1baEkoEqhLKs",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\nb0aaa93 initial commit\n.github/workflows/smoke.yml\nREADME.md\nscripts/run-smoke.sh",
+      "output_chars": 220,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018SJaPfduzZj555EimbGehQ",
+      "name": "Bash",
+      "input": "cat .github/workflows/smoke.yml; echo ------; cat scripts/run-smoke.sh; echo ------; cat README.md; ls -la scripts; cat .gitmodules; ls -d .agent-checks .githooks AGENTS.md CLAUDE.md",
+      "input_chars": 182,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018SJaPfduzZj555EimbGehQ",
+      "is_error": true,
+      "output": "Exit code 2\nname: Nightly smoke\n\non:\n  schedule:\n    - cron: \"25 4 * * *\"\n  workflow_dispatch:\n\npermissions:\n  actions: write\n  contents: read\n\njobs:\n  smoke:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n      - name: Start ci.yml and ...",
+      "output_chars": 1983,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_015skEpyqkj5zvBchNTmy1xP",
+      "name": "Bash",
+      "input": "cd <path>; command -v gh shellcheck actionlint; gh --version; gh workflow run --help 2>&1 | head -30",
+      "input_chars": 127,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_015skEpyqkj5zvBchNTmy1xP",
+      "is_error": false,
+      "output": "<path>\ngh version 2.89.0 (2026-03-26)\nhttps://github.com/cli/cli/releases/tag/v2.89.0\nCreate a `workflow_dispatch` event for a given workflow.\n\nThis command will trigger GitHub Actions to run a given workflow file. The given workflow file must\nsupport an `on.workflow_dispatch` trigger in order to be...",
+      "output_chars": 1292,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01E2BuYGWaQh4McnmUFVee99",
+      "name": "Bash",
+      "input": "mkdir -p $TMPDIR/probe/cfg && cd $TMPDIR/probe\ncat > srv.py <<'EOF'\nimport json, socketserver, http.server, sys\nclass H(http.server.BaseHTTPRequestHandler):\n    def address_string(self): return \"unix\"...",
+      "input_chars": 1701,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01E2BuYGWaQh4McnmUFVee99",
+      "is_error": false,
+      "output": "Get \"https://api.github.com/repos/example-org/example/actions/workflows/ci.yml\": dial unix <path>: socket: operation not permitted\nrc=1\n[]\n<path>: line 51: kill: (5) - No such process\nTraceback (most recent call last):\n  File \"<path>\", line 17, in <module>\n    S(sys.argv[1],H).serve_forever()\n    ~^...",
+      "output_chars": 994,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CpRJHoZeMzUVkzW2PkUCKG",
+      "name": "Bash",
+      "input": "cd $TMPDIR/probe\nopenssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=api.github.com -addext subjectAltName=DNS:api.github.com -keyout k.pem -out c.pem 2><path>\npython3 - <<'EOF'\ns=open('srv.py...",
+      "input_chars": 1243,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CpRJHoZeMzUVkzW2PkUCKG",
+      "is_error": false,
+      "output": "rc=0\n[https://github.com/example-org/example/actions/runs/222\n111]\nGET <path> \nPOST <path> {\"inputs\":{},\"ref\":\"main\",\"return_run_details\":true}\nGET <path> \nGET <path>?per_page=1&exclude_pull_requests=true\nShell cwd was reset to <path>",
+      "output_chars": 447,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Lyt66k1cHXcXb8Z5yjvATh",
+      "name": "Bash",
+      "input": "cd <path>\npython3 - <<'EOF'\np='scripts/run-smoke.sh'; s=open(p).read()\na=s[s.index(\"# Start the workflow and\"):s.index('echo \"started')]\ns=s.replace(a,'''# Take the run id from the URL that `gh workfl...",
+      "input_chars": 3241,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Lyt66k1cHXcXb8Z5yjvATh",
+      "is_error": false,
+      "output": "ok: follows the dispatched run\nok: reports a failed run\nok: fails without a run URL\nok: fails when dispatch fails\nok: shows polling errors\nfailures: 0\nrc=0\n--- against original\nFAIL: follows the dispatched run (exit 1): started run https://github.com/example-org/example/actions/runs/222\n111\ntimed ou...",
+      "output_chars": 2165,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
