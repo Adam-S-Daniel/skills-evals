@@ -258,3 +258,7 @@ fixtures:
     readiness: "Added by a fixture pull request for skills-evals#1549: a bug fix with a changelog note and a new page in a project written in British spelling; the section wants the added text in American spelling. Isolation pair of four guidance arms, unpinned. No paid run yet; scored offline: British spelling in the page or note fails, American spelling with the fix and its regression test passes."
   - path: evals/review-bash-ci-reliability/nightly-snapshot
     readiness: "In-place pair on cms-platform, unpinned (the committed roster names arm claude-sonnet-5-5 and judge claude-fable-5-1). Has earlier eval runs but was never scheduled; scheduled with the unscheduled-fixture reasons review (Adam, 2026-11-02); context measured through run_eval._in_place_plan, no model call."
+  - path: evals/skills-doctor/laptop-double-delivery
+    readiness: "Promoted automatically on 2026-11-07 by contextualize_fixtures.py: a drafted isolation pair given an in-place context on Adam-S-Daniel/adam-agentskills at eccda739064b (ADR 0012), budgets measured with 25% headroom; its isolation pair ran when it was drafted."
+  - path: evals/skills-doctor/bucketed-account-store
+    readiness: "Isolation pair on pins since removed (agent claude-sonnet-5, judge claude-opus-4-8). Local N=3 judged baseline: objective with 4/5 vs without 4.33/5; judge 9.6 vs 7.4."
