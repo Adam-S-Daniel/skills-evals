@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01H4k3sRdcvorDEw78uSjCrg",
+      "name": "Bash",
+      "input": "ls -la && git log --oneline | head && find . -path ./.git -prune -o \\( -type f -o -type l \\) -print | head -200",
+      "input_chars": 111,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01H4k3sRdcvorDEw78uSjCrg",
+      "is_error": false,
+      "output": "total 28\ndrwxr-xr-x  6 root root 4096 Dec 29 05:10 .\ndrwx------  6 root root 4096 Dec 29 05:10 ..\ncrw-rw-rw-  1 root root 1, 3 Dec 27 04:24 .bash_profile\ncrw-rw-rw-  1 root root 1, 3 Dec 27 04:24 .bashrc\ndrwxr-xr-x  3 root root 4096 Dec 29 05:10 .claude\ndrwxr-xr-x 13 root root 4096 Dec 29 05:10 .git...",
+      "output_chars": 1270,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Neeok7YCJ3aTNLxqXfH5DH",
+      "name": "Bash",
+      "input": "for f in README.md repo/skills.lock session/skills/.skills-bootstrap-installed.json session/skills/release-notes/SKILL.md repo/dot-claude/skills/release-notes/SKILL.md session/skills/writing-adrs/SKIL...",
+      "input_chars": 326,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Neeok7YCJ3aTNLxqXfH5DH",
+      "is_error": false,
+      "output": "=================== README.md\n# Session capture \u2014 cloud session on example-app, 2026-10-14\n\nCopied out of the container so the delivery question can be answered after it\nwas gone.\n\n- `session/skills/` \u2014 the personal skill store (`<path>`) as it\n  stood, including the bootstrap hook's install record....",
+      "output_chars": 5806,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01BgHbV86vm7bzd5YnWbhU8G",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:skills-doctor",
+      "input_chars": 34,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01BgHbV86vm7bzd5YnWbhU8G",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:skills-doctor",
+      "output_chars": 51,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01JSFh68CMFWc1bQUNdGifDy",
+      "name": "Bash",
+      "input": "S=$(mktemp -d \"$TMPDIR/cap.XXXXXX\") && mkdir \"$S/proj\" \"$S/home\" && cp -r session/skills \"$S/home/skills\" && cp repo/skills.lock \"$S/proj/\" && cp -r repo/dot-claude \"$S/proj/.claude\" && CLAUDE_CODE_EN...",
+      "input_chars": 538,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01JSFh68CMFWc1bQUNdGifDy",
+      "is_error": false,
+      "output": "provenance: 2 on disk, 1 hook-installed, 1 unattributed, 0 not in the store \u2014 record present \u2014 surface ephemeral \u2014 1 finding\n\nRECORD   <path>\n  present \u2014 1 install(s) recorded. The rows below are the hook's own account\n  of what it wrote, not an inference from the filesystem; the integrity column\n  ...",
+      "output_chars": 2853,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_018Mb7x53aUCmq2BFHY2Z5mp",
+      "name": "Write",
+      "input": "<path>",
+      "input_chars": 45,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_018Mb7x53aUCmq2BFHY2Z5mp",
+      "is_error": false,
+      "output": "File created successfully at: <path> (file state is current in your context \u2014 no need to Read it back)",
+      "output_chars": 141,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
