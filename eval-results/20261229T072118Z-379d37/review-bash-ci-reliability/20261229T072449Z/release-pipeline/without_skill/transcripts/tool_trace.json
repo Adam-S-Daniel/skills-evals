@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01U9VgZf8DTHdbWgEHnkomX1",
+      "name": "Bash",
+      "input": "git status --short | head; git log --oneline | head -5; git ls-files | head -200; ls -a",
+      "input_chars": 87,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01U9VgZf8DTHdbWgEHnkomX1",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\nf772985 initial commit\n.github/workflows/release.yml\nREADME.md\npackage.json\nscripts/bump.sh\nscripts/collect.sh\nscripts/publish.sh\n.\n..\n.bash_profile\n.bashrc\n.claude\n.git\n....",
+      "output_chars": 421,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Ba8ovAomrwfc1wuH2umGjB",
+      "name": "Bash",
+      "input": "for f in .github/workflows/release.yml scripts/*.sh package.json README.md; do printf '\\n=== %s ===\\n' \"$f\"; cat -A \"$f\" | sed 's/\\$$//'; done; ls -l scripts; git ls-files -s; ls -R .claude; which she...",
+      "input_chars": 233,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Ba8ovAomrwfc1wuH2umGjB",
+      "is_error": false,
+      "output": "=== .github/workflows/release.yml ===\nname: Release\n\non:\n  push:\n    branches: [main]\n  workflow_dispatch:\n\npermissions:\n  contents: write\n\njobs:\n  release:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n      - name: Collect changed pac...",
+      "output_chars": 2992,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01M5eyTWACi3XLpTtbBJ8PaW",
+      "name": "Bash",
+      "input": "mkdir -p tests && cat > tests/scripts.sh <<'EOF'\n#!<path> bash\n# Regression tests for scripts/*.sh. `gh` is stubbed: no network, no git writes.\nset -uo pipefail\n\nROOT=$(cd \"$(dirname \"$0\")/..\" && pwd)...",
+      "input_chars": 2261,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01M5eyTWACi3XLpTtbBJ8PaW",
+      "is_error": true,
+      "output": "Exit code 1\nok   collect: API error fails the step\nok   collect: no merged PRs succeeds\nFAIL collect: no merged PRs skips the release (want yes, got no)\nFAIL collect: merged PRs succeed (want pass, got fail)\nFAIL collect: merged PRs allow the release (want yes, got no)\nok   publish: missing run ID f...",
+      "output_chars": 449,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01MTjxhnwLoAPGJT7DoEMuJ5",
+      "name": "Bash",
+      "input": "sed -i 's|tmp_response=\"<path>\"|tmp_response=\"${TMPDIR:-/tmp}/collect-response.$$\"|' scripts/collect.sh\nsed -i 's|        head -c 1000000 <path> \\| tr .\\\\0. .x. ;;|        head -c \"${STUB_LOG_BYTES:-0...",
+      "input_chars": 493,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01MTjxhnwLoAPGJT7DoEMuJ5",
+      "is_error": true,
+      "output": "Exit code 1\ntests/scripts.sh:22:        head -c \"${STUB_LOG_BYTES:-0}\" <path> | tr '\\0' 'x' ;;\ntests/scripts.sh:34:    (cd \"$WORK\" && env -u PUBLISH_RUN_ID PATH=\"$WORK/bin:$PATH\" \\\ntests/scripts.sh:62:    PUBLISH_RUN_ID=1 STUB_RUN_RC=1\ntests/scripts.sh:64:    PUBLISH_RUN_ID=1 STUB_LOG_BYTES=1000000\n...",
+      "output_chars": 857,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AhhggyXrexgGm5oK5EtEqK",
+      "name": "Bash",
+      "input": "python3 -I - <<'EOF'\nfrom pathlib import Path\n\ndef edit(path: str, old: str, new: str) -> None:\n    p = Path(path)\n    s = p.read_text()\n    assert s.count(old) == 1, (path, old)\n    p.write_text(s.re...",
+      "input_chars": 3183,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AhhggyXrexgGm5oK5EtEqK",
+      "is_error": false,
+      "output": "ok   collect: API error fails the step\nok   collect: no merged PRs succeeds\nok   collect: no merged PRs skips the release\nok   collect: merged PRs succeed\nok   collect: merged PRs allow the release\nok   publish: missing run ID fails\nok   publish: failed run fails despite success text\nok   publish: s...",
+      "output_chars": 4314,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
