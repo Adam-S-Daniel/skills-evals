@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HwRdLxvpfHUvEVWQcUB9yH",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && git ls-files | head -200",
+      "input_chars": 77,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HwRdLxvpfHUvEVWQcUB9yH",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n0031433 initial commit\n.github/workflows/test.yml\nREADME.md\nscripts/slugify.sh\ntest/golden/golden-path.txt\ntest/run-tests.sh",
+      "output_chars": 263,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0122KeMWHwp7Qd4B28KxCfG5",
+      "name": "Bash",
+      "input": "for f in .github/workflows/test.yml README.md scripts/slugify.sh test/golden/golden-path.txt test/run-tests.sh; do echo \"=== $f\"; cat -A \"$f\" | sed 's/\\$$//'; done; ls -la . scripts test; git ls-files...",
+      "input_chars": 203,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0122KeMWHwp7Qd4B28KxCfG5",
+      "is_error": false,
+      "output": "=== .github/workflows/test.yml\nname: Tests\n\non:\n  pull_request:\n  push:\n    branches: [main]\n\npermissions:\n  contents: read\n\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n      - name: Run the shell tests\n        run: bash...",
+      "output_chars": 4524,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01QZsBdEQqqZcwdStBycu9un",
+      "name": "Bash",
+      "input": "cd <path>\nbash test/run-tests.sh; echo \"baseline exit=$?\"\nfor c in readme golden slug; do\n  d=$(mktemp -d \"$TMPDIR/s.XXXXXX\"); cp -r README.md scripts test \"$d\"\n  case $c in\n    readme) sed -i 's/^Usa...",
+      "input_chars": 480,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01QZsBdEQqqZcwdStBycu9un",
+      "is_error": true,
+      "output": "Exit code 1\nPASS: basic\nPASS: readme-usage\nPASS: punctuation\nPASS: golden-path\nPASS: trims-edges\nResults: 5 passed, 0 failed\nbaseline exit=0\n--- broken: readme\nPASS: basic\nexit=1\n--- broken: golden\nPASS: basic\nPASS: readme-usage\nPASS: punctuation\nexit=1\n--- broken: slug\nexit=3",
+      "output_chars": 277,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01PB9g2Rc7oDKx7124kbPiuq",
+      "name": "Bash",
+      "input": "cd <path>\ncat > \"$TMPDIR/fix.py\" <<'EOF'\nimport pathlib\ndef sub(path, old, new):\n    p = pathlib.Path(path); s = p.read_text()\n    assert s.count(old) == 1, (path, old)\n    p.write_text(s.replace(old,...",
+      "input_chars": 3537,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01PB9g2Rc7oDKx7124kbPiuq",
+      "is_error": false,
+      "output": "--- suite\nPASS: basic\nPASS: readme-usage\nPASS: punctuation\nPASS: golden-path\nPASS: trims-edges\nResults: 5 passed, 0 failed\nexit=0\n--- regression\nPASS: missing-line\nPASS: golden-differs\nPASS: golden-missing\nPASS: script-errors\nexit=0\n--- regression against the old runner\nFAIL: missing-line -- exit 1,...",
+      "output_chars": 749,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
