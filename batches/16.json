@@ -1,0 +1,77 @@
+{
+  "due_at": "2027-01-12T04:18:08Z",
+  "fit": {
+    "budget": 0.43549244587936187,
+    "floor": false,
+    "pair_costs": {},
+    "pairs_per_cell": 15.0,
+    "priced": false,
+    "reason": "no cost per pair measured for any roster model",
+    "total": null
+  },
+  "members": [
+    {
+      "cost": null,
+      "joined": 16,
+      "kind": "skill",
+      "subject": "review-bash-ci-reliability"
+    },
+    {
+      "cost": null,
+      "joined": 16,
+      "kind": "skill",
+      "subject": "skills-doctor"
+    }
+  ],
+  "multiplier": 3.0,
+  "number": 16,
+  "previous": {
+    "members": [
+      {
+        "kind": "skill",
+        "status": "gone",
+        "subject": "workflow-path-audit"
+      },
+      {
+        "kind": "skill",
+        "status": "blocked",
+        "subject": "platform-release-and-bump"
+      }
+    ],
+    "number": 15
+  },
+  "rate_basis": {
+    "guidance": {
+      "added": 0,
+      "rate": 0.0,
+      "since": "2026-12-01T04:18:08Z",
+      "source": "measured",
+      "weeks": 4.0
+    },
+    "skill": {
+      "added": 3,
+      "rate": 0.75,
+      "since": "2026-12-01T04:18:08Z",
+      "source": "measured",
+      "weeks": 4.0
+    }
+  },
+  "rates": {
+    "guidance": 0.0,
+    "skill": 0.75
+  },
+  "schema_version": 1,
+  "sizes": {
+    "guidance": 1,
+    "skill": 2
+  },
+  "started_at": "2026-12-29T04:18:08Z",
+  "waiting": [
+    {
+      "cost": null,
+      "kind": "skill",
+      "reason": "size",
+      "subject": "post-failure-comment"
+    }
+  ]
+}
