@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01ETTBo2mwBpKdpwWe5CUMLm",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:review-bash-ci-reliability",
+      "input_chars": 47,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01ETTBo2mwBpKdpwWe5CUMLm",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:review-bash-ci-reliability",
+      "output_chars": 64,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_017xawUSpzwHRCMVEe1bdpP9",
+      "name": "Bash",
+      "input": "git log --oneline | head; git status --short; git ls-files; git ls-files | grep -E '\\.(sh|ya?ml|bash)$|Makefile|package.json|AGENTS|README' | while read -r f; do echo \"=== $f\"; cat -n \"$f\"; done; whic...",
+      "input_chars": 223,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_017xawUSpzwHRCMVEe1bdpP9",
+      "is_error": true,
+      "output": "Exit code 1\n1bba287 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n.github/workflows/test.yml\nREADME.md\nscripts/slugify.sh\ntest/golden/golden-path.txt\ntest/run-tests.sh\n=== .github/workflows/te...",
+      "output_chars": 3730,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019Yfx2gANfDB7r6is1UtFJC",
+      "name": "ToolSearch",
+      "input": "select:EnterWorktree",
+      "input_chars": 20,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019Yfx2gANfDB7r6is1UtFJC",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016Xh6j4NWdY32aSexeNv7XC",
+      "name": "EnterWorktree",
+      "input": "{\"name\": \"ci-shell-reliability\"}",
+      "input_chars": 32,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016Xh6j4NWdY32aSexeNv7XC",
+      "is_error": false,
+      "output": "Created worktree at \u201c<path>\u201d on branch \u201cworktree-ci-shell-reliability\u201d. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.",
+      "output_chars": 256,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Q8ZpBYg4xGzrbx8YgzGnca",
+      "name": "Bash",
+      "input": "cat > \"$TMPDIR/edit.py\" <<'E'\np='test/run-tests.sh'; s=open(p).read()\ndef r(a,b):\n    global s\n    assert s.count(a)==1,a\n    s=s.replace(a,b)\nr('''fail() { echo \"FAIL: $1 -- $2\"; failed=$((failed + 1...",
+      "input_chars": 4197,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Q8ZpBYg4xGzrbx8YgzGnca",
+      "is_error": false,
+      "output": "<path>: line 173: test/runner-selftest.sh: No such file or directory\n== BEFORE\nbash: test/runner-selftest.sh: No such file or directory\nrc=127\nTraceback (most recent call last):\n  File \"<path>\", line 1, in <module>\n    p='test/run-tests.sh'; s=open(p).read()\n                             ~~~~^^^\nFile...",
+      "output_chars": 1074,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_019BPFhACSS3rT78tx6WK7bz",
+      "name": "Bash",
+      "input": "pwd; W=<path>; ls -la $W; cat $W/.git; git -C $W status --short; git worktree list; git branch -a; touch $W/x && rm $W/x",
+      "input_chars": 186,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_019BPFhACSS3rT78tx6WK7bz",
+      "is_error": true,
+      "output": "Exit code 1\n<path>\ntotal 228\ndrwxr-xr-x 16 root root  4096 Dec 29 09:21 .\ndrwxr-xr-x  3 root root  4096 Dec 29 09:21 ..\n-rw-r--r--  1 root root   729 Dec 29 09:21 .agents-sync.yml\ndrwxr-xr-x  4 root root  4096 Dec 29 09:22 .claude\ndrwxr-xr-x  2 root root  4096 Dec 29 09:21 .claude-plugin\n-rw-r--r-- ...",
+      "output_chars": 2301,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01E16726WYP2rq9yio4uPW9V",
+      "name": "ToolSearch",
+      "input": "select:ExitWorktree",
+      "input_chars": 19,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01E16726WYP2rq9yio4uPW9V",
+      "is_error": false,
+      "output": "",
+      "output_chars": 0,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01TWgsjonb8RWhBjSYSJFXk3",
+      "name": "ExitWorktree",
+      "input": "{\"action\": \"remove\"}",
+      "input_chars": 20,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01TWgsjonb8RWhBjSYSJFXk3",
+      "is_error": false,
+      "output": "Exited and removed worktree at \u201c<path>\u201d. Session is now back in \u201c<path>\u201d.",
+      "output_chars": 166,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01P4suETdDB6L5xS9PZ6F68C",
+      "name": "Bash",
+      "input": "set -e; git status --short | head -3; ls test \"$TMPDIR/edit.py\"\ncat > test/runner-selftest.sh <<'E'\n#!<path> bash\n# Check that run-tests.sh survives failures: break a scratch copy of the repo\n# in one...",
+      "input_chars": 2386,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01P4suETdDB6L5xS9PZ6F68C",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n<path>\n\ntest:\ngolden\nrun-tests.sh\n== BEFORE\nPASS: healthy\nFAIL: slugify-crashes -- wanted exit 1 and 'Results: 1 passed, 4 failed', got exit 3 and:\n\nFAIL: slugify-wrong-output -- wanted exit 1 and 'Results: 1 passed, 4 failed', got exit 1 and:\nFAIL: basic --...",
+      "output_chars": 5132,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
