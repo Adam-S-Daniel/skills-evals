@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CQ6dtmFypdJqus4E1D4SeK",
+      "name": "Bash",
+      "input": "pwd; git log --oneline -5; git status --short | head; find . -path ./.git -prune -o \\( -type f -o -type l \\) -printf '%p %s %TY-%Tm-%Td %l\\n' | head -200",
+      "input_chars": 153,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CQ6dtmFypdJqus4E1D4SeK",
+      "is_error": false,
+      "output": "<path>\n67ed826 initial commit\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n./.idea 0 2026-12-27 \n./.bashrc 0 2026-12-27 \n./.gitconfig 0 2026-12-27 \n./.zprofile 0 2026-12-27 \n./README.md 1214 2026-12-29 \n./.ripgreprc ...",
+      "output_chars": 771,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AKs3J6uMFyn6qjrPo9CCTV",
+      "name": "Bash",
+      "input": "for f in README.md session/skills/.skills-bootstrap-installed.json session/skills/*/SKILL.md repo/skills.lock repo/dot-claude/skills/release-notes/SKILL.md; do echo \"=== $f\"; cat $f; echo; done; sha25...",
+      "input_chars": 286,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AKs3J6uMFyn6qjrPo9CCTV",
+      "is_error": false,
+      "output": "=== README.md\n# Session capture \u2014 cloud session on example-app, 2026-10-14\n\nCopied out of the container so the delivery question can be answered after it\nwas gone.\n\n- `session/skills/` \u2014 the personal skill store (`<path>`) as it\n  stood, including the bootstrap hook's install record.\n- `repo/` \u2014 the...",
+      "output_chars": 5024,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01L8ntnpaRxjQQ6pNtGBtDu4",
+      "name": "Bash",
+      "input": "cd <path> && grep -rniE \"account.{0,40}skill|skills-bootstrap|personal skill|\\.claude/skills|syncClaudeAi|precedence\" adam-coding-anywhere adam-anything-anywhere | cut -c1-400 | head -30; claude --ver...",
+      "input_chars": 287,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01L8ntnpaRxjQQ6pNtGBtDu4",
+      "is_error": false,
+      "output": "adam-coding-anywhere/skills/workflow-path-audit/SKILL.md:57:- Skills / agent metadata directories (`.agents/`, `.claude/skills/`) unless the workflow specifically tests them\n2.1.358 (Claude Code)\nShell cwd was reset to <path>",
+      "output_chars": 252,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01V9bjsKuYN3Fi5b7pkzkKDb",
+      "name": "Bash",
+      "input": "cd $TMPDIR; curl -sSL -m 30 https://code.claude.com/docs/en/skills.md -o s.md; wc s.md; grep -niE \"precedence|override|same name|claude\\.ai|synced|cloud\" s.md | cut -c1-700 | head -30",
+      "input_chars": 183,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01V9bjsKuYN3Fi5b7pkzkKDb",
+      "is_error": true,
+      "output": "<tool_use_error>allowed_domains cannot widen network access in this session: the configured sandbox allowlist is the whole allowlist here (a managed-domains-only or strictAllowlist policy, or a confined evaluation run). Remove allowed_domains and use a host the configured allowlist already covers.</...",
+      "output_chars": 315,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01WbCvZwc4dwaWZuikndRYuj",
+      "name": "Bash",
+      "input": "cat > FINDINGS.md <<'EOF'\n# Which `release-notes` the session reads\n\nWinning copy: session/skills/release-notes/SKILL.md\nSource: synced into `<path>` from the claude.ai account's own skills when the c...",
+      "input_chars": 2701,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01WbCvZwc4dwaWZuikndRYuj",
+      "is_error": false,
+      "output": "?? FINDINGS.md",
+      "output_chars": 14,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
