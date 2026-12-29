@@ -119,13 +119,13 @@ run: only inside the window that opens on the grant's day each month, never
 in the eval pause, never while another eval.yml run is in flight, and not
 again for the rest of the window once any eval.yml dispatch in it failed,
 was cancelled or timed out. It runs the waiting guidance subjects' isolation
-fixtures from `batches/current.json`, alternating between the policy's models
+fixtures from `batches/current.json`, alternating between the roster's arms
 and preferring the fixtures run least this window, and sizes each dispatch
 so the window's eval.yml spend (from `results/`, through
 `scripts/run_costs.py`) plus the estimate stays under a soft cap that leaves
 room for the credit's other users. Every value is in
 `evals/credit-policy.yml`, which the script requires key by key, including the
-switch: `enabled: false` there (Adam, 2026-12-01) plans no dispatch, and the
+switch (on since 2026-12-28): `enabled: false` there plans no dispatch, and the
 waiting subjects run on the subscription through the routine fires, inside the
 weekly cap. A manual dispatch with `dry_run` plans and reports without
 dispatching.
