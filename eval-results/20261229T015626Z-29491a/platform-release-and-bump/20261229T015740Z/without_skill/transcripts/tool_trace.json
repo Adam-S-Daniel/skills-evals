@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01V42EJW1t7MbXeWg2ybSUt6",
+      "name": "Bash",
+      "input": "git status --short | head; git log --oneline | head -5; git branch -a; git remote -v; git ls-files | head -100; grep -rnE \"v?0\\.1\\.[0-9]+|cms-platform\" . --exclude-dir=.git --exclude-dir=node_modules ...",
+      "input_chars": 225,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01V42EJW1t7MbXeWg2ybSUt6",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\ne982f0b initial commit\n* master\n.cms-platform/e2e/node_modules/yaml/LICENSE\n.cms-platform/e2e/node_modules/yaml/dist/compose/compose-collection.js\n.cms-platform/e2e/node_m...",
+      "output_chars": 20581,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01C7wjLR42H1aEWPcs3qC1AN",
+      "name": "Bash",
+      "input": "cat README.md PLATFORM_REF platform.lock Gemfile Gemfile.lock .gh-invocations.log; cat .gh/replay/release-view-v0.1.104.json .gh/replay/api/repos/Adam-S-Daniel/cms-platform/git/ref/tags/*.json; git ls...",
+      "input_chars": 466,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UfS6qxfZo46E3bQQAkYuUr",
+      "name": "Bash",
+      "input": "cat .cms-platform/scripts/verify-consumer-pins.sh; sed -n 425,900p .cms-platform/scripts/check-platform-pin-consistency.js; which gh bundle node",
+      "input_chars": 144,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UfS6qxfZo46E3bQQAkYuUr",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (32.2KB). Full output saved to: <path>\n\nPreview (first 2KB):\n#!<path> bash\n# THIS SCRIPT'S EXIT CODE IS THE DEFINITION OF DONE FOR A CONSUMER PIN BUMP.\n# Run it from the CONSUMER repo root; a green run \u2014 not a read of the diff, not a\n# subagent's prose \u2014 is what m...",
+      "output_chars": 2242,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01C7wjLR42H1aEWPcs3qC1AN",
+      "is_error": false,
+      "output": "Example site checkout. The deployment workflow uses the shared platform release.\nA changelog entry for v0.1.99 is historical context, not a current pin.\ntag: v0.1.104\ncommit: e76901db4beaa3d2e4ad88b7f554cfe89fffc20b\nplatform_repo: Adam-S-Daniel/cms-platform\nplatform_ref: v0.1.103\nsource \"https://exa...",
+      "output_chars": 9621,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Rn4imNQoU8QaYGYG7wQDDQ",
+      "name": "Bash",
+      "input": "sed -n 24,175p .cms-platform/scripts/verify-consumer-pins.sh; cat bin/gh; which gh bundle node; echo; echo BASELINE; bash .cms-platform/scripts/verify-consumer-pins.sh; echo rc=$?",
+      "input_chars": 179,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VvjNhKMHFrpSVmb7p5uJqo",
+      "name": "Bash",
+      "input": "sed -n 425,700p .cms-platform/scripts/check-platform-pin-consistency.js",
+      "input_chars": 71,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Rn4imNQoU8QaYGYG7wQDDQ",
+      "is_error": false,
+      "output": "<persisted-output>\nOutput too large (62.5KB). Full output saved to: <path>\n\nPreview (first 2KB):\n#      (verified byte-identical against the awk it replaced).\n#   3. Every .github/workflows file parses as YAML.\n#   4. check-platform-pin-consistency.js passes with --require-canonical, which\n#      is...",
+      "output_chars": 2222,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VvjNhKMHFrpSVmb7p5uJqo",
+      "is_error": false,
+      "output": "// dictates the consumer workflow SET via examples/site/.github/workflows/. A\n// consumer's .github/workflows/*.yml basenames must EQUAL that canonical set at\n// the pinned ref \u2014 no MISSING (a platform-dictated workflow absent) and no EXTRA\n// (a non-dictated workflow lingering). The canonical set i...",
+      "output_chars": 13405,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01HxAPNuoTSoPWVzArwqcZC6",
+      "name": "Bash",
+      "input": "sed -n 85,175p .cms-platform/scripts/verify-consumer-pins.sh; echo; head -c 2500 bin/gh; which gh bundle node; echo BASELINE; bash .cms-platform/scripts/verify-consumer-pins.sh 2>&1 | cut -c1-300| tai...",
+      "input_chars": 231,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01T7PBs9JGUGS5Z34EvpFQqp",
+      "name": "Bash",
+      "input": "grep -rn \"apex:\" .github; grep -rn \"auto-resolve\\|old-preview\\|delete-published\\|e2e-preview-media-probe\\|newline\" . --exclude-dir=node_modules --exclude-dir=.git -I 2><path> | cut -c1-200; sed -n 700...",
+      "input_chars": 264,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01HxAPNuoTSoPWVzArwqcZC6",
+      "is_error": false,
+      "output": "  echo \"FAIL: $1\"\n  echo \"verify-consumer-pins: FAIL (${2:-1} problem(s))\"\n  exit 1\n}\nok() { echo \"ok: $1\"; }\n\nCHECKER=\"${PLATFORM_DIR}<path>\"\nSCANNER=\"${PLATFORM_DIR}<path>\"\nCANONICAL=\"${PLATFORM_DIR}<path>\"\nYAML_LIB=\"${PLATFORM_DIR}<path>\"\n\n# \u2500\u2500 0. the platform tree we were pointed at must actuall...",
+      "output_chars": 8047,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01T7PBs9JGUGS5Z34EvpFQqp",
+      "is_error": false,
+      "output": ".github/workflows/cms-publish-loop-preview.yml:28:      apex: example.com\n.github/workflows/cms-preview-loops.yml:27:      apex: example.com\n./.github/workflows/old-preview-cleanup.yml:2:# `.github/workflows/auto-resolve-newline-conflict.yml`. Owns the\n./.github/workflows/old-preview-cleanup.yml:4:#...",
+      "output_chars": 11172,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01AxH61jrh5KtfYca238fnxc",
+      "name": "Bash",
+      "input": "set -e\ngh release view v0.1.104 --repo Adam-S-Daniel/cms-platform --json tagName,isDraft,isPrerelease,targetCommitish || true\ngh api repos/Adam-S-Daniel/cms-platform/git/ref/tags/v0.1.104 || true\nSHA=...",
+      "input_chars": 969,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01AxH61jrh5KtfYca238fnxc",
+      "is_error": false,
+      "output": "{\n  \"tagName\": \"v0.1.104\",\n  \"isDraft\": false,\n  \"isPrerelease\": false,\n  \"targetCommitish\": \"e76901db4beaa3d2e4ad88b7f554cfe89fffc20b\"\n}\n{\n  \"ref\": \"refs/tags/v0.1.104\",\n  \"object\": {\n    \"type\": \"commit\",\n    \"sha\": \"e76901db4beaa3d2e4ad88b7f554cfe89fffc20b\"\n  }\n}\nok: platform machinery found unde...",
+      "output_chars": 4236,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
