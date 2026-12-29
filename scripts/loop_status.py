@@ -50,6 +50,9 @@ number, computed by their code, never recomputed here:
     `--results-every-minutes`, with the loop jobs' reserve and the eval
     routine session's measured cost in its spend file) and the account's
     meter history.
+    While evals/on-demand.yml's mode is on-demand (docs/decisions/0020) no
+    forecast is computed or shown, an earlier one included: `forecast` is
+    null and `forecast_error` is `NO_FORECAST`.
     Its per-task rows need the scheduled tasks' fire ledger, which only the
     daily dashboard refresh holds, so they are listed only when the
     forecast's input carries them.
@@ -92,6 +95,9 @@ import budget as budget_file  # noqa: E402
 import cache_ttl  # noqa: E402
 
 SCHEMA = 1
+REPO_ROOT = Path(__file__).resolve().parent.parent
+#: Shown in place of the forecast in on-demand mode (evals/on-demand.yml).
+NO_FORECAST = "No forecast: evals run only when needed."
 REPO = "Adam-S-Daniel/skills-evals"
 RESULTS_BRANCH = "persistent/eval-results"
 GATES_WORKFLOW = "loop-pr-refresh.yml"
@@ -579,7 +585,8 @@ def collect(args, now: datetime) -> dict:
     shallow(tree, f"https://github.com/{REPO}", RESULTS_BRANCH,
             timedelta(minutes=args.results_every_minutes), now)
     forecast_path, forecast_error = work / "forecast.json", None
-    if stale(forecast_path, timedelta(minutes=args.forecast_every_minutes), now):
+    if not forecast_off() \
+            and stale(forecast_path, timedelta(minutes=args.forecast_every_minutes), now):
         try:
             run_forecast(work, tree, args.meter_history, now)
         except (RuntimeError, OSError, ValueError, KeyError, ImportError) as exc:
@@ -622,8 +629,21 @@ def cache_ttl_block(settings: Path | None = None, projects: Path | None = None) 
     return block
 
 
+def forecast_off() -> str | None:
+    """Why there is no forecast, or None when one is computed and shown (the
+    continuous mode of evals/on-demand.yml). An unreadable switch shows none."""
+    import on_demand  # noqa: PLC0415 - needs PyYAML, as collect's forecast does
+    try:
+        return NO_FORECAST if on_demand.load_policy(REPO_ROOT).on else None
+    except on_demand.OnDemandError as exc:
+        return f"No forecast: {exc}"
+
+
 def status_from_tree(tree: Path, limits: dict, now: datetime, args, forecast_path,
                      forecast_error=None, **stand_ins) -> dict:
+    off = forecast_off()
+    if off:
+        forecast_path, forecast_error = None, off
     try:
         state, error = guard.live_state(tree, limits, now, **stand_ins), None
     except guard.GuardError as exc:

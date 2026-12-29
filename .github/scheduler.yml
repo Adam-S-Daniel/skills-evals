@@ -33,16 +33,19 @@ propagation.yml:
     - cron: "41 5 * * *"
 
 roster-refresh.yml:
+  # Daily: with evals run only when needed, a new model is what starts a batch,
+  # so it must be noticed within a day or two.
   schedules:
-    - cron: "0 7 * * 1"
+    - cron: "0 7 * * *"
 
 routine-draft-skill.yml:
   schedules:
     - cron: "30 6 * * *"
 
 routine-eval-watchdog.yml:
+  # Every 6 hours: evals run only when needed, so there is less to back up.
   schedules:
-    - cron: "11,41 * * * *"
+    - cron: "11 */6 * * *"
 
 routine-eval-weekly.yml:
   schedules:
@@ -62,8 +65,9 @@ scheduled-run-health.yml:
     - cron: "47 8 * * *"
 
 site-freshness.yml:
+  # Every 6 hours: evals run only when needed, so there is less to refresh.
   schedules:
-    - cron: "23 * * * *"
+    - cron: "23 */6 * * *"
 
 skill-coverage.yml:
   # Its dispatch input defaults to a dry run; a scheduled run writes.

@@ -77,10 +77,19 @@ name: Weekly routine evals
 #   one (cancel-in-progress false), and a newer queued sweep replaces an
 #   older one. A `workflow_run` run uses the default branch's copy of this
 #   file, so the plan job's default-branch condition holds.
-# * Not a pull_request or push workflow, so no path filter and no required
-#   check. Inputs are never interpolated into `run:`; matrix values reach
-#   the shell through `env` and are revalidated before the dispatch.
+# * A push to main that changes evals/requests.yml, evals/roster.yml or
+#   evals/on-demand.yml (the `paths:` filter) starts a sweep, so an asked-for
+#   eval or a new model starts within minutes (docs/decisions/0020). Not a
+#   pull_request workflow and not a required check. Inputs are never
+#   interpolated into `run:`; matrix values reach the shell through `env` and
+#   are revalidated before the dispatch.
 on:
+  push:
+    branches: [main]
+    paths:
+      - evals/requests.yml
+      - evals/roster.yml
+      - evals/on-demand.yml
   workflow_run:
     workflows: ["Ingest routine eval results", "Scheduled-run health audit"]
     types: [completed]
@@ -107,6 +116,7 @@ jobs:
       count: ${{ steps.plan.outputs.count }}
       batch_started: ${{ steps.plan.outputs.batch_started }}
       sweep_started: ${{ steps.sweep.outputs.started }}
+      idle: ${{ steps.switch.outputs.idle }}
     steps:
       - name: Check out the default branch
         uses: actions/checkout@v7.0.1
@@ -130,6 +140,10 @@ jobs:
       # plan_week.py now refuses to plan without it.
       - name: Install PyYAML and markdown-it-py
         run: python3 -m pip install pyyaml==6.0.3 markdown-it-py==4.3.0
+      # The `watchdog` job arms no timer while nothing is asked for.
+      - name: Read the on-demand switch
+        id: switch
+        run: python3 scripts/on_demand.py idle
       - name: Check out persistent/eval-results (the ingested runs)
         uses: actions/checkout@v7.0.1
         with:
@@ -579,7 +593,9 @@ jobs:
   # wakes no ingest, so its hold ending would otherwise re-plan nothing.
   watchdog:
     needs: [plan, dispatch]
-    if: always() && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    # No timer while nothing is asked for (evals/on-demand.yml). A failed plan
+    # leaves `idle` empty, which arms it.
+    if: always() && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && needs.plan.outputs.idle != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
