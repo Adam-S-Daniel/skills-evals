@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_016YqdP4tefz3D6PKtXgmuoj",
+      "name": "Skill",
+      "input": "adam-coding-anywhere:review-bash-ci-reliability",
+      "input_chars": 47,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_016YqdP4tefz3D6PKtXgmuoj",
+      "is_error": false,
+      "output": "Launching skill: adam-coding-anywhere:review-bash-ci-reliability",
+      "output_chars": 64,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_0173DuEtrtpZvev1HCu7hXwV",
+      "name": "Bash",
+      "input": "git status --short; git log --oneline | head -5; git ls-files",
+      "input_chars": 61,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_0173DuEtrtpZvev1HCu7hXwV",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n7a34117 initial commit\n.github/workflows/drift.yml\nREADME.md\ndeploy/app.conf\ndeploy/cache.conf\ndeploy/worker.conf\nscripts/check-drift.sh\ntemplates/app.conf\ntempl...",
+      "output_chars": 337,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UvWmh7qw4kTwaPSLhpUVvy",
+      "name": "Bash",
+      "input": "cd <path>; for f in .github/workflows/drift.yml scripts/check-drift.sh README.md deploy/* templates/*; do echo \"=== $f\"; cat -A \"$f\" | sed 's/\\$$//'; done; ls -l scripts",
+      "input_chars": 196,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UvWmh7qw4kTwaPSLhpUVvy",
+      "is_error": false,
+      "output": "=== .github/workflows/drift.yml\nname: Config drift\n\non:\n  pull_request:\n  schedule:\n    - cron: \"17 6 * * *\"\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\njobs:\n  drift:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n      - name:...",
+      "output_chars": 2293,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01CGppLhTqYY3SpC8DvSwKR4",
+      "name": "Bash",
+      "input": "cd <path>; d=$(mktemp -d); cp -r scripts templates deploy \"$d\"; cd \"$d\"\necho \"--- drift in two files\"; sed -i 's/8080/9090/' deploy/app.conf; sed -i 's/jobs/other/' deploy/worker.conf; bash scripts/ch...",
+      "input_chars": 463,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01CGppLhTqYY3SpC8DvSwKR4",
+      "is_error": false,
+      "output": "--- drift in two files\nexit=1\n--- template without owner, no drift\nexit=1\nShell cwd was reset to <path>",
+      "output_chars": 130,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01YaVbNUVep1ZNmwMYEdzJSt",
+      "name": "Bash",
+      "input": "cd <path>\npython3 - <<'EOF'\nfrom pathlib import Path\np = Path(\"scripts/check-drift.sh\")\ns = p.read_text()\nold = \"\"\"    owner=$(grep '^# owner:' \"$expected\" | head -1 | cut -d: -f2 | tr -d ' ')\n    del...",
+      "input_chars": 3763,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01YaVbNUVep1ZNmwMYEdzJSt",
+      "is_error": false,
+      "output": "--- tests\nok: clean tree passes\nok: every drifted file is reported\nok: template without owner passes\nok: drift without owner is unassigned\nok: missing file is reported\nok: directory in place of a file fails\ntests: 0 failed\nexit=0\n--- real tree\ndrift check: 3 checked, 0 drifted\nexit=0\n--- tests again...",
+      "output_chars": 987,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}

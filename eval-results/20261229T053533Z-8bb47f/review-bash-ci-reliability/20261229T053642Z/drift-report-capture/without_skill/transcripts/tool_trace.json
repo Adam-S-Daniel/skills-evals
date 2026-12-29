@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014nCe5ofXG7EBbKZtkaTzkX",
+      "name": "Bash",
+      "input": "git status && git log --oneline | head -10 && git ls-files | head -100",
+      "input_chars": 70,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014nCe5ofXG7EBbKZtkaTzkX",
+      "is_error": false,
+      "output": "On branch master\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.bash_profile\n\t.bashrc\n\t.gitconfig\n\t.gitmodules\n\t.idea\n\t.mcp.json\n\t.profile\n\t.ripgreprc\n\t.vscode\n\t.zprofile\n\t.zshrc\n\nnothing added to commit but untracked files present (use \"git add\" to track)\n7a3411...",
+      "output_chars": 492,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_014nUyBTSr1ADmq7CnrvyEt5",
+      "name": "Bash",
+      "input": "for f in .github/workflows/drift.yml README.md scripts/check-drift.sh deploy/* templates/*; do echo \"=== $f\"; cat -A \"$f\" | sed 's/\\$$//'; done; ls -l scripts; git ls-files -s; command -v shellcheck a...",
+      "input_chars": 209,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_014nUyBTSr1ADmq7CnrvyEt5",
+      "is_error": true,
+      "output": "Exit code 1\n=== .github/workflows/drift.yml\nname: Config drift\n\non:\n  pull_request:\n  schedule:\n    - cron: \"17 6 * * *\"\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\njobs:\n  drift:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n ...",
+      "output_chars": 2931,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01FkFZF7TvobhxpUAopugUyC",
+      "name": "Bash",
+      "input": "d=$(mktemp -d \"$TMPDIR/repro.XXXXXX\") && cp -r scripts templates deploy \"$d\"<path>\"$d\" && echo 'extra = 1' >> deploy/app.conf && echo 'extra = 1' >> deploy/worker.conf; echo \"--- drift in two files\"; ...",
+      "input_chars": 405,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01FkFZF7TvobhxpUAopugUyC",
+      "is_error": false,
+      "output": "--- drift in two files\nexit=1\n--- no owner line\nexit=1\nShell cwd was reset to <path>",
+      "output_chars": 111,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01EUB1JmBxoqLvk3uCEwvQLu",
+      "name": "Bash",
+      "input": "python3 - <<'EOF'\nfrom pathlib import Path\np = Path(\"scripts/check-drift.sh\")\ns = p.read_text()\n\ndef sub(old: str, new: str) -> None:\n    global s\n    assert s.count(old) == 1, old\n    s = s.replace(o...",
+      "input_chars": 4206,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01EUB1JmBxoqLvk3uCEwvQLu",
+      "is_error": false,
+      "output": "--- new\nok: matching configs pass\nok: every drifted file is reported\nok: a template without an owner passes when unchanged\nok: a missing deployed file fails\nok: a path that is not a file is reported missing\nok: no templates is an error\nexit=0\n--- real tree\ndrift check: 3 checked, 0 drifted\nexit=0\n--...",
+      "output_chars": 923,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
