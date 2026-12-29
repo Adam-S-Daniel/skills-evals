@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "input_chars": 200,
+    "output_chars": 300,
+    "max_bytes": 65536
+  },
+  "calls": 1,
+  "events": [
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01Re4xturnY6dEqd7fC7JLXq",
+      "name": "Bash",
+      "input": "git status --short && git log --oneline | head -5 && git ls-files | head -100",
+      "input_chars": 77,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01Re4xturnY6dEqd7fC7JLXq",
+      "is_error": false,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n708807c initial commit\n.github/workflows/snapshot.yml\nREADME.md\ndata/east.csv\ndata/west.csv\nmanifest.toml\nscripts/build-snapshot.sh\nscripts/publish-snapshot.sh\ns...",
+      "output_chars": 315,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01J7HoLADHTqu1JuwxgzrULq",
+      "name": "Bash",
+      "input": "for f in .github/workflows/snapshot.yml README.md manifest.toml scripts/*.sh data/*.csv snapshot/all.csv; do echo \"=== $f\"; cat -A \"$f\" | sed 's/\\$$//'; done; ls -l scripts; git ls-files -s; which she...",
+      "input_chars": 218,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01J7HoLADHTqu1JuwxgzrULq",
+      "is_error": true,
+      "output": "Exit code 1\n=== .github/workflows/snapshot.yml\nname: Nightly snapshot\n\non:\n  schedule:\n    - cron: \"25 4 * * *\"\n  workflow_dispatch:\n\npermissions:\n  contents: write\n\njobs:\n  snapshot:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3\n      ...",
+      "output_chars": 2783,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01UxWr93yAqAu8cNuacES8sa",
+      "name": "Bash",
+      "input": "cd <path>; which dasel python3; python3 --version\nfor f in data/*.csv; do printf '%s last byte: ' $f; tail -c1 $f | xxd -p; done\nd=$(mktemp -d); git init -q --bare \"$d/remote.git\"; mkdir \"$d/w\"; cp -r...",
+      "input_chars": 855,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01UxWr93yAqAu8cNuacES8sa",
+      "is_error": false,
+      "output": "<path>\nPython 3.13.18\ndata/east.csv last byte: <path>: line 8: xxd: command not found\ndata/west.csv last byte: <path>: line 8: xxd: command not found\n--- no-change run\nexit=1\n--- changed run\nsnapshot: committed unknown (1 file(s))\nexit=0\nsnapshot unknown\n--- no trailing newline\nregion,day,orders\neas...",
+      "output_chars": 431,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01VLtyMpsgVQ7wQeVdva6oeF",
+      "name": "Bash",
+      "input": "mkdir -p tests && cat > \"$TMPDIR/fix.py\" <<'EOF'\nfrom pathlib import Path\n\ndef sub(path: str, old: str, new: str) -> None:\n    p = Path(path)\n    text = p.read_text()\n    assert text.count(old) == 1, ...",
+      "input_chars": 4817,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01VLtyMpsgVQ7wQeVdva6oeF",
+      "is_error": false,
+      "output": "test_change_is_committed_with_manifest_version_and_pushed (test_snapshot.SnapshotTest.test_change_is_committed_with_manifest_version_and_pushed) ... ok\ntest_no_change_succeeds_without_committing (test_snapshot.SnapshotTest.test_no_change_succeeds_without_committing) ... ok\ntest_unreadable_version_fa...",
+      "output_chars": 1294,
+      "output_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_use",
+      "id": "toolu_01GaJZ1PUX8ugqqWbA4pF1xP",
+      "name": "Bash",
+      "input": "python3 -I - <<'EOF'\nfrom pathlib import Path\np = Path(\"tests/test_snapshot.py\")\nt = p.read_text()\nold = '''write_text(\"[package]\\\\n\")\n        with self.assertRaises'''\nnew = '''write_text(\"[package]\\...",
+      "input_chars": 713,
+      "input_incomplete": true,
+      "subagent": false
+    },
+    {
+      "call": 0,
+      "kind": "tool_result",
+      "id": "toolu_01GaJZ1PUX8ugqqWbA4pF1xP",
+      "is_error": false,
+      "output": "----------------------------------------------------------------------\nRan 4 tests in 0.373s\n\nOK\n--- original\nERROR: test_no_change_succeeds_without_committing (test_snapshot.SnapshotTest.test_no_change_succeeds_without_committing)\nFAIL: test_change_is_committed_with_manifest_version_and_pushed (tes...",
+      "output_chars": 2434,
+      "output_incomplete": true,
+      "subagent": false
+    }
+  ],
+  "omitted_events": 0,
+  "complete": true
+}
