@@ -342,8 +342,8 @@ await test('the allowance and routine health come from their datasets', () => {
     eq(r.due, r.ok + r.attention, 'on time counts only routines with a run due: ' + mix.join(','));
   }
 });
-await test('the private build has six groups, Today first, and speaks to "you"', () => {
-  eq(GROUPS.join(','), 'needs,results,changes,spend,activity,method');
+await test('the private build has seven groups, Today first, and speaks to "you"', () => {
+  eq(GROUPS.join(','), 'needs,results,changes,evolution,spend,activity,method');
   const dash = fakeDash({ waiting: okData([{ id: 'w1', item: 'Approve the example hook', where: 'example-owner/r', link: 'https://github.com/example-owner/r/pull/3', since: '2026-10-30T00:00:00Z' }]) });
   useVoice('you');
   try {
@@ -361,7 +361,7 @@ await test('the private build has six groups, Today first, and speaks to "you"',
 });
 await test('every route renders with the private overlays and every dataset empty or loading', () => {
   const ext = makeExt(fakeDash({}));
-  for (const name of ['summary', 'needs', 'hooks', 'skills', 'guidance', 'method', 'changes', 'spend', 'activity']) {
+  for (const name of ['summary', 'needs', 'hooks', 'skills', 'guidance', 'method', 'changes', 'evolution', 'spend', 'activity']) {
     ok(textOf(renderRoute(doc(), { name, id: null }, { ext })).length > 0, name);
   }
 });
@@ -2677,6 +2677,43 @@ await test('the standing-yes rows group by their day, one entry for each thread'
   ok(flat(node).includes('Finish it') && !flat(node).includes('](') && flat(node).includes('rebased'), flat(node));
   eq(findAll(node, (n) => n.tag === 'h3').length, 1, 'two steps on one day get one day heading');
   eq(findAll(node, (n) => n.tag === 'li').length, 1, 'and one entry for the thread');
+});
+// --- the Evolution tab (Adam, 2026-12-30) ---------------------------------------
+const STORY = () => ({
+  weeks: [['2026-08-31', 0, 2, 8900, 0], ['2026-09-07', 0, 3, 3500, 4000], ['2026-09-14', 5, 3, 3600, null]].map(([week, checks, skills, words, evals]) => ({ week, words, sections: 4, skills, checks, evals })),
+  eras: [{ from: '2026-09-02', title: 'Rules pile up', text: 'One page for the owner\'s agents.', events: [{ date: '2026-09-03', text: 'A page.', url: 'https://github.com/example-owner/r/pull/1' }] },
+    { from: '2026-09-15', title: 'Cut back', text: 'Shorter.', events: [] }],
+  dropped: [{ what: 'ZIP uploads', from: null, to: '2026-09-10', why: 'Slow.', url: 'https://github.com/example-owner/r/pull/2' }],
+  decisions: [{ date: '2026-09-09', title: 'Keep one page', repo: 'example-owner/r', url: 'https://github.com/example-owner/r/blob/main/docs/decisions/0001-x.md' }]
+});
+const evolutionPage = (story) => renderRoute(doc({ evolution: story }), { name: 'evolution', id: null }, {});
+await test('Evolution draws one bar per week and count, and marks the week each period begins in', () => {
+  const node = evolutionPage(STORY());
+  const rows = findAll(node, (n) => n.attrs && n.attrs.class === 'bars');
+  eq(rows.map((r) => r.children.length).join(','), '3,3,3,3', 'four rows of three weeks');
+  eq(rows[2].children.map((b) => b.attrs.style).join('|'), 'height:100%|height:39.3%|height:40.4%', 'each row on its own scale');
+  eq(rows[0].children[0].attrs.style, null, 'a week with none has no bar');
+  const hit = findAll(node, (n) => n.attrs && n.attrs.class === 'hit')[0].children;
+  eq(hit.map((c) => flat(c.children[0] || '').trim()).join('|'), '1||2', 'the period numbers');
+  eq(hit[1].attrs['data-tip'], 'Week of Sep 7: hard checks 0, skills 3, words of guidance 3,500, eval runs 4,000');
+  eq(hit[2].attrs['data-tip'], 'Week of Sep 14: hard checks 5, skills 3, words of guidance 3,600', 'a count nobody has is left out');
+  eq(hit.map((c) => c.attrs.tabindex).join(','), '-1,-1,0', 'one tab stop');
+});
+await test('Evolution tells the periods in order, what was dropped and every record, each with its link', () => {
+  const node = evolutionPage(STORY());
+  const t = flat(node);
+  ok(t.includes('Sep 2 to Sep 15') && t.includes('Since Sep 15') && t.includes('Until Sep 10'), t);
+  ok(t.includes('from one 8,900-word page of rules to 5 hard checks, 3 skills and 3,600 words of guidance'), t);
+  const hrefs = findAll(node, (n) => n.tag === 'a').map((n) => n.attrs.href);
+  for (const end of ['pull/1', 'pull/2', '0001-x.md']) ok(hrefs.some((u) => u.endsWith(end)), end);
+  ok(t.includes('the owner\'s agents'), 'the public voice');
+  useVoice('you');
+  try { ok(flat(evolutionPage(STORY())).includes('One page for your agents.'), 'the private voice'); } finally { useVoice('owner'); }
+});
+await test('Evolution without the written words shows the counts and the records; without the block it says so', () => {
+  const t = flat(evolutionPage(Object.assign(STORY(), { eras: null, dropped: [] })));
+  ok(t.includes(STRINGS.evo.chart) && !t.includes(STRINGS.evo.eras) && !t.includes(STRINGS.evo.dropped) && !t.includes(STRINGS.evo.chartNote), t);
+  for (const none of [undefined, null, { weeks: [], eras: null, dropped: [], decisions: [] }]) ok(flat(evolutionPage(none)).includes(STRINGS.evo.none), String(none));
 });
 for (const f of failures) console.log('FAIL ' + f);
 console.log(passed + ' passed, ' + failures.length + ' failed');

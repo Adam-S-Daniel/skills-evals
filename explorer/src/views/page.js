@@ -16,6 +16,7 @@ import { summaryView } from './summary.js';
 import { hooksList, hookPage } from './hooks.js';
 import { subjectPage } from './subject.js';
 import { changesView } from './changes.js';
+import { evolutionView } from './evolution.js';
 import { impactView } from './impact.js';
 import { opsView } from './ops.js';
 import { methodView } from './method.js';
@@ -23,8 +24,7 @@ import { searchView } from './search.js';
 import { navLink, how, timesLine } from './bits.js';
 import { fmtUtcDay } from '../core/format.js';
 import { indexDoc } from '../core/terms.js';
-import { GLOSSES, GLOSS_MISSING } from '../core/glosses.js';
-import { has } from '../core/util.js';
+import { glossOf } from '../core/glosses.js';
 
 /* How many tested skills had no real-work use in the census window: the ones
    whose count is 0. Nothing without a census. */
@@ -86,7 +86,7 @@ export function renderRoute(doc, route, opts) {
   const o = opts || {};
   useEvalMode(doc);
   useRates(doc);
-  indexDoc(doc, (d) => purposeOf(d), (id) => (has(GLOSSES, id) ? GLOSSES[id] : GLOSS_MISSING));
+  indexDoc(doc, purposeOf, glossOf);
   const ctx = { doc, route, url: o.url || DEFAULT_DATA_URL, ext: o.ext || null, onFilter: o.onFilter, onClear: o.onClear };
   if (isSearching(o.search)) return h('div', null, searchView(doc, o.search, ctx));
   const group = groupOf(route.name);
@@ -98,6 +98,7 @@ export function renderRoute(doc, route, opts) {
     case 'guidance': body = route.id ? subjectPage(doc, 'guidance', route.id, ctx) : buildPage(doc, 'guidance', o); break;
     case 'method': body = methodView(doc, ctx); break;
     case 'changes': body = changesView(doc, ctx); break;
+    case 'evolution': body = evolutionView(doc); break;
     case 'spend': body = impactView(doc, ctx); break;
     case 'activity': body = opsView(doc, ctx); break;
     default: body = summaryView(doc, ctx);

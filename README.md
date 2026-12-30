@@ -785,10 +785,18 @@ links only `https://github.com/` URLs.
 The status-chip thresholds (26-week window, 5 paired runs per model for the
 whole-guidance headline only, a gain of 5 points) are named constants in `explorer/src/core/rules.js`, and every
 sentence it shows is in the `STRINGS` table in `explorer/src/core/strings.js`.
-Each guidance section's plain-language line is in `GLOSSES`
-(`explorer/src/core/glosses.js`), keyed by the `id` in `_agent-guidance`'s
-`agents-md/eval-coverage.yml`; a new manifest id needs a gloss there and an
-entry in [`tool/test/guidance-ids.json`](tool/test/guidance-ids.json).
+Each guidance section's plain-language line is in
+[`explorer/glosses.yml`](explorer/glosses.yml), keyed by the `id` in
+`_agent-guidance`'s `agents-md/eval-coverage.yml`; a new manifest id needs a
+line there and an entry in
+[`tool/test/guidance-ids.json`](tool/test/guidance-ids.json).
+
+The Evolution tab shows how the loop itself has changed. Its weekly counts and
+its list of decision records are read from Git by
+[`scripts/evolution.py`](scripts/evolution.py). Its periods, key changes and
+dropped ideas are written by hand in
+[`explorer/evolution.yml`](explorer/evolution.yml): a pull request that changes
+how the system works adds its line there.
 
 Preview locally against the invented test data:
 

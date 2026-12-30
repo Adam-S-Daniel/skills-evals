@@ -42,25 +42,6 @@ function buildStrings(you) {
     'Every section costs reading in every session, so it is compared inside the rest of the guidance: all of it against all but that section. Near removal it also runs on its own.'
   ],
   glossaryHeading: 'Words used on these pages', labelsHeading: 'What the labels mean',
-  glossary: [
-    ['Eval', 'One fixed task (the fixture) plus the checks that score it.'],
-    ['Fixture', 'The fixed task inside an eval: one small practice task, the same every time.'],
-    ['Arm', 'One way of running the task, such as "with the skill" or "without it". Each eval run compares two or more arms.'],
-    ['Trial', 'A single attempt at the task. An eval run is made of several trials.'],
-    ['Eval run', 'One run of one eval on one target and one model, several attempts in each arm. In a comparison run both arms were scored together.'],
-    ['Fire', 'One scheduled start of an eval run. A sweep is a group of fires with no results that started within an hour of each other.'],
-    ['Target', 'What is being measured: a hard check, a skill or a guidance section.'],
-    ['Judge', 'A separate AI model that scores each attempt from 0 to 10. It never does the task.'],
-    ['Check', 'A yes-or-no condition a computer scores, such as \'did it create this file\'. Results read \'N of M checks passed\'.'],
-    ['Points', 'Percent of the weekly Max allowance; ≈ marks points converted from dollars.'],
-    ['Roster', 'The models the evals run on, and the judge that scores them.'],
-    ['Improvement loop', 'The automated system that runs these evals on a schedule, keeps the changes that measurably help and removes what doesn\'t. ' + W.Who + ' set' + W.s + ' its thresholds and budget.'],
-    ['Trending toward removal', 'Recent eval runs score below earlier ones, or the target stopped beating the arm without it. If the trend holds, the loop removes it.']
-  ],
-  glossaryGuidance: [
-    ['Section', 'One topic within the guidance, under its own heading.'],
-    ['Ablation', 'Running with all the guidance except one section, to see whether it still makes a difference.']
-  ],
 
   chips: {
     helps: 'Helps',
@@ -401,7 +382,27 @@ function buildStrings(you) {
   failWhat: 'Sorry about that. Try reloading in a few minutes. If it keeps happening, the results file may have moved; please open an issue at ' + ISSUES_URL + ' with the file name above.'
 ,
   // --- the six groups (PR4) ---------------------------------------------------
-  groups: { summary: 'Overview', needs: 'Today', changes: 'Changes', results: 'Results', spend: 'Cost', activity: 'Activity', method: 'How it works' },
+  groups: { summary: 'Overview', needs: 'Today', changes: 'Changes', evolution: 'Evolution', results: 'Results', spend: 'Cost', activity: 'Activity', method: 'How it works' },
+  evo: {
+    none: 'This results file does not carry the history yet.',
+    lead: (m, w0, c, s, w) => 'In ' + m + ' months the system went from one ' + w0 + '-word page of rules to ' + c + ' hard checks, ' + s + ' skills and ' + w + ' words of guidance.',
+    chart: 'Week by week',
+    chartNote: 'One bar a week. The numbers on top mark where each period below begins.',
+    dates: 'Each date links to the change itself.',
+    chartAria: 'The four counts for each week. Use the left and right arrow keys to move.',
+    rows: { checks: 'Hard checks', skills: 'Skills', words: 'Words of guidance', evals: 'Eval runs' },
+    now: (n) => n + ' now', soFar: (n) => n + ' this week so far',
+    most: (n, week) => 'Most: ' + n + ', week of ' + week,
+    tip: (week, parts) => 'Week of ' + week + ': ' + parts.join(', '),
+    how: 'A skill or hard check counts from the day it was written until the day it was removed. Hard checks deleted since are missing, so early weeks can read low. Private skills are not counted.',
+    eras: 'How it got here',
+    span: (a, b) => (a ? a + ' to ' + b : 'Until ' + b), since: (a) => 'Since ' + a,
+    dropped: 'Tried, then dropped',
+    droppedCols: ['What', 'When', 'Why it stopped'],
+    table: 'The numbers behind the chart', week: 'Week of',
+    decisions: (n) => 'All ' + n + ' decision records',
+    decisionCols: ['Date', 'Decision', 'Project']
+  },
   dueLabel: (n) => n + ' waiting on you',
   subTabs: { hooks: 'Hard checks', skills: 'Skills', guidance: 'Guidance' },
   howToRead: 'How to read this',
@@ -702,11 +703,8 @@ function onDemandStrings(base, you) {
   const obj = you ? 'you' : 'the owner';
   const none = 'No eval planned: evals run only when asked for.';
   const asked = 'Evals run only when asked for';
-  const swap = (rows, term, text) => rows.map((r) => (r[0] === term ? [term, text] : r));
   return {
     onDemand: true,
-    glossary: swap(swap(base.glossary, 'Improvement loop', 'The automated system that runs these evals when they are asked for, keeps the changes that measurably help, and removes what doesn\'t. ' + (you ? 'You set' : 'The owner sets') + ' its thresholds and budget; day to day, it runs without ' + obj + '.'),
-      'Trending toward removal', 'Recent eval runs score below the eval runs before them, or the target stopped beating the arm without it. ' + asked + ', and an eval result removes a target only when its eval was asked for.'),
     nextNone: none,
     nextUnscheduled: none,
     nextCell: Object.assign({}, base.nextCell, { unscheduled: base.nextCell.none }),

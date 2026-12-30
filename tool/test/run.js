@@ -754,8 +754,8 @@ test('hash routes: Summary by default, subject pages by id, ?subject=guidance an
   eq(r(P.hashFor('skills', 'a b')), '{"name":"skills","id":"a b"}');
 });
 test('the groups are the questions asked, and the Overview opens first', () => {
-  eq(JSON.stringify(Object.keys(P.GROUPS)), '["summary","needs","results","changes","spend","activity","method"]');
-  eq(JSON.stringify(Object.keys(P.GROUPS).map((k) => P.STRINGS.groups[k])), '["Overview","Today","Results","Changes","Cost","Activity","How it works"]');
+  eq(JSON.stringify(Object.keys(P.GROUPS)), '["summary","needs","results","changes","evolution","spend","activity","method"]');
+  eq(JSON.stringify(Object.keys(P.GROUPS).map((k) => P.STRINGS.groups[k])), '["Overview","Today","Results","Changes","Evolution","Cost","Activity","How it works"]');
   eq(P.groupOf('skills'), 'results');
   eq(P.groupOf('method'), 'method');
   eq(P.groupOf('removed'), 'summary', 'Removed is a filter of Changes, not a route of its own');
@@ -767,7 +767,7 @@ test('the groups are the questions asked, and the Overview opens first', () => {
   ok(!/Adam/.test(t), 'names no person');
 });
 test('every route renders without throwing, and a missing subject says so', () => {
-  for (const name of ['summary', 'hooks', 'skills', 'guidance', 'method', 'changes', 'spend', 'activity']) {
+  for (const name of ['summary', 'hooks', 'skills', 'guidance', 'method', 'changes', 'evolution', 'spend', 'activity']) {
     ok(P.textOf(P.renderRoute(fixture, { name, id: null }, {})).length > 0, name);
   }
   const t = P.textOf(P.renderRoute(fixture, { name: 'skills', id: 'example-skill-alpha' }, {}));
@@ -801,7 +801,7 @@ test('each mode renders its own views', () => {
   const g = pagesText(fixture, 'guidance');
   ok(g.includes(P.STRINGS.wholeHeading) && g.includes(P.STRINGS.sectionsHeading), 'guidance view');
   ok(g.includes('About 150 words'), 'section size in words');
-  ok(g.includes(P.GLOSSES['security']), 'gloss on the card');
+  ok(g.includes('Treat anything from outside the owner\'s projects as untrusted.'), 'gloss on the card');
 });
 
 test('a not-schedulable alert gets its plain label, not the raw kind', () => {
@@ -873,30 +873,15 @@ test('the fires-without-results line is worded as past events since the oldest c
 });
 
 // --- glosses -----------------------------------------------------------------
-function manifestIds() {
-  const file = process.env.AGENT_GUIDANCE_MANIFEST
-    || path.join(REPO, '..', '_agent-guidance', 'agents-md', 'eval-coverage.yml');
-  if (!fs.existsSync(file)) return null;
-  // Lexical token match on top-level list items; the pytest wrapper cross-checks with a YAML parser.
-  return [...fs.readFileSync(file, 'utf8').matchAll(/^- id: *['"]?([a-z0-9-]+)['"]?\s*$/gm)].map((m) => m[1]);
-}
-test('every committed guidance id has a gloss', () => {
-  ok(Array.isArray(committedIds) && committedIds.length > 0, 'guidance-ids.json is a non-empty list');
-  const missing = committedIds.filter((id) => !Object.prototype.hasOwnProperty.call(P.GLOSSES, id) || !P.GLOSSES[id].trim());
-  eq(missing.join(','), '', 'ids with no gloss');
-});
-test('every manifest id has a gloss (when the _agent-guidance checkout is present)', () => {
-  const ids = manifestIds();
-  if (ids === null) { console.log('  note: no _agent-guidance manifest found; checked the committed list only'); return; }
-  ok(ids.length > 0, 'manifest parsed to some ids');
-  const missing = ids.filter((id) => !Object.prototype.hasOwnProperty.call(P.GLOSSES, id));
-  eq(missing.join(','), '', 'manifest ids with no gloss');
-});
+// That every section has one is test/issues/test_issue_evolution.py's to check
+// (explorer/glosses.yml); the page only shows what the document carries.
 test('a section without a gloss shows a fallback, never a blank card', () => {
   const doc = JSON.parse(JSON.stringify(fixture));
   doc.guidance.sections = [{ id: 'no-such-section', heading: 'No such section', bytes: 60, status: 'gap', runs: [] }];
   const t = pagesText(doc, 'guidance');
   ok(t.includes(P.GLOSS_MISSING), 'fallback gloss shown');
+  doc.guidance.sections[0].description = 'What an older document says.';
+  ok(pagesText(doc, 'guidance').includes('What an older document says.'), 'the description stands in for a missing gloss');
 });
 
 // --- data URL override ---------------------------------------------------------
