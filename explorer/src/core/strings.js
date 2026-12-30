@@ -160,7 +160,8 @@ function buildStrings(you) {
     section: 'Claude had this section and no other guidance.',
     none: 'Claude had no guidance at all.',
     all: 'The full guidance, every section.',
-    ablated: 'The full guidance with only this section taken out.'
+    ablated: 'The full guidance with only this section taken out.',
+    models: 'Each model ran its own set of tasks here. The Models list compares them on the same ones.'
   },
   // The whole-guidance comparison taken apart (views/wholecharts.js).
   spreadTitle: 'Checks passed section by section: all the guidance vs none',
@@ -405,7 +406,7 @@ function buildStrings(you) {
     decisionCols: ['Date', 'Decision', 'Project']
   },
   dueLabel: (n) => n + ' waiting on you',
-  subTabs: { hooks: 'Hard checks', skills: 'Skills', guidance: 'Guidance' },
+  subTabs: { hooks: 'Hard checks', skills: 'Skills', guidance: 'Guidance', models: 'Models' },
   howToRead: 'How to read this',
   gainLine: (wp, wt, op, ot) => wp + ' of ' + wt + ' checks passed with it, ' + op + ' of ' + ot + ' without.',
   countWith: (p, t) => p + ' of ' + t + ' with', countWithout: (p, t) => p + ' of ' + t + ' without',
@@ -469,9 +470,6 @@ function buildStrings(you) {
   frontHead: (w, o) => 'With its guidance, Claude passes ' + w + ' of checks. Without it, ' + o + '.',
   frontHeadNone: 'What helps Claude do real work, and what does not',
   frontLead: 'Claude wrote most of these hard checks, skills and guidance itself, from mistakes in real work. Each is measured, then kept or cut.',
-  frontNow: (models, wp, wt, op, ot, secs) => 'The newest models gain less so far: on ' + models + ', ' + wp + ' of ' + wt + ' checks with the guidance and ' + op + ' of ' + ot + ' without, over the ' + secs + (secs === 1 ? ' section' : ' sections') + ' evaluated on them.',
-  frontModels: 'Checks passed with all the guidance and with none, by model',
-  frontAnd: ' and ',
   frontLately: 'Latest changes', frontAllChanges: 'Every change',
   frontFigures: 'What the system is made of',
 

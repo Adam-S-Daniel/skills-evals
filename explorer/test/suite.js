@@ -23,13 +23,15 @@ import { makeExt, attentionRows, attentionGroups, capUse, routineHealth, snapsho
 import { mergePrivate } from '../src/private/merge.js';
 import { rowsOf, some } from '../src/private/datasets.js';
 import { judgeCell } from '../src/views/subject.js';
-import { rangeBar, rangeRows, gainField } from '../src/views/gain.js';
+import { rangeBar, gainField } from '../src/views/gain.js';
+import { answerRows } from '../src/views/models.js';
 import { labelFilter, verdictWhy } from '../src/views/cards.js';
 import { prTable } from '../src/views/loop.js';
 import { sharesOf } from '../src/core/stats.js';
 import { EXPORTS as PRIVATE_EXPORTS } from '../src/entries/private.js';
 import { useByLine, useBySort, useByCell } from '../src/views/cards.js';
-import { renderRoute, usesUtcDays } from '../src/views/page.js';
+import { renderRoute, useFront, usesUtcDays } from '../src/views/page.js';
+import { summaryView } from '../src/views/front.js';
 import { buildFailure } from '../src/views/failure.js';
 import { runName, hasCron } from '../src/views/ops.js';
 import { applyCap, SKIP_OVER, refreshCap, markScroller, skipTarget } from '../src/views/bits.js';
@@ -48,6 +50,9 @@ import { LOOP_KINDS, LOOP_TITLE, LOOP_BRANCH, isLoopPull, LIST_CAP } from '../sr
 import { fmtUsd, fmtDay, fmtCalendarDay, fmtDayKey, fmtWeekStart, fmtResetLabel, weekKeyOf, dayKeysBetween } from '../src/core/format.js';
 import { weekChart } from '../src/views/weekchart.js';
 import { STRINGS, useVoice } from '../src/core/strings.js';
+
+// The front page is set by the public entries (src/entries/public.js, artifact.js).
+useFront(summaryView);
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 /* The display file the suite runs under (test/run.js pins explorer/display.json to it for every src import). */
@@ -361,7 +366,7 @@ await test('the private build has seven groups, Today first, and speaks to "you"
 });
 await test('every route renders with the private overlays and every dataset empty or loading', () => {
   const ext = makeExt(fakeDash({}));
-  for (const name of ['summary', 'needs', 'hooks', 'skills', 'guidance', 'method', 'changes', 'evolution', 'spend', 'activity']) {
+  for (const name of ['summary', 'needs', 'hooks', 'skills', 'guidance', 'models', 'method', 'changes', 'evolution', 'spend', 'activity']) {
     ok(textOf(renderRoute(doc(), { name, id: null }, { ext })).length > 0, name);
   }
 });
@@ -1564,12 +1569,12 @@ await test('recommendation 19: every route of the old six groups still opens a p
     ok(r.name !== 'summary', hash + ' leaves Summary: ' + JSON.stringify(r));
     ok(textOf(renderRoute(doc(), r, { ext: makeExt(fakeDash({})) })).length > 0, hash + ' renders');
   }
-  eq(ROUTE_GROUPS.results.join(','), 'hooks,skills,guidance');
+  eq(ROUTE_GROUPS.results.join(','), 'hooks,skills,guidance,models');
   eq(ROUTE_GROUPS.method.join(','), 'method', 'How it works is its own tab');
   ok(!Object.values(ROUTE_GROUPS).some((g) => g.includes('removed')), 'Removed is no route');
   eq(textOf(renderRoute(doc(), { name: 'hooks', id: null }, {})).includes('Removed'), false, 'no Removed sub-tab');
   const tabs = findAll(renderRoute(doc(), { name: 'hooks', id: null }, {}), (n) => n.tag === 'a' && /^sub-/.test(n.attrs.id || '')).map((n) => n.attrs.id);
-  eq(tabs.join(','), 'sub-hooks,sub-skills,sub-guidance');
+  eq(tabs.join(','), 'sub-hooks,sub-skills,sub-guidance,sub-models');
 });
 
 await test('the routine line counts every row of the routine table: healthy, not run yet and needing a look add up', () => {
@@ -1672,7 +1677,7 @@ function manyRuns(n) {
   return Array.from({ length: n }, (_, i) => ({ repo: 'o/r', run_id: i + 1, workflow: i % 2 ? 'Nightly sweep' : 'CI', title: i % 2 ? 'scheduled — 47 8 * * *' : 'CI', event: i % 2 ? 'schedule' : 'push',
     state: 'completed', conclusion: i % 9 === 0 ? 'failure' : 'success', created_at: '2026-11-1' + (i % 2) + 'T1' + (i % 10) + ':00:00Z', updated_at: '2026-11-12T12:00:00Z', url: 'https://github.com/o/r/actions/runs/' + (i + 1) }));
 }
-const ET_ROUTES = [['summary', null], ['changes', null], ['hooks', null], ['hooks', 'c1'], ['skills', null], ['skills', 'a'], ['guidance', null], ['method', null], ['spend', null], ['activity', null]];
+const ET_ROUTES = [['summary', null], ['changes', null], ['hooks', null], ['hooks', 'c1'], ['skills', null], ['skills', 'a'], ['guidance', null], ['models', null], ['method', null], ['spend', null], ['activity', null]];
 await test('C4 guard: no page prints a "from the results document" line with the single document time', () => {
   for (const [name, id] of ET_ROUTES) {
     const lines = findAll(renderRoute(ET_DOC(), { name, id }, {}), (n) => n.tag === 'p' && textOf(n).includes('From the results document'));
@@ -2620,9 +2625,13 @@ await test('range bar: it takes the drop class only when fewer checks pass with 
   eq(findAll(down, (n) => n.tag === 'b')[0].attrs.style, 'left:40%', 'solid: with');
   eq(down.attrs['aria-label'], STRINGS.gainLine('4', '10', '8', '10'));
 });
-await test('range rows show N of M both ways, with thousands separators', () => {
-  const t = flat(rangeRows([{ name: 'Model', s: share(1200, 1500, 900, 1500) }]));
-  ok(t.includes('Model') && t.includes('1,200 of 1,500 with,') && t.includes('900 of 1,500 without'), t);
+await test('rows per model show N of M both ways, with thousands separators, or all models alone where each ran other tasks', () => {
+  const acc = (m, n) => ({ model: m, n, nAbl: n, wp: 1200 * n, wt: 1500 * n, op: 900 * n, ot: 1500 * n, judgeWith: null, judgeWithout: null });
+  const pooled = { all: acc('', 2), models: [acc('claude-one-2', 1), acc('claude-two-2', 1)] };
+  const t = flat(answerRows(pooled, 'whole'));
+  ok(t.includes('1,200 of 1,500 with') && t.includes('900 of 1,500 without') && t.includes('One 2') && t.includes('Two 2'), t);
+  const only = flat(answerRows(pooled, 'whole', true));
+  ok(only.includes(STRINGS.allModels) && only.includes('2,400 of 3,000') && !only.includes('One 2') && !only.includes('Two 2'), only);
 });
 await test('the gain picture links each column to its page, and is nothing with no evaluated item', () => {
   const item = (id, chip, s) => ({ id, name: id, chip, s, gain: (s.w.p / s.w.t - s.o.p / s.o.t) * 100, route: 'skills' });
@@ -2757,6 +2766,71 @@ await test('Evolution turns the loop\'s share into percents of each paid plan, a
 });
 await test('Evolution without the loop\'s share keeps its four rows', () => {
   for (const loop of [undefined, null, { plans: [], weeks: [], words: {}, ratio: '' }]) eq(classed(evolutionPage(Object.assign(STORY(), { loop })), 'bars').length, 4, String(loop));
+});
+// --- two models on the same tasks (Adam, 2026-12-30) ------------------------------
+const PAIRS = () => {
+  const arm = (ap, at, bp, bt, call) => ({ a: { passed: ap, checks: at, runs: 3 }, b: { passed: bp, checks: bt, runs: 4 }, call });
+  const shares = (oa, ob, wa, wb) => ({ without: { a: oa, b: ob }, with: { a: wa, b: wb } });
+  const pair = (a, b, kind, rows) => ({ a, b, kind, names: { a: a.toUpperCase(), b: b.toUpperCase() }, tasks: 3, skills: 1, sections: 1, changed: 2, share: shares(0.4, 0.6, 0.931, 0.934),
+    calls: {}, overall: {}, said: { title: a + ' and ' + b, over: '3 tasks from ' + a + ' and ' + b + '.', left: '2 more tasks changed.', without: 'Without: 1 of 3.', with: 'With: 2 of 3.' }, rows });
+  const rows = [{ kind: 'guidance', id: 'sec', name: 'A section', share: shares(0.2, 0.9, 0.9, 0.7), tasks: [
+    { task: 'task-one', without: arm(2, 12, 1400, 1600, 'b'), with: arm(12, 12, 8, 16, 'a') }, { task: 'task-two', without: arm(3, 12, 15, 16, 'few'), with: arm(10, 12, 13, 16, 'close') }] },
+  { kind: 'skills', id: 'sk', name: 'sk', share: shares(0.5, 0.5, 1, 1), tasks: [{ task: null, without: arm(6, 12, 8, 16, 'close'), with: arm(12, 12, 16, 16, 'close') }] }];
+  return { finding: 'The two pass about the same.', pairs: [pair('m2', 'n2', 'current', rows), pair('m1', 'm2', 'version', rows.slice(1)), pair('m1', 'n1', 'previous', rows.slice(1))],
+    words: { title: 'Same tasks', note: 'Average share.', more: 'Where', heading: 'How much?', without: 'without it', with: 'with it', strip: 'Tasks', few: 'Too few runs', close: 'No clear difference', better: 'better', table: 'Every task', task: 'Task', how: ['Only shared tasks.', 'One in 20.'] } };
+};
+const pairsPage = (name, block) => renderRoute(doc(block === undefined ? {} : { model_pairs: block }), { name, id: null }, {});
+await test('the front page leads with the models finding and draws two bars a pair, on one scale, without the older versions', () => {
+  const node = pairsPage('summary', PAIRS());
+  const t = flat(node);
+  ok(t.includes('The two pass about the same.') && t.includes('Same tasks') && t.includes('Average share.'), t);
+  ok(findAll(node, (n) => n.tag === 'a' && n.attrs.href === '#/models' && flat(n).trim() === 'Where').length === 1, 'a link to the fuller view');
+  const groups = classed(node, 'mp');
+  eq(groups.map((g) => findAll(g, (n) => n.tag === 'b' && !n.attrs.style).map((n) => flat(n).trim()).join('+')).join(','), 'M2+N2,M1+M2');
+  eq(groups.map((g) => flat(classed(g, 'note')[0]).trim()).join(' '), '3 tasks from m2 and n2. 3 tasks from m1 and m2.', 'how many tasks each pair rests on');
+  const bars = classed(groups[0], 'pb');
+  eq(bars.map((b) => [b.children[0], b.children[2]].map((x) => flat(x).trim()).join(' ')).join(','), '40% 93%,60% 93%', 'the share without at one end, with at the other');
+  eq(bars[1].attrs['data-tip'], 'N2: 60% without it, 93% with it');
+  eq(findAll(bars[1], (n) => n.attrs && n.attrs.role === 'img')[0].attrs['aria-label'], bars[1].attrs['data-tip'], 'said aloud too');
+  ok(!t.includes(STRINGS.keyWorse), 'no key for a drop where no bar drops');
+});
+await test('Models lists every pair, each target with a mark a task that says which model passed more, and every figure in a table', () => {
+  const node = pairsPage('models', PAIRS());
+  const t = flat(node);
+  ok(t.includes('How much?') && t.includes('The two pass about the same.') && t.includes('Only shared tasks.') && t.includes('One in 20.'), t);
+  eq(classed(node, 'mp').length, 3, 'the older versions are here');
+  ok(t.includes('Without: 1 of 3.') && t.includes('With: 2 of 3.') && t.includes('2 more tasks changed.'), t);
+  const row = findAll(node, (n) => n.tag === 'tr' && flat(n).includes('A section') && classed(n, 'wl').length)[0];
+  const strips = classed(row, 'wl');
+  eq(strips.map((x) => x.children.map((i) => i.attrs.class).join('+')).join(','), 'b+few,a+close');
+  eq(strips[0].attrs['aria-label'], 'task-one: N2 better. task-two: Too few runs', 'never by the drawing alone');
+  eq(strips[0].children[0].attrs['data-tip'], 'task-one: N2 better without it. M2: 2 of 12 checks (17%), N2: 1,400 of 1,600 checks (88%)');
+  eq(findAll(row, (n) => n.tag === 'a')[0].attrs.href, '#/guidance/sec', 'to the target\'s own page');
+  const down = classed(row, 'down');
+  eq(down.length, 1, 'red only where the share is lower with it');
+  eq(down[0].attrs['aria-label'], 'N2: 90% without it, 70% with it');
+  eq(strips.length, 2);
+  const cells = findAll(node, (n) => n.tag === 'tr' && flat(n).includes('task-one') && !classed(n, 'wl').length).map((r) => findAll(r, (n) => n.tag === 'td').map((n) => flat(n).trim().replace(/\s+/g, ' ')).join('|'));
+  eq(cells.join('/'), 'task-one A section|2 of 12 3 runs|1,400 of 1,600 4 runs|N2 better|12 of 12 3 runs|8 of 16 4 runs|M2 better', 'the table view');
+  ok(classed(node, 'wl').some((x) => x.attrs['aria-label'] === 'sk: No clear difference'), 'a task with no name goes by its target');
+});
+await test('equal shares are never drawn as a drop: a bar draws the percents it prints', () => {
+  const block = PAIRS();
+  block.pairs[0].share.without.a = 0.934; block.pairs[0].share.with.a = 0.931;
+  eq(classed(classed(pairsPage('summary', block), 'mp')[0], 'down').length, 0);
+});
+await test('a document without the models block, or with none to compare, keeps both pages and shows no chart', () => {
+  for (const block of [undefined, null]) {
+    const front = pairsPage('summary', block);
+    eq(classed(front, 'mp').length + classed(front, 'chart-title').length, 0, String(block));
+    ok(flat(front).includes(STRINGS.frontLead), 'the rest of the front page stands');
+    ok(flat(pairsPage('models', block)).includes(STRINGS.noCards), 'Models says there is nothing yet');
+  }
+});
+await test('only the public builds carry the front page: the private page opens on Today and has a size cap', () => {
+  const front = 'src/views/front.js';
+  eq([PUBLIC_INPUTS, ARTIFACT_INPUTS, PRIVATE_INPUTS].map((x) => x.has(front)).join(','), 'true,true,false');
+  for (const x of [PUBLIC_INPUTS, ARTIFACT_INPUTS, PRIVATE_INPUTS]) ok(x.has('src/views/pairs.js'), 'every build has the Models list');
 });
 await test('the private page writes the shared prefix once and keeps every rule', () => {
   const css = '.ex a,.ex b>.ex-c{color:red}@media print{.ex i{margin:0}}.host{x:y}.ex.dark u{c:d}';

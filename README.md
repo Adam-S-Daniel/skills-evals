@@ -747,7 +747,7 @@ first being the one holding the data; the build also writes them into
 `dashboard/page/datasets.json`).
 adamdaniel.ai iframes it once, at `/tools/evals/` (Adam, 2026-11-02: one
 Improvement Loop Explorer, not two pages). It
-opens on the Overview; the Results tab holds hard checks, skills and guidance
+opens on the Overview; the Results tab holds hard checks, skills, guidance and models
 (`?subject=guidance` opens guidance directly).
 
 The page's `boot()` runs only in a browser, so the Node tests never execute
@@ -800,6 +800,13 @@ how the system works adds its line there. The loop's share of each week's usage
 limit, the caps it ran under (from the Git history of `evals/budget.yml` and
 `evals/on-demand.yml`) and what that share is on each paid Claude plan come from
 [`scripts/loop_share.py`](scripts/loop_share.py).
+
+The front page's model chart and the Models list under Results compare models two
+at a time, only on tasks both ran while the task and the text it tests were the
+same, each task counted once. The figures, the sentence that leads them and the
+page's words come ready made from
+[`scripts/model_pairs.py`](scripts/model_pairs.py) as `model_pairs`; its docstring
+gives the rules, including when a gap counts as a clear difference.
 
 Preview locally against the invented test data:
 
