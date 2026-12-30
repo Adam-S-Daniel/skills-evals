@@ -864,7 +864,7 @@ await test('both pages paint the whole window in the theme color, not only their
   ok(/:root \{[^}]*--page: #FFFFFF/.test(priv), 'private light page color');
   ok(/prefers-color-scheme: dark\) \{ :root:not\(\[data-ex="light"\]\) \{[^}]*--page: #0B1411/.test(priv), 'private dark page color');
   ok(/:root\[data-ex="dark"\] \{[^}]*--page: #0B1411/.test(priv), 'a dark host wins over a light system');
-  ok(/body \{ min-height: 100vh; \}/.test(priv), 'private body fills the window');
+  ok(/body \{ min-height: 100vh; margin: 0; \}/.test(priv), 'private body fills the window, edge to edge');
 });
 
 // --- the artifact build -------------------------------------------------------------
