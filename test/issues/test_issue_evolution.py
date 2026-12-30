@@ -51,7 +51,9 @@ class WordsTests(unittest.TestCase):
             path.write_text(text, encoding="utf-8")
             return evolution.load_words(path)
 
-    def test_the_committed_files_load(self):
+    def test_the_committed_words_load(self):
+        if not evolution.WORDS_FILE.is_file():
+            self.skipTest("this copy tells no history of its own (explorer/evolution.yml's own comment)")
         words = evolution.load_words()
         self.assertGreater(len(words["eras"]), 1)
         self.assertGreater(len(words["dropped"]), 1)
