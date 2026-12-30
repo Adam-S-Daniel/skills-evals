@@ -7,8 +7,8 @@ Four parts, all public:
   * `weeks`: one row per account week since the guidance began, each counted at
     the week's end (the current week: now): `words` and `sections` of
     _agent-guidance's agents-md/base.md at the last first-parent commit before
-    then, `skills` and `checks` in place, and `evals`, the paired eval runs
-    fired in the week. A figure whose checkout is missing or shallow is null.
+    then, `skills` and `checks` in place, and `evals`, every paired eval run
+    on record that was fired in the week (`eval_counts`). A figure whose checkout is missing or shallow is null.
     A skill or hard check is in place from the day it was first written
     (`agent_made`'s `created`, which is traced past bulk copies; else its first
     commit in its repository) until the day a removed skill left. Hard checks
@@ -26,6 +26,7 @@ the whole document before it is published."""
 
 from __future__ import annotations
 
+import json
 import re
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -211,14 +212,32 @@ def _in_place(rows: list, end: datetime) -> int:
     return sum(1 for start, gone in rows if start <= at and (gone is None or gone > at))
 
 
+def _filed_skill_runs(tree: Path) -> list[dict]:
+    """The scored pairs under `results/<skill>/<stamp>/`, where the eval workflow and the first runs filed them."""
+    out = []
+    for path in sorted((Path(tree) / "results").glob("*/*/**/with_skill/summary.json")):
+        stamp = path.relative_to(tree).parts[2]
+        try:
+            when = eval_facts.fired_at(stamp)
+            arms = [json.loads((path.parents[1] / arm / path.name).read_text(encoding="utf-8"))
+                    for arm in ("with_skill", "without_skill")]
+        except (OSError, ValueError):
+            continue
+        if all(isinstance(arm, dict) and eval_facts.objective(arm)[0] is not None for arm in arms):
+            out.append({"fired_at": when, "meter_points": None})
+    return out
+
+
 def eval_counts(doc: dict, tree: Path, labels: list[str]) -> list[int]:
-    """Paired eval runs per week: the spend block's own figure where it has the
-    week, so two pages never differ, else counted from the results."""
+    """Paired eval runs per week, every one on record: the eval routine's, and
+    those filed under `results/`, which the spend block leaves out because it
+    prices the routine's only. Never below that block's own figure."""
     starts = [spend_weeks.label_start(w) for w in labels]
-    counted, _meter = spend_weeks.run_counts(eval_facts.scored_runs(str(tree), "")[0], starts)
+    counted, _meter = spend_weeks.run_counts(
+        eval_facts.scored_runs(str(tree), "", guidance_results=True)[0] + _filed_skill_runs(tree), starts)
     known = {w["week"]: w["eval_runs"] for w in ((doc.get("spend") or {}).get("weeks") or [])
              if isinstance(w.get("eval_runs"), int)}
-    return [known.get(w, counted.get(i, 0)) for i, w in enumerate(labels)]
+    return [max(known.get(w, 0), counted.get(i, 0)) for i, w in enumerate(labels)]
 
 
 def decisions(repos: dict) -> list[dict]:

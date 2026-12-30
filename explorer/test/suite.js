@@ -2699,7 +2699,7 @@ const evolutionPage = (story) => renderRoute(doc({ evolution: story }), { name: 
 await test('Evolution draws one bar per week and count, and marks the week each period begins in', () => {
   const node = evolutionPage(STORY());
   const rows = findAll(node, (n) => n.attrs && n.attrs.class === 'bars');
-  eq(rows.map((r) => r.children.length).join(','), '3,3,3,3', 'four rows of three weeks');
+  eq(rows.map((r) => r.children.filter((n) => n.tag === 'i').length).join(','), '3,3,3,3', 'four rows of three weeks');
   eq(rows[2].children.map((b) => b.attrs.style).join('|'), 'height:100%|height:39.3%|height:40.4%', 'each row on its own scale');
   eq(rows[0].children[0].attrs.style, null, 'a week with none has no bar');
   const hit = findAll(node, (n) => n.attrs && n.attrs.class === 'hit')[0].children;
@@ -2728,28 +2728,46 @@ await test('Evolution without the written words shows the counts and the records
 const SHARE = () => ({
   ratio: 'One Ultra week holds about as much use as 2 Max weeks or 10 Pro weeks.',
   plans: [{ name: 'Ultra', was: 'Max 20x', url: 'https://support.claude.com/en/articles/1', scale: 1 }, { name: 'Max', was: null, url: 'https://example.com/x', scale: 2 }, { name: 'Pro', was: null, url: null, scale: 10 }],
-  weeks: [{ week: '2026-09-07', evals: 60.4, tasks: null, caps: [30, 55], lifted: 95, evals_cap: null, note: 'Cap: 30%, then 55%.' },
-    { week: '2026-09-14', evals: 1.25, tasks: 2, caps: [25], lifted: null, evals_cap: 5, note: 'Cap: 25%.' }],
+  weeks: [{ week: '2026-09-07', evals: 60.4, tasks: null, caps: [30, 55], lifted: 95, evals_cap: null, marks: [['lifted', 95]], note: 'Cap: 30%, then 55%.' },
+    { week: '2026-09-14', evals: 1.25, tasks: 2, caps: [25], lifted: null, evals_cap: 5, marks: [['caps', 25], ['evals_cap', 5]], note: 'Cap: 25%.' }],
   words: { row: 'Share', missing: 'Not before', key: { caps: 'Cap', lifted: 'No cap', evals_cap: 'Evals cap' }, plans: 'On each plan', was: 'was', rows: ['Cap today', 'So far', 'Typical', 'Highest'],
     weeks: 'Every week', evals: 'Evals', tasks: 'Tasks', caps: 'Caps', source: 'limits', how: 'Leaves out the owner\'s sessions.', plans_how: 'Approximate.' }
 });
-await test('Evolution draws the loop\'s share of each week with a mark for each cap in force, and a gap where nothing was recorded', () => {
+await test('Evolution draws the loop\'s share of each week with the marks its data names, and a gap where nothing was recorded', () => {
   const node = evolutionPage(Object.assign(STORY(), { loop: SHARE() }));
   const share = classed(node, 'share')[0];
   const bars = classed(share, 'bars')[0].children.filter((n) => n.tag === 'i');
   eq(bars.length, 3, 'the same weeks as the rows above');
   eq(bars[0].children.length, 0, 'an unrecorded week is a gap, not a zero');
   const marks = (b) => b.children.filter((n) => n.tag === 'u').map((n) => n.attrs.class + ' ' + n.attrs.style).join('|');
-  eq(marks(bars[1]), 'caps bottom:30.1%|caps bottom:55.1%|lifted bottom:95.2%');
-  eq(marks(bars[2]), 'caps bottom:25.1%|evals_cap bottom:5%');
-  eq(bars[1].children[0].attrs.style, 'height:60.6%', 'the bar and its caps share one scale');
+  eq(marks(bars[1]), 'lifted bottom:100%', 'not the other caps of a week when one changed');
+  eq(marks(bars[2]), 'caps bottom:26.3%|evals_cap bottom:5.3%');
+  eq(bars[1].children[0].attrs.style, 'height:63.6%', 'the bar and its caps share one scale');
+  eq(flat(classed(share, 'ax')[0]).trim(), '95%', 'the axis says what the top of that scale is');
   eq(bars[2].children[0].attrs.class, 'on part', 'the week that is still running is hatched');
   const key = flat(classed(share, 'key')[0]);
-  ok(key.includes('Not before Sep 7') && /Cap ?, 25% now/.test(key) && /No cap(?! ?,)/.test(key) && /Evals cap ?, 5% now/.test(key), key);
+  eq(key.replace(/\s+/g, ' ').trim(), 'Not before Sep 7 Cap No cap Evals cap', 'names only');
   ok(flat(classed(share, 'k')[0]).includes('\u22483.3% this week so far') && flat(share).includes('Most: \u224860%, week of Sep 7'), flat(share));
   const tips = classed(node, 'hit')[0].children.map((c) => c.attrs['data-tip']);
   ok(tips[2].endsWith('. Share \u22483.3% Ultra, \u22486.5% Max, \u224833% Pro. Cap: 25%.'), tips[2]);
   ok(!tips[0].includes('Share'), tips[0]);
+});
+await test('Evolution keys only the marks it draws, and data from before the marks shows the bars alone', () => {
+  const old = SHARE();
+  old.weeks[0].marks = [];
+  delete old.weeks[1].marks;
+  const share = classed(evolutionPage(Object.assign(STORY(), { loop: old })), 'share')[0];
+  eq(findAll(share, (n) => n.tag === 'u').length, 0);
+  eq(flat(classed(share, 'ax')[0]).trim(), '60%', 'the highest week sets the scale');
+});
+await test('Evolution gives each row an axis with its highest value, and says where the hard checks and eval runs begin', () => {
+  const rows = classed(evolutionPage(STORY()), 'er');
+  eq(rows.map((r) => flat(classed(r, 'ax')[0]).trim()).join('|'), '5|3|8,900|4,000');
+  eq(rows.map((r) => classed(r, 'key').map((n) => flat(n).trim() + ' ' + n.attrs.style).join()).join('|'),
+    STRINGS.evo.before.checks + ' Sep 14 width:66.66666666666666%|||' + STRINGS.evo.before.evals + ' Sep 7 width:33.33333333333333%');
+  const full = STORY();
+  full.weeks[0].checks = 1;
+  eq(classed(classed(evolutionPage(full), 'er')[0], 'key').length, 0, 'nothing to say when the first week has some');
 });
 await test('Evolution turns the loop\'s share into percents of each paid plan, and links only the plans\' own pages', () => {
   const node = evolutionPage(Object.assign(STORY(), { loop: SHARE() }));
@@ -2761,7 +2779,7 @@ await test('Evolution turns the loop\'s share into percents of each paid plan, a
   const t = flat(node);
   ok(t.includes('One Ultra week holds') && t.includes('Leaves out the owner\'s sessions.') && t.includes('Cap: 30%, then 55%.'), t);
   const full = SHARE();
-  full.weeks.unshift({ week: '2026-08-31', evals: 8, tasks: 4, caps: [], lifted: 95, evals_cap: null, note: 'n' });
+  full.weeks.unshift({ week: '2026-08-31', evals: 8, tasks: 4, caps: [], lifted: 95, evals_cap: null, marks: [['lifted', 95]], note: 'n' });
   ok(/Typical ?\u224812% ?\u224824%/.test(flat(classed(evolutionPage(Object.assign(STORY(), { loop: full })), 'plans')[0])), 'the middle of the full weeks');
 });
 await test('Evolution without the loop\'s share keeps its four rows', () => {

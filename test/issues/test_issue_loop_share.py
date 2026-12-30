@@ -84,6 +84,37 @@ class CapTests(unittest.TestCase):
         self.assertEqual(loop_share.eval_limit(off, set(), START, END), (None, False), "back to continuous evals")
 
 
+class MarksTests(unittest.TestCase):
+    """The caps the chart draws (Adam, 2026-12-30): in a week when one changed, the lowest never passed."""
+
+    def marks(self, use: float, *, evals: float | None = None, late: bool = False, **row) -> list:
+        spent = use if evals is None else evals
+        return loop_share.marks({"caps": [], "lifted": None, "evals_cap": None, "evals": spent,
+                                 "tasks": use - spent or None, **row}, late)
+
+    def test_a_week_when_nothing_changed_shows_every_cap(self):
+        self.assertEqual(self.marks(90, caps=[25.0]), [["caps", 25.0]], "passed or not")
+        self.assertEqual(self.marks(3, caps=[25.0], evals_cap=5), [["caps", 25.0], ["evals_cap", 5]])
+        self.assertEqual(self.marks(43, lifted=95.0), [["lifted", 95.0]])
+        self.assertEqual(self.marks(3), [])
+
+    def test_a_week_when_one_changed_shows_the_lowest_never_passed(self):
+        rising = {"caps": [30.0, 50.0, 60.0], "lifted": 95.0}
+        self.assertEqual(self.marks(12, **rising), [["caps", 30.0]])
+        self.assertEqual(self.marks(30, **rising), [["caps", 30.0]], "reaching a cap is not passing it")
+        self.assertEqual(self.marks(31, evals=29, **rising), [["caps", 50.0]], "the tasks count toward it")
+        self.assertEqual(self.marks(68, caps=[25.0], lifted=100.0), [["lifted", 100.0]])
+        self.assertEqual(self.marks(12, caps=[60.0, 30.0]), [["caps", 30.0]], "whichever came first")
+
+    def test_the_evals_own_cap_is_held_against_evals_alone(self):
+        row = {"caps": [25.0], "evals_cap": 5, "late": True}
+        self.assertEqual(self.marks(9, evals=4, **row), [["evals_cap", 5]])
+        self.assertEqual(self.marks(9, evals=6, **row), [["caps", 25.0]])
+
+    def test_a_week_that_passed_them_all_shows_the_highest(self):
+        self.assertEqual(self.marks(70, caps=[30.0, 60.0, 50.0]), [["caps", 60.0]])
+
+
 class NoteTests(unittest.TestCase):
     def note(self, late=False, reset=False, share=1.0, **row):
         return loop_share.note({"caps": [], "lifted": None, "evals_cap": None, "tasks": 1.0, **row}, late, reset, share)
@@ -190,6 +221,7 @@ class BuildTests(unittest.TestCase):
         self.assertEqual([weeks[w]["caps"] for w in WEEKS], [[], [25.0], [25.0]])
         self.assertEqual([weeks[w]["lifted"] for w in WEEKS], [95.0, None, None])
         self.assertEqual([weeks[w]["evals_cap"] for w in WEEKS], [None, None, 5])
+        self.assertEqual([weeks[w]["marks"] for w in WEEKS], [[["lifted", 95.0]], [["caps", 25.0]], [["evals_cap", 5]]])
         elapsed = (NOW - starts[2]) / loop_share.WEEK
         self.assertEqual([weeks[w]["tasks"] for w in WEEKS], [6.0, 3.5, 6.0 * elapsed])
         self.assertEqual(weeks["2026-11-02"]["note"], "Cap: 25%. Evals alone, from midweek: 5%.")
@@ -223,6 +255,9 @@ class BuildTests(unittest.TestCase):
         block = schema["properties"]["evolution"]
         jsonschema.validate(story, {**block, "$defs": schema["$defs"]}, cls=jsonschema.validators.validator_for(schema))
         explorer_data._finish_contract({"evolution": story}, frozenset())
+        story["loop"]["weeks"][0]["marks"] = [["threads", 5]]
+        with self.assertRaises(jsonschema.ValidationError):
+            jsonschema.validate(story, {**block, "$defs": schema["$defs"]}, cls=jsonschema.validators.validator_for(schema))
         story["loop"]["weeks"][0]["thread_points"] = 1
         with self.assertRaises(explorer_data.Refused):
             explorer_data._finish_contract({"evolution": story}, frozenset())

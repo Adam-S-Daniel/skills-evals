@@ -28,7 +28,8 @@ that applied instead while the loop had no cap of its own (a dated
 `evals_past_weekly_cap` window, or a `weekly_cap` no lower than the stop);
 `evals_cap` is on-demand mode's limit on evals alone. One that applied for
 less than `BRIEF` is left out: a config change often lands minutes after the
-reset it is for.
+reset it is for. `marks` are the ones the chart draws (`marks()`); `note` names
+them all.
 
 `plans` are the paid plans whose weekly allowance Anthropic states against
 Pro's (harness/budget.py `ALLOWANCE_SCALE`); `scale` turns a percent of the
@@ -53,7 +54,7 @@ import spend_weeks
 ROOT = Path(__file__).resolve().parent.parent
 WEEK = timedelta(days=7)
 BRIEF = timedelta(hours=6)
-WEEK_KEYS = ("week", "evals", "tasks", "caps", "lifted", "evals_cap", "note")
+WEEK_KEYS = ("week", "evals", "tasks", "caps", "lifted", "evals_cap", "marks", "note")
 
 
 def _number(value) -> bool:
@@ -130,6 +131,20 @@ def eval_limit(versions: list, raised: set, start: datetime, end: datetime) -> t
         return None, False
     began = next((dict(f) for when, f in reversed(versions) if when <= start), None)
     return facts["raised" if start in raised else "points"], not began
+
+
+def marks(row: dict, late: bool) -> list[list]:
+    """The [kind, percent] marks the chart draws for a week: every cap in force, or, when one changed during the
+    week, only the lowest that the week's use never passed (Adam, 2026-12-30), and the highest when it passed them
+    all. The evals' own cap is held against evals alone."""
+    every = ([["caps", cap] for cap in row["caps"]]
+             + [[kind, row[kind]] for kind in ("lifted", "evals_cap") if row[kind] is not None])
+    if len(row["caps"]) + (row["lifted"] is not None) < 2 and not late:
+        return every
+    use = {"evals_cap": row["evals"]}
+    whole = row["evals"] + (row["tasks"] or 0)
+    under = [m for m in every if use.get(m[0], whole) <= m[1]]
+    return [min(under, key=lambda m: m[1]) if under else max(every, key=lambda m: m[1])]
 
 
 def _joined(values: list[float]) -> str:
@@ -213,6 +228,7 @@ def build(doc: dict, tree: Path, now: datetime, words: dict | None, root: Path =
                "tasks": _tasks({**rows.get(week, {}), "scheduled_points": spent.get("scheduled_points")}, week,
                                words["tasks_per_week"], filed.get("loop_jobs"), start, end),
                "caps": own, "lifted": lifted, "evals_cap": limit}
+        row["marks"] = marks(row, late)
         row["note"] = note(row, late, any(start < r < end for r in resets), account_week.mean_rate_share(start, end))
         out.append(row)
     table = plans()

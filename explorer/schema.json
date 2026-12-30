@@ -4413,7 +4413,7 @@
          "items": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["week", "evals", "tasks", "caps", "lifted", "evals_cap", "note"],
+          "required": ["week", "evals", "tasks", "caps", "lifted", "evals_cap", "marks", "note"],
           "properties": {
            "week": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
            "evals": { "description": "eval runs' use, in percent of one weekly limit, at the newest measured weights", "type": "number", "minimum": 0 },
@@ -4421,6 +4421,7 @@
            "caps": { "description": "the loop's own caps, in the order they applied", "type": "array", "items": { "type": "number", "minimum": 0 } },
            "lifted": { "description": "the highest account-wide stop in force while the loop had no cap of its own", "anyOf": [{ "type": "number", "minimum": 0 }, { "type": "null" }] },
            "evals_cap": { "description": "the limit on evals alone (evals/on-demand.yml)", "anyOf": [{ "type": "number", "minimum": 0 }, { "type": "null" }] },
+           "marks": { "description": "the caps the chart draws, each [kind, percent]: all of them, or in a week when one changed only the lowest that the week's use never passed", "type": "array", "items": { "type": "array", "minItems": 2, "maxItems": 2, "prefixItems": [{ "enum": ["caps", "lifted", "evals_cap"] }, { "type": "number", "minimum": 0 }] } },
            "note": { "description": "the caps in words, and what else the figure needs", "type": "string" }
           }
          }
