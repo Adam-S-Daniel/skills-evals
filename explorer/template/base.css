@@ -24,7 +24,6 @@
 .ex .sub { font-size: 0.88em; }
 .ex .warn { color: var(--warning); }
 .ex .lead { font-size: 1.12rem; line-height: 1.5; color: var(--ink-2); max-width: 62ch; margin-bottom: 18px; }
-.ex .big { font-size: 1.12rem; }
 .ex .reason { color: var(--ink-2); }
 /* The owner's to act on. Nothing else on either page is yellow. */
 .ex mark { background: var(--mark); color: #14110A; padding: 0 0.22em; border-radius: 3px; }
@@ -55,7 +54,7 @@
 
 /* A segmented switch and the row filters above a table. */
 .ex .seg { display: inline-flex; flex-wrap: wrap; gap: 4px; margin: 0 0 12px; padding: 0; }
-.ex .seg button, .ex .pick { font: 600 0.93rem/1.2 var(--sans); min-height: 34px; padding: 5px 12px; border: 1px solid var(--base); border-radius: 17px; background: transparent; color: var(--ink-2); cursor: pointer; transition: background 0.15s, border-color 0.15s; }
+.ex .seg button { font: 600 0.93rem/1.2 var(--sans); min-height: 34px; padding: 5px 12px; border: 1px solid var(--base); border-radius: 17px; background: transparent; color: var(--ink-2); cursor: pointer; transition: background 0.15s, border-color 0.15s; }
 .ex .seg button:hover { border-color: var(--ink); color: var(--ink); }
 .ex .seg button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--page); }
 .ex .seg button .sw { margin: 0 6px 0 0; }
@@ -316,6 +315,18 @@
 .ex .evo .bars i { flex: 1; border-radius: 2px 2px 0 0; }
 .ex .evo .bars .on { background: var(--s1); min-height: 1px; }
 .ex .evo .bars .part { background: repeating-linear-gradient(135deg, var(--s1) 0 3px, var(--page) 3px 5px); }
+.ex .evo .share .bars { position: relative; align-items: stretch; height: 150px; }
+.ex .evo .share i { position: relative; }
+.ex .evo .share b { position: absolute; inset: auto 0 0; border-radius: 2px 2px 0 0; }
+.ex .evo u { position: absolute; left: -1px; right: -1px; height: 3px; margin-bottom: -1px; background: var(--ink); outline: 1px solid var(--page); }
+.ex .evo u.lifted { height: 6px; background: var(--page); border: 1.5px solid var(--ink); }
+.ex .evo u.evals_cap { background: repeating-linear-gradient(90deg, var(--ink) 0 3px, var(--page) 3px 5px); }
+.ex .evo .key { position: absolute; inset: 0 auto auto 0; padding-right: 14px; font-size: 0.93rem; line-height: 1.35; color: var(--ink-2); }
+.ex .evo .key p { position: relative; z-index: 1; width: fit-content; margin: 0 0 6px; padding: 0 6px 0 26px; background: var(--page); }
+.ex .evo .key p:first-child { padding: 0 6px 0 0; }
+.ex .evo .key u { left: 0; right: auto; top: 0.55em; width: 16px; }
+.ex .plans th { white-space: normal; vertical-align: bottom; }
+.ex .plans .name { min-width: 7em; }
 .ex .evo .months { display: flex; gap: 2px; margin: -8px 0 0 var(--lab); height: 22px; }
 .ex .evo .months span { flex: 1; width: 0; white-space: nowrap; font-size: 0.84rem; color: var(--muted); }
 .ex .evo .hit { position: absolute; inset: 0 0 22px var(--lab); display: flex; gap: 2px; }

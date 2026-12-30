@@ -533,7 +533,9 @@ total. No display rate is typed in anywhere:
   an upper bound. With no reading yet there is no rate, and development points read as no value.
 
 `spend/weekly.json` carries the weekly and total points (`run_points`, `scheduled_points`)
-to the public document, and `rates`: eval and scheduled-task dollars over their estimated
+to the public document (and `scheduled_loop_points`, the part of `scheduled_points` that is the
+loop's own tasks, which `scripts/loop_share.py` sets against that week's caps on the Evolution
+tab), and `rates`: eval and scheduled-task dollars over their estimated
 points (measured, for reference) and the development rate. `explorer/src/core/points.js`
 shows a week or total's own points and converts a single run's dollars with the measured
 rate, the only figure the explorer document holds in dollars.

@@ -1,0 +1,232 @@
+#!/usr/bin/env python3
+"""scripts/loop_share.py: how much of each weekly allowance the loop used,
+under which caps, and what that is on each paid plan (Adam, 2026-12-30).
+
+Builds throwaway git repositories and results trees with fixed dates, so
+nothing reads the network or the clock. Figures are invented.
+"""
+
+from __future__ import annotations
+
+import json
+import shutil
+import sys
+import tempfile
+import unittest
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from unittest import mock
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "harness"), str(ROOT / "test" / "issues")]
+
+import budget as budget_file  # noqa: E402
+import explorer_data  # noqa: E402
+import loop_share  # noqa: E402
+import spend_weeks  # noqa: E402
+from test_issue_agent_made import PERSON, Repo  # noqa: E402
+from test_issue_spend_weeks import add_routine_runs  # noqa: E402
+
+NOW = datetime(2026, 11, 5, 13, tzinfo=timezone.utc)
+WEEKS = ("2026-10-19", "2026-10-26", "2026-11-02")
+START = spend_weeks.label_start("2026-10-26")
+END = START + loop_share.WEEK
+WORDS = {"tasks_per_week": {}, "words": {"row": "Share"}}
+
+
+def hours(n: float) -> datetime:
+    return START + timedelta(hours=n)
+
+
+def version(when: datetime, cap: float, stop: float = 0.95, window: tuple | None = None) -> tuple:
+    return when, frozenset({("cap", cap), ("stop", stop)} | ({("window", window)} if window else set()))
+
+
+class CapTests(unittest.TestCase):
+    def caps(self, *versions):
+        return loop_share.caps(sorted(versions, key=lambda v: v[0]), START, END)
+
+    def test_the_cap_in_force_when_the_week_began_covers_it(self):
+        self.assertEqual(self.caps(version(hours(-400), 0.25)), ([25.0], None))
+
+    def test_every_cap_of_the_week_is_listed_in_order(self):
+        self.assertEqual(self.caps(version(hours(-400), 0.3), version(hours(40), 0.55), version(hours(90), 0.6)),
+                         ([30.0, 55.0, 60.0], None))
+
+    def test_a_cap_held_for_minutes_after_the_reset_is_left_out(self):
+        self.assertEqual(self.caps(version(hours(-400), 0.3), version(hours(0.5), 0.25)), ([25.0], None))
+
+    def test_a_week_just_begun_keeps_the_cap_it_has(self):
+        self.assertEqual(loop_share.caps([version(hours(-400), 0.25)], START, hours(1)), ([25.0], None))
+
+    def test_a_cap_no_lower_than_the_accounts_stop_is_no_cap_of_the_loops(self):
+        self.assertEqual(self.caps(version(hours(-400), 1.0)), ([], 95.0))
+
+    def test_a_dated_window_lifts_the_cap_only_while_it_is_open(self):
+        window = (hours(24), hours(72), 1.0)
+        self.assertEqual(self.caps(version(hours(-400), 0.25, window=window)), ([25.0], 100.0))
+        past = (hours(-90), hours(-20), 1.0)
+        self.assertEqual(self.caps(version(hours(-400), 0.25, window=past)), ([25.0], None))
+
+    def test_weeks_before_the_file_existed_have_no_cap(self):
+        self.assertEqual(self.caps(version(hours(400), 0.25)), ([], None))
+
+    def test_the_limit_on_evals_is_the_one_at_the_weeks_end(self):
+        rule = frozenset({("points", 5), ("raised", 15)})
+        midweek, before = [(hours(50), rule)], [(hours(-50), rule)]
+        self.assertEqual(loop_share.eval_limit(midweek, set(), START, END), (5, True))
+        self.assertEqual(loop_share.eval_limit(before, set(), START, END), (5, False))
+        self.assertEqual(loop_share.eval_limit(before, {START}, START, END), (15, False), "a new model's week")
+        self.assertEqual(loop_share.eval_limit([(hours(400), rule)], set(), START, END), (None, False))
+        off = [*before, (hours(20), frozenset())]
+        self.assertEqual(loop_share.eval_limit(off, set(), START, END), (None, False), "back to continuous evals")
+
+
+class NoteTests(unittest.TestCase):
+    def note(self, late=False, reset=False, share=1.0, **row):
+        return loop_share.note({"caps": [], "lifted": None, "evals_cap": None, "tasks": 1.0, **row}, late, reset, share)
+
+    def test_the_caps_in_words(self):
+        self.assertEqual(self.note(caps=[30.0, 55.5]), "Cap: 30%, then 55.5%.")
+        self.assertEqual(self.note(lifted=95.0),
+                         "No cap of its own: evals could run until the whole account reached 95%.")
+        self.assertEqual(self.note(caps=[25.0], lifted=100.0),
+                         "Cap: 25%. Lifted for part of the week: evals could run until the whole account reached 100%.")
+        self.assertEqual(self.note(caps=[25.0], evals_cap=5, late=True), "Cap: 25%. Evals alone, from midweek: 5%.")
+
+    def test_what_else_the_figure_needs(self):
+        self.assertEqual(self.note(reset=True), "The limit was reset midweek, so more than one week's worth was open.")
+        self.assertEqual(self.note(share=0.5), "Use counted at about 50% of the usual rate.")
+        self.assertEqual(self.note(tasks=None), "Scheduled tasks were not recorded.")
+
+
+class TaskTests(unittest.TestCase):
+    def tasks(self, row, week="2026-10-26", rates=None, jobs=None, until=END):
+        return loop_share._tasks(row, week, rates or {}, jobs, START, until)
+
+    def test_the_weeks_own_recorded_rate_comes_first(self):
+        row = {"scheduled_points": 9.0, "scheduled_loop_points": 8.0}
+        self.assertEqual(self.tasks(row, rates={"2026-10-26": 4.5}), 4.5)
+        self.assertEqual(self.tasks(row, rates={"2026-10-26": 4.5}, until=hours(84)), 2.25, "half the week gone")
+
+    def test_before_the_first_rate_every_scheduled_task_counts(self):
+        self.assertEqual(self.tasks({"scheduled_points": 9.0}, rates={"2026-11-16": 4.5}), 9.0)
+        self.assertIsNone(self.tasks({}, rates={"2026-11-16": 4.5}))
+
+    def test_then_the_files_own_figure_then_its_rate_then_nothing(self):
+        jobs, rates = {"points_per_week": 6.0}, {"2026-10-19": 4.5}
+        self.assertEqual(self.tasks({"scheduled_loop_points": 0}, rates=rates, jobs=jobs), 0)
+        self.assertEqual(self.tasks({"scheduled_points": 9.0}, rates=rates, jobs=jobs), 6.0)
+        self.assertIsNone(self.tasks({"scheduled_points": 9.0}, rates=rates), "never the tasks outside the loop")
+
+    def test_a_half_rate_week_counts_its_tasks_at_half(self):
+        with mock.patch.object(loop_share.account_week, "mean_rate_share", return_value=0.5):
+            self.assertEqual(self.tasks({}, rates={"2026-10-26": 4.5}), 2.25)
+
+
+class PlanTests(unittest.TestCase):
+    def names(self, plan):
+        with mock.patch.object(budget_file, "load_budget", return_value={budget_file.PLAN_KEY: plan}):
+            return [(p["name"], p["scale"]) for p in loop_share.plans()]
+
+    def test_the_accounts_own_plan_is_first_and_the_measure(self):
+        self.assertEqual(self.names("ultra"), [("Ultra", 1), ("Max", 2), ("Pro", 10)])
+        self.assertEqual(self.names("max5x"), [("Max", 1), ("Ultra", 0.5), ("Pro", 5)])
+
+    def test_every_plan_with_a_weekly_size_has_a_name(self):
+        self.assertEqual(set(budget_file.PLAN_NAMES), set(budget_file.ALLOWANCE_SCALE))
+
+
+class BuildTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.resets = ()
+        self.tree = Path(tmp.name) / "results"
+        self.tree.mkdir()
+        add_routine_runs(self.tree)
+        self.repo = Repo(Path(tmp.name) / "repo")
+        self.budget = yaml.safe_load((ROOT / "evals" / "budget.yml").read_text(encoding="utf-8"))
+        self.budget.pop("evals_past_weekly_cap", None)
+        self.commit(hours(-400), weekly_cap=1.0, stop_when_account_above=0.95)
+        limits = yaml.safe_load((ROOT / "evals" / "on-demand.yml").read_text(encoding="utf-8"))
+        limits.update(mode="on-demand", weekly_points=5)
+        self.repo.commit({"evals/on-demand.yml": yaml.safe_dump(limits), "evals/roster.yml": "arms: []\n"},
+                         PERSON, "2026-11-04T12:00:00Z")
+        self.commit(hours(-3), weekly_cap=0.25)  # three hours before the second week: too brief for the first
+        self.file({"loop_jobs": {"as_of": "x", "points_per_week": 6.0}})
+        self.doc = {"spend": {"weeks": [{"week": w, "run_points": 999, "scheduled_points": 9.0}
+                                        for w in reversed(WEEKS)]}}
+
+    def commit(self, when: datetime, **changes):
+        self.budget.update(changes)
+        self.repo.commit({"evals/budget.yml": yaml.safe_dump(self.budget)}, PERSON, when.isoformat())
+
+    def file(self, extra: dict):
+        path = self.tree / "spend" / "weekly.json"
+        path.parent.mkdir(exist_ok=True)
+        path.write_text(json.dumps({"schema": 1, "weeks": [{"week": "2026-10-26", "scheduled_loop_points": 3.5}],
+                                    **extra}), encoding="utf-8")
+
+    def build(self, words=WORDS, doc=None):
+        # The committed calendar's own resets are not this test's.
+        with mock.patch.object(loop_share.account_week, "manual_resets", return_value=self.resets):
+            return loop_share.build(doc or self.doc, self.tree, NOW, words, root=self.repo.path)
+
+    def test_each_week_carries_its_use_and_its_caps(self):
+        got = self.build()
+        weeks = {w["week"]: w for w in got["weeks"]}
+        self.assertEqual(tuple(weeks), WEEKS, "oldest first")
+        self.assertTrue(all(tuple(w) == loop_share.WEEK_KEYS for w in got["weeks"]))
+        starts = [spend_weeks.label_start(w) for w in WEEKS]
+        rates = spend_weeks.budget_rates()
+        rows = loop_share.eval_facts.scored_runs(str(self.tree), "")[0]
+        at_newest = spend_weeks.eval_run_points(self.tree, rows, starts, *rates,
+                                                table_id=loop_share.allowance_points.newest_table(), counted=True)[0]
+        self.assertGreater(weeks["2026-10-19"]["evals"], 0)
+        self.assertEqual(weeks["2026-10-19"]["evals"], at_newest[0], "priced from tokens, not the spend guard's charge")
+        self.assertEqual([weeks[w]["caps"] for w in WEEKS], [[], [25.0], [25.0]])
+        self.assertEqual([weeks[w]["lifted"] for w in WEEKS], [95.0, None, None])
+        self.assertEqual([weeks[w]["evals_cap"] for w in WEEKS], [None, None, 5])
+        elapsed = (NOW - starts[2]) / loop_share.WEEK
+        self.assertEqual([weeks[w]["tasks"] for w in WEEKS], [6.0, 3.5, 6.0 * elapsed])
+        self.assertEqual(weeks["2026-11-02"]["note"], "Cap: 25%. Evals alone, from midweek: 5%.")
+        self.assertEqual(got["words"], {"row": "Share"})
+        self.assertEqual(got["ratio"], "One Ultra week holds about as much use as 2 Max weeks or 10 Pro weeks.")
+
+    def test_a_week_with_no_task_record_says_so_instead_of_zero(self):
+        self.file({})
+        row = self.build()["weeks"][0]
+        self.assertIsNone(row["tasks"])
+        self.assertIn("not recorded", row["note"])
+
+    def test_a_reset_inside_the_week_is_told_and_one_at_its_edge_is_not(self):
+        self.resets = (hours(30), hours(0))
+        self.assertEqual(["reset midweek" in w["note"] for w in self.build()["weeks"]], [False, True, False])
+
+    def test_no_words_no_spend_or_no_history_is_no_block(self):
+        self.assertIsNone(self.build(words=None))
+        self.assertIsNone(self.build(doc={"spend": None}))
+        shutil.rmtree(self.repo.path / ".git")
+        self.assertIsNone(self.build())
+
+    def test_the_block_matches_the_published_contract(self):
+        import jsonschema
+        schema = json.loads((ROOT / "explorer" / "schema.json").read_text(encoding="utf-8"))
+        words = {"key": {k: "x" for k in ("caps", "lifted", "evals_cap")}, "rows": ["x"] * 4,
+                 **{k: "x" for k in ("row", "missing", "plans", "was", "weeks", "evals", "tasks", "caps", "source",
+                                     "how", "plans_how")}}
+        story = {"weeks": [], "eras": None, "dropped": [], "decisions": [],
+                 "loop": self.build(words={"tasks_per_week": {}, "words": words})}
+        block = schema["properties"]["evolution"]
+        jsonschema.validate(story, {**block, "$defs": schema["$defs"]}, cls=jsonschema.validators.validator_for(schema))
+        explorer_data._finish_contract({"evolution": story}, frozenset())
+        story["loop"]["weeks"][0]["thread_points"] = 1
+        with self.assertRaises(explorer_data.Refused):
+            explorer_data._finish_contract({"evolution": story}, frozenset())
+
+
+if __name__ == "__main__":
+    unittest.main()
