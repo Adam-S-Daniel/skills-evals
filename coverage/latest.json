@@ -19,23 +19,23 @@
   ],
   "problems": [],
   "publication": {
-    "as_of": "2026-12-29T08:23:41Z",
-    "guidance_revision": "7349140d1064b13b34fbe05305964993d76ce339",
+    "as_of": "2026-12-30T08:23:49Z",
+    "guidance_revision": "d8e123aadffa48071925c246cbd7bb4233aff7fa",
     "public_registry_revisions": {
-      "adam-agentskills": "1541931c86b9b405d4c07fc6917c2d67b769822b",
-      "adamdaniel.ai": "26b42ccf700b542e05bd0090ecc18bc678bebc41",
-      "cms-platform": "34b63859534e539555caa4fd184023a369997c47"
+      "adam-agentskills": "6dfa31fb0e33a18d7ee185f4439b34fb508427ad",
+      "adamdaniel.ai": "976797ad1a728406547da2efd584ff77046b0d0d",
+      "cms-platform": "253f9822faacf32eb7a8bb1de9f0feda63360f0c"
     },
-    "repository_revision": "11366b7d2b12f47037875c99841933660470e4ab",
-    "run_id": "52480959061"
+    "repository_revision": "b6da098b690e9df6c516eb10929f2d71ca48dfc5",
+    "run_id": "52711095442"
   },
   "registries": [
     {
       "counts": {
-        "covered": 18,
+        "covered": 19,
         "gap": 0,
         "skipped": 8,
-        "total": 26
+        "total": 27
       },
       "layout": "plugins/*/skills/*/SKILL.md",
       "name": "adam-agentskills",
@@ -104,6 +104,14 @@
           "reason": null,
           "registry": "adam-agentskills",
           "skill": "github-actions-repo-settings",
+          "status": "covered"
+        },
+        {
+          "bundle": "adam-coding-anywhere",
+          "fixtures": 2,
+          "reason": null,
+          "registry": "adam-agentskills",
+          "skill": "pinning-github-actions",
           "status": "covered"
         },
         {
@@ -379,9 +387,9 @@
   ],
   "schema": 1,
   "totals": {
-    "covered": 27,
+    "covered": 28,
     "gap": 2,
     "skipped": 10,
-    "total": 39
+    "total": 40
   }
 }
