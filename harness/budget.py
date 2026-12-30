@@ -80,6 +80,13 @@ FIVE_HOUR_WINDOW = {"pro": "yes", "max5x": "yes", "ultra": "unverified",
 #: Max 20x naming. Only these plans are supported: the project runs on Claude
 #: Pro and Max.
 ALLOWANCE_SCALE = {"pro": 10, "max5x": 2, "ultra": 1}
+#: How the explorer names those plans: (today's name, the name before
+#: 2026-10-30 or None, the page that states its weekly use against Pro's).
+#: Team and Enterprise seats are absent: their pages give a multiple of Pro's
+#: use per session and none per week (read 2026-12-30).
+PLAN_NAMES = {"ultra": ("Ultra", "Max 20x", "https://support.claude.com/en/articles/17728952"),
+              "max5x": ("Max", "Max 5x", "https://support.claude.com/en/articles/11049741"),
+              "pro": ("Pro", None, None)}
 #: How long a 5-hour window lasts: a window opened this long before the
 #: working day starts can still be open when it does.
 SESSION_WINDOW = timedelta(hours=5)

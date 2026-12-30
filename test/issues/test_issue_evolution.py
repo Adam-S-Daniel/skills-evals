@@ -41,6 +41,22 @@ eras:
 dropped:
   - {{what: Old, from: null, to: 2026-09-25, why: Slow., url: "{LINK}"}}
   - {{what: New, from: 2026-09-21, to: 2026-10-02, why: Costly., url: "{LINK}"}}
+loop:
+  tasks_per_week: {{2026-09-28: 4.5}}
+  words:
+    row: Share
+    missing: Not before
+    key: {{caps: Cap, lifted: No cap, evals_cap: Evals}}
+    plans: On each plan
+    was: was
+    rows: [Cap, Now, Typical, Highest]
+    weeks: Every week
+    evals: Evals
+    tasks: Tasks
+    caps: Caps
+    source: limits
+    how: Counted.
+    plans_how: Approximate.
 """
 
 
@@ -67,9 +83,13 @@ class WordsTests(unittest.TestCase):
         self.assertEqual([e["from"] for e in words["eras"]], ["2026-09-20", "2026-10-01"])
         self.assertEqual([d["what"] for d in words["dropped"]], ["New", "Old"])
         self.assertIsNone(words["dropped"][1]["from"])
+        self.assertEqual(words["loop"]["tasks_per_week"], {"2026-09-28": 4.5})
+        self.assertEqual(words["loop"]["words"]["rows"], ["Cap", "Now", "Typical", "Highest"])
+        self.assertEqual(words["loop"]["words"]["key"]["lifted"], "No cap")
 
     def test_a_missing_file_means_no_words(self):
-        self.assertEqual(evolution.load_words(Path("/nonexistent/evolution.yml")), {"eras": None, "dropped": []})
+        self.assertEqual(evolution.load_words(Path("/nonexistent/evolution.yml")),
+                         {"eras": None, "dropped": [], "loop": None})
 
     def test_a_wrong_shape_is_refused(self):
         wrong = {
@@ -80,6 +100,10 @@ class WordsTests(unittest.TestCase):
             "an event after its era": WORDS.replace("date: 2026-09-20", "date: 2026-10-05"),
             "a drop that ends before it starts": WORDS.replace("to: 2026-10-02", "to: 2026-09-01"),
             "an empty sentence": WORDS.replace("text: It grew.", 'text: ""'),
+            "a rate for a week that starts on a Tuesday": WORDS.replace("{2026-09-28: 4.5}", "{2026-09-29: 4.5}"),
+            "a rate that is no number": WORDS.replace("{2026-09-28: 4.5}", "{2026-09-28: some}"),
+            "three rows": WORDS.replace("[Cap, Now, Typical, Highest]", "[Cap, Now, Typical]"),
+            "a cap mark with no words": WORDS.replace("lifted: No cap, ", ""),
         }
         for name, text in wrong.items():
             with self.subTest(name):
@@ -118,7 +142,7 @@ class BuildTests(unittest.TestCase):
         args = {"doc": self.doc, "tree": self.tree, "now": NOW, "guidance": self.guidance.path,
                 "registries": {"reg": self.registry.path},
                 "repos": {"example-owner/guidance": self.guidance.path, "example-owner/reg": self.registry.path},
-                "words": {"eras": None, "dropped": []}, **kw}
+                "words": {"eras": None, "dropped": [], "loop": None}, **kw}
         return evolution.build(**args)
 
     def test_each_week_is_counted_at_its_end(self):

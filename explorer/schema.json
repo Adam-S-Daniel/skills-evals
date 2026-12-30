@@ -3703,6 +3703,10 @@
         "description": "approximate allowance points of the week's scheduled-task runs; null before the fire ledger",
         "anyOf": [{ "type": "number", "minimum": 0 }, { "type": "null" }]
        },
+       "scheduled_loop_points": {
+        "description": "the part of scheduled_points that is the loop's own tasks (evals/automatic-spend.yml in_loop), which weekly_cap covers; absent before 2026-12-31",
+        "anyOf": [{ "type": "number", "minimum": 0 }, { "type": "null" }]
+       },
        "plan": {
         "description": "the plan name; defaults to the top-level plan",
         "type": "string"
@@ -3834,11 +3838,81 @@
    "additionalProperties": false,
    "required": [
     "weeks",
+    "loop",
     "eras",
     "dropped",
     "decisions"
    ],
    "properties": {
+    "loop": {
+     "description": "The loop's share of each weekly limit, that week's caps, and the paid plans to compare with (scripts/loop_share.py); null without spend, words or the caps' history.",
+     "anyOf": [
+      { "type": "null" },
+      {
+       "type": "object",
+       "additionalProperties": false,
+       "required": ["plans", "ratio", "weeks", "words"],
+       "properties": {
+        "plans": {
+         "description": "The account's own plan first. scale: percent of this plan's week that one percent of the account's week is, from Anthropic's published multiples.",
+         "type": "array",
+         "minItems": 1,
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "was", "url", "scale"],
+          "properties": {
+           "name": { "type": "string", "minLength": 1 },
+           "was": { "type": ["string", "null"] },
+           "url": { "anyOf": [{ "type": "string", "pattern": "^https://support\\.claude\\.com/" }, { "type": "null" }] },
+           "scale": { "type": "number", "exclusiveMinimum": 0 }
+          }
+         }
+        },
+        "ratio": { "description": "How many weeks of each smaller plan one week of the account's holds, in words.", "type": "string" },
+        "weeks": {
+         "description": "Oldest first; only weeks with a spend record.",
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["week", "evals", "tasks", "caps", "lifted", "evals_cap", "note"],
+          "properties": {
+           "week": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+           "evals": { "description": "eval runs' use, in percent of one weekly limit, at the newest measured weights", "type": "number", "minimum": 0 },
+           "tasks": { "description": "the loop's own scheduled tasks' use; null when not recorded", "anyOf": [{ "type": "number", "minimum": 0 }, { "type": "null" }] },
+           "caps": { "description": "the loop's own caps, in the order they applied", "type": "array", "items": { "type": "number", "minimum": 0 } },
+           "lifted": { "description": "the highest account-wide stop in force while the loop had no cap of its own", "anyOf": [{ "type": "number", "minimum": 0 }, { "type": "null" }] },
+           "evals_cap": { "description": "the limit on evals alone (evals/on-demand.yml)", "anyOf": [{ "type": "number", "minimum": 0 }, { "type": "null" }] },
+           "note": { "description": "the caps in words, and what else the figure needs", "type": "string" }
+          }
+         }
+        },
+        "words": {
+         "description": "explorer/evolution.yml loop.words",
+         "type": "object",
+         "additionalProperties": false,
+         "required": ["row", "missing", "key", "plans", "was", "rows", "weeks", "evals", "tasks", "caps", "source", "how", "plans_how"],
+         "properties": {
+          "row": { "type": "string" },
+          "missing": { "type": "string" },
+          "key": { "type": "object", "additionalProperties": false, "required": ["caps", "lifted", "evals_cap"], "properties": { "caps": { "type": "string" }, "lifted": { "type": "string" }, "evals_cap": { "type": "string" } } },
+          "plans": { "type": "string" },
+          "was": { "type": "string" },
+          "rows": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "string" } },
+          "weeks": { "type": "string" },
+          "evals": { "type": "string" },
+          "tasks": { "type": "string" },
+          "caps": { "type": "string" },
+          "source": { "type": "string" },
+          "how": { "type": "string" },
+          "plans_how": { "type": "string" }
+         }
+        }
+       }
+      }
+     ]
+    },
     "weeks": {
      "type": "array",
      "items": {

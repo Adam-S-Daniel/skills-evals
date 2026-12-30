@@ -796,7 +796,10 @@ its list of decision records are read from Git by
 [`scripts/evolution.py`](scripts/evolution.py). Its periods, key changes and
 dropped ideas are written by hand in
 [`explorer/evolution.yml`](explorer/evolution.yml): a pull request that changes
-how the system works adds its line there.
+how the system works adds its line there. The loop's share of each week's usage
+limit, the caps it ran under (from the Git history of `evals/budget.yml` and
+`evals/on-demand.yml`) and what that share is on each paid Claude plan come from
+[`scripts/loop_share.py`](scripts/loop_share.py).
 
 Preview locally against the invented test data:
 

@@ -158,8 +158,9 @@ shallow has origin null.
 itself has changed: weekly counts from the checkouts' history, the words of
 explorer/evolution.yml and the decision records of this repository,
 _agent-guidance and adam-agentskills, each only while the visibility list says
-it is public. Null in private mode or without `--guidance`. Each guidance
-section also carries `gloss`, its plain sentence from explorer/glosses.yml.
+it is public; its `loop` is scripts/loop_share.py's block, the loop's share of
+each weekly limit beside the caps of that week. Null in private mode or
+without `--guidance`. Each guidance section also carries `gloss`, its plain sentence from explorer/glosses.yml.
 
 `fixture_queue` (Adam, 2026-11-03) is scripts/fixture_queue.py's report,
 `--fixture-queue`, carried as is: the fixture requests the weekly sweep
@@ -289,6 +290,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import agent_made  # noqa: E402
 import evolution  # noqa: E402
+import loop_share  # noqa: E402
 import allowance_guard  # noqa: E402
 import budget as budget_file  # noqa: E402
 import compute_gates  # noqa: E402
@@ -3026,6 +3028,8 @@ def _finish_contract(doc: dict, public: frozenset) -> None:
     if story is not None:
         _exact(story.get("weeks"), evolution.WEEK_KEYS, "an evolution week")
         _exact(story.get("decisions"), evolution.DECISION_KEYS, "a decision record")
+        if story.get("loop") is not None:
+            _exact(story["loop"].get("weeks"), loop_share.WEEK_KEYS, "a week of the loop's share")
         if not {d["repo"] for d in story["decisions"]} <= public:
             raise Refused("a decision record names a repository that is not public")
     spend = doc.get("spend")

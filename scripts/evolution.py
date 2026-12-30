@@ -2,7 +2,7 @@
 """evolution.py — how the improvement loop itself has changed (the explorer
 document's `evolution`, drawn by the Evolution tab).
 
-Three parts, all public:
+Four parts, all public:
 
   * `weeks`: one row per account week since the guidance began, each counted at
     the week's end (the current week: now): `words` and `sections` of
@@ -15,6 +15,8 @@ Three parts, all public:
     since deleted are not known here, so an early week can read low.
   * `eras` and `dropped`: explorer/evolution.yml's words, read strictly. No
     file means no words: null and [].
+  * `loop`: the loop's share of each weekly limit, its caps and what that is
+    on each paid plan (scripts/loop_share.py); null without spend or words.
   * `decisions`: every record in the public repositories' docs/decisions/,
     newest first: `title` without its number, the `date` the record gives
     (`**Date:**`, else its accepted date, else its first commit), `repo`, `url`.
@@ -33,6 +35,7 @@ import yaml
 import account_week
 import agent_made
 import eval_facts
+import loop_share
 import spend_weeks
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -46,6 +49,9 @@ WEEK_KEYS = ("week", "words", "sections", "skills", "checks", "evals")
 ERA_KEYS = {"from", "title", "text", "events"}
 EVENT_KEYS = {"date", "text", "url"}
 DROPPED_KEYS = {"what", "from", "to", "why", "url"}
+LOOP_KEY = {"caps", "lifted", "evals_cap"}
+LOOP_WORDS = {"row", "missing", "key", "plans", "was", "rows", "weeks", "evals", "tasks", "caps",
+              "source", "how", "plans_how"}
 
 _NUMBER = re.compile(r"^#\s*(?:ADR\s+)?\d{4}\s*[:.\u2014-]\s*")
 _DATED = re.compile(r"\*\*Date:\*\*\s*(\d{4}-\d{2}-\d{2})")
@@ -83,12 +89,32 @@ def _keys(row, keys: set, where: str) -> dict:
     return row
 
 
+def _loop_words(raw) -> dict:
+    """evolution.yml's `loop`: `words`, and `tasks_per_week` as {week label: percent}."""
+    _keys(raw, {"tasks_per_week", "words"}, "loop")
+    words = _keys(raw["words"], LOOP_WORDS, "loop.words")
+    rows = words["rows"]
+    if not isinstance(rows, list) or len(rows) != 4:
+        raise EvolutionError("loop.words.rows must be four labels")
+    rates = {}
+    for day, rate in raw["tasks_per_week"].items():
+        label = _day(day, "a week of loop.tasks_per_week")
+        if day.weekday() or isinstance(rate, bool) or not isinstance(rate, (int, float)) or rate < 0:
+            raise EvolutionError("loop.tasks_per_week maps Mondays to percents")
+        rates[label] = rate
+    said = {k: _text(v, f"loop.words.{k}") for k, v in words.items() if k not in ("rows", "key")}
+    said["rows"] = [_text(r, "loop.words.rows") for r in rows]
+    said["key"] = {k: _text(v, f"loop.words.key.{k}")
+                   for k, v in _keys(words["key"], LOOP_KEY, "loop.words.key").items()}
+    return {"tasks_per_week": rates, "words": said}
+
+
 def load_words(path: Path = WORDS_FILE) -> dict:
-    """{"eras": [...] or None, "dropped": [...]} from evolution.yml; no file is
+    """{"eras": [...] or None, "dropped": [...], "loop": {...} or None} from evolution.yml; no file is
     no words. Eras and their events must be in date order, each event inside its era."""
     if not path.is_file():
-        return {"eras": None, "dropped": []}
-    raw = _keys(yaml.safe_load(path.read_text(encoding="utf-8")), {"eras", "dropped"}, path.name)
+        return {"eras": None, "dropped": [], "loop": None}
+    raw = _keys(yaml.safe_load(path.read_text(encoding="utf-8")), {"eras", "dropped", "loop"}, path.name)
     eras = []
     for i, row in enumerate(raw["eras"], 1):
         at = f"era {i}"
@@ -115,7 +141,7 @@ def load_words(path: Path = WORDS_FILE) -> dict:
         dropped.append({"what": _text(row["what"], "a dropped row"), "from": start, "to": end,
                         "why": _text(row["why"], "a dropped row"), "url": _url(row["url"], "a dropped row")})
     dropped.sort(key=lambda r: r["to"], reverse=True)  # stable: the file's order inside a day
-    return {"eras": eras, "dropped": dropped}
+    return {"eras": eras, "dropped": dropped, "loop": _loop_words(raw["loop"])}
 
 
 def load_glosses(path: Path = GLOSSES_FILE) -> dict:
@@ -231,4 +257,5 @@ def build(doc: dict, tree: Path, now: datetime, guidance: Path | None, registrie
         weeks = [{"week": label, "words": sizes[i][0], "sections": sizes[i][1],
                   "skills": _in_place(placed["skill"], end), "checks": _in_place(placed["check"], end),
                   "evals": evals[i]} for i, (label, end) in enumerate(ends)]
-    return {"weeks": weeks, "eras": words["eras"], "dropped": words["dropped"], "decisions": decisions(repos)}
+    return {"weeks": weeks, "loop": loop_share.build(doc, tree, now, words["loop"]),
+            "eras": words["eras"], "dropped": words["dropped"], "decisions": decisions(repos)}

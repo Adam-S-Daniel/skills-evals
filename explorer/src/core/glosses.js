@@ -25,7 +25,7 @@ function buildTerms(you, onDemand) {
   trial: { label: 'Trial', text: 'A single attempt at a task by one model. An eval run is made of several trials.' },
   check: { label: 'Check', text: 'A yes-or-no condition a computer scores without opinion, such as \'did it create this file\'. Results read \'N of M checks passed\'.' },
   judge: { label: 'Judge', text: 'A separate AI model that reads each attempt and scores it from 0 to 10. It never takes part in the task.' },
-  judgeScore: { label: 'Judge score', text: 'A score from 0 to 10 that the judge, a separate AI model, gives after reading a transcript of the attempt. Ten is the best. It is not a pass count: the checks are scored separately.' },
+  judgeScore: { label: 'Judge score', text: 'What the judge, a separate AI model, gives an attempt after reading it: 0 to 10, ten the best. The checks are scored separately.' },
   percentagePoint: { label: 'Percentage point', text: 'One point on the 0 to 100 percent scale of checks passed. Going from 75% to 25% is a drop of 50 percentage points.' },
   verdict: { label: 'Verdict', text: 'The improvement loop\'s decision about a target: keep it, remove it, or not decided yet. The colored status label shows it.' },
   fire: { label: 'Fire', text: 'One scheduled start of an eval run: the loop launches an eval run of one target on one model. Its results should come back to the results branch within 2 hours.' },

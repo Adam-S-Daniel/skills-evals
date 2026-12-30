@@ -4,7 +4,7 @@
    dataset shows the public views alone. */
 import { STRINGS } from '../core/strings.js';
 import { clean, parseTime, fmtDateTime, fmtDay, fmtTime, fmtCount, fmtUsd, fmtWeekStart, fmtResetLabel, utcClockToEt, utcMomentToEt } from '../core/format.js';
-import { h } from '../core/h.js';
+import { h, second } from '../core/h.js';
 import { fmtPoints } from '../core/points.js';
 import { hashFor } from '../core/route.js';
 import { table, panel, fold, foldSummary, navLink, guard, how } from '../views/bits.js';
@@ -451,9 +451,6 @@ function standingYesPanel(dash) {
       how( h('p', null, P.syWhere))]);
   });
 }
-
-/* A second, quieter line under a cell's first. */
-const second = (kids) => h('span', { class: 'sub', style: 'display:block' }, kids);
 
 /* A schedule in a few words: what comes before the first aside. */
 export const shortSchedule = (text) => text.replace(/\s*(?:\(|;|, (?:fired|each|GitHub)\b)[\s\S]*$/, '');

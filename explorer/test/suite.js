@@ -8,7 +8,7 @@ import * as acorn from 'acorn';
 import vm from 'node:vm';
 import os from 'node:os';
 import { spawnSync } from 'node:child_process';
-import { bundle, bundleResult, bundleModule, loadDisplay, applyIssueRepos, buildDatasets, buildPublicPage, buildPrivatePage, buildArtifactPage, singleQuoted, compactCss } from '../build.js';
+import { bundle, bundleResult, bundleModule, loadDisplay, applyIssueRepos, buildDatasets, buildPublicPage, buildPrivatePage, buildArtifactPage, singleQuoted, compactCss, nestScope } from '../build.js';
 import { validateDisplay } from '../display-check.js';
 import { registerLoaders } from '../src/private/loaders.js';
 import { readDashboard, dashboardSource, DATASET_ID } from '../src/adapters/dashboard.js';
@@ -847,11 +847,11 @@ await test('the private page lays out by its own width, not the window', () => {
   // The dashboard pane can be ~400px on a wide window: a window-width
   // breakpoint would leave the phone layout off there.
   const priv = fs.readFileSync(PRIVATE_PAGE, 'utf8');
-  ok(/#ex-root \{[^}]*container-type: inline-size/.test(priv), '#ex-root is a size container');
+  ok(/#ex-root ?\{[^}]*container-type: ?inline-size/.test(priv), '#ex-root is a size container');
   eq((priv.match(/@media \((?:max|min)-width/g) || []).length, 0, 'width @media left in the private page');
   ok(/@container \(max-width: ?620px\)/.test(priv), 'the narrow layout is a container query');
   const pub = fs.readFileSync(PAGE, 'utf8');
-  ok(/@media \(max-width: 620px\)/.test(pub) && !/@container/.test(pub), 'the public page still uses the window width');
+  ok(/@media \(max-width: ?620px\)/.test(pub) && !/@container/.test(pub), 'the public page still uses the window width');
 });
 await test('both pages paint the whole window in the theme color, not only their column', () => {
   // Regression: the dark private page showed a white frame outside the column and below short pages.
@@ -860,11 +860,11 @@ await test('both pages paint the whole window in the theme color, not only their
   ok(/body \{[^}]*background: var\(--page\)[^}]*min-height: 100vh/.test(pub), 'public body background');
   // The dashboard has its own palette, on :root so html and body see it, in the
   // host's theme once followTheme has marked the root, else the system's.
-  ok(/html, body \{ background: var\(--page\); \}/.test(priv), 'private background');
-  ok(/:root \{[^}]*--page: #FFFFFF/.test(priv), 'private light page color');
-  ok(/prefers-color-scheme: dark\) \{ :root:not\(\[data-ex="light"\]\) \{[^}]*--page: #0B1411/.test(priv), 'private dark page color');
-  ok(/:root\[data-ex="dark"\] \{[^}]*--page: #0B1411/.test(priv), 'a dark host wins over a light system');
-  ok(/body \{ min-height: 100vh; margin: 0; \}/.test(priv), 'private body fills the window, edge to edge');
+  ok(/html, ?body ?\{ ?background: ?var\(--page\);? ?\}/.test(priv), 'private background');
+  ok(/:root ?\{[^}]*--page: ?#FFFFFF/.test(priv), 'private light page color');
+  ok(/prefers-color-scheme:dark\)\{:root:not\(\[data-ex="light"\]\)\{[^}]*--page:#0B1411/.test(priv), 'private dark page color');
+  ok(/:root\[data-ex="dark"\]\{[^}]*--page:#0B1411/.test(priv), 'a dark host wins over a light system');
+  ok(/body ?\{ ?min-height: ?100vh; ?margin: ?0;? ?\}/.test(priv), 'private body fills the window, edge to edge');
 });
 
 // --- the artifact build -------------------------------------------------------------
@@ -2277,8 +2277,8 @@ await test('Needs you: every row links to its evidence, a folded row while still
 });
 await test('Folds swap their label on open in every build', async () => {
   const rules = ['details[open] > summary > .fold-open { display: inline; }', '.ex details > summary > .fold-open, .ex details[open] > summary > .fold-shut { display: none; }'];
-  // The private page ships its stylesheet compacted.
-  for (const [html, form] of [[await buildPublicPage(), (r) => r], [await buildPrivatePage(), compactCss], [await buildArtifactPage(), (r) => r]]) {
+  // Every page ships its stylesheet compacted; the private one writes the .ex prefix once.
+  for (const [html, form] of [[await buildPublicPage(), compactCss], [await buildPrivatePage(), (r) => compactCss(r).replaceAll('.ex ', '& ')], [await buildArtifactPage(), compactCss]]) {
     ok(rules.every((r) => html.includes(form(r))), 'the swap rules ship');
   }
 });
@@ -2714,6 +2714,55 @@ await test('Evolution without the written words shows the counts and the records
   const t = flat(evolutionPage(Object.assign(STORY(), { eras: null, dropped: [] })));
   ok(t.includes(STRINGS.evo.chart) && !t.includes(STRINGS.evo.eras) && !t.includes(STRINGS.evo.dropped) && !t.includes(STRINGS.evo.chartNote), t);
   for (const none of [undefined, null, { weeks: [], eras: null, dropped: [], decisions: [] }]) ok(flat(evolutionPage(none)).includes(STRINGS.evo.none), String(none));
+});
+// --- the loop's share of a week, on the same tab (Adam, 2026-12-30) -------------
+const SHARE = () => ({
+  ratio: 'One Ultra week holds about as much use as 2 Max weeks or 10 Pro weeks.',
+  plans: [{ name: 'Ultra', was: 'Max 20x', url: 'https://support.claude.com/en/articles/1', scale: 1 }, { name: 'Max', was: null, url: 'https://example.com/x', scale: 2 }, { name: 'Pro', was: null, url: null, scale: 10 }],
+  weeks: [{ week: '2026-09-07', evals: 60.4, tasks: null, caps: [30, 55], lifted: 95, evals_cap: null, note: 'Cap: 30%, then 55%.' },
+    { week: '2026-09-14', evals: 1.25, tasks: 2, caps: [25], lifted: null, evals_cap: 5, note: 'Cap: 25%.' }],
+  words: { row: 'Share', missing: 'Not before', key: { caps: 'Cap', lifted: 'No cap', evals_cap: 'Evals cap' }, plans: 'On each plan', was: 'was', rows: ['Cap today', 'So far', 'Typical', 'Highest'],
+    weeks: 'Every week', evals: 'Evals', tasks: 'Tasks', caps: 'Caps', source: 'limits', how: 'Leaves out the owner\'s sessions.', plans_how: 'Approximate.' }
+});
+await test('Evolution draws the loop\'s share of each week with a mark for each cap in force, and a gap where nothing was recorded', () => {
+  const node = evolutionPage(Object.assign(STORY(), { loop: SHARE() }));
+  const share = classed(node, 'share')[0];
+  const bars = classed(share, 'bars')[0].children.filter((n) => n.tag === 'i');
+  eq(bars.length, 3, 'the same weeks as the rows above');
+  eq(bars[0].children.length, 0, 'an unrecorded week is a gap, not a zero');
+  const marks = (b) => b.children.filter((n) => n.tag === 'u').map((n) => n.attrs.class + ' ' + n.attrs.style).join('|');
+  eq(marks(bars[1]), 'caps bottom:30.1%|caps bottom:55.1%|lifted bottom:95.2%');
+  eq(marks(bars[2]), 'caps bottom:25.1%|evals_cap bottom:5%');
+  eq(bars[1].children[0].attrs.style, 'height:60.6%', 'the bar and its caps share one scale');
+  eq(bars[2].children[0].attrs.class, 'on part', 'the week that is still running is hatched');
+  const key = flat(classed(share, 'key')[0]);
+  ok(key.includes('Not before Sep 7') && /Cap ?, 25% now/.test(key) && /No cap(?! ?,)/.test(key) && /Evals cap ?, 5% now/.test(key), key);
+  ok(flat(classed(share, 'k')[0]).includes('\u22483.3% this week so far') && flat(share).includes('Most: \u224860%, week of Sep 7'), flat(share));
+  const tips = classed(node, 'hit')[0].children.map((c) => c.attrs['data-tip']);
+  ok(tips[2].endsWith('. Share \u22483.3% Ultra, \u22486.5% Max, \u224833% Pro. Cap: 25%.'), tips[2]);
+  ok(!tips[0].includes('Share'), tips[0]);
+});
+await test('Evolution turns the loop\'s share into percents of each paid plan, and links only the plans\' own pages', () => {
+  const node = evolutionPage(Object.assign(STORY(), { loop: SHARE() }));
+  const table = classed(node, 'plans')[0];
+  eq(findAll(table, (n) => n.tag === 'th').map((n) => flat(n).replace(STRINGS.sortHint, '').trim()).join('|'), '|Ultra (was Max 20x)|Max|Pro');
+  const rows = findAll(table, (n) => n.tag === 'tr').slice(1).map((r) => findAll(r, (n) => n.tag === 'td').map((n) => flat(n).trim()).join('|'));
+  eq(rows.join(' / '), 'Cap today|25%|\u224850%|\u2248250% / So far|\u22483.3%|\u22486.5%|\u224833% / Highest|\u224860%|\u2248121%|\u2248604%', 'no typical week: the only full one has no record of its tasks');
+  eq(findAll(node, (n) => n.tag === 'a').map((n) => n.attrs.href).filter((u) => !u.startsWith('https://github.com/')).join(), 'https://support.claude.com/en/articles/1');
+  const t = flat(node);
+  ok(t.includes('One Ultra week holds') && t.includes('Leaves out the owner\'s sessions.') && t.includes('Cap: 30%, then 55%.'), t);
+  const full = SHARE();
+  full.weeks.unshift({ week: '2026-08-31', evals: 8, tasks: 4, caps: [], lifted: 95, evals_cap: null, note: 'n' });
+  ok(/Typical ?\u224812% ?\u224824%/.test(flat(classed(evolutionPage(Object.assign(STORY(), { loop: full })), 'plans')[0])), 'the middle of the full weeks');
+});
+await test('Evolution without the loop\'s share keeps its four rows', () => {
+  for (const loop of [undefined, null, { plans: [], weeks: [], words: {}, ratio: '' }]) eq(classed(evolutionPage(Object.assign(STORY(), { loop })), 'bars').length, 4, String(loop));
+});
+await test('the private page writes the shared prefix once and keeps every rule', () => {
+  const css = '.ex a,.ex b>.ex-c{color:red}@media print{.ex i{margin:0}}.host{x:y}.ex.dark u{c:d}';
+  const nested = nestScope(css, '.ex');
+  ok(nested.split('.ex ').length - 1 === 0 && nested.length <= css.length + 8, nested);
+  for (const part of ['a,', '{color:red}', 'i{margin:0}', '.host{x:y}', 'u{c:d}']) ok(nested.includes(part), part + ' in ' + nested);
 });
 for (const f of failures) console.log('FAIL ' + f);
 console.log(passed + ' passed, ' + failures.length + ' failed');
