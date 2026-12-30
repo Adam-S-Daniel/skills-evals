@@ -730,8 +730,8 @@ self-contained public page that explains the published results in plain
 language for someone who has never opened a terminal (issues
 [#72](https://github.com/Adam-S-Daniel/skills-evals/issues/72) and
 [#123](https://github.com/Adam-S-Daniel/skills-evals/issues/123)). It loads
-nothing but its data: vanilla JavaScript, inline CSS, and inline SVG charts it
-draws itself, light and dark. It is a committed build output: the source is
+its data and one web font (Mona Sans, from Google Fonts): vanilla JavaScript,
+inline CSS, and charts it draws itself, light and dark. It is a committed build output: the source is
 [`explorer/src`](explorer/src) (shared core, one module per panel, and an
 adapter per data source), and `npm run build` in `explorer/` (esbuild, pinned
 in its lockfile) writes `tool/index.html`; CI fails when the two drift. The same
@@ -746,9 +746,9 @@ repositories whose issues and pull requests the private dashboard lists, the
 first being the one holding the data; the build also writes them into
 `dashboard/page/datasets.json`).
 adamdaniel.ai iframes it once, at `/tools/evals/` (Adam, 2026-11-02: one
-Improvement Loop Explorer, not two pages). The
-skills view is the default; an on-page toggle switches to the guidance view
-and updates the URL (`?subject=guidance` opens it directly).
+Improvement Loop Explorer, not two pages). It
+opens on the Overview; the Results tab holds hard checks, skills and guidance
+(`?subject=guidance` opens guidance directly).
 
 The page's `boot()` runs only in a browser, so the Node tests never execute
 it. After any change to `explorer/src`, load the built page or the site
