@@ -1,13 +1,13 @@
 {
   "fixture_readiness": {
     "context_declared": 95,
-    "context_missing": 115,
+    "context_missing": 117,
     "draft": 11,
     "guidance_unproven": 0,
     "paired_context_delivery_verified": false,
-    "total": 210
+    "total": 212
   },
-  "generated_at": "2026-12-29T05:43:06Z",
+  "generated_at": "2026-12-30T05:43:08Z",
   "include_private_names": false,
   "paused_removed": [
     {
@@ -30,10 +30,10 @@
   "registries": [
     {
       "counts": {
-        "covered": 18,
+        "covered": 19,
         "gap": 0,
         "skipped": 8,
-        "total": 26
+        "total": 27
       },
       "layout": "plugins/*/skills/*/SKILL.md",
       "name": "adam-agentskills",
@@ -102,6 +102,14 @@
           "reason": null,
           "registry": "adam-agentskills",
           "skill": "github-actions-repo-settings",
+          "status": "covered"
+        },
+        {
+          "bundle": "adam-coding-anywhere",
+          "fixtures": 2,
+          "reason": null,
+          "registry": "adam-agentskills",
+          "skill": "pinning-github-actions",
           "status": "covered"
         },
         {
@@ -375,10 +383,10 @@
   "schema": 2,
   "status": "complete",
   "totals": {
-    "covered": 27,
+    "covered": 28,
     "gap": 2,
     "skipped": 10,
-    "total": 39
+    "total": 40
   },
   "unresolved": []
 }

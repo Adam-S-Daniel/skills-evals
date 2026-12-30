@@ -2,11 +2,11 @@
 
 | Registry | Skills | Covered | Skipped | GAP |
 |---|---:|---:|---:|---:|
-| adam-agentskills | 26 | 18 | 8 | 0 |
+| adam-agentskills | 27 | 19 | 8 | 0 |
 | cms-platform | 9 | 7 | 2 | 0 |
 | adamdaniel.ai | 1 | 1 | 0 | 0 |
 | adam-agentskills-private | 3 | 1 | 0 | 2 |
-| **Total** | 39 | 27 | 10 | 2 |
+| **Total** | 40 | 28 | 10 | 2 |
 
 ## adam-agentskills
 
@@ -20,6 +20,7 @@
 | adam-coding-anywhere | disarm-inherited-reach | covered | 3 |  |
 | adam-coding-anywhere | fan-out-triage | covered | 5 |  |
 | adam-coding-anywhere | github-actions-repo-settings | covered | 4 |  |
+| adam-coding-anywhere | pinning-github-actions | covered | 2 |  |
 | adam-coding-anywhere | red-ci-adamdaniel-ai | covered | 6 |  |
 | adam-coding-anywhere | review-bash-ci-reliability | covered | 7 |  |
 | adam-coding-anywhere | skills-doctor | covered | 5 |  |
@@ -77,6 +78,6 @@ Fixtures whose skill is gone from its registry, kept by the eval scope pass. Not
 
 ## Fixture metadata readiness
 
-- Fixtures: 210; draft: 11.
-- Context declared: 95; missing: 115; guidance unproven: 0.
+- Fixtures: 212; draft: 11.
+- Context declared: 95; missing: 117; guidance unproven: 0.
 - Paired context delivery verified: no. These counts validate metadata only; ADR 0012 currently resolves context without delivering it to either arm.
