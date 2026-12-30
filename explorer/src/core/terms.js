@@ -126,25 +126,6 @@ export function fixtureTerm(name, label) {
   return term(label || String(name), bits.join(' '), { title: String(name), cls: 'name' });
 }
 
-/* A sentence from the data as text and definition buttons: the first match
-   of each `[pattern, key]` becomes the glossary term `key`. */
-export function termify(text, pairs) {
-  let parts = [String(text)];
-  for (const [re, key] of pairs) {
-    const next = [];
-    let done = false;
-    for (const p of parts) {
-      const m = !done && typeof p === 'string' ? re.exec(p) : null;
-      if (!m) { next.push(p); continue; }
-      done = true;
-      next.push(p.slice(0, m.index), defn(key, m[0]), p.slice(m.index + m[0].length));
-    }
-    parts = next;
-  }
-  return parts;
-}
-export const SENTENCE_TERMS = [[/\btrials?\b/, 'trial'], [/\bchecks\b/, 'check']];
-
 let installed = false;
 /* Once per page: Escape closes the box, and so does a press elsewhere. */
 export function installDefs(doc) {
