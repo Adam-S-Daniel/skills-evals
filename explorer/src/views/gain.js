@@ -58,6 +58,19 @@ function nearest(e) {
   return best;
 }
 
+/* A keydown handler for a row of marks with one tab stop between them: the
+   arrow keys move it along. */
+export function rove(e) {
+  const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+  const cols = Array.from(e.currentTarget.querySelectorAll('[tabindex]'));
+  const to = step ? cols[cols.indexOf(e.target) + step] : null;
+  if (!to) return;
+  e.preventDefault();
+  e.target.setAttribute('tabindex', '-1');
+  to.setAttribute('tabindex', '0');
+  to.focus();
+}
+
 const lineOf = (r) => STRINGS.fieldLine(STRINGS.chips[r.chip], fmtCount(r.s.w.p), fmtCount(r.s.w.t), fmtCount(r.s.o.p), fmtCount(r.s.o.t));
 
 /* sets: [{ name, href, rows (fieldItems) }]. The picture and the line under
@@ -82,17 +95,7 @@ export function gainField(sets) {
       // A finger reads first; the name under the picture is the way in.
       onclick: (e) => { if (touch) e.preventDefault(); },
       onfocusin: (e) => { if (e.target.classList.contains('col')) show(e.target); },
-      onkeydown: (e) => {
-        const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-        if (!step) return;
-        const cols = Array.from(e.currentTarget.querySelectorAll('.col'));
-        const to = cols[cols.indexOf(e.target) + step];
-        if (!to) return;
-        e.preventDefault();
-        e.target.setAttribute('tabindex', '-1');
-        to.setAttribute('tabindex', '0');
-        to.focus();
-      } },
+      onkeydown: rove },
     [100, 50, 0].map((v) => h('span', { class: 'grid', style: 'bottom:' + v + '%', 'aria-hidden': 'true' }, h('span', null, v + '%'))),
     sets.filter((x) => x.rows.length).map((x) => h('div', { class: 'set', style: 'flex:' + x.rows.length }, x.rows.map(col),
       h('span', { class: 'set-name' }, h('a', { href: x.href }, x.name)))))),

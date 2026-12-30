@@ -94,7 +94,7 @@ export function indexDoc(doc, purposeOf, glossOf) {
   known.skills.clear(); known.sections.clear(); known.fixtures.clear();
   for (const s of skillList(doc)) if (s && s.name) known.skills.set(String(s.name), purposeOf(s.description));
   const secs = guidanceSections(doc);
-  for (const s of secs) if (s && s.id) known.sections.set(String(s.id), { heading: s.heading || s.id, text: glossOf(s.id) });
+  for (const s of secs) if (s && s.id) known.sections.set(String(s.id), { heading: s.heading || s.id, text: glossOf(s) });
   const fq = doc.fixture_queue && Array.isArray(doc.fixture_queue.fixtures) ? doc.fixture_queue.fixtures : [];
   for (const f of fq) {
     if (f && typeof f.path === 'string') known.fixtures.set(f.path.split('/').pop(), { origin: f.origin_kind || null, runs: Number.isInteger(f.runs) ? f.runs : null, subject: f.subject || null });

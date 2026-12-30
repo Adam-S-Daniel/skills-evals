@@ -1,0 +1,157 @@
+# How the improvement loop itself has changed, for the explorer's Evolution
+# tab (scripts/evolution.py reads it; the page draws what it finds there).
+#
+# The weekly counts and the list of decision records are read from Git, so
+# they keep themselves current. The words here do not: a change to how the
+# system works adds an event (or a new era, or a row under `dropped`) in the
+# pull request that makes it. Use plain words, no names and no rule's number
+# (docs/rules.md is the one home of those), and link the change itself.
+#
+#   eras:     oldest first. `from` is its first day; it ends where the next
+#             begins. `events` are oldest first, each inside its era.
+#   dropped:  what was tried and then stopped, newest first. `from` may be
+#             null when nobody recorded the start.
+# A copy of this repository with a history of its own deletes this file; the
+# tab then shows the counts and the decision records alone.
+
+eras:
+  - from: 2026-03-01
+    title: One page of rules, copied everywhere
+    text: >-
+      The system began as one short page of rules for coding agents, copied
+      into every project each time it changed. Skills, each a page of
+      instructions for one kind of task, joined a few at a time.
+    events:
+      - date: 2026-03-01
+        text: The shared page starts with 250 words under five headings.
+        url: https://github.com/Adam-S-Daniel/_agent-guidance/commit/82d6d45826f7bbd761d850bec1a8e1d117627aa3
+      - date: 2026-03-01
+        text: The first skills arrive the same day.
+        url: https://github.com/Adam-S-Daniel/_agent-guidance/commit/da140b67c16f4c343a73fcf6b77265be0d38c841
+
+  - from: 2026-07-03
+    title: Measuring starts, and the rules pile up
+    text: >-
+      Evals began: the same task done with a skill and without it, then
+      scored. Meanwhile each hard lesson was written into the shared page,
+      which grew more than thirtyfold by early September.
+    events:
+      - date: 2026-07-03
+        text: The first eval is one task and a script that scores it.
+        url: https://github.com/Adam-S-Daniel/skills-evals/commit/33bf7784bba3c90f78e7938e006c57897a9f5267
+      - date: 2026-07-17
+        text: The first eval results are saved.
+        url: https://github.com/Adam-S-Daniel/skills-evals/pull/14
+      - date: 2026-08-14
+        text: Cloud sessions can load skills, in the projects that choose to.
+        url: https://github.com/Adam-S-Daniel/_agent-guidance/blob/main/docs/decisions/0001-skills-bootstrap-delivery-is-opt-in.md
+      - date: 2026-08-17
+        text: A rule that always applies goes on the shared page, not in a skill an agent may never open.
+        url: https://github.com/Adam-S-Daniel/_agent-guidance/blob/main/docs/decisions/0002-unconditional-rules-live-in-the-guidance-not-a-skill.md
+
+  - from: 2026-09-14
+    title: Cut back and start clean
+    text: >-
+      The page had grown past the size one coding agent will read, and that
+      agent cuts the rest off without a word. The stories around the rules
+      went and the rules stayed. The skills moved to a new public library.
+    events:
+      - date: 2026-09-14
+        text: The shared page drops from about 8,900 words to about 3,600, with every rule kept.
+        url: https://github.com/Adam-S-Daniel/_agent-guidance/commit/1eb224d4bedd6b970cc15d1a89c9b72a2adfb957
+      - date: 2026-09-24
+        text: The new skills library opens, grouped by who a skill is for and where it can run.
+        url: https://github.com/Adam-S-Daniel/adam-agentskills/blob/main/docs/decisions/0013-start-a-fresh-public-registry-grouped-by-audience-and-runtime.md
+      - date: 2026-09-28
+        text: The models that evals run on follow the models in real use, and update themselves.
+        url: https://github.com/Adam-S-Daniel/skills-evals/blob/main/docs/decisions/0003-roster-merges-automatically.md
+
+  - from: 2026-10-04
+    title: The loop closes
+    text: >-
+      The pieces were joined up: find a lesson in past work, write or change
+      a skill, run its evals, then keep it or remove it. Hard checks arrived
+      too. An agent can skim past a written rule, but not past a refused commit.
+    events:
+      - date: 2026-10-04
+        text: The first design for a loop that improves skills by their eval results.
+        url: https://github.com/Adam-S-Daniel/skills-evals/blob/main/docs/decisions/0005-improvement-loop-reuses-skill-creator.md
+      - date: 2026-10-20
+        text: Hard checks begin. They refuse a commit or push that breaks a rule.
+        url: https://github.com/Adam-S-Daniel/adam-agentskills/blob/main/docs/decisions/0020-enforce-agent-rules-with-config-based-git-hooks-and-ci.md
+      - date: 2026-10-26
+        text: Skill changes and removals that pass their evals merge with no person involved.
+        url: https://github.com/Adam-S-Daniel/adam-agentskills/blob/main/docs/decisions/0021-automated-skill-changes-merge-without-review.md
+      - date: 2026-10-27
+        text: The loop's first rewrite of a skill passes its evals and goes live.
+        url: https://github.com/Adam-S-Daniel/adam-agentskills/pull/87
+
+  - from: 2026-11-01
+    title: It runs on its own
+    text: >-
+      Lessons turned into new skills and checks unprompted, and skills nobody
+      used began to leave. The shared page stopped being copied into every
+      project and now loads once per working session.
+    events:
+      - date: 2026-11-01
+        text: The loop writes its first new skill from lessons it found, on how to sort a pile of open work.
+        url: https://github.com/Adam-S-Daniel/adam-agentskills/pull/102
+      - date: 2026-11-02
+        text: This explorer opens to the public.
+        url: https://github.com/Adam-S-Daniel/adamdaniel.ai/pull/4547
+      - date: 2026-11-04
+        text: Every agent is told to turn a mistake into a hard check first, else a skill, else a rule.
+        url: https://github.com/Adam-S-Daniel/_agent-guidance/commit/369e6ae90260281ead6e564d6cb5d6aba3d628bf
+      - date: 2026-11-12
+        text: A skill nobody uses is removed, and comes back when someone needs it.
+        url: https://github.com/Adam-S-Daniel/adam-agentskills/blob/main/docs/decisions/0025-remove-a-skill-nobody-uses-and-restore-it-on-demand.md
+      - date: 2026-11-13
+        text: Projects keep only a short pointer to the shared page.
+        url: https://github.com/Adam-S-Daniel/_agent-guidance/blob/main/docs/decisions/0043-the-owner-only-guidance-leaves-the-consumer-repos.md
+
+  - from: 2026-12-22
+    title: Evals only when they would change something
+    text: >-
+      Two new models made the old results out of date, and measuring
+      everything again took the busiest eval week yet. A review then found
+      that hard checks and lessons from real failures had earned their place,
+      and that scoring everything all the time had not.
+    events:
+      - date: 2026-12-22
+        text: Sonnet 5.6 and Opus 5.6 take over from the 5.5 models in evals.
+        url: https://github.com/Adam-S-Daniel/skills-evals/pull/1454
+      - date: 2026-12-29
+        text: Evals now run only when someone asks for one, or when a new model arrives.
+        url: https://github.com/Adam-S-Daniel/skills-evals/blob/main/docs/decisions/0020-evals-run-only-when-needed.md
+
+dropped:
+  - what: Scoring every skill and rule on a timer
+    from: 2026-10-04
+    to: 2026-12-29
+    why: No guidance section ever left because of an eval. Each cut followed a real problem.
+    url: https://github.com/Adam-S-Daniel/skills-evals/blob/main/docs/decisions/0020-evals-run-only-when-needed.md
+  - what: Rewriting skills automatically
+    from: 2026-10-27
+    to: 2026-12-29
+    why: A few early rewrites passed their evals. None of the last 33 did.
+    url: https://github.com/Adam-S-Daniel/skills-evals/blob/main/docs/decisions/0020-evals-run-only-when-needed.md
+  - what: Tuning the words that make an agent open a skill
+    from: 2026-10-04
+    to: 2026-12-29
+    why: No tuned version was ever accepted.
+    url: https://github.com/Adam-S-Daniel/skills-evals/blob/main/docs/decisions/0020-evals-run-only-when-needed.md
+  - what: A full copy of the shared page in every project
+    from: 2026-03-01
+    to: 2026-11-13
+    why: Most of it was only for the owner's own agents, and public projects carried it anyway.
+    url: https://github.com/Adam-S-Daniel/_agent-guidance/blob/main/docs/decisions/0043-the-owner-only-guidance-leaves-the-consumer-repos.md
+  - what: Uploading skills to Claude as ZIP files
+    from: null
+    to: 2026-09-28
+    why: Claude can read them straight from the skills library, and an upload could not be deleted.
+    url: https://github.com/Adam-S-Daniel/adam-agentskills/blob/main/docs/decisions/0014-retire-the-account-zip-upload-channel.md
+  - what: Keeping the story behind each rule beside it
+    from: 2026-08-18
+    to: 2026-09-14
+    why: The stories made the page too long to be read whole.
+    url: https://github.com/Adam-S-Daniel/_agent-guidance/commit/1eb224d4bedd6b970cc15d1a89c9b72a2adfb957

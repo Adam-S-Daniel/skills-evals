@@ -1,7 +1,7 @@
 /* A page per subject (a skill or a guidance section): everything measured
    about it in one place. */
 import { STRINGS } from '../core/strings.js';
-import { GLOSSES, GLOSS_MISSING } from '../core/glosses.js';
+import { glossOf } from '../core/glosses.js';
 import { clean, friendlyModel, parseTime, fmtDay, fmtDateTime, fmtCount, wordsFor } from '../core/format.js';
 import { spendCell, spendText } from '../core/points.js';
 import { h, link } from '../core/h.js';
@@ -183,8 +183,7 @@ export function subjectPage(doc, kind, name, ctx) {
   const raw = it.raw;
   const subj = guidance ? 'guidance' : 'skills';
   const { runs, bare } = runsOf(doc, kind, name);
-  const gloss = guidance ? (has(GLOSSES, it.id) ? GLOSSES[it.id] : GLOSS_MISSING)
-    : clean(purposeOf(raw.description) || STRINGS.purposeMissing);
+  const gloss = guidance ? clean(glossOf(raw)) : clean(purposeOf(raw.description) || STRINGS.purposeMissing);
   const ext = ctx && ctx.ext;
   const tried = triedLine(it.pooled, guidance, refMs);
   // Without a figure there is no chart to head: it is one more fact.

@@ -1,7 +1,7 @@
 /* Hash routes, the same in both builds: #/summary, #/needs, #/changes,
    #/changes/removed, #/hooks, #/hooks/<check>, #/skills, #/skills/<name>,
-   #/guidance, #/guidance/<id>, #/method, #/spend, #/activity. The private
-   build's front page is #/needs, so there #/summary opens it. */
+   #/guidance, #/guidance/<id>, #/evolution, #/method, #/spend, #/activity.
+   The private build's front page is #/needs, so there #/summary opens it. */
 import { has } from './util.js';
 
 /* Each top-level group and the routes it holds. `needs` exists only in the
@@ -12,6 +12,7 @@ export const GROUPS = {
   needs: ['needs'],
   results: ['hooks', 'skills', 'guidance'],
   changes: ['changes'],
+  evolution: ['evolution'],
   spend: ['spend'],
   activity: ['activity'],
   method: ['method']

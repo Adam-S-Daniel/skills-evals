@@ -16,7 +16,7 @@ import { markScrollers, errText } from './views/bits.js';
    null), rootId, tipId, onRoute(hash) }. */
 export function boot(source, opts) {
   const o = opts || {};
-  const groups = o.groups || ['summary', 'results', 'changes', 'spend', 'activity', 'method'];
+  const groups = o.groups || ['summary', 'results', 'changes', 'evolution', 'spend', 'activity', 'method'];
   const root = document.getElementById(o.rootId || 'app');
   const tip = document.getElementById(o.tipId || 'tip');
   const state = { route: parseRoute(location.hash, location.search, groups, o.home), doc: null, url: DEFAULT_DATA_URL,
