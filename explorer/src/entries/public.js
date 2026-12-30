@@ -4,6 +4,10 @@
 import { EXPORTS } from './shared.js';
 import { webSource } from '../adapters/web.js';
 import { boot, inBrowser } from '../app.js';
+import { useFront } from '../views/page.js';
+import { summaryView } from '../views/front.js';
+
+useFront(summaryView);
 
 if (inBrowser()) boot(webSource((u, o) => fetch(u, o), location.search, Date.now()));
 /* tool/test/run.js runs the built page in a Node sandbox that defines `module`. */

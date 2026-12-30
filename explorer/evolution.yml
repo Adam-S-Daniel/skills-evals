@@ -146,7 +146,7 @@ loop:
     missing: Not recorded before
     key:
       caps: Cap on the loop
-      lifted: "No loop cap: evals ran until the whole account got here"
+      lifted: No loop cap
       evals_cap: Cap on evals alone
     plans: The same share on each paid plan
     was: was
@@ -164,7 +164,11 @@ loop:
       recorded, so a busy week reads a little low. The Cost tab reads higher:
       it counts every scheduled task, and since late December it shows the
       amount the spend guard charged, which is more than evals on the newest
-      models use.
+      models use. A mark across a bar is a cap in force that week. In a week
+      when a cap changed, the only mark is the lowest cap that the week's use
+      never passed; the table below names every cap. A hollow mark means the
+      loop had no cap of its own, and shows how much of the limit the whole
+      account could use before evals stopped.
     plans_how: >-
       Approximate. The typical week is the middle one of the full weeks. Every
       week is set against the limits Anthropic publishes today. Past 100%, the

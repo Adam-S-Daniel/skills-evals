@@ -162,6 +162,12 @@ it is public; its `loop` is scripts/loop_share.py's block, the loop's share of
 each weekly limit beside the caps of that week. Null in private mode or
 without `--guidance`. Each guidance section also carries `gloss`, its plain sentence from explorer/glosses.yml.
 
+`model_pairs` (Adam, 2026-12-30) is scripts/model_pairs.py's block: the models
+compared two at a time on the tasks both ran while the task and the skill's or
+section's text were the same, each task counted once, for the skills and
+sections this document lists. Fixture names, counts and sentences only, never
+a digest; null while no two models share a task.
+
 `fixture_queue` (Adam, 2026-11-03) is scripts/fixture_queue.py's report,
 `--fixture-queue`, carried as is: the fixture requests the weekly sweep
 filed, the pull requests answering them, the fixtures they added (real fleet
@@ -306,6 +312,7 @@ import gates  # noqa: E402  (harness/ is on sys.path via compute_gates)
 import improve_outcomes  # noqa: E402
 import lesson_evidence  # noqa: E402
 import mine_sessions  # noqa: E402
+import model_pairs  # noqa: E402
 import model_usage_census  # noqa: E402
 import on_demand  # noqa: E402
 import plan_week  # noqa: E402
@@ -2864,6 +2871,9 @@ def build(tree: Path, roster_path: Path, policy_path: Path, evals_dir: Path, as_
                                              "min_cli_versions", "objective_margin")},
                    "max_runs_per_cell": policy.get("max_runs_per_cell")},
         "removal_policy": removal_policy_figures(use_by),
+        "model_pairs": model_pairs.build(index, [a["id"] for a in roster["arms"]],
+                                         {s["name"]: s["name"] for s in skills},
+                                         {s["id"]: s["heading"] for s in sections}),
         "skills": skills, "removed_skills": removed_list,
         "guidance": {"sections": sections, "removed": removed_sections(guidance_dir)},
         "discarded_runs": fleet_discards(skills, sections, removed_list),
@@ -3032,6 +3042,16 @@ def _finish_contract(doc: dict, public: frozenset) -> None:
             _exact(story["loop"].get("weeks"), loop_share.WEEK_KEYS, "a week of the loop's share")
         if not {d["repo"] for d in story["decisions"]} <= public:
             raise Refused("a decision record names a repository that is not public")
+    models = doc.get("model_pairs")
+    if models is not None:
+        _exact(models.get("pairs"), model_pairs.PAIR_KEYS, "a pair of models")
+        rows = [r for p in models["pairs"] for r in p["rows"]]
+        _exact(rows, model_pairs.ROW_KEYS, "a target of a pair of models")
+        _exact([t for r in rows for t in r["tasks"]], model_pairs.TASK_KEYS, "a task of a pair of models")
+        listed = {("skills", s["name"]) for s in doc["skills"]}
+        listed |= {("guidance", s["id"]) for s in doc["guidance"]["sections"]}
+        if not {(r["kind"], r["id"]) for r in rows} <= listed:
+            raise Refused("a pair of models names a target the document does not list")
     spend = doc.get("spend")
     if spend is not None:
         if set(spend) != {"generated_at", "weeks", "total", "rates", "scheduled_basis", "scheduled_model"}:

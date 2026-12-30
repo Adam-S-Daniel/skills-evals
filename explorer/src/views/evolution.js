@@ -23,12 +23,18 @@ const say = (t) => clean(yours(String(t)));
 const used = (w) => w.evals + (w.tasks || 0);
 const pct = (v) => '\u2248' + (v < 10 ? Math.round(v * 10) / 10 : fmtCount(Math.round(v))) + '%';
 
-/* That share a week, with each cap in force as a mark across the bar. The weeks before the first record hold the key. */
+/* A row's y axis, at the right end: a line as tall as the bars, with the highest value they are drawn against. */
+const axis = (top) => h('div', { class: 'ax', 'aria-hidden': 'true' }, top);
+
+/* The empty weeks at a row's start say when its record begins; the share row's hold its key too. */
+const before = (weeks, first, day, text, key) => (first > 0 ? h('div', { class: 'key', style: 'width:' + first / weeks.length * 100 + '%' }, h('p', null, text + ' ' + day(weeks[first])), key) : null);
+
+/* That share a week, with the week's caps as marks across the bar (scripts/loop_share.py says which). */
 function shareRow(weeks, L, at, day, best) {
   const S = STRINGS.evo, W = L.words, last = weeks.length - 1;
-  const top = 1.05 * Math.max(1, ...L.weeks.flatMap((w) => [used(w), w.lifted || 0, ...w.caps]));
+  const marks = (w) => w.marks || [];
+  const top = Math.max(1, ...L.weeks.flatMap((w) => [used(w), ...marks(w).map((m) => m[1])]));
   const up = (v) => Math.round(v / top * 1000) / 10 + '%';
-  const marks = ['caps', 'lifted', 'evals_cap'], of = (w, k) => [].concat(w[k]).filter(isNum);
   const first = weeks.findIndex((w) => at.has(w.week));
   const now = at.get(weeks[last].week);
   return h('div', { class: 'er share' },
@@ -36,9 +42,9 @@ function shareRow(weeks, L, at, day, best) {
     h('div', { class: 'bars' }, weeks.map((x, i) => {
       const w = at.get(x.week);
       return h('i', null, w ? [h('b', { class: i === last ? 'on part' : 'on', style: 'height:' + up(used(w)) }),
-        marks.map((k) => of(w, k).map((v) => h('u', { class: k, style: 'bottom:' + up(v) })))] : null);
-    }), first > 0 ? h('div', { class: 'key', style: 'width:' + first / weeks.length * 100 + '%' }, h('p', null, say(W.missing) + ' ' + day(weeks[first])),
-      marks.filter((k) => L.weeks.some((w) => of(w, k).length)).map((k) => h('p', null, h('u', { class: k }), say(W.key[k]), now && of(now, k).length ? ', ' + S.now(of(now, k).pop() + '%') : null))) : null));
+        marks(w).map((m) => h('u', { class: m[0], style: 'bottom:' + up(m[1]) }))] : null);
+    }), before(weeks, first, day, say(W.missing), ['caps', 'lifted', 'evals_cap'].filter((k) => L.weeks.some((w) => marks(w).some((m) => m[0] === k)))
+      .map((k) => h('p', null, h('u', { class: k }), say(W.key[k]))))), axis(fmtCount(Math.round(top)) + '%'));
 }
 
 /* The same weeks as percents of each paid plan's own weekly limit. */
@@ -71,7 +77,8 @@ function chart(weeks, eras, day, L, best) {
       h('div', { class: 'k' }, h('strong', null, S.rows[key]),
         h('span', null, isNum(now) ? (key === 'evals' ? S.soFar : S.now)(fmtCount(now)) : STRINGS.unknown),
         at && top > now ? h('span', null, S.most(fmtCount(top), day(at))) : null),
-      h('div', { class: 'bars' }, vals.map((v, i) => h('i', { class: v ? (key === 'evals' && i === last ? 'on part' : 'on') : null, style: v ? 'height:' + Math.round(v / top * 1000) / 10 + '%' : null }))));
+      h('div', { class: 'bars' }, vals.map((v, i) => h('i', { class: v ? (key === 'evals' && i === last ? 'on part' : 'on') : null, style: v ? 'height:' + Math.round(v / top * 1000) / 10 + '%' : null })),
+        S.before[key] ? before(weeks, vals.findIndex(Boolean), day, S.before[key]) : null), axis(fmtCount(top)));
   };
   const tip = (w) => {
     const l = at.get(w.week);
