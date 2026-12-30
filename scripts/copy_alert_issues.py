@@ -374,7 +374,8 @@ def version_issue_text(alerts: list, generated_at: str, run_url: str | None) -> 
         "current user memory, and that its `adam-anything-anywhere` plugin, which "
         "prints the reply rules, is the newest version (`claude plugin marketplace update "
         "adam-agentskills`, then `claude plugin update "
-        "adam-anything-anywhere@adam-agentskills`); for the cloud, check the environment's setup script and "
+        "adam-anything-anywhere@adam-agentskills`), and the same for the private plugin "
+        "that records each session; for the cloud, check the environment's setup script and "
         "`skills-bootstrap` hook. The census row is `kind: guidance-version` in "
         "`usage/weekly-local.json`.", "",
         "This issue closes itself once every surface's newest session loads the current "
