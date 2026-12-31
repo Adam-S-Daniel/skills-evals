@@ -122,7 +122,7 @@ class StaleCloseTests(unittest.TestCase):
 
     def run_step(self, step: dict, env: dict[str, str], tmp: Path) -> None:
         done = subprocess.run(["bash", "-c", step["run"]], cwd=tmp, env=env,
-                              capture_output=True, text=True)
+                              capture_output=True, text=True, check=False)
         self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
 
     def test_the_close_loop_closes_every_stale_pull_request(self):
