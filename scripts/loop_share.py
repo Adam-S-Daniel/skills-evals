@@ -8,7 +8,11 @@ A week's use is what `evals/budget.yml` `weekly_cap` covers: its eval runs
 weekly allowance of the account's plan. Project threads (development), jobs
 outside the loop (evals/automatic-spend.yml) and API-billed runs are not in
 it. `evals` prices each run at the newest accepted weight table, the best
-measurement there is of what it used. The spend block's `run_points`, on the
+measurement there is of what it used, and adds what no run's own record holds
+(`_beside_runs`): the routine session that starts each run, at the week's
+`loop.session_per_run` or else the spend file's `eval_routine` median, and the
+improvement runs at their recorded cost. Without those the busiest weeks read
+up to 30 points low (2026-12-31). The spend block's `run_points`, on the
 Cost tab, are what the spend guard charged: until 2027-01-11 it charges runs
 on the 5.6 models at list dollars, about 40% over what was then measured
 (skills-evals#1562). `tasks` is, in this order:
@@ -44,6 +48,7 @@ from pathlib import Path
 import yaml
 
 import account_week
+import allowance_guard
 import allowance_points
 import budget as budget_file
 import eval_facts
@@ -188,12 +193,37 @@ def _tasks(row: dict, week: str, rates: dict, jobs: dict | None, start: datetime
     return rate * share if _number(rate) else None
 
 
-def _eval_use(tree: Path, first: str, now: datetime, rates: tuple) -> dict[str, float]:
-    """{week label: percent of the weekly limit} of the eval runs in the results tree since the week `first`."""
+def _beside_runs(tree: Path, starts: list[datetime], rates: tuple, sessions: dict, newest: float | None) -> dict[int, float]:
+    """{week index: percent of the weekly limit} that evals used outside the eval runs' own records, as the limits
+    counted it. The session that starts each run costs `sessions` that week ({week label: percent of a week}), else
+    `newest`, else the last week listed. An improvement run costs what its record holds, a floor: the calls that
+    try whether an agent opens a skill report none."""
+    fallback = newest if newest is not None else sessions[max(sessions)] if sessions else 0.0
+    used: dict[int, float] = {}
+    legacy, scale = rates
+    spent = [(run.name, None) for run in allowance_guard.all_runs(Path(tree))]
+    for record in allowance_guard.improve_records(Path(tree)):
+        dollars, _complete = allowance_guard.record_dollars(record)
+        tokens = record.get("points") or {"points": 0.0, "usd": 0.0}
+        spent.append((record["run_id"], (tokens["points"] + max(0.0, dollars - tokens["usd"]) / legacy) * scale))
+    for run_id, points in spent:
+        at = spend_weeks.parse(eval_facts.fired_at(run_id))
+        i = spend_weeks.week_of(at, starts)
+        if i is not None:
+            cost = sessions.get(spend_weeks.week_label(starts[i]), fallback) if points is None else points
+            used[i] = used.get(i, 0.0) + cost * account_week.rate_share(at)
+    return used
+
+
+def _eval_use(tree: Path, first: str, now: datetime, rates: tuple, sessions: dict,
+              newest: float | None) -> dict[str, float]:
+    """{week label: percent of the weekly limit} of evals since the week `first`: the eval runs in the results tree
+    and what they used beside them (`_beside_runs`)."""
     starts = spend_weeks.week_starts(spend_weeks.label_start(first), now)
     points = spend_weeks.eval_run_points(tree, eval_facts.scored_runs(str(tree), "")[0], starts, *rates,
                                          table_id=allowance_points.newest_table(), counted=True)[0]
-    return {spend_weeks.week_label(s): points.get(i, 0.0) for i, s in enumerate(starts)}
+    beside = _beside_runs(tree, starts, rates, sessions, newest)
+    return {spend_weeks.week_label(s): points.get(i, 0.0) + beside.get(i, 0.0) for i, s in enumerate(starts)}
 
 
 def build(doc: dict, tree: Path, now: datetime, words: dict | None, root: Path = ROOT) -> dict | None:
@@ -216,7 +246,8 @@ def build(doc: dict, tree: Path, now: datetime, words: dict | None, root: Path =
         return None
     resets = account_week.manual_resets()
     weeks = sorted(weeks, key=lambda w: w["week"])
-    used = _eval_use(tree, weeks[0]["week"], now, rates)
+    session = (filed.get("eval_routine") or {}).get("points_per_fire")
+    used = _eval_use(tree, weeks[0]["week"], now, rates, words["session_per_run"], session if _number(session) else None)
     out = []
     for spent in weeks:
         week = spent["week"]

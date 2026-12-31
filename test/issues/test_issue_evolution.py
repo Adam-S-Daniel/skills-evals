@@ -43,6 +43,7 @@ dropped:
   - {{what: New, from: 2026-09-21, to: 2026-10-02, why: Costly., url: "{LINK}"}}
 loop:
   tasks_per_week: {{2026-09-28: 4.5}}
+  session_per_run: {{2026-10-05: 0.03}}
   words:
     row: Share
     missing: Not before
@@ -84,6 +85,7 @@ class WordsTests(unittest.TestCase):
         self.assertEqual([d["what"] for d in words["dropped"]], ["New", "Old"])
         self.assertIsNone(words["dropped"][1]["from"])
         self.assertEqual(words["loop"]["tasks_per_week"], {"2026-09-28": 4.5})
+        self.assertEqual(words["loop"]["session_per_run"], {"2026-10-05": 0.03})
         self.assertEqual(words["loop"]["words"]["rows"], ["Cap", "Now", "Typical", "Highest"])
         self.assertEqual(words["loop"]["words"]["key"]["lifted"], "No cap")
 
@@ -102,6 +104,8 @@ class WordsTests(unittest.TestCase):
             "an empty sentence": WORDS.replace("text: It grew.", 'text: ""'),
             "a rate for a week that starts on a Tuesday": WORDS.replace("{2026-09-28: 4.5}", "{2026-09-29: 4.5}"),
             "a rate that is no number": WORDS.replace("{2026-09-28: 4.5}", "{2026-09-28: some}"),
+            "a session's rate for a Sunday": WORDS.replace("{2026-10-05: 0.03}", "{2026-10-04: 0.03}"),
+            "no rate for the sessions": WORDS.replace("  session_per_run: {2026-10-05: 0.03}\n", ""),
             "three rows": WORDS.replace("[Cap, Now, Typical, Highest]", "[Cap, Now, Typical]"),
             "a cap mark with no words": WORDS.replace("lifted: No cap, ", ""),
         }
