@@ -35,6 +35,10 @@ less than `BRIEF` is left out: a config change often lands minutes after the
 reset it is for. `marks` are the ones the chart draws (`marks()`); `note` names
 them all.
 
+`watch` is for the daily cross-check `loop-share-within-its-cap`
+(evals/cross-checks.yml): every limit that held in the newest `WATCHED` weeks,
+and the ones the use stayed within (`watch()`).
+
 `plans` are the paid plans whose weekly allowance Anthropic states against
 Pro's (harness/budget.py `ALLOWANCE_SCALE`); `scale` turns a percent of the
 account's week into a percent of that plan's."""
@@ -59,6 +63,10 @@ import spend_weeks
 ROOT = Path(__file__).resolve().parent.parent
 WEEK = timedelta(days=7)
 BRIEF = timedelta(hours=6)
+#: Weeks the cross-check reads: the one under way, and the one before, so a late overrun is still seen after the reset.
+WATCHED = 2
+#: Points past a limit that are not an overrun: a run already under way when it is reached still finishes.
+SLACK = 1.0
 WEEK_KEYS = ("week", "evals", "tasks", "caps", "lifted", "evals_cap", "marks", "note")
 
 
@@ -150,6 +158,24 @@ def marks(row: dict, late: bool) -> list[list]:
     whole = row["evals"] + (row["tasks"] or 0)
     under = [m for m in every if use.get(m[0], whole) <= m[1]]
     return [min(under, key=lambda m: m[1]) if under else max(every, key=lambda m: m[1])]
+
+
+def watch(rows: list[tuple[dict, bool]]) -> dict[str, list[str]]:
+    """{"capped": every limit that held in the newest weeks, "kept": the ones the use stayed within}, for (row,
+    whether the evals' limit came midweek). A week whose cap was lifted has none, a raised cap counts as the
+    highest it reached, and a limit that came midweek is not held against what ran before it."""
+    capped, kept = [], []
+    for row, late in rows[-WATCHED:]:
+        held = [("the loop's cap", max(row["caps"]), row["evals"] + (row["tasks"] or 0))] \
+            if row["caps"] and row["lifted"] is None else []
+        if row["evals_cap"] is not None and not late:
+            held.append(("the evals' limit", row["evals_cap"], row["evals"]))
+        for name, limit, use in held:
+            said = f"week of {row['week']}, {name} ({limit:g}%)"
+            capped.append(said)
+            if use <= limit + SLACK:
+                kept.append(said)
+    return {"capped": capped, "kept": kept}
 
 
 def _joined(values: list[float]) -> str:
@@ -248,7 +274,7 @@ def build(doc: dict, tree: Path, now: datetime, words: dict | None, root: Path =
     weeks = sorted(weeks, key=lambda w: w["week"])
     session = (filed.get("eval_routine") or {}).get("points_per_fire")
     used = _eval_use(tree, weeks[0]["week"], now, rates, words["session_per_run"], session if _number(session) else None)
-    out = []
+    out, lates = [], []
     for spent in weeks:
         week = spent["week"]
         start = spend_weeks.label_start(week)
@@ -262,7 +288,8 @@ def build(doc: dict, tree: Path, now: datetime, words: dict | None, root: Path =
         row["marks"] = marks(row, late)
         row["note"] = note(row, late, any(start < r < end for r in resets), account_week.mean_rate_share(start, end))
         out.append(row)
+        lates.append(late)
     table = plans()
     ratio = " or ".join(f"{p['scale']:g} {p['name']} weeks" for p in table if p["scale"] > 1)
-    return {"plans": table, "weeks": out, "words": words["words"],
+    return {"plans": table, "weeks": out, "words": words["words"], "watch": watch(list(zip(out, lates, strict=True))),
             "ratio": f"One {table[0]['name']} week holds about as much use as {ratio}." if ratio else ""}

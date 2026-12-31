@@ -4388,7 +4388,7 @@
       {
        "type": "object",
        "additionalProperties": false,
-       "required": ["plans", "ratio", "weeks", "words"],
+       "required": ["plans", "ratio", "weeks", "watch", "words"],
        "properties": {
         "plans": {
          "description": "The account's own plan first. scale: percent of this plan's week that one percent of the account's week is, from Anthropic's published multiples.",
@@ -4424,6 +4424,16 @@
            "marks": { "description": "the caps the chart draws, each [kind, percent]: all of them, or in a week when one changed only the lowest that the week's use never passed", "type": "array", "items": { "type": "array", "minItems": 2, "maxItems": 2, "prefixItems": [{ "enum": ["caps", "lifted", "evals_cap"] }, { "type": "number", "minimum": 0 }] } },
            "note": { "description": "the caps in words, and what else the figure needs", "type": "string" }
           }
+         }
+        },
+        "watch": {
+         "description": "For the cross-check loop-share-within-its-cap: every limit that held in the newest two weeks (capped), and the ones the use stayed within (kept), in words.",
+         "type": "object",
+         "additionalProperties": false,
+         "required": ["capped", "kept"],
+         "properties": {
+          "capped": { "type": "array", "items": { "type": "string" } },
+          "kept": { "type": "array", "items": { "type": "string" } }
          }
         },
         "words": {
