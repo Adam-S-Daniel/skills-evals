@@ -50,6 +50,7 @@ WEEK_KEYS = ("week", "words", "sections", "skills", "checks", "evals")
 ERA_KEYS = {"from", "title", "text", "events"}
 EVENT_KEYS = {"date", "text", "url"}
 DROPPED_KEYS = {"what", "from", "to", "why", "url"}
+LOOP_RATES = ("tasks_per_week", "session_per_run")
 LOOP_KEY = {"caps", "lifted", "evals_cap"}
 LOOP_WORDS = {"row", "missing", "key", "plans", "was", "rows", "weeks", "evals", "tasks", "caps",
               "source", "how", "plans_how"}
@@ -91,23 +92,24 @@ def _keys(row, keys: set, where: str) -> dict:
 
 
 def _loop_words(raw) -> dict:
-    """evolution.yml's `loop`: `words`, and `tasks_per_week` as {week label: percent}."""
-    _keys(raw, {"tasks_per_week", "words"}, "loop")
+    """evolution.yml's `loop`: `words`, and each of LOOP_RATES as {week label: percent}."""
+    _keys(raw, {*LOOP_RATES, "words"}, "loop")
     words = _keys(raw["words"], LOOP_WORDS, "loop.words")
     rows = words["rows"]
     if not isinstance(rows, list) or len(rows) != 4:
         raise EvolutionError("loop.words.rows must be four labels")
-    rates = {}
-    for day, rate in raw["tasks_per_week"].items():
-        label = _day(day, "a week of loop.tasks_per_week")
-        if day.weekday() or isinstance(rate, bool) or not isinstance(rate, (int, float)) or rate < 0:
-            raise EvolutionError("loop.tasks_per_week maps Mondays to percents")
-        rates[label] = rate
+    rates: dict[str, dict[str, float]] = {key: {} for key in LOOP_RATES}
+    for key in LOOP_RATES:
+        for day, rate in raw[key].items():
+            label = _day(day, f"a week of loop.{key}")
+            if day.weekday() or isinstance(rate, bool) or not isinstance(rate, (int, float)) or rate < 0:
+                raise EvolutionError(f"loop.{key} maps Mondays to percents")
+            rates[key][label] = rate
     said = {k: _text(v, f"loop.words.{k}") for k, v in words.items() if k not in ("rows", "key")}
     said["rows"] = [_text(r, "loop.words.rows") for r in rows]
     said["key"] = {k: _text(v, f"loop.words.key.{k}")
                    for k, v in _keys(words["key"], LOOP_KEY, "loop.words.key").items()}
-    return {"tasks_per_week": rates, "words": said}
+    return {**rates, "words": said}
 
 
 def load_words(path: Path = WORDS_FILE) -> dict:

@@ -33,7 +33,8 @@ NOW = datetime(2026, 11, 5, 13, tzinfo=timezone.utc)
 WEEKS = ("2026-10-19", "2026-10-26", "2026-11-02")
 START = spend_weeks.label_start("2026-10-26")
 END = START + loop_share.WEEK
-WORDS = {"tasks_per_week": {}, "words": {"row": "Share"}}
+RATES = {"tasks_per_week": {}, "session_per_run": {}}
+WORDS = {**RATES, "words": {"row": "Share"}}
 
 
 def hours(n: float) -> datetime:
@@ -228,6 +229,36 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(got["words"], {"row": "Share"})
         self.assertEqual(got["ratio"], "One Ultra week holds about as much use as 2 Max weeks or 10 Pro weeks.")
 
+    def test_the_session_that_starts_each_run_counts_at_the_weeks_rate_then_the_files(self):
+        bare = [w["evals"] for w in self.build()["weeks"]]
+        self.file({"loop_jobs": {"points_per_week": 6.0}, "eval_routine": {"points_per_fire": 0.5}})
+        words = {**WORDS, "session_per_run": {"2026-10-26": 2.0}}
+        got = [w["evals"] for w in self.build(words=words)["weeks"]]
+        # Three runs in the first week, two in the second, one in the current (add_routine_runs).
+        for value, before, added in zip(got, bare, (3 * 0.5, 2 * 2.0, 1 * 0.5), strict=True):
+            self.assertAlmostEqual(value - before, added)
+        with mock.patch.object(loop_share.account_week, "rate_share", return_value=0.5):
+            half = [w["evals"] for w in self.build(words=words)["weeks"]]
+        self.assertAlmostEqual(got[1] - half[1], bare[1] / 2 + 2.0, msg="at the rate the limits counted")
+        self.file({"loop_jobs": {"points_per_week": 6.0}})
+        last = [w["evals"] for w in self.build(words=words)["weeks"]]
+        self.assertAlmostEqual(last[2] - bare[2], 2.0, msg="no figure filed: the last week listed")
+
+    def test_an_improvement_run_counts_at_its_recorded_cost(self):
+        bare = [w["evals"] for w in self.build()["weeks"]]
+        legacy, scale = spend_weeks.budget_rates()
+        records = [{"run_id": "20261028T100000Z-abcdef", "agent_usd": 3.0, "judge_usd": 1.0, "guard_usd": 0,
+                    "proposal": None, "trigger_calls": 2, "points": {"points": 0.25, "usd": 3.0}},
+                   {"run_id": "20261103T100000Z-abcdef", "agent_usd": 2.0, "judge_usd": 0, "guard_usd": 0,
+                    "proposal": {"usd": 1.0}, "trigger_calls": 0, "points": None},
+                   {"run_id": "20260901T100000Z-abcdef", "agent_usd": 9.0, "judge_usd": 0, "guard_usd": 0,
+                    "proposal": None, "trigger_calls": 0, "points": None}]
+        with mock.patch.object(loop_share.allowance_guard, "improve_records", return_value=records):
+            got = [w["evals"] for w in self.build()["weeks"]]
+        self.assertEqual(got[0], bare[0])
+        self.assertAlmostEqual(got[1] - bare[1], (0.25 + 1.0 / legacy) * scale)
+        self.assertAlmostEqual(got[2] - bare[2], 3.0 / legacy * scale)
+
     def test_a_week_with_no_task_record_says_so_instead_of_zero(self):
         self.file({})
         row = self.build()["weeks"][0]
@@ -251,7 +282,7 @@ class BuildTests(unittest.TestCase):
                  **{k: "x" for k in ("row", "missing", "plans", "was", "weeks", "evals", "tasks", "caps", "source",
                                      "how", "plans_how")}}
         story = {"weeks": [], "eras": None, "dropped": [], "decisions": [],
-                 "loop": self.build(words={"tasks_per_week": {}, "words": words})}
+                 "loop": self.build(words={**RATES, "words": words})}
         block = schema["properties"]["evolution"]
         jsonschema.validate(story, {**block, "$defs": schema["$defs"]}, cls=jsonschema.validators.validator_for(schema))
         explorer_data._finish_contract({"evolution": story}, frozenset())
