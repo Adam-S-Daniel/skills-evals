@@ -116,6 +116,40 @@ class MarksTests(unittest.TestCase):
         self.assertEqual(self.marks(70, caps=[30.0, 60.0, 50.0]), [["caps", 60.0]])
 
 
+class WatchTests(unittest.TestCase):
+    """What the cross-check loop-share-within-its-cap compares."""
+
+    def passed(self, *rows: tuple[dict, bool]) -> list[str]:
+        base = {"week": "2026-12-07", "evals": 0.0, "tasks": None, "caps": [], "lifted": None, "evals_cap": None}
+        got = loop_share.watch([({**base, **row}, late) for row, late in rows])
+        self.assertLessEqual(set(got["kept"]), set(got["capped"]))
+        return [said for said in got["capped"] if said not in got["kept"]]
+
+    def test_the_loops_cap_is_held_against_evals_and_tasks_together(self):
+        row = {"evals": 32.8, "caps": [25.0]}
+        self.assertEqual(self.passed(({**row, "tasks": 4.2}, False)), ["week of 2026-12-07, the loop's cap (25%)"])
+        self.assertEqual(self.passed(({"evals": 20.0, "tasks": 7.0, "caps": [25.0]}, False)),
+                         ["week of 2026-12-07, the loop's cap (25%)"])
+        self.assertEqual(self.passed(({"evals": 20.0, "tasks": 6.0, "caps": [25.0]}, False)), [],
+                         "a run under way when the cap is reached still finishes")
+
+    def test_a_lifted_or_raised_cap_is_not_passed(self):
+        self.assertEqual(self.passed(({"evals": 81.0, "caps": [25.0], "lifted": 100.0}, False)), [])
+        self.assertEqual(self.passed(({"evals": 31.0, "caps": [30.0, 60.0]}, False)), [])
+
+    def test_the_evals_limit_is_held_against_evals_alone_from_a_weeks_start(self):
+        row = {"evals": 9.0, "caps": [25.0], "evals_cap": 5}
+        self.assertEqual(self.passed((row, False)), ["week of 2026-12-07, the evals' limit (5%)"])
+        self.assertEqual(self.passed((row, True)), [], "it came after they ran")
+        self.assertEqual(self.passed(({**row, "evals": 4.0, "tasks": 6.0}, False)), [])
+
+    def test_only_the_newest_two_weeks_are_watched(self):
+        over = {"evals": 40.0, "caps": [25.0]}
+        fine = {"week": "2026-12-14", "caps": [25.0]}
+        self.assertEqual(len(self.passed((over, False), (fine, False))), 1)
+        self.assertEqual(self.passed((over, False), (fine, False), ({**fine, "week": "2026-12-21"}, False)), [])
+
+
 class NoteTests(unittest.TestCase):
     def note(self, late=False, reset=False, share=1.0, **row):
         return loop_share.note({"caps": [], "lifted": None, "evals_cap": None, "tasks": 1.0, **row}, late, reset, share)
@@ -228,6 +262,11 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(weeks["2026-11-02"]["note"], "Cap: 25%. Evals alone, from midweek: 5%.")
         self.assertEqual(got["words"], {"row": "Share"})
         self.assertEqual(got["ratio"], "One Ultra week holds about as much use as 2 Max weeks or 10 Pro weeks.")
+
+    def test_the_block_names_the_limits_that_held_and_the_ones_kept(self):
+        both = [f"week of {w}, the loop's cap (25%)" for w in WEEKS[1:]]
+        with mock.patch.object(loop_share, "_eval_use", return_value={WEEKS[0]: 90.0, WEEKS[1]: 40.0, WEEKS[2]: 9.0}):
+            self.assertEqual(self.build()["watch"], {"capped": both, "kept": both[1:]})
 
     def test_the_session_that_starts_each_run_counts_at_the_weeks_rate_then_the_files(self):
         bare = [w["evals"] for w in self.build()["weeks"]]
