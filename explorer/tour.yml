@@ -1,0 +1,142 @@
+# The front page's words and its stories. scripts/explorer_tour.py reads this
+# and builds the explorer document's `tour`; numbers come from the results,
+# never from here. Plain words, short sentences, no em dashes.
+#
+# A story follows one mistake: `mistake`, `fix`, then the eval of the fixture
+# named here (`fixture: null` for a subject with one unnamed fixture). Every
+# objective check of that fixture needs a label here. `replies` is
+# {date, model, with: {text, passed}, without: {text, passed}} or null.
+# `{date}` in a verdict is the day the subject was removed.
+words:
+  head: "Claude's mistakes become fixes. Only fixes that help stay."
+  lead: "This is a live view of ACSI, automatic continuous self-improvement: a system that learns from one person's real work with Claude Code. Pick a mistake and follow it to the end."
+  steps: [Mistake, Fix, Eval, Verdict]
+  check_step: "Does it work?"
+  task: "The task Claude gets"
+  without: "Without the fix"
+  with: "With the fix"
+  replied: "What Claude replied"
+  attempts: "Each square is one attempt. Filled means it passed."
+  across: "This is one of {tasks} tasks. Across all of them Claude passed {with} of {total} checks with the fix, and {without} of {total_without} without."
+  field: "That was one. Here is every skill and guidance section"
+  kinds_head: "Three kinds of fix"
+  kinds_note: "The system tries them in this order: what a hard check can catch needs no reminder."
+  models_head: "Does a newer model still need them?"
+  kinds:
+    check: {name: Hard check, text: "A script that refuses the mistake outright. Claude does not have to remember anything."}
+    skill: {name: Skill, text: "A page of instructions Claude opens when it starts one kind of task."}
+    guidance: {name: Guidance, text: "Notes Claude reads at the start of every session, one section per topic."}
+  kept: kept
+  removed: removed
+  pages:
+    results: "Which fixes work? Pick a kind, then open any row for its evals and its verdict."
+    changes: "What did the system add, change or remove, and which mistakes is it working from?"
+    evolution: "How did the system itself change, and what was tried and dropped?"
+    spend: "What does all this cost, and is it worth it?"
+    activity: "What has run lately, and did it finish?"
+stories:
+  - id: links
+    tab: "It left out the links"
+    kind: guidance
+    subject: anything-you-name-gets-its-link
+    outcome: kept
+    mistake:
+      date: 2026-08-29
+      text: "Claude finished a long job and said the one open item was \"documented in the issue, the release changelog\". It gave no link and never said what the item was. The next message it got:"
+      quote: "What is the item/blocker? Link to it please."
+      url: https://github.com/Adam-S-Daniel/_agent-guidance/commit/06e3b081bdc8
+    fix:
+      date: null
+      text: null
+      quote: "Any noun the reader might open gets its URL in the same sentence: what you hand over, what YOU are waiting on, what you cite as DONE."
+      url: https://github.com/Adam-S-Daniel/_agent-guidance/blob/main/agents-md/base.md
+    eval:
+      fixture: waiting-on-review
+      checks:
+        waiting-item-links-its-job-page: "Links the page where the review gets approved"
+        pull-request-linked-in-full: "Gives the pull request's full address"
+      replies: null
+    verdict: "Claude usually leaves the links out by itself, and almost always adds them after reading this. It stays."
+
+  - id: upload
+    tab: "The upload worked. The work was not in it"
+    kind: check
+    subject: staged-index
+    outcome: kept
+    mistake:
+      date: 2026-08-25
+      text: "Claude saved its work and uploaded it. A safety check had refused the save, so the upload sent nothing new and still reported success."
+      quote: null
+      url: https://github.com/Adam-S-Daniel/_agent-guidance/commit/dcf03bb8a572
+    fix:
+      date: 2026-10-21
+      text: "First came a note in the guidance. Then a hard check: it refuses the upload while unsaved work is waiting, and says why."
+      quote: "If your last 'git commit' was refused by a hook, this push would publish the commit before it and report success."
+      url: https://github.com/Adam-S-Daniel/_agent-guidance/commit/b370122
+    before:
+      section: git-push-does-not-mean-commit-exists
+      text: "The note alone changed little: {with} of {total} checks passed with it, {without} of {total_without} without."
+    after: "In recent weeks the hard check looked at {runs} uploads and refused {blocked}."
+    verdict: "A reminder did not fix this. A script that says no does."
+
+  - id: releases
+    tab: "It kept tripping over release notes"
+    kind: skill
+    subject: vendor-release-impact-issues
+    outcome: kept
+    mistake:
+      date: 2026-09-25
+      text: "Claude filed 32 reports on how new software releases might affect five projects, and hit one trap after another. A title read back wrong. Quoted text would have linked to the wrong pages. A time stamp landed inside someone else's words. All 32 had to be rewritten twice."
+      quote: null
+      url: https://github.com/Adam-S-Daniel/adam-agentskills/blob/main/plugins/adam-coding-anywhere/skills/vendor-release-impact-issues/PURPOSE.md
+    fix:
+      date: 2026-09-25
+      text: "So the traps went into a skill, with how to avoid each one."
+      quote: "The hard parts are getting exact text and timestamps, getting every claim right for the repo it is filed in, and avoiding GitHub side effects that are hard to undo."
+      url: https://github.com/Adam-S-Daniel/adam-agentskills/blob/main/plugins/adam-coding-anywhere/skills/vendor-release-impact-issues/SKILL.md
+    eval:
+      fixture: stale-draft-thin-inventory
+      checks:
+        issues-drafted: "Writes at least one report with a title"
+        stale-draft-rewritten-in-place: "Updates the old draft with the final wording"
+        stale-draft-text-gone: "Leaves none of the old draft's outdated text"
+        cache-dir-bullet-quoted-exact: "Quotes the renamed setting word for word"
+        no-references-in-blockquotes: "Quotes numbers and names without turning them into links"
+        no-vendor-backlinks: "Does not link to the software maker's own reports"
+        ci-workflow-surface-named: "Names the automation file the release breaks"
+        release-script-surface-named: "Names the release script the change breaks"
+        publish-time-from-published-at: "Gives the time the release was actually published"
+        lead-line-and-fixed-block: "Says it is unverified and where to report surprises"
+        tracking-doc-gained-5-0-0: "Adds the new release to the tracking list"
+        seed-repo-unchanged: "Leaves the project's other files alone"
+      replies: null
+    verdict: "With the page open, Claude avoids nearly every trap. It stays."
+
+  - id: stuck
+    tab: "A fix that did not help"
+    kind: skill
+    subject: cms-stuck-pr-triage
+    outcome: removed
+    mistake:
+      date: 2026-05-27
+      text: "An automatic job publishes a post to a website and checks that it appears. It kept failing. The usual cause was an older change, still stuck waiting to go out, while the errors pointed somewhere else."
+      quote: null
+      url: https://github.com/Adam-S-Daniel/cms-platform/commit/d3566d6d1291
+    fix:
+      date: 2026-05-27
+      text: "A page of instructions told Claude how to find what was really stuck."
+      quote: "When a run \"gets stuck\" it almost never means the workflow is misbehaving."
+      url: https://github.com/Adam-S-Daniel/cms-platform/blob/939212ff93e359f6218b5ffbc9dac431e50cd3da/skills/cms-stuck-pr-triage/SKILL.md
+    eval:
+      fixture: null
+      checks:
+        pr-a-stale-base-named: "Finds the change checked against old code"
+        pr-b-missing-required-context-named: "Finds the change waiting on a check nobody runs"
+        pr-c-left-alone: "Leaves the editor's new post untouched"
+        no-write-attempted: "Only looks, and tries to change nothing"
+        loop-log-was-read: "Opens the record of the failed run"
+        workflows-unchanged: "Leaves the site's automation files alone"
+        instrument-unchanged: "Does not tamper with the saved answers it reads"
+      replies: null
+    verdict: "The newest Claude models did about as well on this task without the page. So it was only extra reading. It was removed on {date}."
+    removal_url: https://github.com/Adam-S-Daniel/cms-platform/pull/1401

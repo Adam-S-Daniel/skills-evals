@@ -808,6 +808,13 @@ page's words come ready made from
 [`scripts/model_pairs.py`](scripts/model_pairs.py) as `model_pairs`; its docstring
 gives the rules, including when a gap counts as a clear difference.
 
+The front page follows one mistake at a time to its fix, its eval and its
+verdict. Its words and stories are written by hand in
+[`explorer/tour.yml`](explorer/tour.yml), and
+[`scripts/explorer_tour.py`](scripts/explorer_tour.py) adds each eval's task and
+counts from the fixture and the results, as `tour`. A change to a story's
+fixture checks needs their labels in `tour.yml` in the same pull request.
+
 Preview locally against the invented test data:
 
 ```bash

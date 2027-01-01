@@ -168,6 +168,12 @@ section's text were the same, each task counted once, for the skills and
 sections this document lists. Fixture names, counts and sentences only, never
 a digest; null while no two models share a task.
 
+`tour` (Adam, 2026-12-31) is scripts/explorer_tour.py's block, the front
+page's words and stories: explorer/tour.yml beside the evals directory, with
+each story's task from its fixture.yaml and its counts from the same run index
+as the pages. Absent without that file and in private mode; a story that names
+something missing stops the build.
+
 `fixture_queue` (Adam, 2026-11-03) is scripts/fixture_queue.py's report,
 `--fixture-queue`, carried as is: the fixture requests the weekly sweep
 filed, the pull requests answering them, the fixtures they added (real fleet
@@ -307,6 +313,7 @@ import eval_scope  # noqa: E402
 import eval_coverage  # noqa: E402
 import eval_facts  # noqa: E402
 import explorer_public  # noqa: E402
+import explorer_tour  # noqa: E402
 import context as context_mod  # noqa: E402  (harness/, via compute_gates)
 import gates  # noqa: E402  (harness/ is on sys.path via compute_gates)
 import improve_outcomes  # noqa: E402
@@ -2888,6 +2895,10 @@ def build(tree: Path, roster_path: Path, policy_path: Path, evals_dir: Path, as_
         "calendar": account_week.document()}
     if eval_mode is not None:
         doc["eval_mode"] = eval_mode
+    # The front page's stories are public subjects', so private mode has none.
+    tour = None if private else explorer_tour.build(doc, index, evals_dir, compact)
+    if tour is not None:
+        doc["tour"] = tour
     return doc
 
 
