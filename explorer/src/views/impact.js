@@ -2,15 +2,15 @@
    guidance sections), and real-work use of skills and checks by week. */
 import { STRINGS } from '../core/strings.js';
 import { clean, parseTime, dayKeyMs, fmtUtcDay, fmtDay, fmtDayKey, fmtWeekStart, fmtDateTime, fmtCount, fmtUsd } from '../core/format.js';
-import { h, link } from '../core/h.js';
+import { h, link, second } from '../core/h.js';
 import { callersOf } from '../core/items.js';
 import { hookItems, hookWeeks, cloudCounted } from '../core/hooks.js';
 import { cloudNote } from './hooks.js';
 import { hashFor } from '../core/route.js';
-import { table, panel, navLink, timesLine, fold, how } from './bits.js';
+import { table, panel, navLink, timesLine, fold, history, how, basisLine } from './bits.js';
 import { VERDICT_CHIPS } from '../core/stats.js';
 import { utilityView, fleetGroups, hasUtility } from './utility.js';
-import { legend } from '../core/charts.js';
+import { legend, columnHit } from '../core/charts.js';
 import { weekChart, weekScale } from './weekchart.js';
 import { spendText, fmtPoints } from '../core/points.js';
 import { isNum } from '../core/util.js';
@@ -30,7 +30,7 @@ function hookWeeksView(doc, refMs) {
   const listed = cut ? hookItems(doc).reduce((n, it) => n + it.use.filter((u) => u.week === old[cut.i].week && surfaces.includes(u.surface))
     .reduce((m, u) => m + (Number(u.blocked) || 0), 0), 0) : 0;
   return [weekChart(data, [cloud ? STRINGS.colLocalCloudBlocked : STRINGS.colLocalBlocked, STRINGS.colCiBlocked], STRINGS.impactUseWeeks, STRINGS.weekTitles.hooks, [STRINGS.weekDefs.local, STRINGS.weekDefs.ci]),
-    h('details', { class: 'history' }, h('summary', null, STRINGS.spendAllWeeks), table([
+    history(STRINGS.spendAllWeeks, table([
       { label: STRINGS.colWeek, sort: (w) => w.week, cell: (w) => fmtWeekStart(w.week, refMs) },
       ...[['local', STRINGS.colLocalBlocked], ['ci', STRINGS.colCiBlocked], cloud ? ['cloud', STRINGS.colCloudBlocked] : null].filter(Boolean).map(([k, label]) => (
         { label, num: true, sort: (w) => w[k].blocked, cell: (w) => [fmtCount(w[k].blocked), second(STRINGS.ofRuns(fmtCount(w[k].runs)))] }))
@@ -129,8 +129,7 @@ function spendChart(weeks, refMs) {
     if (i === largest || i === rows.length - 1) {
       kids.push(h('text', { x: cx.toFixed(1), y: (at(w.t) - 5).toFixed(1), 'text-anchor': i === rows.length - 1 ? 'end' : 'middle', dx: i === rows.length - 1 ? bw / 2 : 0, 'font-size': 11, 'font-weight': 700, fill: 'var(--ink)' }, fmtPoints(w.t).replace(/ points?$/, '')));
     }
-    kids.push(h('rect', { x: (cx - step / 2).toFixed(1), y: T, width: step.toFixed(1), height: B - T, fill: 'transparent', class: 'mark', tabindex: 0,
-      'data-tip': STRINGS.spendTip(fmtWeekStart(w.week, refMs), w.a === null ? STRINGS.noValue : fmtPoints(w.a), w.b === null ? STRINGS.noValue : fmtPoints(w.b)) }));
+    kids.push(columnHit(cx, step, T, B, STRINGS.spendTip(fmtWeekStart(w.week, refMs), w.a === null ? STRINGS.noValue : fmtPoints(w.a), w.b === null ? STRINGS.noValue : fmtPoints(w.b))));
     if ((rows.length - 1 - i) % (rows.length > 8 ? 2 : 1) === 0) {
       kids.push(h('text', Object.assign({ x: cx.toFixed(1), y: B + 16, 'text-anchor': 'middle' }, lab), fmtDayKey(w.week, refMs)));
     }
@@ -148,9 +147,9 @@ function spendView(doc, refMs, noDev) {
   const two = spendWeeks(doc);
   const which = (w) => (weekWhich(w.week, refMs, doc) === 'this' ? 'this week' : weekWhich(w.week, refMs, doc) === 'last' ? 'last week' : fmtWeekStart(w.week, refMs));
   return [h('p', { class: 'lead' }, spendAnswer(doc, refMs)),
-    h('p', { class: 'meta' }, STRINGS.spendPointIs),
+    h('p', { class: 'meta' }, STRINGS.spendPointIs), basisLine(doc, 'spend', 'evolution'),
     spendChart(s.weeks, refMs),
-    h('details', { class: 'history' }, h('summary', null, STRINGS.spendAllWeeks),
+    history(STRINGS.spendAllWeeks,
       table([
         { label: STRINGS.colWeek, sort: (w) => w.week, cell: (w) => fmtWeekStart(w.week, refMs) },
         { label: STRINGS.colRunPoints, num: true, sort: (w) => w.run_points, cell: (w) => [fmtPoints(num(w.run_points)), w.eval_runs === null ? null : second(STRINGS.ofRuns(fmtCount(w.eval_runs)))] },
@@ -234,8 +233,6 @@ function kindFacts(k) {
   return h('div', null, h('dt', null, STRINGS.agentMadeKinds[k.kind] + ': ' + fmtCount(k.total)),
     h('dd', null, h('p', null, STRINGS.agentMadeBy(made)), how ? h('p', null, STRINGS.agentMadeOf(how)) : null, h('p', null, k.impact.charAt(0).toUpperCase() + k.impact.slice(1))));
 }
-
-const second = (kids) => h('span', { class: 'sub', style: 'display:block' }, kids);
 
 const itemsTable = (rows, refMs, cap) => table([
   { label: STRINGS.colName, cls: 'name', sort: (i) => i.id, cell: (i) => [navLink(hashFor(KIND_ROUTE[i.kind], i.id), clean(i.id)),

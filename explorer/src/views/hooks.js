@@ -8,6 +8,7 @@ import { table, navLink, panel, fold, badge, timesLine, how } from './bits.js';
 import { labelFilter } from './cards.js';
 import { weekChart } from './weekchart.js';
 import { has } from '../core/util.js';
+import { followLine } from './story.js';
 
 const pct = (x) => Math.round(x * 100) + '%';
 /* The window's weeks from the data (evals/hook-policy.yml), or null. */
@@ -87,13 +88,14 @@ export function hooksList(doc) {
   timesLine(doc, ['hooksLocal', 'hooksCi', 'hooksCloud']));
 }
 
-/* Whether cloud Claude Code sessions are in the counts, said wherever hook
-   counts appear; null when the document has no hook totals. */
+/* Whether cloud Claude Code sessions are in the counts, and how many runs of
+   automated jobs are not, said wherever hook counts appear; null when the
+   document has no hook totals. */
 export function cloudNote(doc) {
   const c = cloudCounted(doc);
   if (c === null) return null;
   const from = doc.hooks && typeof doc.hooks.cloud_from === 'string' ? fmtDayKey(doc.hooks.cloud_from) : null;
-  return h('p', { class: 'note' }, c ? STRINGS.hooksCloudFrom(from) : STRINGS.hooksCloudNotLong);
+  return h('p', { class: 'note' }, c ? STRINGS.hooksCloudFrom(from) : STRINGS.hooksCloudNotLong, ' ', doc.hooks.left_out);
 }
 
 /* One check's weeks, oldest first, summed over repos. */
@@ -166,7 +168,7 @@ export function hookPage(doc, name, ctx) {
   ].filter(Boolean), weeks.slice().reverse(), { cap: 12 }) : null;
   return h('div', null, back,
     h('div', { class: 'subject-head' }, h('h2', { class: 'title' }, clean(it.name)), hookVerdict(it)),
-    h('p', { class: 'lead' }, describe(it) || STRINGS.hookEnforcesMissing),
+    h('p', { class: 'lead' }, describe(it) || STRINGS.hookEnforcesMissing), followLine(doc, ctx, 'hooks', it.name),
     h('div', { class: 'grid2' },
       h('section', null,
         h('p', { class: 'headline-num' }, STRINGS.hookAnswer(it.blocked === null ? null : fmtCount(it.blocked), it.runs === null ? null : fmtCount(it.runs), weeksOf(win))),

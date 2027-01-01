@@ -139,10 +139,12 @@ if grep -q explorer_private dashboard/page/datasets.json 2>/dev/null; then
   P=${AGENTSKILLS_PRIVATE:-$(dirname "$SE")/adam-agentskills-private}
   ( cd "$P" && git fetch -q origin +persistent/eval-results:refs/remotes/origin/persistent/eval-results && git show origin/persistent/eval-results:explorer/private.json ) > $DS/explorer_private.json 2>/dev/null || { rm -f $DS/explorer_private.json; echo "STOP: cannot read explorer/private.json from adam-agentskills-private at $P; attach that repo (add_repo) and run again."; exit 1; }
 fi
+# The big datasets are uploaded compressed: every upload stays in the artifact's file store (skills-evals#1617).
+python3 -I dashboard/refresh/pack_datasets.py "$DS"
 # Baseline = what was last published: $DASHBOARD_HOME/ds and watch/page_published.sha256,
 # both written by dashboard/refresh/mark_published.sh after the uploads.
 B=$DASHBOARD_HOME/ds
 for f in "$DS"/*.json; do b=$(basename "$f"); [ "$b" = explorer_private.json ] && { [ "$(sha256sum "$f" | cut -d' ' -f1)" = "$(cat "$DASHBOARD_HOME/watch/private_published.sha256" 2>/dev/null)" ] || echo changed "$b"; continue; }; cmp -s "$f" "$B/$b" || echo changed "$b"; done
 [ "$(sha256sum dashboard/page/index.html | cut -d' ' -f1)" = "$(cat "$DASHBOARD_HOME/watch/page_published.sha256" 2>/dev/null)" ] && echo page-same || echo PAGE-CHANGED
-diff <(python3 -m json.tool "$B/eval_allowance.json") <(python3 -m json.tool "$DS/eval_allowance.json") | grep '^[<>]' | grep -v 'pace_room\|week_elapsed\|computed_at' || true
+diff <(python3 -m json.tool "$B/eval_allowance.json") <(python3 -m json.tool "$DS/eval_allowance.json") | grep '^[<>]' | grep -v 'week_elapsed\|computed_at' || true
 echo "built into $DS from skills-evals $(git rev-parse --short HEAD)"

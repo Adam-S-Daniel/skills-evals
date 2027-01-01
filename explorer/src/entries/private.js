@@ -1,4 +1,4 @@
-/* The private project dashboard (dashboard/page/index.html, a claude.ai
+/* The private ACSI Dashboard (dashboard/page/index.html, a claude.ai
    Dashboard artifact): every public view, read from the `explorer` dataset,
    plus the Today page and the panels the dashboard's own datasets add.
    Private-skill results (dataset `explorer_private`) merge in with a
@@ -13,7 +13,7 @@ import { makeExt, attentionRows, attentionGroups, capUse, routineHealth, snapsho
 import { rowsOf, some } from '../private/datasets.js';
 
 export const PRIVATE_DATASET_ID = 'explorer_private';
-export const GROUPS = ['needs', 'results', 'changes', 'spend', 'activity', 'method'];
+export const GROUPS = ['needs', 'method', 'results', 'changes', 'evolution', 'spend', 'activity'];
 
 /* The adapter the private page boots from: the public document, with the
    private one merged in whenever it has loaded. */

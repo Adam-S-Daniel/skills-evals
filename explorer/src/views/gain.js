@@ -13,28 +13,24 @@ export const shareOf = (x) => x.p / x.t;
 /* A label the loop has not turned into a decision yet draws faint. */
 const OPEN = ['early', 'insufficient'];
 
-/* s: { w: {p, t}, o: {p, t} }. */
+/* s: { w: {p, t}, o: {p, t} }; `opts.say` names the bar when the two are shares, not counts. */
 export function rangeBar(s, opts) {
   const o = opts || {};
   const a = shareOf(s.o), b = shareOf(s.w);
-  return h('span', { class: 'rb' + (b < a ? ' down' : '') + (o.thin ? ' thin' : ''), role: 'img', 'aria-label': STRINGS.gainLine(fmtCount(s.w.p), fmtCount(s.w.t), fmtCount(s.o.p), fmtCount(s.o.t)) },
+  return h('span', { class: 'rb' + (b < a ? ' down' : '') + (o.thin ? ' thin' : ''), role: 'img', 'aria-label': o.say || STRINGS.gainLine(fmtCount(s.w.p), fmtCount(s.w.t), fmtCount(s.o.p), fmtCount(s.o.t)) },
     h('i', { style: 'left:' + pct(Math.min(a, b)) + ';width:' + pct(Math.abs(b - a)) }), h('u', { style: 'left:' + pct(a) }), h('b', { style: 'left:' + pct(b) }));
 }
 
-export function rangeKey(withText, withoutText) {
-  return h('p', { class: 'rbkey' }, h('span', null, h('i', { class: 'o' }), withoutText || STRINGS.keyWithout), h('span', null, h('i'), withText || STRINGS.keyWith), h('span', null, h('i', { class: 'x' }), STRINGS.keyWorse));
-}
-
-/* rows: [{ name, s }]: a name, its range bar and the counts. */
-export function rangeRows(rows) {
-  return h('div', { class: 'rows' }, rows.flatMap((r) => [h('span', { class: 'k' }, r.name), rangeBar(r.s),
-    h('span', { class: 'v' }, h('span', null, STRINGS.countWith(fmtCount(r.s.w.p), fmtCount(r.s.w.t)) + ','), ' ', h('span', null, STRINGS.countWithout(fmtCount(r.s.o.p), fmtCount(r.s.o.t))))]));
+/* `noWorse` leaves out the mark for a lower share with it, where no bar shows
+   one; `down` gives that mark to the "with" side, for the key of one such bar. */
+export function rangeKey(withText, withoutText, noWorse, down) {
+  return h('p', { class: 'rbkey' }, h('span', null, h('i', { class: 'o' }), withoutText || STRINGS.keyWithout), h('span', null, h('i', down ? { class: 'x' } : null), withText || STRINGS.keyWith), noWorse ? null : h('span', null, h('i', { class: 'x' }), STRINGS.keyWorse));
 }
 
 /* The evaluated items of one list, most gained first. */
 export function fieldItems(items, subject) {
   return items.map((it) => ({ it, s: sharesOf(it.pooled.all, subject) })).filter((x) => x.s)
-    .map((x) => ({ id: x.it.id || x.it.name, name: subject === 'guidance' ? x.it.raw.heading || x.it.id : x.it.name, chip: x.it.chip, s: x.s, gain: (shareOf(x.s.w) - shareOf(x.s.o)) * 100, route: subject }))
+    .map((x) => ({ id: x.it.id || x.it.name, name: subject === 'guidance' ? String(x.it.raw.heading || x.it.id).replace(/`/g, '') : x.it.name, chip: x.it.chip, s: x.s, gain: (shareOf(x.s.w) - shareOf(x.s.o)) * 100, route: subject }))
     .sort((a, b) => b.gain - a.gain || (a.name < b.name ? -1 : 1));
 }
 
@@ -58,16 +54,29 @@ function nearest(e) {
   return best;
 }
 
+/* A keydown handler for a row of marks with one tab stop between them: the
+   arrow keys move it along. */
+export function rove(e) {
+  const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+  const cols = Array.from(e.currentTarget.querySelectorAll('[tabindex]'));
+  const to = step ? cols[cols.indexOf(e.target) + step] : null;
+  if (!to) return;
+  e.preventDefault();
+  e.target.setAttribute('tabindex', '-1');
+  to.setAttribute('tabindex', '0');
+  to.focus();
+}
+
 const lineOf = (r) => STRINGS.fieldLine(STRINGS.chips[r.chip], fmtCount(r.s.w.p), fmtCount(r.s.w.t), fmtCount(r.s.o.p), fmtCount(r.s.o.t));
 
 /* sets: [{ name, href, rows (fieldItems) }]. The picture and the line under
-   it that names the column pointed at; it opens on the largest
-   gain the loop has decided on. */
-export function gainField(sets) {
+   it that names the column pointed at; it opens on `at` (one of the rows), else on the
+   largest gain the loop has decided on. */
+export function gainField(sets, at) {
   const all = sets.flatMap((x) => x.rows);
   if (!all.length) return null;
   const decided = all.filter((r) => r.chip === 'helps');
-  const first = (decided.length ? decided : all).reduce((a, b) => (b.gain > a.gain ? b : a));
+  const first = at || (decided.length ? decided : all).reduce((a, b) => (b.gain > a.gain ? b : a));
   const col = (r) => {
     const a = shareOf(r.s.o), b = shareOf(r.s.w);
     return h('a', { class: 'col' + (b < a ? ' down' : '') + (OPEN.includes(r.chip) ? ' thin' : '') + (r === first ? ' on' : ''), href: hashFor(r.route, r.id), tabindex: r === first ? 0 : -1,
@@ -82,17 +91,7 @@ export function gainField(sets) {
       // A finger reads first; the name under the picture is the way in.
       onclick: (e) => { if (touch) e.preventDefault(); },
       onfocusin: (e) => { if (e.target.classList.contains('col')) show(e.target); },
-      onkeydown: (e) => {
-        const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-        if (!step) return;
-        const cols = Array.from(e.currentTarget.querySelectorAll('.col'));
-        const to = cols[cols.indexOf(e.target) + step];
-        if (!to) return;
-        e.preventDefault();
-        e.target.setAttribute('tabindex', '-1');
-        to.setAttribute('tabindex', '0');
-        to.focus();
-      } },
+      onkeydown: rove },
     [100, 50, 0].map((v) => h('span', { class: 'grid', style: 'bottom:' + v + '%', 'aria-hidden': 'true' }, h('span', null, v + '%'))),
     sets.filter((x) => x.rows.length).map((x) => h('div', { class: 'set', style: 'flex:' + x.rows.length }, x.rows.map(col),
       h('span', { class: 'set-name' }, h('a', { href: x.href }, x.name)))))),

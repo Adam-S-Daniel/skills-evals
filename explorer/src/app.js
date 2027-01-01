@@ -4,7 +4,7 @@
    often as it changes) or `onFail(result)` with a loadData-shaped failure. */
 import { STRINGS } from './core/strings.js';
 import { toDom, h } from './core/h.js';
-import { parseRoute, hashFor, groupOf, GROUPS } from './core/route.js';
+import { parseRoute, hashFor, groupOf, GROUPS, STORY_ROUTES } from './core/route.js';
 import { renderRoute } from './views/page.js';
 import { buildFailure } from './views/failure.js';
 import { DEFAULT_DATA_URL } from './adapters/web.js';
@@ -16,7 +16,7 @@ import { markScrollers, errText } from './views/bits.js';
    null), rootId, tipId, onRoute(hash) }. */
 export function boot(source, opts) {
   const o = opts || {};
-  const groups = o.groups || ['summary', 'results', 'changes', 'spend', 'activity', 'method'];
+  const groups = o.groups || ['summary', 'results', 'changes', 'evolution', 'spend', 'activity'];
   const root = document.getElementById(o.rootId || 'app');
   const tip = document.getElementById(o.tipId || 'tip');
   const state = { route: parseRoute(location.hash, location.search, groups, o.home), doc: null, url: DEFAULT_DATA_URL,
@@ -90,13 +90,18 @@ export function boot(source, opts) {
     }
   }
   window.addEventListener('hashchange', () => {
+    const from = state.route.name, at = window.scrollY, held = document.activeElement && document.activeElement.id;
     state.route = parseRoute(location.hash, location.search, groups, o.home);
+    // Another story on the same page: it changes in place, and the reader keeps theirs.
+    const stay = state.route.id && state.route.name === from && STORY_ROUTES.includes(from);
     state.search = { text: '', registry: '', verdict: '', model: '', stakes: '' };
     searchBox.value = '';
     if (o.onRoute) { try { o.onRoute(location.hash); } catch (e) { /* host without deep links */ } }
-    entering = true;
+    entering = !stay;
     renderContent();
-    try { window.scrollTo(0, 0); } catch (e) { /* no window scroll */ }
+    const back = stay && held && document.getElementById(held);
+    if (back) back.focus({ preventScroll: true });
+    try { window.scrollTo(0, stay ? at : 0); } catch (e) { /* no window scroll */ }
   });
 
   function showTip(target) {

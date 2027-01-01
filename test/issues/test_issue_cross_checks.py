@@ -32,6 +32,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import cross_checks as cc  # noqa: E402
+import loop_share  # noqa: E402
 import retire_skill  # noqa: E402
 
 NOW = dt.datetime(2026, 12, 8, 18, 0, 0, tzinfo=dt.timezone.utc)
@@ -122,6 +123,15 @@ def replay_guidance_rows(fixed: bool):
     doc = doc_base()
     doc["guidance"]["sections"] = [{"id": "sec-a", "runs": [{}] * 8}, {"id": "sec-b", "runs": [{}] * 4}]
     doc["evals"]["runs"] = [{"skill": "guidance/sec-a"}] * (12 if fixed else 7) + [{"skill": "example"}] * 5
+    return doc, FakeGh(), None
+
+
+def replay_loop_share(fixed: bool):
+    # The week of 2026-12-07 as the chart counts it, before and after its reset, against the same week in its cap.
+    row = {"week": "2026-12-07", "evals": 12.8 if fixed else 32.8, "tasks": 4.2, "caps": [25.0], "lifted": None,
+           "evals_cap": None}
+    doc = doc_base()
+    doc["evolution"] = {"loop": {"watch": loop_share.watch([(row, False, [(0.5, 1.9), (row["evals"] - 0.5, 2.3)])])}}
     return doc, FakeGh(), None
 
 
@@ -296,7 +306,15 @@ def replay_skill_calls(fixed: bool):
     return doc_base(), FakeGh(), write
 
 
+def replay_story_left_out(fixed: bool):
+    doc = doc_base()
+    doc["removed_skills"] = [{"name": "removed-skill"}]
+    doc["tour"] = {"skipped": [] if fixed else [{"id": "one", "reason": "invented"}]}
+    return doc, FakeGh(), None
+
+
 REPLAYS = {
+    "front-page-story-left-out": replay_story_left_out,
     "fixture-queue-open-count": replay_fixture_queue,
     "guidance-run-rows": replay_guidance_rows,
     "regression-issue-unlisted-subject": replay_regression_subject,
@@ -311,6 +329,7 @@ REPLAYS = {
     "broken-issue-open-a-week": replay_broken_issue,
     "guidance-usage-records-recent": replay_guidance_records,
     "local-skill-calls-recent": replay_skill_calls,
+    "loop-share-within-its-cap": replay_loop_share,
 }
 
 
@@ -362,11 +381,20 @@ class ReplayTests(unittest.TestCase):
             "broken-issue-open-a-week": {"days": 365},
             "guidance-usage-records-recent": {"days": 365},
             "local-skill-calls-recent": {"days": 365},
+            "loop-share-within-its-cap": {"left": BY_ID["loop-share-within-its-cap"]["right"]},
+            "front-page-story-left-out": {"left": BY_ID["front-page-story-left-out"]["right"]},
         }
         for cid, change in loosened.items():
             with self.subTest(check=cid):
                 result = evaluate({**BY_ID[cid], **change}, REPLAYS[cid], fixed=False)
                 self.assertEqual(result.status, "pass", result.detail)
+
+    def test_a_document_with_no_story_left_fails_the_front_page_check(self):
+        doc, gh, _ = replay_story_left_out(True)
+        del doc["tour"]
+        result = cc.evaluate(BY_ID["front-page-story-left-out"], cc.Env(doc, None, gh, NOW))
+        self.assertEqual(result.status, "fail", result.detail)
+        self.assertIn("every story", result.detail)
 
     def test_fixture_queue_ignores_a_request_holding_neither_label(self):
         # skills-evals#1310 (2026-12-11): a request the sweep's fixture throttle

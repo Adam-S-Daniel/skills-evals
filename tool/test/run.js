@@ -75,7 +75,7 @@ const secRun = (model, daysAgo, s, n, f, fm, t) => {
 };
 const chipOf = (runs, subject, regression) => P.chipFor(P.poolRuns(runs, subject, refMs, []), { subject, regression });
 
-// --- sentences ---------------------------------------------------------
+// --- pooled counts -----------------------------------------------------
 // textOf puts a space between nodes, so a button inside a sentence reads "fires )"; collapse that for sentence checks.
 const sp = (t) => t.replace(/\s+/g, ' ').replace(/ ([);,.:])/g, '$1');
 test('friendly model names come from ids', () => {
@@ -85,26 +85,31 @@ test('friendly model names come from ids', () => {
   eq(P.friendlyModel('claude-haiku-4-5-20251001'), 'Claude Haiku 4.5');
 });
 
-test('skill sentence for a canned run', () => {
+const acc = (a) => [a.wp, a.wt, a.op, a.ot, a.fp, a.ft, a.ap, a.at, a.trials, a.trialsAbl].join(' ');
+test('a skill\'s eval runs pool into one pair of counts per model', () => {
   const runs = [
     skillRun('example-model-1-0', 0, 8, 5, 9),
     skillRun('example-model-1-0', 7, 8, 5, 9),
     skillRun('example-model-1-0', 14, 8, 5, 9)
   ];
-  const s = P.sentenceFor(P.poolRuns(runs, 'skills', refMs, []), 'skills', refMs);
-  eq(s, 'With this skill, Example Model 1.0 passed 24 of 27 checks; without it, 15 of 27. 9 trials in all, the last on Oct 31.');
+  const p = P.poolRuns(runs, 'skills', refMs, []);
+  eq(p.models.map((m) => m.model).join(), 'example-model-1-0');
+  eq(acc(p.models[0]), '24 27 15 27 0 0 0 0 9 0', '24 of 27 with it, 15 of 27 without, over 9 attempts');
+  eq(acc(p.all), acc(p.models[0]), 'one model is the whole');
+  eq(P.fmtDay(p.all.last, refMs), 'Oct 31', 'the newest run dates it');
 });
 
-test('guidance sentence includes the ablation clause', () => {
+test('a section pools its own pair and the all-the-guidance pair apart', () => {
   const runs = [secRun('example-model-1-0', 1, 7, 4, 7, 5, 8)];
-  const s = P.sentenceFor(P.poolRuns(runs, 'guidance', refMs, []), 'guidance', refMs);
-  eq(s, 'With this section, Example Model 1.0 passed 7 of 8 checks; without it, 4 of 8. '
-    + 'With all the guidance, 7 of 8; with all of it but this section, 5 of 8. 3 trials in all, the last on Oct 30.');
+  const p = P.poolRuns(runs, 'guidance', refMs, []);
+  eq(acc(p.all), '7 8 4 8 7 8 5 8 3 3', 'with it, without it; all the guidance, all but this section');
+  eq(P.fmtDay(p.all.last, refMs) + ' ' + P.fmtDay(p.all.lastAbl, refMs), 'Oct 30 Oct 30');
 });
 
-test('runs older than the window are left out of the sentence', () => {
-  const s = P.sentenceFor(P.poolRuns([skillRun('m-1', 400, 1, 0, 1)], 'skills', refMs, []), 'skills', refMs);
-  eq(s, P.STRINGS.notTried);
+test('runs older than the window are left out of the counts', () => {
+  const p = P.poolRuns([skillRun('m-1', 400, 1, 0, 1)], 'skills', refMs, []);
+  eq(p.models.length, 0, 'no model');
+  eq(acc(p.all), '0 0 0 0 0 0 0 0 0 0');
 });
 
 test('data-as-of time is shown in US Eastern', () => {
@@ -238,14 +243,14 @@ test('a subject being removed has no Next eval run line and says where its remov
   const PR = 'https://github.com/Adam-S-Daniel/adam-agentskills/pull/7';
   const ISSUE = 'https://github.com/Adam-S-Daniel/skills-evals/issues/9';
   const states = {
-    removed: ['Removed on Nov 12.', PR], 'pr-open': ['Official decision: remove it. Removal pull request open.', PR],
-    worker: ['Official decision: remove it. The fleet worker is making the removal pull request.', ISSUE],
-    'worker-paced': ['Official decision: remove it. The removal is waiting: the fleet worker is paused while the account is ahead of its weekly pace.', ISSUE],
-    blocked: ['Official decision: remove it. The removal is stuck and needs a person to look at it.', ISSUE],
-    owner: ['Official decision: remove it. The removal waits on the owner.', ISSUE],
-    'waiting-turn': ['Official decision: remove it. Next in line after another removal finishes.', null],
-    queued: ['Official decision: remove it. The removal bot acts on its next daily run.', null],
-    declined: ['Official decision: remove it. The removal was declined.', ISSUE]
+    removed: ['Removed on Nov 12.', PR], 'pr-open': ['Verdict: remove it. Removal pull request open.', PR],
+    worker: ['Verdict: remove it. The loop is making the removal pull request.', ISSUE],
+    'worker-paced': ['Verdict: remove it. The removal is waiting: the loop is paused while the account is ahead of its weekly pace.', ISSUE],
+    blocked: ['Verdict: remove it. The removal is stuck and needs a person to look at it.', ISSUE],
+    owner: ['Verdict: remove it. The removal waits on the owner.', ISSUE],
+    'waiting-turn': ['Verdict: remove it. Next in line after another removal finishes.', null],
+    queued: ['Verdict: remove it. The loop removes it on its next daily run.', null],
+    declined: ['Verdict: remove it. The removal was declined.', ISSUE]
   };
   for (const verdict of ['retire', 'retire-pending']) {
     for (const [state, [text, url]] of Object.entries(states)) {
@@ -262,7 +267,7 @@ test('a subject being removed has no Next eval run line and says where its remov
       const rechecked = ['declined', 'owner', 'blocked'].includes(state);
       eq(t.includes('Next eval run'), rechecked, state + ': the Next eval run line shows only while the subject is re-checked');
       ok(!t.includes('re-check due'), state + ': no re-check due here');
-      ok(t.includes(state === 'removed' ? text : text.replace('Official decision: remove it.', P.STRINGS.verdict[verdict])), state + ' text: ' + text);
+      ok(t.includes(state === 'removed' ? text : text.replace('Verdict: remove it.', P.STRINGS.verdict[verdict])), state + ' text: ' + text);
       const hrefs = P.findAll(page, (n) => n.tag === 'a').map((n) => n.attrs.href);
       eq(hrefs.includes(url), !!url, state + ' link');
     }
@@ -284,7 +289,7 @@ test('a subject being removed has no Next eval run line and says where its remov
   const s = doc.skills.find((x) => x.name === 'example-skill-alpha');
   s.verdict = 'retire'; s.next_test = { position: null, band: null, due: '2026-12-06T03:47:32Z', scheduled: true };
   const t = P.textOf(P.subjectPage(doc, 'skills', 'example-skill-alpha', {}));
-  ok(t.includes('Official decision: remove it.') && !t.includes('Next eval run') && !t.includes('Dec 5'), 'plain line, no due');
+  ok(t.includes('Verdict: remove it.') && !t.includes('Next eval run') && !t.includes('Dec 5'), 'plain line, no due');
   // A retire subject's list cell says it is being removed; a kept one still shows its re-check.
   s.removal = { state: 'queued' };
   const k = doc.skills.find((x) => x.name === 'example-skill-delta');
@@ -293,7 +298,7 @@ test('a subject being removed has no Next eval run line and says where its remov
   ok(list.includes('None, being removed') && list.includes('Re-check Dec 19'), 'list column');
   // A unknown state shows nothing extra, and a link that is not GitHub is dropped.
   s.removal = { state: 'unknown' };
-  ok(P.textOf(P.subjectPage(doc, 'skills', 'example-skill-alpha', {})).includes('Official decision: remove it.'), 'unknown');
+  ok(P.textOf(P.subjectPage(doc, 'skills', 'example-skill-alpha', {})).includes('Verdict: remove it.'), 'unknown');
   s.removal = { state: 'pr-open', url: 'https://example.com/x' };
   eq(P.findAll(P.subjectPage(doc, 'skills', 'example-skill-alpha', {}), (n) => n.tag === 'a' && n.attrs.href === 'https://example.com/x').length, 0, 'foreign link');
 });
@@ -301,7 +306,7 @@ test('the start-up code names the one page title, not a property of its state', 
   // Regression: a title rename once left `state.STRINGS.title` in boot(), which
   // only runs in a browser, so every page load showed "could not be shown".
   ok(!/\bstate\.STRINGS\b/.test(html), 'no state.STRINGS reference');
-  eq(P.STRINGS.title, 'Improvement Loop Explorer');
+  eq(P.STRINGS.title, 'ACSI Explorer');
 });
 test('stakes show on the card for high and no-eval subjects only', () => {
   const doc = JSON.parse(JSON.stringify(fixture));
@@ -334,7 +339,7 @@ test('the gain range chart draws one row per cell, each range on the axis scale'
   eq(chart.length, 1);
   eq(chart[0].attrs.class, 'chart range');
   eq(chart[0].attrs.role, 'img');
-  ok(/2 tasks and models/.test(chart[0].attrs['aria-label']), 'aria summary');
+  ok(/2 models and tasks/.test(chart[0].attrs['aria-label']), 'aria summary');
   const bars = byClass(n, 'range-bar');
   eq(bars.length, 2);
   twoCells.forEach((c, i) => {
@@ -351,7 +356,7 @@ test('the gain range chart draws one row per cell, each range on the axis scale'
   const marks = byClass(n, 'mark');
   eq(marks.length, 2);
   ok(marks.every((m) => m.attrs.tabindex === 0 && m.attrs['data-tip-pos'] === 'below'), 'focusable targets below');
-  eq(marks[0].attrs['data-tip'], 'Claude Sonnet 5.5, task fetch-retry: gain +22 points so far; likely between +4 and +70. 5 of 40 eval runs.');
+  eq(marks[0].attrs['data-tip'], 'Claude Sonnet 5.5, task fetch-retry: gain +22 percentage points so far; likely between +4 and +70. 5 of 40 eval runs.');
 });
 test('the gain range chart marks 0 and the margin, labels the axis and colors by status', () => {
   const n = cv(withCells(twoCells));
@@ -390,18 +395,18 @@ test('the gain range chart shows runs toward the cap and clips long task names',
 });
 test('the gain range chart explains itself with the policy levels', () => {
   const t = P.textOf(cv(withCells(twoCells), { benefit_confidence: 0.85, retire_confidence: 0.95, min_cli_versions: 3 }));
-  ok(t.includes('Each bar is the range the gain likely falls in, for one task on one model, in percentage points of checks passed; the dot is the gain measured so far.'), 'what');
+  ok(t.includes('Each bar is the range the gain likely falls in, for one model and task, in percentage points of checks passed; the dot is the gain measured so far.'), 'what');
   ok(t.includes('Keep: a bar entirely right of 0. Remove: every counted bar entirely left of +15.'), 'rule');
-  ok(t.includes('The left end is held to 85% certainty shared across the skill\'s tasks and models, the right end to 95%; a decision also waits for eval runs on three Claude Code versions.'), 'levels');
+  ok(t.includes('The left end is held to 85% certainty shared across the skill\'s models and tasks, the right end to 95%; a verdict also waits for eval runs on three Claude Code versions.'), 'levels');
   const g = P.textOf(P.confidenceView(withCells(twoCells), { benefit_confidence: 0.8, retire_confidence: 0.9, objective_margin: 0.15, min_cli_versions: 2 }, 'guidance'));
-  ok(g.includes('shared across the section\'s tasks and models, the right end to 90%; a decision also waits for eval runs on two Claude Code versions.'), 'section wording');
+  ok(g.includes('shared across the section\'s models and tasks, the right end to 90%; a verdict also waits for eval runs on two Claude Code versions.'), 'section wording');
 });
 test('the confidence view estimates the runs still needed, or says it is past the cap', () => {
   const near = P.textOf(cv(withCells(twoCells)));
   ok(near.includes('Keep: at this pace, about 14 more eval runs.'), 'keep estimate ' + near);
   ok(near.includes('Removal: at this pace, about 24 more eval runs.'), 'removal estimate');
   ok(near.includes(P.STRINGS.confPace), 'pace note');
-  ok(near.includes('Eval runs that count toward a decision, busiest task and model: 10 of 40. Evaluation stops at 40 eval runs. If neither statistical test has crossed by then, on enough Claude Code versions, the task and model count as showing no clear effect, which counts toward removing it.'), 'runs');
+  ok(near.includes('Eval runs that count toward a verdict, busiest model and task: 10 of 40. Evaluation stops at 40 eval runs. If neither statistical test has crossed by then, on enough Claude Code versions, that model and task count as showing no clear effect, which counts toward removing it.'), 'runs');
   const far = P.textOf(cv(withCells(twoCells, { keep_pairs: 20, no_help_pairs: 20, max_pairs: 20 })));
   ok(far.includes('Keep: not before the 40-eval-run cap at this pace.') && far.includes('Removal: not before the 40-eval-run cap at this pace.'), 'past cap');
   ok(!far.includes('more run'), 'no estimate past the cap');
@@ -419,7 +424,7 @@ test('the confidence view without cells (older data) shows the sentences only', 
   const n = cv({ helps: 0.5, no_help: 0.25 });
   eq(svgs(n).length, 0);
   const t = P.textOf(n);
-  ok(t.includes('Evaluating a task and model stops at 40 comparison runs. If neither statistical test has crossed by then, on enough Claude Code versions, the task and model count as showing no clear effect, which counts toward removing it.'), 'cap');
+  ok(t.includes('Evaluating a model and task stops at 40 comparison runs. If neither statistical test has crossed by then, on enough Claude Code versions, that model and task count as showing no clear effect, which counts toward removing it.'), 'cap');
   ok(!t.includes('more run') && !t.includes(P.STRINGS.confPace) && !t.includes(P.STRINGS.rangeWhat), 'no estimates, no chart notes');
   eq(svgs(cv({ helps: 0.5, no_help: 0.25, cells: [] })).length, 0);
 });
@@ -463,7 +468,7 @@ test('the Skills table lists every tested skill once, best status first, then mo
   doc.usage = { from: '2026-09-07T00:00:00Z', to: '2026-10-31T16:37:13Z', sessions_scanned: 10, surface: 'local' };
   P.skillItems(doc).forEach((it, i) => { doc.skills.find((x) => x.name === it.name).usage = { invocations: i % 2 ? 0 : i + 3 }; });
   const page = P.buildPage(doc, 'skills', {});
-  eq(heads(page).join(','), 'Name,Status,Share of checks passed,Gain, points,Checks passed, with vs without,Uses,Use by,Next eval run');
+  eq(heads(page).join(','), 'Name,Status,Share of checks passed,Gain, percentage points,Checks passed, with vs without,Uses,Use by,Next eval run');
   const rows = tableRows(page);
   const items = P.skillItems(doc);
   eq(rows.length, items.length, 'one row per tested skill');
@@ -490,7 +495,7 @@ test('the Skills table lists every tested skill once, best status first, then mo
 });
 test('the Guidance table shows each section\'s size in words, not uses', () => {
   const page = P.buildPage(fixture, 'guidance', {});
-  eq(heads(page).join(','), 'Name,Status,Share of checks passed,Gain, points,Checks passed, with vs without,Words,Gain per 100 words,Next eval run');
+  eq(heads(page).join(','), 'Name,Status,Share of checks passed,Gain, percentage points,Checks passed, with vs without,Words,Gain per 100 words,Next eval run');
   eq(tableRows(page).length, P.sectionItems(fixture).length);
   ok(!P.findAll(page, (n) => n.attrs && n.attrs.class === 'cards').length, 'no card grid');
   // Gain per 100 words: in-situ gain points divided by the words shown, times 100; sorts by the number.
@@ -522,10 +527,11 @@ test('section-alone results show only when the data file carries them, with why'
   ok(!t.includes('With this section,'), 'no alone sentence');
   ok(!t.includes(P.STRINGS.barSection) && !t.includes(P.STRINGS.barNone), 'no alone bars or legend');
   ok(t.includes(P.STRINGS.barAll) && t.includes(P.STRINGS.barAblated), 'the in-situ bars stay');
-  ok(inSitu.sentence.startsWith('Example Large 2.0: With all the guidance, 21 of 24; with all of it but this section, 13 of 24.'), inSitu.sentence);
-  ok(inSitu.sentence.endsWith('18 trials in all, the last on Oct 31.'), inSitu.sentence);
-  ok(!inSitu.sentence.includes(P.STRINGS.notTried), 'its in-situ trials are counted: ' + inSitu.sentence);
-  ok(/\d+ trials in all, the last on /.test(inSitu.sentence), inSitu.sentence);
+  eq(inSitu.pooled.models[0].model, 'example-large-2-0');
+  eq(acc(inSitu.pooled.models[0]), '0 0 0 0 21 24 13 24 0 9', 'its in-situ attempts are counted, its missing pair is not');
+  eq(inSitu.pooled.all.trialsAbl, 18);
+  eq(P.fmtDay(inSitu.pooled.all.lastAbl, refMs), 'Oct 31');
+  ok(!t.includes(P.STRINGS.notTried), 'the page does not call it untried');
   for (const id of ['security', 'git-practices']) {
     eq(P.hasAlone(items[id].pooled), true, id + ' carries its alone pair');
     const shown = P.textOf(card(id));
@@ -543,14 +549,15 @@ test('section-alone results show only when the data file carries them, with why'
   eq(P.sectionItems(noVerdict)[0].chip, 'early', 'early sign from the in-situ gain');
   // The headline keeps every section's none runs, this one's included.
   const w = P.wholeGuidance(fixture);
-  ok(w.pooled.all.n > 0 && w.sentence.startsWith('With all the guidance, '), w.sentence);
+  ok(w.pooled.all.n > 0 && w.pooled.all.ot > 0, acc(w.pooled.all));
   eq(P.STRINGS.aloneShown, 'Shown because the section is close to removal: if it still helps on its own, it gets shortened or merged instead of removed.');
 });
 
 test('whole-guidance headline pools full vs none', () => {
   const w = P.wholeGuidance(fixture);
   eq(w.chip, 'helps');
-  ok(w.sentence.startsWith('With all the guidance, Example Large 2.0 passed'), w.sentence);
+  eq(w.pooled.models[0].model, 'example-large-2-0');
+  ok(w.pooled.all.wp / w.pooled.all.wt > w.pooled.all.op / w.pooled.all.ot, acc(w.pooled.all));
 });
 
 // --- the whole-guidance comparison taken apart --------------------------------
@@ -754,8 +761,8 @@ test('hash routes: Summary by default, subject pages by id, ?subject=guidance an
   eq(r(P.hashFor('skills', 'a b')), '{"name":"skills","id":"a b"}');
 });
 test('the groups are the questions asked, and the Overview opens first', () => {
-  eq(JSON.stringify(Object.keys(P.GROUPS)), '["summary","needs","results","changes","spend","activity","method"]');
-  eq(JSON.stringify(Object.keys(P.GROUPS).map((k) => P.STRINGS.groups[k])), '["Overview","Today","Results","Changes","Cost","Activity","How it works"]');
+  eq(JSON.stringify(Object.keys(P.GROUPS)), '["summary","needs","results","changes","evolution","spend","activity","method"]');
+  eq(JSON.stringify(Object.keys(P.GROUPS).map((k) => P.STRINGS.groups[k])), '["Overview","Today","Results","Changes","Evolution","Cost","Activity","How it works"]');
   eq(P.groupOf('skills'), 'results');
   eq(P.groupOf('method'), 'method');
   eq(P.groupOf('removed'), 'summary', 'Removed is a filter of Changes, not a route of its own');
@@ -763,11 +770,13 @@ test('the groups are the questions asked, and the Overview opens first', () => {
   const t = P.textOf(page);
   const h1 = P.findAll(page, (n) => n.tag === 'h1').map((n) => P.textOf(n));
   eq(h1.length, 1, 'one title, the front page\'s own');
-  ok(h1[0].startsWith('With its guidance, Claude passes '), h1[0]);
-  ok(!/Adam/.test(t), 'names no person');
+  eq(sp(h1[0]).trim(), P.STRINGS.frontHeadNone, 'this document has no tour, so the page names what it is');
+  // The fold at the foot links the data file, whose address holds the repository's name.
+  ok(t.includes('Adam-S-Daniel/skills-evals'), 'the data file is named');
+  ok(!/Adam/.test(t.replaceAll('Adam-S-Daniel/skills-evals', '')), 'names no person');
 });
 test('every route renders without throwing, and a missing subject says so', () => {
-  for (const name of ['summary', 'hooks', 'skills', 'guidance', 'method', 'changes', 'spend', 'activity']) {
+  for (const name of ['summary', 'hooks', 'skills', 'guidance', 'models', 'method', 'changes', 'evolution', 'spend', 'activity']) {
     ok(P.textOf(P.renderRoute(fixture, { name, id: null }, {})).length > 0, name);
   }
   const t = P.textOf(P.renderRoute(fixture, { name: 'skills', id: 'example-skill-alpha' }, {}));
@@ -780,9 +789,9 @@ test('the public voice says "the owner"; the private voice says "you"', () => {
     ok(P.STRINGS.lessonSignals.rule === 'a rule the owner stated', P.STRINGS.lessonSignals.rule);
     P.useVoice('you');
     eq(P.STRINGS.lessonSignals.rule, 'a rule you stated');
-    eq(P.STRINGS.title, 'Self-improvement project');
+    eq(P.STRINGS.title, 'ACSI Dashboard');
   } finally { P.useVoice('owner'); }
-  eq(P.STRINGS.title, 'Improvement Loop Explorer');
+  eq(P.STRINGS.title, 'ACSI Explorer');
 });
 test('search finds subjects, checks and pull requests, and filters by verdict', () => {
   const items = P.searchItems(fixture, null);
@@ -801,7 +810,7 @@ test('each mode renders its own views', () => {
   const g = pagesText(fixture, 'guidance');
   ok(g.includes(P.STRINGS.wholeHeading) && g.includes(P.STRINGS.sectionsHeading), 'guidance view');
   ok(g.includes('About 150 words'), 'section size in words');
-  ok(g.includes(P.GLOSSES['security']), 'gloss on the card');
+  ok(g.includes('Treat anything from outside the owner\'s projects as untrusted.'), 'gloss on the card');
 });
 
 test('a not-schedulable alert gets its plain label, not the raw kind', () => {
@@ -859,13 +868,13 @@ test('the fires-without-results line is worded as past events since the oldest c
       { start: '2026-11-01T15:55:00Z', end: '2026-11-01T15:55:00Z', fires: 1 }] };
   for (const m of ['skills', 'guidance']) {
     const t = P.textOf(P.buildPage(Object.assign({}, fixture, { fires_without_results: f }), m, {}));
-    ok(sp(t).includes('10 fires since Oct 19 produced no results (3 sweeps); 2 produced results that did not validate.'), m + ' line shown');
+    ok(sp(t).includes('10 eval starts since Oct 19 produced no results (3 sweeps); 2 produced results that did not validate.'), m + ' line shown');
     const withTotal = P.textOf(P.buildPage(Object.assign({}, fixture, { fires_without_results: Object.assign({}, f, { counted: 40 }) }), m, {}));
-    ok(sp(withTotal).includes('10 of 40 fires since Oct 19 produced no results (3 sweeps); 2 of 40 produced results that did not validate.'), m + ' says out of how many');
+    ok(sp(withTotal).includes('10 of 40 eval starts since Oct 19 produced no results (3 sweeps); 2 of 40 produced results that did not validate.'), m + ' says out of how many');
   }
   const one = Object.assign({}, f, { without_results: 1, rejected: 0, sweeps: [f.sweeps[2]] });
   ok(P.textOf(P.buildPage(Object.assign({}, fixture, { fires_without_results: one }), 'skills', {}))
-    .replace(/\s+/g, ' ').replace(/ ([);,.:])/g, '$1').includes('1 fire since Oct 19 produced no results (1 sweep); 0 produced results that did not validate.'), 'singular');
+    .replace(/\s+/g, ' ').replace(/ ([);,.:])/g, '$1').includes('1 eval start since Oct 19 produced no results (1 sweep); 0 produced results that did not validate.'), 'singular');
   for (const quiet of [null, undefined, Object.assign({}, f, { without_results: 0, rejected: 0, sweeps: [] })]) {
     const t = P.textOf(P.buildPage(Object.assign({}, fixture, { fires_without_results: quiet }), 'skills', {}));
     ok(!t.includes('produced no results'), 'no line for ' + JSON.stringify(quiet));
@@ -873,30 +882,15 @@ test('the fires-without-results line is worded as past events since the oldest c
 });
 
 // --- glosses -----------------------------------------------------------------
-function manifestIds() {
-  const file = process.env.AGENT_GUIDANCE_MANIFEST
-    || path.join(REPO, '..', '_agent-guidance', 'agents-md', 'eval-coverage.yml');
-  if (!fs.existsSync(file)) return null;
-  // Lexical token match on top-level list items; the pytest wrapper cross-checks with a YAML parser.
-  return [...fs.readFileSync(file, 'utf8').matchAll(/^- id: *['"]?([a-z0-9-]+)['"]?\s*$/gm)].map((m) => m[1]);
-}
-test('every committed guidance id has a gloss', () => {
-  ok(Array.isArray(committedIds) && committedIds.length > 0, 'guidance-ids.json is a non-empty list');
-  const missing = committedIds.filter((id) => !Object.prototype.hasOwnProperty.call(P.GLOSSES, id) || !P.GLOSSES[id].trim());
-  eq(missing.join(','), '', 'ids with no gloss');
-});
-test('every manifest id has a gloss (when the _agent-guidance checkout is present)', () => {
-  const ids = manifestIds();
-  if (ids === null) { console.log('  note: no _agent-guidance manifest found; checked the committed list only'); return; }
-  ok(ids.length > 0, 'manifest parsed to some ids');
-  const missing = ids.filter((id) => !Object.prototype.hasOwnProperty.call(P.GLOSSES, id));
-  eq(missing.join(','), '', 'manifest ids with no gloss');
-});
+// That every section has one is test/issues/test_issue_evolution.py's to check
+// (explorer/glosses.yml); the page only shows what the document carries.
 test('a section without a gloss shows a fallback, never a blank card', () => {
   const doc = JSON.parse(JSON.stringify(fixture));
   doc.guidance.sections = [{ id: 'no-such-section', heading: 'No such section', bytes: 60, status: 'gap', runs: [] }];
   const t = pagesText(doc, 'guidance');
   ok(t.includes(P.GLOSS_MISSING), 'fallback gloss shown');
+  doc.guidance.sections[0].description = 'What an older document says.';
+  ok(pagesText(doc, 'guidance').includes('What an older document says.'), 'the description stands in for a missing gloss');
 });
 
 // --- data URL override ---------------------------------------------------------
@@ -1003,7 +997,7 @@ test('issue lessons show in the skills view after the miner rows, with their sou
   eq(rows[3].join(' | '), '3 facts for docs/EXAMPLE.md in Adam-S-Daniel/example-repo Fact to move into a repo · Claude\'s auto-memory · first seen Oct 29 | #17 (open) | — | —');
   eq(rows[4].join(' | '), 'New skill: example-new-skill New skill idea · The owner\'s proposal · first seen Oct 27 | #88 (open) | — | —');
   // A closed one folds away under the open rows.
-  eq(rows[5].join(' | '), '1 agent check in jodidaniel/example-site Fact to move into a repo · Claude\'s auto-memory · first seen Oct 28 | #5 (closed) | — | —');
+  eq(rows[5].join(' | '), '1 hard check in jodidaniel/example-site Fact to move into a repo · Claude\'s auto-memory · first seen Oct 28 | #5 (closed) | — | —');
   eq(P.findAll(sec, (n) => n.tag === 'details' && n.attrs.class === 'history').length, 1, 'one fold for the closed rows');
   const hrefs = P.findAll(sec, (n) => n.tag === 'a').map((n) => n.attrs.href);
   eq(hrefs.filter((u) => u === 'https://github.com/Adam-S-Daniel/example-repo/issues/17').length, 1, 'the issue link: ' + hrefs.join(' '));
@@ -1028,8 +1022,8 @@ test('lesson proposals render once, on the Loop page, not under the subject list
   const loop = P.textOf(P.renderRoute(fixture, { name: 'changes', id: null }, {}));
   ok(loop.includes(P.STRINGS.lessonsHeading), 'on Loop');
   for (const m of ['skills', 'guidance']) ok(!pagesText(fixture, m).includes(P.STRINGS.lessonsHeading), m);
-  const method = P.textOf(P.renderRoute(fixture, { name: 'method', id: null }, {}));
-  ok(method.includes(P.STRINGS.rosterHeading), 'the roster is on How the evals work');
+  const models = P.textOf(P.renderRoute(fixture, { name: 'models', id: null }, {}));
+  ok(models.includes(P.STRINGS.rosterHeading), 'the roster is on Results > Models');
 });
 
 // --- privacy ----------------------------------------------------------------------
@@ -1063,7 +1057,7 @@ test('a section page draws all the guidance against all but the section as range
   const bars = P.findAll(page, (n) => n.attrs && /^rb( |$)/.test(n.attrs.class || ''));
   ok(bars.length > 0 && bars.every((n) => n.attrs.role === 'img' && /\d+ of \d+ checks passed with it, \d+ of \d+ without\./.test(n.attrs['aria-label'])), 'every bar says its counts');
   ok(!/Line:/.test(JSON.stringify(page)), 'no tick-line legend');
-  ok(!/\brules?\b/i.test(P.STRINGS.barNone + P.STRINGS.barAll + P.STRINGS.barAblated + P.STRINGS.colNone + P.STRINGS.colFull), 'bars and columns say guidance or section, not rules');
+  ok(!/\brules?\b/i.test(P.STRINGS.barNone + P.STRINGS.barAll + P.STRINGS.barAblated), 'bars say guidance or section, not rules');
 });
 
 // --- trending toward removal, definitions, chart titles, the summary ---------------------
@@ -1109,7 +1103,7 @@ test('a judge row says from, to, the 0 to 10 scale and checks passed out of chec
 test('an objective row gives the share and the checks behind it, plus the judge scores when present', () => {
   const t = trendText({ measure: 'objective', previous: 0.75, current: 0.25, drop: 0.5, threshold: 0.15, noise: 0.05,
     counts: { with: { previous: win(36, 48, 7.5), current: win(12, 48, 6) }, without: null } });
-  ok(t.includes('Checks passed fell from 75% (36 of 48) in the earlier 4 eval runs to 25% (12 of 48) in the latest 4. An alert needs a drop of at least 15 percentage points that is also bigger than the usual variation from one eval run to the next (5 points). Judge score (0 to 10): 7.50 earlier, 6.00 lately.'), t);
+  ok(t.includes('Checks passed fell from 75% (36 of 48) in the earlier 4 eval runs to 25% (12 of 48) in the latest 4. An alert needs a drop of at least 15 percentage points that is also bigger than the usual variation from one eval run to the next (5). Judge score (0 to 10): 7.50 earlier, 6.00 lately.'), t);
   const bare = trendText({ measure: 'objective', previous: 0.75, current: 0.25, drop: 0.5, threshold: 0.15, noise: 0.05 });
   ok(trendText({ fixture: 'fx-one', measure: 'objective', previous: 0.75, current: 0.25, drop: 0.5, threshold: 0.15, noise: 0.05 }).includes('On eval fx-one, checks passed fell from 75% to 25%.'), 'lowercase after a fixture');
   ok(bare.includes('Checks passed fell from 75% to 25%.') && !bare.includes('36 of 48'), bare);
@@ -1135,7 +1129,7 @@ test('a definition term is a real button with aria-expanded and aria-controls', 
   eq(t.tag, 'button'); eq(t.attrs.type, 'button'); eq(t.attrs['aria-expanded'], 'false'); ok(t.attrs['aria-controls'], 'aria-controls');
   eq(typeof t.attrs.onclick, 'function');
   eq(P.defn('no-such-term', 'plain'), 'plain', 'an unknown term is text, not a dead button');
-  for (const k of ['fire', 'sweep', 'run', 'trial', 'fixture', 'arm', 'subject', 'verdict', 'building', 'decisive', 'trending']) {
+  for (const k of ['fire', 'sweep', 'run', 'trial', 'fixture', 'arm', 'subject', 'verdict', 'trending']) {
     ok(P.defn(k).tag === 'button', k + ' is defined');
   }
 });
@@ -1165,7 +1159,7 @@ test('every chart has a title above it and every legend item is a definition but
 });
 test('the summary has one fold dating each source, with no separate built line', () => {
   const line = sp(P.textOf(P.asOfLine(fixture, Date.parse(fixture.generated_at))));
-  ok(/^Data times /.test(line) && !/Built |Read at build/.test(line) && /fixture checks \d+:\d\d [AP]M/.test(line), line);
+  ok(/^Data times /.test(line) && !/Built |Read at build/.test(line) && /checks on new evals \d+:\d\d [AP]M/.test(line), line);
   const page = P.renderRoute(fixture, { name: 'summary', id: null }, {});
   const t = sp(P.textOf(page));
   eq(P.findAll(page, (n) => n.attrs && n.attrs.class === 'asof-times').length, 1, 'one fold');
@@ -1229,10 +1223,10 @@ function hooksDoc() {
 test('the checks table never shows a run count below its block count, and says what is not counted', () => {
   const page = P.renderRoute(hooksDoc(), { name: 'hooks', id: null }, {});
   const t = sp(P.textOf(page));
-  eq(heads(page).join(','), 'Check,Status,Blocked,Hook runs,Since');
+  eq(heads(page).join(','), 'Hard check,Status,Blocked,Hook runs,Since');
   ok(t.includes('Counts for the 8 weeks from Sep 14 to Nov 9.'), 'the window is named over the table: ' + t);
   const folds = P.findAll(page, (n) => n.tag === 'details' && n.attrs.class === 'how').map((n) => P.textOf(n)).join(' ');
-  ok(folds.includes(P.STRINGS.hookRunsNote) && P.STRINGS.hookRunsNote.includes('no check\'s CI hook runs are counted'), 'the fold says CI runs are never counted, for any check');
+  ok(folds.includes(P.STRINGS.hookRunsNote) && P.STRINGS.hookRunsNote.includes('no hard check\'s CI hook runs are counted'), 'the fold says CI runs are never counted, for any check');
   ok(!t.includes('local, CI not counted'), 'never said per row: ' + t);
   const by = Object.fromEntries(tableRows(page).map((r) => [r[0], r]));
   const counts = (name) => by[name].slice(2, 4).join(' | ');
@@ -1291,7 +1285,7 @@ test('every check that has not earned its place states what happens next, with a
   eq(since(by['old-check']), 'Sep 6', 'no made-by record: the first week it ran');
   eq(status(by['old-check']), 'Never blocked Blocked nothing in its first 8 weeks (to Nov 1): a candidate for removal');
   eq(status(by['good-check']), 'Earning its place', 'nothing is due to happen to it');
-  eq(heads(route(hookDoc(), 'hooks')).join(','), 'Check,Status,Blocked,Hook runs,Since');
+  eq(heads(route(hookDoc(), 'hooks')).join(','), 'Hard check,Status,Blocked,Hook runs,Since');
   ok(flat(route(hookDoc(), 'hooks', 'young-check')).includes(P.STRINGS.colNextStep + ' ' + young), 'the check\'s own page says it too');
   // A first run in the data window's first week may predate the data: Since is unknown, and no date is made up.
   const d2 = hookDoc();
@@ -1308,7 +1302,7 @@ test('the weekly chart caps its axis at the second tallest bar and draws an outl
   eq(sc.top, 11, 'axis stops at the second tallest');
   eq(sc.cut.v, 498);
   const chart = P.weekChart(out, ['Local blocks', 'CI blocks'], 'a', 't', []);
-  const rects = P.findAll(chart, (n) => n.tag === 'rect' && n.attrs.fill === 'var(--s2)');
+  const rects = P.findAll(chart, (n) => n.tag === 'rect' && n.attrs.fill === 'var(--s3)');
   const heights = rects.map((r) => Number(r.attrs.height));
   ok(Math.max(...heights) > 90, 'the 11 CI blocks fill the axis: ' + heights);
   ok(Math.min(...heights) > 20, 'and the 3 are visibly tall: ' + heights);

@@ -1,6 +1,6 @@
-# Project dashboard
+# ACSI Dashboard
 
-A status page for the self-improvement loop: test results and the weekly
+A status page for ACSI: eval results and the weekly
 allowance, real-work usage, routines, threads, and
 what waits on you. Evals run only when asked for
 ([`evals/on-demand.yml`](../evals/on-demand.yml)). It is a claude.ai Dashboard artifact: the page
@@ -10,7 +10,7 @@ load live through the GitHub connector. The rest are JSON snapshots that
 
 ## One app, three builds
 
-The page is the private build of the Improvement Loop Explorer: `explorer/src` builds
+The page is the private build of the ACSI Explorer: `explorer/src` builds
 `tool/index.html` (the public page, read from `latest.json`),
 `page/index.html` (this page, read from the `explorer` dataset) and
 `explorer/dist/artifact/index.html` (the public page as a claude.ai artifact,
@@ -30,13 +30,13 @@ raw.githubusercontent.com URL, fetches no literal URL and leaks nothing private.
 
 | Tab | Route | Private only |
 |---|---|---|
-| Overview (public) | `#/summary` | None: in the private build the address opens Today |
+| Overview (public) | `#/summary`, `#/summary/<story>` | None: in the private build the address opens Today |
 | Today (private) | `#/needs` | Yes, and the page opens on it. A headline counting what waits on you (or "Nothing is waiting on you") and that list, one "Needs attention" table (a kind with more than 3 rows folds into one row whose title links to the whole set; every row links to its evidence, an alert with no URL to its subject's page), routine health (problems only), this week's allowance, the latest changes and the public page's three figures |
-| Results | `#/hooks`, `#/hooks/<check>`, `#/skills`, `#/skills/<name>`, `#/guidance`, `#/guidance/<id>` | Use by repo on a skill's page |
+| How it works (private) | `#/method`, `#/method/<story>` | No: the stories that open the public Overview. The public build has no such tab, so there the address opens the Overview |
+| Results | `#/hooks`, `#/hooks/<check>`, `#/skills`, `#/skills/<name>`, `#/guidance`, `#/guidance/<id>`, `#/models` | Use by repo on a skill's page; why each model is in use, on Models |
 | Changes | `#/changes`, `#/changes/removed` | What the loop changed in 30 days with the reason, trending toward removal, where lessons went, fixture requests, lesson proposals; the live merged pull requests join the list |
 | Cost | `#/spend` | One spend panel, use across private repos, cost and benefit |
 | Activity | `#/activity` | Routines, check-ins, the run console, live PRs and issues, ingests, threads |
-| How it works | `#/method` | The roster's "why" |
 
 The pages use one typeface (Mona Sans) on a white page with a deep green header
 band, or near-black green in dark. Green means gained, vermilion lost and gray
@@ -87,13 +87,13 @@ a project task's prompt (2026-11-18), so this line is the entry point.
 
 **Who runs what.** The main session only dispatches, as `tasks/refresh.md` "Run" says: it
 runs on Opus whatever the task page says, and each of its calls re-reads a context that starts
-near 100k tokens. Steps 1 and 3, step 2, and steps 5 (with its fire cost ledger) and 5a run in three
-subagents at once (Haiku for steps 1 to 3, Sonnet for steps 5 and 5a); their tool output is large (every thread, the owner's new messages,
-every session and every scheduled task). After a busy day, run step 2 (owner messages) on a
-Sonnet worker: a Haiku worker on 2026-12-30 left threads half read and skipped owner messages.
-Each writes its result straight to the file or helper
+near 100k tokens. Steps 1 and 3, step 2, and steps 5 (with its fire cost ledger), 5a and 5b run in three
+subagents at once (Haiku for steps 1 to 3, Sonnet for steps 5 to 5b); their tool output is large (every thread, the owner's new messages,
+every session and every scheduled task). Each writes its result straight to the file or helper
 the step names (step 5 also writes arg 1 to `$REFRESH_WORK/arg1.json` and the run list for
 step 6 to `$REFRESH_WORK/runs.json`) and returns one line: its counts, or the `STOP:` text.
+After a busy day, run step 2 (owner messages) on a Sonnet worker: a Haiku worker on 2026-12-30
+left threads half read and skipped owner messages.
 Steps 0, 4 and 6 to 12 run after them in one Sonnet subagent, which reads those files
 (`"$(cat "$REFRESH_WORK/arg1.json")"` as arg 1) and handles every `STOP:` itself. Why: on
 2026-11-15 a run that made the listing calls itself grew to 324k tokens and cost $5.43, and on
@@ -308,10 +308,19 @@ Steps 0, 4 and 6 to 12 run after them in one Sonnet subagent, which reads those 
 
    Each finding is sent once and a standing one again after 7 days, counted per task, so a task
    that newly joins a line is sent at once. Never switch a task off or edit it because of a finding.
+5b. **File storage.** The artifact keeps every uploaded file, and nothing read how full it was until
+   it was 83% full on 2026-12-31 (skills-evals#1617). Call `list_assets` on the dashboard with
+   `limit: 1` and pass the answer's `usage` object:
+   `python3 -I dashboard/refresh/store_usage.py '<usage, json>'`. It appends the reading to
+   `inputs/store_usage.jsonl` and prints `STORE: <0 or 1>`; put that in the run's result line. With
+   1, the main session sends `$REFRESH_WORK/store_usage.txt` to the coordinator and runs
+   `store_usage.py --mark` (`dashboard/tasks/refresh.md`, step 6), and the build lists the same
+   sentence under "Waiting on you". When it warns is set in `scripts/store_space.py`; a last
+   reading more than two refreshes old is a warning too, so a skipped step shows.
 6. **Run console.** `python3 -I dashboard/refresh/collect_runs.py '<list of {trigger_id,name,fired_at,finished_at,status}>'`.
    It keeps 7 days of workflow runs from `site.json` `run_console_repos` (with each workflow's
    own name) and of scheduled-task runs in `inputs/run_stream.json`. The build keeps only the
-   improvement loop's runs (`scripts/loop_activity.py`).
+   ACSI loop's runs (`scripts/loop_activity.py`).
 7. **Build.** `bash dashboard/refresh/refresh.sh '<arg 1>' '{}'`, with `ROUTINE_FIRES_LEDGER` and
    `WORKFLOWS_ROOT` exported from step 5 (it stops without them). It runs `half_built.sh`, reads
    workflow runs and states, builds every dataset into `$REFRESH_WORK/ds_now` (default
@@ -344,7 +353,10 @@ Steps 0, 4 and 6 to 12 run after them in one Sonnet subagent, which reads those 
    copies `explorer/private.json` from adam-agentskills-private's `persistent/eval-results`
    branch on every run and stops if it cannot be read, since an unstamped copy ages the header.
    `build.py` copies `explorer/latest.json` unchanged into the `explorer` dataset and refuses to
-   build without it. It refuses to write an empty dataset: an empty list reads as "failed to
+   build without it. `refresh.sh` then runs `pack_datasets.py`, which compresses the four big
+   datasets in `ds_now` (13 MB a day became about 1 MB); the page's loader unpacks them. Upload them
+   as they are in `ds_now`, and never upload `explorer.json` straight from the results branch: pack
+   it first. It refuses to write an empty dataset: an empty list reads as "failed to
    load" on the page, so empty lists get one placeholder row (key field `none`), which the page hides.
 8. **Compare and publish.** Upload only datasets that changed. Still set `updated` on every `file` dataset the build wrote, changed or not, `budget`, `roster` and `explorer_private` included (each is read fresh every run). The dashboard header's "Updated <age>" is the OLDEST `updated.at` of all file datasets, so one dataset left unstamped makes the whole page read days old (2026-11-13: `budget`, last stamped Nov 9, made it say "Updated 4 days ago" after a run that morning). Every dataset goes stale after 50 hours (two refresh intervals plus two). Skip `eval_allowance` when
    only its timestamps and pace moved. Never skip `refresh`: it changes every run, and the page's
@@ -399,6 +411,18 @@ Steps 0, 4 and 6 to 12 run after them in one Sonnet subagent, which reads those 
     more) just to read one log line. A run that never happens is caught by the next one, whose
     build prints `MISSED:` (step 7); that run says so in its log line and in its thread.
 
+### When the file store fills up
+
+`list_assets` gives the limits (1 GB and 5,000 files on 2026-12-31). Deleting a file cannot be
+undone, so each cleanup needs the owner's yes. A file may go only when all of these hold:
+
+- No `datasets/*` or `files/*` document names its id, and no document in `version-docs` does. Those
+  are the dashboard's saved versions: each one in `versions` points at them by hash, and opening it
+  reads the files they name.
+- Its content exists elsewhere. Old `explorer` files are copies of `explorer/latest.json` in the
+  history of `persistent/eval-results`, either as it is there or written again with
+  `json.dumps(..., indent=1)`; compare the sha256 `list_assets` gives.
+
 ### Standing rules
 
 - Fix the automation, not the data. A wrong number on the page means a step or check is
@@ -429,6 +453,7 @@ Each dump lives in `$DASHBOARD_HOME/inputs/` (shapes in `inputs.example/`):
 | `session_costs.jsonl` | One line appended per thread session on every refresh, from `get_session` on every thread session active since the last refresh: `v`, `at` (when sampled), `source` (`backfill` or `refresh`), `thread_id`, `session_id`, `created_at`, `updated_at`, `cost_usd` (the session's cumulative API-equivalent dollars, `ccr.external_metadata.usage.cost_usd`), `output_tokens`, `error` (`null` or `not_found`) |
 | `owner_messages.jsonl` | One line per message the owner wrote in the project, from `read_project_chat` and `read_thread` on threads active since the last refresh: `v`, `message_id`, `sent_at`, `thread_id`. The owner's own messages only, ids and times only, never text |
 | `loop_prs.json` | Written by `refresh/loop_prs.sh`: pull requests in `site.json` `loop_pr_repos` whose head branch starts with a loop prefix (`eval-improve/`, `draft-skill/`, `retire-skill/`, `eval-guidance-improve/`, `retire-guidance/`) |
+| `store_usage.jsonl` | Optional. One line per refresh, appended by `refresh/store_usage.py` (step 5b): `at`, `files`, `bytes`, `max_files`, `max_bytes` of the dashboard's file store |
 | `standing_yes.md` | Written by `refresh/copy_standing_yes.py`: a copy of the standing-yes log, the file `site.json` `standing_yes_log` names (a markdown table of `date \| thread \| what was done \| link` rows, the outer pipes optional, dates in US Eastern). The build keeps the last 7 days, newest first. Missing reads as "Log not found" |
 
 `session_costs.jsonl`, `owner_messages.jsonl` and the routine fire ledger are ledgers,
@@ -537,7 +562,9 @@ total. No display rate is typed in anywhere:
   an upper bound. With no reading yet there is no rate, and development points read as no value.
 
 `spend/weekly.json` carries the weekly and total points (`run_points`, `scheduled_points`)
-to the public document, and `rates`: eval and scheduled-task dollars over their estimated
+to the public document (and `scheduled_loop_points`, the part of `scheduled_points` that is the
+loop's own tasks, which `scripts/loop_share.py` sets against that week's caps on the Evolution
+tab), and `rates`: eval and scheduled-task dollars over their estimated
 points (measured, for reference) and the development rate. `explorer/src/core/points.js`
 shows a week or total's own points and converts a single run's dollars with the measured
 rate, the only figure the explorer document holds in dollars.

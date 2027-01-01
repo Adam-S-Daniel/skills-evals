@@ -4,10 +4,10 @@
    dataset shows the public views alone. */
 import { STRINGS } from '../core/strings.js';
 import { clean, parseTime, fmtDateTime, fmtDay, fmtTime, fmtCount, fmtUsd, fmtWeekStart, fmtResetLabel, utcClockToEt, utcMomentToEt } from '../core/format.js';
-import { h } from '../core/h.js';
+import { h, second } from '../core/h.js';
 import { fmtPoints } from '../core/points.js';
 import { hashFor } from '../core/route.js';
-import { table, panel, fold, foldSummary, navLink, guard, how } from '../views/bits.js';
+import { table, panel, fold, history, foldSummary, navLink, guard, how } from '../views/bits.js';
 import { alertText, alertHref } from '../views/alerts.js';
 import { runsBlock, PROBLEMS_PANEL, runName } from '../views/ops.js';
 import { byKey } from '../views/changes.js';
@@ -119,7 +119,7 @@ export function capUse(allowance, budget) {
     /* Points the guard added back for a meter fall the calendar lacks; 0 when none. */
     carried: Number(a.account_carried_points) || 0,
     /* The guard's own room when the row carries it, else re-derived. */
-    room: typeof a.room_points === 'number' ? Math.max(0, a.room_points) : Math.max(left, Number(a.pace_room_points) || 0), reservation: ((Number(b.per_run_cap) || 0) + (Number(b.per_run_overrun) || 0)) * 100,
+    room: typeof a.room_points === 'number' ? Math.max(0, a.room_points) : left, reservation: ((Number(b.per_run_cap) || 0) + (Number(b.per_run_overrun) || 0)) * 100,
     readingAt: a.account_reading_at, resetsAt: a.week_resets_at,
     /* The weekly limit evals have of their own while they run only on request, and what counts against it. */
     evalLimit: Number.isFinite(a.eval_limit_points) ? a.eval_limit_points : null, evalUsed: Number.isFinite(a.eval_used_points) ? a.eval_used_points : null,
@@ -302,7 +302,7 @@ function attentionSeverity(r) {
 function attentionWhat(r) {
   if (!r.children) return rowLink(r.url, clean(r.what));
   return [h('strong', null, rowLink(r.url, clean(r.what))), r.note ? h('p', { class: 'note' }, r.note, r.helpUrl ? [' ', plink(r.helpUrl, P.driftHelpLink)] : null) : null,
-    h('details', { class: 'history' }, foldSummary(P.showAll(r.children.length)),
+    history(foldSummary(P.showAll(r.children.length)),
       h('ul', { class: 'plain' }, r.children.map((c) => h('li', null, r.severities && r.severities.length > 1 ? [pill(c.severity), ' '] : null, rowLink(c.url, clean(c.what)), c.needsOwner ? [' ', pill(P.needsYou)] : null))))];
 }
 
@@ -317,7 +317,7 @@ export function allowanceView(cap, nowMs) {
   const scale = Math.max(limit, used), over = used >= limit;
   return [P.allowanceUse(used.toFixed(1), limit.toFixed(0), cap.basis === 'rolling' ? null : cap.resetLabel),
     meter(used, scale, scale > 0 ? (limit / scale) * 100 : undefined, used > limit && !(cap.room > 0)),
-    h('p', null, over && !(cap.room > 0) ? P.allowanceFull(at(cap.resetsAt)) : own ? P.allowanceAsked(cap.reservation.toFixed(1)) : P.allowanceRoom(cap.room.toFixed(1), cap.reservation.toFixed(1)), used > limit && cap.room > 0 ? ' ' + P.allowancePace : null),
+    h('p', null, over && !(cap.room > 0) ? P.allowanceFull(at(cap.resetsAt)) : own ? P.allowanceAsked(cap.reservation.toFixed(1)) : P.allowanceRoom(cap.room.toFixed(1), cap.reservation.toFixed(1)), used > limit && cap.room > 0 ? ' ' + P.allowancePastCap : null),
     cap.accountUsed !== null && cap.accountUsed !== undefined ? [h('p', null, P.allowanceAccount(Math.round(cap.accountUsed), cap.stop.toFixed(0), Math.round(cap.carried))), meter(cap.accountUsed, 100, cap.stop)] : null];
 }
 
@@ -447,13 +447,10 @@ function standingYesPanel(dash) {
     const days = byKey(rows, (r) => (r.date || '').split(/, (?=\d{1,2}:)/)[0]);
     return panel(P.syH, [h('p', { class: 'note' }, P.syN),
       days.slice(0, OPEN_DAYS).map(([day, list]) => [day ? h('h3', { class: 'day' }, day) : null, feed(list)]),
-      days.slice(OPEN_DAYS).map(([day, list]) => h('details', { class: 'history' }, h('summary', null, P.syDay(day, list.length)), feed(list))),
+      days.slice(OPEN_DAYS).map(([day, list]) => history(P.syDay(day, list.length), feed(list))),
       how( h('p', null, P.syWhere))]);
   });
 }
-
-/* A second, quieter line under a cell's first. */
-const second = (kids) => h('span', { class: 'sub', style: 'display:block' }, kids);
 
 /* A schedule in a few words: what comes before the first aside. */
 export const shortSchedule = (text) => text.replace(/\s*(?:\(|;|, (?:fired|each|GitHub)\b)[\s\S]*$/, '');
@@ -463,7 +460,7 @@ function taskCell(r, nowMs) {
   const when = etSchedule(r.schedule, nowMs);
   const notes = [shortSchedule(when) === when ? null : when, etSchedule(r.note || '', nowMs)].filter(Boolean);
   return [plink(r.link, clean(r.name)), r.what ? h('span', { class: 'desc' }, clean(r.what)) : null,
-    notes.length ? h('details', { class: 'history' }, h('summary', null, P.colNote), notes.map((t) => h('p', { class: 'sub' }, clean(t)))) : null];
+    notes.length ? history(P.colNote, notes.map((t) => h('p', { class: 'sub' }, clean(t)))) : null];
 }
 
 export function makeExt(dash, opts) {
@@ -543,7 +540,7 @@ export function makeExt(dash, opts) {
         { label: P.colValue, num: true, sort: (r) => r.value, cell: costValue },
         { label: P.colTarget, cell: (r) => [r.status ? pill(r.status) : null, r.target ? second(clean(r.target)) : null] }], list, { cls: 'list stack' });
       return [panel(P.costHeading, [sumTable(rows.filter((r) => !dev(r))),
-        weeks ? h('details', { class: 'history' }, h('summary', null, P.costByWeek), table([
+        weeks ? history(P.costByWeek, table([
           { label: P.colWeek, sort: (r) => r.week, cell: (r) => fmtWeekStart(r.week) },
           { label: STRINGS.colRunPoints, num: true, sort: (r) => r.run_points_est, cell: (r) => [approxCell(r.run_points_est), second(STRINGS.ofRuns(n(r.run_count)))] },
           col(STRINGS.colSchedPoints, 'sched_points', approxCell, true),
