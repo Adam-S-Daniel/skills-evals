@@ -82,6 +82,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import loop_activity
+import regression_issue
 import yaml
 
 #: How an item can have arrived where it is. `copied` and `renamed`: it was in
@@ -473,6 +474,7 @@ def build(doc: dict, guidance: Path | None, registries: dict, manifest: list | N
             added[("skill", ident)] = commit
         _apply_traced(items[-1], traced.get((reg, ident)), rule, public)
         items[-1]["what"] = first_sentence(sk.get("description"))
+        items[-1]["entry"] = entry(items[-1], sk)
 
     files = {r["id"]: r.get("file", BASE_MD) for r in (manifest or [])
              if isinstance(r, dict) and "id" in r}
@@ -494,6 +496,7 @@ def build(doc: dict, guidance: Path | None, registries: dict, manifest: list | N
         items[-1]["what"] = sec.get("description") or None
         if arrived:
             items[-1]["arrived"] = arrived
+        items[-1]["entry"] = entry(items[-1], sec)
 
     items.sort(key=lambda i: (KINDS.index(i["kind"]), i["id"]))
     # Trailers that name no listed subject are not counted above; say how many
@@ -508,6 +511,31 @@ def build(doc: dict, guidance: Path | None, registries: dict, manifest: list | N
     return {"rule_since": rule, "items": items, "summary": summarize(items),
             "unmatched_captures": dict(sorted(unmatched.items())),
             "unexplained": unexplained(items, added, doc, traced, new)}
+
+
+#: How a changes list names an item that arrived rather than being made there.
+_ARRIVED_LABELS = {("moved", "skill"): "Moved into a skill", ("ported", "skill"): "Brought-over skill",
+                   ("copied", "skill"): "Copied skill", ("renamed", "skill"): "Renamed skill",
+                   ("renamed", "section"): "Renamed guidance section"}
+
+
+def entry(item: dict, subject: dict) -> dict:
+    """{at, label, why, url}: how a list of changes shows a skill or section.
+    Every claim is read from the data: one that existed before says where it
+    came from, and a new one says who added it and what its evals say."""
+    arrived = item.get("arrived")
+    if arrived:
+        return {"at": arrived["at"], "label": _ARRIVED_LABELS[(arrived["how"], item["kind"])],
+                "why": arrived["why"] or "It existed before, in another place.", "url": arrived["url"]}
+    if subject.get("verdict") in regression_issue.DECIDED:
+        evals = "its evals have decided it"
+    elif subject.get("runs") in (0, []):  # a skill counts its runs, a section lists them
+        evals = "no eval run is on record yet"
+    else:
+        evals = "its eval runs have not decided it yet"
+    who = {"loop": "the loop", "agent": "an agent", "person": "a person"}.get(item["origin"])
+    return {"at": item["created"], "label": "New skill" if item["kind"] == "skill" else "New guidance section",
+            "why": f"Added by {who}; {evals}." if who else None, "url": None}
 
 
 #: A commit title that says its item already existed somewhere.
