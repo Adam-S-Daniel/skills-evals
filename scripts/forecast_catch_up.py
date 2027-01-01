@@ -112,7 +112,7 @@ ASSUMPTION_KEYS = {
                                        "account stop it can cap the eval points; default when both "
                                        "--automatic-spend and interactive_points_per_week are given: "
                                        "their sum"),
-    "loop_jobs_in_cap": (True, "the continuous improvement system's own automatic jobs "
+    "loop_jobs_in_cap": (True, "ACSI's own automatic jobs "
                                "(--automatic-spend, in_loop) spend from the same weekly cap "
                                "as evals (Adam, 2026-11-15), so evals get the cap less them"),
     "eval_points_per_hour": (None, "meter points an hour evals spend from the weekly reset until "

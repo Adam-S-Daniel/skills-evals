@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""loop_share.py: how much of each weekly allowance the improvement loop used,
+"""loop_share.py: how much of each weekly allowance the ACSI loop used,
 under which caps (the explorer document's `evolution.loop`, drawn on the
 Evolution tab; Adam, 2026-12-30).
 

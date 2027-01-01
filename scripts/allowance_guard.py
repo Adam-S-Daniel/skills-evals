@@ -178,7 +178,7 @@ every dispatcher, now also caps how many go: Adam's improve share of the
 weekly cap, `IMPROVE_WEEKLY_SHARE` (0.20) x weekly_cap as configured, allows
 `floor(share / improve_charge)` fires of both kinds together, and each kind
 (skill `improve`, `guidance-improve`) has a floor of one per account week, so
-the improvement loop never stops outright when one charge exceeds the share
+the ACSI loop never stops outright when one charge exceeds the share
 (`improve_cap`). The count is the window's successful fires of each kind plus
 its not-completed ones with a lower run id than the caller's (two fires
 dispatched together never refuse each other; the earlier goes). A refused
@@ -214,8 +214,8 @@ late in a week with allowance to spare. Adam removed that because the week of
 a week's end stays unused; only a dated window Adam sets ("Cap exception",
 below) lifts the cap.
 
-Loop reserve (Adam, 2026-11-15): every automated part of the continuous
-improvement system fits inside the 25% weekly cap, not only the evals. So
+Loop reserve (Adam, 2026-11-15): every automated part of
+ACSI fits inside the 25% weekly cap, not only the evals. So
 `account` reserves the loop's own automatic scheduled jobs out of it: the cap
 the state carries is `weekly_cap` less `loop_jobs.points_per_week` / 100 from
 `<results tree>/spend/weekly.json` (measured by dashboard/build.py --spend from

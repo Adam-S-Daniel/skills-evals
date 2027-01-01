@@ -435,7 +435,7 @@ await test('made by agents: each item says what it enforces under its name, and 
   const names = tables.flatMap((t) => findAll(t, (n) => n.tag === 'td' && n.attrs['data-label'] === STRINGS.colName));
   ok(names.every((n) => n.attrs.class === 'name'), 'the name cell is the wide one');
   // No description (an older document): the kind alone, never a stray colon.
-  eq(names.map((n) => flat(findAll(n, (x) => x.attrs && x.attrs.class === 'desc')[0]).trim()).join('|'), 'Check: Refuses a demo commit.|Skill');
+  eq(names.map((n) => flat(findAll(n, (x) => x.attrs && x.attrs.class === 'desc')[0]).trim()).join('|'), 'Hard check: Refuses a demo commit.|Skill');
 });
 
 // --- fixture requests (ported from dashboard/build.py's fixture_queue) ----------------------
@@ -580,7 +580,7 @@ await test('C4: each panel prints its own block time, never one document time, a
   ok(ops.includes('Data times: GitHub activity Nov 12, 2026, 12:45 PM ET.'), ops);
   ok(!ops.includes('Data read between'), 'no page-wide range: ' + ops);
   const loop = textOf(renderRoute(d, { name: 'changes', id: null }, {})).replace(/\s+/g, ' ');
-  ok(loop.includes('Fixture requests (') && /Data times: [^.]*fixture [^.]*Nov 12, 2026, 12:45 PM ET/.test(loop), 'the queue keeps its own time in the foot line: ' + loop);
+  ok(loop.includes('Requests for new evals (') && /Data times: [^.]*new eval requests [^.]*Nov 12, 2026, 12:45 PM ET/.test(loop), 'the queue keeps its own time in the foot line: ' + loop);
   ok(!loop.includes('From the results document') && !ops.includes('From the results document'), 'no per-panel source line');
 });
 await test('times line: the summary dates every source by its own time, and a page names only the sources it shows', () => {
@@ -594,17 +594,17 @@ await test('times line: the summary dates every source by its own time, and a pa
   const fold = findAll(node, (n) => n.tag === 'details' && String(n.attrs && n.attrs.class || '').includes('asof-times'))[0];
   ok(fold && !fold.attrs.open, 'the data times fold is shut by default');
   const days = findAll(fold, (n) => n.tag === 'li').map((n) => textOf(n).replace(/\s+/g, ' ').trim());
-  eq(days[0], 'Nov 14 removal PRs (opened by "remove" verdicts), lesson funnel, fixture checks 7:37 PM \u00b7 local skill use 12:37 PM \u00b7 local check counts 12:37 PM \u00b7 CI check counts 8:49 AM', 'newest Eastern day first, newest time first, what the build read merged into its day: ' + days.join(' | '));
-  eq(days[1], 'Nov 12 skills census 11:53 AM');
+  eq(days[0], 'Nov 14 removal PRs (opened by "remove" verdicts), where lessons went, checks on new evals 7:37 PM \u00b7 local skill use 12:37 PM \u00b7 local hard check counts 12:37 PM \u00b7 CI hard check counts 8:49 AM', 'newest Eastern day first, newest time first, what the build read merged into its day: ' + days.join(' | '));
+  eq(days[1], 'Nov 12 skill coverage count 11:53 AM');
   eq(days[2], 'Nov 11 newest eval run 9:26 PM');
   eq(days.length, 3, 'no "Read at build" row: ' + days.join(' | '));
-  const alone = findAll(renderRoute(doc({ generated_at: '2026-11-15T00:37:06Z', newest_run: '2026-11-12T02:26:42Z' }), { name: 'summary', id: null }, {}), (n) => n.tag === 'li' && /fixture checks/.test(textOf(n))).map((n) => textOf(n).replace(/\s+/g, ' ').trim());
-  ok(alone.length === 1 && /^Nov 14 .*fixture checks 7:37 PM/.test(alone[0]), 'the build day gets a row when no source shares it: ' + alone.join(' | '));
+  const alone = findAll(renderRoute(doc({ generated_at: '2026-11-15T00:37:06Z', newest_run: '2026-11-12T02:26:42Z' }), { name: 'summary', id: null }, {}), (n) => n.tag === 'li' && /checks on new evals/.test(textOf(n))).map((n) => textOf(n).replace(/\s+/g, ' ').trim());
+  ok(alone.length === 1 && /^Nov 14 .*checks on new evals 7:37 PM/.test(alone[0]), 'the build day gets a row when no source shares it: ' + alone.join(' | '));
   ok(!sum.includes('Data read between'), sum);
-  ok(!sum.includes('cloud check counts'), 'an undated source is left out, never given the document time: ' + sum);
+  ok(!sum.includes('cloud hard check counts'), 'an undated source is left out, never given the document time: ' + sum);
   const hooks = textOf(renderRoute(d, { name: 'hooks', id: null }, {})).replace(/\s+/g, ' ');
-  ok(hooks.includes('Data times: local check counts Nov 14, 2026, 12:37 PM ET \u00b7 CI check counts Nov 14, 2026, 8:49 AM ET.'), hooks);
-  ok(!hooks.includes('skills census'), 'the hooks page does not date the census: ' + hooks);
+  ok(hooks.includes('Data times: local hard check counts Nov 14, 2026, 12:37 PM ET \u00b7 CI hard check counts Nov 14, 2026, 8:49 AM ET.'), hooks);
+  ok(!hooks.includes('skill coverage count'), 'the hooks page does not date the census: ' + hooks);
   const old = textOf(renderRoute(doc({ generated_at: '2026-11-15T00:37:06Z', hooks: Object.assign({}, d.hooks, { read_at: undefined }) }), { name: 'hooks', id: null }, {})).replace(/\s+/g, ' ');
   ok(old.includes('carries no time of its own; the results document was built Nov 14, 2026, 7:37 PM ET.'), 'undated hook counts are not stamped with the build time as if it were theirs: ' + old);
 });
@@ -613,10 +613,10 @@ await test('data times fold: newest day first even when a day-only source (lesso
     (n) => n.tag === 'li' && n.children && findAll(n, (x) => x.tag === 'b').length).map((n) => textOf(n).replace(/\s+/g, ' ').trim());
   // A run at 01:00Z on Nov 15 is Nov 14 in Eastern time; lessons dated Nov 15 is the newer day.
   const a = rows({ newest_run: '2026-11-15T01:00:00Z', lessons: Object.assign({}, doc().lessons, { date: '2026-11-15' }) });
-  ok(a[0].startsWith('Nov 15 lessons') && a[1].startsWith('Nov 14 ') && a[1].endsWith('fixture checks 9:00 PM \u00b7 newest eval run 8:00 PM'), a.join(' | '));
+  ok(a[0].startsWith('Nov 15 lessons') && a[1].startsWith('Nov 14 ') && a[1].endsWith('checks on new evals 9:00 PM \u00b7 newest eval run 8:00 PM'), a.join(' | '));
   // Same day: the timed source first, the day-only one last.
   const c = rows({ newest_run: '2026-11-14T20:00:00Z', lessons: Object.assign({}, doc().lessons, { date: '2026-11-14' }) });
-  ok(c[0].startsWith('Nov 14 ') && c[0].endsWith('fixture checks 9:00 PM \u00b7 newest eval run 3:00 PM \u00b7 lessons'), c.join(' | '));
+  ok(c[0].startsWith('Nov 14 ') && c[0].endsWith('checks on new evals 9:00 PM \u00b7 newest eval run 3:00 PM \u00b7 lessons'), c.join(' | '));
 });
 await test('times line: a subject page dates its own newest run, not the fleet\'s', () => {
   const d = doc({ generated_at: '2026-11-15T00:37:06Z', newest_run: '2026-11-12T02:26:42Z',
@@ -651,10 +651,10 @@ await test('C5: allowance spend reads as approximate points, the API credit stay
   const t = textOf(renderRoute(doc({ spend: { generated_at: '2026-11-12T01:00:00Z', weeks, total, rates: RATES } }), { name: 'spend', id: null }, {})).replace(/\s+/g, ' ');
   // The estimated points the data carries (2,000 eval + 40 scheduled), not dollars at a rate. Development
   // ($4,000 of threads at $10 a point) is never in it.
-  ok(t.includes('Since Oct 19: \u22482040.0 points (eval runs \u22482000.0 points, scheduled tasks \u224840.0 points from Nov 2) and $214.00 API credit for 10 decided verdicts, \u2248204.0 points and $21.40 each.'), t);
+  ok(t.includes('Since Oct 19: \u22482040.0 points (eval runs \u22482000.0 points, scheduled tasks \u224840.0 points from Nov 2) and $214.00 API credit for 10 verdicts, \u2248204.0 points and $21.40 each.'), t);
   ok(t.includes(STRINGS.colRunPoints) && t.includes(STRINGS.colSchedPoints) && t.includes(STRINGS.colApi), 'points columns and the API credit column');
   ok(!t.includes('Thread points') && !t.includes('2440.0') && !t.includes('\u2248240.0 points'), 'no development in a system column or total');
-  ok(t.includes('Development (project threads building the system), at the usual rate and apart from all of the above') && t.includes('\u2248400.0 points in all'), 'development is reported apart: ' + t);
+  ok(t.includes('Development (project threads building ACSI), at the usual rate and apart from all of the above') && t.includes('\u2248400.0 points in all'), 'development is reported apart: ' + t);
   ok(!t.includes('$5,214') && !t.includes('$1,000.00') && !t.includes('$4,000.00'), 'no allowance spend in dollars, and no grand total mixing the two');
   ok(!t.includes('Meter points'), 'the meter column is gone');
   const strip = (o) => Object.fromEntries(Object.entries(o).filter(([k]) => !k.endsWith('_points') || k === 'plan_meter_points'));
@@ -981,10 +981,10 @@ await test('a subject page shows its discarded runs, their cost and top reasons,
   const text = page({ total: 9, cost_usd: 1.23456, cost_unknown: 1, by_reason: {
     over_cap: { runs: 2, cost_usd: 0.2, cost_unknown: 0 }, fixture_changed: { runs: 5, cost_usd: 1, cost_unknown: 1 },
     unpaired: { runs: 1, cost_usd: 0.03456, cost_unknown: 0 }, duplicate: { runs: 1, cost_usd: 0, cost_unknown: 0 } } });
-  ok(text.includes('Discarded: 9 eval runs not counted toward this decision, ≈2.5 points (1 with no recorded cost)'), text);
+  ok(text.includes('Discarded: 9 eval runs not counted toward this verdict, ≈2.5 points (1 with no recorded cost)'), text);
   ok(text.includes('Most often: eval changed (5), past the eval run cap (2), duplicate copy (1)'), text);
   ok(!text.includes('no partner arm'), 'three reasons at most');
-  for (const d of [null, { total: 0, cost_usd: 0, cost_unknown: 0, by_reason: {} }]) ok(!page(d).includes('not counted toward this decision'), JSON.stringify(d));
+  for (const d of [null, { total: 0, cost_usd: 0, cost_unknown: 0, by_reason: {} }]) ok(!page(d).includes('not counted toward this verdict'), JSON.stringify(d));
 });
 
 // Run usefulness (Adam, 2026-11-07): rows of `run_utility`, summed over a period
@@ -1082,7 +1082,7 @@ await test('Cost shows building into decisive with its lead, table, planner link
   ok(text.includes('Of 23 eval runs that have resolved, 15 helped decide keep or remove (65%) and 8 were stranded by a change first: 0.5 stranded for every one that decided. 46 eval runs (≈9.2 points) are still building.'), text);
   for (const l of ['Near a verdict (confidence 65% or more)', 'Partway (30% to 65%)', 'Far (under 30%)', 'Never (target no longer evaluated)', 'Total']) ok(text.includes(l), l);
   ok(text.includes('~18') && text.includes('~21'), 'expected counts');
-  ok(text.includes('Cells that reached a verdict, by day: Nov 5 2, Nov 7 1.'), text);
+  ok(text.includes('Comparisons that reached a verdict, by day: Nov 5 2, Nov 7 1.'), text);
   ok(text.includes('Since the deep-before-wide planner change (') && text.includes(', Nov 8): 17 eval runs, 29% near a verdict, 59% partway, 0% far, 12% never.') && text.includes('Before it: 54 eval runs, 56% near a verdict, 22% partway, 7% far, 15% never.'), text);
   const a = findAll(node, (n) => n.tag === 'a' && n.attrs.href === PLANNER_CHANGE.url);
   eq(a.length, 1);
@@ -1141,12 +1141,12 @@ const needsPage = (dash, d) => renderRoute(d || doc({ newest_run: '2026-11-12T15
 
 await test('a routine that has not run yet is left out of the on-time count, not counted as late', () => {
   const t = flat(needsPage(needsDash({ routines: okData([routine('R1', 'OK'), routine('R2', 'OK'), routine('R3', 'Not run yet')]) })));
-  ok(t.includes('2 of 2 routines healthy; 0 late, failing or to check; 1 not run yet, so on time does not apply.'), t);
+  ok(t.includes('2 of 2 scheduled tasks healthy; 0 late, failing or to check; 1 not run yet, so on time does not apply.'), t);
   ok(!t.includes('2 of 3'), t);
   const late = flat(needsPage(needsDash({ routines: okData([routine('R1', 'OK'), routine('R2', 'Late'), routine('R3', 'Not run yet')]) })));
-  ok(late.includes('1 of 2 routines healthy; 1 late, failing or to check; 1 not run yet'), late);
+  ok(late.includes('1 of 2 scheduled tasks healthy; 1 late, failing or to check; 1 not run yet'), late);
   const none = flat(needsPage(needsDash({ routines: okData([routine('R1', 'Not run yet')]) })));
-  ok(none.includes('0 of 0 routines healthy; 0 late, failing or to check; 1 not run yet'), none);
+  ok(none.includes('0 of 0 scheduled tasks healthy; 0 late, failing or to check; 1 not run yet'), none);
 });
 await test('R3 recommendation 3: with nothing waiting and every routine on time, Today says so, in order, and lists no healthy routine', () => {
   const node = needsPage(needsDash());
@@ -1154,7 +1154,7 @@ await test('R3 recommendation 3: with nothing waiting and every routine on time,
   eq(flat(findAll(node, (n) => n.tag === 'h1')[0]).trim(), 'Nothing is waiting on you.');
   eq(findAll(node, (n) => n.tag === 'mark').length, 0, 'nothing is marked yellow');
   ok(t.includes('Data Refreshed Nov 12, 3:00 PM. Newest eval run Nov 12, 10:00 AM.'), t);
-  ok(t.includes('2 of 2 routines healthy') && !t.includes('R1'), 'healthy routines are a count; the Activity page lists them');
+  ok(t.includes('2 of 2 scheduled tasks healthy') && !t.includes('R1'), 'healthy routines are a count; the Activity page lists them');
   ok(!t.includes(STRINGS.trendingHeading) && !t.includes('Half-built and broken features'), 'no trending table, and no half-built line at zero');
   const at = (x) => t.indexOf(x);
   const order = ['Nothing is waiting on you.', 'Needs attention', 'Scheduled tasks', 'Evals this week', 'Data Refreshed', STRINGS.frontFigures];
@@ -1168,13 +1168,13 @@ await test('R3 recommendation 3: a late routine reads as a problem outside any f
     half_built_issues: okData([{ key: 'k1', state: 'open', kind: 'partial', severity: 'high', title: 'One', url: null }]) });
   const node = needsPage(dash);
   const t = flat(node);
-  ok(t.includes('1 of 2 routines healthy; 1 late, failing or to check') && t.includes('Late Bad') && !t.includes('Good'), t);
+  ok(t.includes('1 of 2 scheduled tasks healthy; 1 late, failing or to check') && t.includes('Late Bad') && !t.includes('Good'), t);
   ok(t.includes('Ready for your review (1)') && t.includes('Review the thing') && t.includes('Nov 12, 7:00 AM') && !t.includes('Nothing is waiting on you.'), t);
   eq(textOf(findAll(node, (n) => n.tag === 'mark')[0]).trim(), '1 thing', 'what waits on you is marked');
   ok(t.includes('Half-built and broken features: 1 open'), 'the half-built line shows when an issue is open');
   ok(findAll(node, (n) => n.tag === 'details').every((d) => !textOf(d).includes('Bad')), 'a problem is never inside a fold');
   const unknown = flat(needsPage(needsDash({ routines: { status: 'loading' } })));
-  ok(!unknown.includes('routines healthy'), 'no routine data is not a healthy loop');
+  ok(!unknown.includes('scheduled tasks healthy'), 'no routine data is not a healthy loop');
 });
 await test('R3 recommendation 3: an empty address opens Needs you in the private build only', () => {
   const priv = GROUPS, pub = ['summary', 'results', 'changes', 'spend', 'activity', 'method'];
@@ -1197,7 +1197,7 @@ await test('R3 recommendation 4: 29 context-drift rows are one row that says who
   const g = groups.find((r) => r.children);
   eq(g.children.length, 29);
   eq(g.what, 'Re-pin 29 evals across 14 skills');
-  ok(/fixture supply routine re-pins them/.test(g.note) && g.note.includes('Nov 2'), g.note);
+  ok(/eval supply task re-pins them/.test(g.note) && g.note.includes('Nov 2'), g.note);
   const node = needsPage(dash, d);
   const fold = findAll(node, (n) => n.tag === 'details' && textOf(n).includes('Show all 29'))[0];
   ok(fold, 'a fold labeled with the count');
@@ -1581,8 +1581,8 @@ await test('recommendation 19: every route of the old six groups still opens a p
 await test('the routine line counts every row of the routine table: healthy, not run yet and needing a look add up', () => {
   const dash = fakeDash({ routines: okData([routine('A', 'OK'), routine('B', 'Not run yet'), routine('C', 'Late')]), eval_allowance: SNAP_OK(), budget: BUDGET });
   const node = needsPage(dash);
-  ok(flat(node).includes('1 of 2 routines healthy; 1 late, failing or to check; 1 not run yet, so on time does not apply.'), flat(node));
-  const facts = findAll(node, (n) => n.tag === 'dd' && textOf(n).includes('routines healthy'))[0];
+  ok(flat(node).includes('1 of 2 scheduled tasks healthy; 1 late, failing or to check; 1 not run yet, so on time does not apply.'), flat(node));
+  const facts = findAll(node, (n) => n.tag === 'dd' && textOf(n).includes('scheduled tasks healthy'))[0];
   eq(findAll(facts, (n) => n.tag === 'p').map((n) => textOf(n).replace(/\s+/g, ' ').trim()).join('|'), 'Not run yet B|Late C', 'each one not healthy is listed under the count');
   ok(!flat(needsPage(needsDash())).includes('not run yet'), 'no clause when none');
 });
@@ -1813,7 +1813,7 @@ await test('E11: clearing "Problems only" shows the Show all button, and it reve
 await test('E11: the dashboard run console draws Show all after the switch is cleared too', () => {
   const run = (i) => ({ key: 'k' + i, at: '2026-11-12T10:00:00Z', kind: 'workflow', source: 's', name: 'N', title: 'T' + i, state: i < 9 ? 'Failed' : 'Succeeded', duration_s: 5, link: null });
   const dash = fakeDash({ run_stream: okData(Array.from({ length: 80 }, (_, i) => run(i))) });
-  const sec = findAll(renderRoute(ET_DOC(), { name: 'activity', id: null }, { ext: makeExt(dash, { now: () => NOW_ET4PM }) }), (n) => n.tag === 'section' && textOf(n).includes('Workflow and routine runs'))[0];
+  const sec = findAll(renderRoute(ET_DOC(), { name: 'activity', id: null }, { ext: makeExt(dash, { now: () => NOW_ET4PM }) }), (n) => n.tag === 'section' && textOf(n).includes('Workflow and scheduled task runs'))[0];
   const { wrap, rows, btn } = stubWrap(sec, true);
   ok(btn.hidden, 'hidden while nine problems fit');
   wrap.only = false;
@@ -1833,13 +1833,13 @@ await test('E11: runName never returns a cron expression', () => {
   eq(runName('47 8 * * *', null), STRINGS.scheduledRun);
   eq(runName('Fix the thing', 'CI'), 'Fix the thing');
   eq(runName('', 'CI'), 'CI');
-  ok(hasCron('scheduled — 47 8 * * *') && !hasCron('PR #4743 — tools: sync Improvement Loop Explorer to e805c6e'), 'cron detection');
+  ok(hasCron('scheduled — 47 8 * * *') && !hasCron('PR #4743 — tools: sync ACSI Explorer to e805c6e'), 'cron detection');
 });
 await test('E11: the dashboard runs table has one Run column, starts on problems and the threads list leads with the ones not done', () => {
   const dash = fakeDash({ run_stream: okData([{ key: 'k1', at: '2026-11-12T10:00:00Z', kind: 'workflow', source: 's', name: 'Nightly', title: 'scheduled — 47 8 * * *', state: 'Failed', duration_s: 5, link: 'https://github.com/o/r/actions/runs/1' }]),
     threads: okData([{ title: 'Doing', state: 'Working', last_active: '2026-11-12T10:00:00Z', link: null }, { title: 'Finished', state: 'Done', last_active: '2026-11-12T09:00:00Z', link: null }]) });
   const node = renderRoute(ET_DOC(), { name: 'activity', id: null }, { ext: makeExt(dash, { now: () => NOW_ET4PM }) });
-  const runs = findAll(node, (n) => n.tag === 'section' && textOf(n).includes('Workflow and routine runs'))[0];
+  const runs = findAll(node, (n) => n.tag === 'section' && textOf(n).includes('Workflow and scheduled task runs'))[0];
   eq(headsOf(rowsOfTable(runs)).join(','), 'Run,State,When,Took');
   ok(runs.attrs.class.includes('problems-only'), 'problems first');
   eq(flat(findAll(rowsOfTable(runs), (n) => n.tag === 'td')[0]).trim(), 'Nightly s', 'the run name, with where it ran under it');
@@ -2053,7 +2053,7 @@ await test('the Pull requests and Open issues tables put the title first, capped
   const priv = renderRoute(d, { name: 'activity', id: null }, { ext: makeExt(dash, { now: () => NOW_ET4PM }) });
   const sec = findAll(priv, (n) => n.tag === 'section' && textOf(n).includes('Pull requests'))[0];
   const tables = findAll(sec, (n) => n.tag === 'table');
-  eq(tables.map((t) => headsOf(t).join(',')).join(';'), 'Title,Checks,Opened;Title,Merged', 'private PR table columns');
+  eq(tables.map((t) => headsOf(t).join(',')).join(';'), 'Title,CI checks,Opened;Title,Merged', 'private PR table columns');
   for (const t of tables) eq(findAll(t, (n) => n.tag === 'tr' && n.children[0].tag === 'td' && n.attrs.hidden).length, 40 - LIST_CAP);
   listCheck(priv, 'Open issues', 40, two);
 });
@@ -2116,7 +2116,7 @@ await test('the use-by line says each state in plain words, from the policy numb
   eq(line({ state: 'not-at-pace' }), 'No use-by date: at today\'s session pace its description never costs the $10.00 a use is worth (removal rule)');
   eq(line({ state: 'exempt' }), 'Exempt: removed only by its eval verdict (removal rule)');
   eq(line({ state: 'local-only' }), 'Local-only: never removed for lack of use (removal rule)');
-  eq(line({ state: 'unknown' }), 'Unknown: usage census can\'t say yet (removal rule)');
+  eq(line({ state: 'unknown' }), 'Unknown: the usage count can\'t say yet (removal rule)');
   ok(!/\$10|8 weeks/.test(line({ state: 'due' }, null) + line({ state: 'not-at-pace' }, null)), 'a null policy names no number');
   eq(line({ state: 'not-at-pace' }, null), 'No use-by date: at today\'s session pace its description never costs what a use is worth (removal rule)');
   eq(useByLine(null, pol, ref), null);
@@ -2262,7 +2262,7 @@ await test('Needs you: every row links to its evidence, a folded row while still
   const rows = attentionRows(dash, d);
   eq(rows.find((r) => r.name === 'demo-skill').url, '#/skills/demo-skill', 'an alert with no url links to its subject page');
   const groups = attentionGroups(rows);
-  const fixGroup = groups.find((g) => /Fixture queue/.test(g.kind));
+  const fixGroup = groups.find((g) => /New evals/.test(g.kind));
   eq(fixGroup.url, '#/changes', 'the fixture group links to the fixture requests on Changes');
   const hbGroup = groups.find((g) => /Half-built/.test(g.kind));
   ok(hbGroup.url.startsWith('https://github.com/search?') && decodeURIComponent(hbGroup.url).includes('label:half-built-or-broken') && decodeURIComponent(hbGroup.url).includes('user:example-owner') && decodeURIComponent(hbGroup.url).includes('"Kind: broken" in:body'), hbGroup.url);
