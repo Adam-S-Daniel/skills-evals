@@ -7,10 +7,11 @@ import { fileURLToPath } from 'node:url';
 import * as acorn from 'acorn';
 import vm from 'node:vm';
 import os from 'node:os';
+import zlib from 'node:zlib';
 import { spawnSync } from 'node:child_process';
 import { bundle, bundleResult, bundleModule, loadDisplay, applyIssueRepos, buildDatasets, buildPublicPage, buildPrivatePage, buildArtifactPage, singleQuoted, compactCss, nestScope } from '../build.js';
 import { validateDisplay } from '../display-check.js';
-import { registerLoaders } from '../src/private/loaders.js';
+import { registerLoaders, PACKED } from '../src/private/loaders.js';
 import { readDashboard, dashboardSource, DATASET_ID } from '../src/adapters/dashboard.js';
 import { DEFAULT_DATA_URL, DATA_URL_PREFIX, allowedDataUrl } from '../src/adapters/web.js';
 import * as artifactAdapter from '../src/adapters/artifact.js';
@@ -2533,6 +2534,33 @@ await test('datasets.json: the queries and sentences that name repos are written
   const one = applyIssueRepos(JSON.parse(JSON.stringify(cur)), ['zed/alpha']);
   ok(one.open_issues.description.includes('in alpha (title and label rule'), one.open_issues.description);
   throwsWith(() => applyIssueRepos({}, ['zed/alpha']), 'has no dataset');
+});
+await test('a packed file dataset unpacks to the same document, a plain one passes through, and the page and the packer name the same datasets', async () => {
+  const fns = {};
+  registerLoaders({ loader: (id, def) => { fns[id] = def.fn; } });
+  const py = fs.readFileSync(path.join(EXPLORER, '..', 'dashboard', 'refresh', 'pack_datasets.py'), 'utf8');
+  eq([...py.match(/^PACKED = \((.*)\)$/m)[1].matchAll(/"(\w+)"/g)].map((m) => m[1]).join(), PACKED.join(), 'the two lists');
+  const d = doc({ note: 'caf\u00e9 \u2014 \u{1F600}' });
+  for (const id of PACKED) {
+    const gz = zlib.gzipSync(JSON.stringify(d)).toString('base64');
+    eq(JSON.stringify(await fns[id]({ answer: { gz } })), JSON.stringify(d), id);
+    eq(await fns[id]({ answer: d }), d, id + ' plain');
+  }
+});
+await test('the pull request loaders keep each row\'s repo, branch and checks', async () => {
+  const fns = {};
+  registerLoaders({ loader: (id, def) => { fns[id] = def.fn; } });
+  const pull = { number: 7, title: 'T', repository_url: 'https://api.github.com/repos/o/r', user: { login: 'a', type: 'Bot' }, html_url: 'u', closed_at: 'c' };
+  const asked = [];
+  const call = async (tool, args) => {
+    asked.push([tool, args.owner, args.repo, args.pullNumber, args.method].join(' '));
+    return args.method === 'get' ? { head: { ref: 'eval-improve/x' } } : args.method === 'get_status' ? { total_count: 0 } : { check_runs: [{ status: 'completed', conclusion: 'success' }] };
+  };
+  const [merged] = await fns.merged_prs({ answer: { items: [pull] }, call });
+  eq([merged.repo, merged.number, merged.author, merged.branch, merged.closed_at, merged.url].join(), 'r,7,a,eval-improve/x,c,u');
+  const [open] = await fns.open_prs({ answer: { items: [pull] }, call });
+  eq([open.repo, open.branch, open.author_type, open.checks, open.url].join(), 'r,eval-improve/x,Bot,Passed,u');
+  eq(asked[0], 'pull_request_read o r 7 get');
 });
 await test('the open_issues loader reads each configured repo once and builds its links from the config', async () => {
   const d = loadDisplay(TEST_DISPLAY);
