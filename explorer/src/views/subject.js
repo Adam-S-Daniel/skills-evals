@@ -192,7 +192,7 @@ export function subjectPage(doc, kind, name, ctx) {
   const tried = triedLine(it.pooled, guidance, refMs);
   // Without a figure there is no chart to head: it is one more fact.
   const sure = raw.confidence && isNum(raw.confidence.helps);
-  const asks = isDecided(raw.verdict) && doc.tour ? doc.tour.words.sure : STRINGS.confHeading;
+  const asks = (isDecided(raw.verdict) && doc.tour && doc.tour.words.sure) || STRINGS.confHeading;
   const facts = h('dl', { class: 'facts' },
     fact(defn('verdict', STRINGS.verdictHeading),
       verdictLine(raw.verdict, raw.removal, refMs) || h('p', { class: 'meta' }, STRINGS.verdict.insufficient),

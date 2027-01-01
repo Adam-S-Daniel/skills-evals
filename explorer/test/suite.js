@@ -3056,6 +3056,15 @@ await test('a removal says which kind it was where the pull request title tells'
   eq(pullWhy('Remove a/old-skill: unused (removal policy)'), STRINGS.changeWhy.removeUnused);
   eq(pullWhy(null), STRINGS.changeWhy.removeSkill, 'no title to read: both are named');
 });
+await test('data built before these words draws no empty line or link', () => {
+  const words = { ...TOUR_WORDS };
+  for (const k of ['follow', 'sure', 'spend_basis', 'evolution_basis']) delete words[k];
+  const tour = { words, stories: storyDoc().tour.stories };
+  eq(hrefsIn(storyPage('demo-skill', { tour }, 'skills')).filter((u) => u.startsWith('#/summary')).join(), '');
+  ok(flat(storyPage('demo-skill', { tour, skills: [{ name: 'demo-skill', status: 'covered', runs: [], verdict: 'keep' }] }, 'skills')).includes(STRINGS.confHeading), 'the old heading');
+  const node = renderRoute(Object.assign(storyDoc({ tour }), { evolution: Object.assign(STORY(), { loop: SHARE() }) }), { name: 'evolution', id: null }, {});
+  ok(!hrefsIn(node).includes('#/spend'), 'no bare link to Cost');
+});
 for (const f of failures) console.log('FAIL ' + f);
 console.log(passed + ' passed, ' + failures.length + ' failed');
 process.exit(failures.length ? 1 : 0);

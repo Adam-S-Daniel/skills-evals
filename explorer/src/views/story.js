@@ -90,7 +90,7 @@ function checkStep(s, it, W, refMs) {
 /* The way back from an item's page to the story about it: on the front page, or on the private page's How it works. */
 export function followLine(doc, ctx, route, name) {
   const t = doc.tour, s = t && t.stories.find((x) => x.subject === name && ROUTE[x.kind] === route);
-  return s ? h('p', { class: 'lead' }, navLink(hashFor(ctx && ctx.ext ? 'method' : 'summary', s.id), t.words.follow)) : null;
+  return s && t.words.follow ? h('p', { class: 'lead' }, navLink(hashFor(ctx && ctx.ext ? 'method' : 'summary', s.id), t.words.follow)) : null;
 }
 
 /* The picker, one story in four steps, and the way to the next. `route` is the page that holds it. */

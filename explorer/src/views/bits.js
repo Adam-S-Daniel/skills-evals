@@ -297,4 +297,7 @@ export function table(cols, rows, opts) {
 }
 
 /* Which of two figures for one week a page shows (the words come with the data), and the page with the other. */
-export const basisLine = (doc, page, other) => (doc.tour ? h('p', { class: 'note' }, doc.tour.words[page + '_basis'], ' ', navLink(hashFor(other), STRINGS.groups[other]), '.') : null);
+export const basisLine = (doc, page, other) => {
+  const said = doc.tour && doc.tour.words[page + '_basis'];
+  return said ? h('p', { class: 'note' }, said, ' ', navLink(hashFor(other), STRINGS.groups[other]), '.') : null;
+};
