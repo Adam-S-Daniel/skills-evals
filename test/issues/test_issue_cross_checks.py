@@ -313,7 +313,16 @@ def replay_story_left_out(fixed: bool):
     return doc, FakeGh(), None
 
 
+def replay_older_item(fixed: bool):
+    doc = doc_base()
+    doc["removed_skills"] = [{"name": "removed-skill"}]
+    doc["agent_made"] = {"unexplained": [] if fixed else [
+        {"kind": "skill", "id": "moved-skill", "reason": "commit-says-moved"}]}
+    return doc, FakeGh(), None
+
+
 REPLAYS = {
+    "older-item-shown-as-new": replay_older_item,
     "front-page-story-left-out": replay_story_left_out,
     "fixture-queue-open-count": replay_fixture_queue,
     "guidance-run-rows": replay_guidance_rows,
@@ -382,6 +391,7 @@ class ReplayTests(unittest.TestCase):
             "guidance-usage-records-recent": {"days": 365},
             "local-skill-calls-recent": {"days": 365},
             "loop-share-within-its-cap": {"left": BY_ID["loop-share-within-its-cap"]["right"]},
+            "older-item-shown-as-new": {"left": BY_ID["older-item-shown-as-new"]["right"]},
             "front-page-story-left-out": {"left": BY_ID["front-page-story-left-out"]["right"]},
         }
         for cid, change in loosened.items():

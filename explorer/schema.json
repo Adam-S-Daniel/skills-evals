@@ -5094,6 +5094,20 @@
     "unmatched_captures"
    ],
    "properties": {
+    "unexplained": {
+      "description": "Items that may be older than they are shown, with the reason (scripts/agent_made.py unexplained()).",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "id", "reason"],
+        "properties": {
+          "kind": { "enum": ["check", "skill", "section"] },
+          "id": { "type": "string" },
+          "reason": { "enum": ["dated-by-trailer", "trace-row-unused", "commit-says-moved", "name-seen-before"] }
+        }
+      }
+    },
     "unmatched_captures": {
      "type": "object",
      "additionalProperties": {
@@ -5165,6 +5179,18 @@
          "traced",
          null
         ]
+       },
+       "arrived": {
+         "description": "Only on an item that existed before it took its present name or place: when that was, how, and where it came from.",
+         "type": "object",
+         "additionalProperties": false,
+         "required": ["at", "how", "why", "url"],
+         "properties": {
+           "at": { "type": "string" },
+           "how": { "enum": ["copied", "renamed", "moved", "ported"] },
+           "why": { "type": ["string", "null"] },
+           "url": { "type": ["string", "null"], "pattern": "^https://github\\.com/" }
+         }
        },
        "repo": {
         "description": "Only on a `traced` item: the owner/name repository holding `commit`, which may not be the registry's.",
