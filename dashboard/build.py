@@ -41,6 +41,7 @@ import allowance_points  # noqa: E402
 from eval_facts import (add_costs, arm_model, cli_version, cost, fired_at, iso, judge,  # noqa: E402,F401
                         objective, scored_runs)
 import loop_activity  # noqa: E402
+import store_space  # noqa: E402
 from spend_weeks import (API_BILLED, api_billed_usd, eval_rate as measured_eval_rate, eval_run_points,  # noqa: E402,F401
                          fires_wait, label_start, lock_due, locked_rows, parse, run_counts, week_of, week_starts,
                          week_table)
@@ -523,7 +524,7 @@ def standing_yes(text, now):
                      "what": "No uses in the last 7 days", "links": []}]
 
 
-def waiting(snap, needs_owner, reviews, open_heads, thread_dump, link_states, site):
+def waiting(snap, needs_owner, reviews, open_heads, thread_dump, link_states, site, store=None):
     """Everything that waits on the owner, from reads first and the manual list last.
 
     A run waiting on an environment review counts only on the current head of an open
@@ -561,6 +562,9 @@ def waiting(snap, needs_owner, reviews, open_heads, thread_dump, link_states, si
         if m.get("link") and link_states.get(m["link"]) in ("closed", "merged"):
             continue
         rows.append(m)
+    if store:
+        rows.append({"item": store, "why": "When it is full, the page can no longer be updated", "since": None,
+                     "link": None, "where": "Dashboard"})
     for r in rows:
         r["id"] = r.get("link") or r["item"]
     return rows or [{"item": "Nothing waiting on you", "why": None, "since": None, "link": None,
@@ -1262,7 +1266,8 @@ def build(results, inputs, config, now, raw=None, tb=None):
     out["run_stream"] = run_stream(inp("run_stream.json", {}), now)
     out["checkins"] = checkins(inp("trigger_list.json", []), site.get("project_channel_id"), now)
     out["waiting"] = waiting(snap, inp("needs_owner.json", []), inp("waiting_reviews.json", []),
-                             inp("open_pr_heads.json", {}), thread_dump, inp("link_states.json", {}), site)
+                             inp("open_pr_heads.json", {}), thread_dump, inp("link_states.json", {}), site,
+                             store_space.problem(load_jsonl(os.path.join(inputs, "store_usage.jsonl")), now))
     log = os.path.join(inputs, "standing_yes.md")
     out["standing_yes"] = standing_yes(Path(log).read_text(encoding="utf-8", errors="replace") if os.path.isfile(log) else None, now)
     explorer = load(os.path.join(results, "explorer", "latest.json"), {})
