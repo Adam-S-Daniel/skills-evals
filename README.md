@@ -747,7 +747,8 @@ first being the one holding the data; the build also writes them into
 `dashboard/page/datasets.json`).
 adamdaniel.ai iframes it once, at `/tools/evals/` (Adam, 2026-11-02: one
 Improvement Loop Explorer, not two pages). It
-opens on the Overview; the Results tab holds hard checks, skills, guidance and models
+opens on the Overview, which follows one mistake to its end (`#/summary/<story>`
+opens a given one); the Results tab holds hard checks, skills, guidance and models
 (`?subject=guidance` opens guidance directly).
 
 The page's `boot()` runs only in a browser, so the Node tests never execute
@@ -784,7 +785,8 @@ links only `https://github.com/` URLs.
 
 The status-chip thresholds (26-week window, 5 paired runs per model for the
 whole-guidance headline only, a gain of 5 points) are named constants in `explorer/src/core/rules.js`, and every
-sentence it shows is in the `STRINGS` table in `explorer/src/core/strings.js`.
+sentence it shows is in the `STRINGS` table in `explorer/src/core/strings.js`,
+apart from those the data brings.
 Each guidance section's plain-language line is in
 [`explorer/glosses.yml`](explorer/glosses.yml), keyed by the `id` in
 `_agent-guidance`'s `agents-md/eval-coverage.yml`; a new manifest id needs a

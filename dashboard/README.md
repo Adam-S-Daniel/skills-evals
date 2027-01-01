@@ -30,13 +30,13 @@ raw.githubusercontent.com URL, fetches no literal URL and leaks nothing private.
 
 | Tab | Route | Private only |
 |---|---|---|
-| Overview (public) | `#/summary` | None: in the private build the address opens Today |
+| Overview (public) | `#/summary`, `#/summary/<story>` | None: in the private build the address opens Today |
 | Today (private) | `#/needs` | Yes, and the page opens on it. A headline counting what waits on you (or "Nothing is waiting on you") and that list, one "Needs attention" table (a kind with more than 3 rows folds into one row whose title links to the whole set; every row links to its evidence, an alert with no URL to its subject's page), routine health (problems only), this week's allowance, the latest changes and the public page's three figures |
-| Results | `#/hooks`, `#/hooks/<check>`, `#/skills`, `#/skills/<name>`, `#/guidance`, `#/guidance/<id>`, `#/models` | Use by repo on a skill's page |
+| How it works (private) | `#/method`, `#/method/<story>` | No: the stories that open the public Overview. The public build has no such tab, so there the address opens the Overview |
+| Results | `#/hooks`, `#/hooks/<check>`, `#/skills`, `#/skills/<name>`, `#/guidance`, `#/guidance/<id>`, `#/models` | Use by repo on a skill's page; why each model is in use, on Models |
 | Changes | `#/changes`, `#/changes/removed` | What the loop changed in 30 days with the reason, trending toward removal, where lessons went, fixture requests, lesson proposals; the live merged pull requests join the list |
 | Cost | `#/spend` | One spend panel, use across private repos, cost and benefit |
 | Activity | `#/activity` | Routines, check-ins, the run console, live PRs and issues, ingests, threads |
-| How it works | `#/method` | The roster's "why" |
 
 The pages use one typeface (Mona Sans) on a white page with a deep green header
 band, or near-black green in dark. Green means gained, vermilion lost and gray
