@@ -107,7 +107,7 @@ export const P = {
   conversionPlannerShare: (pct, group) => pct + ' ' + group,
   setupEmpty: 'The setup list has not loaded.',
   setupCount: (on, all) => on + ' of ' + all + ' components are in place', setupGroup: (on, all) => on + ' of ' + all + ' in place',
-  setupStates: { in: 'In place', failing: 'Failing', part: 'Partly set up', missing: 'Not set up', none: 'Not set up', off: 'Switched off', unknown: 'Can\'t confirm' },
+  setupStates: { in: 'In place', failing: 'Failing', part: 'Partly set up', missing: 'Not set up', none: 'Not set up', off: 'Switched off', unknown: 'Can\'t tell' },
   setupPieces: { in: 'in place', failing: 'failing', missing: 'missing', off: 'switched off', unknown: 'can\'t tell' },
   setupRest: (list) => 'The rest: ' + list + '.',
   setupShow: 'Show', setupFilters: { all: 'All', todo: 'Not in place', opt: 'Optional' },
@@ -116,6 +116,7 @@ export const P = {
   setupNeeds: 'Needs', setupUsedBy: 'Used by', setupGuide: 'How to set it up',
   setupHow: ['Each square is one piece a component needs: a repository, a GitHub App, a secret, a scheduled task and so on. Open a component to see where each lives and what showed it.',
     'The date is when that was last seen to be true. "Can\'t tell" means nothing that ran could read it; it never means missing.',
-    'A GitHub App or a secret counts as in place when a workflow run that needs it worked, or when your own computer listed it by name. Values are never read.'],
+    'A secret counts as in place when a workflow run that needs it worked, or when your own computer listed its name. A GitHub App counts only when a run used it. Values are never read.',
+    'In place means set up, not running now. Where a component runs only when you ask, its description says so.'],
   conversionPlannerWords: { near: 'near a verdict', partway: 'partway', far: 'far', never: 'never' }
 };

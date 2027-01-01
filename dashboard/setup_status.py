@@ -295,8 +295,8 @@ def rows(doc: dict[str, Any], probe: dict[str, Any], *, now: datetime, site: dic
                 idle = "Wakes on schedule and stops at once: its work is switched off in the current eval mode."
                 pieces = [{"what": t["name"], "why": idle if t["only_in_mode"] not in (None, mode) else None, "optional": False, "kind": "task",
                            "where": "claude.ai scheduled task", **_task(t["name"], [t], True)} for t in own]
-                out.append({"id": "own-tasks", "title": "Your own tasks", "group": group["title"],
-                            "what": "Scheduled tasks you added beyond the standard ones.",
+                out.append({"id": "own-tasks", "title": "Your other scheduled tasks", "group": group["title"],
+                            "what": "The ones no component here names.",
                             "group_about": group["about"], "optional": True, "state": roll_up(pieces, True),
                             "needs": [], "guide": None, "pieces": pieces})
     return out

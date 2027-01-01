@@ -80,7 +80,7 @@ a secret, a scheduled task and so on) and how each piece is checked; its opening
 comment explains the fields. Add a component or a piece there, never in the page. Names
 match the ACSI Kit's own lists (`bootstrap/lib/common.sh`), and each component links
 to the kit page that says how to set it up. Scheduled tasks in your
-`config/routines.json` that no component names show under "Your own tasks".
+`config/routines.json` that no component names show under "Your other scheduled tasks".
 
 The tab says what is set up, and a part can be set up while its work is switched off.
 So a component whose work depends on the eval mode (`evals/on-demand.yml`) has one
