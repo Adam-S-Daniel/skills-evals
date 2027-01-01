@@ -37,7 +37,7 @@ The private page has four tabs and opens on Today.
 |---|---|---|
 | Today | `#/needs` | A headline counting what waits on you (or "Nothing is waiting on you") and that list, one "Needs attention" table (a kind with more than 3 rows folds into one row whose title opens the whole set; every row links to its evidence), task health (problems only), this week's eval allowance, what Claude did on its own, what is coming up, the data times, and a link to the explorer's Changes page |
 | Activity | `#/activity` | What Claude did on its own, tasks with their cost, check-ins, the run console, live PRs and issues, saved eval runs, threads. A panel with no data is hidden |
-| Private use and cost | `#/private` | Cost and benefit, by week, development spend, "Building into decisive", use in every repo, why each model is in use, private skills |
+| Private use and cost | `#/private` | Cost and benefit, by week, development spend, "Do eval runs end in a verdict?", use in every repo, why each model is in use, private skills |
 | Setup | `#/setup` | Every component of the system in setup order, optional ones marked, with the pieces each needs and whether each is in place (see "The Setup tab") |
 
 A skill marked private also has its own page here (`#/skills/<name>`), with a
@@ -538,7 +538,7 @@ credential into a dump.
   development (`dev_usd`, `dev_points`, `dev_estimated`: project threads, kept out of every
   system figure), loop changes merged, real-work reach and owner messages. `verdicts` is the
   current count of decided skill and guidance verdicts, on the latest week only.
-- `cost_benefit_summary`: what the system used per decided verdict (allowance points, API
+- `cost_benefit_summary`: what ACSI used per verdict (allowance points, API
   credit dollars), scheduled tasks a week, decision yield, real-work reach, the Dec 15 bars
   (`bar_changes`, `bar_build`, and `bar_verdict` from Dec 16) and the display rates
   (`eval_usd_per_point`, `sched_usd_per_point`, `thread_usd_per_point`). Each row has a
