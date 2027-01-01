@@ -1,4 +1,4 @@
-# How the improvement loop itself has changed, for the explorer's Evolution
+# How ACSI itself has changed, for the explorer's Evolution
 # tab (scripts/evolution.py reads it; the page draws what it finds there).
 #
 # The weekly counts and the list of decision records are read from Git, so
@@ -31,7 +31,7 @@ eras:
   - from: 2026-03-01
     title: One page of rules, copied everywhere
     text: >-
-      The system began as one short page of rules for coding agents, copied
+      ACSI began as one short page of rules for coding agents, copied
       into every project each time it changed. Skills, each a page of
       instructions for one kind of task, joined a few at a time.
     events:
@@ -67,13 +67,13 @@ eras:
     text: >-
       The page had grown past the size one coding agent will read, and that
       agent cuts the rest off without a word. The stories around the rules
-      went and the rules stayed. The skills moved to a new public library.
+      went and the rules stayed. The skills moved to a new public registry.
     events:
       - date: 2026-09-14
         text: The shared page drops from about 8,900 words to about 3,600, with every rule kept.
         url: https://github.com/Adam-S-Daniel/_agent-guidance/commit/1eb224d4bedd6b970cc15d1a89c9b72a2adfb957
       - date: 2026-09-24
-        text: The new skills library opens, grouped by who a skill is for and where it can run.
+        text: The new skills registry opens, grouped by who a skill is for and where it can run.
         url: https://github.com/Adam-S-Daniel/adam-agentskills/blob/main/docs/decisions/0013-start-a-fresh-public-registry-grouped-by-audience-and-runtime.md
       - date: 2026-09-28
         text: The models that evals run on follow the models in real use, and update themselves.
@@ -102,7 +102,7 @@ eras:
   - from: 2026-11-01
     title: It runs on its own
     text: >-
-      Lessons turned into new skills and checks unprompted, and skills nobody
+      Lessons turned into new skills and hard checks unprompted, and skills nobody
       used began to leave. The shared page stopped being copied into every
       project and now loads once per working session.
     events:
@@ -175,7 +175,7 @@ loop:
       The loop's share is how much of one weekly usage limit it took. It counts
       eval runs, the short session that starts each one, improvement runs and
       the loop's own scheduled tasks, all estimated. It leaves out the owner's
-      own sessions building the system, scheduled tasks outside the loop, and
+      own sessions building ACSI, scheduled tasks outside the loop, and
       eval runs paid with API credit. Part of what improvement runs used was
       never recorded, so a week with many of them can read a little low. The
       Cost tab differs: it leaves out those starting sessions and improvement
@@ -197,7 +197,7 @@ dropped:
   - what: Scoring every skill and rule on a timer
     from: 2026-10-04
     to: 2026-12-29
-    why: No guidance section ever left because of an eval. Each cut followed a real problem.
+    why: No guidance section ever left because of an eval. Each removal followed a real problem.
     url: https://github.com/Adam-S-Daniel/skills-evals/blob/main/docs/decisions/0020-evals-run-only-when-needed.md
   - what: Rewriting skills automatically
     from: 2026-10-27
@@ -217,7 +217,7 @@ dropped:
   - what: Uploading skills to Claude as ZIP files
     from: null
     to: 2026-09-28
-    why: Claude can read them straight from the skills library, and an upload could not be deleted.
+    why: Claude can read them straight from the skills registry, and an upload could not be deleted.
     url: https://github.com/Adam-S-Daniel/adam-agentskills/blob/main/docs/decisions/0014-retire-the-account-zip-upload-channel.md
   - what: Keeping the story behind each rule beside it
     from: 2026-08-18
