@@ -54,7 +54,10 @@ export function checkWhy(m) {
   return blocked ? W.checkCiBlocked(fmtCount(blocked)) : W.checkNew;
 }
 
-/* The rows of the list, newest first: { kind, when, subject, why, pr, undo }.
+/* The rows of the list, newest first: { kind, when, subject, why, pr, undo, label, from }.
+   A skill or section carries its own `entry` (scripts/agent_made.py): one that
+   was moved, renamed or copied is listed on the day that happened, with a
+   `label` that says so, never as new (Adam, 2027-01-01); `from` links its history.
    A pull request listed twice (same address) shows once.
    The window is the last CHANGE_DAYS before the document; every removal is
    kept, so the removals-only view is the whole history. */
@@ -95,11 +98,10 @@ export function changeRows(doc) {
   const listedSkills = new Set(rows.filter((r) => r.kind === 'newSkill').map((r) => r.subject));
   for (const i of made) {
     if (!i || (i.origin !== 'agent' && i.origin !== 'loop') || typeof i.id !== 'string') continue;
-    const when = parseTime(i.created);
-    if (!(when >= since)) continue;
-    if (i.kind === 'check') rows.push({ kind: 'newCheck', when, subject: i.id, why: checkWhy(i.impact), pr: null, undo: null });
-    else if (i.kind === 'section') rows.push({ kind: 'newSection', when, subject: i.id, why: STRINGS.changeWhy.newSection, pr: null, undo: null });
-    else if (i.kind === 'skill' && !listedSkills.has(i.id)) rows.push({ kind: 'newSkill', when, subject: i.id, why: STRINGS.changeWhy.newSkill, pr: null, undo: null });
+    const e = i.entry || {}, when = parseTime(e.at || i.created), check = i.kind === 'check';
+    if (!(when >= since) || listedSkills.has(i.kind === 'skill' && i.id)) continue;
+    rows.push({ kind: check ? 'newCheck' : i.kind === 'skill' ? 'newSkill' : 'newSection', when, subject: i.id, pr: null, undo: null, label: e.label, from: e.url,
+      why: e.why || STRINGS.changeWhy.made(i.origin === 'loop') + (check ? '; ' + checkWhy(i.impact) : '.') });
   }
   return rows.sort((x, y) => (y.when - x.when) || (x.subject < y.subject ? -1 : x.subject > y.subject ? 1 : 0));
 }
@@ -118,10 +120,12 @@ export function byKey(rows, keyOf) {
 /* Days stay open until this many changes show; the rest fold away. */
 const OPEN_ROWS = 20;
 
-const changeItem = (r) => h('li', null,
-  h('span', null, STRINGS.changeKinds[r.kind] + ': ', r.subject ? navLink(hashFor(KIND_ROUTE[r.kind], r.subject), clean(r.subject)) : r.pr ? link(r.pr.url, clean(r.pr.title)) : STRINGS.noValue),
+/* What changed, linked: "New skill: name". */
+export const changeName = (r) => h('span', null, (r.label || STRINGS.changeKinds[r.kind]) + ': ',
+  r.subject ? navLink(hashFor(KIND_ROUTE[r.kind], r.subject), clean(r.subject)) : r.pr ? link(r.pr.url, clean(r.pr.title)) : STRINGS.noValue);
+const changeItem = (r) => h('li', null, changeName(r),
   h('span', { class: 'w' }, r.why, r.pr ? [' ', link(r.pr.url, clean(String(r.pr.repo).split('/').pop()) + ' #' + r.pr.number)] : null,
-    r.undo ? [r.pr ? ' \u00b7 ' : ' ', link(r.undo, STRINGS.changeUndo)] : null));
+    r.undo ? [r.pr ? ' \u00b7 ' : ' ', link(r.undo, STRINGS.changeUndo)] : null, r.from ? [' ', link(r.from, STRINGS.changeFrom)] : null));
 
 /* All or removals only; the two keep their own addresses. */
 function viewSwitch(removed) {

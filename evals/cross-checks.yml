@@ -378,3 +378,30 @@ checks:
     right:
       explorer: removed_skills[name=].name
     right_as: set
+
+  - id: older-item-shown-as-new
+    kind: agree
+    description: >-
+      No hard check, skill or guidance section may be shown as new when its own
+      history says it existed before: its creating commit says it moved, was
+      renamed, ported or copied, its name matches an older section or a removed
+      skill, its traced origin no longer applies, or only an edit's trailer dates
+      it. The reason for each is in the document's `agent_made.unexplained`. To
+      work the finding, trace the item and add its row to
+      evals/agent-made-origins.yml, or list it under `confirmed_new` there.
+    caught:
+      case: >-
+        The explorer listed pinning-github-actions as a new skill on Dec 29,
+        when it had moved out of the guidance and began as a skill in March.
+        Adam noticed on Jan 1.
+      ref: https://github.com/Adam-S-Daniel/adam-agentskills/commit/9e7466eba287
+      date: 2027-01-01
+    since: 2027-01-01
+    relation: subset
+    left:
+      explorer: agent_made.unexplained[].id
+    left_as: set
+    # Always empty: no removed skill has an empty name.
+    right:
+      explorer: removed_skills[name=].name
+    right_as: set

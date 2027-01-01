@@ -596,20 +596,20 @@ function buildStrings(you) {
   changeKinds: { newCheck: 'New hard check', newSkill: 'New skill', editSkill: 'Edited skill', removeSkill: 'Removed skill', removeSection: 'Removed guidance section',
     editGuidance: 'Edited guidance', newSection: 'New guidance section' },
   changeWhy: {
-    newSkill: 'Drafted from lessons in real sessions, then evaluated.',
+    newSkill: 'Drafted by the loop, then evaluated.',
     newSkillLessons: (n) => 'Drafted from ' + n + ' lessons in real sessions, then evaluated.',
     editSkill: 'The edit passed an eval it had not seen.',
     editGuidance: 'The edit passed its evals.',
     removeNoBenefit: 'Its eval runs showed no clear gain.',
     removeUnused: 'It was not used in real work.',
     removeSkill: 'Its eval runs showed no benefit, or it went unused.',
-    checkRan: (runs, blocked) => 'Added by an agent; it has run ' + runs + ' times and blocked ' + blocked + '.',
-    checkRanAtLeast: (runs, blocked) => 'Added by an agent; it has run at least ' + runs + ' times (CI runs are not counted) and blocked ' + blocked + '.',
-    checkCiBlocked: (blocked) => 'Added by an agent; it runs in CI, where runs are not counted, and has blocked ' + blocked + '.',
-    checkNew: 'Added by an agent; no run is recorded yet (CI runs are not counted).',
-    newSection: 'Added by an agent; its eval runs have not decided it yet.'
+    checkRan: (runs, blocked) => 'it has run ' + runs + ' times and blocked ' + blocked + '.',
+    checkRanAtLeast: (runs, blocked) => 'it has run at least ' + runs + ' times (CI runs are not counted) and blocked ' + blocked + '.',
+    checkCiBlocked: (blocked) => 'it runs in CI, where runs are not counted, and has blocked ' + blocked + '.',
+    checkNew: 'no run is recorded yet (CI runs are not counted).',
+    made: (loop) => 'Added by ' + (loop ? 'the loop' : 'an agent')
   },
-  changeUndo: 'Revert',
+  changeUndo: 'Revert', changeFrom: 'History',
 
   impactUseWeeks: 'Hard check runs and blocks by week',
   agentMade: 'Made by agents',

@@ -8,7 +8,7 @@ import { hookTile } from '../core/hooks.js';
 import { hashFor } from '../core/route.js';
 import { term } from '../core/terms.js';
 import { tile, srcTip, navLink, sourceTimes, TIME_KEYS, barHeight } from './bits.js';
-import { changeRows, KIND_ROUTE } from './changes.js';
+import { changeRows, changeName } from './changes.js';
 import { has } from '../core/util.js';
 
 /* A fold (shut by default) listing every dated source grouped by its display-zone
@@ -126,8 +126,7 @@ export function figures(doc, kinds) {
 export function latestChanges(doc, n) {
   const refMs = parseTime(doc.generated_at);
   const rows = changeRows(doc).slice(0, n);
-  return rows.length ? [h('ul', { class: 'feed' }, rows.map((r) => h('li', null,
-    h('span', null, STRINGS.changeKinds[r.kind] + ': ', r.subject ? navLink(hashFor(KIND_ROUTE[r.kind], r.subject), clean(r.subject)) : r.pr ? link(r.pr.url, clean(r.pr.title)) : STRINGS.noValue),
+  return rows.length ? [h('ul', { class: 'feed' }, rows.map((r) => h('li', null, changeName(r),
     h('span', { class: 't' }, fmtDay(r.when, refMs)), h('span', { class: 'w' }, r.why)))),
   h('p', { class: 'more' }, navLink(hashFor('changes'), STRINGS.frontAllChanges))] : null;
 }

@@ -1295,6 +1295,22 @@ await test('R3 recommendation 5: the changes list is the last 30 days, newest fi
   ok(!flat(renderRoute(CHDOC(), { name: 'changes', id: null }, {})).includes('ancient'), 'removed before the window: only in the removals-only view');
   eq(changeRows(doc({})).length, 0);
 });
+await test('2027-01-01: a moved or renamed item is never called new, and each skill and section says what its own entry says', () => {
+  const made = (id, kind, origin, more) => Object.assign({ kind, id, origin, created: '2026-11-08T00:00:00Z', impact: {} }, more);
+  const d = CHDOC(), url = 'https://github.com/o/r/issues/1';
+  d.agent_made.items = [
+    made('moved', 'skill', 'agent', { created: '2026-03-31T00:00:00Z', entry: { at: '2026-11-09T00:00:00Z', label: 'Moved into a skill', why: 'Moved here from the guidance.', url } }),
+    made('long-ago', 'skill', 'agent', { entry: { at: '2026-09-24T00:00:00Z', label: 'Copied skill', why: 'x', url: null } }),
+    made('bare', 'section', 'agent'), made('loop-check', 'check', 'loop')];
+  const by = Object.fromEntries(changeRows(d).filter((r) => !r.pr).map((r) => [r.subject, r]));
+  eq(by.moved.why, 'Moved here from the guidance.');
+  ok(!('long-ago' in by), 'listed on the day it arrived, not the day it was made');
+  eq(by.bare.why, 'Added by an agent.', 'a document with no entry claims nothing more');
+  ok(by['loop-check'].why.startsWith('Added by the loop; no run'), by['loop-check'].why);
+  const page = renderRoute(d, { name: 'changes', id: null }, {});
+  for (const t of [flat(page), flat(renderRoute(d, { name: 'summary', id: null }, {}))]) ok(t.includes('Moved into a skill: moved') && !t.includes('New skill: moved'), t.slice(0, 400));
+  eq(findAll(page, (n) => n.tag === 'a' && n.attrs.href === url).length, 1, 'the move links its history');
+});
 await test('R3 recommendation 5: the page shows the list by day with change, target, reason, pull request and undo, and removals only on #/changes/removed', () => {
   const t = flat(renderRoute(CHDOC(), { name: 'changes', id: null }, {}));
   for (const w of ['What the loop changed', 'Edited skill', 'New skill', 'Removed skill', 'New hard check', 'Removed guidance section', STRINGS.changeWhy.checkRan(12, 3).slice(0, 12), STRINGS.changeUndo, 'Nov 10', 'adam-agentskills #142', 'Revert']) ok(t.includes(w), w);
