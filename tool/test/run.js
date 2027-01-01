@@ -356,7 +356,7 @@ test('the gain range chart draws one row per cell, each range on the axis scale'
   const marks = byClass(n, 'mark');
   eq(marks.length, 2);
   ok(marks.every((m) => m.attrs.tabindex === 0 && m.attrs['data-tip-pos'] === 'below'), 'focusable targets below');
-  eq(marks[0].attrs['data-tip'], 'Claude Sonnet 5.5, task fetch-retry: gain +22 points so far; likely between +4 and +70. 5 of 40 eval runs.');
+  eq(marks[0].attrs['data-tip'], 'Claude Sonnet 5.5, task fetch-retry: gain +22 percentage points so far; likely between +4 and +70. 5 of 40 eval runs.');
 });
 test('the gain range chart marks 0 and the margin, labels the axis and colors by status', () => {
   const n = cv(withCells(twoCells));
@@ -468,7 +468,7 @@ test('the Skills table lists every tested skill once, best status first, then mo
   doc.usage = { from: '2026-09-07T00:00:00Z', to: '2026-10-31T16:37:13Z', sessions_scanned: 10, surface: 'local' };
   P.skillItems(doc).forEach((it, i) => { doc.skills.find((x) => x.name === it.name).usage = { invocations: i % 2 ? 0 : i + 3 }; });
   const page = P.buildPage(doc, 'skills', {});
-  eq(heads(page).join(','), 'Name,Status,Share of checks passed,Gain, points,Checks passed, with vs without,Uses,Use by,Next eval run');
+  eq(heads(page).join(','), 'Name,Status,Share of checks passed,Gain, percentage points,Checks passed, with vs without,Uses,Use by,Next eval run');
   const rows = tableRows(page);
   const items = P.skillItems(doc);
   eq(rows.length, items.length, 'one row per tested skill');
@@ -495,7 +495,7 @@ test('the Skills table lists every tested skill once, best status first, then mo
 });
 test('the Guidance table shows each section\'s size in words, not uses', () => {
   const page = P.buildPage(fixture, 'guidance', {});
-  eq(heads(page).join(','), 'Name,Status,Share of checks passed,Gain, points,Checks passed, with vs without,Words,Gain per 100 words,Next eval run');
+  eq(heads(page).join(','), 'Name,Status,Share of checks passed,Gain, percentage points,Checks passed, with vs without,Words,Gain per 100 words,Next eval run');
   eq(tableRows(page).length, P.sectionItems(fixture).length);
   ok(!P.findAll(page, (n) => n.attrs && n.attrs.class === 'cards').length, 'no card grid');
   // Gain per 100 words: in-situ gain points divided by the words shown, times 100; sorts by the number.
@@ -1103,7 +1103,7 @@ test('a judge row says from, to, the 0 to 10 scale and checks passed out of chec
 test('an objective row gives the share and the checks behind it, plus the judge scores when present', () => {
   const t = trendText({ measure: 'objective', previous: 0.75, current: 0.25, drop: 0.5, threshold: 0.15, noise: 0.05,
     counts: { with: { previous: win(36, 48, 7.5), current: win(12, 48, 6) }, without: null } });
-  ok(t.includes('Checks passed fell from 75% (36 of 48) in the earlier 4 eval runs to 25% (12 of 48) in the latest 4. An alert needs a drop of at least 15 percentage points that is also bigger than the usual variation from one eval run to the next (5 points). Judge score (0 to 10): 7.50 earlier, 6.00 lately.'), t);
+  ok(t.includes('Checks passed fell from 75% (36 of 48) in the earlier 4 eval runs to 25% (12 of 48) in the latest 4. An alert needs a drop of at least 15 percentage points that is also bigger than the usual variation from one eval run to the next (5). Judge score (0 to 10): 7.50 earlier, 6.00 lately.'), t);
   const bare = trendText({ measure: 'objective', previous: 0.75, current: 0.25, drop: 0.5, threshold: 0.15, noise: 0.05 });
   ok(trendText({ fixture: 'fx-one', measure: 'objective', previous: 0.75, current: 0.25, drop: 0.5, threshold: 0.15, noise: 0.05 }).includes('On eval fx-one, checks passed fell from 75% to 25%.'), 'lowercase after a fixture');
   ok(bare.includes('Checks passed fell from 75% to 25%.') && !bare.includes('36 of 48'), bare);
@@ -1302,7 +1302,7 @@ test('the weekly chart caps its axis at the second tallest bar and draws an outl
   eq(sc.top, 11, 'axis stops at the second tallest');
   eq(sc.cut.v, 498);
   const chart = P.weekChart(out, ['Local blocks', 'CI blocks'], 'a', 't', []);
-  const rects = P.findAll(chart, (n) => n.tag === 'rect' && n.attrs.fill === 'var(--s2)');
+  const rects = P.findAll(chart, (n) => n.tag === 'rect' && n.attrs.fill === 'var(--s3)');
   const heights = rects.map((r) => Number(r.attrs.height));
   ok(Math.max(...heights) > 90, 'the 11 CI blocks fill the axis: ' + heights);
   ok(Math.min(...heights) > 20, 'and the 3 are visibly tall: ' + heights);

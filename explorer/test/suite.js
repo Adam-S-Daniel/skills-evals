@@ -176,6 +176,11 @@ await test('the weekly chart break mark becomes an SVG-namespace element', () =>
   eq(poly.length, 1, 'one break mark');
   eq(poly[0].ns, 'http://www.w3.org/2000/svg');
 });
+await test('gray means "without the fix", so the weekly chart draws no series in it', () => {
+  const node = weekChart([{ label: 'w', a: 2, b: 3 }], ['Local blocks', 'CI blocks'], 'a', 't', []);
+  const fills = findAll(node, (n) => n.tag === 'rect' && /--s/.test(n.attrs.fill || '')).map((n) => n.attrs.fill);
+  eq(fills.join(), 'var(--s1),var(--s3)');
+});
 // --- dashboard adapter ---------------------------------------------------------
 // --- drawing errors are not file errors (the dashboard's Activity log, Dec 9) ---
 await test('a drawing error is reported as one, with its message, not as an unreadable file', () => {
@@ -2897,6 +2902,10 @@ await test('a story with an eval draws one square a trial, and every count it sh
   ok(!/[{}]/.test(t), 'no placeholder left');
   ok(t.indexOf('Eval') < t.indexOf('What an eval is.') && t.indexOf('What an eval is.') < t.indexOf('The task'), 'what an eval is comes first in its step');
   ok(byClass(node, 'rb').some((b) => b.attrs['aria-label'] === STRINGS.gainLine('41', '48', '12', '45')), 'the same pair as the range bar the other pages use');
+  const keys = (n) => byClass(n, 'rbkey').flatMap((k) => findAll(k, (i) => i.tag === 'i')).map((i) => (i.attrs || {}).class || 'with').join();
+  eq(keys(node), 'o,with', 'the key wears the bar\'s own colors');
+  const worse = storyDoc(); worse.tour.stories[0].eval.all.with = 2;
+  eq(keys(renderRoute(worse, { name: 'summary', id: 'links' }, {})), 'o,x', 'red when fewer passed with it');
 });
 await test('the switch is a pair of buttons that say which side shows, and it changes only that', () => {
   const node = storyPage('links');
@@ -2996,6 +3005,10 @@ await test('choosing a label says its rule under the filter', () => {
   self.closest = (q) => (q === '.seg' ? { nextElementSibling: said } : { querySelectorAll: () => [] });
   btn.attrs.onclick({ currentTarget: self });
   eq(said.textContent, STRINGS.chipRules.helps);
+  const bare = labelFilter([{ chip: 'helps' }, { chip: 'worse' }]);
+  eq(byClass(bare, 'rule').length, 0, 'a list with no rules leaves no empty line');
+  self.closest = () => ({ querySelectorAll: () => [] });
+  findAll(bare, (n) => n.tag === 'button')[1].attrs.onclick({ currentTarget: self });
 });
 await test('what base.css and strings.js mark @public stays out of the private page, which has no use for it', async () => {
   const priv = await buildPrivatePage(), pub = await buildPublicPage();

@@ -154,7 +154,7 @@ function nextCell(nt, refMs, verdict, removal) {
 /* The label filters above a list: one button per label the list holds, each
    with its count, and a line with the chosen label's rule. They hide rows
    already on the page, so nothing re-renders. */
-export function labelFilter(items, order = STRINGS.chipOrder, labels = STRINGS.chips, swatch = (k) => k, rules = {}) {
+export function labelFilter(items, order = STRINGS.chipOrder, labels = STRINGS.chips, swatch = (k) => k, rules = null) {
   const counts = {};
   items.forEach((i) => { counts[i.chip] = (counts[i.chip] || 0) + 1; });
   const keys = order.filter((k) => counts[k]);
@@ -162,13 +162,13 @@ export function labelFilter(items, order = STRINGS.chipOrder, labels = STRINGS.c
   const pick = (e) => {
     const b = e.currentTarget, k = b.getAttribute('data-k');
     b.parentNode.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
-    b.closest('.seg').nextElementSibling.textContent = rules[k] || '';
+    if (rules) b.closest('.seg').nextElementSibling.textContent = rules[k] || '';
     b.closest('section').querySelectorAll('tbody tr').forEach((tr) => { tr.hidden = !!k && tr.getAttribute('data-chip') !== k; });
   };
   const btn = (k, kids) => h('button', { type: 'button', 'data-k': k, 'aria-pressed': k ? 'false' : 'true', onclick: pick }, kids);
   return h('div', null, h('div', { class: 'seg', role: 'group', 'aria-label': STRINGS.filterLabel }, btn('', STRINGS.filterAll(items.length)),
     keys.map((k) => btn(k, [h('span', { class: 'sw ' + swatch(k), 'aria-hidden': 'true' }), labels[k] + ' ' + counts[k]]))),
-  h('p', { class: 'rule', 'aria-live': 'polite' }));
+  rules && h('p', { class: 'rule', 'aria-live': 'polite' }));
 }
 
 /* The filters and one sortable row per skill or section: what it is, its

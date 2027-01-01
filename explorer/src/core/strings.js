@@ -63,7 +63,7 @@ function buildStrings(you) {
   unusedLine: (n, t, from, to, cloudFrom) => n + ' of ' + t + ' evaluated skills were not used in ' + W.whose + ' real work from ' + from + ' to ' + to + (cloudFrom ? ' (cloud sessions counted from ' + cloudFrom + ').' : ' (cloud sessions are not counted yet).'),
   colShare: 'Share of checks passed', colWithWithout: 'Checks passed, with vs without', withWithout: (wp, wt, op, ot) => wp + ' of ' + wt + ' vs ' + op + ' of ' + ot,
   filterLabel: 'Show by status', filterAll: (n) => 'All ' + n,
-  colGain: 'Gain, points', colNext: 'Next eval run',
+  colGain: 'Gain, percentage points', colNext: 'Next eval run',
   sectionsHeading: 'Does each section earn its place?',
   colSize: 'Words', colPerKb: 'Gain per 100 words',
   noCards: 'Nothing has been evaluated yet.',
@@ -104,9 +104,9 @@ function buildStrings(you) {
   confRuns: (n, cap) => 'Eval runs that count toward a verdict, busiest model and task: ' + n + ' of ' + cap + '. Evaluation stops at ' + cap + ' eval runs.' + NO_CROSS,
   confPace: 'The eval run estimates project how fast certainty has grown per eval run so far; they are rough.',
   rangeAria: (n, margin) => 'The range the gain likely falls in, for ' + n + (n === 1 ? ' model and task' : ' models and tasks') + ', from \u2212100 to +100 percentage points. Keep needs a bar entirely right of 0; removal needs every counted bar entirely left of ' + (margin === null ? 'the margin (unknown)' : '+' + margin) + '.',
-  rangeAxis: 'Gain, points',
+  rangeAxis: 'Gain, percentage points',
   rangeRuns: 'Eval runs',
-  rangeTip: (model, task, gain, low, high, runs, counted) => model + (task ? ', task ' + task : '') + ': gain ' + gain + ' points so far; likely between ' + low + ' and ' + high + '. ' + runs + '.' + (counted ? '' : ' Not counted toward removal.'),
+  rangeTip: (model, task, gain, low, high, runs, counted) => model + (task ? ', task ' + task : '') + ': gain ' + gain + ' percentage points so far; likely between ' + low + ' and ' + high + '. ' + runs + '.' + (counted ? '' : ' Not counted toward removal.'),
   rangeTipRuns: (n, cap) => cap ? n + ' of ' + cap + ' eval runs' : n + (n === 1 ? ' eval run' : ' eval runs'),
   rangeWhat: 'Each bar is the range the gain likely falls in, for one model and task, in percentage points of checks passed; the dot is the gain measured so far.',
   rangeRule: (margin) => 'Keep: a bar entirely right of 0. Remove: every counted bar entirely left of ' + (margin === null ? 'the margin (unknown)' : '+' + margin) + '.',
@@ -163,7 +163,7 @@ function buildStrings(you) {
   pairTitle: 'Week to week on the same tasks: share of checks passed, all the guidance vs none',
   pairCaption: 'The mix of tasks changes each week, so a week\'s overall total can fall with no change in how much the guidance helps. Each panel compares two weeks on the tasks evaluated in both, each counted once.',
   pairOneWeek: 'Only one week has eval runs so far, so there is no earlier week to compare it with.',
-  pairShort: (then, now, shared) => then + ' points, then ' + now + ', on ' + (shared === 1 ? 'one shared task' : shared + ' shared tasks') + '.',
+  pairShort: (then, now, shared) => then + ' percentage points, then ' + now + ', on ' + (shared === 1 ? 'one shared task' : shared + ' shared tasks') + '.',
   pairHead: (from, to) => 'Week of ' + from + ' to week of ' + to,
   pairNone: 'No task was evaluated in both weeks, so these two weeks cannot be compared.',
   pairMix: (shared, dropped, added) => (shared === 1 ? 'One task' : shared + ' tasks') + ' evaluated in both weeks. ' + dropped + ' not evaluated again, ' + added + ' new.',
@@ -295,7 +295,7 @@ function buildStrings(you) {
   // Sentence pieces for a "Trending toward removal" row. The caller formats
   // every number and builds the sentence, so a term can be a button.
   trendJudgeNeeds: (thr, noise) => 'An alert needs a drop of at least ' + thr + ' on the 0 to 10 judge score scale that is also bigger than the usual variation from one eval run to the next (' + noise + ').',
-  trendChecksNeeds: (thr, noise) => 'An alert needs a drop of at least ' + thr + ' percentage points that is also bigger than the usual variation from one eval run to the next (' + noise + ' points).',
+  trendChecksNeeds: (thr, noise) => 'An alert needs a drop of at least ' + thr + ' percentage points that is also bigger than the usual variation from one eval run to the next (' + noise + ').',
   trendOf: (p, t) => p + ' of ' + t,
   trendModelSuffix: (m) => ' (' + m + ')',
   // #555: past events, worded from counts; `since` is the oldest counted fire.
