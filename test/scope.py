@@ -50,7 +50,7 @@ SELF = frozenset({"test/scope.py", "test/issues/test_issue_ci_scope.py"})
 def named_by(path: str, root: Path) -> set[str] | None:
     """The tracked files outside docs/ holding `path`'s file name; None when git cannot say."""
     found = subprocess.run(["git", "grep", "-lzF", "-e", Path(path).name, "--", ".", ":(exclude)docs/"],
-                           cwd=root, capture_output=True, text=True)
+                           cwd=root, capture_output=True, text=True, check=False)
     if found.returncode not in (0, 1):
         return None
     return {name for name in found.stdout.split("\0") if name} - {path}
