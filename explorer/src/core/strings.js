@@ -36,13 +36,7 @@ function buildStrings(you) {
   tableLabel: (labels) => 'Table: ' + labels,
   scheduledRun: 'Scheduled run',
 
-  howEvalHeading: 'How an eval works',
-  howEval: [
-    'A skill is a page of instructions Claude reads before one kind of task. The guidance is read at the start of every session, one section per topic. Claude drafts most of both from lessons in ' + W.whose + ' real work.',
-    'An eval gives Claude one small task many times, with the skill or section and without it. Fixed checks score each attempt, and a separate judge model scores it from 0 to 10. More checks passed with it means it helped; more trials make that easier to trust.',
-    'Every section costs reading in every session, so it is compared inside the rest of the guidance: all of it against all but that section. Near removal it also runs on its own.'
-  ],
-  glossaryHeading: 'Words used on these pages', labelsHeading: 'What the labels mean',
+  glossaryHeading: 'Words used on these pages',
 
   chips: {
     helps: 'Helps',
@@ -66,20 +60,14 @@ function buildStrings(you) {
 
   skillsHeading: 'Does each skill help?',
   purposeMissing: 'No description of what this skill is for was found.',
-  skillsNote: 'One row per evaluated skill, best-faring first. Open a name for everything measured about it.',
   unusedLine: (n, t, from, to, cloudFrom) => n + ' of ' + t + ' evaluated skills were not used in ' + W.whose + ' real work from ' + from + ' to ' + to + (cloudFrom ? ' (cloud sessions counted from ' + cloudFrom + ').' : ' (cloud sessions are not counted yet).'),
   colShare: 'Share of checks passed', colWithWithout: 'Checks passed, with vs without', withWithout: (wp, wt, op, ot) => wp + ' of ' + wt + ' vs ' + op + ' of ' + ot,
   filterLabel: 'Show by status', filterAll: (n) => 'All ' + n,
   colGain: 'Gain, points', colNext: 'Next eval run',
   sectionsHeading: 'Does each section earn its place?',
-  sectionsNote: 'One row per section, best-faring first. Open a name for everything measured about it.',
   colSize: 'Words', colPerKb: 'Gain per 100 words',
   noCards: 'Nothing has been evaluated yet.',
 
-  sentenceSkill: (m, a, b, c, d) => 'With this skill, ' + m + ' passed ' + a + ' of ' + b + ' checks; without it, ' + c + ' of ' + d + '.',
-  sentenceSection: (m, a, b, c, d) => 'With this section, ' + m + ' passed ' + a + ' of ' + b + ' checks; without it, ' + c + ' of ' + d + '.',
-  sentenceAblation: (e, f, g, h) => 'With all the guidance, ' + e + ' of ' + f + '; with all of it but this section, ' + g + ' of ' + h + '.',
-  sentenceWhole: (m, a, b, c, d) => 'With all the guidance, ' + m + ' passed ' + a + ' of ' + b + ' checks; with no guidance, ' + c + ' of ' + d + '.',
   aloneShown: 'Shown because the section is close to removal: if it still helps on its own, it gets shortened or merged instead of removed.',
   tried: (n, when) => n + (n === 1 ? ' trial' : ' trials') + ' in all, the last on ' + when + '.',
   notTried: 'No trials in the last ' + WINDOW_WEEKS + ' weeks.',
@@ -364,12 +352,9 @@ function buildStrings(you) {
   lessonNoValue: '\u2014',
   lessonIssueStatus: (n) => '#' + n,
 
-  engineersHeading: 'For engineers',
-  engineersSkills: 'Every skill eval run', engineersSections: 'Every guidance eval run',
   source: (repo, main, results) => 'Built from ' + repo + ' at ' + main + ', results at ' + results + '.',
   colName: 'Name', colFixture: 'Eval', colModel: 'Model', colWhen: 'When',
-  colWith: 'With', colWithout: 'Without', colSection: 'Section only', colNone: 'No guidance',
-  colFull: 'All the guidance', colAblated: 'All but this section', colVerdict: 'Decision and reason',
+  colWith: 'With', colWithout: 'Without',
   dataFile: (url) => 'Data file: ' + url + '.',
 
   failHeading: 'The results could not be shown',
@@ -412,10 +397,12 @@ function buildStrings(you) {
   gainLine: (wp, wt, op, ot) => wp + ' of ' + wt + ' checks passed with it, ' + op + ' of ' + ot + ' without.',
   countWith: (p, t) => p + ' of ' + t + ' with', countWithout: (p, t) => p + ' of ' + t + ' without',
   keyWith: 'Checks passed with it', keyWithout: 'Without it', keyWorse: 'Fewer passed with it',
+  /*@public*/
   fieldLine: (chip, wp, wt, op, ot) => chip + '. ' + wp + ' of ' + wt + ' checks passed with it, ' + op + ' of ' + ot + ' without.',
   fieldAria: (n) => n + ' evaluated skills and guidance sections, each with its share of checks passed without it and with it. Use the left and right arrow keys to move.',
   fieldHeading: 'What each skill and section adds',
   fieldNote: 'One column each. The hollow end is the share of checks Claude passed without it, the solid end the share it passed with it. Faint columns have no decision yet.',
+  /*@end*/
   navLabel: 'Sections',
   subNavLabel: 'Results',
   srcDoc: 'the results document',
@@ -468,9 +455,15 @@ function buildStrings(you) {
   guidanceNoRuns: 'No comparison runs in the window yet.',
   sectionsOf: (n) => n + ' sections.',
   sectionsBarAria: (n) => 'States of ' + n + ' guidance sections.',
-  frontHead: (w, o) => 'With its guidance, Claude passes ' + w + ' of checks. Without it, ' + o + '.',
+  /*@public*/
   frontHeadNone: 'What helps Claude do real work, and what does not',
   frontLead: 'Claude wrote most of these hard checks, skills and guidance itself, from mistakes in real work. Each is measured, then kept or cut.',
+  /*@end*/
+  /* The story view's own few words; the rest of its words come with the document (`tour`). */
+  story: { pick: 'Mistakes to follow', record: 'Where it is on record', fix: 'Read the whole fix', page: 'Everything measured about it', removal: 'See the removal', next: 'Next: ',
+    tries: (o, w) => 'Claude did this task ' + o + ' times without the fix and ' + w + ' times with it. Turn the fix on:', ends: [' without it', ' with it'], ticks: ['Passed', 'Missed'],
+    label: 'Its label in Results: ', marked: ' The marked one is from the story above.',
+    looked: 'Looked at', refused: 'One refused', rest: (n) => 'The bars leave out private repos, where it refused the other ' + n + '.' },
   frontLately: 'Latest changes', frontAllChanges: 'Every change',
   frontFigures: 'What the system is made of',
 
@@ -575,15 +568,6 @@ function buildStrings(you) {
   lessonsAboutNone: 'No lesson proposal names it.',
   verdictHeading: 'Decision and reason',
 
-  loopHeading: 'How the loop works',
-  loopStages: [
-    ['Signal', 'Real work leaves traces. A session goes wrong, someone corrects it, or CI turns red.'],
-    ['Proposal', 'A script spots repeated trouble. It proposes a hard check, a skill, an edit or an eval.'],
-    ['Eval', 'One task runs with the change and without it. Fixed checks and a judge score it.'],
-    ['Decision', 'A statistical test decides keep, change or remove. Nothing is kept on a hunch.'],
-    ['Merge or remove', 'A change merges once its checks pass. What stops helping is removed the same way.']
-  ],
-  loopStagesNote: 'Fixes are chosen in this order: a hard check first, then a skill, then guidance text, then a memory note.',
   fqHeading: 'Fixture requests',
   fqFold: (open) => 'Fixture requests (' + open + ' open)',
   fqNote: 'When an eval finds a target too easy to measure, the loop asks for harder evals, ideally rebuilt from real work. Each request is followed to the evals that ran.',
@@ -714,18 +698,20 @@ function onDemandStrings(base, you) {
     trendingNote: 'Expected: these targets scored worse in recent eval runs. ' + asked + ', and an eval result removes a target only when its eval was asked for. Nothing is needed from ' + obj + '.',
     settledNote: 'Already decided: a fall against a target\'s own earlier eval runs cannot reverse a verdict. ' + asked + ', so no re-check is planned. Nothing is needed from ' + obj + '.',
     trendingCols: Object.assign({}, base.trendingCols, { recheck: 'Next eval' }),
-    lessonWaiting: Object.assign({}, base.lessonWaiting, { 'skill-edit': 'Waiting: the loop revises a skill only when someone asks for a rewrite' }),
-    loopStages: base.loopStages.map((s) => (s[0] === 'Eval' ? [s[0], s[1] + ' An eval runs only when asked for.'] : s))
+    lessonWaiting: Object.assign({}, base.lessonWaiting, { 'skill-edit': 'Waiting: the loop revises a skill only when someone asks for a rewrite' })
   };
 }
 
-export const STRINGS = {};
+/* `S` in the public pages, whose names are not shortened: they write it some
+   700 times. Every module imports it as STRINGS. */
+const S = {};
+export { S as STRINGS };
 let voice = 'owner';
 let onDemand = false;
 function build() {
-  for (const k of Object.keys(STRINGS)) delete STRINGS[k];
-  Object.assign(STRINGS, buildStrings(voice === 'you'));
-  if (onDemand) Object.assign(STRINGS, onDemandStrings(STRINGS, voice === 'you'));
+  for (const k of Object.keys(S)) delete S[k];
+  Object.assign(S, buildStrings(voice === 'you'));
+  if (onDemand) Object.assign(S, onDemandStrings(S, voice === 'you'));
   useGlossVoice(voice, onDemand);
 }
 /* Switch every string to one voice: 'owner' (public, the default) or 'you'. */

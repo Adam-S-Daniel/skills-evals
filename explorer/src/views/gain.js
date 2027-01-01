@@ -29,7 +29,7 @@ export function rangeKey(withText, withoutText, noWorse) {
 /* The evaluated items of one list, most gained first. */
 export function fieldItems(items, subject) {
   return items.map((it) => ({ it, s: sharesOf(it.pooled.all, subject) })).filter((x) => x.s)
-    .map((x) => ({ id: x.it.id || x.it.name, name: subject === 'guidance' ? x.it.raw.heading || x.it.id : x.it.name, chip: x.it.chip, s: x.s, gain: (shareOf(x.s.w) - shareOf(x.s.o)) * 100, route: subject }))
+    .map((x) => ({ id: x.it.id || x.it.name, name: subject === 'guidance' ? String(x.it.raw.heading || x.it.id).replace(/`/g, '') : x.it.name, chip: x.it.chip, s: x.s, gain: (shareOf(x.s.w) - shareOf(x.s.o)) * 100, route: subject }))
     .sort((a, b) => b.gain - a.gain || (a.name < b.name ? -1 : 1));
 }
 
@@ -69,13 +69,13 @@ export function rove(e) {
 const lineOf = (r) => STRINGS.fieldLine(STRINGS.chips[r.chip], fmtCount(r.s.w.p), fmtCount(r.s.w.t), fmtCount(r.s.o.p), fmtCount(r.s.o.t));
 
 /* sets: [{ name, href, rows (fieldItems) }]. The picture and the line under
-   it that names the column pointed at; it opens on the largest
-   gain the loop has decided on. */
-export function gainField(sets) {
+   it that names the column pointed at; it opens on `at` (one of the rows), else on the
+   largest gain the loop has decided on. */
+export function gainField(sets, at) {
   const all = sets.flatMap((x) => x.rows);
   if (!all.length) return null;
   const decided = all.filter((r) => r.chip === 'helps');
-  const first = (decided.length ? decided : all).reduce((a, b) => (b.gain > a.gain ? b : a));
+  const first = at || (decided.length ? decided : all).reduce((a, b) => (b.gain > a.gain ? b : a));
   const col = (r) => {
     const a = shareOf(r.s.o), b = shareOf(r.s.w);
     return h('a', { class: 'col' + (b < a ? ' down' : '') + (OPEN.includes(r.chip) ? ' thin' : '') + (r === first ? ' on' : ''), href: hashFor(r.route, r.id), tabindex: r === first ? 0 : -1,

@@ -1,4 +1,4 @@
-/* Which models are measured, and why. */
+/* Which models are measured, and why: the foot of the Models list. */
 import { STRINGS } from '../core/strings.js';
 import { clean, friendlyModel } from '../core/format.js';
 import { h } from '../core/h.js';

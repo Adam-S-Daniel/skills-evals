@@ -124,6 +124,8 @@ function identifiersIn(js) {
 }
 /* A tree's text on one line; a table's head cells; many rows for a capped list. */
 const flat = (node) => textOf(node).replace(/\s+/g, ' ');
+/* A page without the word list at its foot, which names every term. */
+const aboveFoot = (node) => ({ ...node, children: node.children.filter((n) => !(n.attrs && n.attrs.class === 'foot')) });
 const rowsOfTable = (node, i) => findAll(node, (n) => n.tag === 'table')[i || 0];
 const headsOf = (t) => findAll(t, (n) => n.tag === 'th').map((th) => th.children.map(textOf).join('').trim());
 const manyPulls = (n) => Array.from({ length: n }, (_, i) => ({ repo: 'o/r', number: i + 1, title: 'T' + i, head_ref: 'b', state: i % 2 ? 'merged' : 'open', created_at: '2026-11-10T00:00:00Z',
@@ -291,7 +293,7 @@ await test('a regression alert is not a Needs attention row: it is trending towa
     previous: 7.5, current: 6.0000000000000009, drop: 1.5000000000000009, threshold: 1, noise: 0.472189541352795, text: 'x', url: 'https://github.com/example-owner/r/issues/5' }] });
   eq(attentionRows(fakeDash({}), d).length, 0, 'not an attention row');
   const t = textOf(renderRoute(d, { name: 'changes', id: null }, { ext: makeExt(fakeDash({})) }));
-  ok(!textOf(renderRoute(d, { name: 'needs', id: null }, { ext: makeExt(fakeDash({})) })).includes(STRINGS.trendingHeading), 'Needs you no longer repeats it');
+  ok(!textOf(aboveFoot(renderRoute(d, { name: 'needs', id: null }, { ext: makeExt(fakeDash({})) }))).includes(STRINGS.trendingHeading), 'Needs you no longer repeats it');
   ok(t.includes(STRINGS.trendingHeading) && /fell from 7\.50 to 6\.00, a drop of 1\.50\.\s+An alert needs a drop of at least 1\.00/.test(t.replace(/\s+/g, ' ')), t);
   ok(!/\d\.\d{3,}/.test(t), 'no long decimal on the page: ' + t);
 });
@@ -348,7 +350,7 @@ await test('the allowance and routine health come from their datasets', () => {
   }
 });
 await test('the private build has seven groups, Today first, and speaks to "you"', () => {
-  eq(GROUPS.join(','), 'needs,results,changes,evolution,spend,activity,method');
+  eq(GROUPS.join(','), 'needs,method,results,changes,evolution,spend,activity');
   const dash = fakeDash({ waiting: okData([{ id: 'w1', item: 'Approve the example hook', where: 'example-owner/r', link: 'https://github.com/example-owner/r/pull/3', since: '2026-10-30T00:00:00Z' }]) });
   useVoice('you');
   try {
@@ -1148,7 +1150,7 @@ await test('a routine that has not run yet is left out of the on-time count, not
   ok(none.includes('0 of 0 routines healthy; 0 late, failing or to check; 1 not run yet'), none);
 });
 await test('R3 recommendation 3: with nothing waiting and every routine on time, Today says so, in order, and lists no healthy routine', () => {
-  const node = needsPage(needsDash());
+  const node = aboveFoot(needsPage(needsDash()));
   const t = flat(node);
   eq(flat(findAll(node, (n) => n.tag === 'h1')[0]).trim(), 'Nothing is waiting on you.');
   eq(findAll(node, (n) => n.tag === 'mark').length, 0, 'nothing is marked yellow');
@@ -1176,7 +1178,7 @@ await test('R3 recommendation 3: a late routine reads as a problem outside any f
   ok(!unknown.includes('routines healthy'), 'no routine data is not a healthy loop');
 });
 await test('R3 recommendation 3: an empty address opens Needs you in the private build only', () => {
-  const priv = GROUPS, pub = ['summary', 'results', 'changes', 'spend', 'activity', 'method'];
+  const priv = GROUPS, pub = ['summary', 'results', 'changes', 'spend', 'activity'];
   eq(parseRoute('', '', priv, 'needs').name, 'needs');
   eq(parseRoute('', '', pub, 'needs').name, 'summary');
   eq(parseRoute('#/summary', '', priv, 'needs').name, 'needs', 'the dashboard has no Summary: an old link opens Today');
@@ -1305,10 +1307,8 @@ await test('R3 recommendation 5: the private build adds its live merged pull req
   eq(makeExt(fakeDash({})).changePulls().length, 0);
   ok(flat(renderRoute(CHDOC(), { name: 'changes', id: null }, { ext })).includes('live-only'));
 });
-await test('R2 and R7: the stage text lives on How the evals work; Changes holds the one trending table and Needs you none', () => {
-  const stage = STRINGS.loopStages[0][1];
-  ok(flat(renderRoute(doc(), { name: 'method', id: null }, {})).includes(stage), 'on How the evals work');
-  ok(!flat(renderRoute(doc(), { name: 'changes', id: null }, {})).includes(stage), 'not on Changes');
+await test('R2 and R7: the stages are told by a story, not listed; Changes holds the one trending table and Needs you none', () => {
+  ok(!('loopStages' in STRINGS) && !('howEval' in STRINGS) && !('engineersHeading' in STRINGS), 'the How it works page\'s own text is gone');
   ok(!('loopPrsHeading' in STRINGS) && !('removedHeading' in STRINGS), 'the removed panels\' strings are gone');
 });
 await test('R4 and R5: Spend and use has no pull-request-by-week panel and no red CI panel, public or private', () => {
@@ -1570,7 +1570,7 @@ await test('recommendation 19: every route of the old six groups still opens a p
     ok(textOf(renderRoute(doc(), r, { ext: makeExt(fakeDash({})) })).length > 0, hash + ' renders');
   }
   eq(ROUTE_GROUPS.results.join(','), 'hooks,skills,guidance,models');
-  eq(ROUTE_GROUPS.method.join(','), 'method', 'How it works is its own tab');
+  eq(ROUTE_GROUPS.method.join(','), 'method', 'How it works is its own tab on the private page');
   ok(!Object.values(ROUTE_GROUPS).some((g) => g.includes('removed')), 'Removed is no route');
   eq(textOf(renderRoute(doc(), { name: 'hooks', id: null }, {})).includes('Removed'), false, 'no Removed sub-tab');
   const tabs = findAll(renderRoute(doc(), { name: 'hooks', id: null }, {}), (n) => n.tag === 'a' && /^sub-/.test(n.attrs.id || '')).map((n) => n.attrs.id);
@@ -2282,8 +2282,9 @@ await test('Needs you: every row links to its evidence, a folded row while still
 });
 await test('Folds swap their label on open in every build', async () => {
   const rules = ['details[open] > summary > .fold-open { display: inline; }', '.ex details > summary > .fold-open, .ex details[open] > summary > .fold-shut { display: none; }'];
-  // Every page ships its stylesheet compacted; the private one writes the .ex prefix once.
-  for (const [html, form] of [[await buildPublicPage(), compactCss], [await buildPrivatePage(), (r) => compactCss(r).replaceAll('.ex ', '& ')], [await buildArtifactPage(), compactCss]]) {
+  // Every page ships its stylesheet compacted, with the .ex prefix written once.
+  const form = (r) => compactCss(r).replaceAll('.ex ', '& ');
+  for (const html of [await buildPublicPage(), await buildPrivatePage(), await buildArtifactPage()]) {
     ok(rules.every((r) => html.includes(form(r))), 'the swap rules ship');
   }
 });
@@ -2850,11 +2851,140 @@ await test('only the public builds carry the front page: the private page opens 
   eq([PUBLIC_INPUTS, ARTIFACT_INPUTS, PRIVATE_INPUTS].map((x) => x.has(front)).join(','), 'true,true,false');
   for (const x of [PUBLIC_INPUTS, ARTIFACT_INPUTS, PRIVATE_INPUTS]) ok(x.has('src/views/pairs.js'), 'every build has the Models list');
 });
-await test('the private page writes the shared prefix once and keeps every rule', () => {
+await test('every page writes the shared prefix once and keeps every rule', () => {
   const css = '.ex a,.ex b>.ex-c{color:red}@media print{.ex i{margin:0}}.host{x:y}.ex.dark u{c:d}';
   const nested = nestScope(css, '.ex');
   ok(nested.split('.ex ').length - 1 === 0 && nested.length <= css.length + 8, nested);
   for (const part of ['a,', '{color:red}', 'i{margin:0}', '.host{x:y}', 'u{c:d}']) ok(nested.includes(part), part + ' in ' + nested);
+});
+
+// --- the front page's stories (views/story.js, doc.tour) ------------------------
+const TOUR_WORDS = { head: 'Mistakes become fixes. Only good ones stay.', lead: 'Pick one.', steps: ['Mistake', 'Fix', 'Eval', 'Verdict'], check_step: 'Does it work?',
+  task: 'The task', without: 'Without the fix', with: 'With the fix', replied: 'What it replied', attempts: 'Each square is one attempt.',
+  across: 'One of {tasks} tasks: {with} of {total} with the fix, {without} of {total_without} without.',
+  field: 'Every skill and section', kinds_head: 'Three kinds', kinds_note: 'In this order.', models_head: 'Newer models',
+  kinds: { check: { name: 'Hard check', text: 'It refuses.' }, skill: { name: 'Skill', text: 'It is opened.' }, guidance: { name: 'Guidance', text: 'It is read.' } },
+  kept: 'kept', removed: 'removed', pages: { results: 'Which fixes work?', changes: 'What changed?', evolution: 'How did it change?', spend: 'What does it cost?', activity: 'What ran?' } };
+const storyDoc = (over) => {
+  const base = { mistake: { date: '2026-08-29', text: 'It went wrong.', quote: 'Link to it please.', url: 'https://github.com/o/r/commit/a' },
+    fix: { date: null, text: null, quote: 'Link it.', url: 'https://github.com/o/r/blob/main/x.md' }, eval: null, before: null, after: null, verdict: 'It stays.', removal_url: null };
+  const stories = [
+    { ...base, id: 'links', tab: 'No links', kind: 'skill', subject: 'demo-skill', outcome: 'kept', eval: { fixture: 'fx', prompt: 'Write `a` update.', attempts: 8, attempts_without: 7,
+      checks: [{ id: 'small', label: 'Small gain', with: 6, without: 5 }, { id: 'big', label: 'Big gain', with: 8, without: 1, of_without: 6 }], tasks: 3,
+      all: { with: 41, without: 12, total: 48, total_without: 45 }, replies: null } },
+    { ...base, id: 'upload', tab: 'Empty upload', kind: 'check', subject: 'c1', outcome: 'kept', mistake: { ...base.mistake, quote: null },
+      before: { section: 'demo-section', text: 'The note alone: {with} of {total}, and {without} of {total_without}.', with: 20, without: 19, total: 30, total_without: 31 },
+      after: 'It looked at {runs} uploads and refused {blocked}.' },
+    { ...base, id: 'gone', tab: 'No help', kind: 'skill', subject: 'left-long-ago', outcome: 'removed', removal_url: 'https://github.com/o/r/pull/9',
+      eval: { fixture: 'fy', prompt: 'Do it.', attempts: 4, attempts_without: 4, checks: [{ id: 'one', label: 'Only check', with: 4, without: 4 }], tasks: 1, all: { with: 4, without: 4, total: 4, total_without: 4 }, replies: null } }];
+  return Object.assign(ET_DOC(), { skills: [{ name: 'demo-skill', status: 'covered', runs: [] }], tour: { words: TOUR_WORDS, stories } }, over);
+};
+const byClass = (node, c) => findAll(node, (n) => n.attrs && typeof n.attrs.class === 'string' && n.attrs.class.split(' ').includes(c));
+const storyPage = (id, over, name = 'summary', o = {}) => renderRoute(storyDoc(over), { name, id }, o);
+const squaresOf = (node) => byClass(node, 'sqs').map((s) => s.children.filter((i) => i.attrs.class === 'on').length + '/' + s.children.length);
+
+await test('a story with an eval draws one square an attempt, and every count it shows is the data\'s', () => {
+  const node = storyPage('links'), t = flat(node);
+  const arms = byClass(node, 'arm');
+  eq(arms.map((a) => a.attrs['data-k'] + ':' + squaresOf(a).join(',')).join(' '), 'without:1/6,5/7 with:8/8,6/8', 'the biggest gain first, each side out of its own attempts');
+  for (const a of arms) for (const li of findAll(a, (n) => n.tag === 'li')) {
+    const sq = byClass(li, 'sqs')[0], said = sq.attrs['aria-label'];
+    eq(said.split(' of ').join('/'), squaresOf(li)[0], 'the words match the squares: ' + said);
+    ok(flat({ ...li, children: li.children.filter((c) => c !== sq) }).includes(said), 'and the count is written out beside them');
+  }
+  ok(t.includes('One of 3 tasks: 41 of 48 with the fix, 12 of 45 without.'), 'every task pooled: ' + t);
+  ok(!/[{}]/.test(t), 'no placeholder left');
+  ok(byClass(node, 'rb').some((b) => b.attrs['aria-label'] === STRINGS.gainLine('41', '48', '12', '45')), 'the same pair as the range bar the other pages use');
+});
+await test('the switch is a pair of buttons that say which side shows, and it changes only that', () => {
+  const node = storyPage('links');
+  const tog = byClass(node, 'tog')[0], btns = findAll(tog, (n) => n.tag === 'button');
+  eq(tog.attrs.role + ' ' + tog.attrs['aria-label'], 'group Eval');
+  eq(btns.map((b) => b.attrs.type + ':' + b.attrs['data-k'] + ':' + b.attrs['aria-pressed']).join(), 'button:without:true,button:with:false', 'it opens without the fix');
+  eq(byClass(node, 'arm').map((a) => a.attrs.class).join(), 'arm without,arm with off', 'both sides are in the page');
+  const el = (k) => { const at = { 'data-k': k }; return { at, off: null, getAttribute: (n) => at[n], setAttribute: (n, v) => { at[n] = v; }, classList: { toggle(c, on) { el[k] = c + on; } } }; };
+  const live = [el('without'), el('with')], arms = [el('without'), el('with')];
+  const box = { querySelectorAll: (q) => (/button/.test(q) ? live : arms) };
+  live[1].closest = () => box;
+  btns[1].attrs.onclick({ currentTarget: live[1] });
+  eq(live.map((b) => b.at['aria-pressed']).join(), 'false,true', 'pressing "with" turns it on');
+  eq(el.without + ' ' + el.with, 'offtrue offfalse', 'and shows its side');
+});
+await test('a hard check\'s story has no switch: the note it replaced, then each week and each refusal', () => {
+  const node = storyPage('upload'), t = flat(node);
+  eq(byClass(node, 'tog').length + byClass(node, 'arm').length, 0, 'no eval, no switch');
+  ok(t.includes('The note alone: 20 of 30, and 19 of 31.') && t.includes('It looked at 14 uploads and refused 3.'), t);
+  eq(byClass(node, 'looks').map((w) => squaresOf(w).join()).join(), '2/2,1/1', 'one square for each refusal, oldest week first');
+  eq(byClass(node, 'looks')[0].attrs['aria-label'], 'Nov 2: ' + STRINGS.blockedOf('2', '9') + ', Nov 9: ' + STRINGS.blockedOf('1', '5'));
+  const more = storyDoc(); more.hooks.checks[0].window_totals = { invocations: 40, blocked: 7 };
+  ok(flat(renderRoute(more, { name: 'summary', id: 'upload' }, {})).includes(STRINGS.story.rest(4).trim()), 'refusals the weeks leave out are owned up to');
+});
+await test('weekly bars are drawn in proportion to their counts', () => {
+  const px = (node) => byClass(node, 'wb').map((n) => Number(/height:(\d+)px/.exec(n.attrs.style)[1]));
+  eq(px(byClass(storyPage('upload'), 'looks')[0]).join(), '58,33', '9 and 5 looked at');
+  const d = storyDoc(); d.hooks.totals = { local: [['2026-10-19', 58], ['2026-10-26', 26], ['2026-11-02', 19]].map(([week, blocked]) => ({ week, invocations: 99, blocked })), ci: [] };
+  const tile = byClass(renderRoute(d, { name: 'summary', id: null }, {}), 'weekbars').find((n) => !/looks/.test(n.attrs.class));
+  const bars = px(tile).filter((n) => n > 0);
+  eq(bars.join(), '58,26,19', 'the front page tile too, where the three were once drawn the same height');
+});
+await test('a story whose target has left links to its removal, and one whose target is here to its page', () => {
+  const gone = hrefSet(hrefsIn(storyPage('gone'))), here = hrefSet(hrefsIn(storyPage('links')));
+  ok(gone.has('https://github.com/o/r/pull/9') && !gone.has('#/skills/left-long-ago'), 'no link to a page that is not there');
+  ok(here.has('#/skills/demo-skill') && hrefSet(hrefsIn(storyPage('upload'))).has('#/hooks/c1'));
+  ok(flat(storyPage('gone')).includes(STRINGS.gainLine('4', '4', '4', '4')), 'one task: the count is said plainly, not as one of 1 tasks');
+});
+await test('replies, when the data has them, sit over their marks; null draws the counts alone', () => {
+  const d = storyDoc();
+  eq(byClass(renderRoute(d, { name: 'summary', id: 'links' }, {}), 'tick').length, 0);
+  d.tour.stories[0].eval.replies = { date: '2026-12-01', model: 'claude-opus-5-5', without: { text: 'Waiting on a review.', passed: ['small'] }, with: { text: 'See https://github.com/o/r/pull/44 first.', passed: ['small', 'big'] } };
+  const arms = byClass(renderRoute(d, { name: 'summary', id: 'links' }, {}), 'arm');
+  eq(arms.map((a) => byClass(a, 'tick').map((n) => n.attrs['aria-label']).join('+')).join(' '), 'Missed+Passed Passed+Passed', 'a mark for each check, said in words');
+  ok(flat(arms[0]).includes('Waiting on a review.') && flat(arms[0]).includes('What it replied (Claude Opus 5.5)'), flat(arms[0]));
+  eq(findAll(arms[1], (n) => n.tag === 'code').map((n) => flat(n).trim()).join(), 'https://github.com/o/r/pull/44', 'an address in it stands out');
+});
+await test('the address names the story: an unknown one opens the first, and the picker marks the one shown', () => {
+  const now = (node) => findAll(node, (n) => n.tag === 'a' && n.attrs['aria-current'] === 'true').map((n) => n.attrs.id + ' ' + n.attrs.href).join();
+  eq(now(storyPage('gone')), 'pick-gone #/summary/gone');
+  for (const id of [null, 'no-such-story']) eq(now(storyPage(id)), 'pick-links #/summary/links', String(id));
+  eq(now(storyPage('upload', {}, 'method')), 'pick-upload #/method/upload', 'on the private tab its links stay on that tab');
+  eq(byClass(storyPage('gone'), 'next').map((n) => hrefsIn(n).join()).join(), '#/summary/links', 'the last leads back to the first');
+  const pub = ['summary', 'results', 'changes', 'evolution', 'spend', 'activity'];
+  eq(JSON.stringify(parseRoute('#/summary/gone', '', pub)), '{"name":"summary","id":"gone"}');
+  for (const hash of ['#/method', '#/method/gone']) eq(JSON.stringify(parseRoute(hash, '', pub)), '{"name":"summary","id":null}', hash + ' on the public page, which has no such tab');
+  eq(JSON.stringify(parseRoute('#/method/gone', '', GROUPS, 'needs')), '{"name":"method","id":"gone"}');
+});
+await test('a document with no tour still draws a front page and a How it works tab', () => {
+  for (const over of [{ tour: undefined }, { tour: null }, { tour: { words: TOUR_WORDS, stories: [] } }]) {
+    const node = storyPage(null, over), t = flat(node);
+    eq(flat(findAll(node, (n) => n.tag === 'h1')[0]).replace(/ ([,.])/g, '$1').trim(), STRINGS.frontHeadNone);
+    ok(t.includes(STRINGS.frontLead) && t.includes(STRINGS.fieldHeading) && t.includes(STRINGS.frontFigures), t);
+    eq(byClass(node, 'picks').length + byClass(node, 'steps').length, 0, 'no empty picker');
+    ok(byClass(storyPage(null, over, 'method'), 'tiles').length === 1, 'the private tab falls back to the three figures');
+  }
+});
+await test('each page opens with the question it answers and ends with the word list', () => {
+  for (const [name, lead] of [['skills', 'results'], ['models', 'results'], ['changes', 'changes'], ['evolution', 'evolution'], ['spend', 'spend'], ['activity', 'activity']]) {
+    ok(byClass(storyPage(null, {}, name), 'lead').map((n) => flat(n).trim()).includes(TOUR_WORDS.pages[lead]), name);
+  }
+  for (const [name, id] of ET_ROUTES.concat([['evolution', null], ['needs', null]])) {
+    const feet = byClass(storyPage(id, {}, name), 'foot');
+    eq(feet.length, 1, name); ok(flat(feet[0]).includes(STRINGS.glossaryHeading), name + ' has the word list');
+  }
+});
+await test('choosing a label says its rule under the filter', () => {
+  const node = labelFilter([{ chip: 'helps' }, { chip: 'worse' }], undefined, undefined, undefined, STRINGS.chipRules);
+  const line = byClass(node, 'rule')[0];
+  eq(line.attrs['aria-live'] + '|' + flat(line), 'polite|', 'silent until one is chosen');
+  const btn = findAll(node, (n) => n.tag === 'button')[1], said = {}, self = { getAttribute: () => 'helps', setAttribute() {} };
+  self.parentNode = { querySelectorAll: () => [self] };
+  self.closest = (q) => (q === '.seg' ? { nextElementSibling: said } : { querySelectorAll: () => [] });
+  btn.attrs.onclick({ currentTarget: self });
+  eq(said.textContent, STRINGS.chipRules.helps);
+});
+await test('what base.css and strings.js mark @public stays out of the private page, which has no use for it', async () => {
+  const priv = await buildPrivatePage(), pub = await buildPublicPage();
+  for (const p of [STRINGS.frontHeadNone, STRINGS.fieldHeading, '.field a.col']) ok(pub.includes(p) && !priv.includes(p), p);
+  ok(!/\.field(Line|Aria|Heading|Note)\b|\.front(HeadNone|Lead)\b|@(public|end)\b/.test(priv), 'and nothing there asks for it');
 });
 for (const f of failures) console.log('FAIL ' + f);
 console.log(passed + ' passed, ' + failures.length + ' failed');

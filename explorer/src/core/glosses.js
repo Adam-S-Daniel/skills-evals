@@ -14,7 +14,6 @@ export const TERMS = {};
 function buildTerms(you, onDemand) {
   const whose = you ? 'your' : 'the owner\'s', sets = you ? 'You set' : 'The owner sets';
   return {
-  skill: { label: 'Skill', text: 'A page of instructions Claude reads before a certain kind of task. The improvement loop evaluates each skill and keeps, revises or removes it by the results.' },
   section: { label: 'Guidance section', text: 'One topic, under its own heading, in the guidance Claude reads at the start of every working session on ' + whose + ' projects.' },
   subject: { label: 'Target', text: 'What is being measured: a hard check, a skill or a guidance section.' },
   eval: { label: 'Eval', text: 'One fixed task (the fixture) plus the checks that score it.' },
@@ -30,24 +29,17 @@ function buildTerms(you, onDemand) {
   verdict: { label: 'Verdict', text: 'The improvement loop\'s decision about a target: keep it, remove it, or not decided yet. The colored status label shows it.' },
   fire: { label: 'Fire', text: 'One scheduled start of an eval run: the loop launches an eval run of one target on one model. Its results should come back to the results branch within 2 hours.' },
   sweep: { label: 'Sweep', text: 'A group of fires with no results that started within an hour of each other. A sweep usually means one outage rather than separate failures.' },
-  decisive: { label: 'Decisive', text: 'An eval run that counted toward the point where its model-and-eval comparison reached a keep-or-remove decision.' },
-  building: { label: 'Building', text: 'An eval run that counts toward a model-and-eval comparison which has not reached a decision yet.' },
-  stranded: { label: 'Stranded', text: 'A usable eval run that a change to the text, eval or model dropped before its comparison reached a decision.' },
-  gain: { label: 'Gain', text: 'Checks passed with the target minus checks passed without it, as a share of all checks. Plus means it helped.' },
-  advantage: { label: 'Advantage', text: 'The average score with the target minus the average score without it, on a scale from 0 to 1. Plus means it helped.' },
   trending: { label: 'Trending toward removal', text: 'Recent eval runs score below the eval runs before them, or the target stopped beating the arm without it. This is expected and the system acts on it: if the trend holds, the loop removes the target automatically.' },
-  blockedHooks: { label: 'Blocked', text: 'A check refused a commit or push (in a local git hook on a computer), or failed a pull request check in CI.' },
   points: { label: 'Points', text: 'Percent of the weekly Max allowance; \u2248 marks points converted from dollars.' },
   models: { label: 'Roster', text: 'The models the evals run on, and the judge that scores them.' },
   loop: { label: 'Improvement loop', text: 'The automated system that runs these evals' + (onDemand ? ' when they are asked for' : ' on a schedule') + ', keeps the changes that measurably help and removes what doesn\'t. ' + sets + ' its thresholds and budget.' },
   ablation: { label: 'Ablation', text: 'Running with all the guidance except one section, to see whether it still makes a difference.' }
   };
 }
-/* The terms the method page lists, in reading order. */
+/* The terms the word list at every page's foot holds, in reading order. */
 export const GLOSSARY = ['eval', 'fixture', 'arm', 'trial', 'run', 'fire', 'sweep', 'subject', 'judge', 'check', 'points', 'models', 'loop', 'trending', 'section', 'ablation'];
 /* The terms that differ while evals run only when asked for. */
 const ON_DEMAND_TERMS = {
-  skill: { label: 'Skill', text: 'A page of instructions Claude reads before a certain kind of task. An eval of it runs only when someone asks for one, and the loop keeps, revises or removes it by the results.' },
   trending: { label: 'Trending toward removal', text: 'Recent eval runs score below the eval runs before them, or the target stopped beating the arm without it. Evals run only when asked for, and an eval result removes a target only when its eval was asked for.' }
 };
 export function useGlossVoice(v, onDemand) {

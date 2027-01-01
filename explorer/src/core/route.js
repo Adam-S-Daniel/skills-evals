@@ -1,11 +1,13 @@
-/* Hash routes, the same in both builds: #/summary, #/needs, #/changes,
-   #/changes/removed, #/hooks, #/hooks/<check>, #/skills, #/skills/<name>,
-   #/guidance, #/guidance/<id>, #/models, #/evolution, #/method, #/spend, #/activity.
-   The private build's front page is #/needs, so there #/summary opens it. */
+/* Hash routes, the same in both builds: #/summary, #/summary/<story>, #/needs,
+   #/changes, #/changes/removed, #/hooks, #/hooks/<check>, #/skills, #/skills/<name>,
+   #/guidance, #/guidance/<id>, #/models, #/evolution, #/spend, #/activity.
+   The private build's front page is #/needs, so there #/summary opens it, and
+   its stories are #/method and #/method/<story>; the public build has no such
+   tab, so #/method opens its front page. */
 import { has } from './util.js';
 
-/* Each top-level group and the routes it holds. `needs` exists only in the
-   private build; the public entry leaves it out of its group list. The first
+/* Each top-level group and the routes it holds. `needs` and `method` exist only
+   in the private build; the public entry leaves them out of its group list. The first
    route of a group is where its tab leads. */
 export const GROUPS = {
   summary: ['summary'],
@@ -27,6 +29,8 @@ export const ALIASES = { loop: { name: 'changes', id: null }, impact: { name: 's
 /* The filters the changes list takes as its id. */
 export const CHANGE_FILTERS = ['removed'];
 export const SUBJECT_ROUTES = ['hooks', 'skills', 'guidance'];
+/* The routes whose id is a story of the front page (views/story.js). */
+export const STORY_ROUTES = ['summary', 'method'];
 
 export function groupOf(name) {
   for (const g of Object.keys(GROUPS)) if (GROUPS[g].includes(name)) return g;
@@ -62,7 +66,7 @@ export function parseRoute(hash, search, groups, home) {
   let id = null;
   if (m[2] && SUBJECT_ROUTES.includes(name)) {
     try { id = decodeURIComponent(m[2]); } catch (e) { id = null; }
-  } else if (m[2] && name === 'changes' && CHANGE_FILTERS.includes(m[2])) id = m[2];
+  } else if (m[2] && (STORY_ROUTES.includes(name) || name === 'changes' && CHANGE_FILTERS.includes(m[2]))) id = m[2];
   return { name, id };
 }
 
