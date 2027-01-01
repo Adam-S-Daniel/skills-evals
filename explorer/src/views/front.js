@@ -31,7 +31,7 @@ export function summaryView(doc, ctx) {
     M ? panel(W ? W.models_head : M.words.heading, h('div', { class: 'grid2 tell' },
       h('div', null, h('p', null, M.finding), h('p', { class: 'more' }, navLink(hashFor('models'), M.words.more))),
       h('div', null, h('p', { class: 'chart-title' }, M.words.title), h('p', { class: 'note' }, M.words.note), pairsChart(M)))) : null,
-    panel(STRINGS.frontLately, latestChanges(doc, [], 6)),
+    panel(STRINGS.frontLately, latestChanges(doc, 6)),
     h('p', { class: 'more' }, h('a', { href: KIT_URL }, ACSI.kit)),
     asOfLine(doc, parseTime(doc.generated_at), ctx.url));
 }

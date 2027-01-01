@@ -111,6 +111,13 @@ call is a re-read of that context and is the part this file can cut. The Opus th
 still 42% of that run's cost, so the rest of its share comes from the project's model, not
 from this procedure (skills-evals#1374, owner decision 3).
 
+**The explorer artifact.** When `explorer_url` in `config/site.json` starts with
+`https://claude.ai/`, README step 8 also republishes that explorer artifact, on every run: this
+run's `latest.json`, and its `index.html` when that changed, with `publish_files` (`slug` and
+`base_version`) or Artifact `publish` on its `url`. It updates that one artifact and never
+creates a second. With any other address, or `null`, there is nothing to publish. A worker
+without the tool returns `NEEDS-MAIN: 8`.
+
 Worker brief (fill in the steps, the checkout path and the private folder):
 
 > Dashboard refresh worker. The skills-evals checkout is `<dir>`, detached at
@@ -148,3 +155,6 @@ README, whose "Every run" section sends the main session to "Run" above):
 > session. Use Haiku or Sonnet subagents for the bulk tool listings where that
 > is cheaper. Post in this thread only if something needs Adam; otherwise update
 > the checklist quietly and resolve the thread when the run is done.
+
+When your explorer is a claude.ai artifact, add "the explorer artifact's files" to the writes this
+prompt authorizes when you store it. Without those words a worker may refuse that publish.

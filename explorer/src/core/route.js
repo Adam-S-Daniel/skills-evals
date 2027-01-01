@@ -1,26 +1,21 @@
-/* Hash routes, the same in both builds: #/summary, #/summary/<story>, #/needs,
-   #/changes, #/changes/removed, #/hooks, #/hooks/<check>, #/skills, #/skills/<name>,
+/* The public page's hash routes: #/summary, #/summary/<story>, #/changes,
+   #/changes/removed, #/hooks, #/hooks/<check>, #/skills, #/skills/<name>,
    #/guidance, #/guidance/<id>, #/models, #/evolution, #/spend, #/activity.
-   The private build's front page is #/needs, so there #/summary opens it, and
-   its stories are #/method and #/method/<story>; the public build has no such
-   tab, so #/method opens its front page. */
+   The private dashboard has its own (private/route.js). */
 import { has } from './util.js';
 
-/* Each top-level group and the routes it holds. `needs` and `method` exist only
-   in the private build; the public entry leaves them out of its group list. The first
-   route of a group is where its tab leads. */
+/* Each top-level group and the routes it holds. The first route of a group is
+   where its tab leads. */
 export const GROUPS = {
   summary: ['summary'],
-  needs: ['needs'],
   results: ['hooks', 'skills', 'guidance', 'models'],
   changes: ['changes'],
   evolution: ['evolution'],
   spend: ['spend'],
-  activity: ['activity'],
-  method: ['method']
+  activity: ['activity']
 };
-/* The dashboard's tab names before the six groups, as `#overview`. */
-export const LEGACY = { overview: 'needs', loop: 'changes', impact: 'spend', costbenefit: 'spend', evals: 'skills',
+/* Tab names from before the six groups, as `#loop`. */
+export const LEGACY = { loop: 'changes', impact: 'spend', costbenefit: 'spend', evals: 'skills',
   cleanup: 'activity', work: 'activity', routines: 'activity', console: 'activity', decisions: 'activity' };
 /* Route names an older link used (`#/loop`), and where each opens now,
    whatever trails them (`#/loop/x`, `#/removed/`). */
@@ -30,7 +25,7 @@ export const ALIASES = { loop: { name: 'changes', id: null }, impact: { name: 's
 export const CHANGE_FILTERS = ['removed'];
 export const SUBJECT_ROUTES = ['hooks', 'skills', 'guidance'];
 /* The routes whose id is a story of the front page (views/story.js). */
-export const STORY_ROUTES = ['summary', 'method'];
+export const STORY_ROUTES = ['summary'];
 
 export function groupOf(name) {
   for (const g of Object.keys(GROUPS)) if (GROUPS[g].includes(name)) return g;
@@ -39,13 +34,12 @@ export function groupOf(name) {
 
 /* { name, id } from location.hash and location.search; anything unknown, or a
    group this build does not have, is the front page. ?subject=guidance with
-   no hash opens #/guidance. `home` is the build's front page: the summary
-   unless set (the private build's is #/needs). */
-export function parseRoute(hash, search, groups, home) {
+   no hash opens #/guidance. */
+export function parseRoute(hash, search, groups) {
   const have = groups || Object.keys(GROUPS);
-  const front = () => ({ name: home && have.includes(groupOf(home)) ? home : 'summary', id: null });
+  const front = () => ({ name: 'summary', id: null });
   const raw = String(hash || '');
-  // The dashboard's old tab links (#loop, #evals, ...) open their new home.
+  // The old tab links (#loop, #evals, ...) open their new home.
   if (/^#[a-z]+$/.test(raw) && has(LEGACY, raw.slice(1))) {
     const to = LEGACY[raw.slice(1)];
     return have.includes(groupOf(to)) ? { name: to, id: null } : front();

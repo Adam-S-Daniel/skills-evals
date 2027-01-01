@@ -87,10 +87,10 @@ function checkStep(s, it, W, refMs) {
     rows.length ? [h('p', null, fill(s.after, { runs: sum('runs'), blocked: sum('no') })), weeksOf(rows, refMs)] : null];
 }
 
-/* The way back from an item's page to the story about it: on the front page, or on the private page's How it works. */
-export function followLine(doc, ctx, route, name) {
-  const t = doc.tour, s = t && t.stories.find((x) => x.subject === name && ROUTE[x.kind] === route);
-  return s && t.words.follow ? h('p', { class: 'lead' }, navLink(hashFor(ctx && ctx.ext ? 'method' : 'summary', s.id), t.words.follow)) : null;
+/* The way back from an item's page to the story about it on the front page. */
+export function followLine(doc, route, name) {
+  const t = doc.tour, s = t && t.stories && t.stories.find((x) => x.subject === name && ROUTE[x.kind] === route);
+  return s && t.words.follow ? h('p', { class: 'lead' }, navLink(hashFor('summary', s.id), t.words.follow)) : null;
 }
 
 /* The picker, one story in four steps, and the way to the next. `route` is the page that holds it. */

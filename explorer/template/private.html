@@ -23,6 +23,12 @@ html, body { background: var(--page); }
 html { min-height: 100%; }
 body { min-height: 100vh; margin: 0; }
 #ex-root { background: var(--page); min-height: 100vh; container-type: inline-size; }
+/* The link to the ACSI Explorer in the top bar: its own line on a narrow page. */
+.ex .to-explorer { color: #FFFFFF; font-size: .93rem; font-weight: 600; white-space: nowrap; }
+.ex .to-explorer a { color: #FFFFFF; }
+.ex input.search { width: 230px; }
+@container (max-width: 900px) { .ex .bar-extra { order: 4; flex: 1 0 100%; padding: 2px 0 8px; } }
+@container (max-width: 620px) { .ex input.search { width: 196px; } .ex input.search::placeholder { font-size: .82rem; } }
 </style>
 <div id="ex-root" class="ex">
   <div id="ex-app">

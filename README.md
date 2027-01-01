@@ -746,7 +746,10 @@ repositories whose issues and pull requests the private dashboard lists, the
 first being the one holding the data; the build also writes them into
 `dashboard/page/datasets.json`).
 adamdaniel.ai iframes it once, at `/tools/evals/` (Adam, 2026-11-02: one
-ACSI Explorer, not two pages). It
+ACSI Explorer, not two pages). The private
+[ACSI Dashboard](dashboard/README.md) repeats none of it: it links here for
+results and keeps only what this page does not show
+([ADR 0022](docs/decisions/0022-the-private-dashboard-keeps-only-what-the-explorer-does-not-show.md)). It
 opens on the Overview, which follows one mistake to its end (`#/summary/<story>`
 opens a given one); the Results tab holds hard checks, skills, guidance and models
 (`?subject=guidance` opens guidance directly).

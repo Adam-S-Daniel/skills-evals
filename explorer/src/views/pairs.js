@@ -50,9 +50,9 @@ function pairView(p, W) {
     p.rows.flatMap((r) => r.tasks.map((t) => ({ r, t }))), { tall: true, cap: 20 }))]);
 }
 
-export function modelsView(doc, ctx) {
-  const M = doc.model_pairs, ext = ctx && ctx.ext;
-  const roster = rosterView(doc, ext && ext.rosterWhy ? (m) => ext.rosterWhy(ctx, m) : null);
+export function modelsView(doc) {
+  const M = doc.model_pairs;
+  const roster = rosterView(doc);
   if (!M) return h('div', null, h('p', null, STRINGS.noCards), roster);
   const W = M.words;
   return h('div', null, h('section', null, h('h2', null, W.heading), h('p', { class: 'lead' }, M.finding), h('p', { class: 'note' }, W.note),
