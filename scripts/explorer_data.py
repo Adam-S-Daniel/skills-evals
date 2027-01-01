@@ -145,8 +145,9 @@ alert waits for #570.
 
 `agent_made` (Adam, 2026-11-04) is scripts/agent_made.py's block: for each
 fleet check, skill and guidance section this document lists, the commit that
-created it (a `Captures:` trailer, else its first appearance in the
-`--guidance` or `--registry` checkout's full history), whether the loop (its
+created it (its first appearance in the `--guidance` or `--registry`
+checkout's full history, followed past renames and the traced copies and
+moves, never an edit's `Captures:` trailer), whether the loop (its
 gate bots or a loop pull request branch), an agent or a person made it, how
 many loop pull requests changed it since, whether that was after the
 guidance told agents to capture lessons, and its impact copied from this
