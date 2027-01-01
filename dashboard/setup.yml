@@ -12,8 +12,10 @@
 #   file         {repo, path}: on the default branch
 #   branch       {repo, name}
 #   environment  {repo, name}: a GitHub deployment environment
-#   values       {repo, environment?, names: [secret:NAME, variable:NAME]}: by
-#                name only. A variable set to `none` is switched off.
+#   values       {repo, environment?, names: [secret:NAME, variable:NAME],
+#                used_in?}: by name only. A variable set to `none` is switched
+#                off. `used_in` is the workflow that reads them (default: the
+#                proof's): a name it does not mention is not needed.
 #   app          {name, repo, environment?, names}: a GitHub App. Its stored
 #                names do not prove it is installed, so only `proof` passes it.
 #   workflow     {repo, name}: on, and how its last finished run ended
@@ -29,7 +31,7 @@
 groups:
   - id: foundation
     title: Foundation
-    about: Everything else stands on these.
+    about: One set of rules for every repository, and the checks that hold work to them.
     components:
       - id: settings
         title: Repository settings as code
@@ -54,6 +56,33 @@ groups:
             environment: {repo: repo-settings, name: fleet-apply}
           - what: Workflow that compares and applies
             workflow: {repo: repo-settings, name: repo-settings.yml}
+      - id: guidance
+        title: Guidance
+        what: One set of always-on rules, delivered to every repository and session.
+        needs: [settings]
+        guide: guidance.md#the-sync
+        pieces:
+          - what: Guidance repository
+            repo: _agent-guidance
+          - what: The rules
+            file: {repo: _agent-guidance, path: agents-md/base.md}
+          - what: GitHub App that delivers them
+            app: {name: guidance-sync, repo: _agent-guidance, names: ["variable:APP_CLIENT_ID", "secret:APP_PRIVATE_KEY"]}
+            proof: {workflow: sync.yml, step: Mint installation token}
+          - what: Permission for that App to write to main
+            values: {repo: repo-settings, names: ["variable:GUIDANCE_SYNC_APP_ID"], used_in: repo-settings.yml}
+          - what: Workflow that delivers them
+            workflow: {repo: _agent-guidance, name: sync.yml}
+      - id: checks
+        title: Hard checks
+        what: Refuse a commit or pull request that breaks a rule a computer can test.
+        needs: [guidance]
+        guide: guidance.md#checks-before-skills-skills-before-guidance
+        pieces:
+          - what: The check runner
+            file: {repo: _agent-guidance, path: templates/agent-checks/agent-checks}
+          - what: The check on every pull request
+            workflow: {repo: _agent-guidance, name: agent-checks.yml}
       - id: privacy
         title: Privacy check
         what: Stops a pull request that would publish your name, email or private ids.
@@ -71,40 +100,13 @@ groups:
           - what: The same list, in the evals repository
             values: {repo: skills-evals, names: ["secret:PRIVACY_DENYLIST"]}
 
-  - id: loaded
-    title: What your sessions follow
-    about: The rules and skills Claude works with.
+  - id: skills
+    title: Skills
+    about: Know-how that loads only when a task calls for it.
     components:
-      - id: checks
-        title: Hard checks
-        what: Refuse a commit or pull request that breaks a rule a computer can test.
-        needs: [guidance]
-        guide: guidance.md#checks-before-skills-skills-before-guidance
-        pieces:
-          - what: The check runner
-            file: {repo: _agent-guidance, path: templates/agent-checks/agent-checks}
-          - what: The check on every pull request
-            workflow: {repo: _agent-guidance, name: agent-checks.yml}
-      - id: guidance
-        title: Guidance
-        what: One set of always-on rules, delivered to every repository and session.
-        needs: [settings]
-        guide: guidance.md#the-sync
-        pieces:
-          - what: Guidance repository
-            repo: _agent-guidance
-          - what: The rules
-            file: {repo: _agent-guidance, path: agents-md/base.md}
-          - what: GitHub App that delivers them
-            app: {name: guidance-sync, repo: _agent-guidance, names: ["variable:APP_CLIENT_ID", "secret:APP_PRIVATE_KEY"]}
-            proof: {workflow: sync.yml, step: Mint installation token}
-          - what: Permission for that App to write to main
-            values: {repo: repo-settings, names: ["variable:GUIDANCE_SYNC_APP_ID"]}
-          - what: Workflow that delivers them
-            workflow: {repo: _agent-guidance, name: sync.yml}
       - id: skills
-        title: Skills
-        what: Step-by-step know-how that loads only when a task calls for it.
+        title: Shared skills
+        what: Step-by-step instructions every session and computer can use.
         needs: [settings]
         guide: skills.md#the-registry
         pieces:
@@ -272,6 +274,7 @@ groups:
             switch: {file: evals/credit-policy.yml, key: enabled}
           - what: Sign-in to the Claude API without a stored key
             values: {repo: skills-evals, names: ["variable:ANTHROPIC_FEDERATION_RULE_ID", "variable:ANTHROPIC_ORGANIZATION_ID", "variable:ANTHROPIC_SERVICE_ACCOUNT_ID", "variable:ANTHROPIC_WORKSPACE_ID"]}
+            proof: {workflow: eval.yml, step: Mint OIDC token}
           - what: Workflow that spends the credit
             workflow: {repo: skills-evals, name: credit-lane.yml}
 

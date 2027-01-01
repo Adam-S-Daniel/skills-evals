@@ -15,6 +15,7 @@ whether it is `none`, which means switched off.
 from __future__ import annotations
 
 import argparse
+import base64
 import json
 import os
 import re
@@ -57,7 +58,7 @@ class Github:
     def _read(self, path: str) -> Any:
         status = ""
         for attempt in range(3):
-            p = subprocess.run(["gh", "api", path], capture_output=True, text=True)
+            p = subprocess.run(["gh", "api", path], capture_output=True, text=True, check=False)
             if p.returncode == 0:
                 return json.loads(p.stdout)
             status = (re.search(r"HTTP (\d+)", p.stderr) or ["", ""])[1]
@@ -83,6 +84,12 @@ def names(gh: Github, repo: str, env: str, kind: str) -> dict[str, Any] | None:
         if len(out) >= doc["total_count"] or not found:
             return out
         page += 1
+
+
+def mentions(gh: Github, repo: str, workflow: str, name: str) -> bool:
+    """Whether the workflow reads this name. A missing workflow counts as yes: then nothing shows it is not needed."""
+    doc = gh.get(f"{repo}/contents/.github/workflows/{workflow}")
+    return doc is None or name in base64.b64decode(doc["content"]).decode("utf-8", "replace")
 
 
 def read_step(gh: Github, repo: str, workflow: str, job: str, step: str, since: str | None) -> Reading | None:
@@ -136,7 +143,9 @@ def read(gh: Github, key: str, now: str, since: str | None) -> Reading | None:
     if kind == "workflow":
         return read_workflow(gh, repo, rest[0], now)
     if kind in ("secret", "variable"):
-        env, name = rest
+        env, name, used_in = rest
+        if used_in and not mentions(gh, repo, used_in, name):
+            return {"state": "in", "detail": "Not needed: your files name it directly", "at": now}
         found = names(gh, repo, env, kind)
         # An environment's job also sees the repository's own.
         if env and name not in (found or {}):

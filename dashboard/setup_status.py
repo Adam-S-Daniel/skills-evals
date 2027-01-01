@@ -58,11 +58,13 @@ def check_of(piece: dict[str, Any]) -> str:
     return found[0]
 
 
-def value_key(spec: dict[str, Any], name: str) -> str:
-    """`secret:NAME` or `variable:NAME` of a values/app piece, as a reading key. Only secrets can sit in
-    an environment and not in the repository, so a variable is looked for in both."""
+def value_key(piece: dict[str, Any], name: str) -> str:
+    """`secret:NAME` or `variable:NAME` of a values/app piece, as a reading key. It ends with the workflow that
+    reads the name, so the probe can tell a name nothing asks for from one that is missing."""
+    spec = piece[check_of(piece)]
     kind, _, bare = name.partition(":")
-    return "|".join([kind, spec["repo"], spec.get("environment") or "", bare])
+    used_in = spec.get("used_in") or (piece.get("proof") or {}).get("workflow") or ""
+    return "|".join([kind, spec["repo"], spec.get("environment") or "", bare, used_in])
 
 
 def proof_key(piece: dict[str, Any]) -> str | None:
@@ -83,7 +85,7 @@ def piece_keys(piece: dict[str, Any]) -> list[str]:
     elif kind in ("branch", "environment", "workflow"):
         out = [f"{kind}|{spec['repo']}|{spec['name']}"]
     elif kind in ("values", "app"):
-        out = [value_key(spec, n) for n in spec["names"]]
+        out = [value_key(piece, n) for n in spec["names"]]
     proof = proof_key(piece)
     return out + ([proof] if proof else [])
 
@@ -96,9 +98,11 @@ def reads(doc: dict[str, Any]) -> list[str]:
 # --- Judging ---------------------------------------------------------------------
 
 def _time(text: str | None) -> datetime | None:
-    if not text:
+    """The time, or None when there is none or it is not one (the counts come from a branch other jobs write)."""
+    try:
+        t = datetime.fromisoformat((text or "").replace("Z", "+00:00"))
+    except ValueError:
         return None
-    t = datetime.fromisoformat(text.replace("Z", "+00:00"))
     return t if t.tzinfo else t.replace(tzinfo=timezone.utc)
 
 
@@ -117,7 +121,7 @@ def _result(state: str, detail: str, at: str | None = None, url: str | None = No
 def _values(piece: dict[str, Any], kind: str, readings: dict[str, Reading], now: datetime) -> Reading:
     """Secrets and variables by name, and the workflow step that proves they work."""
     spec = piece[kind]
-    got = {n.partition(":")[2]: _fresh(readings.get(value_key(spec, n)), now) for n in spec["names"]}
+    got = {n.partition(":")[2]: _fresh(readings.get(value_key(piece, n)), now) for n in spec["names"]}
     proof = _fresh(readings.get(proof_key(piece) or ""), now)
     bad = {state: [n for n, r in got.items() if r and r["state"] == state] for state in ("missing", "off")}
     known = [r for r in got.values() if r]
@@ -134,6 +138,8 @@ def _values(piece: dict[str, Any], kind: str, readings: dict[str, Reading], now:
         if kind == "app":
             return _result("unknown", "Its keys are stored, but no run has used them lately, so nothing shows it is "
                            "installed", oldest)
+        if all(r["detail"].startswith("Not needed") for r in known):
+            return _result("in", known[0]["detail"], oldest)
         return _result("in", "Set" if len(got) == 1 else "All set", oldest, settings_url(spec))
     return _result("unknown", "GitHub does not let the refresh read these names")
 
@@ -189,10 +195,10 @@ def tasks_of(routines: list[dict[str, Any]], triggers: dict[str, Any], run_watch
 
 def _usage(spec: dict[str, Any], sources: list[dict[str, Any]], now: datetime) -> Reading:
     times = [s["to"] for s in sources if s.get("surface") == spec["surface"] and s.get("scope") == spec["scope"]
-             and s.get("to")]
+             and _time(s.get("to"))]
     if not times:
         return _result("missing", "No counts have arrived")
-    last = max(times, key=lambda x: _time(x))
+    last = max(times, key=_time)
     if now - _time(last) > timedelta(days=spec["within_days"]):
         return _result("failing", "Counts stopped arriving", last)
     return _result("in", "Last counted", last)
