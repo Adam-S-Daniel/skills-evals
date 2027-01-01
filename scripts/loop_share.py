@@ -149,15 +149,17 @@ def eval_limit(versions: list, raised: set, start: datetime, end: datetime) -> t
 def marks(row: dict, late: bool) -> list[list]:
     """The [kind, percent] marks the chart draws for a week: every cap in force, or, when one changed during the
     week, only the lowest that the week's use never passed (Adam, 2026-12-30), and the highest when it passed them
-    all. The evals' own cap is held against evals alone."""
+    all. The evals' own cap is held against evals alone. The account-wide stop that applied while the loop had no
+    cap is weighed like a cap but never drawn, so such a week can have no mark (Adam, 2026-12-31)."""
     every = ([["caps", cap] for cap in row["caps"]]
              + [[kind, row[kind]] for kind in ("lifted", "evals_cap") if row[kind] is not None])
     if len(row["caps"]) + (row["lifted"] is not None) < 2 and not late:
-        return every
+        return [m for m in every if m[0] != "lifted"]
     use = {"evals_cap": row["evals"]}
     whole = row["evals"] + (row["tasks"] or 0)
     under = [m for m in every if use.get(m[0], whole) <= m[1]]
-    return [min(under, key=lambda m: m[1]) if under else max(every, key=lambda m: m[1])]
+    shown = min(under, key=lambda m: m[1]) if under else max(every, key=lambda m: m[1])
+    return [] if shown[0] == "lifted" else [shown]
 
 
 def watch(rows: list[tuple[dict, bool]]) -> dict[str, list[str]]:

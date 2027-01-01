@@ -47,7 +47,7 @@ loop:
   words:
     row: Share
     missing: Not before
-    key: {{caps: Cap, lifted: No cap, evals_cap: Evals}}
+    key: {{caps: Cap, evals_cap: Evals}}
     plans: On each plan
     was: was
     rows: [Cap, Now, Typical, Highest]
@@ -87,7 +87,7 @@ class WordsTests(unittest.TestCase):
         self.assertEqual(words["loop"]["tasks_per_week"], {"2026-09-28": 4.5})
         self.assertEqual(words["loop"]["session_per_run"], {"2026-10-05": 0.03})
         self.assertEqual(words["loop"]["words"]["rows"], ["Cap", "Now", "Typical", "Highest"])
-        self.assertEqual(words["loop"]["words"]["key"]["lifted"], "No cap")
+        self.assertEqual(words["loop"]["words"]["key"]["caps"], "Cap")
 
     def test_a_missing_file_means_no_words(self):
         self.assertEqual(evolution.load_words(Path("/nonexistent/evolution.yml")),
@@ -107,7 +107,7 @@ class WordsTests(unittest.TestCase):
             "a session's rate for a Sunday": WORDS.replace("{2026-10-05: 0.03}", "{2026-10-04: 0.03}"),
             "no rate for the sessions": WORDS.replace("  session_per_run: {2026-10-05: 0.03}\n", ""),
             "three rows": WORDS.replace("[Cap, Now, Typical, Highest]", "[Cap, Now, Typical]"),
-            "a cap mark with no words": WORDS.replace("lifted: No cap, ", ""),
+            "a cap mark with no words": WORDS.replace("caps: Cap, ", ""),
         }
         for name, text in wrong.items():
             with self.subTest(name):
