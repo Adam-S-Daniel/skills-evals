@@ -31,7 +31,8 @@ def reading(days_ago: float, used: int, files: int = 100) -> dict:
 
 
 def run(name: str, *args: str, env: dict[str, str] | None = None) -> subprocess.CompletedProcess:
-    return subprocess.run([sys.executable, "-I", str(REFRESH / name), *args], env={**os.environ, **(env or {})},
+    # bash execs python3 on that one helper, never the test runner, so no argv here can name the suite.
+    return subprocess.run(["bash", "-c", 'exec python3 -I "$0" "$@"', str(REFRESH / name), *args], env={**os.environ, **(env or {})},
                           capture_output=True, text=True, timeout=60, check=False)
 
 
