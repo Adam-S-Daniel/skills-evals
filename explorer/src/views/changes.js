@@ -38,10 +38,8 @@ export function pullSubject(p) {
    title gives; the generic one when there is no title to read. */
 function removalWhy(kind, title) {
   const W = STRINGS.changeWhy;
-  if (kind === 'removeSection') return W.removeSection;
   if (/: unused/.test(title || '')) return W.removeUnused;
-  if (/no (marginal )?benefit/.test(title || '')) return W.removeNoBenefit;
-  if (/: retire verdict/.test(title || '')) return W.removeRetireVerdict;
+  if (kind === 'removeSection' || /no (marginal )?benefit|retire verdict|is retire/.test(title || '')) return W.removeNoBenefit;
   return W.removeSkill;
 }
 

@@ -8,6 +8,7 @@ import { table, navLink, panel, fold, badge, timesLine, how } from './bits.js';
 import { labelFilter } from './cards.js';
 import { weekChart } from './weekchart.js';
 import { has } from '../core/util.js';
+import { followLine } from './story.js';
 
 const pct = (x) => Math.round(x * 100) + '%';
 /* The window's weeks from the data (evals/hook-policy.yml), or null. */
@@ -166,7 +167,7 @@ export function hookPage(doc, name, ctx) {
   ].filter(Boolean), weeks.slice().reverse(), { cap: 12 }) : null;
   return h('div', null, back,
     h('div', { class: 'subject-head' }, h('h2', { class: 'title' }, clean(it.name)), hookVerdict(it)),
-    h('p', { class: 'lead' }, describe(it) || STRINGS.hookEnforcesMissing),
+    h('p', { class: 'lead' }, describe(it) || STRINGS.hookEnforcesMissing), followLine(doc, ctx, 'hooks', it.name),
     h('div', { class: 'grid2' },
       h('section', null,
         h('p', { class: 'headline-num' }, STRINGS.hookAnswer(it.blocked === null ? null : fmtCount(it.blocked), it.runs === null ? null : fmtCount(it.runs), weeksOf(win))),

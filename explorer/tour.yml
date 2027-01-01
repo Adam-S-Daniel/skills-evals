@@ -35,6 +35,11 @@ words:
     check: {name: Hard check, text: "A script that refuses the mistake outright. Claude does not have to remember anything."}
     skill: {name: Skill, text: "A page of instructions Claude opens when it starts one kind of task."}
     guidance: {name: Guidance, text: "Notes Claude reads at the start of every session, one section per topic."}
+  follow: "Follow its story from mistake to verdict"
+  sure: "How sure is the verdict?"
+  # Cost and Evolution price the same week two ways (scripts/loop_share.py); each names the other after its sentence.
+  spend_basis: "These points are what the spend guard charged, high for Opus 5.6 and Sonnet 5.6 runs dated before Jan 11, 2027. For the measured use, see"
+  evolution_basis: "The loop's share of a week, below, is the measured use. For the spend guard's charge, high for Opus 5.6 and Sonnet 5.6 runs dated before Jan 11, 2027, see"
   kept: kept
   removed: removed
   pages:
@@ -85,7 +90,7 @@ stories:
     before:
       section: git-push-does-not-mean-commit-exists
       text: "The note alone changed little: {with} of {total} checks passed with it, {without} of {total_without} without."
-    after: "In public projects, over recent weeks, the hard check looked at {runs} uploads and refused {blocked}."
+    after: "In public projects, over recent weeks, the hard check ran on {runs} uploads and blocked {blocked}."
     verdict: "A reminder did not fix this. A script that says no does."
 
   - id: releases
