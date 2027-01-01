@@ -2871,7 +2871,7 @@ const TOUR_WORDS = { head: 'Mistakes become fixes. Only good ones stay.', lead: 
   across: 'One of {tasks} tasks: {with} of {total} with the fix, {without} of {total_without} without.',
   field: 'Every skill and section', kinds_head: 'Three kinds', kinds_note: 'In this order.', models_head: 'Newer models',
   kinds: { check: { name: 'Hard check', text: 'It refuses.' }, skill: { name: 'Skill', text: 'It is opened.' }, guidance: { name: 'Guidance', text: 'It is read.' } },
-  kept: 'kept', removed: 'removed', pages: { results: 'Which fixes work?', changes: 'What changed?', evolution: 'How did it change?', spend: 'What does it cost?', activity: 'What ran?' } };
+  kept: 'kept', removed: 'removed', follow: 'Follow its story', sure: 'How sure is it?', spend_basis: 'What the guard charged. Measured:', evolution_basis: 'The measured use. Charged:', pages: { results: 'Which fixes work?', changes: 'What changed?', evolution: 'How did it change?', spend: 'What does it cost?', activity: 'What ran?' } };
 const storyDoc = (over) => {
   const base = { mistake: { date: '2026-08-29', text: 'It went wrong.', quote: 'Link to it please.', url: 'https://github.com/o/r/commit/a' },
     fix: { date: null, text: null, quote: 'Link it.', url: 'https://github.com/o/r/blob/main/x.md' }, eval: null, before: null, after: null, verdict: 'It stays.', removal_url: null };
@@ -2881,7 +2881,7 @@ const storyDoc = (over) => {
       all: { with: 41, without: 12, total: 48, total_without: 45 }, replies: null } },
     { ...base, id: 'upload', tab: 'Empty upload', kind: 'check', subject: 'c1', outcome: 'kept', mistake: { ...base.mistake, quote: null },
       before: { section: 'demo-section', text: 'The note alone: {with} of {total}, and {without} of {total_without}.', with: 20, without: 19, total: 30, total_without: 31 },
-      after: 'It looked at {runs} uploads and refused {blocked}.' },
+      after: 'It ran on {runs} uploads and blocked {blocked}.' },
     { ...base, id: 'gone', tab: 'No help', kind: 'skill', subject: 'left-long-ago', outcome: 'removed', removal_url: 'https://github.com/o/r/pull/9',
       eval: { fixture: 'fy', prompt: 'Do it.', attempts: 4, attempts_without: 4, checks: [{ id: 'one', label: 'Only check', with: 4, without: 4 }], tasks: 1, all: { with: 4, without: 4, total: 4, total_without: 4 }, replies: null } }];
   return Object.assign(ET_DOC(), { skills: [{ name: 'demo-skill', status: 'covered', runs: [] }], tour: { words: TOUR_WORDS, stories } }, over);
@@ -2925,15 +2925,15 @@ await test('the switch is a pair of buttons that say which side shows, and it ch
 await test('a hard check\'s story has no switch: the note it replaced, then each week and each refusal', () => {
   const node = storyPage('upload'), t = flat(node);
   eq(byClass(node, 'tog').length + byClass(node, 'arm').length, 0, 'no eval, no switch');
-  ok(t.includes('The note alone: 20 of 30, and 19 of 31.') && t.includes('It looked at 14 uploads and refused 3.'), t);
+  ok(t.includes('The note alone: 20 of 30, and 19 of 31.') && t.includes('It ran on 14 uploads and blocked 3.'), t);
   eq(byClass(node, 'looks').map((w) => squaresOf(w).join()).join(), '2/2,1/1', 'one square for each refusal, oldest week first');
   eq(byClass(node, 'looks')[0].attrs['aria-label'], 'Nov 2: ' + STRINGS.blockedOf('2', '9') + ', Nov 9: ' + STRINGS.blockedOf('1', '5'));
   const more = storyDoc(); more.hooks.checks[0].window_totals = { invocations: 40, blocked: 7 };
-  ok(flat(renderRoute(more, { name: 'summary', id: 'upload' }, {})).includes('It looked at 14 uploads and refused 3.'), 'the sentence counts what the bars draw, not the unnamed repos in the window totals');
+  ok(flat(renderRoute(more, { name: 'summary', id: 'upload' }, {})).includes('It ran on 14 uploads and blocked 3.'), 'the sentence counts what the bars draw, not the unnamed repos in the window totals');
 });
 await test('weekly bars are drawn in proportion to their counts', () => {
   const px = (node) => byClass(node, 'wb').map((n) => Number(/height:(\d+)px/.exec(n.attrs.style)[1]));
-  eq(px(byClass(storyPage('upload'), 'looks')[0]).join(), '58,33', '9 and 5 looked at');
+  eq(px(byClass(storyPage('upload'), 'looks')[0]).join(), '58,33', '9 and 5 ran');
   const d = storyDoc(); d.hooks.totals = { local: [['2026-10-19', 58], ['2026-10-26', 26], ['2026-11-02', 19]].map(([week, blocked]) => ({ week, invocations: 99, blocked })), ci: [] };
   const tile = byClass(renderRoute(d, { name: 'summary', id: null }, {}), 'weekbars').find((n) => !/looks/.test(n.attrs.class));
   const bars = px(tile).filter((n) => n > 0);
@@ -3015,6 +3015,46 @@ await test('what base.css and strings.js mark @public stays out of the private p
   const priv = await buildPrivatePage(), pub = await buildPublicPage();
   for (const p of [STRINGS.frontHeadNone, STRINGS.fieldHeading, '.field a.col']) ok(pub.includes(p) && !priv.includes(p), p);
   ok(!/\.field(Line|Aria|Heading|Note)\b|\.front(HeadNone|Lead)\b|@(public|end)\b/.test(priv), 'and nothing there asks for it');
+});
+const pullWhy = (title) => changeRows(doc({ generated_at: '2026-11-12T00:00:00Z', removed_skills: [{ name: 'old-skill', date: '2026-11-05' }],
+  activity: { pulls: title ? [PULL(1, title, 'retire-skill/old-skill')] : [] } })).find((r) => r.subject === 'old-skill').why;
+await test('the upload story says blocked and ran, as the other pages do', () => {
+  const t = flat(storyPage('upload'));
+  eq(STRINGS.story.ran + ', ' + STRINGS.story.blocked, 'Ran, One blocked');
+  ok(t.includes('Ran') && t.includes('One blocked') && !/looked at|refused [0-9]|One refused/i.test(t), t);
+});
+await test('cost and evolution each say which figure they show and link the other', () => {
+  const spend = { generated_at: '2026-11-12T01:00:00Z', weeks: [{ week: '2026-11-09', run_points: 1, scheduled_points: 1 }], rates: RATES };
+  for (const [page, other, over] of [['spend', 'evolution', { spend }], ['evolution', 'spend', { evolution: Object.assign(STORY(), { loop: SHARE() }) }]]) {
+    const d = Object.assign(storyDoc(), over);
+    const node = renderRoute(d, { name: page, id: null }, {});
+    const line = byClass(node, 'note').find((n) => flat(n).includes(TOUR_WORDS[page + '_basis']));
+    ok(line, page + ' says it');
+    eq(hrefsIn(line).join(), '#/' + other);
+    ok(flat(line).includes(STRINGS.groups[other]), 'and names the other page');
+    ok(!findAll(node, (n) => n.tag === 'details').some((f) => flat(f).includes(TOUR_WORDS[page + '_basis'])), 'outside every fold');
+  }
+});
+await test('the page of an item with a story links back to it', () => {
+  const links = (node) => hrefsIn(node).filter((u) => /^#\/(summary|method)\//.test(u)).join();
+  eq(links(storyPage('demo-skill', {}, 'skills')), '#/summary/links');
+  eq(links(storyPage('c1', {}, 'hooks')), '#/summary/upload');
+  eq(links(storyPage('left-long-ago', {}, 'skills')), '#/summary/gone', 'a removed item too, where Changes links');
+  eq(links(storyPage('demo-skill', {}, 'skills', { ext: {} })), '#/method/links', 'on the private page, its own tab');
+  eq(links(storyPage('demo-skill', { tour: undefined }, 'skills')), '', 'no tour, no link');
+  eq(links(storyPage('demo-section', {}, 'guidance')), '', 'no story about it, no link');
+});
+await test('an item with a verdict is not asked how close one is', () => {
+  const head = (verdict) => flat(storyPage('demo-skill', { skills: [{ name: 'demo-skill', status: 'covered', runs: [], verdict, confidence: { helps: 0.99, cells: [{ model: 'model-a', pairs: 3, gain: 10, low: 2, high: 20 }] } }] }, 'skills'));
+  for (const v of ['keep', 'retire']) ok(head(v).includes(TOUR_WORDS.sure) && !head(v).includes(STRINGS.confHeading), v);
+  ok(head('insufficient').includes(STRINGS.confHeading) && !head('insufficient').includes(TOUR_WORDS.sure), 'none yet');
+  ok(head('keep').includes('Likely range of the gain'), 'the chart says its bars are a likely range');
+});
+await test('a removal says which kind it was where the pull request title tells', () => {
+  eq(pullWhy('Remove skill old-skill: its eval verdict is retire'), STRINGS.changeWhy.removeNoBenefit);
+  eq(pullWhy('Remove a/old-skill: retire verdict (skills-evals#70)'), STRINGS.changeWhy.removeNoBenefit);
+  eq(pullWhy('Remove a/old-skill: unused (removal policy)'), STRINGS.changeWhy.removeUnused);
+  eq(pullWhy(null), STRINGS.changeWhy.removeSkill, 'no title to read: both are named');
 });
 for (const f of failures) console.log('FAIL ' + f);
 console.log(passed + ' passed, ' + failures.length + ' failed');

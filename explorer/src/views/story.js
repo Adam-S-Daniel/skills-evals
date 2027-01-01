@@ -67,12 +67,12 @@ function evalStep(e, W) {
     h('p', null, e.tasks > 1 ? fill(W.across, all) : STRINGS.gainLine(...[all.with, all.total, all.without, all.total_without].map(fmtCount))), bar(all))];
 }
 
-/* What a hard check looked at each week in the repos the data names, and each
-   thing it refused there as a square. */
+/* What a hard check ran on each week in the repos the data names, and each
+   thing it blocked there as a square. */
 function weeksOf(rows, refMs) {
   const top = Math.max(1, ...rows.map((w) => w.runs));
   const S = STRINGS.story, say = (w) => fmtDayKey(w.week, refMs) + ': ' + STRINGS.blockedOf(fmtCount(w.no), fmtCount(w.runs));
-  return [h('p', { class: 'rbkey' }, h('span', null, h('i', { class: 'sq' }), S.looked), h('span', null, h('i', { class: 'sq on' }), S.refused)),
+  return [h('p', { class: 'rbkey' }, h('span', null, h('i', { class: 'sq' }), S.ran), h('span', null, h('i', { class: 'sq on' }), S.blocked)),
     h('div', { class: 'weekbars looks', role: 'img', 'aria-label': rows.map(say).join(', ') }, rows.map((w, i) =>
       h('span', { class: 'wk' + (w.week === weekKeyOf(refMs) ? ' partial' : ''), 'data-tip': say(w) },
         h('span', { class: 'sqs' }, Array.from({ length: w.no }, () => h('i', { class: 'on' }))),
@@ -85,6 +85,12 @@ function checkStep(s, it, W, refMs) {
   const rows = it ? checkWeeks(it).map((w) => ({ week: w.week, runs: w.localRuns + w.cloudRuns + (w.ciRuns || 0), no: w.localBlocked + w.cloudBlocked + w.ciBlocked })) : [];
   return [b && b.total ? [h('p', null, fill(b.text, b)), bar(b)] : null,
     rows.length ? [h('p', null, fill(s.after, { runs: sum('runs'), blocked: sum('no') })), weeksOf(rows, refMs)] : null];
+}
+
+/* The way back from an item's page to the story about it: on the front page, or on the private page's How it works. */
+export function followLine(doc, ctx, route, name) {
+  const t = doc.tour, s = t && t.stories.find((x) => x.subject === name && ROUTE[x.kind] === route);
+  return s ? h('p', { class: 'lead' }, navLink(hashFor(ctx && ctx.ext ? 'method' : 'summary', s.id), t.words.follow)) : null;
 }
 
 /* The picker, one story in four steps, and the way to the next. `route` is the page that holds it. */

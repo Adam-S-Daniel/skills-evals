@@ -1,5 +1,6 @@
 /* Small shared pieces: sortable tables, tiles, source lines, internal links. */
 import { STRINGS } from '../core/strings.js';
+import { hashFor } from '../core/route.js';
 import { fmtDateTime, fmtUtcDay, parseTime } from '../core/format.js';
 import { h, findAll } from '../core/h.js';
 
@@ -294,3 +295,6 @@ export function table(cols, rows, opts) {
   visible > SKIP_OVER ? h('span', { class: 'table-end', tabindex: -1 }) : null);
   return wrap;
 }
+
+/* Which of two figures for one week a page shows (the words come with the data), and the page with the other. */
+export const basisLine = (doc, page, other) => (doc.tour ? h('p', { class: 'note' }, doc.tour.words[page + '_basis'], ' ', navLink(hashFor(other), STRINGS.groups[other]), '.') : null);
