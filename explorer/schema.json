@@ -609,7 +609,8 @@
    "additionalProperties": false,
    "required": [
     "words",
-    "stories"
+    "stories",
+    "skipped"
    ],
    "properties": {
     "words": {
@@ -621,6 +622,28 @@
      "minItems": 1,
      "items": {
       "$ref": "#/$defs/tour_story"
+     }
+    },
+    "skipped": {
+     "type": "array",
+     "description": "Stories the build could not tell, and why; empty when all were.",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "id",
+       "reason"
+      ],
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1
+       },
+       "reason": {
+        "type": "string",
+        "minLength": 1
+       }
+      }
      }
     }
    }

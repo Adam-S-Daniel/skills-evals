@@ -9,6 +9,8 @@ the clock.
 
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import re
 import sys
@@ -67,6 +69,10 @@ class Case(unittest.TestCase):
         index = compute_gates.build_index(self.t.tree, self.t.evals, as_of)
         return explorer_tour.build(doc or self.doc(), index, self.t.evals, as_of)
 
+    def strict(self, told: dict, doc: dict | None = None) -> dict:
+        index = compute_gates.build_index(self.t.tree, self.t.evals, "20261031T210000Z")
+        return explorer_tour.build_story(told, doc or self.doc(), index, self.t.evals, "")
+
 
 class CountTests(Case):
     def test_the_counts_come_from_the_paired_runs(self):
@@ -93,7 +99,7 @@ class CountTests(Case):
     def test_a_run_older_than_the_window_counts_only_for_a_removed_subject(self):
         later = "20270601T000000Z"
         self.write(story())
-        self.assertEqual(self.build(as_of=later)["stories"][0]["eval"]["attempts"], 0)
+        self.assertIsNone(self.build(as_of=later))
         self.write(story(outcome="removed", verdict="Removed on {date}."))
         gone = self.doc(skills=[], removed_skills=[{"name": "alpha", "date": "2027-03-05"}])
         (told,) = self.build(gone, as_of=later)["stories"]
@@ -112,7 +118,7 @@ class CountTests(Case):
                                          "total": 4, "total_without": 4})
         self.assertIsNone(out["eval"])
         with self.assertRaisesRegex(explorer_tour.TourError, "story one.*a-check"):
-            self.build(self.doc(hooks={"checks": []}))
+            self.strict(told, self.doc(hooks={"checks": []}))
 
     def test_filled_replies_are_accepted(self):
         reply = {"date": "2026-10-30", "model": "model-a", "with": {"text": "Yes.", "passed": ["c0"]},
@@ -124,7 +130,7 @@ class CountTests(Case):
         told["eval"]["replies"] = {**reply, "without": {"text": "No.", "passed": ["c9"]}}
         self.write(told)
         with self.assertRaisesRegex(explorer_tour.TourError, "story one.*passed"):
-            self.build()
+            self.strict(told)
 
 
 class RefusalTests(Case):
@@ -141,18 +147,67 @@ class RefusalTests(Case):
                               (story(subject="delta"), "delta is not in the document"),
                               (story(outcome="removed"), "no removed skill alpha")):
             with self.subTest(missing):
-                self.write(told)
                 with self.assertRaisesRegex(explorer_tour.TourError, f"story one: .*{missing}"):
-                    self.build()
+                    self.strict(told)
 
     def test_a_kept_story_of_a_removed_subject_is_refused(self):
-        self.write(story())
+        gone = self.doc(skills=[{"name": "alpha", "removal": {"state": "removed", "since": "2026-10-30"}}])
         with self.assertRaisesRegex(explorer_tour.TourError, "removed, but the story says kept"):
-            self.build(self.doc(skills=[{"name": "alpha", "removal": {"state": "removed", "since": "2026-10-30"}}]))
+            self.strict(story(), gone)
+
+    def test_the_build_leaves_out_a_story_it_cannot_tell_and_says_so(self):
+        self.write(story(), story(id="two", subject="delta"))
+        with contextlib.redirect_stdout(io.StringIO()) as log:
+            block = self.build()
+        self.assertEqual([s["id"] for s in block["stories"]], ["one"])
+        self.assertEqual(block["skipped"], [{"id": "two", "reason": "delta is not in the document"}])
+        self.assertEqual(log.getvalue(), "::warning::tour story two left out: delta is not in the document\n")
+        schema = json.loads((ROOT / "explorer" / "schema.json").read_text(encoding="utf-8"))
+        jsonschema.validate(block, {**schema["properties"]["tour"], "$defs": schema["$defs"]},
+                            cls=jsonschema.Draft202012Validator)
+
+    def test_with_no_story_left_there_is_no_block(self):
+        self.write(story(subject="delta"))
+        with contextlib.redirect_stdout(io.StringIO()) as log:
+            self.assertIsNone(self.build())
+        self.assertIn("::warning::tour story one left out", log.getvalue())
+
+    def test_only_counts_the_named_models_on_one_version(self):
+        index = compute_gates.build_index(self.t.tree, self.t.evals, "20261031T210000Z")
+        for record in index["runs"]:  # the later run is on another text
+            record["fixture_digest"] = "f1"
+            record["tested_digest"] = "new" if record["timestamp"].startswith("20261030") else "old"
+        told = story()
+        for only, attempts in (({"models": ["model-a"], "tested_digest": "new", "fixture_digest": "f1"}, 1),
+                               ({"models": ["model-b"], "tested_digest": "new", "fixture_digest": "f1"}, 0),
+                               ({"models": ["model-a"], "tested_digest": "new", "fixture_digest": "f2"}, 0)):
+            with self.subTest(only=only):
+                told["eval"]["only"] = only
+                out = explorer_tour.build_story(told, self.doc(), index, self.t.evals, "")["eval"]
+                self.assertEqual((out["attempts"], out["all"]["total"]), (attempts, 2 * attempts))
+                self.assertNotIn("only", out)
 
 
 class CommittedTourTests(unittest.TestCase):
     PATH = ROOT / "explorer" / "tour.yml"
+
+    def test_every_story_builds_strictly(self):
+        """A pull request that breaks a story fails here; the daily build only leaves it out. Which
+        subjects exist lives in other repositories, so the document is made from the stories."""
+        tour = explorer_tour.load(self.PATH)
+        index = {"runs": [], "guidance_runs": []}
+        self.assertEqual(len({s["id"] for s in tour["stories"]}), len(tour["stories"]))
+        for told in tour["stories"]:
+            with self.subTest(told["id"]):
+                kept, name, kind = told["outcome"] == "kept", told["subject"], told["kind"]
+                sections = [{"id": name}] if kind == "guidance" and kept else []
+                if kind == "check":
+                    sections.append({"id": told["before"]["section"]})
+                gone = [] if kept else [{"name": name, "id": name, "date": "2026-01-01"}]
+                doc = {"skills": [{"name": name}] if kind == "skill" and kept else [], "hooks": None,
+                       "removed_skills": gone if kind == "skill" else [],
+                       "guidance": {"sections": sections, "removed": gone if kind == "guidance" else []}}
+                explorer_tour.build_story(told, doc, index, ROOT / "evals", "")
 
     def test_every_check_of_each_chosen_fixture_has_a_label(self):
         tour = explorer_tour.load(explorer_tour.tour_path(ROOT / "evals"))

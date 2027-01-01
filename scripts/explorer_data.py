@@ -171,8 +171,8 @@ a digest; null while no two models share a task.
 `tour` (Adam, 2026-12-31) is scripts/explorer_tour.py's block, the front
 page's words and stories: explorer/tour.yml beside the evals directory, with
 each story's task from its fixture.yaml and its counts from the same run index
-as the pages. Absent without that file and in private mode; a story that names
-something missing stops the build.
+as the pages. Absent without that file and in private mode; a story that cannot
+be built is left out and listed in `tour.skipped`.
 
 `fixture_queue` (Adam, 2026-11-03) is scripts/fixture_queue.py's report,
 `--fixture-queue`, carried as is: the fixture requests the weekly sweep

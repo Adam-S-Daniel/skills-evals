@@ -13,7 +13,11 @@ directory. This module adds what only the repository and the results know:
     model together, within the page's window (`WINDOW_WEEKS`,
     explorer/src/core/rules.js). A removed subject has no item page and its
     story tells what happened, so it takes the same pairs with no window.
-    Only scored trials count.
+    Only scored trials count. A story's `eval.only` narrows them to the
+    named models on one version of the subject's text (`tested_digest`, the
+    with arm's) and of the fixture (`fixture_digest`, both arms), as the
+    verdict code reads "current" (harness/gates.py `pool_cells`). A removed
+    subject has no current text left, so its story names both.
   * THE REMOVAL DAY, for `{date}` in a verdict.
 
 An `attempt` is one scored trial of one arm. `attempts` counts the with arm
@@ -21,9 +25,13 @@ and `attempts_without` the other; they differ only when a trial of one arm
 failed to score. A check that fewer attempts ran (one the fixture gained
 later) also carries its own `of` and `of_without`.
 
-No tour.yml, no `tour`. A story that names a missing subject, fixture or
-check label is a TourError naming both: nothing is dropped in silence. So is
-a `kept` story whose subject has since been removed."""
+No tour.yml, no `tour`. `build_story` is strict: a story that names a
+missing subject, fixture or check label is a TourError naming both, and so is
+a `kept` story whose subject has since been removed. The committed file's test
+holds every story to that. The daily build must not stop for one story, so
+`build` leaves such a story out, prints a GitHub `::warning::` and lists it in
+`tour.skipped`, as it does a story with no scored run to count. With no story
+left there is no `tour`. evals/cross-checks.yml files an issue for either."""
 
 from __future__ import annotations
 
@@ -107,9 +115,27 @@ def fixture(evals_dir: Path, kind: str, subject: str, name: str | None, where: s
     return prompt, checks
 
 
-def pairs(index: dict, kind: str, subject: str, since: str) -> list[tuple[str, list[dict], list[dict]]]:
+def _only(told: object, where: str) -> dict | None:
+    """`eval.only`, checked (module docstring)."""
+    if told is None:
+        return None
+    where = f"{where}: only"
+    models = told.get("models") if isinstance(told, dict) else None
+    if not isinstance(models, list) or not models or not all(isinstance(m, str) and m for m in models):
+        raise TourError(f"{where}: `models` must list model ids")
+    return {"models": set(models), **{k: _need(told, k, where) for k in ("tested_digest", "fixture_digest")}}
+
+
+def _selected(with_arm: dict, without_arm: dict, only: dict) -> bool:
+    return (with_arm["model"] in only["models"] and with_arm["tested_digest"] == only["tested_digest"]
+            and {with_arm["fixture_digest"], without_arm["fixture_digest"]} == {only["fixture_digest"]})
+
+
+def pairs(index: dict, kind: str, subject: str, since: str,
+          only: dict | None = None) -> list[tuple[str, list[dict], list[dict]]]:
     """[(fixture name, with trials, without trials)] of the subject's runs that have both arms scored,
-    none stamped before `since`. `index` is compute_gates.build_index's."""
+    none stamped before `since`, and only those `only` (`_only`'s) selects. `index` is
+    compute_gates.build_index's."""
     records = index["guidance_runs" if kind == "guidance" else "runs"]
     arms: dict = {}
     for record in records:
@@ -120,7 +146,7 @@ def pairs(index: dict, kind: str, subject: str, since: str) -> list[tuple[str, l
     out = []
     for (_path, name, _model), found in sorted(arms.items(), key=lambda a: tuple(p or "" for p in a[0])):
         both = [found.get(role) for role in PAIRS[kind]]
-        if None in both or both[0]["timestamp"] < since:
+        if None in both or both[0]["timestamp"] < since or (only and not _selected(*both, only)):
             continue
         scored = [[t for t in record["trials"] if t.get("scored")] for record in both]
         if all(scored):
@@ -251,20 +277,44 @@ def build_story(story: object, doc: dict, index: dict, evals_dir: Path, since: s
                          **totals(pairs(index, "guidance", section, since))}
         out["after"] = _need(story, "after", where)
     else:
-        runs = pairs(index, kind, subject, "" if outcome == "removed" else since)
+        told = story.get("eval")
+        only = _only(told.get("only") if isinstance(told, dict) else None, where)
+        runs = pairs(index, kind, subject, "" if outcome == "removed" else since, only)
         out["eval"] = _eval(story, kind, subject, runs, evals_dir, where)
     return out
 
 
+def _warn(ident: str, reason: str) -> None:
+    """A GitHub annotation, on one line."""
+    said = f"tour story {ident} left out: {reason}".replace("%", "%25").replace("\r", " ").replace("\n", " ")
+    print(f"::warning::{said}", flush=True)
+
+
 def build(doc: dict, index: dict, evals_dir: Path, as_of: str, path: Path | None = None) -> dict | None:
-    """The block, or None without a tour.yml. `doc` is the explorer document, `index`
-    compute_gates.build_index's and `as_of` its results timestamp."""
+    """The block, or None without a tour.yml or a story that can be told. `doc` is the explorer
+    document, `index` compute_gates.build_index's and `as_of` its results timestamp."""
     tour = load(path or tour_path(evals_dir))
     if tour is None:
         return None
     since = (plan_week._stamp_time(as_of) - timedelta(weeks=WINDOW_WEEKS)).strftime("%Y%m%dT%H%M%SZ")
-    stories = [build_story(s, doc, index, evals_dir, since) for s in tour["stories"]]
-    ids = [s["id"] for s in stories]
-    if len(set(ids)) != len(ids):
-        raise TourError("two stories share an id")
-    return {"words": tour["words"], "stories": stories}
+    stories, skipped, seen = [], [], set()
+    for number, told in enumerate(tour["stories"], 1):
+        ident = told.get("id") if isinstance(told, dict) else None
+        ident = ident.strip() if isinstance(ident, str) and ident.strip() else f"number {number}"
+        try:
+            if ident in seen:
+                raise TourError(f"story {ident}: two stories share this id")
+            seen.add(ident)
+            story = build_story(told, doc, index, evals_dir, since)
+            if not (story["eval"]["attempts"] if story["eval"] else story["before"]["total"]):
+                raise TourError(f"story {ident}: no scored run to count")
+            stories.append(story)
+            continue
+        except TourError as exc:
+            reason = str(exc).split(": ", 1)[-1]
+        except (OSError, yaml.YAMLError, KeyError, TypeError) as exc:
+            # The type only: a message may carry a local path, and this is published.
+            reason = f"it or its fixture cannot be read ({type(exc).__name__})"
+        _warn(ident, reason)
+        skipped.append({"id": ident, "reason": reason})
+    return {"words": tour["words"], "stories": stories, "skipped": skipped} if stories else None
