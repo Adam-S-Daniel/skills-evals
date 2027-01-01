@@ -21,9 +21,10 @@ export function rangeBar(s, opts) {
     h('i', { style: 'left:' + pct(Math.min(a, b)) + ';width:' + pct(Math.abs(b - a)) }), h('u', { style: 'left:' + pct(a) }), h('b', { style: 'left:' + pct(b) }));
 }
 
-/* `noWorse` leaves out the mark for a lower share with it, where no bar shows one. */
-export function rangeKey(withText, withoutText, noWorse) {
-  return h('p', { class: 'rbkey' }, h('span', null, h('i', { class: 'o' }), withoutText || STRINGS.keyWithout), h('span', null, h('i'), withText || STRINGS.keyWith), noWorse ? null : h('span', null, h('i', { class: 'x' }), STRINGS.keyWorse));
+/* `noWorse` leaves out the mark for a lower share with it, where no bar shows
+   one; `down` gives that mark to the "with" side, for the key of one such bar. */
+export function rangeKey(withText, withoutText, noWorse, down) {
+  return h('p', { class: 'rbkey' }, h('span', null, h('i', { class: 'o' }), withoutText || STRINGS.keyWithout), h('span', null, h('i', down ? { class: 'x' } : null), withText || STRINGS.keyWith), noWorse ? null : h('span', null, h('i', { class: 'x' }), STRINGS.keyWorse));
 }
 
 /* The evaluated items of one list, most gained first. */

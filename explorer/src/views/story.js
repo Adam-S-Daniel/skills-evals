@@ -35,7 +35,7 @@ const squares = (on, n, say) => h('span', { class: 'sqs', role: 'img', 'aria-lab
   Array.from({ length: n }, (_, i) => h('i', i < on ? { class: 'on', style: 'animation-delay:' + Math.round(i / n * 350) + 'ms' } : null)));
 
 /* The page's bar for a pair of counts, from 0% to 100%, under its two shares. */
-const bar = (x) => (x.total && x.total_without ? [rangeKey(fmtRate(x.with, x.total) + STRINGS.story.ends[1], fmtRate(x.without, x.total_without) + STRINGS.story.ends[0], true),
+const bar = (x) => (x.total && x.total_without ? [rangeKey(fmtRate(x.with, x.total) + STRINGS.story.ends[1], fmtRate(x.without, x.total_without) + STRINGS.story.ends[0], true, x.with / x.total < x.without / x.total_without),
   h('p', { class: 'pb' }, h('span', null, '0%'), rangeBar({ w: { p: x.with, t: x.total }, o: { p: x.without, t: x.total_without } }), h('span', null, '100%'))] : null);
 
 /* The switch: both sides are in the page, so it only says which one shows. */
