@@ -136,6 +136,8 @@ subagents at once (Haiku for steps 1 to 3, Sonnet for steps 5 to 5b); their tool
 every session and every scheduled task). Each writes its result straight to the file or helper
 the step names (step 5 also writes arg 1 to `$REFRESH_WORK/arg1.json` and the run list for
 step 6 to `$REFRESH_WORK/runs.json`) and returns one line: its counts, or the `STOP:` text.
+After a busy day, run step 2 (owner messages) on a Sonnet worker: a Haiku worker on 2026-12-30
+left threads half read and skipped owner messages.
 Steps 0, 4 and 6 to 12 run after them in one Sonnet subagent, which reads those files
 (`"$(cat "$REFRESH_WORK/arg1.json")"` as arg 1) and handles every `STOP:` itself. Why: on
 2026-11-15 a run that made the listing calls itself grew to 324k tokens and cost $5.43, and on
@@ -202,7 +204,9 @@ Steps 0, 4 and 6 to 12 run after them in one Sonnet subagent, which reads those 
    trigger row. For each trigger row whose config has `repos`, read the task's last run with
    `get_session` and add `attached_repos` (the `owner/name` of each `session_context.sources`
    repository, names only) to that trigger's entry in arg 1; leave the key out when there is no last
-   run. `build.py` then flags a row whose attached list differs from `repos`. `refresh.sh` fills a row's missing `added` date from `created_at`. Also refresh
+   run. `build.py` then flags a row whose attached list differs from `repos`. A run's
+   `session_context.sources` includes repositories the run attached itself, so a row's `repos`
+   must list those too or it is flagged. `refresh.sh` fills a row's missing `added` date from `created_at`. Also refresh
    `inputs/trigger_list.json` (one-shot tasks; drop ones that have run).
    - **Fire cost ledger.** The ledger is `spend/routine-fires.jsonl` on the private
      `persistent/usage-events` branch of `Adam-S-Daniel/adam-agentskills-private` (attach it
