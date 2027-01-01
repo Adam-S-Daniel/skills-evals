@@ -493,6 +493,20 @@ class OlderThanShownTests(unittest.TestCase):
         self.assertEqual(self.build(skills=("linking-it-well",), sections=(("linking-it-well", "Link it"),))[1],
                          {key: "name-seen-before"})
 
+    def test_the_entry_claims_only_what_the_data_shows(self):
+        made = {"kind": "skill", "origin": "agent", "created": "2026-12-09T00:00:00Z"}
+        for subject, says in (({"verdict": None, "runs": 0}, "no eval run is on record yet"),
+                              ({"verdict": None, "runs": []}, "no eval run is on record yet"),
+                              ({"verdict": "insufficient", "runs": 4}, "its eval runs have not decided it yet"),
+                              ({"verdict": "keep", "runs": 9}, "its evals have decided it")):
+            self.assertEqual(agent_made.entry(made, subject)["why"], f"Added by an agent; {says}.")
+        moved = agent_made.entry({**made, "arrived": {"at": "2026-12-29T00:00:00Z", "how": "moved",
+                                                      "why": "Moved here.", "url": None}}, {"runs": 0})
+        self.assertEqual(moved, {"at": "2026-12-29T00:00:00Z", "label": "Moved into a skill",
+                                 "why": "Moved here.", "url": None})
+        for how in agent_made.HOWS:
+            self.assertIn((how, "skill"), agent_made._ARRIVED_LABELS)
+
     def test_a_date_only_a_trailer_gives_is_unexplained(self):
         self.skill("other", "2026-12-01T00:00:00Z", "Edit\n\nCaptures: skill ghost asked\n")
         items, suspects = self.build(skills=("ghost",))

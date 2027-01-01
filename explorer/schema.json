@@ -5180,6 +5180,18 @@
          null
         ]
        },
+       "entry": {
+         "description": "Only on a skill or section: how a list of changes shows it (the date it was made or arrived, and why in a sentence).",
+         "type": "object",
+         "additionalProperties": false,
+         "required": ["at", "label", "why", "url"],
+         "properties": {
+           "at": { "type": ["string", "null"] },
+           "label": { "type": "string" },
+           "why": { "type": ["string", "null"] },
+           "url": { "type": ["string", "null"], "pattern": "^https://github\\.com/" }
+         }
+       },
        "arrived": {
          "description": "Only on an item that existed before it took its present name or place: when that was, how, and where it came from.",
          "type": "object",
