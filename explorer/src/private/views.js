@@ -7,7 +7,7 @@ import { clean, parseTime, fmtDateTime, fmtDay, fmtTime, fmtCount, fmtUsd, fmtWe
 import { h, second } from '../core/h.js';
 import { fmtPoints } from '../core/points.js';
 import { hashFor } from '../core/route.js';
-import { table, panel, fold, foldSummary, navLink, guard, how } from '../views/bits.js';
+import { table, panel, fold, history, foldSummary, navLink, guard, how } from '../views/bits.js';
 import { alertText, alertHref } from '../views/alerts.js';
 import { runsBlock, PROBLEMS_PANEL, runName } from '../views/ops.js';
 import { byKey } from '../views/changes.js';
@@ -302,7 +302,7 @@ function attentionSeverity(r) {
 function attentionWhat(r) {
   if (!r.children) return rowLink(r.url, clean(r.what));
   return [h('strong', null, rowLink(r.url, clean(r.what))), r.note ? h('p', { class: 'note' }, r.note, r.helpUrl ? [' ', plink(r.helpUrl, P.driftHelpLink)] : null) : null,
-    h('details', { class: 'history' }, foldSummary(P.showAll(r.children.length)),
+    history(foldSummary(P.showAll(r.children.length)),
       h('ul', { class: 'plain' }, r.children.map((c) => h('li', null, r.severities && r.severities.length > 1 ? [pill(c.severity), ' '] : null, rowLink(c.url, clean(c.what)), c.needsOwner ? [' ', pill(P.needsYou)] : null))))];
 }
 
@@ -447,7 +447,7 @@ function standingYesPanel(dash) {
     const days = byKey(rows, (r) => (r.date || '').split(/, (?=\d{1,2}:)/)[0]);
     return panel(P.syH, [h('p', { class: 'note' }, P.syN),
       days.slice(0, OPEN_DAYS).map(([day, list]) => [day ? h('h3', { class: 'day' }, day) : null, feed(list)]),
-      days.slice(OPEN_DAYS).map(([day, list]) => h('details', { class: 'history' }, h('summary', null, P.syDay(day, list.length)), feed(list))),
+      days.slice(OPEN_DAYS).map(([day, list]) => history(P.syDay(day, list.length), feed(list))),
       how( h('p', null, P.syWhere))]);
   });
 }
@@ -460,7 +460,7 @@ function taskCell(r, nowMs) {
   const when = etSchedule(r.schedule, nowMs);
   const notes = [shortSchedule(when) === when ? null : when, etSchedule(r.note || '', nowMs)].filter(Boolean);
   return [plink(r.link, clean(r.name)), r.what ? h('span', { class: 'desc' }, clean(r.what)) : null,
-    notes.length ? h('details', { class: 'history' }, h('summary', null, P.colNote), notes.map((t) => h('p', { class: 'sub' }, clean(t)))) : null];
+    notes.length ? history(P.colNote, notes.map((t) => h('p', { class: 'sub' }, clean(t)))) : null];
 }
 
 export function makeExt(dash, opts) {
@@ -540,7 +540,7 @@ export function makeExt(dash, opts) {
         { label: P.colValue, num: true, sort: (r) => r.value, cell: costValue },
         { label: P.colTarget, cell: (r) => [r.status ? pill(r.status) : null, r.target ? second(clean(r.target)) : null] }], list, { cls: 'list stack' });
       return [panel(P.costHeading, [sumTable(rows.filter((r) => !dev(r))),
-        weeks ? h('details', { class: 'history' }, h('summary', null, P.costByWeek), table([
+        weeks ? history(P.costByWeek, table([
           { label: P.colWeek, sort: (r) => r.week, cell: (r) => fmtWeekStart(r.week) },
           { label: STRINGS.colRunPoints, num: true, sort: (r) => r.run_points_est, cell: (r) => [approxCell(r.run_points_est), second(STRINGS.ofRuns(n(r.run_count)))] },
           col(STRINGS.colSchedPoints, 'sched_points', approxCell, true),

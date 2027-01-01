@@ -3,7 +3,7 @@
 import { h } from '../core/h.js';
 import { STRINGS } from '../core/strings.js';
 import { fmtCount } from '../core/format.js';
-import { legend, chartTitle } from '../core/charts.js';
+import { legend, chartTitle, columnHit } from '../core/charts.js';
 
 /* One bar far above the rest would flatten every other week to nothing. When
    the tallest value is more than twice the second tallest (of at least three
@@ -44,8 +44,7 @@ export function weekChart(weeks, names, aria, title, defs) {
         kids.push(h('text', Object.assign({ x: (bx + bw / 2).toFixed(1), y: T - 1, 'text-anchor': 'middle' }, lab), fmtCount(v)));
       }
     }
-    kids.push(h('rect', { x: (cx - step / 2).toFixed(1), y: T, width: step.toFixed(1), height: B - T, fill: 'transparent', class: 'mark', tabindex: 0,
-      'data-tip': w.label + ': ' + names[0] + ' ' + fmtCount(w.a || 0) + ', ' + names[1] + ' ' + fmtCount(w.b || 0) }));
+    kids.push(columnHit(cx, step, T, B, w.label + ': ' + names[0] + ' ' + fmtCount(w.a || 0) + ', ' + names[1] + ' ' + fmtCount(w.b || 0)));
     if (weeks.length <= 8 || i === 0 || i === weeks.length - 1) {
       kids.push(h('text', Object.assign({ x: cx.toFixed(1), y: B + 17, 'text-anchor': 'middle' }, lab), w.short || w.label));
     }
