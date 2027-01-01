@@ -306,7 +306,15 @@ def replay_skill_calls(fixed: bool):
     return doc_base(), FakeGh(), write
 
 
+def replay_story_left_out(fixed: bool):
+    doc = doc_base()
+    doc["removed_skills"] = [{"name": "removed-skill"}]
+    doc["tour"] = {"skipped": [] if fixed else [{"id": "one", "reason": "invented"}]}
+    return doc, FakeGh(), None
+
+
 REPLAYS = {
+    "front-page-story-left-out": replay_story_left_out,
     "fixture-queue-open-count": replay_fixture_queue,
     "guidance-run-rows": replay_guidance_rows,
     "regression-issue-unlisted-subject": replay_regression_subject,
@@ -374,11 +382,19 @@ class ReplayTests(unittest.TestCase):
             "guidance-usage-records-recent": {"days": 365},
             "local-skill-calls-recent": {"days": 365},
             "loop-share-within-its-cap": {"left": BY_ID["loop-share-within-its-cap"]["right"]},
+            "front-page-story-left-out": {"left": BY_ID["front-page-story-left-out"]["right"]},
         }
         for cid, change in loosened.items():
             with self.subTest(check=cid):
                 result = evaluate({**BY_ID[cid], **change}, REPLAYS[cid], fixed=False)
                 self.assertEqual(result.status, "pass", result.detail)
+
+    def test_a_document_with_no_story_left_fails_the_front_page_check(self):
+        doc, gh, _ = replay_story_left_out(True)
+        del doc["tour"]
+        result = cc.evaluate(BY_ID["front-page-story-left-out"], cc.Env(doc, None, gh, NOW))
+        self.assertEqual(result.status, "fail", result.detail)
+        self.assertIn("every story", result.detail)
 
     def test_fixture_queue_ignores_a_request_holding_neither_label(self):
         # skills-evals#1310 (2026-12-11): a request the sweep's fixture throttle
