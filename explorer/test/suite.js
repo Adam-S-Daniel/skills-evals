@@ -2728,9 +2728,9 @@ await test('Evolution without the written words shows the counts and the records
 const SHARE = () => ({
   ratio: 'One Ultra week holds about as much use as 2 Max weeks or 10 Pro weeks.',
   plans: [{ name: 'Ultra', was: 'Max 20x', url: 'https://support.claude.com/en/articles/1', scale: 1 }, { name: 'Max', was: null, url: 'https://example.com/x', scale: 2 }, { name: 'Pro', was: null, url: null, scale: 10 }],
-  weeks: [{ week: '2026-09-07', evals: 60.4, tasks: null, caps: [30, 55], lifted: 95, evals_cap: null, marks: [['lifted', 95]], note: 'Cap: 30%, then 55%.' },
+  weeks: [{ week: '2026-09-07', evals: 60.4, tasks: null, caps: [30, 55], lifted: 95, evals_cap: null, marks: [], note: 'Cap: 30%, then 55%.' },
     { week: '2026-09-14', evals: 1.25, tasks: 2, caps: [25], lifted: null, evals_cap: 5, marks: [['caps', 25], ['evals_cap', 5]], note: 'Cap: 25%.' }],
-  words: { row: 'Share', missing: 'Not before', key: { caps: 'Cap', lifted: 'No cap', evals_cap: 'Evals cap' }, plans: 'On each plan', was: 'was', rows: ['Cap today', 'So far', 'Typical', 'Highest'],
+  words: { row: 'Share', missing: 'Not before', key: { caps: 'Cap', evals_cap: 'Evals cap' }, plans: 'On each plan', was: 'was', rows: ['Cap today', 'So far', 'Typical', 'Highest'],
     weeks: 'Every week', evals: 'Evals', tasks: 'Tasks', caps: 'Caps', source: 'limits', how: 'Leaves out the owner\'s sessions.', plans_how: 'Approximate.' }
 });
 await test('Evolution draws the loop\'s share of each week with the marks its data names, and a gap where nothing was recorded', () => {
@@ -2740,13 +2740,13 @@ await test('Evolution draws the loop\'s share of each week with the marks its da
   eq(bars.length, 3, 'the same weeks as the rows above');
   eq(bars[0].children.length, 0, 'an unrecorded week is a gap, not a zero');
   const marks = (b) => b.children.filter((n) => n.tag === 'u').map((n) => n.attrs.class + ' ' + n.attrs.style).join('|');
-  eq(marks(bars[1]), 'lifted bottom:100%', 'not the other caps of a week when one changed');
-  eq(marks(bars[2]), 'caps bottom:26.3%|evals_cap bottom:5.3%');
-  eq(bars[1].children[0].attrs.style, 'height:63.6%', 'the bar and its caps share one scale');
-  eq(flat(classed(share, 'ax')[0]).trim(), '95%', 'the axis says what the top of that scale is');
+  eq(marks(bars[1]), '', 'no mark in a week the loop had no cap of its own (Adam, 2026-12-31)');
+  eq(marks(bars[2]), 'caps bottom:41.4%|evals_cap bottom:8.3%', 'the bar and its caps share one scale');
+  eq(bars[1].children[0].attrs.style, 'height:100%');
+  eq(flat(classed(share, 'ax')[0]).trim(), '60%', 'the axis says what the top of that scale is');
   eq(bars[2].children[0].attrs.class, 'on part', 'the week that is still running is hatched');
   const key = flat(classed(share, 'key')[0]);
-  eq(key.replace(/\s+/g, ' ').trim(), 'Not before Sep 7 Cap No cap Evals cap', 'names only');
+  eq(key.replace(/\s+/g, ' ').trim(), 'Not before Sep 7 Cap Evals cap', 'names only');
   ok(flat(classed(share, 'k')[0]).includes('\u22483.3% this week so far') && flat(share).includes('Most: \u224860%, week of Sep 7'), flat(share));
   const tips = classed(node, 'hit')[0].children.map((c) => c.attrs['data-tip']);
   ok(tips[2].endsWith('. Share \u22483.3% Ultra, \u22486.5% Max, \u224833% Pro. Cap: 25%.'), tips[2]);
@@ -2779,7 +2779,7 @@ await test('Evolution turns the loop\'s share into percents of each paid plan, a
   const t = flat(node);
   ok(t.includes('One Ultra week holds') && t.includes('Leaves out the owner\'s sessions.') && t.includes('Cap: 30%, then 55%.'), t);
   const full = SHARE();
-  full.weeks.unshift({ week: '2026-08-31', evals: 8, tasks: 4, caps: [], lifted: 95, evals_cap: null, marks: [['lifted', 95]], note: 'n' });
+  full.weeks.unshift({ week: '2026-08-31', evals: 8, tasks: 4, caps: [], lifted: 95, evals_cap: null, marks: [], note: 'n' });
   ok(/Typical ?\u224812% ?\u224824%/.test(flat(classed(evolutionPage(Object.assign(STORY(), { loop: full })), 'plans')[0])), 'the middle of the full weeks');
 });
 await test('Evolution without the loop\'s share keeps its four rows', () => {

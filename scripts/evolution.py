@@ -51,7 +51,7 @@ ERA_KEYS = {"from", "title", "text", "events"}
 EVENT_KEYS = {"date", "text", "url"}
 DROPPED_KEYS = {"what", "from", "to", "why", "url"}
 LOOP_RATES = ("tasks_per_week", "session_per_run")
-LOOP_KEY = {"caps", "lifted", "evals_cap"}
+LOOP_KEY = {"caps", "evals_cap"}
 LOOP_WORDS = {"row", "missing", "key", "plans", "was", "rows", "weeks", "evals", "tasks", "caps",
               "source", "how", "plans_how"}
 

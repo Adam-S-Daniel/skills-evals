@@ -4421,7 +4421,7 @@
            "caps": { "description": "the loop's own caps, in the order they applied", "type": "array", "items": { "type": "number", "minimum": 0 } },
            "lifted": { "description": "the highest account-wide stop in force while the loop had no cap of its own", "anyOf": [{ "type": "number", "minimum": 0 }, { "type": "null" }] },
            "evals_cap": { "description": "the limit on evals alone (evals/on-demand.yml)", "anyOf": [{ "type": "number", "minimum": 0 }, { "type": "null" }] },
-           "marks": { "description": "the caps the chart draws, each [kind, percent]: all of them, or in a week when one changed only the lowest that the week's use never passed", "type": "array", "items": { "type": "array", "minItems": 2, "maxItems": 2, "prefixItems": [{ "enum": ["caps", "lifted", "evals_cap"] }, { "type": "number", "minimum": 0 }] } },
+           "marks": { "description": "the caps the chart draws, each [kind, percent]: all of them, or in a week when one changed only the lowest that the week's use never passed; none when that was the account-wide stop", "type": "array", "items": { "type": "array", "minItems": 2, "maxItems": 2, "prefixItems": [{ "enum": ["caps", "evals_cap"] }, { "type": "number", "minimum": 0 }] } },
            "note": { "description": "the caps in words, and what else the figure needs", "type": "string" }
           }
          }
@@ -4444,7 +4444,7 @@
          "properties": {
           "row": { "type": "string" },
           "missing": { "type": "string" },
-          "key": { "type": "object", "additionalProperties": false, "required": ["caps", "lifted", "evals_cap"], "properties": { "caps": { "type": "string" }, "lifted": { "type": "string" }, "evals_cap": { "type": "string" } } },
+          "key": { "type": "object", "additionalProperties": false, "required": ["caps", "evals_cap"], "properties": { "caps": { "type": "string" }, "evals_cap": { "type": "string" } } },
           "plans": { "type": "string" },
           "was": { "type": "string" },
           "rows": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "string" } },
