@@ -7,7 +7,8 @@
 #
 # A component: id, title, what (what you get from it), optional, needs (ids of
 # components it cannot work without), guide (a page of the ACSI Kit's docs/),
-# pieces. A piece: what, why (shown under it), optional, and ONE check:
+# pieces. Where the eval mode (evals/on-demand.yml) changes what it does, `what`
+# is one text per mode, so the page never says a switched-off part is running. A piece: what, why (shown under it), optional, and ONE check:
 #   repo         the repository exists
 #   file         {repo, path}: on the default branch
 #   branch       {repo, name}
@@ -222,7 +223,9 @@ groups:
     components:
       - id: eval-runs
         title: Evals
-        what: Run the same task with and without a skill or rule, and score both.
+        what:
+          on-demand: Run the same task with and without a skill or rule, and score both. Only when you ask, or after a new Opus or Sonnet.
+          continuous: Run the same task with and without every skill and rule, score both, and check again over time.
         optional: true
         needs: [guidance, skills]
         guide: evals-and-loop.md#adding-skills-evals
@@ -241,8 +244,10 @@ groups:
           - what: Workflow that saves the results
             workflow: {repo: skills-evals, name: routine-eval-ingest.yml}
       - id: loop
-        title: Improvement loop
-        what: Turns eval results into pull requests that improve or remove a skill or rule.
+        title: Rewrites and removals
+        what:
+          on-demand: Opens a pull request to rewrite or remove a skill or rule, only after you ask for its eval. Skills nobody uses are still removed without asking.
+          continuous: Turns eval results into pull requests that improve or remove a skill or rule, without being asked.
         optional: true
         needs: [eval-runs]
         guide: evals-and-loop.md#the-loop
@@ -265,7 +270,9 @@ groups:
             workflow: {repo: skills-evals, name: loop-pr-refresh.yml}
       - id: credit
         title: Evals on API credit
-        what: Spends your plan's monthly API credit on evals, apart from your allowance.
+        what:
+          on-demand: Pays for the rule evals you ask for, or a new model needs, from your plan's monthly API credit.
+          continuous: Spends your plan's monthly API credit on the rule evals that are waiting, apart from your allowance.
         optional: true
         needs: [eval-runs]
         guide: evals-and-loop.md#workload-identity-federation

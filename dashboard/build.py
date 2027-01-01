@@ -1323,7 +1323,8 @@ def build(results, inputs, config, now, raw=None, tb=None):
     out["setup"] = setup_status.rows(
         setup_status.manifest(), inp(setup_status.PROBE_FILE, {}), now=now, site=site,
         routines=load(os.path.join(config, "routines.json")), triggers=trigger_dump,
-        run_watch=inp("run_watch.json", {}), sources=out["usage_sources"])
+        run_watch=inp("run_watch.json", {}), sources=out["usage_sources"],
+        mode=setup_status.eval_mode())
     out["threads"] = threads(thread_dump, site, inp("thread_branches.json", {}))
     out["routines"] = routines(load(os.path.join(config, "routines.json")), trigger_dump,
                                inp("workflow_runs.json", {}), now, inp("workflow_states.json", {}))
