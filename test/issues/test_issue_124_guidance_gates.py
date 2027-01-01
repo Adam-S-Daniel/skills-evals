@@ -163,7 +163,7 @@ class FixtureLayoutTests(unittest.TestCase):
         for fixture in section_fixtures():
             by_section.setdefault(fixture.parent.name, []).append(fixture.name)
         self.assertEqual(set(by_section), SECTIONS)
-        # The improvement loop holds one fixture out, so one section has at
+        # The skill improvement loop holds one fixture out, so one section has at
         # least four (a fixture pull request may add more, scripts/fixture_pr_gate.py).
         self.assertGreaterEqual(len(by_section["anything-you-name-gets-its-link"]), 4)
 

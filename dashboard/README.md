@@ -1,6 +1,6 @@
-# Project dashboard
+# ACSI Dashboard
 
-A status page for the self-improvement loop: test results and the weekly
+A status page for ACSI: eval results and the weekly
 allowance, real-work usage, routines, threads, and
 what waits on you. Evals run only when asked for
 ([`evals/on-demand.yml`](../evals/on-demand.yml)). It is a claude.ai Dashboard artifact: the page
@@ -10,7 +10,7 @@ load live through the GitHub connector. The rest are JSON snapshots that
 
 ## One app, three builds
 
-The page is the private build of the Improvement Loop Explorer: `explorer/src` builds
+The page is the private build of the ACSI Explorer: `explorer/src` builds
 `tool/index.html` (the public page, read from `latest.json`),
 `page/index.html` (this page, read from the `explorer` dataset) and
 `explorer/dist/artifact/index.html` (the public page as a claude.ai artifact,
@@ -307,7 +307,7 @@ Steps 0, 4 and 6 to 12 run after them in one Sonnet subagent, which reads those 
 6. **Run console.** `python3 -I dashboard/refresh/collect_runs.py '<list of {trigger_id,name,fired_at,finished_at,status}>'`.
    It keeps 7 days of workflow runs from `site.json` `run_console_repos` (with each workflow's
    own name) and of scheduled-task runs in `inputs/run_stream.json`. The build keeps only the
-   improvement loop's runs (`scripts/loop_activity.py`).
+   ACSI loop's runs (`scripts/loop_activity.py`).
 7. **Build.** `bash dashboard/refresh/refresh.sh '<arg 1>' '{}'`, with `ROUTINE_FIRES_LEDGER` and
    `WORKFLOWS_ROOT` exported from step 5 (it stops without them). It runs `half_built.sh`, reads
    workflow runs and states, builds every dataset into `$REFRESH_WORK/ds_now` (default

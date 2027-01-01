@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""evolution.py — how the improvement loop itself has changed (the explorer
+"""evolution.py — how ACSI itself has changed (the explorer
 document's `evolution`, drawn by the Evolution tab).
 
 Four parts, all public:

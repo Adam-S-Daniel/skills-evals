@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the project dashboard's snapshot datasets.
+"""Build the ACSI Dashboard's snapshot datasets.
 
 Every dataset is computed from three kinds of input, so nothing on the page is
 typed by hand that a read could supply:
