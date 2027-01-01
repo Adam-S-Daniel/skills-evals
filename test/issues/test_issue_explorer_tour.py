@@ -229,6 +229,15 @@ class CommittedTourTests(unittest.TestCase):
         said = json.dumps(tour, default=str)
         self.assertIsNone(re.search(r"\b(?:test|tests|cut|retire|retired)\b", said, re.I))
 
+    def test_the_words_agree_with_the_other_pages(self):
+        tour = yaml.safe_load(self.PATH.read_text(encoding="utf-8"))
+        words = tour["words"]
+        for key in ("follow", "sure", "spend_basis", "evolution_basis"):
+            self.assertTrue(words[key].strip(), key)
+        for story in tour["stories"]:
+            if story["kind"] == "check":
+                self.assertIn("ran on {runs} uploads and blocked {blocked}", story["after"])
+
     def test_the_window_is_the_pages_own(self):
         rules = (ROOT / "explorer" / "src" / "core" / "rules.js").read_text(encoding="utf-8")
         self.assertIn(f"WINDOW_WEEKS = {explorer_tour.WINDOW_WEEKS};", rules)

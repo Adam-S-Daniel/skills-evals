@@ -7,7 +7,7 @@ import { callersOf } from '../core/items.js';
 import { hookItems, hookWeeks, cloudCounted } from '../core/hooks.js';
 import { cloudNote } from './hooks.js';
 import { hashFor } from '../core/route.js';
-import { table, panel, navLink, timesLine, fold, history, how } from './bits.js';
+import { table, panel, navLink, timesLine, fold, history, how, basisLine } from './bits.js';
 import { VERDICT_CHIPS } from '../core/stats.js';
 import { utilityView, fleetGroups, hasUtility } from './utility.js';
 import { legend, columnHit } from '../core/charts.js';
@@ -147,7 +147,7 @@ function spendView(doc, refMs, noDev) {
   const two = spendWeeks(doc);
   const which = (w) => (weekWhich(w.week, refMs, doc) === 'this' ? 'this week' : weekWhich(w.week, refMs, doc) === 'last' ? 'last week' : fmtWeekStart(w.week, refMs));
   return [h('p', { class: 'lead' }, spendAnswer(doc, refMs)),
-    h('p', { class: 'meta' }, STRINGS.spendPointIs),
+    h('p', { class: 'meta' }, STRINGS.spendPointIs), basisLine(doc, 'spend', 'evolution'),
     spendChart(s.weeks, refMs),
     history(STRINGS.spendAllWeeks,
       table([

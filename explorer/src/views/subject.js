@@ -25,6 +25,8 @@ import { confidenceView } from './range.js';
 import { utilityView, decisionsView, utilityTotals } from './utility.js';
 import { lessonItem, lessonIssue, lessonTitle, lessonStatus, lessonIssueTitle } from './lessons.js';
 import { has, isNum, skillList } from '../core/util.js';
+import { isDecided } from '../core/stats.js';
+import { followLine } from './story.js';
 
 const hasData = (pooled) => pooled.models.some((m) => m.n > 0 || m.nAbl > 0);
 const share = (x) => (isNum(x) ? Math.round(x * 100) + '%' : STRINGS.noValue);
@@ -168,16 +170,17 @@ export function subjectPage(doc, kind, name, ctx) {
   const items = guidance ? sectionItems(doc) : skillItems(doc);
   const it = items.find((x) => (guidance ? x.id : x.name) === name);
   const back = h('p', { class: 'back' }, navLink(hashFor(kind), STRINGS.back(STRINGS.subjectBack[kind])));
+  const story = followLine(doc, ctx, kind, name);
   if (!it) {
     // A skill the document lists but the loop does not test yet: what it is
     // for, and that it has no results.
     const known = guidance ? null : skillList(doc).find((s) => s && s.name === name);
-    if (!known) return h('div', null, back, h('p', null, STRINGS.subjectNotFound));
+    if (!known) return h('div', null, back, h('p', null, STRINGS.subjectNotFound), story);
     return h('div', null, back,
       h('div', { class: 'subject-head' }, h('h2', { class: 'title' }, clean(name)),
         known.private === true ? badge(STRINGS.privateBadge, 'private') : null),
       h('p', { class: 'lead' }, clean(purposeOf(known.description) || STRINGS.purposeMissing)),
-      h('p', null, STRINGS.subjectUntested),
+      h('p', null, STRINGS.subjectUntested), story,
       known.registry ? h('dl', { class: 'facts' }, fact(STRINGS.filterRegistry, clean(known.registry))) : null,
       timesLine(doc, ['coverage', 'usage']));
   }
@@ -189,12 +192,13 @@ export function subjectPage(doc, kind, name, ctx) {
   const tried = triedLine(it.pooled, guidance, refMs);
   // Without a figure there is no chart to head: it is one more fact.
   const sure = raw.confidence && isNum(raw.confidence.helps);
+  const asks = (isDecided(raw.verdict) && doc.tour && doc.tour.words.sure) || STRINGS.confHeading;
   const facts = h('dl', { class: 'facts' },
     fact(defn('verdict', STRINGS.verdictHeading),
       verdictLine(raw.verdict, raw.removal, refMs) || h('p', { class: 'meta' }, STRINGS.verdict.insufficient),
       raw.verdict_reason ? h('p', { class: 'meta' }, verdictWhy(raw.verdict_reason)) : null,
       discardedLine(raw.discarded_runs)),
-    sure ? null : fact(STRINGS.confHeading, confidenceView(raw.confidence, doc.policy, subj)),
+    sure ? null : fact(asks, confidenceView(raw.confidence, doc.policy, subj)),
     fact(STRINGS.factNext, nextLine(raw.next_test, refMs, guidance ? 'section' : 'skill', raw.verdict, raw.removal)),
     fact(defn('trial', STRINGS.factTrials), tried),
     guidance ? null : fact(STRINGS.factUse, usageLine(raw.usage, doc.usage, refMs)),
@@ -206,9 +210,9 @@ export function subjectPage(doc, kind, name, ctx) {
   return h('div', null, back,
     h('div', { class: 'subject-head' }, h('h2', { class: 'title' }, clean(guidance ? raw.heading || it.id : it.name)), chip(it.chip),
       raw.private === true ? badge(STRINGS.privateBadge, 'private') : null),
-    h('p', { class: 'lead' }, gloss),
+    h('p', { class: 'lead' }, gloss), story,
     h('div', { class: 'grid2' }, answer(it, guidance), h('section', null, facts)),
-    sure ? h('section', null, confidenceView(raw.confidence, doc.policy, subj)) : null,
+    sure ? h('section', null, confidenceView(raw.confidence, doc.policy, subj, asks)) : null,
     hasData(it.pooled) ? h('section', null, weekPairsChart(it.weekly, refMs, subj)) : null,
     h('section', null,
       fold(STRINGS.runsHeading, runsTable(runs, refMs)),
