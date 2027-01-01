@@ -43,7 +43,7 @@ function shareRow(weeks, L, at, day, best) {
       const w = at.get(x.week);
       return h('i', null, w ? [h('b', { class: i === last ? 'on part' : 'on', style: 'height:' + up(used(w)) }),
         marks(w).map((m) => h('u', { class: m[0], style: 'bottom:' + up(m[1]) }))] : null);
-    }), before(weeks, first, day, say(W.missing), ['caps', 'lifted', 'evals_cap'].filter((k) => L.weeks.some((w) => marks(w).some((m) => m[0] === k)))
+    }), before(weeks, first, day, say(W.missing), ['caps', 'evals_cap'].filter((k) => L.weeks.some((w) => marks(w).some((m) => m[0] === k)))
       .map((k) => h('p', null, h('u', { class: k }), say(W.key[k]))))), axis(fmtCount(Math.round(top)) + '%'));
 }
 

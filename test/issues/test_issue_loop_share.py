@@ -96,7 +96,7 @@ class MarksTests(unittest.TestCase):
     def test_a_week_when_nothing_changed_shows_every_cap(self):
         self.assertEqual(self.marks(90, caps=[25.0]), [["caps", 25.0]], "passed or not")
         self.assertEqual(self.marks(3, caps=[25.0], evals_cap=5), [["caps", 25.0], ["evals_cap", 5]])
-        self.assertEqual(self.marks(43, lifted=95.0), [["lifted", 95.0]])
+        self.assertEqual(self.marks(43, lifted=95.0), [], "no cap of the loop's own (Adam, 2026-12-31)")
         self.assertEqual(self.marks(3), [])
 
     def test_a_week_when_one_changed_shows_the_lowest_never_passed(self):
@@ -104,7 +104,7 @@ class MarksTests(unittest.TestCase):
         self.assertEqual(self.marks(12, **rising), [["caps", 30.0]])
         self.assertEqual(self.marks(30, **rising), [["caps", 30.0]], "reaching a cap is not passing it")
         self.assertEqual(self.marks(31, evals=29, **rising), [["caps", 50.0]], "the tasks count toward it")
-        self.assertEqual(self.marks(68, caps=[25.0], lifted=100.0), [["lifted", 100.0]])
+        self.assertEqual(self.marks(68, caps=[25.0], lifted=100.0), [], "only the account-wide stop held")
         self.assertEqual(self.marks(12, caps=[60.0, 30.0]), [["caps", 30.0]], "whichever came first")
 
     def test_the_evals_own_cap_is_held_against_evals_alone(self):
@@ -256,7 +256,7 @@ class BuildTests(unittest.TestCase):
         self.assertEqual([weeks[w]["caps"] for w in WEEKS], [[], [25.0], [25.0]])
         self.assertEqual([weeks[w]["lifted"] for w in WEEKS], [95.0, None, None])
         self.assertEqual([weeks[w]["evals_cap"] for w in WEEKS], [None, None, 5])
-        self.assertEqual([weeks[w]["marks"] for w in WEEKS], [[["lifted", 95.0]], [["caps", 25.0]], [["evals_cap", 5]]])
+        self.assertEqual([weeks[w]["marks"] for w in WEEKS], [[], [["caps", 25.0]], [["evals_cap", 5]]])
         elapsed = (NOW - starts[2]) / loop_share.WEEK
         self.assertEqual([weeks[w]["tasks"] for w in WEEKS], [6.0, 3.5, 6.0 * elapsed])
         self.assertEqual(weeks["2026-11-02"]["note"], "Cap: 25%. Evals alone, from midweek: 5%.")
@@ -317,7 +317,7 @@ class BuildTests(unittest.TestCase):
     def test_the_block_matches_the_published_contract(self):
         import jsonschema
         schema = json.loads((ROOT / "explorer" / "schema.json").read_text(encoding="utf-8"))
-        words = {"key": {k: "x" for k in ("caps", "lifted", "evals_cap")}, "rows": ["x"] * 4,
+        words = {"key": {k: "x" for k in ("caps", "evals_cap")}, "rows": ["x"] * 4,
                  **{k: "x" for k in ("row", "missing", "plans", "was", "weeks", "evals", "tasks", "caps", "source",
                                      "how", "plans_how")}}
         story = {"weeks": [], "eras": None, "dropped": [], "decisions": [],

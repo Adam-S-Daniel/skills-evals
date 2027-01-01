@@ -322,7 +322,8 @@
 
 /* Evolution: four counts a week on one time axis, then the periods in order. */
 .ex .evo { --lab: 210px; --ax: 52px; position: relative; padding-top: 22px; margin-top: 10px; }
-.ex .evo .er { display: grid; --h: 76px; grid-template-columns: var(--lab) minmax(0, 1fr) var(--ax); align-items: end; border-bottom: 1px solid var(--axis); margin-bottom: 14px; }
+.ex .evo .er { display: grid; --h: 76px; grid-template-columns: var(--lab) minmax(0, 1fr) var(--ax); align-items: end; position: relative; margin-bottom: 15px; }
+.ex .evo .er::after { content: ""; position: absolute; inset: 100% calc(var(--ax) - 6px) auto 0; border-top: 1px solid var(--axis); }
 .ex .evo .k { padding-bottom: 4px; line-height: 1.35; font-size: 0.93rem; color: var(--ink-2); }
 .ex .evo .k > * { display: block; }
 .ex .evo .k strong { font-size: 1.05rem; color: var(--ink); }
@@ -337,7 +338,6 @@
 .ex .evo .share i { position: relative; }
 .ex .evo .share b { position: absolute; inset: auto 0 0; border-radius: 2px 2px 0 0; }
 .ex .evo u { position: absolute; left: -1px; right: -1px; height: 3px; transform: translateY(50%); background: var(--ink); outline: 1px solid var(--page); }
-.ex .evo u.lifted { height: 6px; background: var(--page); border: 1.5px solid var(--ink); }
 .ex .evo u.evals_cap { background: repeating-linear-gradient(90deg, var(--ink) 0 3px, var(--page) 3px 5px); }
 .ex .evo .key { position: absolute; inset: 0 auto auto 5px; padding-right: 14px; font-size: 0.93rem; line-height: 1.35; color: var(--ink-2); }
 .ex .evo .key p { position: relative; z-index: 1; width: fit-content; margin: 0 0 6px; padding: 0 6px 0 26px; background: var(--page); pointer-events: none; }
