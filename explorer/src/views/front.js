@@ -3,6 +3,8 @@
    and the latest changes. Only the public entries import it: the private
    page's front is its Today page. */
 import { STRINGS } from '../core/strings.js';
+import { ACSI } from '../core/public-strings.js';
+import { KIT_URL } from '../config.js';
 import { parseTime } from '../core/format.js';
 import { h } from '../core/h.js';
 import { skillItems, sectionItems, wholeGuidance } from '../core/items.js';
@@ -22,7 +24,8 @@ export function summaryView(doc) {
   return h('div', null,
     h('div', { class: 'grid2' },
       h('div', null, h('h1', null, all ? STRINGS.frontHead(whole100(all.w), whole100(all.o)) : STRINGS.frontHeadNone),
-        h('p', { class: 'lead' }, STRINGS.frontLead), M ? [h('p', null, M.finding), h('p', { class: 'more' }, navLink(hashFor('models'), M.words.more))] : null),
+        h('p', { class: 'lead' }, STRINGS.frontLead),
+        h('p', null, ACSI.what, ' ', h('a', { href: KIT_URL }, ACSI.kit)), M ? [h('p', null, M.finding), h('p', { class: 'more' }, navLink(hashFor('models'), M.words.more))] : null),
       M ? h('div', null, h('p', { class: 'chart-title' }, M.words.title), h('p', { class: 'note' }, M.words.note), pairsChart(M)) : null),
     panel(STRINGS.fieldHeading, [h('p', { class: 'note' }, STRINGS.fieldNote), gainField([
       { name: STRINGS.tileSkills, href: hashFor('skills'), rows: fieldItems(skillItems(doc), 'skills') },
