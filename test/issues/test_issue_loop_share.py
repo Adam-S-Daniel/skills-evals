@@ -119,9 +119,10 @@ class MarksTests(unittest.TestCase):
 class WatchTests(unittest.TestCase):
     """What the cross-check loop-share-within-its-cap compares."""
 
-    def passed(self, *rows: tuple[dict, bool]) -> list[str]:
+    def passed(self, *rows: tuple[dict, bool], parts: list[tuple[float, float]] | None = None) -> list[str]:
         base = {"week": "2026-12-07", "evals": 0.0, "tasks": None, "caps": [], "lifted": None, "evals_cap": None}
-        got = loop_share.watch([({**base, **row}, late) for row, late in rows])
+        full = [({**base, **row}, late) for row, late in rows]
+        got = loop_share.watch([(row, late, parts or [(row["evals"], row["tasks"] or 0.0)]) for row, late in full])
         self.assertLessEqual(set(got["kept"]), set(got["capped"]))
         return [said for said in got["capped"] if said not in got["kept"]]
 
@@ -142,6 +143,12 @@ class WatchTests(unittest.TestCase):
         self.assertEqual(self.passed((row, False)), ["week of 2026-12-07, the evals' limit (5%)"])
         self.assertEqual(self.passed((row, True)), [], "it came after they ran")
         self.assertEqual(self.passed(({**row, "evals": 4.0, "tasks": 6.0}, False)), [])
+
+    def test_each_part_of_a_week_with_a_reset_has_the_limit_to_itself(self):
+        row = {"evals": 28.0, "tasks": 4.0, "caps": [25.0], "evals_cap": 15}
+        self.assertEqual(self.passed((row, False), parts=[(13.0, 2.0), (15.0, 2.0)]), [])
+        self.assertEqual(self.passed((row, False), parts=[(1.0, 2.0), (27.0, 2.0)]),
+                         ["week of 2026-12-07, the loop's cap (25%)", "week of 2026-12-07, the evals' limit (15%)"])
 
     def test_only_the_newest_two_weeks_are_watched(self):
         over = {"evals": 40.0, "caps": [25.0]}
@@ -267,6 +274,24 @@ class BuildTests(unittest.TestCase):
         both = [f"week of {w}, the loop's cap (25%)" for w in WEEKS[1:]]
         with mock.patch.object(loop_share, "_eval_use", return_value={WEEKS[0]: 90.0, WEEKS[1]: 40.0, WEEKS[2]: 9.0}):
             self.assertEqual(self.build()["watch"], {"capped": both, "kept": both[1:]})
+
+    def test_a_reset_splits_the_weeks_use_between_its_limits(self):
+        whole = {w["week"]: w for w in self.build()["weeks"]}
+        start = spend_weeks.label_start(WEEKS[1])
+        runs = sorted(loop_share.spend_weeks.parse(loop_share.eval_facts.fired_at(p.name))
+                      for p in loop_share.allowance_guard.all_runs(self.tree))
+        first, second = [at for at in runs if start <= at < start + loop_share.WEEK]
+        self.assertLess(first, second)
+        self.resets = (second, start)  # the second run is the first thing after the reset
+        seen = []
+        with mock.patch.object(loop_share, "watch", side_effect=lambda rows: seen.extend(rows) or {}):
+            self.build(words={**WORDS, "session_per_run": {WEEKS[1]: 2.0}})
+        row, _late, parts = seen[0]
+        self.assertEqual((row["week"], len(parts), len(seen[1][2])), (WEEKS[1], 2, 1))
+        self.assertTrue(all(evals > 2.0 for evals, _tasks in parts), "each part has its run and that run's session")
+        self.assertAlmostEqual(sum(evals for evals, _tasks in parts), whole[WEEKS[1]]["evals"] + 2 * 2.0)
+        self.assertAlmostEqual(sum(tasks for _evals, tasks in parts), row["tasks"])
+        self.assertAlmostEqual(parts[0][1] / row["tasks"], (second - start) / loop_share.WEEK)
 
     def test_the_session_that_starts_each_run_counts_at_the_weeks_rate_then_the_files(self):
         bare = [w["evals"] for w in self.build()["weeks"]]
