@@ -959,10 +959,10 @@ def forecast(gates: dict, cells: list, budget: dict, batch_policy: dict,
         # spend the cap first. With measured weeks the hold is replayed over
         # them; without, a week gives them the stop less other use.
         if pace and not a["pace_hold"]:
-            # Evals run first: the guard's fixed cap is a floor
-            # (allowance_guard.py `room`), so from the Monday reset they fire
-            # until the cap is spent, and the stop binds only on the other
-            # use that accrues meanwhile (E + other * E / (pace * 168) = stop).
+            # Evals run first: from the Monday reset they fire until the
+            # guard's cap is spent (allowance_guard.py `room`), and the stop
+            # binds only on the other use that accrues meanwhile
+            # (E + other * E / (pace * 168) = stop).
             cap_points = min(cap_points, stop * 100 / (1 + other / (pace * 168)))
             # What that leaves the owner's own use: the week's total past 100
             # comes off the end of the week, at the non-eval rate.
@@ -971,9 +971,10 @@ def forecast(gates: dict, cells: list, budget: dict, batch_policy: dict,
                        "days_at_limit_before_reset": max(0.0, over) / (other / 7) if other else 0.0}
         else:
             flat = max(0.0, min(cap_points, stop * 100 - other))
-            # The hold releases room whenever other use runs under the pace
-            # line, so the week's eval points depend on WHEN other use comes,
-            # not only its total: replay the guard over measured weeks
+            # The hold lets evals go, up to the cap, whenever other use runs
+            # under the pace line, so the week's eval points depend on
+            # WHEN other use comes, not only its total: replay the guard over
+            # measured weeks
             # (Adam, 2026-11-23: evals still run early in the week). With no
             # week to replay (every one under a point of other use), the
             # flat figure stands.

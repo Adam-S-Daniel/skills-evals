@@ -119,7 +119,7 @@ export function capUse(allowance, budget) {
     /* Points the guard added back for a meter fall the calendar lacks; 0 when none. */
     carried: Number(a.account_carried_points) || 0,
     /* The guard's own room when the row carries it, else re-derived. */
-    room: typeof a.room_points === 'number' ? Math.max(0, a.room_points) : Math.max(left, Number(a.pace_room_points) || 0), reservation: ((Number(b.per_run_cap) || 0) + (Number(b.per_run_overrun) || 0)) * 100,
+    room: typeof a.room_points === 'number' ? Math.max(0, a.room_points) : left, reservation: ((Number(b.per_run_cap) || 0) + (Number(b.per_run_overrun) || 0)) * 100,
     readingAt: a.account_reading_at, resetsAt: a.week_resets_at,
     /* The weekly limit evals have of their own while they run only on request, and what counts against it. */
     evalLimit: Number.isFinite(a.eval_limit_points) ? a.eval_limit_points : null, evalUsed: Number.isFinite(a.eval_used_points) ? a.eval_used_points : null,
@@ -317,7 +317,7 @@ export function allowanceView(cap, nowMs) {
   const scale = Math.max(limit, used), over = used >= limit;
   return [P.allowanceUse(used.toFixed(1), limit.toFixed(0), cap.basis === 'rolling' ? null : cap.resetLabel),
     meter(used, scale, scale > 0 ? (limit / scale) * 100 : undefined, used > limit && !(cap.room > 0)),
-    h('p', null, over && !(cap.room > 0) ? P.allowanceFull(at(cap.resetsAt)) : own ? P.allowanceAsked(cap.reservation.toFixed(1)) : P.allowanceRoom(cap.room.toFixed(1), cap.reservation.toFixed(1)), used > limit && cap.room > 0 ? ' ' + P.allowancePace : null),
+    h('p', null, over && !(cap.room > 0) ? P.allowanceFull(at(cap.resetsAt)) : own ? P.allowanceAsked(cap.reservation.toFixed(1)) : P.allowanceRoom(cap.room.toFixed(1), cap.reservation.toFixed(1)), used > limit && cap.room > 0 ? ' ' + P.allowancePastCap : null),
     cap.accountUsed !== null && cap.accountUsed !== undefined ? [h('p', null, P.allowanceAccount(Math.round(cap.accountUsed), cap.stop.toFixed(0), Math.round(cap.carried))), meter(cap.accountUsed, 100, cap.stop)] : null];
 }
 

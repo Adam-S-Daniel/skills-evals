@@ -32,7 +32,7 @@ export const P = {
   allowanceHeading: 'Evals this week',
   allowanceUse: (used, limit, reset) => used + ' of ' + limit + ' points used ' + (reset ? 'since the ' + reset + ' reset.' : 'in the last 7 days.'),
   allowanceFull: (when) => 'The limit is reached: no eval starts before the reset, ' + when + '.',
-  allowancePace: 'Use is above the weekly cap, but the guard still reports room.',
+  allowancePastCap: 'Use is above the weekly cap, but the guard still reports room.',
   allowanceAsked: (res) => 'An eval runs only when asked for. Each reserves ' + res + ' points.',
   allowanceAccount: (used, stop, carried) => 'Whole account this week: ' + used + ' points' + (carried ? ', including ' + carried + ' points from before a reset that is not on the loop\'s calendar' : '') + ', stop line ' + stop + ' points.',
   allowanceRoom: (room, res) => 'Room for new evals now: about ' + room + ' points. Each eval reserves ' + res + '.',
