@@ -1162,13 +1162,17 @@ def loop_jobs(inputs, config, workflows_root, now, ledger=None, window_days=14, 
     block is omitted rather than guessed. `points_per_week` is approximate meter
     points (percent of the weekly allowance), each fire priced from its token
     counts by type (scripts/automatic_spend.py `fire_points`); `usd_per_week`
-    is the same jobs' dollars, for reference."""
+    is the same jobs' dollars, for reference. `big_parts` names the parts (the
+    categories of evals/automatic-spend.yml) that use more than its
+    `simplest_version` line, never what each uses."""
+    import yaml
     import automatic_spend
     tb = tb or task_breakdown(inputs, config, workflows_root, now, ledger, window_days)
     if not tb:
         return None
     doc, fires = tb
     usd, points = doc["loop_meter_usd_per_week"], doc["loop_meter_points_per_week"]
+    unpriced = []
     legacy = legacy_usd_per_point()
     scale = budget_allowance_scale()
     table_id = automatic_spend.allowance_points.current_table(now)
@@ -1192,8 +1196,15 @@ def loop_jobs(inputs, config, workflows_root, now, ledger=None, window_days=14, 
         if priced[0] is None:
             return None
         points += j["fires_per_week"] * priced[0]
+        unpriced.append((j["category"], j["fires_per_week"] * priced[0]))
         usd += j["fires_per_week"] * (priced[1] or 0)
-    return {"as_of": iso(now), "points_per_week": points, "usd_per_week": usd}
+    parts = {c["id"]: c["loop_meter_points_per_week"] for c in doc["categories"]}
+    for part, used in unpriced:
+        parts[part] += used
+    line = yaml.safe_load((REPO / "evals" / "automatic-spend.yml").read_text(encoding="utf-8"))[
+        "simplest_version"]["above_points_per_week"]
+    return {"as_of": iso(now), "points_per_week": points, "usd_per_week": usd,
+            "big_parts": sorted(part for part, used in parts.items() if used > line)}
 
 
 def eval_routine(inputs, config, workflows_root, now, ledger=None, window_days=14, tb=None):
