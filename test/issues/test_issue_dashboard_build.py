@@ -622,7 +622,7 @@ class DashboardBuildTests(unittest.TestCase):
         self.assertEqual((pending["state"], pending["duration_s"]), ("Running", None))
 
     def test_run_stream_keeps_only_the_loops_runs(self):
-        # Adam, 2026-11-18: the Activity log shows the improvement loop's runs only,
+        # Adam, 2026-11-18: the Activity log shows the ACSI loop's runs only,
         # judged by evals/automatic-spend.yml's in_loop marks on the workflow's own
         # name and file, never on a run's title.
         def wf(url, repo, path, title):

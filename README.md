@@ -725,7 +725,7 @@ HISTORY.
 
 ## Explorer
 
-[`tool/index.html`](tool/index.html) is the Improvement Loop Explorer: one
+[`tool/index.html`](tool/index.html) is the ACSI Explorer: one
 self-contained public page that explains the published results in plain
 language for someone who has never opened a terminal (issues
 [#72](https://github.com/Adam-S-Daniel/skills-evals/issues/72) and
@@ -746,7 +746,7 @@ repositories whose issues and pull requests the private dashboard lists, the
 first being the one holding the data; the build also writes them into
 `dashboard/page/datasets.json`).
 adamdaniel.ai iframes it once, at `/tools/evals/` (Adam, 2026-11-02: one
-Improvement Loop Explorer, not two pages). It
+ACSI Explorer, not two pages). It
 opens on the Overview, which follows one mistake to its end (`#/summary/<story>`
 opens a given one); the Results tab holds hard checks, skills, guidance and models
 (`?subject=guidance` opens guidance directly).

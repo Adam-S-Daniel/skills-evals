@@ -2,7 +2,7 @@
    fix works, and the verdict. Every word comes with the document (`tour`,
    scripts/explorer_tour.py), and so does every number. On the left is the
    telling; on a tint is what was really said, written or asked. The marks it
-   teaches (a square an attempt, hollow without the fix, solid with it) are the
+   teaches (a square a trial, hollow without the fix, solid with it) are the
    ones the rest of the page is drawn in. */
 import { STRINGS } from '../core/strings.js';
 import { fmtCount, fmtRate, fmtDayKey, weekKeyOf, parseTime, friendlyModel } from '../core/format.js';
@@ -30,8 +30,8 @@ export function storyOf(doc, id) {
 const said = (text, label) => h('div', { class: 'said' }, label ? h('p', { class: 'lab' }, label) : null,
   h('p', null, text.split(/`([^`]+)`|(https?:\/\/[^\s)]+)/).map((t, i) => (i % 3 && t ? h('code', null, t) : t))));
 
-/* One square an attempt, the passed ones first, 31 to a line; they fill in turn. */
-const squares = (on, n, say) => h('span', { class: 'sqs', role: 'img', 'aria-label': say, style: '--n:' + Math.min(n, 31) },
+/* One square a trial, the passed ones first, in even lines of at most 32; they fill in turn. */
+const squares = (on, n, say) => h('span', { class: 'sqs', role: 'img', 'aria-label': say, style: '--n:' + Math.ceil(n / Math.ceil(n / 32)) },
   Array.from({ length: n }, (_, i) => h('i', i < on ? { class: 'on', style: 'animation-delay:' + Math.round(i / n * 350) + 'ms' } : null)));
 
 /* The page's bar for a pair of counts, from 0% to 100%, under its two shares. */
@@ -59,7 +59,7 @@ function arm(e, W, k) {
 
 function evalStep(e, W) {
   const all = Object.assign({ tasks: e.tasks }, e.all);
-  return [said(e.prompt, W.task), h('div', { class: 'try' }, h('p', null, STRINGS.story.tries(fmtCount(e.attempts_without || e.attempts), fmtCount(e.attempts))),
+  return [[W.about ? h('p', null, W.about) : null, said(e.prompt, W.task)], h('div', { class: 'try' }, h('p', null, STRINGS.story.tries(fmtCount(e.attempts_without || e.attempts), fmtCount(e.attempts))),
     h('div', { class: 'tog', role: 'group', 'aria-label': W.steps[2] }, ARMS.map((k) =>
       h('button', { type: 'button', 'data-k': k, 'aria-pressed': String(k === 'without'), onclick: flip }, h('i', { class: k === 'with' ? null : 'o' }), W[k]))),
     h('div', { class: 'arms' }, ARMS.map((k) => arm(e, W, k))),
@@ -67,24 +67,24 @@ function evalStep(e, W) {
     h('p', null, e.tasks > 1 ? fill(W.across, all) : STRINGS.gainLine(...[all.with, all.total, all.without, all.total_without].map(fmtCount))), bar(all))];
 }
 
-/* What a hard check looked at each week, and each thing it refused as a square. */
-function weeksOf(it, refMs) {
-  const rows = checkWeeks(it).map((w) => ({ week: w.week, runs: w.localRuns + w.cloudRuns + (w.ciRuns || 0), no: w.localBlocked + w.cloudBlocked + w.ciBlocked }));
-  const top = Math.max(1, ...rows.map((w) => w.runs)), rest = it.blocked - rows.reduce((a, w) => a + w.no, 0);
+/* What a hard check looked at each week in the repos the data names, and each
+   thing it refused there as a square. */
+function weeksOf(rows, refMs) {
+  const top = Math.max(1, ...rows.map((w) => w.runs));
   const S = STRINGS.story, say = (w) => fmtDayKey(w.week, refMs) + ': ' + STRINGS.blockedOf(fmtCount(w.no), fmtCount(w.runs));
-  return rows.length ? [h('p', { class: 'rbkey' }, h('span', null, h('i', { class: 'sq' }), S.looked), h('span', null, h('i', { class: 'sq on' }), S.refused)),
+  return [h('p', { class: 'rbkey' }, h('span', null, h('i', { class: 'sq' }), S.looked), h('span', null, h('i', { class: 'sq on' }), S.refused)),
     h('div', { class: 'weekbars looks', role: 'img', 'aria-label': rows.map(say).join(', ') }, rows.map((w, i) =>
       h('span', { class: 'wk' + (w.week === weekKeyOf(refMs) ? ' partial' : ''), 'data-tip': say(w) },
         h('span', { class: 'sqs' }, Array.from({ length: w.no }, () => h('i', { class: 'on' }))),
         h('span', { class: 'wn' }, fmtCount(w.runs)), h('span', { class: 'wb', style: barHeight(w.runs, top) }),
-        h('span', { class: 'wd' }, i % 2 ? '\u00a0' : fmtDayKey(w.week, refMs))))),
-    rest > 0 ? h('p', { class: 'note' }, S.rest(rest)) : null] : null;
+        h('span', { class: 'wd' }, i % 2 ? '\u00a0' : fmtDayKey(w.week, refMs)))))];
 }
 
 function checkStep(s, it, W, refMs) {
-  const b = s.before, runs = it && (it.runs === null ? it.runsCounted : it.runs);
+  const b = s.before, sum = (k) => rows.reduce((a, w) => a + w[k], 0);
+  const rows = it ? checkWeeks(it).map((w) => ({ week: w.week, runs: w.localRuns + w.cloudRuns + (w.ciRuns || 0), no: w.localBlocked + w.cloudBlocked + w.ciBlocked })) : [];
   return [b && b.total ? [h('p', null, fill(b.text, b)), bar(b)] : null,
-    it && runs !== null ? [h('p', null, fill(s.after, { runs, blocked: it.blocked })), weeksOf(it, refMs)] : null];
+    rows.length ? [h('p', null, fill(s.after, { runs: sum('runs'), blocked: sum('no') })), weeksOf(rows, refMs)] : null];
 }
 
 /* The picker, one story in four steps, and the way to the next. `route` is the page that holds it. */

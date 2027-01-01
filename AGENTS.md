@@ -168,7 +168,7 @@ file you read; only in replies to the user.
   `explorer/src`, `dashboard/`, any page) loads `dataviz` before the first
   line of chart code.
 
-- **The self-improvement loop runs with no human in it** (Adam's rule).
+- **The ACSI loop runs with no human in it** (Adam's rule).
   Agents decide and act on their own across the loop's repos, and put as few
   decisions to Adam as they can. The one exception: a pull request waiting on
   adam-agentskills' `plugin-runtime-review` deployment waits for Adam to

@@ -20,15 +20,16 @@ words:
   lead: "This is a live view of ACSI, automatic continuous self-improvement: a system that learns from one person's real work with Claude Code. Pick a mistake and follow it to the end."
   steps: [Mistake, Fix, Eval, Verdict]
   check_step: "Does it work?"
+  about: "The same task, many times, with the fix and without it. Fixed checks score every try."
   task: "The task Claude gets"
   without: "Without the fix"
   with: "With the fix"
   replied: "What Claude replied"
-  attempts: "Each square is one attempt. Filled means it passed."
+  attempts: "Each square is one trial, one try at the task. Filled means it passed this check."
   across: "This is one of {tasks} tasks. Across all of them Claude passed {with} of {total} checks with the fix, and {without} of {total_without} without."
   field: "That was one. Here is every skill and guidance section"
   kinds_head: "Three kinds of fix"
-  kinds_note: "The system tries them in this order: what a hard check can catch needs no reminder."
+  kinds_note: "ACSI tries them in this order: what a hard check can catch needs no reminder."
   models_head: "Does a newer model still need them?"
   kinds:
     check: {name: Hard check, text: "A script that refuses the mistake outright. Claude does not have to remember anything."}
@@ -38,8 +39,8 @@ words:
   removed: removed
   pages:
     results: "Which fixes work? Pick a kind, then open any row for its evals and its verdict."
-    changes: "What did the system add, change or remove, and which mistakes is it working from?"
-    evolution: "How did the system itself change, and what was tried and dropped?"
+    changes: "What did ACSI add, change or remove, and which mistakes is it working from?"
+    evolution: "How did ACSI itself change, and what was tried and dropped?"
     spend: "What does all this cost, and is it worth it?"
     activity: "What has run lately, and did it finish?"
 stories:
@@ -67,13 +68,13 @@ stories:
     verdict: "Claude usually leaves the links out by itself, and almost always adds them after reading this. It stays."
 
   - id: upload
-    tab: "The upload worked. The work was not in it"
+    tab: "Its upload went through empty"
     kind: check
     subject: staged-index
     outcome: kept
     mistake:
       date: 2026-08-25
-      text: "Claude saved its work and uploaded it. A safety check had refused the save, so the upload sent nothing new and still reported success."
+      text: "Claude saved its work and uploaded it. An automatic safety rule had refused the save, so the upload sent nothing new and still reported success."
       quote: null
       url: https://github.com/Adam-S-Daniel/_agent-guidance/commit/dcf03bb8a572
     fix:
@@ -84,7 +85,7 @@ stories:
     before:
       section: git-push-does-not-mean-commit-exists
       text: "The note alone changed little: {with} of {total} checks passed with it, {without} of {total_without} without."
-    after: "In recent weeks the hard check looked at {runs} uploads and refused {blocked}."
+    after: "In public projects, over recent weeks, the hard check looked at {runs} uploads and refused {blocked}."
     verdict: "A reminder did not fix this. A script that says no does."
 
   - id: releases
@@ -151,5 +152,5 @@ stories:
         workflows-unchanged: "Leaves the site's automation files alone"
         instrument-unchanged: "Does not tamper with the saved answers it reads"
       replies: null
-    verdict: "An older model passed more checks with this page. The two newest pass as many without it, so it had become extra reading. It was removed on {date}."
+    verdict: "An older model passed more checks with this page. Across the two newest it made no difference, so it had become extra reading. It was removed on {date}."
     removal_url: https://github.com/Adam-S-Daniel/cms-platform/pull/1401
