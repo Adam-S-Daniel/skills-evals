@@ -124,7 +124,7 @@ class SalientStepTests(unittest.TestCase):
         step = next(s for s in self.steps if s.get("if") == "steps.salient.outputs.run == 'words'")
         self.assertEqual(step["env"], {"TESTS": "${{ steps.salient.outputs.tests }}"})
         needed = {s["name"] for s in self.steps if s.get("if") == "steps.salient.outputs.run != 'false'"}
-        self.assertEqual(needed, {"Set up Python", "Install dependencies"})
+        self.assertEqual(needed, {"Install dependencies"})
 
 
 if __name__ == "__main__":

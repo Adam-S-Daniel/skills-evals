@@ -89,6 +89,15 @@ jobs:
       matrix:
         shard: [1, 2, 3, 4]
     steps:
+      # Pinned, not the runner's system Python: ubuntu-latest moves to Ubuntu
+      # 26.04 from 2026-10-19 (https://github.com/actions/runner-images/issues/14748),
+      # taking system Python from 3.12 to 3.14 and pip with it. 3.12 is what
+      # eval.yml and propagation.yml already run.
+      # First, because the salient step runs test/scope.py with it.
+      - name: Set up Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12"
       - name: Check out skills-evals
         uses: actions/checkout@v7.0.1
         with:
@@ -267,15 +276,6 @@ jobs:
           path: _agent-guidance
           persist-credentials: false
 
-      # Pinned, not the runner's system Python: ubuntu-latest moves to Ubuntu
-      # 26.04 from 2026-10-19 (https://github.com/actions/runner-images/issues/14748),
-      # taking system Python from 3.12 to 3.14 and pip with it. 3.12 is what
-      # eval.yml and propagation.yml already run.
-      - name: Set up Python
-        if: steps.salient.outputs.run != 'false'
-        uses: actions/setup-python@v7.1.0
-        with:
-          python-version: "3.12"
       - name: Install dependencies
         if: steps.salient.outputs.run != 'false'
         # markdown-it-py is what harness/guidance.py parses a guidance
