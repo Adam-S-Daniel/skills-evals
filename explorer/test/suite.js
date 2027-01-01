@@ -1685,6 +1685,13 @@ function manyRuns(n) {
     state: 'completed', conclusion: i % 9 === 0 ? 'failure' : 'success', created_at: '2026-11-1' + (i % 2) + 'T1' + (i % 10) + ':00:00Z', updated_at: '2026-11-12T12:00:00Z', url: 'https://github.com/o/r/actions/runs/' + (i + 1) }));
 }
 const ET_ROUTES = [['summary', null], ['changes', null], ['hooks', null], ['hooks', 'c1'], ['skills', null], ['skills', 'a'], ['guidance', null], ['models', null], ['method', null], ['spend', null], ['activity', null]];
+await test('hard check counts say how many runs of automated jobs they leave out', () => {
+  const said = 'Jobs that push on a timer are left out: 1,234 runs.';
+  const doc = ET_DOC();
+  for (const id of [null, 'c1']) ok(!textOf(renderRoute(doc, { name: 'hooks', id }, {})).includes('left out'), 'nothing left out, nothing said');
+  doc.hooks.left_out = said;
+  for (const id of [null, 'c1']) ok(textOf(renderRoute(doc, { name: 'hooks', id }, {})).includes(said), String(id));
+});
 await test('C4 guard: no page prints a "from the results document" line with the single document time', () => {
   for (const [name, id] of ET_ROUTES) {
     const lines = findAll(renderRoute(ET_DOC(), { name, id }, {}), (n) => n.tag === 'p' && textOf(n).includes('From the results document'));
