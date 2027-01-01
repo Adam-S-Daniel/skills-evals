@@ -13,7 +13,7 @@ import { makeExt, attentionRows, attentionGroups, capUse, routineHealth, snapsho
 import { rowsOf, some } from '../private/datasets.js';
 
 export const PRIVATE_DATASET_ID = 'explorer_private';
-export const GROUPS = ['needs', 'results', 'changes', 'evolution', 'spend', 'activity', 'method'];
+export const GROUPS = ['needs', 'method', 'results', 'changes', 'evolution', 'spend', 'activity'];
 
 /* The adapter the private page boots from: the public document, with the
    private one merged in whenever it has loaded. */
