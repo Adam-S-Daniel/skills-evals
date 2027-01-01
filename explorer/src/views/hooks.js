@@ -88,13 +88,14 @@ export function hooksList(doc) {
   timesLine(doc, ['hooksLocal', 'hooksCi', 'hooksCloud']));
 }
 
-/* Whether cloud Claude Code sessions are in the counts, said wherever hook
-   counts appear; null when the document has no hook totals. */
+/* Whether cloud Claude Code sessions are in the counts, and how many runs of
+   automated jobs are not, said wherever hook counts appear; null when the
+   document has no hook totals. */
 export function cloudNote(doc) {
   const c = cloudCounted(doc);
   if (c === null) return null;
   const from = doc.hooks && typeof doc.hooks.cloud_from === 'string' ? fmtDayKey(doc.hooks.cloud_from) : null;
-  return h('p', { class: 'note' }, c ? STRINGS.hooksCloudFrom(from) : STRINGS.hooksCloudNotLong);
+  return h('p', { class: 'note' }, c ? STRINGS.hooksCloudFrom(from) : STRINGS.hooksCloudNotLong, ' ', doc.hooks.left_out);
 }
 
 /* One check's weeks, oldest first, summed over repos. */

@@ -493,7 +493,7 @@ function buildStrings(you) {
   hookByWeek: 'Hard check runs and blocks by week',
   hookByRepo: 'By repo',
   colCloudBlocked: 'Cloud blocks', colLocalCloudBlocked: 'Local and cloud blocks',
-  hooksCloudNotLong: 'Cloud Claude Code sessions are not counted yet, so these counts cover ' + W.whose + ' computers and CI only.',
+  hooksCloudNotLong: 'Cloud sessions are not counted yet. These counts cover ' + W.whose + ' computers and CI only.',
   hooksCloudFrom: (day) => 'Cloud Claude Code sessions are counted' + (day ? ' from the week of ' + day : '') + '.',
   colWeek: 'Week of', colLocalBlocked: 'Local blocks', colCiBlocked: 'CI blocks', colRepo: 'Repo',
   hookUnlisted: (n) => n + ' more ' + (n === 1 ? 'hard check ran but is' : 'hard checks ran but are') + ' not listed.',
