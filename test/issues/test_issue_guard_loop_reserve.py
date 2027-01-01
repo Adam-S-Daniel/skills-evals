@@ -254,8 +254,9 @@ class GuardReserveTests(unittest.TestCase):
         with self.assertRaises(guard.GuardError):
             self.state(loop_jobs_estimate=0.067)
 
-    def test_the_budget_reads_the_estimate_and_this_repos_sets_none(self):
-        text = budget.DEFAULT_BUDGET.read_text(encoding="utf-8")
+    def test_the_budget_reads_the_estimate_as_a_fraction(self):
+        text = ("weekly_cap: 0.25\nper_run_cap: 0.01\nper_run_overrun: 0.0005\n"
+                "stop_when_account_above: 0.8\nclaude_plan: ultra")
         self.assertNotIn(budget.LOOP_JOBS_ESTIMATE, budget.parse_budget(text))
         line = f"\n{budget.LOOP_JOBS_ESTIMATE}: "
         self.assertEqual(budget.parse_budget(text + line + "0.067\n")[budget.LOOP_JOBS_ESTIMATE], 0.067)

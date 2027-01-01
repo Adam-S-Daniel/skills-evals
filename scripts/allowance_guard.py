@@ -232,7 +232,7 @@ reserves that while `loop_jobs` has never been written: no spend file, or a
 readable one without the key. Once the key is there the estimate is never
 used, so a stale or malformed block refuses as before. The state's
 `loop_reserve_estimated` and `describe` say when the figure is the estimate.
-A budget without the key, as this repo's is, refuses as before.
+A budget without the key refuses as before.
 
 Eval routine session (Adam, 2026-11-24: "Make this measured cost thing
 automated and dynamic"): the routine session that runs an eval has calls of
