@@ -340,7 +340,7 @@ await test('an alert filed as a half-built issue is listed once, as the issue', 
   eq(rows[0].family, 'half-built', 'the issue is the row');
 });
 await test('the allowance and routine health come from their datasets', () => {
-  const cap = capUse([{ points: 40.5, account_week_used: 70, pace_room_points: 3, account_reading_at: '2026-11-04T03:30:10Z', week_resets_at: '2026-11-09T17:00:00Z' }],
+  const cap = capUse([{ points: 40.5, account_week_used: 70, account_reading_at: '2026-11-04T03:30:10Z', week_resets_at: '2026-11-09T17:00:00Z' }],
     [{ setting: 'weekly_cap', value: 1 }, { setting: 'stop_when_account_above', value: 0.9 }, { setting: 'per_run_cap', value: 0.01 }, { setting: 'per_run_overrun', value: 0.002 }]);
   eq(cap.spent, 40.5); eq(cap.cap, 100); eq(cap.stop, 90); eq(cap.room, 59.5);
   eq(Math.round(cap.reservation * 1000) / 1000, 1.2);
@@ -538,13 +538,13 @@ await test('C2: loop pull requests are selected by head-branch prefix, with the 
   ok(!listed.includes(8), 'an ordinary pull request is not');
   ok(!listed.includes(9), 'a known non-loop branch decides, whatever the title says');
 });
-const ALLOW = (over) => okData([Object.assign({ measure: 'eval_spend_since_reset', points: 54.4, pace_room_points: 14.1, account_week_used: 40, account_reading_at: '2026-11-12T17:00:00Z', week_resets_at: '2026-11-16T17:00:00Z' }, over || {})]);
+const ALLOW = (over) => okData([Object.assign({ measure: 'eval_spend_since_reset', points: 54.4, account_week_used: 40, account_reading_at: '2026-11-12T17:00:00Z', week_resets_at: '2026-11-16T17:00:00Z' }, over || {})]);
 const BUDGET = okData([{ setting: 'weekly_cap', value: 0.25 }, { setting: 'stop_when_account_above', value: 0.9 }, { setting: 'per_run_cap', value: 0.01 }, { setting: 'per_run_overrun', value: 0.002 }]);
-const P_PACE = 'Use is above the weekly cap, but the guard still reports room';
+const P_PAST_CAP = 'Use is above the weekly cap, but the guard still reports room';
 const needs = (allow) => renderRoute(doc(), { name: 'needs', id: null }, { ext: makeExt(fakeDash({ eval_allowance: allow, budget: BUDGET })) });
 await test('C3: the allowance label names its basis and reset, and a bar over the cap is not red while there is room', () => {
   const full = (n) => findAll(n, (x) => x.tag === 'div' && String(x.attrs && x.attrs.class || '').split(' ').includes('over')).length;
-  const rolling = needs(ALLOW({ measure: 'eval_spend_7d' }));
+  const rolling = needs(ALLOW({ measure: 'eval_spend_7d', room_points: 3 }));
   ok(textOf(rolling).includes('54.4 of 25 points used in the last 7 days.'), textOf(rolling));
   eq(full(rolling), 0, 'room above 0, so no red bar');
   const reset = textOf(needs(ALLOW({ points: 7 }))).replace(/\s+/g, ' ');
@@ -552,23 +552,24 @@ await test('C3: the allowance label names its basis and reset, and a bar over th
   const midweek = textOf(needs(ALLOW({ points: 7, window_start: '2026-11-11T19:15:00Z' }))).replace(/\s+/g, ' ');
   ok(midweek.includes('7.0 of 25 points used since the Wednesday 2:15 PM ET reset.'), 'a manual mid-week reset is labeled from window_start: ' + midweek);
   const sinceOver = needs(ALLOW({ points: 54.4, room_points: 3 }));
-  ok(textOf(sinceOver).includes(P_PACE), 'the since-reset basis gets the pace note too');
+  ok(textOf(sinceOver).includes(P_PAST_CAP), 'the since-reset basis gets the note too');
   eq(full(sinceOver), 0);
-  const none = needs(ALLOW({ measure: 'eval_spend_7d', points: 90, pace_room_points: 0 }));
+  const none = needs(ALLOW({ measure: 'eval_spend_7d', points: 90 }));
   eq(full(none), 1, 'no room and over the cap is red');
 });
 await test('C3: the guard\'s own room_points is used when present, and rows without it still re-derive room', () => {
   const rows = (extra) => [Object.assign({ points: 54.4, pace_room_points: 14.1, account_reading_at: '2026-11-12T17:00:00Z', week_resets_at: '2026-11-16T17:00:00Z' }, extra)];
   const budget = BUDGET.data;
   eq(capUse(rows({ room_points: 3.5 }), budget).room, 3.5, 'room_points wins');
-  eq(capUse(rows({ room_points: 0 }), budget).room, 0, 'zero room is zero, not the pace figure');
-  eq(capUse(rows({}), budget).room, 14.1, 'old rows keep the derived room');
+  eq(capUse(rows({ room_points: 0, points: 5 }), budget).room, 0, 'zero room is zero, not the cap left');
+  eq(capUse(rows({}), budget).room, 0, 'past the cap a row without it has no room, whatever pace_room_points an old row carries');
+  eq(capUse(rows({ points: 5 }), budget).room, 20, 'under the cap it is the cap left');
   const t = textOf(needs(ALLOW({ room_points: 0, points: 90 }))).replace(/\s+/g, ' ');
   ok(t.includes('The limit is reached: no eval starts before the reset, Nov 16, 2026, 12:00 PM ET.'), t);
   ok(flat(needs(ALLOW({ room_points: 3.5 }))).includes('Room for new evals now: about 3.5 points.'), 'room is stated while there is some');
 });
 await test('the account line says how much of its figure the guard carried over a reset the calendar lacks, only when there is some', () => {
-  const rows = (extra) => [Object.assign({ points: 5, pace_room_points: 14.1, account_week_used: 52, account_reading_at: '2026-11-12T17:00:00Z', week_resets_at: '2026-11-16T17:00:00Z' }, extra)];
+  const rows = (extra) => [Object.assign({ points: 5, account_week_used: 52, account_reading_at: '2026-11-12T17:00:00Z', week_resets_at: '2026-11-16T17:00:00Z' }, extra)];
   const budget = BUDGET.data;
   eq(capUse(rows({ account_carried_points: 38 }), budget).carried, 38, 'passed through');
   for (const none of [{}, { account_carried_points: 0 }, { account_carried_points: null }]) eq(capUse(rows(none), budget).carried, 0, JSON.stringify(none));
@@ -1138,7 +1139,7 @@ await test('the judge cell says why a judge was skipped, with both check counts'
 
 // --- review 2026-11-12, batch C: Needs you, changes, spend, data age, groups ---------------
 const NOW_ET4PM = Date.parse('2026-11-12T21:00:00Z');
-const SNAP_OK = () => okData([{ measure: 'eval_spend_since_reset', points: 10, pace_room_points: 5, room_points: 5, account_reading_at: '2026-11-12T12:00:00Z',
+const SNAP_OK = () => okData([{ measure: 'eval_spend_since_reset', points: 10, room_points: 5, account_reading_at: '2026-11-12T12:00:00Z',
   week_resets_at: '2026-11-16T17:00:00Z', computed_at: '2026-11-12T20:00:00Z' }]);
 const routine = (name, health) => ({ name, health, last_run: '2026-11-12T10:00:00Z', link: null });
 const needsDash = (extra) => fakeDash(Object.assign({ eval_allowance: SNAP_OK(), budget: BUDGET, waiting: okData([{ id: 'none', item: 'Nothing waiting on you' }]),
@@ -1214,7 +1215,7 @@ await test('R3 recommendation 4: 29 context-drift rows are one row that says who
   eq(attentionGroups(attentionRows(fakeDash({}), doc({ alerts: alerts.slice(0, 4) }))).length, 1);
 });
 await test('PR 984: the refresh clock, not the allowance row, decides the banner', () => {
-  const ALLOW = okData([{ measure: 'eval_spend_since_reset', points: 1, pace_room_points: 1, computed_at: '2026-11-12T00:00:00Z' }]);
+  const ALLOW = okData([{ measure: 'eval_spend_since_reset', points: 1, computed_at: '2026-11-12T00:00:00Z' }]);
   const refresh = (iso, every) => okData([{ refreshed_at: iso, refresh_every_hours: every }]);
   const banner = (dash) => flat(renderRoute(doc(), { name: 'summary', id: null }, { ext: makeExt(dash, { now: () => NOW_ET4PM }) })).includes('last refreshed');
   // An unchanged allowance row for 20 hours (the Compare step skips unchanged datasets) is not a failed refresh.
@@ -1225,7 +1226,7 @@ await test('PR 984: the refresh clock, not the allowance row, decides the banner
   ok(banner(fakeDash({ eval_allowance: ALLOW })), 'no refresh row falls back to the allowance time and 12 hours');
 });
 await test('R3 recommendation 9: a snapshot older than a refresh allows warns on every group; a fresh one does not', () => {
-  const SNAP = (iso) => okData([{ measure: 'eval_spend_since_reset', points: 1, pace_room_points: 1, computed_at: iso }]);
+  const SNAP = (iso) => okData([{ measure: 'eval_spend_since_reset', points: 1, computed_at: iso }]);
   const old = fakeDash({ eval_allowance: SNAP('2026-11-12T01:16:00Z') });
   eq(snapshotMs(old), Date.parse('2026-11-12T01:16:00Z'));
   eq(staleHours(snapshotMs(old), NOW_ET4PM), 19);

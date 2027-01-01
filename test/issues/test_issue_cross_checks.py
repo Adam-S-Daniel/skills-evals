@@ -127,11 +127,11 @@ def replay_guidance_rows(fixed: bool):
 
 
 def replay_loop_share(fixed: bool):
-    # The week of 2026-12-07 as the chart now counts it, against the same week inside its cap.
+    # The week of 2026-12-07 as the chart counts it, before and after its reset, against the same week in its cap.
     row = {"week": "2026-12-07", "evals": 12.8 if fixed else 32.8, "tasks": 4.2, "caps": [25.0], "lifted": None,
            "evals_cap": None}
     doc = doc_base()
-    doc["evolution"] = {"loop": {"watch": loop_share.watch([(row, False)])}}
+    doc["evolution"] = {"loop": {"watch": loop_share.watch([(row, False, [(0.5, 1.9), (row["evals"] - 0.5, 2.3)])])}}
     return doc, FakeGh(), None
 
 

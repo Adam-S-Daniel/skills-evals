@@ -37,7 +37,9 @@ them all.
 
 `watch` is for the daily cross-check `loop-share-within-its-cap`
 (evals/cross-checks.yml): every limit that held in the newest `WATCHED` weeks,
-and the ones the use stayed within (`watch()`).
+and the ones the use stayed within (`watch()`). A reset pressed midweek opens a
+fresh limit, as it does for the spend guard, so each part of such a week is
+held to the limit on its own.
 
 `plans` are the paid plans whose weekly allowance Anthropic states against
 Pro's (harness/budget.py `ALLOWANCE_SCALE`); `scale` turns a percent of the
@@ -46,7 +48,10 @@ account's week into a percent of that plan's."""
 from __future__ import annotations
 
 import json
+from bisect import bisect_right
+from collections.abc import Callable
 from datetime import datetime, timedelta
+from itertools import pairwise
 from pathlib import Path
 
 import yaml
@@ -162,16 +167,17 @@ def marks(row: dict, late: bool) -> list[list]:
     return [] if shown[0] == "lifted" else [shown]
 
 
-def watch(rows: list[tuple[dict, bool]]) -> dict[str, list[str]]:
+def watch(rows: list[tuple[dict, bool, list[tuple[float, float]]]]) -> dict[str, list[str]]:
     """{"capped": every limit that held in the newest weeks, "kept": the ones the use stayed within}, for (row,
-    whether the evals' limit came midweek). A week whose cap was lifted has none, a raised cap counts as the
-    highest it reached, and a limit that came midweek is not held against what ran before it."""
+    whether the evals' limit came midweek, the (evals, tasks) use between the week's resets). A week whose cap was
+    lifted has none, a raised cap counts as the highest it reached, and a limit that came midweek is not held
+    against what ran before it."""
     capped, kept = [], []
-    for row, late in rows[-WATCHED:]:
-        held = [("the loop's cap", max(row["caps"]), row["evals"] + (row["tasks"] or 0))] \
+    for row, late, parts in rows[-WATCHED:]:
+        held = [("the loop's cap", max(row["caps"]), max(evals + tasks for evals, tasks in parts))] \
             if row["caps"] and row["lifted"] is None else []
         if row["evals_cap"] is not None and not late:
-            held.append(("the evals' limit", row["evals_cap"], row["evals"]))
+            held.append(("the evals' limit", row["evals_cap"], max(evals for evals, _tasks in parts)))
         for name, limit, use in held:
             said = f"week of {row['week']}, {name} ({limit:g}%)"
             capped.append(said)
@@ -221,7 +227,13 @@ def _tasks(row: dict, week: str, rates: dict, jobs: dict | None, start: datetime
     return rate * share if _number(rate) else None
 
 
-def _beside_runs(tree: Path, starts: list[datetime], rates: tuple, sessions: dict, newest: float | None) -> dict[int, float]:
+def _part_of(at: datetime, edges: list[datetime]) -> int | None:
+    """The index of the last of `edges` at or before `at`; the last edge only closes the one before it."""
+    return bisect_right(edges, at) - 1 if edges[0] <= at < edges[-1] else None
+
+
+def _beside_runs(tree: Path, starts: list[datetime], rates: tuple, sessions: dict, newest: float | None,
+                 place: Callable[[datetime, list[datetime]], int | None] = spend_weeks.week_of) -> dict[int, float]:
     """{week index: percent of the weekly limit} that evals used outside the eval runs' own records, as the limits
     counted it. The session that starts each run costs `sessions` that week ({week label: percent of a week}), else
     `newest`, else the last week listed. An improvement run costs what its record holds, a floor: the calls that
@@ -236,11 +248,27 @@ def _beside_runs(tree: Path, starts: list[datetime], rates: tuple, sessions: dic
         spent.append((record["run_id"], (tokens["points"] + max(0.0, dollars - tokens["usd"]) / legacy) * scale))
     for run_id, points in spent:
         at = spend_weeks.parse(eval_facts.fired_at(run_id))
-        i = spend_weeks.week_of(at, starts)
+        i = place(at, starts)
         if i is not None:
             cost = sessions.get(spend_weeks.week_label(starts[i]), fallback) if points is None else points
             used[i] = used.get(i, 0.0) + cost * account_week.rate_share(at)
     return used
+
+
+def _parts(tree: Path, row: dict, edges: list[datetime], rates: tuple, sessions: dict,
+           newest: float | None) -> list[tuple[float, float]]:
+    """The week's (evals, tasks) use between each two of `edges`: its start, the resets inside it, its end. Its
+    tasks are spread evenly."""
+    tasks = row["tasks"] or 0.0
+    if len(edges) == 2:
+        return [(row["evals"], tasks)]
+    points = spend_weeks.eval_run_points(tree, eval_facts.scored_runs(str(tree), "")[0], edges, *rates,
+                                         table_id=allowance_points.newest_table(), counted=True, place=_part_of)[0]
+    if row["week"] in sessions:
+        sessions = {**sessions, **{spend_weeks.week_label(e): sessions[row["week"]] for e in edges}}
+    beside = _beside_runs(tree, edges, rates, sessions, newest, _part_of)
+    return [(points.get(i, 0.0) + beside.get(i, 0.0), tasks * ((b - a) / (edges[-1] - edges[0])))
+            for i, (a, b) in enumerate(pairwise(edges))]
 
 
 def _eval_use(tree: Path, first: str, now: datetime, rates: tuple, sessions: dict,
@@ -275,8 +303,9 @@ def build(doc: dict, tree: Path, now: datetime, words: dict | None, root: Path =
     resets = account_week.manual_resets()
     weeks = sorted(weeks, key=lambda w: w["week"])
     session = (filed.get("eval_routine") or {}).get("points_per_fire")
-    used = _eval_use(tree, weeks[0]["week"], now, rates, words["session_per_run"], session if _number(session) else None)
-    out, lates = [], []
+    session = session if _number(session) else None
+    used = _eval_use(tree, weeks[0]["week"], now, rates, words["session_per_run"], session)
+    out, watched = [], []
     for spent in weeks:
         week = spent["week"]
         start = spend_weeks.label_start(week)
@@ -288,10 +317,12 @@ def build(doc: dict, tree: Path, now: datetime, words: dict | None, root: Path =
                                words["tasks_per_week"], filed.get("loop_jobs"), start, end),
                "caps": own, "lifted": lifted, "evals_cap": limit}
         row["marks"] = marks(row, late)
-        row["note"] = note(row, late, any(start < r < end for r in resets), account_week.mean_rate_share(start, end))
+        inside = [r for r in resets if start < r < end]
+        row["note"] = note(row, late, bool(inside), account_week.mean_rate_share(start, end))
         out.append(row)
-        lates.append(late)
+        if spent in weeks[-WATCHED:]:
+            watched.append((row, late, _parts(tree, row, [start, *inside, end], rates, words["session_per_run"], session)))
     table = plans()
     ratio = " or ".join(f"{p['scale']:g} {p['name']} weeks" for p in table if p["scale"] > 1)
-    return {"plans": table, "weeks": out, "words": words["words"], "watch": watch(list(zip(out, lates, strict=True))),
+    return {"plans": table, "weeks": out, "words": words["words"], "watch": watch(watched),
             "ratio": f"One {table[0]['name']} week holds about as much use as {ratio}." if ratio else ""}

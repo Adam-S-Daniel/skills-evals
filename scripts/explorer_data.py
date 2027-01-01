@@ -1999,8 +1999,8 @@ def pace_held(tree: Path, budget: Path, now: datetime, evals: bool = False) -> b
     for eval fires alone, which the budget's pace exception can let through."""
     try:
         limits = budget_file.load_budget(budget)
-        _, used, elapsed = allowance_guard.pace(
-            allowance_guard.ingested_runs(tree, now), limits, now)
+        used, elapsed = allowance_guard.account_reading(
+            allowance_guard.ingested_runs(tree, now), now)
         if evals:
             return allowance_guard.evals_held(used, elapsed, limits, now)
         return allowance_guard.ahead_of_pace(used, elapsed, limits)
