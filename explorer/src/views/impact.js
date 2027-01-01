@@ -139,9 +139,8 @@ function spendChart(weeks, refMs) {
 }
 
 /* The loop's money: the answer in words, a bar a week, the table of weeks,
-   and every caveat behind "How to read this". `noDev` leaves development out
-   where a panel of its own holds it. */
-function spendView(doc, refMs, noDev) {
+   and every caveat behind "How to read this". */
+function spendView(doc, refMs) {
   const s = doc.spend;
   if (!s || !Array.isArray(s.weeks) || !s.weeks.length) return null;
   const two = spendWeeks(doc);
@@ -160,7 +159,7 @@ function spendView(doc, refMs, noDev) {
       spendTotalLine(s), h('p', null, STRINGS.impactSpendNote),
       two.length ? h('p', null, STRINGS.spendWeeksNote(two.map((w) => which(w) + ' from ' + weekStart(w.week, doc)).join(', '), doc)) : null,
       accountLines(doc.account),
-      two.length && !noDev ? h('p', null, STRINGS.spendDev(two.map((w) => which(w) + ' ' + spendText(w.dev, 'thread')).join(', '),
+      two.length ? h('p', null, STRINGS.spendDev(two.map((w) => which(w) + ' ' + spendText(w.dev, 'thread')).join(', '),
         s.total && typeof s.total.thread_spend_usd === 'number' ? spendText(s.total.thread_spend_usd, 'thread') : '')) : null)];
 }
 
@@ -258,20 +257,15 @@ function agentMadeView(doc, refMs) {
       r.unmatched ? h('p', null, r.unmatched) : null)];
 }
 
-export function impactView(doc, ctx) {
+export function impactView(doc) {
   const refMs = parseTime(doc.generated_at);
-  const ext = ctx && ctx.ext;
-  const covers = (k) => !!(ext && ext.covers && ext.covers(k));
   return h('div', null,
-    panel(STRINGS.impactSpend, spendView(doc, refMs, !!(ext && ext.costPanels))),
-    covers('cost') ? ext.cost(ctx, doc) : null,
+    panel(STRINGS.impactSpend, spendView(doc, refMs)),
     hasUtility(doc) ? fold(STRINGS.utilityFleetHeading, utilityView(fleetGroups(doc), refMs)) : null,
-    ext && ext.costPanels ? ext.costPanels(ctx, doc) : null,
     panel(STRINGS.agentMade, agentMadeView(doc, refMs)),
     panel(STRINGS.impactUseWeeks, hookWeeksView(doc, refMs)),
-    // The Hard checks and Skills lists carry each one's runs, blocks and uses;
-    // the private tables add the private repos.
-    covers('use') ? ext.impactUse(ctx) : panel(STRINGS.impactUse, h('p', null, STRINGS.impactUseSee, ' ',
+    // The Hard checks and Skills lists carry each one's runs, blocks and uses.
+    panel(STRINGS.impactUse, h('p', null, STRINGS.impactUseSee, ' ',
       navLink(hashFor('hooks'), STRINGS.subTabs.hooks), ' \u00b7 ', navLink(hashFor('skills'), STRINGS.subTabs.skills))),
-    timesLine(doc, ['spend', 'usage', 'hooksLocal', 'hooksCi', 'hooksCloud'], ext && ext.times ? ext.times() : []));
+    timesLine(doc, ['spend', 'usage', 'hooksLocal', 'hooksCi', 'hooksCloud']));
 }

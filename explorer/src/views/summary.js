@@ -1,5 +1,5 @@
-/* What both front pages show: the three figures, the latest changes and when
-   each source was read. */
+/* The front page's three figures and latest changes, and when each source was
+   read. */
 import { STRINGS } from '../core/strings.js';
 import { clean, parseTime, fmtCount, fmtUtcDay, fmtDay, fmtDayKey, fmtTime, etDayKey, dayKeyOf } from '../core/format.js';
 import { h, link } from '../core/h.js';
@@ -105,7 +105,7 @@ function guidanceTile(doc, tip, lead) {
       h('span', { class: 'fine' }, STRINGS.sectionsOf(secs.length))] });
 }
 
-/* The three figures, the same on both front pages. `kinds` (the story's words)
+/* The three figures. `kinds` (the story's words)
    puts what each kind of fix is above its figure. */
 export function figures(doc, kinds) {
   const lead = (k) => kinds && kinds[k].text;
@@ -123,9 +123,9 @@ export function figures(doc, kinds) {
 }
 
 /* The newest `n` changes, one line each. */
-export function latestChanges(doc, extra, n) {
+export function latestChanges(doc, n) {
   const refMs = parseTime(doc.generated_at);
-  const rows = changeRows(doc, extra).slice(0, n);
+  const rows = changeRows(doc).slice(0, n);
   return rows.length ? [h('ul', { class: 'feed' }, rows.map((r) => h('li', null, changeName(r),
     h('span', { class: 't' }, fmtDay(r.when, refMs)), h('span', { class: 'w' }, r.why)))),
   h('p', { class: 'more' }, navLink(hashFor('changes'), STRINGS.frontAllChanges))] : null;

@@ -751,20 +751,15 @@ test('hash routes: Summary by default, subject pages by id, ?subject=guidance an
   eq(r('#/ops'), '{"name":"activity","id":null}');
   eq(r('#loop'), '{"name":"changes","id":null}');
   eq(r('#/needs'), '{"name":"summary","id":null}', 'the public build has no Needs you group');
-  eq(r('#/needs', '', pub.concat(['needs'])), '{"name":"needs","id":null}');
-  eq(r('#overview', '', pub.concat(['needs'])), '{"name":"needs","id":null}', 'an old dashboard tab link');
+  eq(r('#overview'), '{"name":"summary","id":null}', 'an old dashboard tab link');
   eq(r('#costbenefit'), '{"name":"spend","id":null}');
-  eq(JSON.stringify(P.parseRoute('', '', pub.concat(['needs']), 'needs')), '{"name":"needs","id":null}', 'a build with a home route opens it on an empty address');
-  eq(JSON.stringify(P.parseRoute('', '', pub, 'needs')), '{"name":"summary","id":null}', 'a home route the build lacks falls back to Summary');
-  eq(JSON.stringify(P.parseRoute('#/nowhere', '', pub.concat(['needs']), 'needs')), '{"name":"needs","id":null}', 'an unknown link opens the build\'s front page');
   eq(P.hashFor('skills', 'a b'), '#/skills/a%20b');
   eq(r(P.hashFor('skills', 'a b')), '{"name":"skills","id":"a b"}');
 });
 test('the groups are the questions asked, and the Overview opens first', () => {
-  eq(JSON.stringify(Object.keys(P.GROUPS)), '["summary","needs","results","changes","evolution","spend","activity","method"]');
-  eq(JSON.stringify(Object.keys(P.GROUPS).map((k) => P.STRINGS.groups[k])), '["Overview","Today","Results","Changes","Evolution","Cost","Activity","How it works"]');
+  eq(JSON.stringify(Object.keys(P.GROUPS)), '["summary","results","changes","evolution","spend","activity"]');
+  eq(JSON.stringify(Object.keys(P.GROUPS).map((k) => P.STRINGS.groups[k])), '["Overview","Results","Changes","Evolution","Cost","Activity"]');
   eq(P.groupOf('skills'), 'results');
-  eq(P.groupOf('method'), 'method');
   eq(P.groupOf('removed'), 'summary', 'Removed is a filter of Changes, not a route of its own');
   const page = P.renderRoute(fixture, { name: 'summary', id: null }, {});
   const t = P.textOf(page);
@@ -776,7 +771,7 @@ test('the groups are the questions asked, and the Overview opens first', () => {
   ok(!/Adam/.test(t.replaceAll('Adam-S-Daniel/skills-evals', '')), 'names no person');
 });
 test('every route renders without throwing, and a missing subject says so', () => {
-  for (const name of ['summary', 'hooks', 'skills', 'guidance', 'models', 'method', 'changes', 'evolution', 'spend', 'activity']) {
+  for (const name of ['summary', 'hooks', 'skills', 'guidance', 'models', 'changes', 'evolution', 'spend', 'activity']) {
     ok(P.textOf(P.renderRoute(fixture, { name, id: null }, {})).length > 0, name);
   }
   const t = P.textOf(P.renderRoute(fixture, { name: 'skills', id: 'example-skill-alpha' }, {}));

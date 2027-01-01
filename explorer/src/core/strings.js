@@ -369,7 +369,7 @@ function buildStrings(you) {
   failWhat: 'Try reloading in a few minutes. If it keeps happening, please open an issue at ' + ISSUES_URL + ' with the file name above.'
 ,
   // --- the six groups (PR4) ---------------------------------------------------
-  groups: { summary: 'Overview', needs: 'Today', changes: 'Changes', evolution: 'Evolution', results: 'Results', spend: 'Cost', activity: 'Activity', method: 'How it works' },
+  groups: { summary: 'Overview', changes: 'Changes', evolution: 'Evolution', results: 'Results', spend: 'Cost', activity: 'Activity' },
   evo: {
     none: 'This results file does not carry the history yet.',
     lead: (m, w0, c, s, w) => 'In ' + m + ' months ACSI went from one ' + w0 + '-word page of rules to ' + c + ' hard checks, ' + s + ' skills and ' + w + ' words of guidance.',
@@ -391,7 +391,6 @@ function buildStrings(you) {
     decisions: (n) => 'All ' + n + ' decision records',
     decisionCols: ['Date', 'Decision', 'Project']
   },
-  dueLabel: (n) => n + ' waiting on you',
   subTabs: { hooks: 'Hard checks', skills: 'Skills', guidance: 'Guidance', models: 'Models' },
   howToRead: 'How to read this',
   gainLine: (wp, wt, op, ot) => wp + ' of ' + wt + ' checks passed with it, ' + op + ' of ' + ot + ' without.',
@@ -519,8 +518,7 @@ function buildStrings(you) {
   judgeNotRecorded: 'not recorded', judgeNotRun: 'not run',
   bareHeading: 'Model alone vs the full setup',
   bareNote: '"Model alone" is the model with no skills, guidance or memory. "Without" is the full setup minus this target; "With" is the full setup. Model-alone eval runs never count toward a verdict.',
-  colBare: 'Model alone', 
-  useHeading: 'Real-work use',
+  colBare: 'Model alone',
   copiesHeading: 'Loaded copies',
   discarded: (n, cost, unknown, top) => 'Discarded: ' + n + (n === 1 ? ' eval run' : ' eval runs') + ' not counted toward this verdict, ' + cost
     + (unknown ? ' (' + unknown + ' with no recorded cost)' : '') + (top ? '. Most often: ' + top : '') + '.',

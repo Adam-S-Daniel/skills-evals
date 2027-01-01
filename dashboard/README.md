@@ -1,16 +1,19 @@
 # ACSI Dashboard
 
-A status page for ACSI: eval results and the weekly
-allowance, real-work usage, routines, threads, and
-what waits on you. Evals run only when asked for
-([`evals/on-demand.yml`](../evals/on-demand.yml)). It is a claude.ai Dashboard artifact: the page
-(`page/index.html`) plus named datasets (`page/datasets.json`). Some datasets
-load live through the GitHub connector. The rest are JSON snapshots that
-`build.py` writes and a refresh session uploads.
+The private companion of the ACSI Explorer. It keeps only what the public
+explorer does not show: what waits on you, what is running, and private use and
+cost. Results are in the explorer, and the top bar of every tab links there.
+Evals run only when asked for
+([`evals/on-demand.yml`](../evals/on-demand.yml)). It is a claude.ai Dashboard
+artifact: the page (`page/index.html`) plus named datasets
+(`page/datasets.json`). Some datasets load live through the GitHub connector. The
+rest are JSON snapshots that `build.py` writes and a refresh session uploads.
+Why it is split this way:
+[ADR 0022](../docs/decisions/0022-the-private-dashboard-keeps-only-what-the-explorer-does-not-show.md).
 
 ## One app, three builds
 
-The page is the private build of the ACSI Explorer: `explorer/src` builds
+This page and the ACSI Explorer share one source: `explorer/src` builds
 `tool/index.html` (the public page, read from `latest.json`),
 `page/index.html` (this page, read from the `explorer` dataset) and
 `explorer/dist/artifact/index.html` (the public page as a claude.ai artifact,
@@ -28,32 +31,46 @@ public entry with `src/adapters/artifact.js` in place of `src/adapters/web.js`
 holds no private code; `explorer/test/run.js` checks that it names no
 raw.githubusercontent.com URL, fetches no literal URL and leaks nothing private.
 
-| Tab | Route | Private only |
+The private page has three tabs and opens on Today.
+
+| Tab | Route | What it shows |
 |---|---|---|
-| Overview (public) | `#/summary`, `#/summary/<story>` | None: in the private build the address opens Today |
-| Today (private) | `#/needs` | Yes, and the page opens on it. A headline counting what waits on you (or "Nothing is waiting on you") and that list, one "Needs attention" table (a kind with more than 3 rows folds into one row whose title links to the whole set; every row links to its evidence, an alert with no URL to its subject's page), routine health (problems only), this week's allowance, the latest changes and the public page's three figures |
-| How it works (private) | `#/method`, `#/method/<story>` | No: the stories that open the public Overview. The public build has no such tab, so there the address opens the Overview |
-| Results | `#/hooks`, `#/hooks/<check>`, `#/skills`, `#/skills/<name>`, `#/guidance`, `#/guidance/<id>`, `#/models` | Use by repo on a skill's page; why each model is in use, on Models |
-| Changes | `#/changes`, `#/changes/removed` | What the loop changed in 30 days with the reason, trending toward removal, where lessons went, fixture requests, lesson proposals; the live merged pull requests join the list |
-| Cost | `#/spend` | One spend panel, use across private repos, cost and benefit |
-| Activity | `#/activity` | Routines, check-ins, the run console, live PRs and issues, ingests, threads |
+| Today | `#/needs` | A headline counting what waits on you (or "Nothing is waiting on you") and that list, one "Needs attention" table (a kind with more than 3 rows folds into one row whose title opens the whole set; every row links to its evidence), task health (problems only), this week's eval allowance, what Claude did on its own, what is coming up, the data times, and a link to the explorer's Changes page |
+| Activity | `#/activity` | What Claude did on its own, tasks with their cost, check-ins, the run console, live PRs and issues, saved eval runs, threads. A panel with no data is hidden |
+| Private use and cost | `#/private` | Cost and benefit, by week, development spend, "Building into decisive", use in every repo, why each model is in use, private skills |
+
+A skill marked private also has its own page here (`#/skills/<name>`), with a
+"Private" badge. In the use table, the Repos cell of a skill opens to its uses
+and last week seen in each repo. Search covers pull requests, issues and private
+skills only.
+
+Where `#/needs` or an alert is about a public check, skill or section, or about
+what changed, it links to the explorer: `explorer_url` from `config/site.json`
+plus the same route. With `explorer_url` `null` there are no such links, and one
+line says where to set it. An old address of a page that moved (`#/hooks/<check>`,
+`#/skills/<public>`, `#/guidance`, `#/models`, `#/changes`, `#/evolution`,
+`#/summary`, `#/method`) shows a short "This moved to the ACSI Explorer" page with
+a link to the same page there. `#/spend`, `#impact` and `#costbenefit` open
+`#/private`, and the other old tab hashes (`#overview`, `#evals`, ...) and routes
+(`#/loop`, `#/impact`, `#/ops`, `#/removed`) still resolve.
 
 The pages use one typeface (Mona Sans) on a white page with a deep green header
 band, or near-black green in dark. Green means gained, vermilion lost and gray
 without; yellow marks only what waits on the owner.
 
-Routes are the same in both builds; `?subject=guidance`, the old tab hashes
-(`#overview`, `#evals`, `#costbenefit`, ...) and the old routes (`#/loop`, `#/impact`,
-`#/ops`, `#/removed`) redirect. A snapshot older than 25 hours shows a banner on every group. The public build has no
-Today tab, says "the owner" where this page says "you", and folds checks
-in private repos into one row. Its bundle never holds private view code,
-private dataset ids or `dash` (an AST check in `explorer/test/run.js`).
+A snapshot older than 25 hours shows a banner on every tab. The public build says
+"the owner" where this page says "you", and folds checks in private repos into one
+row. Its bundle never holds private view code, private dataset ids or `dash` (an
+AST check in `explorer/test/run.js`), and the private bundle holds none of the
+public views.
 
-Each private panel reads its datasets through `explorer/src/private/` and
-hides when they are empty, loading or only a placeholder row. Where a private
-dataset covers a public panel (use, cost, runs, PRs and
-issues), the private one replaces it. The optional `explorer_private` dataset
-(private-skill results, same schema) merges in with a "Private" badge.
+Each private panel reads its datasets through `explorer/src/private/` and hides
+when they are empty, loading or only a placeholder row. `build.py` uploads a cut
+copy of the public document as the `explorer` dataset: only what this page reads
+(the keep-list is `PAGE_KEEP` and the lists after it). A test checks that the
+page draws the same from the cut copy as from the whole document, so a change
+that makes the page read a new field adds it there. The optional
+`explorer_private` dataset (private-skill results, same schema) merges in.
 
 ## Layout
 
@@ -329,7 +346,7 @@ Steps 0, 4 and 6 to 12 run after them in one Sonnet subagent, which reads those 
    `refresh.sh` also runs `refresh/copy_standing_yes.py`, which copies the standing-yes log
    (the file at `site.json` `standing_yes_log`, read only) to `inputs/standing_yes.md`. A missing
    key or an unreadable log prints a `SKIP:` line, removes the old copy and does not stop the run;
-   the page's "What Claude did on its own, last 7 days" panel (Changes tab) then reads "Log not found". Put that line in the
+   the page's "What Claude did on its own, last 7 days" panel (Activity tab) then reads "Log not found". Put that line in the
    run's log when it prints.
 
    After `refresh.sh`, run `python3 -I dashboard/refresh/stale_alarms.py` and put its
@@ -373,6 +390,18 @@ Steps 0, 4 and 6 to 12 run after them in one Sonnet subagent, which reads those 
    ArtifactData `files/index.html` (field `text`) with `if_version`; keep the `dash/look` doc.
    Then `bash dashboard/refresh/mark_published.sh` (add `page` if you wrote the page): it copies
    what is now live into `$DASHBOARD_HOME/ds`, the baseline the next run compares against.
+
+   **The explorer, when it is a claude.ai artifact.** Do this only when `explorer_url` in
+   `config/site.json` starts with `https://claude.ai/`. Any other address is a website that
+   updates itself, and `null` means there is no explorer yet: do nothing in both cases.
+   On every run, republish that same artifact with this run's results as its `latest.json`
+   (`$REFRESH_WORK/er_now/explorer/latest.json`). Also send
+   `explorer/dist/artifact/index.html` as its `index.html` when `sha256sum` of it differs from
+   `$DASHBOARD_HOME/watch/explorer_page.sha256`, and write the new hash there after the publish
+   succeeds. Use `publish_files` with `slug` set to the artifact in `explorer_url` and
+   `base_version` from `get_artifact` (or Artifact `publish` with files on that `url`), with
+   only the files above. Never create a second artifact: if the publish is refused or the
+   artifact is gone, say so in the run's log line and stop this part.
 9. **Spend.** Keep `ROUTINE_FIRES_LEDGER` and `WORKFLOWS_ROOT` exported from step 5, and build
    with `--spend` (below) plus `--workflows-root "$WORKFLOWS_ROOT"`: the spend file's
    `loop_jobs` (the loop's automatic jobs' weekly meter use) needs both, and
@@ -458,7 +487,7 @@ credential into a dump.
 
 ## Cost and benefit
 
-`build.py` writes two datasets for the Cost tab's cost panel. A week runs Monday
+`build.py` writes two datasets for the cost panel on the private page's "Private use and cost" tab and the explorer's Cost tab. A week runs Monday
 17:00 UTC to the next Monday and is labeled by its start date; the first is
 `cost_start` in `evals/account-week.yml` (read through `harness/account_week.py`).
 
@@ -513,9 +542,9 @@ recomputes those four columns (and `total` and `rates.eval_usd_per_point` with t
 results tree at each ingest, adding the current week with its scheduled and development columns
 null until the next refresh.
 
-The Changes group's fixture requests come from `fixture_queue` in the `explorer`
-dataset (all issue and PR numbers are in skills-evals); no separate dataset
-carries them.
+Fixture requests come from `fixture_queue` in the public document (all issue and
+PR numbers are in skills-evals); no separate dataset carries them. The explorer's
+Changes page shows them.
 
 ### Scheduled tasks, and development apart
 
@@ -613,7 +642,7 @@ source holds them:
 | `routines.json` | Each routine's plain-English `what`, `schedule` and `note`, and its `added` date (`YYYY-MM-DD`): a routine with `expect_every_hours` that has never run reads Late once twice that interval has passed since it. An optional `repos` list (`owner/name`) is the attached repositories the task's spec expects; the Routines table shows counts of missing and extra ones (health reads Check when they differ) and changes no task. Last run, next run, result and health are read. The run watch (Refresh, step 5a) reads this file as the list of scheduled tasks to watch and reports a task with no row here; a task fired on demand (`source.cron` `""`) carries `expect_every_hours` only when a workflow fires it on a fixed cadence that nothing holds back |
 | `cancelled_runs.json` (optional) | Runs stopped on purpose, so the run watch (Refresh, step 5a) does not send them as failed. Nothing a read returns says a person stopped a run |
 | `roster.json` | Plain-English `why` per model and the models just dropped. The list itself is read from `evals/roster.yml` |
-| `site.json` | Owner names, the project's thread link prefix, its channel id, title overrides, and the repos the refresh reads: `run_console_repos`, `loop_pr_repos`, `environment_review_repos`, `extra_workflows`, and `standing_yes_log` (the path of the standing-yes log, read by `refresh/copy_standing_yes.py`) |
+| `site.json` | `explorer_url` (required: the https address of your ACSI Explorer, or `null` when there is none yet; `build.py` stops when it is missing or invalid), owner names, the project's thread link prefix, its channel id, title overrides, and the repos the refresh reads: `run_console_repos`, `loop_pr_repos`, `environment_review_repos`, `extra_workflows`, and `standing_yes_log` (the path of the standing-yes log, read by `refresh/copy_standing_yes.py`) |
 
 ## What waits on you
 
@@ -630,10 +659,14 @@ source holds them:
 
 ## Adopting it
 
-1. Copy `config.example/` somewhere private and fill it in.
-2. Create a Dashboard artifact. Write `page/index.html` to `files/index.html`,
+1. Create the explorer first. Publish your own `explorer/dist/artifact/index.html` as a
+   private claude.ai artifact, with `latest.json` from your results branch beside it. (If
+   your explorer is already a website, skip this.)
+2. Copy `config.example/` somewhere private and fill it in. Put the explorer's address in
+   `config/site.json` as `explorer_url`, or leave `null` if you have none yet.
+3. Create a Dashboard artifact. Write `page/index.html` to `files/index.html`,
    and each entry of `page/datasets.json` to `datasets/<id>`, with your owner and
    repo names in the live queries.
-3. Run one refresh by hand, then schedule `tasks/refresh.md` every 24 hours (7:29 AM ET; `REFRESH_INTERVAL_HOURS` in `build.py`).
-4. The page's words are in `explorer/src/core/strings.js` (shared) and
+4. Run one refresh by hand, then schedule `tasks/refresh.md` every 24 hours (7:29 AM ET; `REFRESH_INTERVAL_HOURS` in `build.py`).
+5. The page's words are in `explorer/src/core/strings.js` (shared) and
    `explorer/src/private/strings.js` (this page only); rebuild after editing.

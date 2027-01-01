@@ -164,13 +164,15 @@ function answer(it, guidance) {
     main || alone ? how(keys.map(([name, text]) => h('p', null, h('strong', null, name), ': ' + text))) : null);
 }
 
+/* ctx.back: { href, label } when the way back is not the public list. */
 export function subjectPage(doc, kind, name, ctx) {
   const refMs = parseTime(doc.generated_at);
   const guidance = kind === 'guidance';
   const items = guidance ? sectionItems(doc) : skillItems(doc);
   const it = items.find((x) => (guidance ? x.id : x.name) === name);
-  const back = h('p', { class: 'back' }, navLink(hashFor(kind), STRINGS.back(STRINGS.subjectBack[kind])));
-  const story = followLine(doc, ctx, kind, name);
+  const to = (ctx && ctx.back) || { href: hashFor(kind), label: STRINGS.subjectBack[kind] };
+  const back = h('p', { class: 'back' }, navLink(to.href, STRINGS.back(to.label)));
+  const story = followLine(doc, kind, name);
   if (!it) {
     // A skill the document lists but the loop does not test yet: what it is
     // for, and that it has no results.
@@ -188,7 +190,6 @@ export function subjectPage(doc, kind, name, ctx) {
   const subj = guidance ? 'guidance' : 'skills';
   const { runs, bare } = runsOf(doc, kind, name);
   const gloss = guidance ? clean(glossOf(raw)) : clean(purposeOf(raw.description) || STRINGS.purposeMissing);
-  const ext = ctx && ctx.ext;
   const tried = triedLine(it.pooled, guidance, refMs);
   // Without a figure there is no chart to head: it is one more fact.
   const sure = raw.confidence && isNum(raw.confidence.helps);
@@ -222,7 +223,6 @@ export function subjectPage(doc, kind, name, ctx) {
           decisionsView(raw.decisions, friendlyModel)]) : null,
       fold(STRINGS.bareHeading, bareTable(bare)),
       guidance ? null : fold(STRINGS.copiesHeading, [copiesLine(raw.copies), copiesTable(raw.copies)])),
-    guidance ? null : panel(STRINGS.useHeading, ext && ext.subjectUse ? ext.subjectUse(ctx, name) : null),
     panel(STRINGS.lessonsAbout, lessonsAbout(doc, kind, name, refMs)),
     timesLine(doc, guidance ? [] : ['usage'], [{ label: STRINGS.subjectNewestRun, ms: newestOf(raw.runs) }]));
 }
