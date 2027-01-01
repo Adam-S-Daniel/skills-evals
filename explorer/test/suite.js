@@ -1738,6 +1738,18 @@ await test('the private use tables count sessions for a skill, not one session\'
 await test('E10: the shared formatters give Eastern days, week labels and reset times', () => {
   eq(fmtDayKey('2026-11-12', NaN), 'Nov 12');
   eq(fmtDayKey('2025-12-30', Date.parse('2026-11-12T00:00:00Z')), 'Dec 30, 2025');
+  // In January the last weeks are in another year but need no year to be
+  // told apart, and a year on each label made the charts' labels overlap.
+  const newYear = Date.parse('2027-01-01T03:00:00Z');
+  eq(fmtDayKey('2026-12-21', newYear), 'Dec 21');
+  eq(fmtWeekStart('2026-11-09', newYear), 'Mon Nov 9');
+  eq(fmtDayKey('2026-06-01', newYear), 'Jun 1, 2026', 'over half a year away');
+  eq(fmtDayKey('2026-01-05', Date.parse('2026-11-12T00:00:00Z')), 'Jan 5', 'the same year needs none');
+  eq(fmtDayKey('2027-01-03', Date.parse('2026-12-20T00:00:00Z')), 'Jan 3, 2027', 'a day ahead keeps its year');
+  const jan = Object.assign(ET_DOC(), { generated_at: '2027-01-01T03:00:00Z' });
+  const labels = ['hooks', 'spend', 'summary'].flatMap((name) => findAll(renderRoute(jan, { name, id: name === 'hooks' ? 'c1' : null }, {}), (n) => n.tag === 'text' || n.attrs.class === 'wd').map(textOf));
+  ok(labels.some((t) => /^(Oct|Nov|Dec) \d+$/.test(t.trim())), 'the charts name their weeks: ' + labels.join('|'));
+  eq(labels.filter((t) => t.includes(', 2026')).join('|'), '', 'a chart label with a year');
   eq(fmtWeekStart('2026-11-09'), 'Mon Nov 9');
   eq(fmtDayKey('nonsense'), 'unknown');
   eq(weekKeyOf(Date.parse('2026-11-12T16:00:00Z')), '2026-11-09');
