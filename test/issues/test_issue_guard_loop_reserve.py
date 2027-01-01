@@ -93,9 +93,14 @@ class ProducerTests(unittest.TestCase):
         half = {**row, "trigger_id": "t2", "name": "Changelog watcher", "session_id": "cse_b", "total_cost_usd": 1.0}
         self.ledger.write_text(json.dumps(row) + "\n" + json.dumps(half) + "\n", encoding="utf-8")
 
-        def parts() -> list:
-            return build.loop_jobs(self.inputs, self.config, str(self.workflows), NOW, str(self.ledger))["big_parts"]
+        def parts(weeks: tuple = ()) -> list:
+            return build.loop_jobs(self.inputs, self.config, str(self.workflows), NOW, str(self.ledger),
+                                   weeks=weeks)["big_parts"]
         self.assertEqual(parts(), ["dashboard_and_explorer"])
+        # Evals count by their runs' points in the newest two weeks (the first week on record, Oct 19, read 20.4).
+        big, small = {"week": "2026-10-19", "run_points": 20.4}, {"week": "2026-10-26", "run_points": None}
+        self.assertEqual(parts((big, small)), ["dashboard_and_explorer", "evals"])
+        self.assertEqual(parts((big, small, small)), ["dashboard_and_explorer"])
         triggers = json.loads((self.inputs / "triggers.json").read_text(encoding="utf-8"))
         write_json(self.inputs / "triggers.json",
                    {**triggers, "t3": {"enabled": True, "cron_expression": "0 9 * * *", "name": "Memory curation"}})

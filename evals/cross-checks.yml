@@ -357,16 +357,17 @@ checks:
   - id: loop-part-without-a-simplest-version
     kind: agree
     description: >-
-      Every part of the loop whose scheduled tasks together use more points a
-      week than `simplest_version` in evals/automatic-spend.yml allows before
-      the question is asked must have its answer listed there. To work the
-      finding, take each part named only on the left. Write down the smallest
-      version that would still do what its readers use it for, what that would
-      cost, and what it would lose. Open a pull request for the cuts that lose
-      nothing anyone uses; put a cut that does lose something to Adam as one
-      question, with a recommendation. Then add the part's row, with the date
-      and a link to the answer, even when the answer is to leave it as it is.
-      Never raise the line to clear the finding.
+      Every part of the loop that uses more points a week than the line in
+      evals/automatic-spend.yml (`simplest_version`) must have its answer listed
+      there. Neither source is wrong here: an answer is missing. For each part
+      named below, comment on this issue with the smallest version that would
+      still do what its readers use it for, and what it would lose. What each
+      task costs is on the private dashboard; say so if you cannot read it. Make
+      the cuts in this repository that lose nothing anyone uses, file an issue
+      in the repository that holds the rest, and ask Adam about a cut that loses
+      something. Add the part's row last, with the date and a link to the
+      comment, once nothing is left to decide, even when the answer is to leave
+      it as it is. Never raise the line to clear the finding.
     caught:
       case: >-
         Evals passed a point a week about Oct 19 and went on to use about 212 from

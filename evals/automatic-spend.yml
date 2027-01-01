@@ -103,8 +103,8 @@ fired_by:
 # dashboard/build.py compares, and the daily cross-check
 # `loop-part-without-a-simplest-version` (evals/cross-checks.yml) files an
 # issue for a part with no row here. A row is the answer: the date and a link
-# to where it is written. Evals count against their own limit, not as a
-# scheduled task, so nothing compares them; theirs is listed for the record.
+# to where it is written. A part's figure is its scheduled tasks' points a
+# week; the evals' is the points of their runs in either of the newest two weeks.
 simplest_version:
   above_points_per_week: 1
   asked:
