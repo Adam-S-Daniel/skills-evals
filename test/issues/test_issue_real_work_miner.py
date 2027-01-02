@@ -141,7 +141,7 @@ else:
 '''
 
 # Two owners of an invented fleet, never the repository's own: one account may be both of those.
-ADAM, JODI = "first-owner", "second-owner"
+OWNER, OWNER_TWO = "first-owner", "second-owner"
 
 
 def _view(owner, name, visibility="PUBLIC", default_branch="main"):
@@ -150,7 +150,7 @@ def _view(owner, name, visibility="PUBLIC", default_branch="main"):
             "fork": False, "archived": False, "default_branch": default_branch}
 
 
-def _pr(number, *, head="feat/x", login=ADAM, is_bot=False, body="Fix the bug.\n\nCloses #7",
+def _pr(number, *, head="feat/x", login=OWNER, is_bot=False, body="Fix the bug.\n\nCloses #7",
         files=("scripts/tool.py", "test/test_tool.py"), labels=(), merged="2026-09-01T10:00:00Z",
         base_ref="main"):
     """One row of REST `GET /repos/{o}/{r}/pulls?state=closed`, with its files
@@ -200,7 +200,7 @@ class _MinerCase(unittest.TestCase):
         self.addCleanup(self.env.stop)
         self.out = self.tmp / "out" / "candidates.json"
 
-    def registry(self, fleet, owners=f"{ADAM} {JODI}"):
+    def registry(self, fleet, owners=f"{OWNER} {OWNER_TWO}"):
         root = self.tmp / "agent-guidance"
         (root / ".github/workflows").mkdir(parents=True, exist_ok=True)
         (root / "repos.yml").write_text(
@@ -246,32 +246,32 @@ class _MinerCase(unittest.TestCase):
 class TestFleetEnumeration(_MinerCase):
     def _both_owner_world(self):
         self.gh_data(
-            repos={f"{ADAM}/skills-evals": _view(ADAM, "skills-evals"),
-                   f"{JODI}/jodidaniel.com": _view(JODI, "jodidaniel.com"),
-                   f"{ADAM}/repo-settings": _view(ADAM, "repo-settings", "PRIVATE"),
+            repos={f"{OWNER}/skills-evals": _view(OWNER, "skills-evals"),
+                   f"{OWNER_TWO}/jodidaniel.com": _view(OWNER_TWO, "jodidaniel.com"),
+                   f"{OWNER}/repo-settings": _view(OWNER, "repo-settings", "PRIVATE"),
                    # The rename redirect DESIGN.md §1.1 measured: one repo, two names.
-                   f"{ADAM}/_agent-guidance": _view(ADAM, "_agent-guidance"),
-                   f"{JODI}/_agent-guidance": _view(ADAM, "_agent-guidance")},
-            prs={f"{ADAM}/skills-evals": [_pr(1)], f"{JODI}/jodidaniel.com": [_pr(2)],
-                 f"{ADAM}/_agent-guidance": [_pr(3)], f"{ADAM}/repo-settings": [_pr(4)]})
+                   f"{OWNER}/_agent-guidance": _view(OWNER, "_agent-guidance"),
+                   f"{OWNER_TWO}/_agent-guidance": _view(OWNER, "_agent-guidance")},
+            prs={f"{OWNER}/skills-evals": [_pr(1)], f"{OWNER_TWO}/jodidaniel.com": [_pr(2)],
+                 f"{OWNER}/_agent-guidance": [_pr(3)], f"{OWNER}/repo-settings": [_pr(4)]})
         return self.registry(["skills-evals", "jodidaniel.com", "repo-settings", "_agent-guidance"])
 
     def test_both_owners_are_enumerated_from_the_registry(self):
         doc = self.mine(self._both_owner_world())
-        self.assertEqual(doc["owners"], [ADAM, JODI])
+        self.assertEqual(doc["owners"], [OWNER, OWNER_TWO])
         repos = sorted(c["repo"] for c in doc["candidates"])
-        self.assertEqual(repos, [f"{ADAM}/_agent-guidance", f"{ADAM}/skills-evals",
-                                 f"{JODI}/jodidaniel.com"])
+        self.assertEqual(repos, [f"{OWNER}/_agent-guidance", f"{OWNER}/skills-evals",
+                                 f"{OWNER_TWO}/jodidaniel.com"])
         probed = {c[1].removeprefix("repos/") for c in self.calls()
                   if len(c) == 2 and c[1].count("/") == 2}
-        self.assertEqual(probed, {f"{o}/{n}" for o in (ADAM, JODI) for n in
+        self.assertEqual(probed, {f"{o}/{n}" for o in (OWNER, OWNER_TWO) for n in
                                   ("skills-evals", "jodidaniel.com", "repo-settings",
                                    "_agent-guidance")})
 
     def test_a_one_owner_registry_fails_instead_of_shrinking_the_fleet(self):
         self._both_owner_world()
         registry = self.registry(["skills-evals", "jodidaniel.com", "repo-settings",
-                                  "_agent-guidance"], owners=ADAM)
+                                  "_agent-guidance"], owners=OWNER)
         rc, err = self.run_main("mine", "--registry", str(registry), "--out", str(self.out))
         self.assertEqual(rc, 2)
         self.assertIn("jodidaniel.com", err)
@@ -279,7 +279,7 @@ class TestFleetEnumeration(_MinerCase):
 
     def test_a_private_repo_is_skipped_and_never_listed(self):
         doc = self.mine(self._both_owner_world())
-        self.assertEqual(doc["skipped"], [{"repo": f"{ADAM}/repo-settings", "reason": "not-public"}])
+        self.assertEqual(doc["skipped"], [{"repo": f"{OWNER}/repo-settings", "reason": "not-public"}])
         listed = [c[1] for c in self.calls() if "/pulls?" in " ".join(c)]
         self.assertTrue(listed)
         self.assertFalse([c for c in listed if "repo-settings" in c])
@@ -307,12 +307,12 @@ class TestFleetEnumeration(_MinerCase):
         self.assertEqual(len(shapes), 3, "repo, list and diff reads all ran")
 
     def test_a_repo_whose_pull_requests_404_is_skipped_with_a_warning(self):
-        self.gh_data(repos={f"{ADAM}/skills-evals": _view(ADAM, "skills-evals"),
-                            f"{ADAM}/GHA-bench": _view(ADAM, "GHA-bench")},
-                     prs={f"{ADAM}/skills-evals": [_pr(1)]})
+        self.gh_data(repos={f"{OWNER}/skills-evals": _view(OWNER, "skills-evals"),
+                            f"{OWNER}/GHA-bench": _view(OWNER, "GHA-bench")},
+                     prs={f"{OWNER}/skills-evals": [_pr(1)]})
         doc = self.mine(self.registry(["GHA-bench", "skills-evals"]))
-        self.assertEqual([c["repo"] for c in doc["candidates"]], [f"{ADAM}/skills-evals"])
-        self.assertEqual(doc["skipped"], [{"repo": f"{ADAM}/GHA-bench", "reason": "pr-list-404"}])
+        self.assertEqual([c["repo"] for c in doc["candidates"]], [f"{OWNER}/skills-evals"])
+        self.assertEqual(doc["skipped"], [{"repo": f"{OWNER}/GHA-bench", "reason": "pr-list-404"}])
         self.assertIn("GHA-bench: pull requests not readable", self.stderr)
 
     def test_out_inside_the_main_checkout_is_refused_from_a_worktree(self):
@@ -346,8 +346,8 @@ class TestFleetEnumeration(_MinerCase):
 
 class TestCandidateFilters(_MinerCase):
     def _mine(self, prs, diffs=None, parents=None):
-        self.gh_data(repos={f"{ADAM}/cms-platform": _view(ADAM, "cms-platform")},
-                     prs={f"{ADAM}/cms-platform": prs}, diffs=diffs, parents=parents)
+        self.gh_data(repos={f"{OWNER}/cms-platform": _view(OWNER, "cms-platform")},
+                     prs={f"{OWNER}/cms-platform": prs}, diffs=diffs, parents=parents)
         return self.mine(self.registry(["cms-platform"]))
 
     def test_bot_prs_are_excluded_by_head_ref_and_author(self):
@@ -378,7 +378,7 @@ class TestCandidateFilters(_MinerCase):
         self.assertEqual(cand["spec_style"], "sketch")
         self.assertEqual((cand["test_files"], cand["source_files"]),
                          (["test/test_tool.py"], ["scripts/tool.py"]))
-        self.assertEqual(cand["key"], f"{ADAM}__cms-platform__9")
+        self.assertEqual(cand["key"], f"{OWNER}__cms-platform__9")
         self.assertNotIn("subject", cand)
 
     def test_a_single_parent_merge_takes_the_prs_base_ref_oid(self):
@@ -396,8 +396,8 @@ class TestCandidateFilters(_MinerCase):
         self.assertIn("#3: no readable merge commit", self.stderr)
 
     def _mine_with_diff_error(self, number, message):
-        repo = f"{ADAM}/skills-evals"
-        self.gh_data(repos={repo: _view(ADAM, "skills-evals")},
+        repo = f"{OWNER}/skills-evals"
+        self.gh_data(repos={repo: _view(OWNER, "skills-evals")},
                      prs={repo: [_pr(1), _pr(number), _pr(3)]},
                      diff_errors={f"{repo}#{number}": message})
         return self.registry(["skills-evals"])
@@ -457,8 +457,8 @@ class TestCandidateFilters(_MinerCase):
         # applies --limit to what is left, newest first as listed.
         closed = _pr(2)
         closed["merged_at"] = None
-        self.gh_data(repos={f"{ADAM}/cms-platform": _view(ADAM, "cms-platform")},
-                     prs={f"{ADAM}/cms-platform": [_pr(4), closed, _pr(3), _pr(1)]})
+        self.gh_data(repos={f"{OWNER}/cms-platform": _view(OWNER, "cms-platform")},
+                     prs={f"{OWNER}/cms-platform": [_pr(4), closed, _pr(3), _pr(1)]})
         rc, err = self.run_main("mine", "--registry", str(self.registry(["cms-platform"])),
                                 "--out", str(self.out), "--limit", "2")
         self.assertEqual(rc, 0, err)
@@ -467,10 +467,10 @@ class TestCandidateFilters(_MinerCase):
         self.assertEqual(doc["summary"][0]["merged"], 2)
 
     def test_limit_stops_paging_after_collecting_merged_prs(self):
-        repo = f"{ADAM}/cms-platform"
+        repo = f"{OWNER}/cms-platform"
         rows = [_pr(n, merged=None, head="dependabot/x") for n in range(1, 100)]
         rows += [_pr(100), _pr(101), _pr(102)]
-        self.gh_data(repos={repo: _view(ADAM, "cms-platform")}, prs={repo: rows})
+        self.gh_data(repos={repo: _view(OWNER, "cms-platform")}, prs={repo: rows})
         registry = self.registry(["cms-platform"])
         for limit, expected, pages in ((1, 1, [1]), (2, 2, [1, 2]), (9, 3, [1, 2])):
             with self.subTest(limit=limit):
@@ -487,8 +487,8 @@ class TestCandidateFilters(_MinerCase):
                                   for n in pages])
 
     def test_full_unmerged_page_exhausts_on_an_empty_page(self):
-        repo = f"{ADAM}/cms-platform"
-        self.gh_data(repos={repo: _view(ADAM, "cms-platform")},
+        repo = f"{OWNER}/cms-platform"
+        self.gh_data(repos={repo: _view(OWNER, "cms-platform")},
                      prs={repo: [_pr(n, merged=None) for n in range(1, 101)]})
         doc = self.mine(self.registry(["cms-platform"]))
         self.assertEqual(doc["summary"][0]["merged"], 0)
@@ -509,14 +509,14 @@ class TestCandidateFilters(_MinerCase):
 
 
 class TestSingleCandidate(_MinerCase):
-    KEY = f"{ADAM}__cms-platform__760"
+    KEY = f"{OWNER}__cms-platform__760"
 
     def _world(self, prs=None, repos=None):
-        self.gh_data(repos=repos or {f"{ADAM}/cms-platform": _view(ADAM, "cms-platform"),
-                                     f"{ADAM}/other": _view(ADAM, "other"),
-                                     f"{JODI}/cms-platform": _view(ADAM, "cms-platform")},
-                     prs={f"{ADAM}/cms-platform": prs or [_pr(759), _pr(760)],
-                          f"{ADAM}/other": [_pr(1)]})
+        self.gh_data(repos=repos or {f"{OWNER}/cms-platform": _view(OWNER, "cms-platform"),
+                                     f"{OWNER}/other": _view(OWNER, "other"),
+                                     f"{OWNER_TWO}/cms-platform": _view(OWNER, "cms-platform")},
+                     prs={f"{OWNER}/cms-platform": prs or [_pr(759), _pr(760)],
+                          f"{OWNER}/other": [_pr(1)]})
         return self.registry(["cms-platform", "other"])
 
     def _run(self, registry, key=None):
@@ -538,7 +538,7 @@ class TestSingleCandidate(_MinerCase):
         full = self.mine(registry)
         want = next(c for c in full["candidates"] if c["key"] == self.KEY)
         self.assertEqual(doc["candidates"], [want])
-        self.assertEqual(doc["owners"], [ADAM, JODI])
+        self.assertEqual(doc["owners"], [OWNER, OWNER_TWO])
         self.assertEqual(doc["skipped"], [])
         self.assertEqual(doc["summary"][0]["merged"], 1)
         self.assertEqual(doc["summary"][0]["candidates"], 1)
@@ -548,12 +548,12 @@ class TestSingleCandidate(_MinerCase):
         self.assertEqual(rc, 0, err)
         repo_calls = {a for c in self.calls() for a in c if a.startswith("repos/")}
         self.assertEqual(repo_calls, {
-            f"repos/{ADAM}/cms-platform",
-            f"repos/{ADAM}/cms-platform/pulls/760",
-            f"repos/{ADAM}/cms-platform/pulls/760/files?per_page=100",
-            f"repos/{ADAM}/cms-platform/commits/{760:040x}",
-            f"repos/{ADAM}/cms-platform/issues/7"})
-        self.assertFalse(any("other" in " ".join(c) or JODI in " ".join(c)
+            f"repos/{OWNER}/cms-platform",
+            f"repos/{OWNER}/cms-platform/pulls/760",
+            f"repos/{OWNER}/cms-platform/pulls/760/files?per_page=100",
+            f"repos/{OWNER}/cms-platform/commits/{760:040x}",
+            f"repos/{OWNER}/cms-platform/issues/7"})
+        self.assertFalse(any("other" in " ".join(c) or OWNER_TWO in " ".join(c)
                              for c in self.calls()))
 
     def test_an_owner_outside_sync_owners_is_refused_before_any_gh_call(self):
@@ -563,21 +563,21 @@ class TestSingleCandidate(_MinerCase):
 
     def test_a_name_outside_the_fleet_is_refused_before_any_gh_call(self):
         registry = self._world()
-        self._refused(registry, "is not in the fleet", key=f"{ADAM}__unlisted__760")
+        self._refused(registry, "is not in the fleet", key=f"{OWNER}__unlisted__760")
         self.assertFalse(self.log.exists())
 
     def test_a_malformed_key_is_refused(self):
         registry = self._world()
-        for key in ("cms-platform", f"{ADAM}__cms-platform__0", f"{ADAM}__cms-platform__x"):
+        for key in ("cms-platform", f"{OWNER}__cms-platform__0", f"{OWNER}__cms-platform__x"):
             self._refused(registry, "is not a miner key", key=key)
 
     def test_a_redirected_repository_is_refused(self):
-        registry = self._world(repos={f"{ADAM}/cms-platform": _view(JODI, "renamed")})
+        registry = self._world(repos={f"{OWNER}/cms-platform": _view(OWNER_TWO, "renamed")})
         self._refused(registry, "renamed or redirected")
 
     def test_a_private_repository_is_refused(self):
-        registry = self._world(repos={f"{ADAM}/cms-platform":
-                                      _view(ADAM, "cms-platform", "PRIVATE")})
+        registry = self._world(repos={f"{OWNER}/cms-platform":
+                                      _view(OWNER, "cms-platform", "PRIVATE")})
         self._refused(registry, "is not public")
 
     def test_an_unmerged_pull_request_is_refused(self):
@@ -598,17 +598,17 @@ class TestSingleCandidate(_MinerCase):
 
 
 class TestClosingIssues(_MinerCase):
-    REPO = f"{ADAM}/cms-platform"
+    REPO = f"{OWNER}/cms-platform"
 
     def test_closing_keywords_are_read_as_github_reads_them(self):
         refs = mine_real_work.closing_refs
         cases = {
             "Closes #7": [7], "fixes: #8": [8], "RESOLVED #9": [9], "Fix #1 and close #2": [1, 2],
             "Closes #1, #2": [1], "Fixes #3. Fixes #3": [3],
-            f"Closes {ADAM}/cms-platform#5": [5], "closes First-Owner/CMS-platform#6": [6],
-            f"Fixes https://github.com/{ADAM}/cms-platform/issues/11": [11],
-            f"Closes {ADAM}/skills-evals#5": [],
-            f"Fixes https://github.com/{ADAM}/skills-evals/issues/11": [],
+            f"Closes {OWNER}/cms-platform#5": [5], "closes First-Owner/CMS-platform#6": [6],
+            f"Fixes https://github.com/{OWNER}/cms-platform/issues/11": [11],
+            f"Closes {OWNER}/skills-evals#5": [],
+            f"Fixes https://github.com/{OWNER}/skills-evals/issues/11": [],
             "Refs #3": [], "Part of #4": [], "prefixes #5": [], "Closes #": [],
             "Closes #12abc": [], "`Resolves #14` in a code span": [14],
         }
@@ -619,14 +619,14 @@ class TestClosingIssues(_MinerCase):
     def test_only_real_issues_in_this_repo_are_recorded(self):
         # adam-agentskills#40 closes #24 then #12; GraphQL listed [12, 24].
         body = "Closes #10, closes #8, closes #9 and fixes #7."
-        self.gh_data(repos={self.REPO: _view(ADAM, "cms-platform")},
+        self.gh_data(repos={self.REPO: _view(OWNER, "cms-platform")},
                      prs={self.REPO: [_pr(1, body=body)]},
                      issues={f"{self.REPO}#8": "pull", f"{self.REPO}#9": None})
         doc = self.mine(self.registry(["cms-platform"]))
         self.assertEqual(doc["candidates"][0]["closing_issues"], [7, 10])
 
     def test_deleted_closing_issue_is_skipped_without_exposing_its_body(self):
-        self.gh_data(repos={self.REPO: _view(ADAM, "cms-platform")},
+        self.gh_data(repos={self.REPO: _view(OWNER, "cms-platform")},
                      prs={self.REPO: [_pr(1, body="Closes #7; fixes #8"), _pr(2)]},
                      issues={f"{self.REPO}#8": "gone"})
         doc = self.mine(self.registry(["cms-platform"]))
@@ -634,7 +634,7 @@ class TestClosingIssues(_MinerCase):
         self.assertNotIn("PRIVATE ISSUE BODY", self.stderr)
 
     def test_a_pull_request_into_another_branch_closes_nothing(self):
-        self.gh_data(repos={self.REPO: _view(ADAM, "cms-platform")},
+        self.gh_data(repos={self.REPO: _view(OWNER, "cms-platform")},
                      prs={self.REPO: [_pr(1), _pr(2, base_ref="release")]})
         doc = self.mine(self.registry(["cms-platform"]))
         self.assertEqual({c["pr"]: c["closing_issues"] for c in doc["candidates"]},
