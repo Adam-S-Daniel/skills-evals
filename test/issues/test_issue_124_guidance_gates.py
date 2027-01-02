@@ -218,12 +218,16 @@ class FixtureLayoutTests(unittest.TestCase):
         self.assertIn("--arm 'in-situ' is not valid for a skill fixture", out.getvalue())
 
     def test_fixture_data_is_invented(self):
+        first, second = "Adam-S-Daniel", "jodidaniel"
+        # One account may own the whole fleet, and its bare name is in the
+        # marketplace the setup fixtures add.
+        banned = [f"github.com/{first}"] + ([second] if second != first else [])
         for path in GUIDANCE_EVALS.glob("[!_]*/*/**/*"):
             if path.is_file():
                 text = path.read_text(encoding="utf-8")
                 if path.name == "fixture.yaml" and path.parent.parent.parent == GUIDANCE_EVALS:
                     text = without_origin_urls(text)
-                for host in ("github.com/Adam-S-Daniel", "jodidaniel"):
+                for host in banned:
                     self.assertNotIn(host, text, str(path))
 
     def test_only_a_valid_origins_own_urls_are_exempt(self):

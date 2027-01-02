@@ -140,7 +140,8 @@ else:
     fail("fake gh: refused " + " ".join(args), 3)
 '''
 
-ADAM, JODI = "Adam-S-Daniel", "jodidaniel"
+# Two owners of an invented fleet, never the repository's own: one account may be both of those.
+ADAM, JODI = "first-owner", "second-owner"
 
 
 def _view(owner, name, visibility="PUBLIC", default_branch="main"):
@@ -149,7 +150,7 @@ def _view(owner, name, visibility="PUBLIC", default_branch="main"):
             "fork": False, "archived": False, "default_branch": default_branch}
 
 
-def _pr(number, *, head="feat/x", login="Adam-S-Daniel", is_bot=False, body="Fix the bug.\n\nCloses #7",
+def _pr(number, *, head="feat/x", login=ADAM, is_bot=False, body="Fix the bug.\n\nCloses #7",
         files=("scripts/tool.py", "test/test_tool.py"), labels=(), merged="2026-09-01T10:00:00Z",
         base_ref="main"):
     """One row of REST `GET /repos/{o}/{r}/pulls?state=closed`, with its files
@@ -199,7 +200,7 @@ class _MinerCase(unittest.TestCase):
         self.addCleanup(self.env.stop)
         self.out = self.tmp / "out" / "candidates.json"
 
-    def registry(self, fleet, owners="Adam-S-Daniel jodidaniel"):
+    def registry(self, fleet, owners=f"{ADAM} {JODI}"):
         root = self.tmp / "agent-guidance"
         (root / ".github/workflows").mkdir(parents=True, exist_ok=True)
         (root / "repos.yml").write_text(
@@ -377,7 +378,7 @@ class TestCandidateFilters(_MinerCase):
         self.assertEqual(cand["spec_style"], "sketch")
         self.assertEqual((cand["test_files"], cand["source_files"]),
                          (["test/test_tool.py"], ["scripts/tool.py"]))
-        self.assertEqual(cand["key"], "Adam-S-Daniel__cms-platform__9")
+        self.assertEqual(cand["key"], f"{ADAM}__cms-platform__9")
         self.assertNotIn("subject", cand)
 
     def test_a_single_parent_merge_takes_the_prs_base_ref_oid(self):
@@ -604,10 +605,10 @@ class TestClosingIssues(_MinerCase):
         cases = {
             "Closes #7": [7], "fixes: #8": [8], "RESOLVED #9": [9], "Fix #1 and close #2": [1, 2],
             "Closes #1, #2": [1], "Fixes #3. Fixes #3": [3],
-            "Closes Adam-S-Daniel/cms-platform#5": [5], "closes adam-s-daniel/CMS-platform#6": [6],
-            "Fixes https://github.com/Adam-S-Daniel/cms-platform/issues/11": [11],
-            "Closes Adam-S-Daniel/skills-evals#5": [],
-            "Fixes https://github.com/Adam-S-Daniel/skills-evals/issues/11": [],
+            f"Closes {ADAM}/cms-platform#5": [5], "closes First-Owner/CMS-platform#6": [6],
+            f"Fixes https://github.com/{ADAM}/cms-platform/issues/11": [11],
+            f"Closes {ADAM}/skills-evals#5": [],
+            f"Fixes https://github.com/{ADAM}/skills-evals/issues/11": [],
             "Refs #3": [], "Part of #4": [], "prefixes #5": [], "Closes #": [],
             "Closes #12abc": [], "`Resolves #14` in a code span": [14],
         }
