@@ -444,7 +444,7 @@ Steps 0, 4 and 6 to 12 run after them in one Sonnet subagent, which reads those 
    with `--spend` (below) plus `--workflows-root "$WORKFLOWS_ROOT"`: the spend file's
    `loop_jobs` (the loop's automatic jobs' weekly meter use) needs both, and
    `scripts/allowance_guard.py` refuses every fire once it is missing or over 3 days old (a
-   budget with `loop_jobs_estimate` reserves the larger of the two instead). When the
+   budget with `loop_jobs_estimate` reserves that estimate instead, or the old figure if larger). When the
    weeks or `loop_jobs` changed, push only
    `spend/weekly.json` from a detached worktree at origin/main to
    `claude/spend-<YYYYMMDDTHHMMSSZ>` (noreply identity); check the "Ingest routine eval results"
