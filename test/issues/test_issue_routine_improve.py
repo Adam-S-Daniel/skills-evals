@@ -1499,10 +1499,10 @@ class ThreePrGateTests(unittest.TestCase):
     def test_nothing_that_reaches_the_loop_is_scheduled(self):
         reaching = []
         for path in sorted(WORKFLOWS.glob("*.y*ml")):
-            # The App that opens the loop's pull requests may be named after
-            # the branches; a workflow that only names it reaches nothing.
-            text = path.read_text(encoding="utf-8").replace("eval-improve[bot]", "")
-            if ROUTINE_ID in text or "eval-improve" in text \
+            text = path.read_text(encoding="utf-8")
+            # The branch and label, not an App's login: a fleet's loop App
+            # may be named `<owner>-eval-improve[bot]`.
+            if ROUTINE_ID in text or re.search(r"eval-improve(?!\[bot\])", text) \
                     or "propose_skill_edit" in text:
                 reaching.append(path.name)
                 with self.subTest(workflow=path.name):
