@@ -47,7 +47,8 @@ skills only.
 
 Where `#/needs` or an alert is about a public check, skill or section, or about
 what changed, it links to the explorer: `explorer_url` from `config/site.json`
-plus the same route. With `explorer_url` `null` there are no such links, and one
+plus the same route (`#skills-<name>` in place of `#/skills/<name>` when the address is on
+claude.ai, where an artifact page receives only a plain `#name`). With `explorer_url` `null` there are no such links, and one
 line says where to set it. An old address of a page that moved (`#/hooks/<check>`,
 `#/skills/<public>`, `#/guidance`, `#/models`, `#/changes`, `#/evolution`,
 `#/summary`, `#/method`) shows a short "This moved to the ACSI Explorer" page with
